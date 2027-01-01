@@ -54,10 +54,7 @@ struct StatusBarResourceSlot {
 
     i32 m_state;
 
-    union {
-        i32 m_value;
-        i32 m_counter;
-    };
+    i32 m_frameIndex;
     CTimer m_clock;
 };
 
@@ -65,10 +62,7 @@ struct StatusBarResourceSlot {
 struct ResourceMachineAnimation {
     i32 m_state;
 
-    union {
-        i32 m_value;
-        i32 m_counter;
-    };
+    i32 m_frameIndex;
     CTimer m_clock;
 };
 
@@ -77,12 +71,37 @@ class CSBI_StatzTabArrow;
 class CSBI_WarlordHead;
 class CFlyingWarpStone;
 
-const i32 s_gruntOvenReadyFrame = 0x1a;
+GZ_ENUM_CONST_BEGIN(StatusBarErrorString)
+    IDS_ADD_STATUS_BAR_ITEMS = 0x80e4
+GZ_ENUM_CONST_END(StatusBarErrorString)
 
-const i32 s_activateErrId = 0x80e4;
-const i32 s_activateErrTag = 0x44b;
+GZ_ENUM_CONST_BEGIN(StatusBarExtent)
+    GRUNT_OVEN_COUNT = 5,
+    RESOURCE_CATEGORY_COUNT = 3,
+    RESOURCE_ROW_COUNT = 4,
+    STATUSBAR_TAB_LIST_COUNT = 8
+GZ_ENUM_CONST_END(StatusBarExtent)
 
-const i32 s_setTabErrTag = 0x44a;
+GZ_ENUM_CONST_BEGIN(GruntOvenIndex)
+    GRUNT_OVEN_NONE = -1,
+    GRUNT_OVEN_ANY_READY = -1
+GZ_ENUM_CONST_END(GruntOvenIndex)
+
+GZ_ENUM_CONST_BEGIN(GruntOvenFrame)
+    GRUNT_OVEN_FRAME_EMPTY = 1,
+    GRUNT_OVEN_FRAME_READY = 26
+GZ_ENUM_CONST_END(GruntOvenFrame)
+
+GZ_ENUM_CONST_BEGIN(ResourceCategory)
+    RESOURCE_TOOLZ = 0,
+    RESOURCE_TOYZ = 1,
+    RESOURCE_BRICKZ = 2
+GZ_ENUM_CONST_END(ResourceCategory)
+
+GZ_ENUM_CONST_BEGIN(ResourceChipState)
+    RESOURCE_CHIP_EMPTY = 0,
+    RESOURCE_CHIP_STORED = 1
+GZ_ENUM_CONST_END(ResourceChipState)
 
 GZ_ENUM_CONST_BEGIN(GruntWellPct)
     GRUNT_WELL_EMPTY = 0,
@@ -103,100 +122,100 @@ class CGruntzStatusBar {
 
 public:
     CGruntzStatusBar();
-    i32 BuildSideTabs();
+    b32 AddAllSideTabs();
 
     RVA(0x000c8980, 0x64)
     ~CGruntzStatusBar() {
         Term();
     }
 
-    i32 BuildActiveTabContent();
-    i32 AddGameTabItems();
+    b32 BuildActiveTabContent();
+    b32 AddGameTabItems();
 
     void StartDestructWarning(i32 countdownMs);
-    i32 AddFlyingWarpStone(i32 srcX, i32 srcY, i32 fragment);
+    b32 AddFlyingWarpStone(i32 srcX, i32 srcY, i32 fragment);
     void ResetOvens();
     void ResetOven(i32 idx);
-    i32 StartNextOven();
+    b32 StartNextOven();
     void AddWellGoo(i32 delta);
     void SubtractWellGoo(i32 delta);
     void SetWellGooLevel(i32 value);
-    void SetGruntWell(i32 value);
+    void SetWellLevel(i32 value);
     void UpdateStatusSystems();
     void Reset();
     void ToggleSideTab(i32 unitIndex);
-    void SetLeftMachine(i32 initialFrame, i32 state, unsigned long frameDelayMs);
-    void SetRightMachine(i32 initialFrame, i32 state, unsigned long frameDelayMs);
+    void SetLeftMachine(i32 frameIndex, i32 state, unsigned long frameDelayMs);
+    void SetRightMachine(i32 frameIndex, i32 state, unsigned long frameDelayMs);
     void FinishGruntPlacement(b32 placed);
-    void ClearResourceSlot(i32 category, ResourceSlotRow row);
-    i32 AddResourceToSlot(i32 category, i32 pickupValue, i32 row);
-    i32 AddResourceToRow(i32 pickupValue, i32 row);
-    i32 ConsumeReadyGrunt();
-    void LockDestructButton(i32 resetWarningAnimation);
+    void ResetResourceChip(i32 category, i32 row);
+    b32 AddResourceChip(i32 category, i32 pickup, i32 row);
+    b32 AddResourceChip(i32 pickup, i32 row);
+    b32 ConsumeReadyGrunt();
+    void LockDestructButton(b32 stopWarning);
 
-    i32 AddAllItems();
+    b32 AddAllItems();
 
-    i32 BuildLevelOverlay();
-    i32 SetNextItem();
-    i32 Init(CWap* world);
-    i32 Draw();
-    i32 OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY);
-    i32 Update(unsigned long deltaMs);
+    b32 AddDialogItems();
+    b32 SetNextItem();
+    b32 Init(CWap* world);
+    b32 Draw();
+    b32 OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY);
+    b32 Update(unsigned long deltaMs);
     void BuildGameTabResumeButton(b32 show);
     void BuildGameTabPauseButton();
 
-    i32 StartOven(i32);
+    b32 StartOven(i32 idx);
     void UpdateConveyorBelts();
     void UpdateGruntMachine();
     void ResetGruntMachine();
     void UpdateNextItem();
-    i32 SetFallingItem(i32 pickupValue, i32 barX, i32 barY);
-    i32 StartGruntMachine();
-    void ResetForLevel(i32);
+    b32 SetFallingItem(i32 pickup, i32 barX, i32 barY);
+    b32 StartGruntMachine();
+    void ResetForLevel(i32 level);
 
     void ResetConveyorBelts();
 
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     i32 GetNextItem();
-    i32 AddSideTab(i32 unitIndex, i32 sampleMode);
+    b32 AddSideTab(i32 unitIndex, i32 sampleMode);
     void UpdateOvens();
     void UpdateWell();
     void UpdateFallingItem();
     void RefreshResourceImages();
     void UpdateDestructButton();
-    i32 AddStatusBarSprite();
-    i32 SetMenuItemState(i32 cmd, i32 state);
+    b32 AddStatusBarSprite();
+    b32 SetMenuItemState(i32 cmd, i32 state);
 
     void Term();
-    i32 TryActivate();
-    i32 Redraw();
-    i32 SelectToolResource(ResourceSlotRow row);
-    i32 SelectToyResource(ResourceSlotRow row);
-    i32 SelectBrickResource(ResourceSlotRow row);
-    i32 SetGameTabContent(GameTabContent content, b32 forceReload);
-    i32 ClearButtonHighlights(StatusBarTab idx);
+    b32 TryActivate();
+    b32 Redraw();
+    b32 SelectToolResource(ResourceSlotRow row);
+    b32 SelectToyResource(ResourceSlotRow row);
+    b32 SelectBrickResource(ResourceSlotRow row);
+    b32 SetGameTabContent(GameTabContent content, b32 forceReload);
+    b32 ClearButtonHighlights(StatusBarTab tab);
     i32 HitTestSideTabs(i32 screenX, i32 screenY);
-    i32 Save(CArchiver* s);
-    i32 Load(CArchiver* s);
+    b32 Save(CArchiver* ar);
+    b32 Load(CArchiver* ar);
 
-    i32 OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY);
+    b32 OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY);
 
-    i32 OnLButtonUp(u16 keyFlags, i32 x, i32 y);
-    i32 OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY);
+    b32 OnLButtonUp(u16 keyFlags, i32 screenX, i32 screenY);
+    b32 OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY);
     CStatusBarItem* HitTestItems(i32 screenX, i32 screenY);
     void RemoveAllItems(b32 deleteCollapsedSprite);
     void ClearActiveTabContent();
-    void AddTabItem(i32 tab, CStatusBarItem* item) {
-        m_tabLists[tab].AddTail(item);
+    void AddTabItem(StatusBarTab tab, CStatusBarItem* item) {
+        m_tabLists[IDX(tab)].AddTail(item);
     }
-    i32 HideSideTab(i32 unitIndex);
-    void FinishResourcePlacement(i32 consumed, i32 pickupValue);
-    void ResetResourceSlots();
-    i32 TryDiscardSelectedResourceAt(i32 screenX, i32 screenY, i32 pickupValue);
+    b32 HideSideTab(i32 unitIndex);
+    void FinishResourcePlacement(b32 consumed, i32 pickup);
+    void ResetResourceChipz();
+    b32 TryDiscardSelectedResourceAt(i32 screenX, i32 screenY, i32 pickup);
     void CloseLevelOverlay();
-    i32 SelectGruntOvenForPlacement(i32 idx);
-    i32 SelectUnitAndCenterCamera(i32 unitIndex, i32 trackUnit);
+    b32 SelectGruntOvenForPlacement(i32 idx);
+    b32 SelectUnitAndCenterCamera(i32 unitIndex, b32 trackUnit);
 
     const RECT* GetBarRect() const {
         return &m_barRect;
@@ -212,21 +231,21 @@ public:
     }
 
 private:
-    i32 SetPos(i32 state);
+    b32 SetPos(i32 state);
 
 public:
-    i32 Restore();
-    i32 SetSpritePos(i32 x, i32 y);
-    i32 HitTestCollapsedSprite(i32 screenX, i32 screenY);
-    i32 QueuePickupReward(i32 pickupValue, i32 score);
-    void ShredItem(i32 pickupValue);
+    b32 Restore();
+    b32 SetSpritePos(i32 x, i32 y);
+    b32 HitTestCollapsedSprite(i32 screenX, i32 screenY);
+    b32 QueuePickupReward(i32 pickup, i32 score);
+    void ShredItem(i32 pickup);
 
-    i32 GoLeft();
-    i32 Minimize();
+    b32 GoLeft();
+    b32 Minimize();
 
-    void CycleMultiplayerPlayer(i32 reverse);
+    void CycleMultiplayerPlayer(b32 reverse);
 
-    i32 GoRight();
+    b32 GoRight();
 
     StatusBarDock m_position;
     StatusBarDock m_restorePosition;
@@ -240,7 +259,7 @@ public:
     i32 m_collapsedSpriteX;
     i32 m_collapsedSpriteY;
 
-    CPtrList m_tabLists[8];
+    CPtrList m_tabLists[STATUSBAR_TAB_LIST_COUNT];
     StatusBarTab m_activeTab;
     GameTabContent m_gameTabContent;
     StatusSampleMode m_unitSampleModes[TM_UNITS_PER_PLAYER];
@@ -263,11 +282,11 @@ public:
     CSBI_MenuItem* m_confirmYesButton;
     CSBI_MenuItem* m_confirmNoButton;
 
-    CSBI_ImageSet* m_gruntOvenImages[5];
+    CSBI_ImageSet* m_gruntOvenImages[GRUNT_OVEN_COUNT];
     CStatusBarItem* m_gruntWellBackground;
     CSBI_WellGoo* m_gruntWellGoo;
 
-    GruntOvenSlot m_gruntOvenSlots[5];
+    GruntOvenSlot m_gruntOvenSlots[GRUNT_OVEN_COUNT];
 
     i32 m_gruntWellLevel;
     i32 m_gruntWellTargetLevel;
@@ -277,12 +296,12 @@ public:
     CTimer m_reserved2a0;
     CTimer m_reserved2b0;
 
-    StatusBarResourceSlot m_conveyorSlots[3];
-    CSBI_ImageSet* m_conveyorSprites[3];
+    StatusBarResourceSlot m_conveyorBelts[RESOURCE_CATEGORY_COUNT];
+    CSBI_ImageSet* m_conveyorBeltImages[RESOURCE_CATEGORY_COUNT];
 
     ResourceMachineAnimation m_rightMachine;
     ResourceMachineAnimation m_leftMachine;
-    CSBI_GruntMachine* m_machineDisplay;
+    CSBI_GruntMachine* m_gruntMachineImage;
     // @identity-TODO: both words are save-streamed without a status-bar consumer.
     i32 m_reserved34c;
     i32 m_reserved350;
@@ -294,23 +313,23 @@ public:
     CStatusBarItem* m_resourceMachineFramework;
     CStatusBarItem* m_resourceUpperBackground;
     CStatusBarItem* m_resourceWindowBackground;
-    StatusBarResourceSlot m_resourceSlots[3][4];
-    CSBI_ImageSet* m_resourceSlotSprites[3][4];
-    SbiBeltPhase m_resourceDeliveryPhase;
-    i32 m_deliveryPickupType;
-    CTimer m_resourceDeliveryClock;
-    CSBI_ImageSet* m_deliveryItemDisplay;
-    // @identity-TODO: unaccessed word required by m_grinderState's retail offset.
+    StatusBarResourceSlot m_resourceChips[RESOURCE_CATEGORY_COUNT][RESOURCE_ROW_COUNT];
+    CSBI_ImageSet* m_resourceChipImages[RESOURCE_CATEGORY_COUNT][RESOURCE_ROW_COUNT];
+    NextItemState m_nextItemState;
+    i32 m_nextItem;
+    CTimer m_nextItemClock;
+    CSBI_ImageSet* m_nextItemImage;
+    // @identity-TODO: unaccessed word required by m_fallingItemState's retail offset.
     char m_pad4e4[0x4e8 - 0x4e4];
-    SbiFallingItemState m_grinderState;
-    i32 m_grinderPickupType;
-    CTimer m_grinderClock;
-    CSBI_ImageSet* m_grinderItemDisplay;
-    RECT m_grinderItemRect;
-    RECT m_deliveryItemRect;
-    i32 m_deliveryTargetX;
-    b32 m_resourceDeliveryActive;
-    i32 m_pendingResourceDeliveries;
+    FallingItemState m_fallingItemState;
+    i32 m_fallingItem;
+    CTimer m_fallingItemClock;
+    CSBI_ImageSet* m_fallingItemImage;
+    RECT m_fallingItemRect;
+    RECT m_nextItemRect;
+    i32 m_nextItemTargetX;
+    b32 m_gruntMachineRunning;
+    i32 m_pendingItemCount;
 
     CPtrArray m_rewardQueue;
     // @identity-TODO: initialized to 1 and save-streamed; reward processing never reads it.
@@ -339,7 +358,10 @@ public:
     CSBI_ImageSet* m_destructButtonImage;
     b32 m_destructButtonLocked;
     b32 m_observerTabAvailable;
-    i32 m_randomRewardThresholds[38];
+    i32 m_categoryThresholds[RESOURCE_CATEGORY_COUNT];
+    i32 m_brickThresholds[4];
+    i32 m_toyThresholds[10];
+    i32 m_toolThresholds[21];
     i32 m_displayHeight;
     CDirectSoundBuffer* m_destructWarningSound;
 
@@ -372,22 +394,22 @@ inline CGruntzStatusBar::CGruntzStatusBar() {
     m_tabsBuilt = false;
     m_levelOverlayActive = false;
     m_quitConfirmationActive = false;
-    m_displayHeight = 0x1e0;
+    m_displayHeight = 480;
     m_multiplayerPlayerIndex = 0;
     memset(m_unitSampleModes, 0, sizeof(m_unitSampleModes));
     memset(m_unitSideTabs, 0, sizeof(m_unitSideTabs));
     memset(m_unitSampleArrows, 0, sizeof(m_unitSampleArrows));
     memset(m_gruntOvenImages, 0, sizeof(m_gruntOvenImages));
-    memset(m_conveyorSprites, 0, sizeof(m_conveyorSprites));
-    memset(m_resourceSlotSprites, 0, sizeof(m_resourceSlotSprites));
+    memset(m_conveyorBeltImages, 0, sizeof(m_conveyorBeltImages));
+    memset(m_resourceChipImages, 0, sizeof(m_resourceChipImages));
     memset(m_multiplayerHeadButtons, 0, sizeof(m_multiplayerHeadButtons));
     m_resourceMainBackground = NULL;
     m_resourceUpperBackground = NULL;
     m_resourceWindowBackground = NULL;
     m_resourceMachineFramework = NULL;
-    m_deliveryItemDisplay = NULL;
-    m_grinderItemDisplay = NULL;
-    m_machineDisplay = NULL;
+    m_nextItemImage = NULL;
+    m_fallingItemImage = NULL;
+    m_gruntMachineImage = NULL;
     m_destructButtonImage = NULL;
     m_gruntWellBackground = NULL;
     m_gruntWellGoo = NULL;
@@ -399,4 +421,4 @@ inline CGruntzStatusBar::CGruntzStatusBar() {
     m_destructButtonLocked = false;
 }
 
-#endif // GRUNTZ_SBI_RECTONLY_H
+#endif // GRUNTZ_CGRUNTZSTATUSBAR_H

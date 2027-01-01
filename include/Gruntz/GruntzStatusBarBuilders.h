@@ -16,7 +16,7 @@
     item = new type;                                                                               \
     if (item->Init(this, host, cmd, tab, rect, key, frame, flags) == false) {                      \
         delete item;                                                                               \
-        return 0;                                                                                  \
+        return false;                                                                              \
     }
 
 #endif // GRUNTZ_CGRUNTZSTATUSBAR_BUILDERS_H

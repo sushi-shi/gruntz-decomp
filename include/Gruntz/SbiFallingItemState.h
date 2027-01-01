@@ -3,10 +3,10 @@
 
 #include <Enums.h>
 
-GZ_ENUM_BEGIN(SbiFallingItemState)
+GZ_ENUM_BEGIN(FallingItemState)
     FALLING_ITEM_INACTIVE = 0,
     FALLING_ITEM_DESCENDING = 1,
     FALLING_ITEM_GRINDING = 2
-GZ_ENUM_END(SbiFallingItemState)
+GZ_ENUM_END(FallingItemState)
 
 #endif // GRUNTZ_GRUNTZ_SBIFALLINGITEMSTATE_H

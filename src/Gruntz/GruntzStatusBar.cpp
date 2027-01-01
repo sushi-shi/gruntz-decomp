@@ -21,7 +21,6 @@
 #include <Gruntz/CurPlayer.h>
 #include <Gruntz/FlyingWarpStone.h>
 #include <Gruntz/GameLevel.h>
-#include <Gruntz/GameMenuMgrBuilders.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
@@ -36,6 +35,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
+#include <Gruntz/PlayHudLayoutPx.h>
 #include <Gruntz/SBI_ImageSet.h>
 #include <Gruntz/SBI_ImageSetAni.h>
 #include <Gruntz/SBI_MenuItem.h>
@@ -68,6 +68,7 @@
 #include <Gruntz/Timer.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
+#include <Gruntz/WarlordHeadState.h>
 #include <Image/CImage.h>
 #include <Image/ImageSet.h>
 #include <Ints.h>
@@ -92,105 +93,75 @@ i32 g_curPlayer = 0;
 
 // @early-stop
 RVA(0x000fdc00, 0x5c2)
-i32 CGruntzStatusBar::Init(CWap* world) {
+b32 CGruntzStatusBar::Init(CWap* world) {
     m_world = world;
     m_restorePosition = STATUSBAR_DOCK_RIGHT;
     m_position = STATUSBAR_DOCK_RIGHT;
     SIZE
     screenSize = g_gameReg->m_modeSize;
-    SetRect(&m_barRect, screenSize.cx - 0xa0, 0, screenSize.cx, SCREEN_H_PX);
+    SetRect(&m_barRect, screenSize.cx - STATUSBAR_WIDTH_PX, 0, screenSize.cx, SCREEN_H_PX);
     m_redrawFrames = 0;
     m_collapsedSpriteX = screenSize.cx - 0x45;
     m_collapsedSpriteY = screenSize.cy - 0x30;
     m_gameTabContent = GAME_TAB_MENU;
     m_multiplayerPlayerIndex = g_curPlayer;
     Reset();
-    if (AddAllItems() == 0) {
-        return 0;
+    if (AddAllItems() == false) {
+        return false;
     }
-    m_selectedGruntOvenSlot = -1;
+    m_selectedGruntOvenSlot = GRUNT_OVEN_NONE;
     m_selectedResourceRow = RESOURCE_ROW_NONE;
-    m_resourceDeliveryActive = false;
-    m_pendingResourceDeliveries = 0;
+    m_gruntMachineRunning = false;
+    m_pendingItemCount = 0;
     m_levelOverlayActive = false;
     m_quitConfirmationActive = false;
-    m_randomRewardThresholds[0] = g_buteMgr.GetInt("Multiplayer", "ToolzPercent");
-    m_randomRewardThresholds[1] =
-        m_randomRewardThresholds[0] + g_buteMgr.GetInt("Multiplayer", "ToyzPercent");
-    m_randomRewardThresholds[2] =
-        m_randomRewardThresholds[1] + g_buteMgr.GetInt("Multiplayer", "BrickzPercent");
-    m_randomRewardThresholds[3] = g_buteMgr.GetInt("Multiplayer", "RedBrick");
-    m_randomRewardThresholds[4] =
-        m_randomRewardThresholds[3] + g_buteMgr.GetInt("Multiplayer", "BlueBrick");
-    m_randomRewardThresholds[5] =
-        m_randomRewardThresholds[4] + g_buteMgr.GetInt("Multiplayer", "GoldBrick");
-    m_randomRewardThresholds[6] =
-        m_randomRewardThresholds[5] + g_buteMgr.GetInt("Multiplayer", "BlackBrick");
-    m_randomRewardThresholds[7] = g_buteMgr.GetInt("Multiplayer", "BabyWalkerz");
-    m_randomRewardThresholds[8] =
-        m_randomRewardThresholds[7] + g_buteMgr.GetInt("Multiplayer", "BeachBallz");
-    m_randomRewardThresholds[9] =
-        m_randomRewardThresholds[8] + g_buteMgr.GetInt("Multiplayer", "BigWheelz");
-    m_randomRewardThresholds[10] =
-        m_randomRewardThresholds[9] + g_buteMgr.GetInt("Multiplayer", "GoKartz");
-    m_randomRewardThresholds[11] =
-        m_randomRewardThresholds[10] + g_buteMgr.GetInt("Multiplayer", "JackInTheBoxz");
-    m_randomRewardThresholds[12] =
-        m_randomRewardThresholds[11] + g_buteMgr.GetInt("Multiplayer", "JumpRopez");
-    m_randomRewardThresholds[13] =
-        m_randomRewardThresholds[12] + g_buteMgr.GetInt("Multiplayer", "PogoStickz");
-    m_randomRewardThresholds[14] =
-        m_randomRewardThresholds[13] + g_buteMgr.GetInt("Multiplayer", "Scrollz");
-    m_randomRewardThresholds[15] =
-        m_randomRewardThresholds[14] + g_buteMgr.GetInt("Multiplayer", "SqueakToyz");
-    m_randomRewardThresholds[16] =
-        m_randomRewardThresholds[15] + g_buteMgr.GetInt("Multiplayer", "Yoyoz");
-    m_randomRewardThresholds[17] = g_buteMgr.GetInt("Multiplayer", "Bombz");
-    m_randomRewardThresholds[18] =
-        m_randomRewardThresholds[17] + g_buteMgr.GetInt("Multiplayer", "Boomerangz");
-    m_randomRewardThresholds[19] =
-        m_randomRewardThresholds[18] + g_buteMgr.GetInt("Multiplayer", "Brickz");
-    m_randomRewardThresholds[20] =
-        m_randomRewardThresholds[19] + g_buteMgr.GetInt("Multiplayer", "Clubz");
-    m_randomRewardThresholds[21] =
-        m_randomRewardThresholds[20] + g_buteMgr.GetInt("Multiplayer", "Gauntletz");
-    m_randomRewardThresholds[22] =
-        m_randomRewardThresholds[21] + g_buteMgr.GetInt("Multiplayer", "Glovez");
-    m_randomRewardThresholds[23] =
-        m_randomRewardThresholds[22] + g_buteMgr.GetInt("Multiplayer", "Gooberz");
-    m_randomRewardThresholds[24] =
-        m_randomRewardThresholds[23] + g_buteMgr.GetInt("Multiplayer", "GravityBootz");
-    m_randomRewardThresholds[25] =
-        m_randomRewardThresholds[24] + g_buteMgr.GetInt("Multiplayer", "GunHatz");
-    m_randomRewardThresholds[26] =
-        m_randomRewardThresholds[25] + g_buteMgr.GetInt("Multiplayer", "NerfGunz");
-    m_randomRewardThresholds[27] =
-        m_randomRewardThresholds[26] + g_buteMgr.GetInt("Multiplayer", "Rockz");
-    m_randomRewardThresholds[28] =
-        m_randomRewardThresholds[27] + g_buteMgr.GetInt("Multiplayer", "Shieldz");
-    m_randomRewardThresholds[29] =
-        m_randomRewardThresholds[28] + g_buteMgr.GetInt("Multiplayer", "Shovelz");
-    m_randomRewardThresholds[30] =
-        m_randomRewardThresholds[29] + g_buteMgr.GetInt("Multiplayer", "Springz");
-    m_randomRewardThresholds[31] =
-        m_randomRewardThresholds[30] + g_buteMgr.GetInt("Multiplayer", "Spyz");
-    m_randomRewardThresholds[32] =
-        m_randomRewardThresholds[31] + g_buteMgr.GetInt("Multiplayer", "Swordz");
-    m_randomRewardThresholds[33] =
-        m_randomRewardThresholds[32] + g_buteMgr.GetInt("Multiplayer", "TimeBombz");
-    m_randomRewardThresholds[34] =
-        m_randomRewardThresholds[33] + g_buteMgr.GetInt("Multiplayer", "Toobz");
-    m_randomRewardThresholds[35] =
-        m_randomRewardThresholds[34] + g_buteMgr.GetInt("Multiplayer", "Wandz");
-    m_randomRewardThresholds[36] =
-        m_randomRewardThresholds[35] + g_buteMgr.GetInt("Multiplayer", "Welderz");
-    m_randomRewardThresholds[37] =
-        m_randomRewardThresholds[36] + g_buteMgr.GetInt("Multiplayer", "Wingz");
+    m_categoryThresholds[0] = g_buteMgr.GetInt("Multiplayer", "ToolzPercent");
+    m_categoryThresholds[1] =
+        m_categoryThresholds[0] + g_buteMgr.GetInt("Multiplayer", "ToyzPercent");
+    m_categoryThresholds[2] =
+        m_categoryThresholds[1] + g_buteMgr.GetInt("Multiplayer", "BrickzPercent");
+    m_brickThresholds[0] = g_buteMgr.GetInt("Multiplayer", "RedBrick");
+    m_brickThresholds[1] = m_brickThresholds[0] + g_buteMgr.GetInt("Multiplayer", "BlueBrick");
+    m_brickThresholds[2] = m_brickThresholds[1] + g_buteMgr.GetInt("Multiplayer", "GoldBrick");
+    m_brickThresholds[3] = m_brickThresholds[2] + g_buteMgr.GetInt("Multiplayer", "BlackBrick");
+    m_toyThresholds[0] = g_buteMgr.GetInt("Multiplayer", "BabyWalkerz");
+    m_toyThresholds[1] = m_toyThresholds[0] + g_buteMgr.GetInt("Multiplayer", "BeachBallz");
+    m_toyThresholds[2] = m_toyThresholds[1] + g_buteMgr.GetInt("Multiplayer", "BigWheelz");
+    m_toyThresholds[3] = m_toyThresholds[2] + g_buteMgr.GetInt("Multiplayer", "GoKartz");
+    m_toyThresholds[4] = m_toyThresholds[3] + g_buteMgr.GetInt("Multiplayer", "JackInTheBoxz");
+    m_toyThresholds[5] = m_toyThresholds[4] + g_buteMgr.GetInt("Multiplayer", "JumpRopez");
+    m_toyThresholds[6] = m_toyThresholds[5] + g_buteMgr.GetInt("Multiplayer", "PogoStickz");
+    m_toyThresholds[7] = m_toyThresholds[6] + g_buteMgr.GetInt("Multiplayer", "Scrollz");
+    m_toyThresholds[8] = m_toyThresholds[7] + g_buteMgr.GetInt("Multiplayer", "SqueakToyz");
+    m_toyThresholds[9] = m_toyThresholds[8] + g_buteMgr.GetInt("Multiplayer", "Yoyoz");
+    m_toolThresholds[0] = g_buteMgr.GetInt("Multiplayer", "Bombz");
+    m_toolThresholds[1] = m_toolThresholds[0] + g_buteMgr.GetInt("Multiplayer", "Boomerangz");
+    m_toolThresholds[2] = m_toolThresholds[1] + g_buteMgr.GetInt("Multiplayer", "Brickz");
+    m_toolThresholds[3] = m_toolThresholds[2] + g_buteMgr.GetInt("Multiplayer", "Clubz");
+    m_toolThresholds[4] = m_toolThresholds[3] + g_buteMgr.GetInt("Multiplayer", "Gauntletz");
+    m_toolThresholds[5] = m_toolThresholds[4] + g_buteMgr.GetInt("Multiplayer", "Glovez");
+    m_toolThresholds[6] = m_toolThresholds[5] + g_buteMgr.GetInt("Multiplayer", "Gooberz");
+    m_toolThresholds[7] = m_toolThresholds[6] + g_buteMgr.GetInt("Multiplayer", "GravityBootz");
+    m_toolThresholds[8] = m_toolThresholds[7] + g_buteMgr.GetInt("Multiplayer", "GunHatz");
+    m_toolThresholds[9] = m_toolThresholds[8] + g_buteMgr.GetInt("Multiplayer", "NerfGunz");
+    m_toolThresholds[10] = m_toolThresholds[9] + g_buteMgr.GetInt("Multiplayer", "Rockz");
+    m_toolThresholds[11] = m_toolThresholds[10] + g_buteMgr.GetInt("Multiplayer", "Shieldz");
+    m_toolThresholds[12] = m_toolThresholds[11] + g_buteMgr.GetInt("Multiplayer", "Shovelz");
+    m_toolThresholds[13] = m_toolThresholds[12] + g_buteMgr.GetInt("Multiplayer", "Springz");
+    m_toolThresholds[14] = m_toolThresholds[13] + g_buteMgr.GetInt("Multiplayer", "Spyz");
+    m_toolThresholds[15] = m_toolThresholds[14] + g_buteMgr.GetInt("Multiplayer", "Swordz");
+    m_toolThresholds[16] = m_toolThresholds[15] + g_buteMgr.GetInt("Multiplayer", "TimeBombz");
+    m_toolThresholds[17] = m_toolThresholds[16] + g_buteMgr.GetInt("Multiplayer", "Toobz");
+    m_toolThresholds[18] = m_toolThresholds[17] + g_buteMgr.GetInt("Multiplayer", "Wandz");
+    m_toolThresholds[19] = m_toolThresholds[18] + g_buteMgr.GetInt("Multiplayer", "Welderz");
+    m_toolThresholds[20] = m_toolThresholds[19] + g_buteMgr.GetInt("Multiplayer", "Wingz");
     SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
-    if ((static_cast<CRegMgr*>(g_gameReg->m_settings))->Get("StatusBar Position", 0) == 1) {
+    if ((static_cast<CRegMgr*>(g_gameReg->m_settings))
+            ->Get("StatusBar Position", IDX(STATUSBAR_DOCK_RIGHT))
+        == IDX(STATUSBAR_DOCK_LEFT)) {
         GoLeft();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000fe350, 0x6d)
@@ -201,16 +172,16 @@ void CGruntzStatusBar::Term() {
 }
 
 RVA(0x000fe3e0, 0x55)
-i32 CGruntzStatusBar::SetPos(i32 state) {
+b32 CGruntzStatusBar::SetPos(i32 state) {
     if (m_layoutLocked != false) {
-        return 1;
+        return true;
     }
     if (m_position == state) {
-        return 1;
+        return true;
     }
     if (state == STATUSBAR_HIDDEN) {
-        if (AddStatusBarSprite() == 0) {
-            return 0;
+        if (AddStatusBarSprite() == false) {
+            return false;
         }
         m_restorePosition = m_position;
     } else {
@@ -220,65 +191,66 @@ i32 CGruntzStatusBar::SetPos(i32 state) {
     m_position = static_cast<StatusBarDock>(state);
     (static_cast<CPlay*>(g_gameReg->GetCurrentState()))
         ->OnStatusBarDockChanged(static_cast<StatusBarDock>(state), oldPosition);
-    return 1;
+    return true;
 }
 
 RVA(0x000fe460, 0x83)
-i32 CGruntzStatusBar::GoLeft() {
+b32 CGruntzStatusBar::GoLeft() {
     if (m_layoutLocked == false && m_position != STATUSBAR_DOCK_LEFT) {
         RemoveAllItems(true);
-        SetRect(&m_barRect, 0, 0, 0xa0, SCREEN_H_PX);
+        SetRect(&m_barRect, 0, 0, STATUSBAR_WIDTH_PX, SCREEN_H_PX);
         SetPos(STATUSBAR_DOCK_LEFT);
         (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ResetViewport();
-        if (AddAllItems() == 0) {
-            g_gameReg->ReportError(s_activateErrId, 0x448);
-            return 0;
+        if (AddAllItems() == false) {
+            g_gameReg->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 0x448);
+            return false;
         }
         SetMenuItemState(static_cast<SbiCommandId>(IDX(m_activeTab)), MENUITEM_SELECTED);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000fe520, 0xa9)
-i32 CGruntzStatusBar::GoRight() {
+b32 CGruntzStatusBar::GoRight() {
     if (m_layoutLocked != false) {
-        return 1;
+        return true;
     }
     if (m_position == STATUSBAR_DOCK_RIGHT) {
-        return 1;
+        return true;
     }
     RemoveAllItems(true);
 
-    tagSIZE screenSize = g_gameReg->m_modeSize;
-    SetRect(&m_barRect, screenSize.cx - 0xa0, 0, screenSize.cx, SCREEN_H_PX);
+    SIZE
+    screenSize = g_gameReg->m_modeSize;
+    SetRect(&m_barRect, screenSize.cx - STATUSBAR_WIDTH_PX, 0, screenSize.cx, SCREEN_H_PX);
     SetPos(STATUSBAR_DOCK_RIGHT);
     (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ResetViewport();
-    if (AddAllItems() == 0) {
-        g_gameReg->ReportError(s_activateErrId, 0x449);
-        return 0;
+    if (AddAllItems() == false) {
+        g_gameReg->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 0x449);
+        return false;
     }
     SetMenuItemState(static_cast<SbiCommandId>(IDX(m_activeTab)), MENUITEM_SELECTED);
-    return 1;
+    return true;
 }
 
 RVA(0x000fe600, 0x49)
-i32 CGruntzStatusBar::Minimize() {
+b32 CGruntzStatusBar::Minimize() {
     if (m_layoutLocked == false && m_position != STATUSBAR_HIDDEN) {
         RemoveAllItems(true);
         SetRect(&m_barRect, -1, -1, -1, -1);
         SetPos(STATUSBAR_HIDDEN);
         (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ResetViewport();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000fe670, 0x2b)
-i32 CGruntzStatusBar::Restore() {
+b32 CGruntzStatusBar::Restore() {
     if (m_layoutLocked != false) {
-        return 1;
+        return true;
     }
     if (m_position != STATUSBAR_HIDDEN) {
-        return 1;
+        return true;
     }
     if (m_restorePosition == STATUSBAR_DOCK_LEFT) {
         return GoLeft();
@@ -288,7 +260,7 @@ i32 CGruntzStatusBar::Restore() {
 
 // @early-stop
 RVA(0x000fe6b0, 0x145)
-i32 CGruntzStatusBar::Draw() {
+b32 CGruntzStatusBar::Draw() {
     if (m_position != STATUSBAR_HIDDEN) {
         if (m_redrawFrames > 0) {
             m_redrawFrames--;
@@ -318,19 +290,20 @@ i32 CGruntzStatusBar::Draw() {
             }
         }
 
-        POSITION n = m_tabLists[0].GetHeadPosition();
-        while (n) {
-            CStatusBarItem* cur = static_cast<CStatusBarItem*>(m_tabLists[0].GetNext(n));
-            if (cur) {
-                cur->Draw();
+        POSITION pos = m_tabLists[IDX(TAB_CONTROLS)].GetHeadPosition();
+        while (pos) {
+            CStatusBarItem* item =
+                static_cast<CStatusBarItem*>(m_tabLists[IDX(TAB_CONTROLS)].GetNext(pos));
+            if (item) {
+                item->Draw();
             }
         }
         CPtrList& tab = m_tabLists[IDX(m_activeTab)];
-        POSITION m = tab.GetHeadPosition();
-        while (m) {
-            CStatusBarItem* cur = static_cast<CStatusBarItem*>(tab.GetNext(m));
-            if (cur) {
-                cur->Draw();
+        pos = tab.GetHeadPosition();
+        while (pos) {
+            CStatusBarItem* item = static_cast<CStatusBarItem*>(tab.GetNext(pos));
+            if (item) {
+                item->Draw();
             }
         }
         if (m_warpStoneFly) {
@@ -338,31 +311,32 @@ i32 CGruntzStatusBar::Draw() {
         }
     }
 
-    POSITION k = m_tabLists[6].GetHeadPosition();
-    while (k) {
-        CStatusBarItem* p = static_cast<CStatusBarItem*>(m_tabLists[6].GetNext(k));
-        if (p) {
-            p->RequestRedraw();
-            p->Draw();
+    POSITION pos = m_tabLists[IDX(TAB_DIALOG)].GetHeadPosition();
+    while (pos) {
+        CStatusBarItem* item =
+            static_cast<CStatusBarItem*>(m_tabLists[IDX(TAB_DIALOG)].GetNext(pos));
+        if (item) {
+            item->RequestRedraw();
+            item->Draw();
         }
     }
-    return 1;
+    return true;
 }
 
 // @early-stop
 RVA(0x000fe860, 0x2d)
-i32 CGruntzStatusBar::SetSpritePos(i32 x, i32 y) {
+b32 CGruntzStatusBar::SetSpritePos(i32 x, i32 y) {
     if (m_collapsedSprite == NULL) {
-        return 0;
+        return false;
     }
     SET_SCREEN_POS(m_collapsedSprite, x, y);
     m_collapsedSpriteX = x;
     m_collapsedSpriteY = y;
-    return 1;
+    return true;
 }
 
 RVA(0x000fe8a0, 0x4e)
-i32 CGruntzStatusBar::HitTestCollapsedSprite(i32 screenX, i32 screenY) {
+b32 CGruntzStatusBar::HitTestCollapsedSprite(i32 screenX, i32 screenY) {
     CSprite* collapsedSprite = m_collapsedSprite;
     CImage* frame = collapsedSprite->GetFrameImage();
     i32 imageLeft = collapsedSprite->m_screenX - frame->GetAnchorX();
@@ -371,18 +345,18 @@ i32 CGruntzStatusBar::HitTestCollapsedSprite(i32 screenX, i32 screenY) {
     i32 imageBottom = frame->GetHeight() + imageTop;
     if (screenX >= imageRight || screenX < imageLeft || screenY >= imageBottom
         || screenY < imageTop) {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000fe910, 0xc30)
-i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
+b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
     CStatusBarItem* item = HitTestItems(screenX, screenY);
     if (item == NULL) {
-        return 1;
+        return true;
     }
-    item->OnLButtonDown(mouseFlags, screenX, screenY);
+    item->OnLButtonDown(keyFlags, screenX, screenY);
     SbiCommandId command = item->GetCommandId();
     switch (item->GetTab()) {
         case TAB_CONTROLS:
@@ -400,21 +374,21 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                 case SBICMD_TAB_GAME:
                     HiCueFind();
                     SetMenuItemState(command, MENUITEM_SELECTED);
-                    return 1;
+                    return true;
                 case SBICMD_DOCK_LEFT:
                     HiCueFind();
                     GoLeft();
-                    return 1;
+                    return true;
                 case SBICMD_DOCK_RIGHT:
                     HiCueFind();
                     GoRight();
-                    return 1;
+                    return true;
                 case SBICMD_HIDE:
                     HiCueFind();
                     Minimize();
-                    return 1;
+                    return true;
                 default:
-                    return 0;
+                    return false;
             }
 
         case TAB_GAME:
@@ -424,35 +398,35 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
             switch (command) {
                 case SBICMD_PAUSE:
                     HiCueFind();
-                    PostGameWindowCommand(0x8007);
-                    return 1;
+                    PostGameWindowCommand(CMD_PAUSE_TOGGLE);
+                    return true;
                 case SBICMD_LOAD_GAME:
                     HiCueFind();
-                    PostGameWindowCommand(0x80ce);
-                    return 1;
+                    PostGameWindowCommand(CMD_LOAD_GAME_DIALOG);
+                    return true;
                 case SBICMD_SAVE_GAME:
                     HiCueFind();
-                    PostGameWindowCommand(0x80cf);
-                    return 1;
+                    PostGameWindowCommand(CMD_QUICK_SAVE_PROMPT);
+                    return true;
                 case SBICMD_BOOTY_STATE:
                     HiCueFind();
-                    PostGameWindowCommand(0x8035);
-                    return 1;
+                    PostGameWindowCommand(CMD_SHOW_BOOTY_STATE);
+                    return true;
                 case SBICMD_SETTINGS:
                     HiCueLookup();
-                    PostGameWindowCommand(0x80e2);
-                    return 1;
+                    PostGameWindowCommand(CMD_CONFIG_SETTINGS);
+                    return true;
                 case SBICMD_QUIT:
                     HiCueLookup();
                     if (g_gameReg->GetFrameGate() != false) {
                         g_gameReg->FinishLevel(g_gameReg->ToggleFrameGate(), true);
                     }
                     (static_cast<CPlay*>(g_gameReg->m_curState))->OpenLevelOverlay(true);
-                    return 1;
+                    return true;
                 case SBICMD_GAME_TAB:
                     HiCueLookup();
                     SetGameTabContent(GAME_TAB_MENU, false);
-                    return 1;
+                    return true;
                 case SBICMD_DESTRUCT:
                     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
                         break;
@@ -470,21 +444,21 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                             m_destructWarningState = DESTRUCT_WARNING_FORWARD;
                             m_destructButtonFrame = DESTRUCT_FRAME_WARNING_FIRST;
                             m_destructWarningClock.Start(
-                                g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 0x32)
+                                g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
                             );
-                            playState->SetDefeatCountdown(true, 0xbb7);
+                            playState->SetDefeatCountdown(true, 2999);
                         } else {
                             m_destructWarningState = DESTRUCT_WARNING_INACTIVE;
                             m_destructButtonFrame = DESTRUCT_FRAME_IDLE;
                             if (m_destructButtonImage) {
-                                m_destructButtonImage->SetFrameIndex(1);
+                                m_destructButtonImage->SetFrameIndex(IDX(DESTRUCT_FRAME_IDLE));
                             }
-                            playState->SetDefeatCountdown(false, 0xbb7);
+                            playState->SetDefeatCountdown(false, 2999);
                         }
                     }
-                    return 1;
+                    return true;
                 default:
-                    return 0;
+                    return false;
             }
             break;
 
@@ -512,8 +486,11 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                 case SBICMD_CURSOR_TARGET_FIRST + 0xd:
                 case SBICMD_CURSOR_TARGET_FIRST + 0xe:
                     HiCueLookup();
-                    SelectUnitAndCenterCamera(IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST), 0);
-                    return 1;
+                    SelectUnitAndCenterCamera(
+                        IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST),
+                        false
+                    );
+                    return true;
                 case SBICMD_STAT_TOGGLE_FIRST + 0x0:
                 case SBICMD_STAT_TOGGLE_FIRST + 0x1:
                 case SBICMD_STAT_TOGGLE_FIRST + 0x2:
@@ -531,9 +508,9 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                 case SBICMD_STAT_TOGGLE_FIRST + 0xe:
                     HiCueLookup();
                     ToggleSideTab(IDX(command) - IDX(SBICMD_STAT_TOGGLE_FIRST));
-                    return 1;
+                    return true;
                 default:
-                    return 0;
+                    return false;
             }
 
         case TAB_MULTIPLAYER:
@@ -544,14 +521,14 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                 break;
             }
             if (command < SBICMD_MULTIPLAYER_HEAD_FIRST || command > SBICMD_MULTIPLAYER_HEAD_LAST) {
-                return 0;
+                return false;
             }
             HiCueLookup();
             m_multiplayerPlayerIndex = IDX(command) - IDX(SBICMD_MULTIPLAYER_HEAD_FIRST);
             RemoveAllItems(false);
             TryActivate();
             Redraw();
-            return 1;
+            return true;
 
         case TAB_GRUNTZ:
             if (m_gameplayControlsDisabled != false) {
@@ -561,10 +538,10 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                 break;
             }
             if (command < SBICMD_GRUNT_SLOT_FIRST || command > SBICMD_GRUNT_SLOT_LAST) {
-                return 0;
+                return false;
             }
             SelectGruntOvenForPlacement(IDX(command) - IDX(SBICMD_GRUNT_SLOT_FIRST));
-            return 1;
+            return true;
 
         case TAB_RESOURCE:
             if (m_gameplayControlsDisabled != false) {
@@ -581,7 +558,7 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                     SelectToolResource(
                         static_cast<ResourceSlotRow>(IDX(command) - IDX(SBICMD_TOOL_RESOURCE_FIRST))
                     );
-                    return 1;
+                    return true;
                 case SBICMD_TOY_RESOURCE_TOP:
                 case SBICMD_TOY_RESOURCE_UPPER_MIDDLE:
                 case SBICMD_TOY_RESOURCE_LOWER_MIDDLE:
@@ -589,7 +566,7 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                     SelectToyResource(
                         static_cast<ResourceSlotRow>(IDX(command) - IDX(SBICMD_TOY_RESOURCE_FIRST))
                     );
-                    return 1;
+                    return true;
                 case SBICMD_BRICK_RESOURCE_TOP:
                 case SBICMD_BRICK_RESOURCE_UPPER_MIDDLE:
                 case SBICMD_BRICK_RESOURCE_LOWER_MIDDLE:
@@ -599,7 +576,7 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                             IDX(command) - IDX(SBICMD_BRICK_RESOURCE_FIRST)
                         )
                     );
-                    return 1;
+                    return true;
             }
             break;
 
@@ -611,7 +588,7 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                         g_gameReg->FinalizeLevelAndShowResults();
                     } else if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
                         HiCueLookup();
-                        PostGameWindowCommand(0x806b);
+                        PostGameWindowCommand(CMD_RELOAD_LEVEL);
                     } else {
                         HiCueLookup();
                         (static_cast<CPlay*>(g_gameReg->m_curState))->CloseLevelOverlay(0);
@@ -623,7 +600,7 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                             g_gameReg->UpdateStats();
                         }
                         HiCueLookup();
-                        PostGameWindowCommand(0x8023);
+                        PostGameWindowCommand(CMD_MAIN_MENU);
                     } else {
                         HiCueTimed();
                         g_gameReg->FinalizeLevelAndShowResults();
@@ -635,7 +612,7 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                             g_gameReg->UpdateStats();
                         }
                         HiCueTimed();
-                        PostGameWindowCommand(0x8023);
+                        PostGameWindowCommand(CMD_MAIN_MENU);
                     } else {
                         HiCueTimed();
                         g_gameReg->FinalizeLevelAndShowResults();
@@ -646,21 +623,21 @@ i32 CGruntzStatusBar::OnLButtonDown(u16 mouseFlags, i32 screenX, i32 screenY) {
                     (static_cast<CPlay*>(g_gameReg->m_curState))->CloseLevelOverlay(0);
                     break;
                 default:
-                    return 0;
+                    return false;
             }
             break;
 
         default:
-            return 0;
+            return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000ff850, 0x121)
-i32 CGruntzStatusBar::OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY) {
+b32 CGruntzStatusBar::OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY) {
     CStatusBarItem* item = HitTestItems(screenX, screenY);
     if (item == NULL) {
-        return 1;
+        return true;
     }
     item->OnLButtonDblClick(keyFlags, screenX, screenY);
     SbiCommandId command = item->GetCommandId();
@@ -670,8 +647,8 @@ i32 CGruntzStatusBar::OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY) 
                 && g_gameReg->GetTriggerMgr()->IsPlayerControlEnabled() != false
                 && command >= SBICMD_CURSOR_TARGET_FIRST && command <= SBICMD_CURSOR_TARGET_LAST) {
                 HiCueTimed();
-                SelectUnitAndCenterCamera(IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST), 1);
-                return 1;
+                SelectUnitAndCenterCamera(IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST), true);
+                return true;
             }
             break;
     }
@@ -680,21 +657,21 @@ i32 CGruntzStatusBar::OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY) 
 }
 
 RVA(0x000ff9d0, 0x8)
-i32 CGruntzStatusBar::OnLButtonUp(u16, i32, i32) {
-    return 1;
+b32 CGruntzStatusBar::OnLButtonUp(u16, i32, i32) {
+    return true;
 }
 
 RVA(0x000ff9f0, 0xe4)
-i32 CGruntzStatusBar::OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY) {
+b32 CGruntzStatusBar::OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY) {
     CStatusBarItem* item = HitTestItems(screenX, screenY);
     if (item == NULL) {
         ClearButtonHighlights(TAB_ALL);
-        return 1;
+        return true;
     }
     item->OnMouseMove(keyFlags, screenX, screenY);
     if (item->GetKind() != SBI_KIND_MENU_ITEM) {
         ClearButtonHighlights(TAB_ALL);
-        return 1;
+        return true;
     }
     SbiCommandId command = item->GetCommandId();
     if (m_gameplayControlsDisabled == false) {
@@ -714,24 +691,24 @@ i32 CGruntzStatusBar::OnMouseMove(u16 keyFlags, i32 screenX, i32 screenY) {
     if (m_levelOverlayActive) {
         if (item->GetTab() == TAB_DIALOG) {
             SetMenuItemState(command, MENUITEM_HIGHLIGHT);
-            return 1;
+            return true;
         }
         ClearButtonHighlights(TAB_GAME);
     }
-    return 1;
+    return true;
 }
 
 // @early-stop
 RVA(0x000ffb20, 0x13a)
-i32 CGruntzStatusBar::Update(unsigned long deltaMs) {
+b32 CGruntzStatusBar::Update(unsigned long deltaMs) {
     if (g_gameReg->IsSoundEnabled() != false) {
         if (m_destructWarningState != DESTRUCT_WARNING_INACTIVE
             && m_destructButtonLocked == false) {
             if (m_destructWarningSound == NULL) {
-                CSoundMgr* registry = g_gameReg->World()->SoundRegistry();
-                CSound* found = registry->FindCue("GAME_DESTRUCT");
-                if (found) {
-                    SoundSample* sample = found->GetSound();
+                CSoundMgr* soundMgr = g_gameReg->World()->SoundRegistry();
+                CSound* cue = soundMgr->FindCue("GAME_DESTRUCT");
+                if (cue) {
+                    SoundSample* sample = cue->GetSound();
                     if (sample) {
                         m_destructWarningSound = sample->AcquireInstance();
                         if (m_destructWarningSound) {
@@ -750,40 +727,43 @@ i32 CGruntzStatusBar::Update(unsigned long deltaMs) {
     }
     UpdateStatusSystems();
 
-    POSITION n = m_tabLists[0].GetHeadPosition();
-    while (n) {
-        CStatusBarItem* cur = static_cast<CStatusBarItem*>(m_tabLists[0].GetNext(n));
-        if (cur) {
-            cur->Update(deltaMs);
+    POSITION pos = m_tabLists[IDX(TAB_CONTROLS)].GetHeadPosition();
+    while (pos) {
+        CStatusBarItem* item =
+            static_cast<CStatusBarItem*>(m_tabLists[IDX(TAB_CONTROLS)].GetNext(pos));
+        if (item) {
+            item->Update(deltaMs);
         }
     }
     CPtrList& tab = m_tabLists[IDX(m_activeTab)];
-    POSITION m = tab.GetHeadPosition();
-    while (m) {
-        CStatusBarItem* cur = static_cast<CStatusBarItem*>(tab.GetNext(m));
-        if (cur) {
-            cur->Update(deltaMs);
+    pos = tab.GetHeadPosition();
+    while (pos) {
+        CStatusBarItem* item = static_cast<CStatusBarItem*>(tab.GetNext(pos));
+        if (item) {
+            item->Update(deltaMs);
         }
     }
-    POSITION k = m_tabLists[6].GetHeadPosition();
-    while (k) {
-        CStatusBarItem* cur = static_cast<CStatusBarItem*>(m_tabLists[6].GetNext(k));
-        if (cur) {
-            cur->Update(deltaMs);
+    pos = m_tabLists[IDX(TAB_DIALOG)].GetHeadPosition();
+    while (pos) {
+        CStatusBarItem* item =
+            static_cast<CStatusBarItem*>(m_tabLists[IDX(TAB_DIALOG)].GetNext(pos));
+        if (item) {
+            item->Update(deltaMs);
         }
     }
     if (m_warpStoneFly) {
         m_warpStoneFly->Update(deltaMs);
         Redraw();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000ffcb0, 0xe2)
 CStatusBarItem* CGruntzStatusBar::HitTestItems(i32 screenX, i32 screenY) {
-    POSITION itemPosition = m_tabLists[0].GetHeadPosition();
+    POSITION itemPosition = m_tabLists[IDX(TAB_CONTROLS)].GetHeadPosition();
     while (itemPosition) {
-        CStatusBarItem* item = static_cast<CStatusBarItem*>(m_tabLists[0].GetNext(itemPosition));
+        CStatusBarItem* item =
+            static_cast<CStatusBarItem*>(m_tabLists[IDX(TAB_CONTROLS)].GetNext(itemPosition));
         if (item) {
             b32 hit = item->IsEnabled();
             if (hit) {
@@ -808,9 +788,10 @@ CStatusBarItem* CGruntzStatusBar::HitTestItems(i32 screenX, i32 screenY) {
             }
         }
     }
-    itemPosition = m_tabLists[6].GetHeadPosition();
+    itemPosition = m_tabLists[IDX(TAB_DIALOG)].GetHeadPosition();
     while (itemPosition) {
-        CStatusBarItem* item = static_cast<CStatusBarItem*>(m_tabLists[6].GetNext(itemPosition));
+        CStatusBarItem* item =
+            static_cast<CStatusBarItem*>(m_tabLists[IDX(TAB_DIALOG)].GetNext(itemPosition));
         if (item) {
             b32 hit = item->IsEnabled();
             if (hit) {
@@ -825,12 +806,12 @@ CStatusBarItem* CGruntzStatusBar::HitTestItems(i32 screenX, i32 screenY) {
 }
 
 RVA(0x000ffde0, 0x5b1)
-i32 CGruntzStatusBar::AddAllItems() {
+b32 CGruntzStatusBar::AddAllItems() {
     if (m_tabsBuilt != false) {
-        return 1;
+        return true;
     }
     if (m_world == NULL) {
-        return 0;
+        return false;
     }
     i32 barLeft = m_barRect.left;
     i32 barTop = m_barRect.top;
@@ -844,12 +825,12 @@ i32 CGruntzStatusBar::AddAllItems() {
             TAB_CONTROLS,
             CRect(barLeft + 0x7c, barTop + 0xad, barLeft + 0x88, barTop + 0xb9),
             NULL,
-            -1
+            SBI_DEFAULT
         )) {
         delete dockLeftButton;
-        return 0;
+        return false;
     }
-    AddTabItem(0, dockLeftButton);
+    AddTabItem(TAB_CONTROLS, dockLeftButton);
 
     CSBI_RectOnly* dockRightButton = new CSBI_RectOnly;
     if (!dockRightButton->Init(
@@ -859,12 +840,12 @@ i32 CGruntzStatusBar::AddAllItems() {
             TAB_CONTROLS,
             CRect(barLeft + 0x8a, barTop + 0xad, barLeft + 0x96, barTop + 0xb9),
             NULL,
-            -1
+            SBI_DEFAULT
         )) {
         delete dockRightButton;
-        return 0;
+        return false;
     }
-    AddTabItem(0, dockRightButton);
+    AddTabItem(TAB_CONTROLS, dockRightButton);
 
     CSBI_RectOnly* hideButton = new CSBI_RectOnly;
     if (!hideButton->Init(
@@ -874,12 +855,12 @@ i32 CGruntzStatusBar::AddAllItems() {
             TAB_CONTROLS,
             CRect(barLeft + 0x83, barTop + 0xbb, barLeft + 0x8f, barTop + 0xc7),
             NULL,
-            -1
+            SBI_DEFAULT
         )) {
         delete hideButton;
-        return 0;
+        return false;
     }
-    AddTabItem(0, hideButton);
+    AddTabItem(TAB_CONTROLS, hideButton);
 
     CSBI_MenuItem* statzTabButton;
     NEW_STATUS_BAR_ITEM(
@@ -890,10 +871,10 @@ i32 CGruntzStatusBar::AddAllItems() {
         TAB_CONTROLS,
         CRect(barLeft + 0x42, barTop + 0x82, barLeft + 0x62, barTop + 0xad),
         "GAME_STATUSBAR_TABZ_STATZTAB",
-        -1,
+        SBI_DEFAULT,
         0
     );
-    AddTabItem(0, statzTabButton);
+    AddTabItem(TAB_CONTROLS, statzTabButton);
     m_statzTabButton = statzTabButton;
 
     CSBI_MenuItem* gruntzTabButton;
@@ -905,10 +886,10 @@ i32 CGruntzStatusBar::AddAllItems() {
         TAB_CONTROLS,
         CRect(barLeft + 0x04, barTop + 0x82, barLeft + 0x24, barTop + 0xad),
         "GAME_STATUSBAR_TABZ_GRUNTZTAB",
-        -1,
+        SBI_DEFAULT,
         0
     );
-    AddTabItem(0, gruntzTabButton);
+    AddTabItem(TAB_CONTROLS, gruntzTabButton);
     m_gruntzTabButton = gruntzTabButton;
 
     CSBI_MenuItem* resourceTabButton;
@@ -920,10 +901,10 @@ i32 CGruntzStatusBar::AddAllItems() {
         TAB_CONTROLS,
         CRect(barLeft + 0x24, barTop + 0x82, barLeft + 0x44, barTop + 0xad),
         "GAME_STATUSBAR_TABZ_RESOURCETAB",
-        -1,
+        SBI_DEFAULT,
         0
     );
-    AddTabItem(0, resourceTabButton);
+    AddTabItem(TAB_CONTROLS, resourceTabButton);
     m_resourceTabButton = resourceTabButton;
 
     CSBI_MenuItem* multiplayerTabButton;
@@ -935,10 +916,10 @@ i32 CGruntzStatusBar::AddAllItems() {
         TAB_CONTROLS,
         CRect(barLeft + 0x60, barTop + 0x82, barLeft + 0x80, barTop + 0xad),
         "GAME_STATUSBAR_TABZ_MULTIPLAYERTAB",
-        -1,
+        SBI_DEFAULT,
         0
     );
-    AddTabItem(0, multiplayerTabButton);
+    AddTabItem(TAB_CONTROLS, multiplayerTabButton);
     m_multiTabButton = multiplayerTabButton;
     if (g_gameReg->m_gameMode == GAMEMODE_QUESTZ) {
         multiplayerTabButton->m_state = MENUITEM_DISABLED;
@@ -946,7 +927,7 @@ i32 CGruntzStatusBar::AddAllItems() {
         if (stateFrames != NULL) {
             multiplayerTabButton->SetFrame(stateFrames->GetAt(IDX(MENUITEM_DISABLED)));
         }
-        multiplayerTabButton->SetEnabled(0);
+        multiplayerTabButton->SetEnabled(false);
         multiplayerTabButton->RequestRedraw();
     }
 
@@ -959,23 +940,23 @@ i32 CGruntzStatusBar::AddAllItems() {
         TAB_CONTROLS,
         CRect(barLeft + 0x7e, barTop + 0x82, barLeft + 0x9e, barTop + 0xad),
         "GAME_STATUSBAR_TABZ_GAMETAB",
-        -1,
+        SBI_DEFAULT,
         0
     );
-    AddTabItem(0, gameTabButton);
+    AddTabItem(TAB_CONTROLS, gameTabButton);
     m_gameTabButton = gameTabButton;
 
-    if (BuildSideTabs() == 0) {
-        return 0;
+    if (AddAllSideTabs() == false) {
+        return false;
     }
-    if (BuildActiveTabContent() == 0) {
-        return 0;
+    if (BuildActiveTabContent() == false) {
+        return false;
     }
-    if (BuildLevelOverlay() == 0) {
-        return 0;
+    if (AddDialogItems() == false) {
+        return false;
     }
     m_tabsBuilt = true;
-    return 1;
+    return true;
 }
 
 RVA_COMPGEN(0x00100620, 0x24, ??_GCStatusBarItem@@UAEPAXI@Z)
@@ -984,8 +965,8 @@ RVA_COMPGEN(0x001007a0, 0x1e, ??_GCSBI_MenuItem@@UAEPAXI@Z)
 RVA_COMPGEN(0x00100900, 0x1e, ??_GCSBI_Image@@UAEPAXI@Z)
 RVA(0x00100930, 0x16c)
 void CGruntzStatusBar::RemoveAllItems(b32 deleteCollapsedSprite) {
-    for (i32 t = 0; t < 8; t++) {
-        DELETE_STATUS_ITEMS(m_tabLists[t])
+    for (i32 i = 0; i < STATUSBAR_TAB_LIST_COUNT; i++) {
+        DELETE_STATUS_ITEMS(m_tabLists[i])
     }
     if (deleteCollapsedSprite) {
         if (m_collapsedSprite) {
@@ -1012,17 +993,17 @@ void CGruntzStatusBar::RemoveAllItems(b32 deleteCollapsedSprite) {
     memset(m_unitSideTabs, 0, sizeof(m_unitSideTabs));
     memset(m_unitSampleArrows, 0, sizeof(m_unitSampleArrows));
     memset(m_gruntOvenImages, 0, sizeof(m_gruntOvenImages));
-    memset(m_conveyorSprites, 0, sizeof(m_conveyorSprites));
-    memset(m_resourceSlotSprites, 0, sizeof(m_resourceSlotSprites));
+    memset(m_conveyorBeltImages, 0, sizeof(m_conveyorBeltImages));
+    memset(m_resourceChipImages, 0, sizeof(m_resourceChipImages));
     memset(m_multiplayerHeadButtons, 0, sizeof(m_multiplayerHeadButtons));
-    m_deliveryItemDisplay = NULL;
-    m_grinderItemDisplay = NULL;
+    m_nextItemImage = NULL;
+    m_fallingItemImage = NULL;
     m_destructButtonImage = NULL;
     m_resourceMainBackground = NULL;
     m_resourceUpperBackground = NULL;
     m_resourceWindowBackground = NULL;
     m_resourceMachineFramework = NULL;
-    m_machineDisplay = NULL;
+    m_gruntMachineImage = NULL;
     m_gruntWellBackground = NULL;
     m_gruntWellGoo = NULL;
     m_tabsBuilt = false;
@@ -1045,38 +1026,35 @@ void CGruntzStatusBar::ClearActiveTabContent() {
             m_destructButtonImage = NULL;
             break;
         case TAB_STATZ:
-
             memset(m_unitSampleArrows, 0, sizeof(m_unitSampleArrows));
             break;
         case TAB_MULTIPLAYER:
             memset(m_multiplayerHeadButtons, 0, sizeof(m_multiplayerHeadButtons));
             break;
         case TAB_GRUNTZ: {
-
             memset(m_gruntOvenImages, 0, sizeof(m_gruntOvenImages));
             m_gruntWellBackground = NULL;
             m_gruntWellGoo = NULL;
             break;
         }
         case TAB_RESOURCE: {
+            memset(m_conveyorBeltImages, 0, sizeof(m_conveyorBeltImages));
+            m_gruntMachineImage = NULL;
 
-            memset(m_conveyorSprites, 0, sizeof(m_conveyorSprites));
-            m_machineDisplay = NULL;
-
-            memset(m_resourceSlotSprites, 0, sizeof(m_resourceSlotSprites));
+            memset(m_resourceChipImages, 0, sizeof(m_resourceChipImages));
             m_resourceMainBackground = NULL;
             m_resourceUpperBackground = NULL;
             m_resourceWindowBackground = NULL;
             m_resourceMachineFramework = NULL;
-            m_deliveryItemDisplay = NULL;
-            m_grinderItemDisplay = NULL;
+            m_nextItemImage = NULL;
+            m_fallingItemImage = NULL;
             break;
         }
     }
 }
 
 RVA(0x00100cb0, 0x8b)
-i32 CGruntzStatusBar::Redraw() {
+b32 CGruntzStatusBar::Redraw() {
     if (m_position == STATUSBAR_HIDDEN) {
         SIZE
         screenSize = g_gameReg->m_modeSize;
@@ -1085,41 +1063,42 @@ i32 CGruntzStatusBar::Redraw() {
         SetSpritePos(m_collapsedSpriteX, m_collapsedSpriteY);
     }
 
-    POSITION n = m_tabLists[0].GetHeadPosition();
-    while (n) {
-        CStatusBarItem* item = static_cast<CStatusBarItem*>(m_tabLists[0].GetNext(n));
+    POSITION pos = m_tabLists[IDX(TAB_CONTROLS)].GetHeadPosition();
+    while (pos) {
+        CStatusBarItem* item =
+            static_cast<CStatusBarItem*>(m_tabLists[IDX(TAB_CONTROLS)].GetNext(pos));
         if (item) {
             item->RequestRedraw();
         }
     }
 
     CPtrList& tab = m_tabLists[IDX(m_activeTab)];
-    POSITION m = tab.GetHeadPosition();
-    while (m) {
-        CStatusBarItem* item = static_cast<CStatusBarItem*>(tab.GetNext(m));
+    pos = tab.GetHeadPosition();
+    while (pos) {
+        CStatusBarItem* item = static_cast<CStatusBarItem*>(tab.GetNext(pos));
         if (item) {
             item->RequestRedraw();
         }
     }
 
     ClearButtonHighlights(TAB_ALL);
-    m_redrawFrames = 2;
-    return 1;
+    m_redrawFrames = SBI_REDRAW_FRAMES;
+    return true;
 }
 
 RVA(0x00100d70, 0x548)
-i32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
+b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
     if (m_statzTabButton == NULL || m_resourceTabButton == NULL || m_gruntzTabButton == NULL
         || m_multiTabButton == NULL || m_gameTabButton == NULL) {
-        return 0;
+        return false;
     }
     SbiMenuItemState itemState = static_cast<SbiMenuItemState>(state);
     switch (cmd) {
         case SBICMD_TAB_STATZ:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
-            m_statzTabButton->SetState(itemState, 1);
+            m_statzTabButton->SetState(itemState, true);
             m_gruntzTabButton->ClearMatchingState(itemState);
             m_resourceTabButton->ClearMatchingState(itemState);
             m_multiTabButton->ClearMatchingState(itemState);
@@ -1127,49 +1106,49 @@ i32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
             break;
         case SBICMD_TAB_GRUNTZ:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
             m_statzTabButton->ClearMatchingState(itemState);
-            m_gruntzTabButton->SetState(itemState, 1);
+            m_gruntzTabButton->SetState(itemState, true);
             m_resourceTabButton->ClearMatchingState(itemState);
             m_multiTabButton->ClearMatchingState(itemState);
             m_gameTabButton->ClearMatchingState(itemState);
             break;
         case SBICMD_TAB_RESOURCE:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
             m_statzTabButton->ClearMatchingState(itemState);
             m_gruntzTabButton->ClearMatchingState(itemState);
-            m_resourceTabButton->SetState(itemState, 1);
+            m_resourceTabButton->SetState(itemState, true);
             m_multiTabButton->ClearMatchingState(itemState);
             m_gameTabButton->ClearMatchingState(itemState);
             break;
         case SBICMD_TAB_MULTIPLAYER:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
             m_statzTabButton->ClearMatchingState(itemState);
             m_gruntzTabButton->ClearMatchingState(itemState);
             m_resourceTabButton->ClearMatchingState(itemState);
-            m_multiTabButton->SetState(itemState, 1);
+            m_multiTabButton->SetState(itemState, true);
             m_gameTabButton->ClearMatchingState(itemState);
             break;
         case SBICMD_TAB_GAME:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
             m_statzTabButton->ClearMatchingState(itemState);
             m_gruntzTabButton->ClearMatchingState(itemState);
             m_resourceTabButton->ClearMatchingState(itemState);
             m_multiTabButton->ClearMatchingState(itemState);
-            m_gameTabButton->SetState(itemState, 1);
+            m_gameTabButton->SetState(itemState, true);
             break;
         case SBICMD_PAUSE:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
-            m_gameResumePauseButton->SetState(itemState, 1);
+            m_gameResumePauseButton->SetState(itemState, true);
             m_gameLoadButton->ClearMatchingState(itemState);
             m_gameSaveButton->ClearMatchingState(itemState);
             m_gameSettingsButton->ClearMatchingState(itemState);
@@ -1178,10 +1157,10 @@ i32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
             break;
         case SBICMD_LOAD_GAME:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
             m_gameResumePauseButton->ClearMatchingState(itemState);
-            m_gameLoadButton->SetState(itemState, 1);
+            m_gameLoadButton->SetState(itemState, true);
             m_gameSaveButton->ClearMatchingState(itemState);
             m_gameSettingsButton->ClearMatchingState(itemState);
             m_gameHelpButton->ClearMatchingState(itemState);
@@ -1189,57 +1168,57 @@ i32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
             break;
         case SBICMD_SAVE_GAME:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
             m_gameResumePauseButton->ClearMatchingState(itemState);
             m_gameLoadButton->ClearMatchingState(itemState);
-            m_gameSaveButton->SetState(itemState, 1);
+            m_gameSaveButton->SetState(itemState, true);
             m_gameSettingsButton->ClearMatchingState(itemState);
             m_gameHelpButton->ClearMatchingState(itemState);
             m_gameQuitButton->ClearMatchingState(itemState);
             break;
         case SBICMD_SETTINGS:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
             m_gameResumePauseButton->ClearMatchingState(itemState);
             m_gameLoadButton->ClearMatchingState(itemState);
             m_gameSaveButton->ClearMatchingState(itemState);
-            m_gameSettingsButton->SetState(itemState, 1);
+            m_gameSettingsButton->SetState(itemState, true);
             m_gameHelpButton->ClearMatchingState(itemState);
             m_gameQuitButton->ClearMatchingState(itemState);
             break;
         case SBICMD_BOOTY_STATE:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
             m_gameResumePauseButton->ClearMatchingState(itemState);
             m_gameLoadButton->ClearMatchingState(itemState);
             m_gameSaveButton->ClearMatchingState(itemState);
             m_gameSettingsButton->ClearMatchingState(itemState);
-            m_gameHelpButton->SetState(itemState, 1);
+            m_gameHelpButton->SetState(itemState, true);
             m_gameQuitButton->ClearMatchingState(itemState);
             break;
         case SBICMD_QUIT:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
             m_gameResumePauseButton->ClearMatchingState(itemState);
             m_gameLoadButton->ClearMatchingState(itemState);
             m_gameSaveButton->ClearMatchingState(itemState);
             m_gameSettingsButton->ClearMatchingState(itemState);
             m_gameHelpButton->ClearMatchingState(itemState);
-            m_gameQuitButton->SetState(itemState, 1);
+            m_gameQuitButton->SetState(itemState, true);
             break;
         case SBICMD_GAME_TAB:
             if (m_layoutLocked) {
-                return 1;
+                return true;
             }
-            m_gameQuitButton->SetState(itemState, 1);
+            m_gameQuitButton->SetState(itemState, true);
             break;
         case SBICMD_DIALOG_PRIMARY:
             if (m_endPrimaryButton) {
-                m_endPrimaryButton->SetState(itemState, 1);
+                m_endPrimaryButton->SetState(itemState, true);
             }
             m_endSecondaryButton->ClearMatchingState(itemState);
             break;
@@ -1247,23 +1226,23 @@ i32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
             if (m_endPrimaryButton) {
                 m_endPrimaryButton->ClearMatchingState(itemState);
             }
-            m_endSecondaryButton->SetState(itemState, 1);
+            m_endSecondaryButton->SetState(itemState, true);
             break;
         case SBICMD_DIALOG_YES:
-            m_confirmYesButton->SetState(itemState, 1);
+            m_confirmYesButton->SetState(itemState, true);
             m_confirmNoButton->ClearMatchingState(itemState);
             break;
         case SBICMD_DIALOG_NO:
             m_confirmYesButton->ClearMatchingState(itemState);
-            m_confirmNoButton->SetState(itemState, 1);
+            m_confirmNoButton->SetState(itemState, true);
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00101420, 0x110)
-i32 CGruntzStatusBar::ClearButtonHighlights(StatusBarTab idx) {
-    if (idx == TAB_ALL || idx == TAB_CONTROLS) {
+b32 CGruntzStatusBar::ClearButtonHighlights(StatusBarTab tab) {
+    if (tab == TAB_ALL || tab == TAB_CONTROLS) {
         if (m_statzTabButton) {
             m_statzTabButton->ClearHighlight();
         }
@@ -1280,7 +1259,7 @@ i32 CGruntzStatusBar::ClearButtonHighlights(StatusBarTab idx) {
             m_gameTabButton->ClearHighlight();
         }
     }
-    if (idx == TAB_GAME || idx == TAB_ALL) {
+    if (tab == TAB_GAME || tab == TAB_ALL) {
         if (m_gameResumePauseButton) {
             m_gameResumePauseButton->ClearHighlight();
         }
@@ -1300,7 +1279,7 @@ i32 CGruntzStatusBar::ClearButtonHighlights(StatusBarTab idx) {
             m_gameQuitButton->ClearHighlight();
         }
     }
-    if (idx == TAB_DIALOG || idx == TAB_ALL) {
+    if (tab == TAB_DIALOG || tab == TAB_ALL) {
         if (m_endPrimaryButton) {
             m_endPrimaryButton->ClearHighlight();
         }
@@ -1314,11 +1293,11 @@ i32 CGruntzStatusBar::ClearButtonHighlights(StatusBarTab idx) {
             m_confirmNoButton->ClearHighlight();
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00101580, 0x806)
-i32 CGruntzStatusBar::AddGameTabItems() {
+b32 CGruntzStatusBar::AddGameTabItems() {
     CWap* world = m_world;
     i32 barLeft = m_barRect.left;
     i32 barTop = m_barRect.top;
@@ -1338,7 +1317,7 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                     1,
                     0
                 );
-                AddTabItem(5, missionStatusImage);
+                AddTabItem(TAB_GAME, missionStatusImage);
             } else {
                 NEW_STATUS_BAR_ITEM(
                     missionStatusImage,
@@ -1351,7 +1330,7 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                     2,
                     0
                 );
-                AddTabItem(5, missionStatusImage);
+                AddTabItem(TAB_GAME, missionStatusImage);
             }
             break;
         }
@@ -1366,10 +1345,10 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                     TAB_GAME,
                     CRect(barLeft, barTop + 0xd5, barLeft + 0x9f, barTop + 0xec),
                     "GAME_STATUSBAR_TABZ_GAMETAB_RESUME",
-                    -1,
+                    SBI_DEFAULT,
                     0
                 );
-                AddTabItem(5, resumeButton);
+                AddTabItem(TAB_GAME, resumeButton);
                 m_gameResumePauseButton = resumeButton;
             } else {
                 CSBI_MenuItem* pauseButton;
@@ -1381,10 +1360,10 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                     TAB_GAME,
                     CRect(barLeft, barTop + 0xd5, barLeft + 0x9f, barTop + 0xec),
                     "GAME_STATUSBAR_TABZ_GAMETAB_PAUSE",
-                    -1,
+                    SBI_DEFAULT,
                     0
                 );
-                AddTabItem(5, pauseButton);
+                AddTabItem(TAB_GAME, pauseButton);
                 m_gameResumePauseButton = pauseButton;
             }
 
@@ -1397,13 +1376,13 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                 TAB_GAME,
                 CRect(barLeft, barTop + 0x125, barLeft + 0x9f, barTop + 0x13c),
                 "GAME_STATUSBAR_TABZ_GAMETAB_LOAD",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(5, loadButton);
+            AddTabItem(TAB_GAME, loadButton);
             m_gameLoadButton = loadButton;
             if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
-                loadButton->SetEnabled(0);
+                loadButton->SetEnabled(false);
             }
 
             CSBI_MenuItem* saveButton;
@@ -1415,13 +1394,13 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                 TAB_GAME,
                 CRect(barLeft, barTop + 0xfd, barLeft + 0x9f, barTop + 0x114),
                 "GAME_STATUSBAR_TABZ_GAMETAB_SAVE",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(5, saveButton);
+            AddTabItem(TAB_GAME, saveButton);
             m_gameSaveButton = saveButton;
             if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
-                saveButton->SetEnabled(0);
+                saveButton->SetEnabled(false);
             }
 
             CSBI_MenuItem* settingsButton;
@@ -1433,10 +1412,10 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                 TAB_GAME,
                 CRect(barLeft, barTop + 0x14d, barLeft + 0x9f, barTop + 0x164),
                 "GAME_STATUSBAR_TABZ_GAMETAB_SETTINGS",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(5, settingsButton);
+            AddTabItem(TAB_GAME, settingsButton);
             m_gameSettingsButton = settingsButton;
 
             CSBI_MenuItem* helpButton;
@@ -1448,13 +1427,13 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                 TAB_GAME,
                 CRect(barLeft, barTop + 0x175, barLeft + 0x9f, barTop + 0x18c),
                 "GAME_STATUSBAR_TABZ_GAMETAB_HELP",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(5, helpButton);
+            AddTabItem(TAB_GAME, helpButton);
             m_gameHelpButton = helpButton;
             if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
-                helpButton->SetEnabled(0);
+                helpButton->SetEnabled(false);
             }
 
             CSBI_MenuItem* quitButton;
@@ -1466,10 +1445,10 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                 TAB_GAME,
                 CRect(barLeft, barTop + 0x19d, barLeft + 0x9f, barTop + 0x1b4),
                 "GAME_STATUSBAR_TABZ_GAMETAB_QUIT",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(5, quitButton);
+            AddTabItem(TAB_GAME, quitButton);
             m_gameQuitButton = quitButton;
 
             CSBI_ImageSet* destructButtonImage;
@@ -1484,10 +1463,10 @@ i32 CGruntzStatusBar::AddGameTabItems() {
                 IDX(m_destructButtonFrame),
                 0
             );
-            AddTabItem(5, destructButtonImage);
+            AddTabItem(TAB_GAME, destructButtonImage);
             m_destructButtonImage = destructButtonImage;
             if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-                destructButtonImage->SetEnabled(0);
+                destructButtonImage->SetEnabled(false);
                 m_destructButtonFrame = DESTRUCT_FRAME_DISABLED;
                 m_destructWarningState = DESTRUCT_WARNING_INACTIVE;
                 m_destructButtonImage->SetFrameIndex(IDX(DESTRUCT_FRAME_DISABLED));
@@ -1495,17 +1474,17 @@ i32 CGruntzStatusBar::AddGameTabItems() {
             break;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA_COMPGEN(0x00101fd0, 0x1e, ??_GCSBI_ImageSet@@UAEPAXI@Z)
 
 RVA(0x001020a0, 0xae)
-i32 CGruntzStatusBar::SetGameTabContent(GameTabContent content, b32 forceReload) {
+b32 CGruntzStatusBar::SetGameTabContent(GameTabContent content, b32 forceReload) {
     if (content == m_gameTabContent && forceReload == false) {
-        return 1;
+        return true;
     }
-    DELETE_STATUS_ITEMS(m_tabLists[5])
+    DELETE_STATUS_ITEMS(m_tabLists[IDX(TAB_GAME)])
     m_gameResumePauseButton = NULL;
     m_gameLoadButton = NULL;
     m_gameSaveButton = NULL;
@@ -1515,11 +1494,11 @@ i32 CGruntzStatusBar::SetGameTabContent(GameTabContent content, b32 forceReload)
     m_gameTabContent = content;
 
     if (!BuildActiveTabContent()) {
-        g_gameReg->ReportError(s_activateErrId, s_setTabErrTag);
-        return 0;
+        g_gameReg->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 0x44a);
+        return false;
     }
     Redraw();
-    return 1;
+    return true;
 }
 
 RVA(0x00102180, 0x5f)
@@ -1531,7 +1510,10 @@ void CGruntzStatusBar::BuildGameTabResumeButton(b32 show) {
         SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
     }
     if (m_gameResumePauseButton) {
-        m_gameResumePauseButton->ResolveFrame("GAME_STATUSBAR_TABZ_GAMETAB_RESUME", 1);
+        m_gameResumePauseButton->ResolveFrame(
+            "GAME_STATUSBAR_TABZ_GAMETAB_RESUME",
+            IDX(MENUITEM_NORMAL)
+        );
         Redraw();
         m_gameResumePauseButton->RequestRedraw();
     }
@@ -1541,7 +1523,10 @@ void CGruntzStatusBar::BuildGameTabResumeButton(b32 show) {
 RVA(0x00102200, 0x37)
 void CGruntzStatusBar::BuildGameTabPauseButton() {
     if (m_gameResumePauseButton) {
-        m_gameResumePauseButton->ResolveFrame("GAME_STATUSBAR_TABZ_GAMETAB_PAUSE", 1);
+        m_gameResumePauseButton->ResolveFrame(
+            "GAME_STATUSBAR_TABZ_GAMETAB_PAUSE",
+            IDX(MENUITEM_NORMAL)
+        );
         Redraw();
         m_gameResumePauseButton->RequestRedraw();
     }
@@ -1549,7 +1534,7 @@ void CGruntzStatusBar::BuildGameTabPauseButton() {
 }
 
 RVA(0x00102250, 0x1de4)
-i32 CGruntzStatusBar::BuildActiveTabContent() {
+b32 CGruntzStatusBar::BuildActiveTabContent() {
     CWap* world = m_world;
     i32 barLeft = m_barRect.left;
     i32 barTop = m_barRect.top;
@@ -1566,13 +1551,13 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_GRUNTZ,
                 CRect(barLeft + 0x18, barTop + 0xaf, barLeft + 0x70, barTop + 0xbe),
                 "GAME_STATUSBAR_TABZ_GRUNTZTAB_TITLETEXT",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(2, imageItem);
+            AddTabItem(TAB_GRUNTZ, imageItem);
 
             {
-                for (i32 i = 0; i < 5; i++) {
+                for (i32 i = 0; i < GRUNT_OVEN_COUNT; i++) {
                     CSBI_ImageSet* ovenImage;
                     NEW_STATUS_BAR_ITEM(
                         ovenImage,
@@ -1590,7 +1575,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         m_gruntOvenSlots[i].m_frameIndex,
                         0
                     );
-                    AddTabItem(2, ovenImage);
+                    AddTabItem(TAB_GRUNTZ, ovenImage);
                     m_gruntOvenImages[i] = ovenImage;
                     CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(
                         IDX(g_gameReg->m_players[g_curPlayer].GetColor()),
@@ -1611,12 +1596,12 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_GRUNTZ,
                 CRect(barLeft + 0x4c, barTop + 0xc8, barLeft + 0x97, barTop + 0x1cd),
                 "GAME_STATUSBAR_TABZ_GRUNTZTAB_WELL",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(2, imageItem);
+            AddTabItem(TAB_GRUNTZ, imageItem);
             m_gruntWellBackground = imageItem;
-            imageItem->SetEnabled(1);
+            imageItem->SetEnabled(true);
             NEW_STATUS_BAR_ITEM(
                 imageItem,
                 CSBI_Image,
@@ -1625,10 +1610,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_GRUNTZ,
                 CRect(barLeft + 0x1e, barTop + 0xc4, barLeft + 0x3d, barTop + 0xcd),
                 "GAME_STATUSBAR_TABZ_GRUNTZTAB_OVENZTEXT",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(2, imageItem);
+            AddTabItem(TAB_GRUNTZ, imageItem);
             NEW_STATUS_BAR_ITEM(
                 imageItem,
                 CSBI_Image,
@@ -1637,10 +1622,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_GRUNTZ,
                 CRect(barLeft + 0x68, barTop + 0x1cf, barLeft + 0x87, barTop + 0x1d8),
                 "GAME_STATUSBAR_TABZ_GRUNTZTAB_WELLTEXT",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(2, imageItem);
+            AddTabItem(TAB_GRUNTZ, imageItem);
             wellGoo = new CSBI_WellGoo;
             if (!wellGoo->Init(
                     this,
@@ -1652,11 +1637,11 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                     m_gruntWellLevel
                 )) {
                 delete wellGoo;
-                return 0;
+                return false;
             }
             m_gruntWellGoo = wellGoo;
-            AddTabItem(2, wellGoo);
-            return 1;
+            AddTabItem(TAB_GRUNTZ, wellGoo);
+            return true;
         }
 
         case TAB_RESOURCE: {
@@ -1672,10 +1657,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_RESOURCE,
                 CRect(barLeft + 0x18, barTop + 0xaf, barLeft + 0x70, barTop + 0xbe),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_TITLETEXT",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(3, imageItem);
+            AddTabItem(TAB_RESOURCE, imageItem);
             NEW_STATUS_BAR_ITEM(
                 imageItem,
                 CSBI_Image,
@@ -1684,10 +1669,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_RESOURCE,
                 CRect(barLeft, barTop + 0x135, barLeft + 0x9f, barTop + 0x1be),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_MAINBACKGROUND",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(3, imageItem);
+            AddTabItem(TAB_RESOURCE, imageItem);
             m_resourceMainBackground = imageItem;
             NEW_STATUS_BAR_ITEM(
                 imageItem,
@@ -1697,10 +1682,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_RESOURCE,
                 CRect(barLeft, barTop + 0xfb, barLeft + 0x9f, barTop + 0x134),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_UPPERBACKGROUND",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(3, imageItem);
+            AddTabItem(TAB_RESOURCE, imageItem);
             m_resourceUpperBackground = imageItem;
             NEW_STATUS_BAR_ITEM(
                 imageItem,
@@ -1710,10 +1695,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_RESOURCE,
                 CRect(barLeft + 0x48, barTop + 0xd3, barLeft + 0x67, barTop + 0xf3),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_WINDOWBACKGROUND",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(3, imageItem);
+            AddTabItem(TAB_RESOURCE, imageItem);
             m_resourceWindowBackground = imageItem;
 
             NEW_STATUS_BAR_ITEM(
@@ -1724,11 +1709,11 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_RESOURCE,
                 CRect(barLeft + 0x19, barTop + 0x11c, barLeft + 0x3c, barTop + 0x130),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_BELT",
-                m_conveyorSlots[0].m_value,
+                m_conveyorBelts[RESOURCE_TOOLZ].m_frameIndex,
                 0
             );
-            AddTabItem(3, imageSetItem);
-            m_conveyorSprites[0] = imageSetItem;
+            AddTabItem(TAB_RESOURCE, imageSetItem);
+            m_conveyorBeltImages[RESOURCE_TOOLZ] = imageSetItem;
             NEW_STATUS_BAR_ITEM(
                 imageSetItem,
                 CSBI_ImageSet,
@@ -1737,11 +1722,11 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_RESOURCE,
                 CRect(barLeft + 0x40, barTop + 0x11c, barLeft + 0x63, barTop + 0x130),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_BELT",
-                m_conveyorSlots[1].m_value,
+                m_conveyorBelts[RESOURCE_TOYZ].m_frameIndex,
                 0
             );
-            AddTabItem(3, imageSetItem);
-            m_conveyorSprites[1] = imageSetItem;
+            AddTabItem(TAB_RESOURCE, imageSetItem);
+            m_conveyorBeltImages[RESOURCE_TOYZ] = imageSetItem;
             NEW_STATUS_BAR_ITEM(
                 imageSetItem,
                 CSBI_ImageSet,
@@ -1750,11 +1735,11 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_RESOURCE,
                 CRect(barLeft + 0x68, barTop + 0x11c, barLeft + 0x8b, barTop + 0x130),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_BELT",
-                m_conveyorSlots[2].m_value,
+                m_conveyorBelts[RESOURCE_BRICKZ].m_frameIndex,
                 0
             );
-            AddTabItem(3, imageSetItem);
-            m_conveyorSprites[2] = imageSetItem;
+            AddTabItem(TAB_RESOURCE, imageSetItem);
+            m_conveyorBeltImages[RESOURCE_BRICKZ] = imageSetItem;
 
             NEW_STATUS_BAR_ITEM(
                 imageSetItem,
@@ -1763,21 +1748,21 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 SBICMD_RESOURCE_CURRENT_ITEM,
                 TAB_RESOURCE,
                 CRect(
-                    m_deliveryItemRect.left + barLeft,
-                    m_deliveryItemRect.top + barTop,
-                    m_deliveryItemRect.right + barLeft,
-                    m_deliveryItemRect.bottom + barTop
+                    m_nextItemRect.left + barLeft,
+                    m_nextItemRect.top + barTop,
+                    m_nextItemRect.right + barLeft,
+                    m_nextItemRect.bottom + barTop
                 ),
                 "GAME_INGAMEICONZ_GREYCHIPZ",
-                m_deliveryPickupType,
+                m_nextItem,
                 0
             );
-            AddTabItem(3, imageSetItem);
-            m_deliveryItemDisplay = imageSetItem;
-            imageSetItem->SetEnabled(0);
+            AddTabItem(TAB_RESOURCE, imageSetItem);
+            m_nextItemImage = imageSetItem;
+            imageSetItem->SetEnabled(false);
 
             {
-                for (i32 i = 0; i < 4; i++) {
+                for (i32 i = 0; i < RESOURCE_ROW_COUNT; i++) {
                     CSBI_ImageSet* toolIcon;
                     NEW_STATUS_BAR_ITEM(
                         toolIcon,
@@ -1792,11 +1777,11 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                             barTop + 0x155 + i * 0x20
                         ),
                         "GAME_INGAMEICONZ_NORMCHIPZ",
-                        m_resourceSlots[0][i].m_value,
+                        m_resourceChips[RESOURCE_TOOLZ][i].m_frameIndex,
                         0
                     );
-                    AddTabItem(3, toolIcon);
-                    m_resourceSlotSprites[0][i] = toolIcon;
+                    AddTabItem(TAB_RESOURCE, toolIcon);
+                    m_resourceChipImages[RESOURCE_TOOLZ][i] = toolIcon;
                     CSBI_ImageSet* toyIcon;
                     NEW_STATUS_BAR_ITEM(
                         toyIcon,
@@ -1811,11 +1796,11 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                             barTop + 0x155 + i * 0x20
                         ),
                         "GAME_INGAMEICONZ_NORMCHIPZ",
-                        m_resourceSlots[1][i].m_value,
+                        m_resourceChips[RESOURCE_TOYZ][i].m_frameIndex,
                         0
                     );
-                    AddTabItem(3, toyIcon);
-                    m_resourceSlotSprites[1][i] = toyIcon;
+                    AddTabItem(TAB_RESOURCE, toyIcon);
+                    m_resourceChipImages[RESOURCE_TOYZ][i] = toyIcon;
                     CSBI_ImageSet* brickIcon;
                     NEW_STATUS_BAR_ITEM(
                         brickIcon,
@@ -1830,11 +1815,11 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                             barTop + 0x155 + i * 0x20
                         ),
                         "GAME_INGAMEICONZ_NORMCHIPZ",
-                        m_resourceSlots[2][i].m_value,
+                        m_resourceChips[RESOURCE_BRICKZ][i].m_frameIndex,
                         0
                     );
-                    AddTabItem(3, brickIcon);
-                    m_resourceSlotSprites[2][i] = brickIcon;
+                    AddTabItem(TAB_RESOURCE, brickIcon);
+                    m_resourceChipImages[RESOURCE_BRICKZ][i] = brickIcon;
                 }
             }
 
@@ -1846,14 +1831,14 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                     TAB_RESOURCE,
                     CRect(barLeft, barTop + 0xc8, barLeft + 0x9f, barTop + 0xfa),
                     "GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE",
-                    m_leftMachine.m_counter,
-                    m_rightMachine.m_counter
+                    m_leftMachine.m_frameIndex,
+                    m_rightMachine.m_frameIndex
                 )) {
                 delete gruntMachine;
-                return 0;
+                return false;
             }
-            m_machineDisplay = gruntMachine;
-            AddTabItem(3, gruntMachine);
+            m_gruntMachineImage = gruntMachine;
+            AddTabItem(TAB_RESOURCE, gruntMachine);
 
             NEW_STATUS_BAR_ITEM(
                 imageItem,
@@ -1863,10 +1848,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_RESOURCE,
                 CRect(barLeft, barTop + 0x135, barLeft + 0x9f, barTop + 0x1df),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_FRAMEWORK",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(3, imageItem);
+            AddTabItem(TAB_RESOURCE, imageItem);
             m_resourceMachineFramework = imageItem;
 
             shredderAnimation = new CSBI_ImageSetAni;
@@ -1877,16 +1862,16 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                     TAB_RESOURCE,
                     CRect(barLeft, barTop + 0x1bf, barLeft + 0x9f, barTop + 0x1cc),
                     "GAME_STATUSBAR_TABZ_RESOURCETAB_TOPSHREDDER",
-                    -1,
-                    -1,
+                    SBI_DEFAULT,
+                    SBI_DEFAULT,
                     0x64,
                     1,
                     1
                 )) {
                 delete shredderAnimation;
-                return 0;
+                return false;
             }
-            AddTabItem(3, shredderAnimation);
+            AddTabItem(TAB_RESOURCE, shredderAnimation);
 
             NEW_STATUS_BAR_ITEM(
                 imageSetItem,
@@ -1895,18 +1880,18 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 SBICMD_RESOURCE_FALLING_ITEM,
                 TAB_RESOURCE,
                 CRect(
-                    m_grinderItemRect.left + barLeft,
-                    m_grinderItemRect.top + barTop,
-                    m_grinderItemRect.right + barLeft,
-                    m_grinderItemRect.bottom + barTop
+                    m_fallingItemRect.left + barLeft,
+                    m_fallingItemRect.top + barTop,
+                    m_fallingItemRect.right + barLeft,
+                    m_fallingItemRect.bottom + barTop
                 ),
                 "GAME_INGAMEICONZ_NORMCHIPZ",
-                m_grinderPickupType,
+                m_fallingItem,
                 0
             );
-            AddTabItem(3, imageSetItem);
-            m_grinderItemDisplay = imageSetItem;
-            imageSetItem->SetEnabled(0);
+            AddTabItem(TAB_RESOURCE, imageSetItem);
+            m_fallingItemImage = imageSetItem;
+            imageSetItem->SetEnabled(false);
 
             shredderAnimation = new CSBI_ImageSetAni;
             if (!shredderAnimation->Init(
@@ -1916,17 +1901,17 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                     TAB_RESOURCE,
                     CRect(barLeft, barTop + 0x1c7, barLeft + 0x9f, barTop + 0x1df),
                     "GAME_STATUSBAR_TABZ_RESOURCETAB_BOTTOMSHREDDER",
-                    -1,
-                    -1,
+                    SBI_DEFAULT,
+                    SBI_DEFAULT,
                     0x64,
                     1,
                     1
                 )) {
                 delete shredderAnimation;
-                return 0;
+                return false;
             }
-            AddTabItem(3, shredderAnimation);
-            return 1;
+            AddTabItem(TAB_RESOURCE, shredderAnimation);
+            return true;
         }
 
         case TAB_MULTIPLAYER: {
@@ -1941,10 +1926,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_MULTIPLAYER,
                 CRect(barLeft + 0x18, barTop + 0xaf, barLeft + 0x70, barTop + 0xbe),
                 "GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_TITLETEXT",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(4, imageItem);
+            AddTabItem(TAB_MULTIPLAYER, imageItem);
 
             NEW_STATUS_BAR_ITEM(
                 warlordHead,
@@ -1958,7 +1943,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 0
             );
             m_multiplayerHeadButtons[0] = warlordHead;
-            AddTabItem(4, warlordHead);
+            AddTabItem(TAB_MULTIPLAYER, warlordHead);
             NEW_STATUS_BAR_ITEM(
                 warlordHead,
                 CSBI_WarlordHead,
@@ -1971,7 +1956,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 0
             );
             m_multiplayerHeadButtons[1] = warlordHead;
-            AddTabItem(4, warlordHead);
+            AddTabItem(TAB_MULTIPLAYER, warlordHead);
             NEW_STATUS_BAR_ITEM(
                 warlordHead,
                 CSBI_WarlordHead,
@@ -1984,7 +1969,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 0
             );
             m_multiplayerHeadButtons[2] = warlordHead;
-            AddTabItem(4, warlordHead);
+            AddTabItem(TAB_MULTIPLAYER, warlordHead);
             NEW_STATUS_BAR_ITEM(
                 warlordHead,
                 CSBI_WarlordHead,
@@ -1997,7 +1982,7 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 0
             );
             m_multiplayerHeadButtons[3] = warlordHead;
-            AddTabItem(4, warlordHead);
+            AddTabItem(TAB_MULTIPLAYER, warlordHead);
 
             {
                 for (i32 playerIndex = 0; playerIndex < 4; playerIndex++) {
@@ -2007,11 +1992,13 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         shadeTable =
                             g_gameReg->GruntPalettes()->GetShadeTable(IDX(player->GetColor()), 0);
                         if (playerIndex == m_multiplayerPlayerIndex) {
-                            m_multiplayerHeadButtons[playerIndex]->SetState(1);
+                            m_multiplayerHeadButtons[playerIndex]->SetState(
+                                IDX(WARLORD_HEAD_VIEWED)
+                            );
                         }
                     } else {
                         shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(1, 0);
-                        m_multiplayerHeadButtons[playerIndex]->SetState(2);
+                        m_multiplayerHeadButtons[playerIndex]->SetState(IDX(WARLORD_HEAD_OUT));
                     }
 
                     m_multiplayerHeadButtons[playerIndex]->SetHeadShading(SHADE_PAL_16, shadeTable);
@@ -2038,12 +2025,12 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                             0
                         )) {
                         delete gruntBar;
-                        return 0;
+                        return false;
                     }
-                    AddTabItem(4, gruntBar);
+                    AddTabItem(TAB_MULTIPLAYER, gruntBar);
                 }
             }
-            return 1;
+            return true;
         }
 
         case TAB_STATZ: {
@@ -2058,10 +2045,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_STATZ,
                 CRect(barLeft + 0x18, barTop + 0xaf, barLeft + 0x70, barTop + 0xbe),
                 "GAME_STATUSBAR_TABZ_STATZTAB_TITLETEXT",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(1, imageItem);
+            AddTabItem(TAB_STATZ, imageItem);
 
             {
                 i32 arrowLeftOffset = 0xa;
@@ -2088,17 +2075,17 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                                 barTop + 0xd9 + i * 0x12
                             ),
                             "GAME_STATUSBAR_TABZ_STATZTAB_ARROW",
-                            -1,
-                            -1,
+                            SBI_DEFAULT,
+                            SBI_DEFAULT,
                             0x64,
                             0,
                             0
                         )) {
                         delete sampleArrow;
-                        return 0;
+                        return false;
                     }
                     m_unitSampleArrows[i] = sampleArrow;
-                    AddTabItem(1, sampleArrow);
+                    AddTabItem(TAB_STATZ, sampleArrow);
                     if (m_unitSampleModes[i] != STATUS_SAMPLE_NONE) {
                         sampleArrow->SetSampledDirection(m_position, false);
                     } else {
@@ -2122,12 +2109,12 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                             1
                         )) {
                         delete gruntBar;
-                        return 0;
+                        return false;
                     }
-                    AddTabItem(1, gruntBar);
+                    AddTabItem(TAB_STATZ, gruntBar);
                 }
             }
-            return 1;
+            return true;
         }
 
         case TAB_GAME: {
@@ -2140,10 +2127,10 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 TAB_GAME,
                 CRect(barLeft + 0x18, barTop + 0xaf, barLeft + 0x70, barTop + 0xbe),
                 "GAME_STATUSBAR_TABZ_GAMETAB_TITLETEXT",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(5, imageItem);
+            AddTabItem(TAB_GAME, imageItem);
 
             NEW_STATUS_BAR_ITEM(
                 imageItem,
@@ -2156,9 +2143,8 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                 1,
                 0
             );
-            AddTabItem(5, imageItem);
-            if ((static_cast<CGruntMgr*>(g_gameReg->GetTriggerMgr()))
-                    ->HasWarpStone(WARPSTONE_FRAGMENT_FIRST)) {
+            AddTabItem(TAB_GAME, imageItem);
+            if (g_gameReg->GetTriggerMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FIRST)) {
                 NEW_STATUS_BAR_ITEM(
                     imageItem,
                     CSBI_ImageSet,
@@ -2170,9 +2156,8 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                     2,
                     0
                 );
-                AddTabItem(5, imageItem);
-                if ((static_cast<CGruntMgr*>(g_gameReg->GetTriggerMgr()))
-                        ->HasWarpStone(WARPSTONE_FRAGMENT_SECOND)) {
+                AddTabItem(TAB_GAME, imageItem);
+                if (g_gameReg->GetTriggerMgr()->HasWarpStone(WARPSTONE_FRAGMENT_SECOND)) {
                     NEW_STATUS_BAR_ITEM(
                         imageItem,
                         CSBI_ImageSet,
@@ -2184,9 +2169,8 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                         3,
                         0
                     );
-                    AddTabItem(5, imageItem);
-                    if ((static_cast<CGruntMgr*>(g_gameReg->GetTriggerMgr()))
-                            ->HasWarpStone(WARPSTONE_FRAGMENT_THIRD)) {
+                    AddTabItem(TAB_GAME, imageItem);
+                    if (g_gameReg->GetTriggerMgr()->HasWarpStone(WARPSTONE_FRAGMENT_THIRD)) {
                         NEW_STATUS_BAR_ITEM(
                             imageItem,
                             CSBI_ImageSet,
@@ -2198,9 +2182,8 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                             4,
                             0
                         );
-                        AddTabItem(5, imageItem);
-                        if ((static_cast<CGruntMgr*>(g_gameReg->GetTriggerMgr()))
-                                ->HasWarpStone(WARPSTONE_FRAGMENT_FOURTH)) {
+                        AddTabItem(TAB_GAME, imageItem);
+                        if (g_gameReg->GetTriggerMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FOURTH)) {
                             NEW_STATUS_BAR_ITEM(
                                 imageItem,
                                 CSBI_ImageSet,
@@ -2212,16 +2195,16 @@ i32 CGruntzStatusBar::BuildActiveTabContent() {
                                 5,
                                 0
                             );
-                            AddTabItem(5, imageItem);
+                            AddTabItem(TAB_GAME, imageItem);
                         }
                     }
                 }
             }
             AddGameTabItems();
-            return 1;
+            return true;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA_COMPGEN(0x001047c0, 0x1e, ??_GCSBI_ImageSetAni@@UAEPAXI@Z)
@@ -2232,23 +2215,22 @@ RVA_COMPGEN(0x00104b80, 0x1e, ??_GCSBI_WellGoo@@UAEPAXI@Z)
 RVA_COMPGEN(0x00104cb0, 0x1e, ??_GCSBI_GruntMachine@@UAEPAXI@Z)
 
 RVA(0x00104d60, 0x48)
-i32 CGruntzStatusBar::TryActivate() {
-
+b32 CGruntzStatusBar::TryActivate() {
     if (m_position == STATUSBAR_HIDDEN) {
         return AddStatusBarSprite();
     }
     if (!AddAllItems()) {
-        g_gameReg->ReportError(s_activateErrId, s_activateErrTag);
-        return 0;
+        g_gameReg->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 0x44b);
+        return false;
     }
     SetMenuItemState(static_cast<SbiCommandId>(IDX(m_activeTab)), MENUITEM_SELECTED);
-    return 1;
+    return true;
 }
 
 RVA(0x00104dd0, 0x6b)
-i32 CGruntzStatusBar::AddStatusBarSprite() {
+b32 CGruntzStatusBar::AddStatusBarSprite() {
     if (m_collapsedSprite != NULL) {
-        return 0;
+        return false;
     }
     SIZE
     screenSize = g_gameReg->m_modeSize;
@@ -2268,47 +2250,45 @@ i32 CGruntzStatusBar::AddStatusBarSprite() {
 }
 
 RVA(0x00104e60, 0xed)
-i32 CGruntzStatusBar::AddSideTab(i32 unitIndex, i32 sampleMode) {
+b32 CGruntzStatusBar::AddSideTab(i32 unitIndex, i32 sampleMode) {
     if (m_unitSampleModes[unitIndex] == sampleMode) {
-        return 1;
+        return true;
     }
 
     if (g_gameReg->GetTriggerMgr()->UnitAt(g_curPlayer, unitIndex) == NULL) {
-        return 0;
+        return false;
     }
 
     CSBI_SideTab* sideTab = m_unitSideTabs[unitIndex];
     if (sideTab != NULL) {
         sideTab->m_sampleMode = static_cast<StatusSampleMode>(sampleMode);
-        sideTab->SetEnabled(1);
+        sideTab->SetEnabled(true);
         if (m_activeTab == TAB_STATZ) {
-
             m_unitSampleArrows[unitIndex]->SetSampledDirection(m_position, true);
             PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_STATZTABTOGGLE");
         }
     }
     m_unitSampleModes[unitIndex] = static_cast<StatusSampleMode>(sampleMode);
-    return 1;
+    return true;
 }
 
 RVA(0x00104f90, 0xa8)
-i32 CGruntzStatusBar::HideSideTab(i32 unitIndex) {
+b32 CGruntzStatusBar::HideSideTab(i32 unitIndex) {
     CSBI_SideTab* sideTab = m_unitSideTabs[unitIndex];
     if (sideTab != NULL) {
         sideTab->m_sampleMode = STATUS_SAMPLE_NONE;
-        sideTab->SetEnabled(0);
+        sideTab->SetEnabled(false);
         if (m_activeTab == TAB_STATZ) {
-
             m_unitSampleArrows[unitIndex]->SetUnsampledDirection(m_position, true);
             PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_STATZTABTOGGLE");
         }
     }
     m_unitSampleModes[unitIndex] = STATUS_SAMPLE_NONE;
-    return 1;
+    return true;
 }
 
 RVA(0x00105070, 0x10e)
-i32 CGruntzStatusBar::BuildSideTabs() {
+b32 CGruntzStatusBar::AddAllSideTabs() {
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
         CRect tabRect;
         if (m_position == STATUSBAR_DOCK_RIGHT) {
@@ -2335,12 +2315,12 @@ i32 CGruntzStatusBar::BuildSideTabs() {
             )
             == false) {
             delete sideTab;
-            return 0;
+            return false;
         }
-        AddTabItem(0, sideTab);
+        AddTabItem(TAB_CONTROLS, sideTab);
         m_unitSideTabs[i] = sideTab;
     }
-    return 1;
+    return true;
 }
 
 RVA_COMPGEN(0x001051d0, 0x1e, ??_GCSBI_SideTab@@UAEPAXI@Z)
@@ -2365,14 +2345,14 @@ i32 CGruntzStatusBar::HitTestSideTabs(i32 screenX, i32 screenY) {
 // @early-stop
 RVA(0x00105310, 0x11a)
 void CGruntzStatusBar::UpdateOvens() {
-    for (i32 i = 0; i < 5; i++) {
+    for (i32 i = 0; i < GRUNT_OVEN_COUNT; i++) {
         if (m_gruntOvenSlots[i].m_state == GRUNT_OVEN_COOKING) {
             i32 frameIndex = m_gruntOvenSlots[i].m_cookingClock.Elapsed()
                                  / g_buteMgr.GetDword("StatusBar", "GruntOvenDelay", 200)
                              + 1;
-            if (frameIndex >= 0x1a) {
+            if (frameIndex >= GRUNT_OVEN_FRAME_READY) {
                 m_gruntOvenSlots[i].m_state = GRUNT_OVEN_READY;
-                frameIndex = 0x1a;
+                frameIndex = GRUNT_OVEN_FRAME_READY;
                 PlayRegistryCueIfElapsed(
                     g_gameReg->World()->SoundRegistry(),
                     "GAME_COOKINGCOMPLETE"
@@ -2401,42 +2381,42 @@ void CGruntzStatusBar::UpdateWell() {
     if (m_gruntWellLevel == GRUNT_WELL_FULL) {
         if (StartNextOven()) {
             changed = true;
-            SetGruntWell(GRUNT_WELL_EMPTY);
+            SetWellLevel(GRUNT_WELL_EMPTY);
         }
     }
     if (changed) {
         if (m_gruntWellGoo && m_gruntWellBackground) {
             m_gruntWellBackground->RequestRedraw();
             i32 fill = m_gruntWellLevel;
-            CSBI_WellGoo* sink = m_gruntWellGoo;
-            sink->m_fillPercent = fill;
-            sink->RequestRedraw();
+            CSBI_WellGoo* wellGoo = m_gruntWellGoo;
+            wellGoo->m_fillPercent = fill;
+            wellGoo->RequestRedraw();
         }
     }
 }
 
 RVA(0x00105520, 0x21)
 void CGruntzStatusBar::ResetOvens() {
-    for (i32 i = 0; i < 5; i++) {
+    for (i32 i = 0; i < GRUNT_OVEN_COUNT; i++) {
         ResetOven(i);
     }
-    m_selectedGruntOvenSlot = -1;
+    m_selectedGruntOvenSlot = GRUNT_OVEN_NONE;
 }
 
 RVA(0x00105560, 0x33)
 void CGruntzStatusBar::ResetOven(i32 idx) {
     m_gruntOvenSlots[idx].m_state = GRUNT_OVEN_EMPTY;
-    m_gruntOvenSlots[idx].m_frameIndex = 1;
+    m_gruntOvenSlots[idx].m_frameIndex = GRUNT_OVEN_FRAME_EMPTY;
     if (m_gruntOvenImages[idx]) {
-        m_gruntOvenImages[idx]->SetFrameIndex(1);
+        m_gruntOvenImages[idx]->SetFrameIndex(GRUNT_OVEN_FRAME_EMPTY);
     }
 }
 
 RVA(0x001055b0, 0x109)
-i32 CGruntzStatusBar::StartOven(i32 idx) {
-    GruntOvenSlot* sp = &m_gruntOvenSlots[idx];
-    if (sp->m_state != GRUNT_OVEN_EMPTY) {
-        return 0;
+b32 CGruntzStatusBar::StartOven(i32 idx) {
+    GruntOvenSlot* oven = &m_gruntOvenSlots[idx];
+    if (oven->m_state != GRUNT_OVEN_EMPTY) {
+        return false;
     }
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ && m_layoutLocked == false) {
         if (m_position == STATUSBAR_HIDDEN) {
@@ -2447,28 +2427,28 @@ i32 CGruntzStatusBar::StartOven(i32 idx) {
         }
         Redraw();
     }
-    sp->m_state = GRUNT_OVEN_COOKING;
+    oven->m_state = GRUNT_OVEN_COOKING;
 
     m_gruntOvenSlots[idx].m_cookingClock.Start(INT_MAX);
     PlayVisibleTabCue(this, TAB_GRUNTZ, "GAME_GOOCOOKING1");
-    return 1;
+    return true;
 }
 
 RVA(0x00105710, 0x23)
-i32 CGruntzStatusBar::StartNextOven() {
-    for (i32 i = 0; i < 5; i++) {
+b32 CGruntzStatusBar::StartNextOven() {
+    for (i32 i = 0; i < GRUNT_OVEN_COUNT; i++) {
         if (StartOven(i)) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00105750, 0x1f)
 void CGruntzStatusBar::AddWellGoo(i32 delta) {
-    i32 v = m_gruntWellLevel + delta;
-    v = min(v, GRUNT_WELL_FULL);
-    m_gruntWellTargetLevel = v;
+    i32 level = m_gruntWellLevel + delta;
+    level = min(level, GRUNT_WELL_FULL);
+    m_gruntWellTargetLevel = level;
 }
 
 // @dead-code
@@ -2486,16 +2466,15 @@ void CGruntzStatusBar::SetWellGooLevel(i32 value) {
 }
 
 RVA(0x001057d0, 0x13)
-void CGruntzStatusBar::SetGruntWell(i32 value) {
+void CGruntzStatusBar::SetWellLevel(i32 value) {
     m_gruntWellTargetLevel = value;
     m_gruntWellLevel = value;
 }
 
 RVA(0x00105800, 0x9e)
-i32 CGruntzStatusBar::SelectUnitAndCenterCamera(i32 unitIndex, i32 trackUnit) {
+b32 CGruntzStatusBar::SelectUnitAndCenterCamera(i32 unitIndex, b32 trackUnit) {
     i32 playerIndex = g_curPlayer;
-    if (g_gameReg->GetTriggerMgr()->SelectGrunt(playerIndex, unitIndex, 0, 0) != 0) {
-
+    if (g_gameReg->GetTriggerMgr()->SelectGrunt(playerIndex, unitIndex, 0, 0)) {
         CGrunt* grunt = g_gameReg->GetTriggerMgr()->UnitAt(playerIndex, unitIndex);
         if (grunt != NULL) {
             (static_cast<CPlay*>(g_gameReg->GetCurrentState()))
@@ -2503,16 +2482,16 @@ i32 CGruntzStatusBar::SelectUnitAndCenterCamera(i32 unitIndex, i32 trackUnit) {
                     grunt->GetSpriteObject()->m_screenX,
                     grunt->GetSpriteObject()->m_screenY
                 );
-            if (trackUnit != 0) {
+            if (trackUnit) {
                 CGruntMgr* triggerMgr = g_gameReg->GetTriggerMgr();
                 if (triggerMgr->IsGruntSelected(playerIndex, unitIndex)) {
                     triggerMgr->SetCameraTarget(playerIndex, unitIndex);
                 }
             }
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x001058d0, 0x34)
@@ -2533,83 +2512,83 @@ void CGruntzStatusBar::Reset() {
     m_gruntWellLevel = GRUNT_WELL_EMPTY;
     ResetConveyorBelts();
     ResetGruntMachine();
-    ResetResourceSlots();
+    ResetResourceChipz();
     m_destructButtonFrame = DESTRUCT_FRAME_IDLE;
     m_destructWarningState = DESTRUCT_WARNING_INACTIVE;
 }
 
 RVA(0x00105990, 0x3b4)
 void CGruntzStatusBar::UpdateConveyorBelts() {
-    for (i32 i = 0; i < 3; i++) {
-        switch (m_conveyorSlots[i].m_state) {
-            case HLROW_IDLE_CYCLE:
-                if (++m_conveyorSlots[i].m_counter > 9) {
-                    m_conveyorSlots[i].m_counter = 1;
+    for (i32 i = 0; i < RESOURCE_CATEGORY_COUNT; i++) {
+        switch (m_conveyorBelts[i].m_state) {
+            case BELT_RUNNING:
+                if (++m_conveyorBelts[i].m_frameIndex > BELT_RUNNING_LAST) {
+                    m_conveyorBelts[i].m_frameIndex = BELT_RUNNING_FIRST;
                 }
                 break;
-            case HLROW_RAMP_UP_LOW:
-                if (m_conveyorSlots[i].m_clock.Expired()) {
-                    if (++m_conveyorSlots[i].m_counter >= 0x12) {
-                        m_conveyorSlots[i].m_counter = 0x12;
-                        m_conveyorSlots[i].m_state = IDX(HLROW_HOLD_LOW);
-                        m_conveyorSlots[i].m_clock.Start(
-                            g_buteMgr.GetDword("StatusBar", "ConveyorBeltHoldDelay", 0x1f4)
+            case BELT_DROPPING:
+                if (m_conveyorBelts[i].m_clock.Expired()) {
+                    if (++m_conveyorBelts[i].m_frameIndex >= BELT_DROP_LAST) {
+                        m_conveyorBelts[i].m_frameIndex = BELT_DROP_LAST;
+                        m_conveyorBelts[i].m_state = IDX(BELT_DROPPED);
+                        m_conveyorBelts[i].m_clock.Start(
+                            g_buteMgr.GetDword("StatusBar", "ConveyorBeltHoldDelay", 500)
                         );
                         SetFallingItem(
-                            m_deliveryPickupType,
-                            m_deliveryItemRect.left + 0xc,
-                            m_deliveryItemRect.top + 0xc
+                            m_nextItem,
+                            m_nextItemRect.left + 0xc,
+                            m_nextItemRect.top + 0xc
                         );
                         SetNextItem();
                     }
                 }
                 break;
-            case HLROW_RAMP_DOWN_LOW:
-                if (m_conveyorSlots[i].m_clock.Expired()) {
-                    if (--m_conveyorSlots[i].m_counter < 0xa) {
-                        m_conveyorSlots[i].m_state = IDX(HLROW_OFF);
-                        m_conveyorSlots[i].m_counter = 1;
+            case BELT_BACKING_UP:
+                if (m_conveyorBelts[i].m_clock.Expired()) {
+                    if (--m_conveyorBelts[i].m_frameIndex < BELT_DROP_FIRST) {
+                        m_conveyorBelts[i].m_state = IDX(BELT_STOPPED);
+                        m_conveyorBelts[i].m_frameIndex = BELT_RUNNING_FIRST;
                     }
                 }
                 break;
-            case HLROW_RAMP_UP_HIGH:
-                if (m_conveyorSlots[i].m_clock.Expired()) {
-                    if (++m_conveyorSlots[i].m_counter >= 0x18) {
-                        m_conveyorSlots[i].m_counter = 0x18;
-                        m_conveyorSlots[i].m_state = IDX(HLROW_HOLD_HIGH);
-                        m_conveyorSlots[i].m_clock.Start(
-                            g_buteMgr.GetDword("StatusBar", "ConveyorBeltHoldInDelay", 0x1f4)
+            case BELT_RETRACTING:
+                if (m_conveyorBelts[i].m_clock.Expired()) {
+                    if (++m_conveyorBelts[i].m_frameIndex >= BELT_RETRACT_LAST) {
+                        m_conveyorBelts[i].m_frameIndex = BELT_RETRACT_LAST;
+                        m_conveyorBelts[i].m_state = IDX(BELT_RETRACTED);
+                        m_conveyorBelts[i].m_clock.Start(
+                            g_buteMgr.GetDword("StatusBar", "ConveyorBeltHoldInDelay", 500)
                         );
-                        m_resourceDeliveryPhase = BELT_FALLING_OFF;
-                        m_resourceDeliveryClock.Start(
-                            g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 0x32)
+                        m_nextItemState = NEXT_ITEM_DROPPING;
+                        m_nextItemClock.Start(
+                            g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50)
                         );
                     }
                 }
                 break;
-            case HLROW_RAMP_DOWN_HIGH:
-                if (m_conveyorSlots[i].m_clock.Expired()) {
-                    if (--m_conveyorSlots[i].m_counter < 0x13) {
-                        m_conveyorSlots[i].m_state = IDX(HLROW_OFF);
-                        m_conveyorSlots[i].m_counter = 1;
+            case BELT_RETURNING:
+                if (m_conveyorBelts[i].m_clock.Expired()) {
+                    if (--m_conveyorBelts[i].m_frameIndex < BELT_RETRACT_FIRST) {
+                        m_conveyorBelts[i].m_state = IDX(BELT_STOPPED);
+                        m_conveyorBelts[i].m_frameIndex = BELT_RUNNING_FIRST;
                     }
                 }
                 break;
-            case HLROW_HOLD_HIGH:
-                if (m_conveyorSlots[i].m_clock.Expired()) {
+            case BELT_RETRACTED:
+                if (m_conveyorBelts[i].m_clock.Expired()) {
                     PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZBELTRETURN");
-                    m_conveyorSlots[i].m_state = IDX(HLROW_RAMP_DOWN_HIGH);
+                    m_conveyorBelts[i].m_state = IDX(BELT_RETURNING);
                 }
                 break;
-            case HLROW_HOLD_LOW:
-                if (m_conveyorSlots[i].m_clock.Expired()) {
+            case BELT_DROPPED:
+                if (m_conveyorBelts[i].m_clock.Expired()) {
                     PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZBELTBACKUP");
-                    m_conveyorSlots[i].m_state = IDX(HLROW_RAMP_DOWN_LOW);
+                    m_conveyorBelts[i].m_state = IDX(BELT_BACKING_UP);
                 }
                 break;
         }
-        if (m_conveyorSprites[i]) {
-            m_conveyorSprites[i]->SetFrameIndex(m_conveyorSlots[i].m_counter);
+        if (m_conveyorBeltImages[i]) {
+            m_conveyorBeltImages[i]->SetFrameIndex(m_conveyorBelts[i].m_frameIndex);
         }
     }
 }
@@ -2619,26 +2598,26 @@ void CGruntzStatusBar::UpdateGruntMachine() {
     switch (m_rightMachine.m_state) {
         case MACHINE_RIGHT_RUNNING:
             if (m_rightMachine.m_clock.Expired()) {
-                if (++m_rightMachine.m_counter > 0x34) {
+                if (++m_rightMachine.m_frameIndex > RIGHT_MACHINE_RUNNING_LAST) {
                     SetRightMachine(
-                        0x2b,
+                        RIGHT_MACHINE_RUNNING_FIRST,
                         MACHINE_RIGHT_RUNNING,
-                        g_buteMgr.GetDword("StatusBar", "RightMachineRunningDelay", 0x7d)
+                        g_buteMgr.GetDword("StatusBar", "RightMachineRunningDelay", 125)
                     );
                 } else {
                     m_rightMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "RightMachineRunningDelay", 0x7d)
+                        g_buteMgr.GetDword("StatusBar", "RightMachineRunningDelay", 125)
                     );
                 }
             }
             break;
         case MACHINE_RIGHT_SPEWING:
             if (m_rightMachine.m_clock.Expired()) {
-                if (++m_rightMachine.m_counter > 0x44) {
-                    SetRightMachine(0x2b, MACHINE_STOPPED, INT_MAX);
+                if (++m_rightMachine.m_frameIndex > RIGHT_MACHINE_SPEWING_LAST) {
+                    SetRightMachine(RIGHT_MACHINE_RUNNING_FIRST, MACHINE_STOPPED, INT_MAX);
                 } else {
                     m_rightMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "RightMachineSpewingDelay", 0x7d)
+                        g_buteMgr.GetDword("StatusBar", "RightMachineSpewingDelay", 125)
                     );
                 }
             }
@@ -2648,122 +2627,114 @@ void CGruntzStatusBar::UpdateGruntMachine() {
     switch (m_leftMachine.m_state) {
         case MACHINE_SNOOZING:
             if (m_leftMachine.m_clock.Expired()) {
-                if (++m_leftMachine.m_counter > 8) {
+                if (++m_leftMachine.m_frameIndex > LEFT_MACHINE_SNOOZING_LAST) {
                     SetLeftMachine(
-                        1,
+                        LEFT_MACHINE_SNOOZING_FIRST,
                         MACHINE_SNOOZING,
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 0x64)
+                        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
                     );
                 } else {
                     m_leftMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 0x64)
+                        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
                     );
                 }
             }
             break;
         case MACHINE_WAKING:
             if (m_leftMachine.m_clock.Expired()) {
-                if (++m_leftMachine.m_counter > 0x13) {
+                if (++m_leftMachine.m_frameIndex > LEFT_MACHINE_WAKING_LAST) {
                     SetLeftMachine(
-                        0x14,
+                        LEFT_MACHINE_WHEEL_FIRST,
                         MACHINE_TURNING_WHEEL,
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 0x64)
+                        g_buteMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 100)
                     );
                     SetRightMachine(
-                        0x2b,
+                        RIGHT_MACHINE_RUNNING_FIRST,
                         MACHINE_RIGHT_RUNNING,
-                        g_buteMgr.GetDword("StatusBar", "RightMachineRunningDelay", 0x7d)
+                        g_buteMgr.GetDword("StatusBar", "RightMachineRunningDelay", 125)
                     );
-                    for (i32 i = 0; i < 3; i++) {
-                        m_conveyorSlots[i].m_state = IDX(HLROW_IDLE_CYCLE);
-                        m_conveyorSlots[i].m_value = 1;
+                    for (i32 i = 0; i < RESOURCE_CATEGORY_COUNT; i++) {
+                        m_conveyorBelts[i].m_state = IDX(BELT_RUNNING);
+                        m_conveyorBelts[i].m_frameIndex = BELT_RUNNING_FIRST;
                     }
-                    m_resourceDeliveryPhase = BELT_IN_MACHINE;
-                    m_resourceDeliveryClock.Start(
-                        g_buteMgr.GetDword("StatusBar", "NextItemDelay", 0x64)
-                    );
+                    m_nextItemState = NEXT_ITEM_ENTERING;
+                    m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
                     PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZMACHINE");
                 } else {
                     m_leftMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineWakingDelay", 0x64)
+                        g_buteMgr.GetDword("StatusBar", "LeftMachineWakingDelay", 100)
                     );
                 }
             }
             break;
         case MACHINE_TURNING_WHEEL:
             if (m_leftMachine.m_clock.Expired()) {
-                if (++m_leftMachine.m_counter > 0x1d) {
+                if (++m_leftMachine.m_frameIndex > LEFT_MACHINE_WHEEL_LAST) {
                     SetLeftMachine(
-                        0x14,
+                        LEFT_MACHINE_WHEEL_FIRST,
                         MACHINE_TURNING_WHEEL,
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 0x64)
+                        g_buteMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 100)
                     );
                 } else {
                     m_leftMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 0x64)
+                        g_buteMgr.GetDword("StatusBar", "LeftMachineTurningWheelDelay", 100)
                     );
                 }
             }
             break;
         case MACHINE_LEVER:
             if (m_leftMachine.m_clock.Expired()) {
-                if (++m_leftMachine.m_counter == MACHINE_LEVER_RELEASE_FRAME) {
+                if (++m_leftMachine.m_frameIndex == LEFT_MACHINE_LEVER_RELEASE) {
                     b32 found = false;
-                    i32 r = 3;
-                    i32 col;
-                    PickupType which = static_cast<PickupType>(m_deliveryPickupType);
-                    if (which >= PICKUP_BRICKZ_FIRST) {
-                        col = 2;
-                    } else {
-                        col = (which >= PICKUP_TOYZ_FIRST) ? 1 : 0;
-                    }
-                    while (!found && r >= 0) {
-                        if (m_resourceSlots[col][r].m_state == IDX(HLROW_OFF)) {
+                    i32 row = RESOURCE_ROW_COUNT - 1;
+                    i32 category = GetResourceCategory(m_nextItem);
+                    while (!found && row >= 0) {
+                        if (m_resourceChips[category][row].m_state == RESOURCE_CHIP_EMPTY) {
                             found = true;
                         } else {
-                            r--;
+                            row--;
                         }
                     }
                     if (found) {
-                        m_conveyorSlots[col].m_state = IDX(HLROW_RAMP_UP_HIGH);
-                        m_conveyorSlots[col].m_counter = 0x13;
+                        m_conveyorBelts[category].m_state = IDX(BELT_RETRACTING);
+                        m_conveyorBelts[category].m_frameIndex = BELT_RETRACT_FIRST;
                         PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZBELTRETRACT");
                     } else {
-                        m_conveyorSlots[col].m_state = IDX(HLROW_RAMP_UP_LOW);
-                        m_conveyorSlots[col].m_counter = 0xa;
+                        m_conveyorBelts[category].m_state = IDX(BELT_DROPPING);
+                        m_conveyorBelts[category].m_frameIndex = BELT_DROP_FIRST;
                         PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZBELTDROP");
                     }
-                    m_conveyorSlots[col].m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "ConveyorBeltDelay", 0x64)
+                    m_conveyorBelts[category].m_clock.Start(
+                        g_buteMgr.GetDword("StatusBar", "ConveyorBeltDelay", 100)
                     );
                 }
-                if (m_leftMachine.m_counter > 0x2a) {
+                if (m_leftMachine.m_frameIndex > LEFT_MACHINE_LEVER_LAST) {
                     SetLeftMachine(
-                        1,
+                        LEFT_MACHINE_SNOOZING_FIRST,
                         MACHINE_SNOOZING,
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 0x64)
+                        g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
                     );
                 } else {
                     m_leftMachine.m_clock.Start(
-                        g_buteMgr.GetDword("StatusBar", "LeftMachineLeverDelay", 0x64)
+                        g_buteMgr.GetDword("StatusBar", "LeftMachineLeverDelay", 100)
                     );
                 }
             }
             break;
     }
 
-    if (m_machineDisplay) {
-        m_machineDisplay->SetFrames(m_leftMachine.m_counter, m_rightMachine.m_counter);
+    if (m_gruntMachineImage) {
+        m_gruntMachineImage->SetFrames(m_leftMachine.m_frameIndex, m_rightMachine.m_frameIndex);
     }
 }
 
 RVA(0x00106610, 0x3b)
 void CGruntzStatusBar::ResetConveyorBelts() {
-    for (i32 i = 0; i < 3; i++) {
-        m_conveyorSlots[i].m_state = IDX(HLROW_OFF);
-        m_conveyorSlots[i].m_value = 1;
-        if (m_conveyorSprites[i]) {
-            m_conveyorSprites[i]->SetFrameIndex(-1);
+    for (i32 i = 0; i < RESOURCE_CATEGORY_COUNT; i++) {
+        m_conveyorBelts[i].m_state = IDX(BELT_STOPPED);
+        m_conveyorBelts[i].m_frameIndex = BELT_RUNNING_FIRST;
+        if (m_conveyorBeltImages[i]) {
+            m_conveyorBeltImages[i]->SetFrameIndex(SBI_DEFAULT);
         }
     }
 }
@@ -2771,29 +2742,29 @@ void CGruntzStatusBar::ResetConveyorBelts() {
 RVA(0x00106660, 0x68)
 void CGruntzStatusBar::ResetGruntMachine() {
     SetLeftMachine(
-        1,
+        LEFT_MACHINE_SNOOZING_FIRST,
         MACHINE_SNOOZING,
         g_buteMgr.GetDword("StatusBar", "LeftMachineSnoozingDelay", 100)
     );
-    SetRightMachine(0x2b, MACHINE_STOPPED, INT_MAX);
-    if (m_machineDisplay) {
-        m_machineDisplay->SetFrames(m_leftMachine.m_counter, m_rightMachine.m_counter);
+    SetRightMachine(RIGHT_MACHINE_RUNNING_FIRST, MACHINE_STOPPED, INT_MAX);
+    if (m_gruntMachineImage) {
+        m_gruntMachineImage->SetFrames(m_leftMachine.m_frameIndex, m_rightMachine.m_frameIndex);
     }
-    m_resourceDeliveryActive = false;
-    m_pendingResourceDeliveries = 0;
+    m_gruntMachineRunning = false;
+    m_pendingItemCount = 0;
 }
 
 RVA(0x001066f0, 0x3b)
-void CGruntzStatusBar::SetLeftMachine(i32 initialFrame, i32 state, unsigned long frameDelayMs) {
-    m_leftMachine.m_counter = initialFrame;
-    m_leftMachine.m_state = IDX(state);
+void CGruntzStatusBar::SetLeftMachine(i32 frameIndex, i32 state, unsigned long frameDelayMs) {
+    m_leftMachine.m_frameIndex = frameIndex;
+    m_leftMachine.m_state = state;
     m_leftMachine.m_clock.Start(frameDelayMs);
 }
 
 RVA(0x00106740, 0x3b)
-void CGruntzStatusBar::SetRightMachine(i32 initialFrame, i32 state, unsigned long frameDelayMs) {
-    m_rightMachine.m_counter = initialFrame;
-    m_rightMachine.m_state = IDX(state);
+void CGruntzStatusBar::SetRightMachine(i32 frameIndex, i32 state, unsigned long frameDelayMs) {
+    m_rightMachine.m_frameIndex = frameIndex;
+    m_rightMachine.m_state = state;
     m_rightMachine.m_clock.Start(frameDelayMs);
 }
 
@@ -2801,68 +2772,62 @@ RVA(0x00106790, 0x62)
 void CGruntzStatusBar::FinishGruntPlacement(b32 placed) {
     if (placed) {
         ResetOven(m_selectedGruntOvenSlot);
-        m_selectedGruntOvenSlot = -1;
+        m_selectedGruntOvenSlot = GRUNT_OVEN_NONE;
     } else {
-        m_gruntOvenSlots[m_selectedGruntOvenSlot].m_frameIndex = s_gruntOvenReadyFrame;
+        m_gruntOvenSlots[m_selectedGruntOvenSlot].m_frameIndex = GRUNT_OVEN_FRAME_READY;
         if (m_gruntOvenImages[m_selectedGruntOvenSlot]) {
             m_gruntOvenImages[m_selectedGruntOvenSlot]->SetFrameIndex(
                 m_gruntOvenSlots[m_selectedGruntOvenSlot].m_frameIndex
             );
         }
-        m_selectedGruntOvenSlot = -1;
+        m_selectedGruntOvenSlot = GRUNT_OVEN_NONE;
     }
 }
 
 RVA(0x00106820, 0xa8)
-void CGruntzStatusBar::FinishResourcePlacement(i32 consumed, i32 pickupValue) {
+void CGruntzStatusBar::FinishResourcePlacement(b32 consumed, i32 pickup) {
     if (m_selectedResourceRow == RESOURCE_ROW_NONE) {
         return;
     }
-    PickupType item = static_cast<PickupType>(pickupValue);
-    i32 category;
-    if (item >= PICKUP_BRICKZ_FIRST) {
-        category = 2;
-    } else {
-        category = (item >= PICKUP_TOYZ_FIRST);
-    }
-    if (consumed != 0) {
-        ClearResourceSlot(category, m_selectedResourceRow);
+    i32 category = GetResourceCategory(pickup);
+    if (consumed) {
+        ResetResourceChip(category, IDX(m_selectedResourceRow));
         for (i32 row = IDX(m_selectedResourceRow) - 1; row >= 0; row--) {
-            if (m_resourceSlots[category][row].m_state == IDX(HLROW_IDLE_CYCLE)) {
-                m_resourceSlots[category][row + 1].m_state = IDX(HLROW_IDLE_CYCLE);
-                m_resourceSlots[category][row + 1].m_value = m_resourceSlots[category][row].m_value;
-                m_resourceSlots[category][row].m_state = IDX(HLROW_OFF);
-                m_resourceSlots[category][row].m_value = 0;
+            if (m_resourceChips[category][row].m_state == RESOURCE_CHIP_STORED) {
+                m_resourceChips[category][row + 1].m_state = RESOURCE_CHIP_STORED;
+                m_resourceChips[category][row + 1].m_frameIndex =
+                    m_resourceChips[category][row].m_frameIndex;
+                m_resourceChips[category][row].m_state = RESOURCE_CHIP_EMPTY;
+                m_resourceChips[category][row].m_frameIndex = IDX(PICKUP_NONE);
             }
         }
     } else {
-        m_resourceSlots[category][IDX(m_selectedResourceRow)].m_value = pickupValue;
+        m_resourceChips[category][IDX(m_selectedResourceRow)].m_frameIndex = pickup;
     }
     RefreshResourceImages();
     m_selectedResourceRow = RESOURCE_ROW_NONE;
 }
 
 RVA(0x00106900, 0x8d)
-void CGruntzStatusBar::ResetResourceSlots() {
-    for (i32 i = 0; i < 4; i++) {
-        ResourceSlotRow row = static_cast<ResourceSlotRow>(i);
-        ClearResourceSlot(0, row);
-        ClearResourceSlot(1, row);
-        ClearResourceSlot(2, row);
+void CGruntzStatusBar::ResetResourceChipz() {
+    for (i32 i = 0; i < RESOURCE_ROW_COUNT; i++) {
+        ResetResourceChip(RESOURCE_TOOLZ, i);
+        ResetResourceChip(RESOURCE_TOYZ, i);
+        ResetResourceChip(RESOURCE_BRICKZ, i);
     }
-    m_resourceDeliveryPhase = BELT_IDLE;
-    m_deliveryPickupType = 0;
-    m_grinderState = FALLING_ITEM_INACTIVE;
-    m_grinderPickupType = 0;
-    SetRect(&m_grinderItemRect, 0, 0, 1, 1);
-    SetRect(&m_deliveryItemRect, 0x49, 0xd7, 0x61, 0xef);
+    m_nextItemState = NEXT_ITEM_IDLE;
+    m_nextItem = IDX(PICKUP_NONE);
+    m_fallingItemState = FALLING_ITEM_INACTIVE;
+    m_fallingItem = IDX(PICKUP_NONE);
+    SetRect(&m_fallingItemRect, 0, 0, 1, 1);
+    SetRect(&m_nextItemRect, 0x49, 0xd7, 0x61, 0xef);
     m_selectedResourceRow = RESOURCE_ROW_NONE;
 }
 
 RVA(0x001069c0, 0x2e)
-void CGruntzStatusBar::ClearResourceSlot(i32 category, ResourceSlotRow row) {
-    m_resourceSlots[category][IDX(row)].m_state = IDX(HLROW_OFF);
-    m_resourceSlots[category][IDX(row)].m_value = 0;
+void CGruntzStatusBar::ResetResourceChip(i32 category, i32 row) {
+    m_resourceChips[category][row].m_state = RESOURCE_CHIP_EMPTY;
+    m_resourceChips[category][row].m_frameIndex = IDX(PICKUP_NONE);
     RefreshResourceImages();
 }
 
@@ -2877,191 +2842,170 @@ void CGruntzStatusBar::RefreshResourceImages() {
     if (m_resourceWindowBackground) {
         m_resourceWindowBackground->RequestRedraw();
     }
-    if (m_deliveryItemDisplay && m_deliveryPickupType) {
-        m_deliveryItemDisplay->SetFrameIndex(m_deliveryPickupType);
+    if (m_nextItemImage && m_nextItem) {
+        m_nextItemImage->SetFrameIndex(m_nextItem);
     }
 
-    for (i32 row = 0; row < 4; row++) {
-        if (m_resourceSlotSprites[0][row]) {
-            m_resourceSlotSprites[0][row]->SetFrameIndex(m_resourceSlots[0][row].m_value);
+    for (i32 row = 0; row < RESOURCE_ROW_COUNT; row++) {
+        if (m_resourceChipImages[RESOURCE_TOOLZ][row]) {
+            m_resourceChipImages[RESOURCE_TOOLZ][row]->SetFrameIndex(
+                m_resourceChips[RESOURCE_TOOLZ][row].m_frameIndex
+            );
         }
-        if (m_resourceSlotSprites[1][row]) {
-            m_resourceSlotSprites[1][row]->SetFrameIndex(m_resourceSlots[1][row].m_value);
+        if (m_resourceChipImages[RESOURCE_TOYZ][row]) {
+            m_resourceChipImages[RESOURCE_TOYZ][row]->SetFrameIndex(
+                m_resourceChips[RESOURCE_TOYZ][row].m_frameIndex
+            );
         }
-        if (m_resourceSlotSprites[2][row]) {
-            m_resourceSlotSprites[2][row]->SetFrameIndex(m_resourceSlots[2][row].m_value);
+        if (m_resourceChipImages[RESOURCE_BRICKZ][row]) {
+            m_resourceChipImages[RESOURCE_BRICKZ][row]->SetFrameIndex(
+                m_resourceChips[RESOURCE_BRICKZ][row].m_frameIndex
+            );
         }
     }
 
     if (m_resourceMachineFramework) {
         m_resourceMachineFramework->RequestRedraw();
     }
-    if (m_grinderItemDisplay) {
-        m_grinderItemDisplay->SetFrameIndex(m_grinderPickupType);
+    if (m_fallingItemImage) {
+        m_fallingItemImage->SetFrameIndex(m_fallingItem);
     }
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00106af0, 0x37)
-i32 CGruntzStatusBar::AddResourceToRow(i32 pickupValue, i32 row) {
-    PickupType item = static_cast<PickupType>(pickupValue);
-    i32 category;
-    if (item >= PICKUP_BRICKZ_FIRST) {
-        category = 2;
-    } else {
-        category = (item >= PICKUP_TOYZ_FIRST);
-    }
-    return AddResourceToSlot(category, pickupValue, row);
+b32 CGruntzStatusBar::AddResourceChip(i32 pickup, i32 row) {
+    i32 category = GetResourceCategory(pickup);
+    return AddResourceChip(category, pickup, row);
 }
 
 RVA(0x00106b40, 0x44)
-i32 CGruntzStatusBar::AddResourceToSlot(i32 category, i32 pickupValue, i32 row) {
-    if (m_resourceSlots[category][row].m_state != IDX(HLROW_OFF)) {
-        return 0;
+b32 CGruntzStatusBar::AddResourceChip(i32 category, i32 pickup, i32 row) {
+    if (m_resourceChips[category][row].m_state != RESOURCE_CHIP_EMPTY) {
+        return false;
     }
-    m_resourceSlots[category][row].m_value = pickupValue;
-    m_resourceSlots[category][row].m_state = IDX(HLROW_IDLE_CYCLE);
+    m_resourceChips[category][row].m_frameIndex = pickup;
+    m_resourceChips[category][row].m_state = RESOURCE_CHIP_STORED;
     RefreshResourceImages();
-    return 1;
+    return true;
 }
 
 RVA(0x00106bb0, 0x7d8)
 void CGruntzStatusBar::UpdateNextItem() {
     b32 redraw = false;
     b32 moved = false;
-    switch (m_resourceDeliveryPhase) {
-        case BELT_IN_MACHINE:
-            if (m_resourceDeliveryClock.Expired()) {
+    switch (m_nextItemState) {
+        case NEXT_ITEM_ENTERING:
+            if (m_nextItemClock.Expired()) {
                 OFFSET_RECT_X_EDGES(
-                    m_deliveryItemRect,
+                    m_nextItemRect,
                     g_buteMgr.GetInt("StatusBar", "NextItemSpeed", 2),
                     g_buteMgr.GetInt("StatusBar", "NextItemSpeed", 2)
                 );
                 moved = true;
-                m_resourceDeliveryClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "NextItemDelay", 0x64)
-                );
+                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
             }
-            if (m_deliveryItemRect.left >= 0x6d) {
-                m_deliveryItemRect.left = 0x6d;
-                m_deliveryItemRect.right = 0x84;
+            if (m_nextItemRect.left >= 0x6d) {
+                m_nextItemRect.left = 0x6d;
+                m_nextItemRect.right = 0x84;
                 moved = true;
-                m_resourceDeliveryPhase = BELT_SPEWING;
-                m_resourceDeliveryClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "NextItemInMachineTime", 0x7d0)
+                m_nextItemState = NEXT_ITEM_IN_MACHINE;
+                m_nextItemClock.Start(
+                    g_buteMgr.GetDword("StatusBar", "NextItemInMachineTime", 2000)
                 );
             }
             redraw = true;
             break;
-        case BELT_SPEWING:
-            if (m_resourceDeliveryClock.Expired()) {
+        case NEXT_ITEM_IN_MACHINE:
+            if (m_nextItemClock.Expired()) {
                 SetRightMachine(
-                    0x35,
+                    RIGHT_MACHINE_SPEWING_FIRST,
                     MACHINE_RIGHT_SPEWING,
-                    g_buteMgr.GetDword("StatusBar", "RightMachineSpewingDelay", 0x7d)
+                    g_buteMgr.GetDword("StatusBar", "RightMachineSpewingDelay", 125)
                 );
-                m_resourceDeliveryPhase = BELT_DROP_START;
-                m_resourceDeliveryClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "NextItemWaitTime", 0x1f4)
-                );
+                m_nextItemState = NEXT_ITEM_WAITING;
+                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemWaitTime", 500));
             }
             break;
-        case BELT_DROP_START:
-            if (m_resourceDeliveryClock.Expired()) {
-                m_resourceDeliveryPhase = BELT_FALLING;
+        case NEXT_ITEM_WAITING:
+            if (m_nextItemClock.Expired()) {
+                m_nextItemState = NEXT_ITEM_FALLING;
                 PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_CHIPFALLOUT");
-                m_resourceDeliveryClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 0x32)
-                );
+                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50));
             }
             break;
-        case BELT_FALLING:
-            if (m_resourceDeliveryClock.Expired()) {
+        case NEXT_ITEM_FALLING:
+            if (m_nextItemClock.Expired()) {
                 OFFSET_RECT_Y_EDGES(
-                    m_deliveryItemRect,
+                    m_nextItemRect,
                     g_buteMgr.GetInt("StatusBar", "FallingItemSpeed", 2),
                     g_buteMgr.GetInt("StatusBar", "FallingItemSpeed", 2)
                 );
                 moved = true;
-                m_resourceDeliveryClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 0x32)
-                );
+                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50));
             }
-            if (m_deliveryItemRect.bottom >= 0x11c) {
-                m_deliveryItemRect.bottom = 0x11c;
-                m_deliveryItemRect.top = 0x104;
+            if (m_nextItemRect.bottom >= 0x11c) {
+                m_nextItemRect.bottom = 0x11c;
+                m_nextItemRect.top = 0x104;
                 moved = true;
                 PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_CHIPLAND");
-                m_resourceDeliveryPhase = BELT_TRAVELLING;
-                m_resourceDeliveryClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "NextItemDelay", 0x64)
-                );
-                PickupType activeItem = static_cast<PickupType>(m_deliveryPickupType);
-                if (activeItem >= PICKUP_BRICKZ_FIRST) {
-                    m_deliveryTargetX = 0x6d;
-                } else if (activeItem >= PICKUP_TOYZ_FIRST) {
-                    m_deliveryTargetX = 0x45;
+                m_nextItemState = NEXT_ITEM_TRAVELLING;
+                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
+                if (m_nextItem >= PICKUP_BRICKZ_FIRST) {
+                    m_nextItemTargetX = 0x6d;
+                } else if (m_nextItem >= PICKUP_TOYZ_FIRST) {
+                    m_nextItemTargetX = 0x45;
                 } else {
-                    m_deliveryTargetX = 0x1d;
+                    m_nextItemTargetX = 0x1d;
                 }
             }
             redraw = true;
             break;
-        case BELT_TRAVELLING:
-            if (m_resourceDeliveryClock.Expired()) {
+        case NEXT_ITEM_TRAVELLING:
+            if (m_nextItemClock.Expired()) {
                 OFFSET_RECT_X_EDGES(
-                    m_deliveryItemRect,
+                    m_nextItemRect,
                     -g_buteMgr.GetInt("StatusBar", "NextItemSpeed", 2),
                     -g_buteMgr.GetInt("StatusBar", "NextItemSpeed", 2)
                 );
                 moved = true;
-                m_resourceDeliveryClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "NextItemDelay", 0x64)
-                );
+                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "NextItemDelay", 100));
             }
-            if (m_deliveryItemRect.left <= m_deliveryTargetX) {
-                m_deliveryItemRect.left = m_deliveryTargetX;
-                m_deliveryItemRect.right = m_deliveryTargetX + 0x17;
+            if (m_nextItemRect.left <= m_nextItemTargetX) {
+                m_nextItemRect.left = m_nextItemTargetX;
+                m_nextItemRect.right = m_nextItemTargetX + 0x17;
                 moved = true;
                 ResetConveyorBelts();
                 SetLeftMachine(
-                    0x1e,
+                    LEFT_MACHINE_LEVER_FIRST,
                     MACHINE_LEVER,
-                    g_buteMgr.GetDword("StatusBar", "LeftMachineLeverDelay", 0x64)
+                    g_buteMgr.GetDword("StatusBar", "LeftMachineLeverDelay", 100)
                 );
-                m_resourceDeliveryPhase = BELT_IDLE;
+                m_nextItemState = NEXT_ITEM_IDLE;
             }
             redraw = true;
             break;
-        case BELT_FALLING_OFF: {
-            if (m_resourceDeliveryClock.Expired()) {
+        case NEXT_ITEM_DROPPING: {
+            if (m_nextItemClock.Expired()) {
                 OFFSET_RECT_Y_EDGES(
-                    m_deliveryItemRect,
+                    m_nextItemRect,
                     g_buteMgr.GetInt("StatusBar", "FallingItemSpeed", 2),
                     g_buteMgr.GetInt("StatusBar", "(FallingItemSpeed", 2)
                 );
                 moved = true;
-                m_resourceDeliveryClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 0x32)
-                );
+                m_nextItemClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50));
             }
-            i32 col;
-            PickupType item2 = static_cast<PickupType>(m_deliveryPickupType);
-            if (item2 >= PICKUP_BRICKZ_FIRST) {
-                col = 2;
-            } else {
-                col = (item2 >= PICKUP_TOYZ_FIRST) ? 1 : 0;
-            }
+            i32 category = GetResourceCategory(m_nextItem);
             i32 row;
-            for (row = 3; row >= 0; row--) {
-                if (m_resourceSlots[col][row].m_state != IDX(HLROW_IDLE_CYCLE)) {
+            for (row = RESOURCE_ROW_COUNT - 1; row >= 0; row--) {
+                if (m_resourceChips[category][row].m_state != RESOURCE_CHIP_STORED) {
                     break;
                 }
             }
-            if (m_deliveryItemRect.top >= row * 0x20 + 0x13e) {
+            if (m_nextItemRect.top >= row * 0x20 + 0x13e) {
                 PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_CHIPLAND");
-                AddResourceToSlot(col, m_deliveryPickupType, row);
+                AddResourceChip(category, m_nextItem, row);
                 SetNextItem();
             }
             redraw = true;
@@ -3069,13 +3013,13 @@ void CGruntzStatusBar::UpdateNextItem() {
         }
     }
 
-    if (m_deliveryItemDisplay) {
+    if (m_nextItemImage) {
         if (moved) {
-            m_deliveryItemDisplay->SetBounds(CRect(
-                m_deliveryItemRect.left + m_barRect.left,
-                m_deliveryItemRect.top + m_barRect.top,
-                m_deliveryItemRect.right + m_barRect.left,
-                m_deliveryItemRect.bottom + m_barRect.top
+            m_nextItemImage->SetBounds(CRect(
+                m_nextItemRect.left + m_barRect.left,
+                m_nextItemRect.top + m_barRect.top,
+                m_nextItemRect.right + m_barRect.left,
+                m_nextItemRect.bottom + m_barRect.top
             ));
         }
         if (redraw) {
@@ -3086,82 +3030,82 @@ void CGruntzStatusBar::UpdateNextItem() {
 
 // @early-stop
 RVA(0x00107590, 0xc4)
-i32 CGruntzStatusBar::SetFallingItem(i32 pickupValue, i32 barX, i32 barY) {
-    m_grinderPickupType = pickupValue;
-    m_grinderState = FALLING_ITEM_DESCENDING;
-    m_grinderClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 0x32));
-    m_grinderItemRect.left = barX - 0xc;
-    m_grinderItemRect.top = barY - 0xc;
-    m_grinderItemRect.right = barX + 0xc;
-    m_grinderItemRect.bottom = barY + 0xc;
-    if (m_grinderItemDisplay) {
-        m_grinderItemDisplay->SetBounds(CRect(
-            m_grinderItemRect.left + m_barRect.left,
-            m_grinderItemRect.top + m_barRect.top,
-            m_grinderItemRect.right + m_barRect.left,
-            m_grinderItemRect.bottom + m_barRect.top
+b32 CGruntzStatusBar::SetFallingItem(i32 pickup, i32 barX, i32 barY) {
+    m_fallingItem = pickup;
+    m_fallingItemState = FALLING_ITEM_DESCENDING;
+    m_fallingItemClock.Start(g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50));
+    m_fallingItemRect.left = barX - 0xc;
+    m_fallingItemRect.top = barY - 0xc;
+    m_fallingItemRect.right = barX + 0xc;
+    m_fallingItemRect.bottom = barY + 0xc;
+    if (m_fallingItemImage) {
+        m_fallingItemImage->SetBounds(CRect(
+            m_fallingItemRect.left + m_barRect.left,
+            m_fallingItemRect.top + m_barRect.top,
+            m_fallingItemRect.right + m_barRect.left,
+            m_fallingItemRect.bottom + m_barRect.top
         ));
     }
     RefreshResourceImages();
-    return 1;
+    return true;
 }
 
 RVA(0x001076a0, 0x1f3)
 void CGruntzStatusBar::UpdateFallingItem() {
-
-    if (m_grinderState == FALLING_ITEM_INACTIVE) {
+    if (m_fallingItemState == FALLING_ITEM_INACTIVE) {
         return;
     }
 
     b32 redraw = false;
-    if (m_grinderState == FALLING_ITEM_DESCENDING || m_grinderState == FALLING_ITEM_GRINDING) {
-        u32 frameDelayMs = g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 0x32);
+    if (m_fallingItemState == FALLING_ITEM_DESCENDING
+        || m_fallingItemState == FALLING_ITEM_GRINDING) {
+        u32 frameDelayMs = g_buteMgr.GetDword("StatusBar", "FallingItemDelay", 50);
         i32 pixelsPerStep = g_buteMgr.GetInt("StatusBar", "FallingItemSpeed", 4);
 
-        if (m_grinderItemRect.top >= 0x1c7) {
-            m_grinderState = FALLING_ITEM_INACTIVE;
-            m_grinderPickupType = 0;
-        } else if (m_grinderItemRect.bottom >= 0x1bf) {
-            if (m_grinderState != FALLING_ITEM_GRINDING) {
+        if (m_fallingItemRect.top >= 0x1c7) {
+            m_fallingItemState = FALLING_ITEM_INACTIVE;
+            m_fallingItem = IDX(PICKUP_NONE);
+        } else if (m_fallingItemRect.bottom >= 0x1bf) {
+            if (m_fallingItemState != FALLING_ITEM_GRINDING) {
                 PlayVisibleTabCue(this, TAB_RESOURCE, "GAME_REZGRINDING");
-                m_grinderState = FALLING_ITEM_GRINDING;
+                m_fallingItemState = FALLING_ITEM_GRINDING;
             }
-            frameDelayMs = g_buteMgr.GetDword("StatusBar", "FallingItemShredderDelay", 0x64);
+            frameDelayMs = g_buteMgr.GetDword("StatusBar", "FallingItemShredderDelay", 100);
             pixelsPerStep = g_buteMgr.GetInt("StatusBar", "FallingItemShredderSpeed", 2);
         }
 
-        if (m_grinderClock.Expired()) {
-            OFFSET_RECT_Y_EDGES(m_grinderItemRect, pixelsPerStep, pixelsPerStep);
-            if (m_grinderItemDisplay) {
-                m_grinderItemDisplay->SetBounds(CRect(
-                    m_grinderItemRect.left + m_barRect.left,
-                    m_grinderItemRect.top + m_barRect.top,
-                    m_grinderItemRect.right + m_barRect.left,
-                    m_grinderItemRect.bottom + m_barRect.top
+        if (m_fallingItemClock.Expired()) {
+            OFFSET_RECT_Y_EDGES(m_fallingItemRect, pixelsPerStep, pixelsPerStep);
+            if (m_fallingItemImage) {
+                m_fallingItemImage->SetBounds(CRect(
+                    m_fallingItemRect.left + m_barRect.left,
+                    m_fallingItemRect.top + m_barRect.top,
+                    m_fallingItemRect.right + m_barRect.left,
+                    m_fallingItemRect.bottom + m_barRect.top
                 ));
             }
-            m_grinderClock.Start(frameDelayMs);
+            m_fallingItemClock.Start(frameDelayMs);
         }
         redraw = true;
     }
 
-    if (m_grinderItemDisplay != NULL && redraw) {
+    if (m_fallingItemImage != NULL && redraw) {
         RefreshResourceImages();
     }
 }
 
 RVA(0x00107920, 0xb7)
-i32 CGruntzStatusBar::TryDiscardSelectedResourceAt(i32 screenX, i32 screenY, i32 pickupValue) {
+b32 CGruntzStatusBar::TryDiscardSelectedResourceAt(i32 screenX, i32 screenY, i32 pickup) {
     if (m_selectedResourceRow == RESOURCE_ROW_NONE) {
-        return 0;
+        return false;
     }
     CStatusBarItem* conveyorItem = HitTestItems(screenX, screenY);
     if (conveyorItem == NULL) {
-        return 0;
+        return false;
     }
     SbiCommandId command = conveyorItem->GetCommandId();
     if (command != SBICMD_CONVEYOR_TOP && command != SBICMD_CONVEYOR_BOTTOM) {
-        return 0;
+        return false;
     }
 
     i32 clampedScreenX = screenX;
@@ -3175,27 +3119,27 @@ i32 CGruntzStatusBar::TryDiscardSelectedResourceAt(i32 screenX, i32 screenY, i32
     }
     i32 barX = clampedScreenX - m_barRect.left;
     i32 barY = 0x1b3 - m_barRect.top;
-    SetFallingItem(pickupValue, barX, barY);
-    FinishResourcePlacement(1, pickupValue);
-    return 1;
+    SetFallingItem(pickup, barX, barY);
+    FinishResourcePlacement(true, pickup);
+    return true;
 }
 
 RVA(0x00107a10, 0x62)
-i32 CGruntzStatusBar::StartGruntMachine() {
-    if (m_resourceDeliveryActive == false) {
-        if (m_deliveryPickupType == 0) {
-            return 0;
+b32 CGruntzStatusBar::StartGruntMachine() {
+    if (m_gruntMachineRunning == false) {
+        if (m_nextItem == IDX(PICKUP_NONE)) {
+            return false;
         }
         SetLeftMachine(
-            9,
+            LEFT_MACHINE_WAKING_FIRST,
             MACHINE_WAKING,
             g_buteMgr.GetDword("StatusBar", "LeftMachineWakingDelay", 100)
         );
-        m_resourceDeliveryActive = true;
+        m_gruntMachineRunning = true;
     } else {
-        m_pendingResourceDeliveries++;
+        m_pendingItemCount++;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00107aa0, 0x23)
@@ -3224,12 +3168,12 @@ void CGruntzStatusBar::ResetForLevel(i32) {
     GameModeId mode = g_gameReg->GetGameMode();
     if (mode == GAMEMODE_MULTIPLAYER) {
         for (i32 i = 0; i < g_buteMgr.GetInt("Multiplayer", "StartingGruntz", 0); i++) {
-            m_gruntOvenSlots[i].m_frameIndex = s_gruntOvenReadyFrame;
+            m_gruntOvenSlots[i].m_frameIndex = GRUNT_OVEN_FRAME_READY;
             m_gruntOvenSlots[i].m_state = GRUNT_OVEN_READY;
         }
     } else if (mode == GAMEMODE_BATTLEZ) {
         for (i32 i = 0; i < g_buteMgr.GetInt("Battlez", "StartingGruntz", 0); i++) {
-            m_gruntOvenSlots[i].m_frameIndex = s_gruntOvenReadyFrame;
+            m_gruntOvenSlots[i].m_frameIndex = GRUNT_OVEN_FRAME_READY;
             m_gruntOvenSlots[i].m_state = GRUNT_OVEN_READY;
         }
     }
@@ -3243,8 +3187,9 @@ void CGruntzStatusBar::ResetForLevel(i32) {
     m_destructButtonLocked = false;
     TryActivate();
 }
+
 RVA(0x00107d00, 0x591)
-i32 CGruntzStatusBar::SetNextItem() {
+b32 CGruntzStatusBar::SetNextItem() {
     PickupType pickupType;
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         if (m_rewardQueue.GetSize() > 0) {
@@ -3254,143 +3199,142 @@ i32 CGruntzStatusBar::SetNextItem() {
             m_rewardQueue.RemoveAt(0, 1);
         } else {
             pickupType = PICKUP_NONE;
-            if (m_deliveryItemDisplay) {
-                m_deliveryItemDisplay->SetFrameIndex(0);
+            if (m_nextItemImage) {
+                m_nextItemImage->SetFrameIndex(IDX(PICKUP_NONE));
             }
         }
     } else {
-        i32 categoryRoll = WapRand(m_randomRewardThresholds[2]);
-        if (categoryRoll <= m_randomRewardThresholds[0]) {
-            i32 toolRoll = WapRand(m_randomRewardThresholds[37]);
-            if (toolRoll <= m_randomRewardThresholds[17]) {
+        i32 categoryRoll = WapRand(m_categoryThresholds[2]);
+        if (categoryRoll <= m_categoryThresholds[0]) {
+            i32 toolRoll = WapRand(m_toolThresholds[20]);
+            if (toolRoll <= m_toolThresholds[0]) {
                 pickupType = PICKUP_BOMB;
-            } else if (toolRoll <= m_randomRewardThresholds[18]) {
+            } else if (toolRoll <= m_toolThresholds[1]) {
                 pickupType = PICKUP_BOOMERANG;
-            } else if (toolRoll <= m_randomRewardThresholds[19]) {
+            } else if (toolRoll <= m_toolThresholds[2]) {
                 pickupType = PICKUP_BRICK;
-            } else if (toolRoll <= m_randomRewardThresholds[20]) {
+            } else if (toolRoll <= m_toolThresholds[3]) {
                 pickupType = PICKUP_CLUB;
-            } else if (toolRoll <= m_randomRewardThresholds[21]) {
+            } else if (toolRoll <= m_toolThresholds[4]) {
                 pickupType = PICKUP_GAUNTLETZ;
-            } else if (toolRoll <= m_randomRewardThresholds[22]) {
+            } else if (toolRoll <= m_toolThresholds[5]) {
                 pickupType = PICKUP_GLOVEZ;
-            } else if (toolRoll <= m_randomRewardThresholds[23]) {
+            } else if (toolRoll <= m_toolThresholds[6]) {
                 pickupType = PICKUP_GOOBER;
-            } else if (toolRoll <= m_randomRewardThresholds[24]) {
+            } else if (toolRoll <= m_toolThresholds[7]) {
                 pickupType = PICKUP_GRAVITYBOOTZ;
-            } else if (toolRoll <= m_randomRewardThresholds[25]) {
+            } else if (toolRoll <= m_toolThresholds[8]) {
                 pickupType = PICKUP_GUNHAT;
-            } else if (toolRoll <= m_randomRewardThresholds[26]) {
+            } else if (toolRoll <= m_toolThresholds[9]) {
                 pickupType = PICKUP_NERFGUN;
-            } else if (toolRoll <= m_randomRewardThresholds[27]) {
+            } else if (toolRoll <= m_toolThresholds[10]) {
                 pickupType = PICKUP_ROCK;
-            } else if (toolRoll <= m_randomRewardThresholds[28]) {
+            } else if (toolRoll <= m_toolThresholds[11]) {
                 pickupType = PICKUP_SHIELD;
-            } else if (toolRoll <= m_randomRewardThresholds[29]) {
+            } else if (toolRoll <= m_toolThresholds[12]) {
                 pickupType = PICKUP_SHOVEL;
-            } else if (toolRoll <= m_randomRewardThresholds[30]) {
+            } else if (toolRoll <= m_toolThresholds[13]) {
                 pickupType = PICKUP_SPRING;
-            } else if (toolRoll <= m_randomRewardThresholds[31]) {
+            } else if (toolRoll <= m_toolThresholds[14]) {
                 pickupType = PICKUP_SPY;
-            } else if (toolRoll <= m_randomRewardThresholds[32]) {
+            } else if (toolRoll <= m_toolThresholds[15]) {
                 pickupType = PICKUP_SWORD;
-            } else if (toolRoll <= m_randomRewardThresholds[33]) {
+            } else if (toolRoll <= m_toolThresholds[16]) {
                 pickupType = PICKUP_TIMEBOMB;
-            } else if (toolRoll <= m_randomRewardThresholds[34]) {
+            } else if (toolRoll <= m_toolThresholds[17]) {
                 pickupType = PICKUP_TOOB;
-            } else if (toolRoll <= m_randomRewardThresholds[35]) {
+            } else if (toolRoll <= m_toolThresholds[18]) {
                 pickupType = PICKUP_WAND;
             } else {
-                pickupType = toolRoll > m_randomRewardThresholds[36] ? PICKUP_WINGZ : PICKUP_WELDER;
+                pickupType = toolRoll > m_toolThresholds[19] ? PICKUP_WINGZ : PICKUP_WELDER;
             }
-        } else if (categoryRoll <= m_randomRewardThresholds[1]) {
-            i32 toyRoll = WapRand(m_randomRewardThresholds[16]);
-            if (toyRoll <= m_randomRewardThresholds[7]) {
+        } else if (categoryRoll <= m_categoryThresholds[1]) {
+            i32 toyRoll = WapRand(m_toyThresholds[9]);
+            if (toyRoll <= m_toyThresholds[0]) {
                 pickupType = PICKUP_BABYWALKER;
-            } else if (toyRoll <= m_randomRewardThresholds[8]) {
+            } else if (toyRoll <= m_toyThresholds[1]) {
                 pickupType = PICKUP_BEACHBALL;
-            } else if (toyRoll <= m_randomRewardThresholds[9]) {
+            } else if (toyRoll <= m_toyThresholds[2]) {
                 pickupType = PICKUP_BIGWHEEL;
-            } else if (toyRoll <= m_randomRewardThresholds[10]) {
+            } else if (toyRoll <= m_toyThresholds[3]) {
                 pickupType = PICKUP_GOKART;
-            } else if (toyRoll <= m_randomRewardThresholds[11]) {
+            } else if (toyRoll <= m_toyThresholds[4]) {
                 pickupType = PICKUP_JACKINTHEBOX;
-            } else if (toyRoll <= m_randomRewardThresholds[12]) {
+            } else if (toyRoll <= m_toyThresholds[5]) {
                 pickupType = PICKUP_JUMPROPE;
-            } else if (toyRoll <= m_randomRewardThresholds[13]) {
+            } else if (toyRoll <= m_toyThresholds[6]) {
                 pickupType = PICKUP_POGOSTICK;
-            } else if (toyRoll <= m_randomRewardThresholds[14]) {
+            } else if (toyRoll <= m_toyThresholds[7]) {
                 pickupType = PICKUP_SCROLL;
             } else {
-                pickupType =
-                    toyRoll > m_randomRewardThresholds[15] ? PICKUP_YOYO : PICKUP_SQUEAKTOY;
+                pickupType = toyRoll > m_toyThresholds[8] ? PICKUP_YOYO : PICKUP_SQUEAKTOY;
             }
         } else {
-            i32 brickRoll = WapRand(m_randomRewardThresholds[6]);
-            if (brickRoll <= m_randomRewardThresholds[3]) {
+            i32 brickRoll = WapRand(m_brickThresholds[3]);
+            if (brickRoll <= m_brickThresholds[0]) {
                 pickupType = PICKUP_REDBRICK;
-            } else if (brickRoll <= m_randomRewardThresholds[4]) {
+            } else if (brickRoll <= m_brickThresholds[1]) {
                 pickupType = PICKUP_BLUEBRICK;
             } else {
                 pickupType =
-                    brickRoll > m_randomRewardThresholds[5] ? PICKUP_BLACKBRICK : PICKUP_GOLDBRICK;
+                    brickRoll > m_brickThresholds[2] ? PICKUP_BLACKBRICK : PICKUP_GOLDBRICK;
             }
         }
         if (pickupType == PICKUP_WARPSTONE) {
             pickupType = PICKUP_GAUNTLETZ;
         }
     }
-    m_deliveryPickupType = IDX(pickupType);
-    m_resourceDeliveryPhase = BELT_IDLE;
-    SetRect(&m_deliveryItemRect, 0x49, 0xd7, 0x61, 0xef);
-    if (m_deliveryItemDisplay) {
-        m_deliveryItemDisplay->SetBounds(CRect(
-            m_deliveryItemRect.left + m_barRect.left,
-            m_deliveryItemRect.top + m_barRect.top,
-            m_deliveryItemRect.right + m_barRect.left,
-            m_deliveryItemRect.bottom + m_barRect.top
+    m_nextItem = IDX(pickupType);
+    m_nextItemState = NEXT_ITEM_IDLE;
+    SetRect(&m_nextItemRect, 0x49, 0xd7, 0x61, 0xef);
+    if (m_nextItemImage) {
+        m_nextItemImage->SetBounds(CRect(
+            m_nextItemRect.left + m_barRect.left,
+            m_nextItemRect.top + m_barRect.top,
+            m_nextItemRect.right + m_barRect.left,
+            m_nextItemRect.bottom + m_barRect.top
         ));
     }
     RefreshResourceImages();
-    m_resourceDeliveryActive = false;
-    if (m_pendingResourceDeliveries > 0) {
-        m_pendingResourceDeliveries--;
+    m_gruntMachineRunning = false;
+    if (m_pendingItemCount > 0) {
+        m_pendingItemCount--;
         StartGruntMachine();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00108410, 0x8e)
-i32 CGruntzStatusBar::QueuePickupReward(i32 pickupValue, i32 score) {
-    Coord reward = {pickupValue, score};
+b32 CGruntzStatusBar::QueuePickupReward(i32 pickup, i32 score) {
+    Coord reward = {pickup, score};
     Coord* queuedReward = g_coordPool.PopCopy(reward);
     i32 rewardCount = m_rewardQueue.GetSize();
     for (i32 rewardIndex = 0; rewardIndex < rewardCount; rewardIndex++) {
         Coord* existingReward = GetReward(rewardIndex);
         if (existingReward != NULL && score < existingReward->m_y) {
             m_rewardQueue.InsertAt(rewardIndex, queuedReward, 1);
-            return 1;
+            return true;
         }
     }
     m_rewardQueue.Add(queuedReward);
-    return 1;
+    return true;
 }
 
 // @early-stop
 RVA(0x001084d0, 0x96c)
-i32 CGruntzStatusBar::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) {
-    if (s == NULL) {
-        return 0;
+b32 CGruntzStatusBar::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+    if (ar == NULL) {
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
-            if (Save(s) == 0) {
-                return 0;
+            if (Save(ar) == false) {
+                return false;
             }
             break;
         case SERIAL_LOAD:
-            if (Load(s) == 0) {
-                return 0;
+            if (Load(ar) == false) {
+                return false;
             }
             break;
         case SERIAL_POSTLOAD:
@@ -3405,14 +3349,14 @@ i32 CGruntzStatusBar::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) 
     if (m_warpStoneFly != NULL) {
         b32 hasWarpStone = true;
         if (mode == SERIAL_SAVE) {
-            s->Write(&hasWarpStone, sizeof(hasWarpStone));
+            ar->Write(&hasWarpStone, sizeof(hasWarpStone));
         }
     } else {
         b32 hasWarpStone = false;
         if (mode == SERIAL_SAVE) {
-            s->Write(&hasWarpStone, sizeof(hasWarpStone));
+            ar->Write(&hasWarpStone, sizeof(hasWarpStone));
         } else if (mode == SERIAL_LOAD) {
-            s->Read(&hasWarpStone, sizeof(hasWarpStone));
+            ar->Read(&hasWarpStone, sizeof(hasWarpStone));
             if (hasWarpStone) {
                 m_warpStoneFly = new CFlyingWarpStone;
                 m_warpStoneFly->m_owner = this;
@@ -3421,33 +3365,33 @@ i32 CGruntzStatusBar::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) 
     }
 
     if (m_warpStoneFly != NULL) {
-        if (m_warpStoneFly->Archive(s, mode, typeId, payload) == 0) {
-            return 0;
+        if (m_warpStoneFly->Archive(ar, mode, typeId, payload) == false) {
+            return false;
         }
     }
 
-    m_resourceDeliveryClock.Archive(s, mode, LOGIC_UNSET, NULL);
-    m_grinderClock.Archive(s, mode, LOGIC_UNSET, NULL);
-    m_rightMachine.m_clock.Archive(s, mode, LOGIC_UNSET, NULL);
-    m_leftMachine.m_clock.Archive(s, mode, LOGIC_UNSET, NULL);
-    m_destructWarningClock.Archive(s, mode, LOGIC_UNSET, NULL);
+    m_nextItemClock.Archive(ar, mode, LOGIC_UNSET, NULL);
+    m_fallingItemClock.Archive(ar, mode, LOGIC_UNSET, NULL);
+    m_rightMachine.m_clock.Archive(ar, mode, LOGIC_UNSET, NULL);
+    m_leftMachine.m_clock.Archive(ar, mode, LOGIC_UNSET, NULL);
+    m_destructWarningClock.Archive(ar, mode, LOGIC_UNSET, NULL);
 
     i32 i;
     i32 j;
-    for (i = 0; i < 5; i++) {
-        m_gruntOvenSlots[i].m_cookingClock.Archive(s, mode, LOGIC_UNSET, NULL);
+    for (i = 0; i < GRUNT_OVEN_COUNT; i++) {
+        m_gruntOvenSlots[i].m_cookingClock.Archive(ar, mode, LOGIC_UNSET, NULL);
     }
-    for (i = 0; i < 3; i++) {
-        m_conveyorSlots[i].m_clock.Archive(s, mode, LOGIC_UNSET, NULL);
+    for (i = 0; i < RESOURCE_CATEGORY_COUNT; i++) {
+        m_conveyorBelts[i].m_clock.Archive(ar, mode, LOGIC_UNSET, NULL);
     }
-    for (i = 0; i < 3; i++) {
-        for (j = 0; j < 4; j++) {
-            m_resourceSlots[i][j].m_clock.Archive(s, mode, LOGIC_UNSET, NULL);
+    for (i = 0; i < RESOURCE_CATEGORY_COUNT; i++) {
+        for (j = 0; j < RESOURCE_ROW_COUNT; j++) {
+            m_resourceChips[i][j].m_clock.Archive(ar, mode, LOGIC_UNSET, NULL);
         }
     }
 
-    m_reserved2a0.Archive(s, mode, LOGIC_UNSET, NULL);
-    m_reserved2b0.Archive(s, mode, LOGIC_UNSET, NULL);
+    m_reserved2a0.Archive(ar, mode, LOGIC_UNSET, NULL);
+    m_reserved2b0.Archive(ar, mode, LOGIC_UNSET, NULL);
     if (mode == SERIAL_LOAD && m_position != STATUSBAR_HIDDEN) {
         AddAllItems();
     }
@@ -3456,15 +3400,15 @@ i32 CGruntzStatusBar::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) 
         SER(m_unitSideTabs[i])
         SER(m_unitSampleArrows[i])
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < GRUNT_OVEN_COUNT; i++) {
         SER(m_gruntOvenImages[i])
     }
-    for (i = 0; i < 3; i++) {
-        SER(m_conveyorSprites[i])
+    for (i = 0; i < RESOURCE_CATEGORY_COUNT; i++) {
+        SER(m_conveyorBeltImages[i])
     }
-    for (i = 0; i < 3; i++) {
-        for (j = 0; j < 4; j++) {
-            SER(m_resourceSlotSprites[i][j])
+    for (i = 0; i < RESOURCE_CATEGORY_COUNT; i++) {
+        for (j = 0; j < RESOURCE_ROW_COUNT; j++) {
+            SER(m_resourceChipImages[i][j])
         }
     }
     for (i = 0; i < 4; i++) {
@@ -3489,114 +3433,117 @@ i32 CGruntzStatusBar::Archive(CArchiver* s, i32 mode, u32 typeId, long payload) 
     SER(m_confirmNoButton)
     SER(m_gruntWellBackground)
     SER(m_gruntWellGoo)
-    SER(m_machineDisplay)
+    SER(m_gruntMachineImage)
     SER(m_resourceMainBackground)
     SER(m_resourceMachineFramework)
     SER(m_resourceUpperBackground)
     SER(m_resourceWindowBackground)
-    SER(m_deliveryItemDisplay)
-    SER(m_grinderItemDisplay)
+    SER(m_nextItemImage)
+    SER(m_fallingItemImage)
     SER(m_destructButtonImage)
 #undef SER
 
     Redraw();
-    return 1;
+    return true;
 }
 
 RVA(0x001090a0, 0x38f)
-i32 CGruntzStatusBar::Save(CArchiver* s) {
-    if (s == NULL) {
-        return 0;
+b32 CGruntzStatusBar::Save(CArchiver* ar) {
+    if (ar == NULL) {
+        return false;
     }
     if (g_gameReg->World() == NULL) {
-        return 0;
+        return false;
     }
 
-    s->Write(&m_position, sizeof(m_position));
-    s->Write(&m_restorePosition, sizeof(m_restorePosition));
+    ar->Write(&m_position, sizeof(m_position));
+    ar->Write(&m_restorePosition, sizeof(m_restorePosition));
 
     g_serialCounter++;
 
     {
-        i32 tmp = 0;
+        i32 objectId = 0;
         if (m_collapsedSprite) {
-            tmp = m_collapsedSprite->GetObjectId();
+            objectId = m_collapsedSprite->GetObjectId();
         }
-        s->Write(&tmp, sizeof(tmp));
+        ar->Write(&objectId, sizeof(objectId));
     }
 
-    s->Write(&m_barRect, sizeof(m_barRect));
-    s->Write(&m_redrawFrames, sizeof(m_redrawFrames));
-    s->Write(&m_collapsedSpriteX, sizeof(m_collapsedSpriteX));
-    s->Write(&m_collapsedSpriteY, sizeof(m_collapsedSpriteY));
-    s->Write(&m_gameTabContent, sizeof(m_gameTabContent));
-    s->Write(&m_multiplayerPlayerIndex, sizeof(m_multiplayerPlayerIndex));
+    ar->Write(&m_barRect, sizeof(m_barRect));
+    ar->Write(&m_redrawFrames, sizeof(m_redrawFrames));
+    ar->Write(&m_collapsedSpriteX, sizeof(m_collapsedSpriteX));
+    ar->Write(&m_collapsedSpriteY, sizeof(m_collapsedSpriteY));
+    ar->Write(&m_gameTabContent, sizeof(m_gameTabContent));
+    ar->Write(&m_multiplayerPlayerIndex, sizeof(m_multiplayerPlayerIndex));
 
     for (i32 i = 0; i < TM_UNITS_PER_PLAYER; i++) {
-        s->Write(&m_unitSampleModes[i], sizeof(m_unitSampleModes[i]));
+        ar->Write(&m_unitSampleModes[i], sizeof(m_unitSampleModes[i]));
     }
 
-    s->Write(&m_reserved34c, sizeof(m_reserved34c));
-    s->Write(&m_reserved350, sizeof(m_reserved350));
-    s->Write(&m_gameplayControlsDisabled, sizeof(m_gameplayControlsDisabled));
-    s->Write(&m_selectedGruntOvenSlot, sizeof(m_selectedGruntOvenSlot));
-    s->Write(&m_selectedResourceRow, sizeof(m_selectedResourceRow));
-    s->Write(&m_activeTab, sizeof(m_activeTab));
-    s->Write(&m_gruntWellLevel, sizeof(m_gruntWellLevel));
-    s->Write(&m_gruntWellTargetLevel, sizeof(m_gruntWellTargetLevel));
-    s->Write(&m_deliveryTargetX, sizeof(m_deliveryTargetX));
-    s->Write(&m_pendingResourceDeliveries, sizeof(m_pendingResourceDeliveries));
-    s->Write(&m_resourceDeliveryActive, sizeof(m_resourceDeliveryActive));
-    s->Write(&m_reserved544, sizeof(m_reserved544));
-    s->Write(&m_grinderItemRect, sizeof(m_grinderItemRect));
-    s->Write(&m_deliveryItemRect, sizeof(m_deliveryItemRect));
-    s->Write(&m_layoutLocked, sizeof(m_layoutLocked));
-    s->Write(&m_levelOverlayActive, sizeof(m_levelOverlayActive));
-    s->Write(&m_quitConfirmationActive, sizeof(m_quitConfirmationActive));
-    s->Write(&m_resourceDeliveryPhase, sizeof(m_resourceDeliveryPhase));
-    s->Write(&m_deliveryPickupType, sizeof(m_deliveryPickupType));
-    s->Write(&m_grinderState, sizeof(m_grinderState));
-    s->Write(&m_grinderPickupType, sizeof(m_grinderPickupType));
-    s->Write(&m_rightMachine.m_state, sizeof(m_rightMachine.m_state));
-    s->Write(&m_rightMachine.m_value, sizeof(m_rightMachine.m_value));
-    s->Write(&m_leftMachine.m_state, sizeof(m_leftMachine.m_state));
-    s->Write(&m_leftMachine.m_value, sizeof(m_leftMachine.m_value));
-    s->Write(&m_destructWarningState, sizeof(m_destructWarningState));
-    s->Write(&m_destructButtonFrame, sizeof(m_destructButtonFrame));
-    s->Write(&m_destructButtonLocked, sizeof(m_destructButtonLocked));
-    s->Write(&m_observerTabAvailable, sizeof(m_observerTabAvailable));
+    ar->Write(&m_reserved34c, sizeof(m_reserved34c));
+    ar->Write(&m_reserved350, sizeof(m_reserved350));
+    ar->Write(&m_gameplayControlsDisabled, sizeof(m_gameplayControlsDisabled));
+    ar->Write(&m_selectedGruntOvenSlot, sizeof(m_selectedGruntOvenSlot));
+    ar->Write(&m_selectedResourceRow, sizeof(m_selectedResourceRow));
+    ar->Write(&m_activeTab, sizeof(m_activeTab));
+    ar->Write(&m_gruntWellLevel, sizeof(m_gruntWellLevel));
+    ar->Write(&m_gruntWellTargetLevel, sizeof(m_gruntWellTargetLevel));
+    ar->Write(&m_nextItemTargetX, sizeof(m_nextItemTargetX));
+    ar->Write(&m_pendingItemCount, sizeof(m_pendingItemCount));
+    ar->Write(&m_gruntMachineRunning, sizeof(m_gruntMachineRunning));
+    ar->Write(&m_reserved544, sizeof(m_reserved544));
+    ar->Write(&m_fallingItemRect, sizeof(m_fallingItemRect));
+    ar->Write(&m_nextItemRect, sizeof(m_nextItemRect));
+    ar->Write(&m_layoutLocked, sizeof(m_layoutLocked));
+    ar->Write(&m_levelOverlayActive, sizeof(m_levelOverlayActive));
+    ar->Write(&m_quitConfirmationActive, sizeof(m_quitConfirmationActive));
+    ar->Write(&m_nextItemState, sizeof(m_nextItemState));
+    ar->Write(&m_nextItem, sizeof(m_nextItem));
+    ar->Write(&m_fallingItemState, sizeof(m_fallingItemState));
+    ar->Write(&m_fallingItem, sizeof(m_fallingItem));
+    ar->Write(&m_rightMachine.m_state, sizeof(m_rightMachine.m_state));
+    ar->Write(&m_rightMachine.m_frameIndex, sizeof(m_rightMachine.m_frameIndex));
+    ar->Write(&m_leftMachine.m_state, sizeof(m_leftMachine.m_state));
+    ar->Write(&m_leftMachine.m_frameIndex, sizeof(m_leftMachine.m_frameIndex));
+    ar->Write(&m_destructWarningState, sizeof(m_destructWarningState));
+    ar->Write(&m_destructButtonFrame, sizeof(m_destructButtonFrame));
+    ar->Write(&m_destructButtonLocked, sizeof(m_destructButtonLocked));
+    ar->Write(&m_observerTabAvailable, sizeof(m_observerTabAvailable));
 
-    for (i32 j = 0; j < 5; j++) {
-        s->Write(&m_gruntOvenSlots[j].m_state, sizeof(m_gruntOvenSlots[j].m_state));
-        s->Write(&m_gruntOvenSlots[j].m_frameIndex, sizeof(m_gruntOvenSlots[j].m_frameIndex));
+    for (i32 j = 0; j < GRUNT_OVEN_COUNT; j++) {
+        ar->Write(&m_gruntOvenSlots[j].m_state, sizeof(m_gruntOvenSlots[j].m_state));
+        ar->Write(&m_gruntOvenSlots[j].m_frameIndex, sizeof(m_gruntOvenSlots[j].m_frameIndex));
     }
-    for (i32 k = 0; k < 3; k++) {
-        s->Write(&m_conveyorSlots[k].m_state, sizeof(m_conveyorSlots[k].m_state));
-        s->Write(&m_conveyorSlots[k].m_value, sizeof(m_conveyorSlots[k].m_value));
+    for (i32 k = 0; k < RESOURCE_CATEGORY_COUNT; k++) {
+        ar->Write(&m_conveyorBelts[k].m_state, sizeof(m_conveyorBelts[k].m_state));
+        ar->Write(&m_conveyorBelts[k].m_frameIndex, sizeof(m_conveyorBelts[k].m_frameIndex));
     }
-    for (i32 m = 0; m < 3; m++) {
-        for (i32 r = 0; r < 4; r++) {
-            s->Write(&m_resourceSlots[m][r].m_state, sizeof(m_resourceSlots[m][r].m_state));
-            s->Write(&m_resourceSlots[m][r].m_value, sizeof(m_resourceSlots[m][r].m_value));
+    for (i32 m = 0; m < RESOURCE_CATEGORY_COUNT; m++) {
+        for (i32 r = 0; r < RESOURCE_ROW_COUNT; r++) {
+            ar->Write(&m_resourceChips[m][r].m_state, sizeof(m_resourceChips[m][r].m_state));
+            ar->Write(
+                &m_resourceChips[m][r].m_frameIndex,
+                sizeof(m_resourceChips[m][r].m_frameIndex)
+            );
         }
     }
 
     u32 rewardCount = m_rewardQueue.GetSize();
-    s->Write(&rewardCount, sizeof(rewardCount));
+    ar->Write(&rewardCount, sizeof(rewardCount));
     for (u32 n = 0; n < rewardCount; n++) {
-        s->Write(GetReward(n), sizeof(Coord));
+        ar->Write(GetReward(n), sizeof(Coord));
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00109520, 0x44c)
-i32 CGruntzStatusBar::Load(CArchiver* ar) {
+b32 CGruntzStatusBar::Load(CArchiver* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     CWap* dir = g_gameReg->World();
     if (dir == NULL) {
-        return 0;
+        return false;
     }
     m_destructWarningSound = NULL;
     RemoveAllItems(false);
@@ -3625,40 +3572,43 @@ i32 CGruntzStatusBar::Load(CArchiver* ar) {
     ar->Read(&m_activeTab, sizeof(m_activeTab));
     ar->Read(&m_gruntWellLevel, sizeof(m_gruntWellLevel));
     ar->Read(&m_gruntWellTargetLevel, sizeof(m_gruntWellTargetLevel));
-    ar->Read(&m_deliveryTargetX, sizeof(m_deliveryTargetX));
-    ar->Read(&m_pendingResourceDeliveries, sizeof(m_pendingResourceDeliveries));
-    ar->Read(&m_resourceDeliveryActive, sizeof(m_resourceDeliveryActive));
+    ar->Read(&m_nextItemTargetX, sizeof(m_nextItemTargetX));
+    ar->Read(&m_pendingItemCount, sizeof(m_pendingItemCount));
+    ar->Read(&m_gruntMachineRunning, sizeof(m_gruntMachineRunning));
     ar->Read(&m_reserved544, sizeof(m_reserved544));
-    ar->Read(&m_grinderItemRect, sizeof(m_grinderItemRect));
-    ar->Read(&m_deliveryItemRect, sizeof(m_deliveryItemRect));
+    ar->Read(&m_fallingItemRect, sizeof(m_fallingItemRect));
+    ar->Read(&m_nextItemRect, sizeof(m_nextItemRect));
     ar->Read(&m_layoutLocked, sizeof(m_layoutLocked));
     ar->Read(&m_levelOverlayActive, sizeof(m_levelOverlayActive));
     ar->Read(&m_quitConfirmationActive, sizeof(m_quitConfirmationActive));
-    ar->Read(&m_resourceDeliveryPhase, sizeof(m_resourceDeliveryPhase));
-    ar->Read(&m_deliveryPickupType, sizeof(m_deliveryPickupType));
-    ar->Read(&m_grinderState, sizeof(m_grinderState));
-    ar->Read(&m_grinderPickupType, sizeof(m_grinderPickupType));
+    ar->Read(&m_nextItemState, sizeof(m_nextItemState));
+    ar->Read(&m_nextItem, sizeof(m_nextItem));
+    ar->Read(&m_fallingItemState, sizeof(m_fallingItemState));
+    ar->Read(&m_fallingItem, sizeof(m_fallingItem));
     ar->Read(&m_rightMachine.m_state, sizeof(m_rightMachine.m_state));
-    ar->Read(&m_rightMachine.m_value, sizeof(m_rightMachine.m_value));
+    ar->Read(&m_rightMachine.m_frameIndex, sizeof(m_rightMachine.m_frameIndex));
     ar->Read(&m_leftMachine.m_state, sizeof(m_leftMachine.m_state));
-    ar->Read(&m_leftMachine.m_value, sizeof(m_leftMachine.m_value));
+    ar->Read(&m_leftMachine.m_frameIndex, sizeof(m_leftMachine.m_frameIndex));
     ar->Read(&m_destructWarningState, sizeof(m_destructWarningState));
     ar->Read(&m_destructButtonFrame, sizeof(m_destructButtonFrame));
     ar->Read(&m_destructButtonLocked, sizeof(m_destructButtonLocked));
     ar->Read(&m_observerTabAvailable, sizeof(m_observerTabAvailable));
 
-    for (i32 j = 0; j < 5; j++) {
+    for (i32 j = 0; j < GRUNT_OVEN_COUNT; j++) {
         ar->Read(&m_gruntOvenSlots[j].m_state, sizeof(m_gruntOvenSlots[j].m_state));
         ar->Read(&m_gruntOvenSlots[j].m_frameIndex, sizeof(m_gruntOvenSlots[j].m_frameIndex));
     }
-    for (i32 k = 0; k < 3; k++) {
-        ar->Read(&m_conveyorSlots[k].m_state, sizeof(m_conveyorSlots[k].m_state));
-        ar->Read(&m_conveyorSlots[k].m_value, sizeof(m_conveyorSlots[k].m_value));
+    for (i32 k = 0; k < RESOURCE_CATEGORY_COUNT; k++) {
+        ar->Read(&m_conveyorBelts[k].m_state, sizeof(m_conveyorBelts[k].m_state));
+        ar->Read(&m_conveyorBelts[k].m_frameIndex, sizeof(m_conveyorBelts[k].m_frameIndex));
     }
-    for (i32 m = 0; m < 3; m++) {
-        for (i32 r = 0; r < 4; r++) {
-            ar->Read(&m_resourceSlots[m][r].m_state, sizeof(m_resourceSlots[m][r].m_state));
-            ar->Read(&m_resourceSlots[m][r].m_value, sizeof(m_resourceSlots[m][r].m_value));
+    for (i32 m = 0; m < RESOURCE_CATEGORY_COUNT; m++) {
+        for (i32 r = 0; r < RESOURCE_ROW_COUNT; r++) {
+            ar->Read(&m_resourceChips[m][r].m_state, sizeof(m_resourceChips[m][r].m_state));
+            ar->Read(
+                &m_resourceChips[m][r].m_frameIndex,
+                sizeof(m_resourceChips[m][r].m_frameIndex)
+            );
         }
     }
 
@@ -3672,28 +3622,28 @@ i32 CGruntzStatusBar::Load(CArchiver* ar) {
         ar->Read(reward, sizeof(Coord));
         m_rewardQueue.SetAt(n, reward);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00109a90, 0x25)
-i32 CGruntzStatusBar::ConsumeReadyGrunt() {
-    for (i32 i = 0; i < 5; i++) {
+b32 CGruntzStatusBar::ConsumeReadyGrunt() {
+    for (i32 i = 0; i < GRUNT_OVEN_COUNT; i++) {
         if (m_gruntOvenSlots[i].m_state == GRUNT_OVEN_READY) {
             ResetOven(i);
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00109ad0, 0xa9)
-i32 CGruntzStatusBar::AddFlyingWarpStone(i32 srcX, i32 srcY, i32 fragment) {
+b32 CGruntzStatusBar::AddFlyingWarpStone(i32 srcX, i32 srcY, i32 fragment) {
     if (m_warpStoneFly) {
-        return 0;
+        return false;
     }
     m_warpStoneFly = new CFlyingWarpStone;
     if (m_warpStoneFly == NULL) {
-        return 0;
+        return false;
     }
     return m_warpStoneFly->Init(this, srcX, srcY, fragment);
 }
@@ -3705,13 +3655,13 @@ CFlyingWarpStone::CFlyingWarpStone() {
 }
 
 RVA(0x00109bd0, 0x1b5)
-i32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 fragment) {
+b32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 fragment) {
     m_owner = owner;
 
     m_frameImage =
         g_gameReg->World()->FindFrame("GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE", fragment + 1);
     if (m_frameImage == NULL) {
-        return 0;
+        return false;
     }
 
     m_fragment = static_cast<WarpStoneFragment>(fragment);
@@ -3735,73 +3685,71 @@ i32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 frag
     m_targetY = m_owner->GetBarRect()->top + targetOffset.m_y;
 
     i32 deltaX = m_targetX - srcX;
-    i32 dyv = m_targetY - srcY;
-    double dist = sqrt(static_cast<double>(SquaredDistance(deltaX, dyv)));
+    i32 deltaY = m_targetY - srcY;
+    double dist = sqrt(static_cast<double>(SquaredDistance(deltaX, deltaY)));
     m_speedPixelsPerMs = dist / g_buteMgr.GetDword("WarpStone", "FlyTime", 1500);
     m_xDirection = deltaX / dist;
-    m_yDirection = dyv / dist;
+    m_yDirection = deltaY / dist;
 
     PlayRegistryCueIfElapsed(g_gameReg->World()->SoundRegistry(), "GAME_WARPSTONEFLY");
 
     m_currentX = srcX;
     m_currentY = srcY;
-    return 1;
+    return true;
 }
 
 RVA(0x00109e00, 0x245)
-i32 CFlyingWarpStone::Archive(CArchiver* arc, i32 mode, u32 typeId, long payload) {
-    if (arc == NULL) {
-        return 0;
+b32 CFlyingWarpStone::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+    if (ar == NULL) {
+        return false;
     }
-    CWap* lvl = g_gameReg->World();
-    if (lvl == NULL) {
-        return 0;
+    CWap* world = g_gameReg->World();
+    if (world == NULL) {
+        return false;
     }
     switch (mode) {
         case SERIAL_LOAD: {
-
-            arc->Read(&m_fragment, sizeof(m_fragment));
-            arc->Read(&m_targetX, sizeof(m_targetX));
-            arc->Read(&m_targetY, sizeof(m_targetY));
-            arc->Read(&m_currentX, sizeof(m_currentX));
-            arc->Read(&m_currentY, sizeof(m_currentY));
-            arc->Read(&m_speedPixelsPerMs, sizeof(m_speedPixelsPerMs));
-            arc->Read(&m_xDirection, sizeof(m_xDirection));
-            arc->Read(&m_yDirection, sizeof(m_yDirection));
+            ar->Read(&m_fragment, sizeof(m_fragment));
+            ar->Read(&m_targetX, sizeof(m_targetX));
+            ar->Read(&m_targetY, sizeof(m_targetY));
+            ar->Read(&m_currentX, sizeof(m_currentX));
+            ar->Read(&m_currentY, sizeof(m_currentY));
+            ar->Read(&m_speedPixelsPerMs, sizeof(m_speedPixelsPerMs));
+            ar->Read(&m_xDirection, sizeof(m_xDirection));
+            ar->Read(&m_yDirection, sizeof(m_yDirection));
             char name[SERIAL_NAME_LEN];
             i32 index;
-            SERIAL_READ_FRAME(arc, lvl, name, index, m_frameImage);
-            return 1;
+            SERIAL_READ_FRAME(ar, world, name, index, m_frameImage);
+            return true;
         }
         case SERIAL_SAVE: {
-
-            arc->Write(&m_fragment, sizeof(m_fragment));
-            arc->Write(&m_targetX, sizeof(m_targetX));
-            arc->Write(&m_targetY, sizeof(m_targetY));
-            arc->Write(&m_currentX, sizeof(m_currentX));
-            arc->Write(&m_currentY, sizeof(m_currentY));
-            arc->Write(&m_speedPixelsPerMs, sizeof(m_speedPixelsPerMs));
-            arc->Write(&m_xDirection, sizeof(m_xDirection));
-            arc->Write(&m_yDirection, sizeof(m_yDirection));
+            ar->Write(&m_fragment, sizeof(m_fragment));
+            ar->Write(&m_targetX, sizeof(m_targetX));
+            ar->Write(&m_targetY, sizeof(m_targetY));
+            ar->Write(&m_currentX, sizeof(m_currentX));
+            ar->Write(&m_currentY, sizeof(m_currentY));
+            ar->Write(&m_speedPixelsPerMs, sizeof(m_speedPixelsPerMs));
+            ar->Write(&m_xDirection, sizeof(m_xDirection));
+            ar->Write(&m_yDirection, sizeof(m_yDirection));
             g_serialCounter++;
 
             char name[SERIAL_NAME_LEN];
             i32 index = 0;
             memset(name, 0, SERIAL_NAME_LEN);
             if (m_frameImage != NULL) {
-                lvl->GetImageRegistry()->FindFrameIdentity(m_frameImage, name, &index);
+                world->GetImageRegistry()->FindFrameIdentity(m_frameImage, name, &index);
             }
-            arc->Write(name, SERIAL_NAME_LEN);
-            arc->Write(&index, sizeof(index));
+            ar->Write(name, SERIAL_NAME_LEN);
+            ar->Write(&index, sizeof(index));
             break;
         }
     }
-    return 1;
+    return true;
 }
 
 // @early-stop
 RVA(0x0010a0f0, 0x184)
-i32 CFlyingWarpStone::Update(unsigned long dt) {
+b32 CFlyingWarpStone::Update(unsigned long dt) {
     i32 currentY = static_cast<i32>(m_currentY);
     i32 currentX = static_cast<i32>(m_currentX);
     if (currentX == m_targetX && currentY == m_targetY) {
@@ -3814,7 +3762,7 @@ i32 CFlyingWarpStone::Update(unsigned long dt) {
         }
         CGruntzStatusBar* owner = m_owner;
         SAFE_DELETE(owner->m_warpStoneFly);
-        return 1;
+        return true;
     }
 
     m_currentX += m_xDirection * m_speedPixelsPerMs * dt;
@@ -3839,32 +3787,32 @@ i32 CFlyingWarpStone::Update(unsigned long dt) {
             m_currentY = m_targetY;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0010a2f0, 0x35)
-i32 CFlyingWarpStone::Draw() {
+b32 CFlyingWarpStone::Draw() {
     m_frameImage->RenderFrame(
         g_gameReg->World()->GetDisplayBuffers()->GetBackBuffer(),
         static_cast<i32>(m_currentX),
         static_cast<i32>(m_currentY),
         0
     );
-    return 1;
+    return true;
 }
 
 RVA(0x0010a340, 0xbcb)
-i32 CGruntzStatusBar::BuildLevelOverlay() {
+b32 CGruntzStatusBar::AddDialogItems() {
     if (m_levelOverlayActive == false) {
-        return 1;
+        return true;
     }
 
-    CWap* w = m_world;
+    CWap* world = m_world;
     i32 cx;
     i32 cy;
-    CRect dst(w->GetLevel()->GetViewportRect());
-    cx = dst.left + dst.Width() / 2;
-    cy = dst.top + dst.Height() / 2;
+    CRect view(world->GetLevel()->GetViewportRect());
+    cx = view.left + view.Width() / 2;
+    cy = view.top + view.Height() / 2;
 
     if (m_quitConfirmationActive != false) {
         cx -= 0x5e;
@@ -3874,46 +3822,46 @@ i32 CGruntzStatusBar::BuildLevelOverlay() {
         NEW_STATUS_BAR_ITEM(
             areYouSure,
             CSBI_Image,
-            w,
+            world,
             SBICMD_DIALOG_FRAME,
             TAB_DIALOG,
             CRect(cx, cy, cx + 0xbc, cy + 0x79),
             "GAME_STATUSBAR_TABZ_DIALOG_AREYOUSURE",
-            -1,
+            SBI_DEFAULT,
             0
         );
-        AddTabItem(6, areYouSure);
+        AddTabItem(TAB_DIALOG, areYouSure);
 
         CSBI_MenuItem* yes;
         NEW_STATUS_BAR_ITEM(
             yes,
             CSBI_MenuItem,
-            w,
+            world,
             SBICMD_DIALOG_YES,
             TAB_DIALOG,
             CRect(cx + 0x19, cy + 0x4d, cx + 0x4c, cy + 0x64),
             "GAME_STATUSBAR_TABZ_DIALOG_YES",
-            -1,
+            SBI_DEFAULT,
             0
         );
-        AddTabItem(6, yes);
+        AddTabItem(TAB_DIALOG, yes);
         m_confirmYesButton = yes;
 
         CSBI_MenuItem* no;
         NEW_STATUS_BAR_ITEM(
             no,
             CSBI_MenuItem,
-            w,
+            world,
             SBICMD_DIALOG_NO,
             TAB_DIALOG,
             CRect(cx + 0x6b, cy + 0x4d, cx + 0x9e, cy + 0x64),
             "GAME_STATUSBAR_TABZ_DIALOG_NO",
-            -1,
+            SBI_DEFAULT,
             0
         );
-        AddTabItem(6, no);
+        AddTabItem(TAB_DIALOG, no);
         m_confirmNoButton = no;
-        return 1;
+        return true;
     }
 
     cx -= 0x8e;
@@ -3925,23 +3873,22 @@ i32 CGruntzStatusBar::BuildLevelOverlay() {
     NEW_STATUS_BAR_ITEM(
         dialog,
         CSBI_Image,
-        w,
+        world,
         SBICMD_DIALOG_FRAME,
         TAB_DIALOG,
         CRect(cx, cy, cx + 0x11c, cy + 0x90),
         "GAME_STATUSBAR_TABZ_DIALOG",
-        -1,
+        SBI_DEFAULT,
         0
     );
-    AddTabItem(6, dialog);
+    AddTabItem(TAB_DIALOG, dialog);
 
     if (g_gameReg->GetTriggerMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
-
         CSBI_ImageSet* status;
         NEW_STATUS_BAR_ITEM(
             status,
             CSBI_ImageSet,
-            w,
+            world,
             SBICMD_DIALOG_MISSION_STATUS,
             TAB_DIALOG,
             CRect(cx, cy + 0x17, cx + 0x11b, cy + 0x32),
@@ -3949,13 +3896,13 @@ i32 CGruntzStatusBar::BuildLevelOverlay() {
             1,
             0
         );
-        AddTabItem(6, status);
+        AddTabItem(TAB_DIALOG, status);
 
-        CSBI_ImageSet* rsn;
+        CSBI_ImageSet* reasonText;
         NEW_STATUS_BAR_ITEM(
-            rsn,
+            reasonText,
             CSBI_ImageSet,
-            w,
+            world,
             SBICMD_DIALOG_REASON,
             TAB_DIALOG,
             CRect(cx + 0x12, cy + 0x37, cx + 0x101, cy + 0x4c),
@@ -3963,55 +3910,55 @@ i32 CGruntzStatusBar::BuildLevelOverlay() {
             IDX(reason),
             0
         );
-        AddTabItem(6, rsn);
+        AddTabItem(TAB_DIALOG, reasonText);
 
         if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
             CSBI_MenuItem* next;
             NEW_STATUS_BAR_ITEM(
                 next,
                 CSBI_MenuItem,
-                w,
+                world,
                 SBICMD_DIALOG_PRIMARY,
                 TAB_DIALOG,
                 CRect(cx + 0x11, cy + 0x5f, cx + 0x80, cy + 0x7a),
                 "GAME_STATUSBAR_TABZ_DIALOG_PLAYNEXTLEVEL",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(6, next);
+            AddTabItem(TAB_DIALOG, next);
             m_endPrimaryButton = next;
 
             CSBI_MenuItem* quit;
             NEW_STATUS_BAR_ITEM(
                 quit,
                 CSBI_MenuItem,
-                w,
+                world,
                 SBICMD_DIALOG_SECONDARY,
                 TAB_DIALOG,
                 CRect(cx + 0x8e, cy + 0x5f, cx + 0xfd, cy + 0x7a),
                 "GAME_STATUSBAR_TABZ_DIALOG_QUITTOMAINMENU",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(6, quit);
+            AddTabItem(TAB_DIALOG, quit);
             m_endSecondaryButton = quit;
-            return 1;
+            return true;
         } else {
             CSBI_MenuItem* statz;
             NEW_STATUS_BAR_ITEM(
                 statz,
                 CSBI_MenuItem,
-                w,
+                world,
                 SBICMD_DIALOG_SECONDARY,
                 TAB_DIALOG,
                 CRect(cx + 0x55, cy + 0x5f, cx + 0xc4, cy + 0x7a),
                 "GAME_STATUSBAR_TABZ_DIALOG_STATZ",
-                -1,
+                SBI_DEFAULT,
                 0
             );
-            AddTabItem(6, statz);
+            AddTabItem(TAB_DIALOG, statz);
             m_endSecondaryButton = statz;
-            return 1;
+            return true;
         }
     }
 
@@ -4019,7 +3966,7 @@ i32 CGruntzStatusBar::BuildLevelOverlay() {
     NEW_STATUS_BAR_ITEM(
         status,
         CSBI_ImageSet,
-        w,
+        world,
         SBICMD_DIALOG_MISSION_STATUS,
         TAB_DIALOG,
         CRect(cx, cy + 0x17, cx + 0x11b, cy + 0x32),
@@ -4027,13 +3974,13 @@ i32 CGruntzStatusBar::BuildLevelOverlay() {
         2,
         0
     );
-    AddTabItem(6, status);
+    AddTabItem(TAB_DIALOG, status);
 
-    CSBI_ImageSet* rsn;
+    CSBI_ImageSet* reasonText;
     NEW_STATUS_BAR_ITEM(
-        rsn,
+        reasonText,
         CSBI_ImageSet,
-        w,
+        world,
         SBICMD_DIALOG_REASON,
         TAB_DIALOG,
         CRect(cx + 0x12, cy + 0x37, cx + 0x101, cy + 0x4c),
@@ -4041,64 +3988,64 @@ i32 CGruntzStatusBar::BuildLevelOverlay() {
         IDX(reason),
         0
     );
-    AddTabItem(6, rsn);
+    AddTabItem(TAB_DIALOG, reasonText);
 
     if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
         CSBI_MenuItem* replay;
         NEW_STATUS_BAR_ITEM(
             replay,
             CSBI_MenuItem,
-            w,
+            world,
             SBICMD_DIALOG_PRIMARY,
             TAB_DIALOG,
             CRect(cx + 0x11, cy + 0x5f, cx + 0x80, cy + 0x7a),
             "GAME_STATUSBAR_TABZ_DIALOG_REPLAYLEVEL",
-            -1,
+            SBI_DEFAULT,
             0
         );
-        AddTabItem(6, replay);
+        AddTabItem(TAB_DIALOG, replay);
         m_endPrimaryButton = replay;
 
         CSBI_MenuItem* quit;
         NEW_STATUS_BAR_ITEM(
             quit,
             CSBI_MenuItem,
-            w,
+            world,
             SBICMD_DIALOG_SECONDARY,
             TAB_DIALOG,
             CRect(cx + 0x8e, cy + 0x5f, cx + 0xfd, cy + 0x7a),
             "GAME_STATUSBAR_TABZ_DIALOG_QUITTOMAINMENU",
-            -1,
+            SBI_DEFAULT,
             0
         );
-        AddTabItem(6, quit);
+        AddTabItem(TAB_DIALOG, quit);
         m_endSecondaryButton = quit;
-        return 1;
+        return true;
     }
 
-    i32 count = 0;
+    i32 activePlayers = 0;
     for (i32 i = 0; i < 4; i++) {
         if (g_gameReg->m_players[i].HasJoinedRound() != false
             && g_gameReg->m_players[i].HasDropped() == false
             && g_gameReg->m_players[i].IsEliminated() == false) {
-            count++;
+            activePlayers++;
         }
     }
 
-    if (count >= 2) {
+    if (activePlayers >= 2) {
         CSBI_MenuItem* observe;
         NEW_STATUS_BAR_ITEM(
             observe,
             CSBI_MenuItem,
-            w,
+            world,
             SBICMD_DIALOG_PRIMARY,
             TAB_DIALOG,
             CRect(cx + 0x11, cy + 0x5f, cx + 0x80, cy + 0x7a),
             "GAME_STATUSBAR_TABZ_DIALOG_OBSERVE",
-            -1,
+            SBI_DEFAULT,
             0
         );
-        AddTabItem(6, observe);
+        AddTabItem(TAB_DIALOG, observe);
         m_endPrimaryButton = observe;
         m_observerTabAvailable = true;
 
@@ -4106,15 +4053,15 @@ i32 CGruntzStatusBar::BuildLevelOverlay() {
         NEW_STATUS_BAR_ITEM(
             statz,
             CSBI_MenuItem,
-            w,
+            world,
             SBICMD_DIALOG_SECONDARY,
             TAB_DIALOG,
             CRect(cx + 0x8e, cy + 0x5f, cx + 0xfd, cy + 0x7a),
             "GAME_STATUSBAR_TABZ_DIALOG_STATZ",
-            -1,
+            SBI_DEFAULT,
             0
         );
-        AddTabItem(6, statz);
+        AddTabItem(TAB_DIALOG, statz);
         m_endSecondaryButton = statz;
     } else {
         m_observerTabAvailable = false;
@@ -4122,18 +4069,18 @@ i32 CGruntzStatusBar::BuildLevelOverlay() {
         NEW_STATUS_BAR_ITEM(
             statz,
             CSBI_MenuItem,
-            w,
+            world,
             SBICMD_DIALOG_SECONDARY,
             TAB_DIALOG,
             CRect(cx + 0x55, cy + 0x5f, cx + 0xc4, cy + 0x7a),
             "GAME_STATUSBAR_TABZ_DIALOG_STATZ",
-            -1,
+            SBI_DEFAULT,
             0
         );
-        AddTabItem(6, statz);
+        AddTabItem(TAB_DIALOG, statz);
         m_endSecondaryButton = statz;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0010b210, 0xc5)
@@ -4141,7 +4088,7 @@ void CGruntzStatusBar::CloseLevelOverlay() {
     if (m_levelOverlayActive == false) {
         return;
     }
-    DELETE_STATUS_ITEMS(m_tabLists[6])
+    DELETE_STATUS_ITEMS(m_tabLists[IDX(TAB_DIALOG)])
     m_endPrimaryButton = NULL;
     m_endSecondaryButton = NULL;
     m_confirmYesButton = NULL;
@@ -4166,7 +4113,6 @@ void CGruntzStatusBar::CloseLevelOverlay() {
 
 RVA(0x0010b320, 0x167)
 void CGruntzStatusBar::UpdateDestructButton() {
-
     switch (m_destructWarningState) {
         case DESTRUCT_WARNING_FORWARD: {
             if (m_destructWarningClock.Expired()) {
@@ -4176,7 +4122,7 @@ void CGruntzStatusBar::UpdateDestructButton() {
                     m_destructWarningState = DESTRUCT_WARNING_REVERSE;
                 }
                 m_destructWarningClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 0x32)
+                    g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
                 );
                 if (m_destructButtonImage) {
                     m_destructButtonImage->SetFrameIndex(IDX(m_destructButtonFrame));
@@ -4192,7 +4138,7 @@ void CGruntzStatusBar::UpdateDestructButton() {
                     m_destructWarningState = DESTRUCT_WARNING_FORWARD;
                 }
                 m_destructWarningClock.Start(
-                    g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 0x32)
+                    g_buteMgr.GetDword("StatusBar", "DestructButtonWarningDelay", 50)
                 );
                 if (m_destructButtonImage) {
                     m_destructButtonImage->SetFrameIndex(IDX(m_destructButtonFrame));
@@ -4204,7 +4150,7 @@ void CGruntzStatusBar::UpdateDestructButton() {
 }
 
 RVA(0x0010b4f0, 0xaa)
-void CGruntzStatusBar::CycleMultiplayerPlayer(i32 reverse) {
+void CGruntzStatusBar::CycleMultiplayerPlayer(b32 reverse) {
     if (m_layoutLocked != false) {
         return;
     }
@@ -4219,7 +4165,7 @@ void CGruntzStatusBar::CycleMultiplayerPlayer(i32 reverse) {
         Redraw();
         return;
     }
-    if (reverse != 0) {
+    if (reverse) {
         if (++m_multiplayerPlayerIndex < 0) {
             m_multiplayerPlayerIndex = 3;
         }
@@ -4234,96 +4180,96 @@ void CGruntzStatusBar::CycleMultiplayerPlayer(i32 reverse) {
 }
 
 RVA(0x0010b5d0, 0xdd)
-i32 CGruntzStatusBar::SelectToolResource(ResourceSlotRow row) {
+b32 CGruntzStatusBar::SelectToolResource(ResourceSlotRow row) {
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false
-        && m_resourceSlots[0][IDX(row)].m_state == IDX(HLROW_IDLE_CYCLE)) {
+        && m_resourceChips[RESOURCE_TOOLZ][IDX(row)].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
-                ->SelectCursor(m_resourceSlots[0][IDX(row)].m_value)) {
+                ->SelectCursor(m_resourceChips[RESOURCE_TOOLZ][IDX(row)].m_frameIndex)) {
             HiCueTimed();
             m_selectedResourceRow = row;
-            m_resourceSlots[0][IDX(row)].m_value = 0;
+            m_resourceChips[RESOURCE_TOOLZ][IDX(row)].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x0010b6f0, 0xdd)
-i32 CGruntzStatusBar::SelectToyResource(ResourceSlotRow row) {
+b32 CGruntzStatusBar::SelectToyResource(ResourceSlotRow row) {
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false
-        && m_resourceSlots[1][IDX(row)].m_state == IDX(HLROW_IDLE_CYCLE)) {
+        && m_resourceChips[RESOURCE_TOYZ][IDX(row)].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
-                ->SelectCursor(m_resourceSlots[1][IDX(row)].m_value)) {
+                ->SelectCursor(m_resourceChips[RESOURCE_TOYZ][IDX(row)].m_frameIndex)) {
             HiCueTimed();
             m_selectedResourceRow = row;
-            m_resourceSlots[1][IDX(row)].m_value = 0;
+            m_resourceChips[RESOURCE_TOYZ][IDX(row)].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x0010b810, 0xdd)
-i32 CGruntzStatusBar::SelectBrickResource(ResourceSlotRow row) {
+b32 CGruntzStatusBar::SelectBrickResource(ResourceSlotRow row) {
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false
-        && m_resourceSlots[2][IDX(row)].m_state == IDX(HLROW_IDLE_CYCLE)) {
+        && m_resourceChips[RESOURCE_BRICKZ][IDX(row)].m_state == RESOURCE_CHIP_STORED) {
         if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))
-                ->SelectCursor(m_resourceSlots[2][IDX(row)].m_value)) {
+                ->SelectCursor(m_resourceChips[RESOURCE_BRICKZ][IDX(row)].m_frameIndex)) {
             HiCueTimed();
             m_selectedResourceRow = row;
-            m_resourceSlots[2][IDX(row)].m_value = 0;
+            m_resourceChips[RESOURCE_BRICKZ][IDX(row)].m_frameIndex = IDX(PICKUP_NONE);
             RefreshResourceImages();
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x0010b930, 0x1a7)
-i32 CGruntzStatusBar::SelectGruntOvenForPlacement(i32 idx) {
+b32 CGruntzStatusBar::SelectGruntOvenForPlacement(i32 idx) {
     if ((static_cast<CPlay*>(g_gameReg->GetCurrentState()))->m_playerCommandPending == false) {
-        if (idx == -1) {
-            for (i32 slot = 0; slot < 5; slot++) {
+        if (idx == GRUNT_OVEN_ANY_READY) {
+            for (i32 slot = 0; slot < GRUNT_OVEN_COUNT; slot++) {
                 if (m_gruntOvenSlots[slot].m_state == GRUNT_OVEN_READY) {
                     return BeginGruntPlacement(slot);
                 }
             }
-            return 0;
+            return false;
         }
         if (m_gruntOvenSlots[idx].m_state == GRUNT_OVEN_READY) {
             return BeginGruntPlacement(idx);
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x0010bb50, 0x24)
-void CGruntzStatusBar::ShredItem(i32 pickupValue) {
-    SetFallingItem(pickupValue, 0x4f, 0x1b3);
-    FinishResourcePlacement(1, pickupValue);
+void CGruntzStatusBar::ShredItem(i32 pickup) {
+    SetFallingItem(pickup, 0x4f, 0x1b3);
+    FinishResourcePlacement(true, pickup);
 }
 
 RVA(0x0010bb90, 0x3f)
-void CGruntzStatusBar::LockDestructButton(i32 resetWarningAnimation) {
+void CGruntzStatusBar::LockDestructButton(b32 stopWarning) {
     m_destructButtonLocked = true;
-    if (resetWarningAnimation && m_destructButtonFrame != DESTRUCT_FRAME_DISABLED) {
+    if (stopWarning && m_destructButtonFrame != DESTRUCT_FRAME_DISABLED) {
         m_destructWarningState = DESTRUCT_WARNING_INACTIVE;
         m_destructButtonFrame = DESTRUCT_FRAME_IDLE;
         if (m_destructButtonImage) {
-            m_destructButtonImage->SetFrameIndex(1);
+            m_destructButtonImage->SetFrameIndex(IDX(DESTRUCT_FRAME_IDLE));
         }
     }
 }
 
 RVA(0x0010bbe0, 0x34)
 i32 CGruntzStatusBar::GetNextItem() {
-    if (m_resourceDeliveryActive == false) {
-        return m_deliveryPickupType;
+    if (m_gruntMachineRunning == false) {
+        return m_nextItem;
     }
-    if (m_rewardQueue.GetSize() > 0 && m_rewardQueue.GetSize() > m_pendingResourceDeliveries) {
-        return GetReward(m_pendingResourceDeliveries)->m_x;
+    if (m_rewardQueue.GetSize() > 0 && m_rewardQueue.GetSize() > m_pendingItemCount) {
+        return GetReward(m_pendingItemCount)->m_x;
     }
-    return 0;
+    return IDX(PICKUP_NONE);
 }

@@ -4,9 +4,11 @@
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/GameRegMfcPtr.h>
+#include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/GruntzWnd.h>
+#include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SBI_ImageSet.h>
 #include <Gruntz/Sound.h>
@@ -39,8 +41,18 @@ PlayVisibleTabCue(CGruntzStatusBar* statusBar, StatusBarTab tab, const char* cue
     }
 }
 
-static __inline void PostGameWindowCommand(i32 commandId) {
-    PostMessageA(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, commandId, 0);
+static __inline void PostGameWindowCommand(GruntzCommandId commandId) {
+    PostMessageA(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(commandId), 0);
+}
+
+static __inline i32 GetResourceCategory(i32 pickup) {
+    if (pickup >= PICKUP_BRICKZ_FIRST) {
+        return RESOURCE_BRICKZ;
+    }
+    if (pickup >= PICKUP_TOYZ_FIRST) {
+        return RESOURCE_TOYZ;
+    }
+    return RESOURCE_TOOLZ;
 }
 
 inline b32 CGruntzStatusBar::BeginGruntPlacement(i32 slot) {
@@ -49,9 +61,9 @@ inline b32 CGruntzStatusBar::BeginGruntPlacement(i32 slot) {
     }
     HiCueTimed();
     m_selectedGruntOvenSlot = slot;
-    m_gruntOvenSlots[slot].m_frameIndex = 1;
+    m_gruntOvenSlots[slot].m_frameIndex = GRUNT_OVEN_FRAME_EMPTY;
     if (m_gruntOvenImages[slot]) {
-        m_gruntOvenImages[slot]->SetFrameIndex(1);
+        m_gruntOvenImages[slot]->SetFrameIndex(GRUNT_OVEN_FRAME_EMPTY);
     }
     return true;
 }

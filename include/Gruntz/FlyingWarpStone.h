@@ -17,11 +17,11 @@ class CFlyingWarpStone {
 public:
     CFlyingWarpStone();
 
-    i32 Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 fragment);
-    i32 Update(unsigned long dt);
-    i32 Draw();
+    b32 Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 fragment);
+    b32 Update(unsigned long dt);
+    b32 Draw();
 
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
     WarpStoneFragment m_fragment;
     i32 m_targetX;

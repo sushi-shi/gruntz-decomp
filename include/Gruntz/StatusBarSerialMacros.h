@@ -3,8 +3,8 @@
 
 #define SER(field)                                                                                 \
     if (field) {                                                                                   \
-        if ((field)->Archive(s, mode, typeId, payload) == 0)                                       \
-            return 0;                                                                              \
+        if ((field)->Archive(ar, mode, typeId, payload) == false)                                  \
+            return false;                                                                          \
     }
 
 #endif // GRUNTZ_GRUNTZ_STATUSBARSERIALMACROS_H
