@@ -33,35 +33,38 @@ public:
         m_colorCount = 0;
     }
 
-    i32 LoadFromFile(IDirectDraw2* dd, char* sFile, u32 flags);
+    ~CDDPalette() {
+        Destroy();
+    }
 
-    i32 Create(IDirectDraw2* dd, PALETTEENTRY* entries, u32 flags);
-    i32 LoadBmp(IDirectDraw2* dd, char* filename, u32 flags);
-    i32 LoadPcx(IDirectDraw2* dd, char* filename, u32 flags);
-    i32 CreateRGB(IDirectDraw2* dd, u8* rgb, u32 flags);
-    i32 CreateFromTrailing(IDirectDraw2* dd, void* data, u32 size, u32 flags);
-    i32 LoadPal(IDirectDraw2* dd, char* filename, u32 flags);
-    i32 LoadDefault(IDirectDraw2* dd, char* filename, u32 flags);
+    b32 LoadFromFile(IDirectDraw2* dd, char* sFile, u32 flags);
+
+    b32 Create(IDirectDraw2* dd, PALETTEENTRY* entries, u32 flags);
+    b32 LoadBmp(IDirectDraw2* dd, char* filename, u32 flags);
+    b32 LoadPcx(IDirectDraw2* dd, char* filename, u32 flags);
+    b32 CreateRGB(IDirectDraw2* dd, u8* rgb, u32 flags);
+    b32 CreateFromTrailing(IDirectDraw2* dd, void* data, u32 size, u32 flags);
+    b32 LoadPal(IDirectDraw2* dd, char* filename, u32 flags);
+    b32 LoadRes(IDirectDraw2* dd, char* filename, u32 flags);
     void Destroy();
     void GetEntries();
 
-    i32 SetAndNotify(u32 start, u32 count, PALETTEENTRY* data, i32 unused);
+    HRESULT SetEntries(u32 start, u32 count, PALETTEENTRY* entries, i32 flags);
+    HRESULT SetEntries(i32 start, i32 count, RGBQUAD* quads, i32 flags);
+    HRESULT SetEntries(i32 start, i32 count, u8* rgb, i32 flags);
 
-    i32 SetEntriesQuad(i32 start, i32 count, RGBQUAD* quads, i32 unused);
-    i32 SetEntriesRGB(i32 start, i32 count, u8* rgb, i32 unused);
+    void FadeRange(i32 start, i32 count, u8 r, u8 g, u8 b, i32 durationMs);
 
-    void FadeRange(i32 start, i32 count, i32 r, i32 g, i32 b, i32 durationMs);
-
-    void StartFadeToColor(i32 start, i32 count, char r, char g, char b, i32 durationMs);
+    void StartFadeToColor(i32 start, i32 count, u8 r, u8 g, u8 b, i32 durationMs);
     void StartFadeToPalette(i32 start, i32 count, PALETTEENTRY* target, i32 durationMs);
-    i32 Tick();
+    b32 Tick();
     void Flush();
 
     void BlendRange(i32 pct, i32 start, i32 count, u8 r, u8 g, u8 b);
     void FadeToPalette(i32 start, i32 count, PALETTEENTRY* target, i32 durationMs);
-    void Apply(i32 unused);
-    i32 SetRange(i32 start, i32 count, u8 r, u8 g, u8 b, u32 flags);
-    i32 CaptureSystemPalette();
+    void Apply(i32 flags);
+    HRESULT SetRange(i32 start, i32 count, u8 r, u8 g, u8 b, u32 flags);
+    b32 CaptureSystemPalette();
     void DumpEntries();
 
     POSITION m_pos;
@@ -94,7 +97,7 @@ class CSmackMgr;
 
 extern i32 RestoreLostSurfaces();
 
-i32 __stdcall DdEnumModesCallback(DDSURFACEDESC* mode, i32 unused);
+HRESULT WINAPI DdEnumModesCallback(DDSURFACEDESC* mode, LPVOID context);
 
 #include <ddraw.h>
 #include <stdio.h>
@@ -105,20 +108,6 @@ class CDirectDrawMgr;
 extern CDirectDrawMgr* g_directDrawMgr;
 
 void BuildColorChannelTables();
-i32 __stdcall CreateDirectDrawVia(
-    GUID* lpGuid,
-    i32 driverDesc,
-    i32 driverName,
-    IDirectDraw2*(__cdecl* factory)(void*, i32, i32)
-);
-
-union DdDriverEnumFn {
-    LPDDENUMCALLBACKA m_sdk;
-    i32(__stdcall* m_body)(GUID*, i32, i32, IDirectDraw2*(__cdecl*)(void*, i32, i32));
-};
-union DdModeEnumFn {
-    LPDDENUMMODESCALLBACK m_sdk;
-    i32(__stdcall* m_body)(DDSURFACEDESC*, i32);
-};
+BOOL WINAPI CreateDirectDrawVia(GUID* lpGuid, LPSTR driverDesc, LPSTR driverName, LPVOID context);
 
 #endif // GRUNTZ_CDIRECTDRAWMGR_H

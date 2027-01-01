@@ -50,6 +50,10 @@ public:
 
 struct DisplayResolution;
 
+// Makes the DirectDraw object of one enumerated driver, or returns NULL to pass.
+typedef IDirectDraw2*(__cdecl*
+                          DirectDrawFactoryFn)(GUID* lpGuid, LPSTR driverDesc, LPSTR driverName);
+
 // Retail value of __FILE__ in this header. The library compiled the copy beside
 // its sources; every other project included the one in incs.
 #ifdef DDRAWMGR_LIBRARY
@@ -97,6 +101,12 @@ public:
         return m_displayColorDepth;
     }
 
+    void SetInitError(DDrawDeviceError err) {
+        if (m_lastError == DDRAWERR_NONE) {
+            m_lastError = err;
+        }
+    }
+
     b32
     CreateDevice(HWND hwnd, GUID* driverGuid, i32 width, i32 height, ColorDepth bpp, u32 coopFlags);
 
@@ -115,14 +125,16 @@ public:
     b32 ShouldSwapDisplayModes(DDSURFACEDESC* first, DDSURFACEDESC* second);
 
     i32 FindResolutionIndex(i32 width, i32 height, ColorDepth colorDepth);
-    i32 FindFirstFittingResolutionIndex(u32 minWidth, u32 minHeight, i32 colorDepth);
+    i32 FindFirstFittingResolutionIndex(u32 minWidth, u32 minHeight, ColorDepth colorDepth);
     DisplayResolution FindNextResolution(i32 width, i32 height, ColorDepth colorDepth);
     DisplayResolution FindPreviousResolution(i32 width, i32 height, ColorDepth colorDepth);
     DDSURFACEDESC* ResetSurfaceDesc();
 
-    DisplayResolution FindSmallestFittingResolution(u32 minWidth, u32 minHeight, i32 colorDepth);
+    DisplayResolution
+    FindSmallestFittingResolution(u32 minWidth, u32 minHeight, ColorDepth colorDepth);
 
-    b32 Init(void* factory, HWND hwnd, i32 width, i32 height, ColorDepth bpp, u32 coop);
+    b32
+    Init(DirectDrawFactoryFn factory, HWND hwnd, i32 width, i32 height, ColorDepth bpp, u32 coop);
 
     b32 GetAvailableVidMem(u32 caps, DWORD* total, DWORD* free);
 
@@ -189,7 +201,7 @@ public:
 
     b32 ComputeColorMasks();
 
-    i32 ConfigureSurface(i32 width, i32 height, ColorDepth bpp, i32 refreshRate, i32 flags);
+    HRESULT ConfigureSurface(i32 width, i32 height, ColorDepth bpp, i32 refreshRate, i32 flags);
 
     IDirectDraw2* m_device;
 

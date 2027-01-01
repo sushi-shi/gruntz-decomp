@@ -6,13 +6,10 @@
 #include <DDrawMgr/PaletteSize.h>
 #include <Ints.h>
 
-union LogPal256 {
-    LOGPALETTE m_lp;
-    struct {
-        u16 m_palVersion;
-        u16 m_palNumEntries;
-        PALETTEENTRY m_palPalEntry[PALETTE_ENTRY_COUNT];
-    };
+struct LogPal256 {
+    WORD version;
+    WORD numEntries;
+    PALETTEENTRY pes[PALETTE_ENTRY_COUNT];
 };
 
 extern HINSTANCE g_resModule;

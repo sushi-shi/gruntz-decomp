@@ -7,7 +7,6 @@
 
 #include <rva.h>
 
-#include <ComOutRef.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawSurfaceMgr.h>
 #include <DDrawMgr/DDSurface.h>
@@ -72,35 +71,27 @@ b32 CDirectDrawMgr::CreateDevice(
 ) {
     m_hasPalette = false;
     m_paletteTag = 0;
-    IDirectDraw2* dd = g_directDraw;
-    if (dd != NULL) {
-        m_device = dd;
+    if (g_directDraw != NULL) {
+        m_device = g_directDraw;
     } else {
         HRESULT hr = DirectDrawCreate(driverGuid, &m_directDraw1, NULL);
         if (hr != DD_OK) {
             ReportError(DDRAWMGR_FILE, 136, hr);
-            if (m_lastError == DDRAWERR_NONE) {
-                m_lastError = DDRAWERR_CREATE;
-            }
+            SetInitError(DDRAWERR_CREATE);
             return false;
         }
-        ComOutRef<IDirectDraw2> devOut;
-        devOut.m_asTyped = &m_device;
-        hr = m_directDraw1->QueryInterface(IID_IDirectDraw2, devOut.m_asVoid);
+        // API-forced: QueryInterface writes the interface through a void**.
+        hr = m_directDraw1->QueryInterface(IID_IDirectDraw2, reinterpret_cast<LPVOID*>(&m_device));
         if (hr != DD_OK) {
             ReportError(NULL, 0, hr);
-            if (m_lastError == DDRAWERR_NONE) {
-                m_lastError = DDRAWERR_QUERY_INTERFACE;
-            }
+            SetInitError(DDRAWERR_QUERY_INTERFACE);
             return false;
         }
     }
 
     HRESULT hr = SetCooperativeLevel(hwnd, coopFlags);
     if (hr != DD_OK) {
-        if (m_lastError == DDRAWERR_NONE) {
-            m_lastError = DDRAWERR_COOPERATIVE_LEVEL;
-        }
+        SetInitError(DDRAWERR_COOPERATIVE_LEVEL);
         return false;
     }
 
@@ -119,9 +110,7 @@ b32 CDirectDrawMgr::CreateDevice(
         hr = ConfigureSurface(width, height, bpp, 0, 0);
         if (hr != DD_OK) {
             ReportError(DDRAWMGR_FILE, 194, hr);
-            if (m_lastError == DDRAWERR_NONE) {
-                m_lastError = DDRAWERR_DISPLAY_MODE;
-            }
+            SetInitError(DDRAWERR_DISPLAY_MODE);
             return false;
         }
         m_displayColorDepth = bpp;
@@ -145,7 +134,7 @@ b32 CDirectDrawMgr::CreateDevice(
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00141ff0, 0x6c)
 b32 CDirectDrawMgr::Init(
-    void* factory,
+    DirectDrawFactoryFn factory,
     HWND hwnd,
     i32 width,
     i32 height,
@@ -156,9 +145,7 @@ b32 CDirectDrawMgr::Init(
         return false;
     }
     g_driverGuid = NULL;
-    DdDriverEnumFn cb;
-    cb.m_body = CreateDirectDrawVia;
-    HRESULT hr = DirectDrawEnumerateA(cb.m_sdk, factory);
+    HRESULT hr = DirectDrawEnumerateA(CreateDirectDrawVia, reinterpret_cast<LPVOID>(factory));
     if (hr != DD_OK) {
         ReportError(DDRAWMGR_FILE, 244, hr);
         return false;
@@ -457,10 +444,7 @@ void CDirectDrawMgr::ClearPalettes() {
     POSITION pos = m_palettes.GetHeadPosition();
     while (pos != NULL) {
         CDDPalette* item = static_cast<CDDPalette*>(m_palettes.GetNext(pos));
-        if (item) {
-            item->Destroy();
-            delete item;
-        }
+        delete item;
     }
     m_palettes.RemoveAll();
 }
@@ -468,20 +452,14 @@ void CDirectDrawMgr::ClearPalettes() {
 RVA(0x00142f10, 0x2b)
 void CDirectDrawMgr::RemovePalette(CDDPalette* item) {
     m_palettes.RemoveAt(item->m_pos);
-    if (item) {
-        item->Destroy();
-        delete item;
-    }
+    delete item;
 }
 
 RVA(0x00142f40, 0x7c)
 CDDPalette* CDirectDrawMgr::LoadPaletteFromFile(char* path, i32 flags) {
     CDDPalette* item = new CDDPalette;
     if (!item->LoadFromFile(m_device, path, flags)) {
-        if (item) {
-            item->Destroy();
-            delete item;
-        }
+        delete item;
         return NULL;
     }
     RegisterPalette(item);
@@ -492,10 +470,7 @@ RVA(0x00142fc0, 0x7c)
 CDDPalette* CDirectDrawMgr::CreateRgbPalette(u8* rgb, i32 flags) {
     CDDPalette* item = new CDDPalette;
     if (!item->CreateRGB(m_device, rgb, flags)) {
-        if (item) {
-            item->Destroy();
-            delete item;
-        }
+        delete item;
         return NULL;
     }
     RegisterPalette(item);
@@ -507,10 +482,7 @@ CDDPalette* CDirectDrawMgr::CreatePaletteFromEntries(PALETTEENTRY* entries, i32 
     CDDPalette* item = new CDDPalette;
 
     if (!item->Create(m_device, entries, flags)) {
-        if (item) {
-            item->Destroy();
-            delete item;
-        }
+        delete item;
         return NULL;
     }
     RegisterPalette(item);
@@ -521,10 +493,7 @@ RVA(0x001430c0, 0x81)
 CDDPalette* CDirectDrawMgr::CreatePaletteFromTrailingData(void* data, u32 size, i32 flags) {
     CDDPalette* item = new CDDPalette;
     if (!item->CreateFromTrailing(m_device, data, size, flags)) {
-        if (item) {
-            item->Destroy();
-            delete item;
-        }
+        delete item;
         return NULL;
     }
     RegisterPalette(item);
@@ -551,9 +520,7 @@ RVA(0x00143240, 0x143)
 void CDirectDrawMgr::EnumerateDisplayModes() {
     FreeDisplayModes();
     g_modeArray.RemoveAll();
-    DdModeEnumFn modeCb;
-    modeCb.m_body = DdEnumModesCallback;
-    HRESULT hr = m_device->EnumDisplayModes(0, NULL, NULL, modeCb.m_sdk);
+    HRESULT hr = m_device->EnumDisplayModes(0, NULL, NULL, DdEnumModesCallback);
     if (hr != DD_OK) {
         ReportError(DDRAWMGR_FILE, 1287, hr);
     }
@@ -578,9 +545,9 @@ void CDirectDrawMgr::EnumerateDisplayModes() {
 }
 
 RVA(0x00143390, 0x35)
-i32 __stdcall DdEnumModesCallback(DDSURFACEDESC* mode, i32 unused) {
+HRESULT WINAPI DdEnumModesCallback(DDSURFACEDESC* mode, LPVOID context) {
     DDSURFACEDESC* copy = new DDSURFACEDESC;
-    memcpy(copy, mode, sizeof(DDSURFACEDESC));
+    *copy = *mode;
     g_modeArray.Add(copy);
     return DDENUMRET_OK;
 }
@@ -606,28 +573,31 @@ b32 CDirectDrawMgr::ShouldSwapDisplayModes(DDSURFACEDESC* first, DDSURFACEDESC* 
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00143420, 0x4b)
 DisplayResolution
-CDirectDrawMgr::FindSmallestFittingResolution(u32 minWidth, u32 minHeight, i32 colorDepth) {
+CDirectDrawMgr::FindSmallestFittingResolution(u32 minWidth, u32 minHeight, ColorDepth colorDepth) {
+    DisplayResolution resolution;
     i32 idx = FindFirstFittingResolutionIndex(minWidth, minHeight, colorDepth);
     if (idx == -1) {
-        DisplayResolution none;
-        none.m_width = -1;
-        none.m_height = -1;
-        return none;
+        resolution.m_width = -1;
+        resolution.m_height = -1;
+        return resolution;
     }
     DDSURFACEDESC* mode = GetModeDesc(idx);
-    DisplayResolution resolution;
     resolution.m_width = mode->dwWidth;
     resolution.m_height = mode->dwHeight;
     return resolution;
 }
 
 RVA(0x00143470, 0x47)
-i32 CDirectDrawMgr::FindFirstFittingResolutionIndex(u32 minWidth, u32 minHeight, i32 colorDepth) {
+i32 CDirectDrawMgr::FindFirstFittingResolutionIndex(
+    u32 minWidth,
+    u32 minHeight,
+    ColorDepth colorDepth
+) {
     i32 result = -1;
     for (i32 i = m_displayModes.GetUpperBound(); i >= 0; i--) {
         DDSURFACEDESC* mode = GetModeDesc(i);
         if (mode->dwWidth >= minWidth && mode->dwHeight >= minHeight
-            && mode->ddpfPixelFormat.dwRGBBitCount == colorDepth) {
+            && mode->ddpfPixelFormat.dwRGBBitCount == IDX(colorDepth)) {
             result = i;
         }
     }
@@ -651,15 +621,12 @@ DisplayResolution CDirectDrawMgr::FindNextResolution(i32 width, i32 height, Colo
     DisplayResolution resolution;
     i32 idx = FindResolutionIndex(width, height, colorDepth);
     if (idx != -1 && idx < m_displayModes.GetSize()) {
-        idx++;
-        if (idx < m_displayModes.GetSize()) {
-            for (; idx < m_displayModes.GetSize(); idx++) {
-                DDSURFACEDESC* mode = GetModeDesc(idx);
-                if (mode->ddpfPixelFormat.dwRGBBitCount == IDX(colorDepth)) {
-                    resolution.m_width = mode->dwWidth;
-                    resolution.m_height = mode->dwHeight;
-                    return resolution;
-                }
+        for (idx++; idx < m_displayModes.GetSize(); idx++) {
+            DDSURFACEDESC* mode = GetModeDesc(idx);
+            if (mode->ddpfPixelFormat.dwRGBBitCount == IDX(colorDepth)) {
+                resolution.m_width = mode->dwWidth;
+                resolution.m_height = mode->dwHeight;
+                return resolution;
             }
         }
     }
@@ -674,15 +641,12 @@ CDirectDrawMgr::FindPreviousResolution(i32 width, i32 height, ColorDepth colorDe
     DisplayResolution resolution;
     i32 idx = FindResolutionIndex(width, height, colorDepth);
     if (idx != -1 && idx < m_displayModes.GetSize()) {
-        idx--;
-        if (idx >= 0) {
-            for (; idx >= 0; idx--) {
-                DDSURFACEDESC* mode = GetModeDesc(idx);
-                if (mode->ddpfPixelFormat.dwRGBBitCount == IDX(colorDepth)) {
-                    resolution.m_width = mode->dwWidth;
-                    resolution.m_height = mode->dwHeight;
-                    return resolution;
-                }
+        for (idx--; idx >= 0; idx--) {
+            DDSURFACEDESC* mode = GetModeDesc(idx);
+            if (mode->ddpfPixelFormat.dwRGBBitCount == IDX(colorDepth)) {
+                resolution.m_width = mode->dwWidth;
+                resolution.m_height = mode->dwHeight;
+                return resolution;
             }
         }
     }
@@ -778,12 +742,9 @@ i32 CDirectDrawMgr::GetFreeVidMem() {
 }
 
 RVA(0x00143880, 0x3b)
-i32 __stdcall CreateDirectDrawVia(
-    GUID* lpGuid,
-    i32 driverDesc,
-    i32 driverName,
-    IDirectDraw2*(__cdecl* factory)(void*, i32, i32)
-) {
+BOOL WINAPI CreateDirectDrawVia(GUID* lpGuid, LPSTR driverDesc, LPSTR driverName, LPVOID context) {
+    // API-forced: the function that CDirectDrawMgr::Init gave the enumeration as its context.
+    DirectDrawFactoryFn factory = reinterpret_cast<DirectDrawFactoryFn>(context);
     if (factory != NULL) {
         IDirectDraw2* dd = factory(lpGuid, driverDesc, driverName);
         if (dd != NULL) {
@@ -833,8 +794,7 @@ b32 CDirectDrawMgr::SetDisplayPaletteFromRgb(u8* rgb, i32 tag) {
     if (rgb == NULL) {
         return false;
     }
-    const u8* src = rgb;
-    COPY_RGB_PALETTE(m_palette, src, i, PALETTE_ENTRY_COUNT)
+    COPY_RGB_PALETTE(m_palette, rgb, i, PALETTE_ENTRY_COUNT)
     m_hasPalette = true;
     m_paletteTag = tag;
     return true;
@@ -947,7 +907,7 @@ b32 CDirectDrawMgr::ComputeColorMasks() {
 }
 
 RVA(0x00143c20, 0x84)
-i32 CDirectDrawMgr::ConfigureSurface(
+HRESULT CDirectDrawMgr::ConfigureSurface(
     i32 width,
     i32 height,
     ColorDepth bpp,
@@ -957,16 +917,12 @@ i32 CDirectDrawMgr::ConfigureSurface(
     HRESULT hr = m_device->SetDisplayMode(width, height, IDX(bpp), refreshRate, flags);
     if (hr != DD_OK) {
         ReportError(DDRAWMGR_FILE, 2210, hr);
-        if (m_lastError == DDRAWERR_NONE) {
-            m_lastError = DDRAWERR_DISPLAY_MODE;
-        }
+        SetInitError(DDRAWERR_DISPLAY_MODE);
         return hr;
     }
     if (!ComputeColorMasks()) {
         hr = DDERR_GENERIC;
-        if (m_lastError == DDRAWERR_NONE) {
-            m_lastError = DDRAWERR_COLOR_MASKS;
-        }
+        SetInitError(DDRAWERR_COLOR_MASKS);
     }
     return hr;
 }

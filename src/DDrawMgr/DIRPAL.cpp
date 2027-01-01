@@ -17,6 +17,10 @@
 // Retail value of __FILE__ here; the line arguments are its __LINE__ values.
 #define DIRPAL_FILE "C:\\Proj\\DDrawMgr\\DIRPAL.CPP"
 
+// One byte of a colour that has gone `position` of `length` from one value to another.
+#define FADE_CHANNEL(from, to, position, length)                                                   \
+    static_cast<u8>(((to) - (from)) * (position) / (length) + (from))
+
 DATA(0x002bed00)
 CDirectDrawMgr* g_directDrawMgr = NULL;
 
@@ -46,15 +50,14 @@ b32 CDDPalette::LoadFromFile(IDirectDraw2* dd, char* sFile, u32 flags) {
     } else if (pExt && stricmp(pExt, ".PAL") == 0) {
         return LoadPal(dd, sFile, flags);
     }
-    return LoadDefault(dd, sFile, flags);
+    return LoadRes(dd, sFile, flags);
 }
 
 RVA(0x001474d0, 0x60)
 b32 CDDPalette::CreateRGB(IDirectDraw2* dd, u8* rgb, u32 flags) {
     PALETTEENTRY entries[PALETTE_ENTRY_COUNT];
 
-    u8* src = rgb;
-    COPY_RGB_PALETTE(entries, src, i, PALETTE_ENTRY_COUNT)
+    COPY_RGB_PALETTE(entries, rgb, i, PALETTE_ENTRY_COUNT)
     return Create(dd, entries, flags);
 }
 
@@ -140,7 +143,7 @@ b32 CDDPalette::LoadPal(IDirectDraw2* dd, char* filename, u32 flags) {
 }
 
 RVA(0x001479e0, 0xbb)
-b32 CDDPalette::LoadDefault(IDirectDraw2* dd, char* filename, u32 flags) {
+b32 CDDPalette::LoadRes(IDirectDraw2* dd, char* filename, u32 flags) {
     PALETTEENTRY pal[PALETTE_ENTRY_COUNT];
     HRSRC resource = FindResourceA(g_resModule, filename, "PALETTE");
     if (!resource) {
@@ -159,28 +162,28 @@ b32 CDDPalette::LoadDefault(IDirectDraw2* dd, char* filename, u32 flags) {
 }
 
 RVA(0x00147aa0, 0x6a)
-i32 CDDPalette::SetAndNotify(u32 start, u32 count, PALETTEENTRY* data, i32 unused) {
+HRESULT CDDPalette::SetEntries(u32 start, u32 count, PALETTEENTRY* entries, i32 flags) {
     for (u32 i = start; i < start + count; i++) {
-        m_entries[i] = data[i - start];
+        m_entries[i] = entries[i - start];
     }
     if (g_directDrawMgr != NULL) {
         IDirectDraw2* dd = g_directDrawMgr->GetDirectDraw();
         dd->WaitForVerticalBlank(DDWAITVB_BLOCKBEGIN, NULL);
     }
-    return m_palette->SetEntries(0, start, count, data);
+    return m_palette->SetEntries(0, start, count, entries);
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00147b10, 0x8b)
-i32 CDDPalette::SetEntriesQuad(i32 start, i32 count, RGBQUAD* quads, i32 unused) {
+HRESULT CDDPalette::SetEntries(i32 start, i32 count, RGBQUAD* quads, i32 flags) {
     PALETTEENTRY* buf = new PALETTEENTRY[count];
     if (buf == NULL) {
         return DDERR_INVALIDPARAMS;
     }
 
     COPY_BGRX_PALETTE(buf, quads, i, count)
-    HRESULT hr = SetAndNotify(start, count, buf, unused);
+    HRESULT hr = SetEntries(start, count, buf, flags);
     delete[] buf;
     return hr;
 }
@@ -188,14 +191,14 @@ i32 CDDPalette::SetEntriesQuad(i32 start, i32 count, RGBQUAD* quads, i32 unused)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00147ba0, 0x82)
-i32 CDDPalette::SetEntriesRGB(i32 start, i32 count, u8* rgb, i32 unused) {
+HRESULT CDDPalette::SetEntries(i32 start, i32 count, u8* rgb, i32 flags) {
     PALETTEENTRY* buf = new PALETTEENTRY[count];
     if (buf == NULL) {
         return DDERR_INVALIDPARAMS;
     }
 
     COPY_RGB_PALETTE(buf, rgb, i, count)
-    HRESULT hr = SetAndNotify(start, count, buf, unused);
+    HRESULT hr = SetEntries(start, count, buf, flags);
     delete[] buf;
     return hr;
 }
@@ -219,7 +222,7 @@ void CDDPalette::GetEntries() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00147c80, 0x4d)
-void CDDPalette::Apply(i32 unused) {
+void CDDPalette::Apply(i32 flags) {
     PALETTEENTRY* readback = m_readbackEntries;
     if (readback == NULL) {
         return;
@@ -235,7 +238,7 @@ void CDDPalette::Apply(i32 unused) {
 }
 
 RVA(0x00147cd0, 0x78)
-i32 CDDPalette::SetRange(i32 start, i32 count, u8 r, u8 g, u8 b, u32 flags) {
+HRESULT CDDPalette::SetRange(i32 start, i32 count, u8 r, u8 g, u8 b, u32 flags) {
     for (i32 i = start; i < start + count; i++) {
         m_entries[i].peRed = r;
         m_entries[i].peGreen = g;
@@ -251,7 +254,7 @@ i32 CDDPalette::SetRange(i32 start, i32 count, u8 r, u8 g, u8 b, u32 flags) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00147d50, 0x1d2)
-void CDDPalette::FadeRange(i32 start, i32 count, i32 r, i32 g, i32 b, i32 durationMs) {
+void CDDPalette::FadeRange(i32 start, i32 count, u8 r, u8 g, u8 b, i32 durationMs) {
     HRESULT hr = m_palette->GetEntries(0, 0, PALETTE_ENTRY_COUNT, m_entries);
     if (hr != DD_OK) {
         CDirectDrawMgr::ReportError(DIRPAL_FILE, 704, hr);
@@ -260,23 +263,15 @@ void CDDPalette::FadeRange(i32 start, i32 count, i32 r, i32 g, i32 b, i32 durati
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
         snapshot[i] = m_entries[i];
     }
-    i32 t0 = timeGetTime();
+    u32 t0 = timeGetTime();
     i32 prev = 9;
 
-    for (i32 t = 10; static_cast<u32>(t) < static_cast<u32>(durationMs); t = timeGetTime() - t0) {
+    for (i32 t = 10; t < static_cast<u32>(durationMs); t = timeGetTime() - t0) {
         if (t != prev) {
             for (i32 j = start; j < start + count; j++) {
-                m_entries[j].peRed = static_cast<u8>((
-                    ((r & PIXEL_BYTE_MASK) - snapshot[j].peRed) * t / durationMs + snapshot[j].peRed
-                ));
-                m_entries[j].peGreen = static_cast<u8>(
-                    (((g & PIXEL_BYTE_MASK) - snapshot[j].peGreen) * t / durationMs
-                     + snapshot[j].peGreen)
-                );
-                m_entries[j].peBlue = static_cast<u8>(
-                    (((b & PIXEL_BYTE_MASK) - snapshot[j].peBlue) * t / durationMs
-                     + snapshot[j].peBlue)
-                );
+                m_entries[j].peRed = FADE_CHANNEL(snapshot[j].peRed, r, t, durationMs);
+                m_entries[j].peGreen = FADE_CHANNEL(snapshot[j].peGreen, g, t, durationMs);
+                m_entries[j].peBlue = FADE_CHANNEL(snapshot[j].peBlue, b, t, durationMs);
             }
             m_palette->SetEntries(0, start, count, m_entries + start);
         }
@@ -289,7 +284,7 @@ void CDDPalette::FadeRange(i32 start, i32 count, i32 r, i32 g, i32 b, i32 durati
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00147f30, 0xbe)
-void CDDPalette::StartFadeToColor(i32 start, i32 count, char r, char g, char b, i32 durationMs) {
+void CDDPalette::StartFadeToColor(i32 start, i32 count, u8 r, u8 g, u8 b, i32 durationMs) {
     if (m_active) {
         Flush();
     }
@@ -349,25 +344,30 @@ b32 CDDPalette::Tick() {
         return false;
     }
     i32 elapsed = timeGetTime() - m_startTimeMs;
-    if (static_cast<u32>(elapsed) >= static_cast<u32>(m_durationMs)) {
+    if (elapsed >= static_cast<u32>(m_durationMs)) {
         Flush();
         return false;
     }
     if (m_targetPalette != NULL) {
         if (elapsed != m_lastElapsedMs) {
             for (i32 i = m_firstColorIndex; i < m_firstColorIndex + m_colorCount; i++) {
-                m_entries[i].peRed = static_cast<u8>(
-                    (m_targetPalette[i].peRed - m_sourcePalette[i].peRed) * elapsed / m_durationMs
-                    + m_sourcePalette[i].peRed
+                m_entries[i].peRed = FADE_CHANNEL(
+                    m_sourcePalette[i].peRed,
+                    m_targetPalette[i].peRed,
+                    elapsed,
+                    m_durationMs
                 );
-                m_entries[i].peGreen = static_cast<u8>(
-                    (m_targetPalette[i].peGreen - m_sourcePalette[i].peGreen) * elapsed
-                        / m_durationMs
-                    + m_sourcePalette[i].peGreen
+                m_entries[i].peGreen = FADE_CHANNEL(
+                    m_sourcePalette[i].peGreen,
+                    m_targetPalette[i].peGreen,
+                    elapsed,
+                    m_durationMs
                 );
-                m_entries[i].peBlue = static_cast<u8>(
-                    (m_targetPalette[i].peBlue - m_sourcePalette[i].peBlue) * elapsed / m_durationMs
-                    + m_sourcePalette[i].peBlue
+                m_entries[i].peBlue = FADE_CHANNEL(
+                    m_sourcePalette[i].peBlue,
+                    m_targetPalette[i].peBlue,
+                    elapsed,
+                    m_durationMs
                 );
             }
             m_palette
@@ -376,17 +376,23 @@ b32 CDDPalette::Tick() {
     } else {
         if (elapsed != m_lastElapsedMs) {
             for (i32 i = m_firstColorIndex; i < m_firstColorIndex + m_colorCount; i++) {
-                m_entries[i].peRed = static_cast<u8>(
-                    (m_fixedColor.peRed - m_sourcePalette[i].peRed) * elapsed / m_durationMs
-                    + m_sourcePalette[i].peRed
+                m_entries[i].peRed = FADE_CHANNEL(
+                    m_sourcePalette[i].peRed,
+                    m_fixedColor.peRed,
+                    elapsed,
+                    m_durationMs
                 );
-                m_entries[i].peGreen = static_cast<u8>(
-                    (m_fixedColor.peGreen - m_sourcePalette[i].peGreen) * elapsed / m_durationMs
-                    + m_sourcePalette[i].peGreen
+                m_entries[i].peGreen = FADE_CHANNEL(
+                    m_sourcePalette[i].peGreen,
+                    m_fixedColor.peGreen,
+                    elapsed,
+                    m_durationMs
                 );
-                m_entries[i].peBlue = static_cast<u8>(
-                    (m_fixedColor.peBlue - m_sourcePalette[i].peBlue) * elapsed / m_durationMs
-                    + m_sourcePalette[i].peBlue
+                m_entries[i].peBlue = FADE_CHANNEL(
+                    m_sourcePalette[i].peBlue,
+                    m_fixedColor.peBlue,
+                    elapsed,
+                    m_durationMs
                 );
             }
             m_palette
@@ -404,7 +410,7 @@ void CDDPalette::Flush() {
     }
     m_active = false;
     if (m_targetPalette != NULL) {
-        SetAndNotify(m_firstColorIndex, m_colorCount, m_targetPalette, 0);
+        SetEntries(m_firstColorIndex, m_colorCount, m_targetPalette, 0);
         m_targetPalette = NULL;
     } else {
         PALETTEENTRY pe = m_fixedColor;
@@ -417,12 +423,9 @@ void CDDPalette::Flush() {
 RVA(0x001482c0, 0x11f)
 void CDDPalette::BlendRange(i32 pct, i32 start, i32 count, u8 r, u8 g, u8 b) {
     for (i32 i = start; i < start + count; i++) {
-        m_entries[i].peRed =
-            static_cast<u8>((r - m_entries[i].peRed) * pct / 100 + m_entries[i].peRed);
-        m_entries[i].peGreen =
-            static_cast<u8>((g - m_entries[i].peGreen) * pct / 100 + m_entries[i].peGreen);
-        m_entries[i].peBlue =
-            static_cast<u8>((b - m_entries[i].peBlue) * pct / 100 + m_entries[i].peBlue);
+        m_entries[i].peRed = FADE_CHANNEL(m_entries[i].peRed, r, pct, 100);
+        m_entries[i].peGreen = FADE_CHANNEL(m_entries[i].peGreen, g, pct, 100);
+        m_entries[i].peBlue = FADE_CHANNEL(m_entries[i].peBlue, b, pct, 100);
     }
     HRESULT hr = m_palette->SetEntries(0, start, count, m_entries + start);
     if (hr != DD_OK) {
@@ -442,27 +445,24 @@ void CDDPalette::FadeToPalette(i32 start, i32 count, PALETTEENTRY* target, i32 d
     for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
         snapshot[i] = m_entries[i];
     }
-    i32 t0 = timeGetTime();
+    u32 t0 = timeGetTime();
     i32 prev = 9;
 
-    for (i32 t = 10; static_cast<u32>(t) < static_cast<u32>(durationMs); t = timeGetTime() - t0) {
+    for (i32 t = 10; t < static_cast<u32>(durationMs); t = timeGetTime() - t0) {
         if (t != prev) {
             for (i32 i = start; i < start + count; i++) {
-                m_entries[i].peRed = static_cast<u8>(
-                    (target[i].peRed - snapshot[i].peRed) * t / durationMs + snapshot[i].peRed
-                );
-                m_entries[i].peGreen = static_cast<u8>(
-                    (target[i].peGreen - snapshot[i].peGreen) * t / durationMs + snapshot[i].peGreen
-                );
-                m_entries[i].peBlue = static_cast<u8>(
-                    (target[i].peBlue - snapshot[i].peBlue) * t / durationMs + snapshot[i].peBlue
-                );
+                m_entries[i].peRed =
+                    FADE_CHANNEL(snapshot[i].peRed, target[i].peRed, t, durationMs);
+                m_entries[i].peGreen =
+                    FADE_CHANNEL(snapshot[i].peGreen, target[i].peGreen, t, durationMs);
+                m_entries[i].peBlue =
+                    FADE_CHANNEL(snapshot[i].peBlue, target[i].peBlue, t, durationMs);
             }
             m_palette->SetEntries(0, start, count, m_entries + start);
         }
         prev = t;
     }
-    SetAndNotify(start, count, target, 0);
+    SetEntries(start, count, target, 0);
     delete[] snapshot;
 }
 
@@ -473,30 +473,30 @@ b32 CDDPalette::CaptureSystemPalette() {
         i32 nNumPalColors = GetDeviceCaps(hDC, SIZEPALETTE);
         i32 nNumSysColors = GetDeviceCaps(hDC, NUMRESERVED);
         LogPal256 lp;
-        lp.m_palVersion = LOGICAL_PALETTE_VERSION;
-        lp.m_palNumEntries = PALETTE_ENTRY_COUNT;
-        if (GetSystemPaletteEntries(hDC, 0, nNumSysColors / 2, lp.m_palPalEntry)
+        lp.version = LOGICAL_PALETTE_VERSION;
+        lp.numEntries = PALETTE_ENTRY_COUNT;
+        if (GetSystemPaletteEntries(hDC, 0, nNumSysColors / 2, lp.pes)
             && GetSystemPaletteEntries(
                 hDC,
                 nNumPalColors - nNumSysColors / 2,
                 nNumSysColors / 2,
-                &lp.m_palPalEntry[lp.m_palNumEntries - nNumSysColors / 2]
+                &lp.pes[lp.numEntries - nNumSysColors / 2]
             )) {
             DeleteDC(hDC);
             PALETTEENTRY* dest = m_entries;
             if (dest) {
                 i32 i;
                 for (i = 0; i < nNumSysColors / 2; i++) {
-                    dest[i].peRed = lp.m_palPalEntry[i].peRed;
-                    dest[i].peGreen = lp.m_palPalEntry[i].peGreen;
-                    dest[i].peBlue = lp.m_palPalEntry[i].peBlue;
+                    dest[i].peRed = lp.pes[i].peRed;
+                    dest[i].peGreen = lp.pes[i].peGreen;
+                    dest[i].peBlue = lp.pes[i].peBlue;
                 }
                 for (i = nNumPalColors - nNumSysColors / 2; i < nNumPalColors; i++) {
-                    dest[i].peRed = lp.m_palPalEntry[i].peRed;
-                    dest[i].peGreen = lp.m_palPalEntry[i].peGreen;
-                    dest[i].peBlue = lp.m_palPalEntry[i].peBlue;
+                    dest[i].peRed = lp.pes[i].peRed;
+                    dest[i].peGreen = lp.pes[i].peGreen;
+                    dest[i].peBlue = lp.pes[i].peBlue;
                 }
-                HRESULT hr = SetAndNotify(0, PALETTE_ENTRY_COUNT, dest, 0);
+                HRESULT hr = SetEntries(0, PALETTE_ENTRY_COUNT, dest, 0);
                 if (hr == DD_OK) {
                     return true;
                 }
@@ -510,19 +510,20 @@ b32 CDDPalette::CaptureSystemPalette() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00148720, 0x9f)
-b32 BlackoutSystemPalette() {
+b32 ClearSystemPalette() {
     HDC hScreenDC = GetDC(NULL);
     if (hScreenDC != NULL) {
         LogPal256 sysPal;
-        sysPal.m_palVersion = LOGICAL_PALETTE_VERSION;
-        sysPal.m_palNumEntries = PALETTE_ENTRY_COUNT;
+        sysPal.version = LOGICAL_PALETTE_VERSION;
+        sysPal.numEntries = PALETTE_ENTRY_COUNT;
         for (i32 iPal = 0; iPal < PALETTE_ENTRY_COUNT; iPal++) {
-            sysPal.m_palPalEntry[iPal].peRed = 0;
-            sysPal.m_palPalEntry[iPal].peGreen = 0;
-            sysPal.m_palPalEntry[iPal].peBlue = 0;
-            sysPal.m_palPalEntry[iPal].peFlags = PC_NOCOLLAPSE;
+            sysPal.pes[iPal].peRed = 0;
+            sysPal.pes[iPal].peGreen = 0;
+            sysPal.pes[iPal].peBlue = 0;
+            sysPal.pes[iPal].peFlags = PC_NOCOLLAPSE;
         }
-        HPALETTE hScreenPal = CreatePalette(&sysPal.m_lp);
+        // API-forced: a LOGPALETTE declares room for one entry only.
+        HPALETTE hScreenPal = CreatePalette(reinterpret_cast<LOGPALETTE*>(&sysPal));
         if (hScreenPal != NULL) {
             hScreenPal = SelectPalette(hScreenDC, hScreenPal, FALSE);
             RealizePalette(hScreenDC);

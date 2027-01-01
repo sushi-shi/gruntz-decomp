@@ -1,9 +1,71 @@
 list	key	verdict	note
+constants	call:c:@S@CDDPalette@F@SetAndNotify#i#i#*$@S@tagPALETTEENTRY#I#:argument:1	keep	first palette entry
+constants	operand(&):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@mask	arithmetic	lowest bit of the shifted channel mask
+constants	operand(<):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@bit	count/size	bits of a DWORD mask
+constants	operand(<):c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@SetDisplayPaletteFromTrailingRgb#*c#i#I#@size	keep	round lower bound for a file image that ends in a palette; no shared meaning
+constants	value:c:@S@CDDPalette@FI@m_colorCount	count/size	no fade running
+constants	value:c:@S@CDDPalette@FI@m_firstColorIndex	keep	first palette entry
+constants	value:c:@S@CDDPalette@FI@m_reserved	keep	zeroed by the constructor and Destroy, never read
+constants	value:c:DDRAWMGR.cpp@S@CDirectDrawMgr@F@ComputeColorMasks#@firstBit/via:UNARY_OPERATOR	keep	no set bit seen yet
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@StartFadeToColor#I#I#C#C#C#I#@hr	sdk:DD_OK	compared with DD_OK
+constants	value:c:DIRPAL.cpp@S@CDDPalette@F@StartFadeToPalette#I#I#*$@S@tagPALETTEENTRY#I#@hr	sdk:DD_OK	compared with DD_OK
 globals	0x00283eb8	rename	to s_logEnabled; done; a file static, only this unit refers to it
 globals	0x00283ebc	rename	to s_msgBoxEnabled; done; a file static, only this unit refers to it
 globals	0x00283ec0	rename	to s_beepEnabled; done; a file static, only this unit refers to it
 globals	0x00283ec4	rename	to s_traceEnabled; done; a file static, only this unit refers to it
+names	field:CDDPalette::m_active	keep	a fade is running
+names	field:CDDPalette::m_colorCount	keep	range of the running fade
+names	field:CDDPalette::m_durationMs	keep	length of the running fade
+names	field:CDDPalette::m_entries	keep	the 256 entries as last set
+names	field:CDDPalette::m_firstColorIndex	keep	range of the running fade
+names	field:CDDPalette::m_fixedColor	keep	target colour of the running fade
+names	field:CDDPalette::m_lastElapsedMs	keep	time of the last step
+names	field:CDDPalette::m_palette	keep	the IDirectDrawPalette
+names	field:CDDPalette::m_pos	keep	its position in CDirectDrawMgr::m_palettes
+names	field:CDDPalette::m_readbackEntries	keep	entries read back by GetEntries
+names	field:CDDPalette::m_reserved	todo	the constructor and Destroy zero it and nothing reads it; Claw and Get Medieval hold the same bytes
+names	field:CDDPalette::m_sourcePalette	keep	entries at the start of the fade
+names	field:CDDPalette::m_startTimeMs	keep	timeGetTime at the start of the fade
+names	field:CDDPalette::m_targetPalette	keep	target entries of the running fade, NULL for a fixed colour
+names	field:CDirectDrawMgr::m_caps	todo	no function of retail reads or writes it; only the third DDCAPS between m_helCaps and m_surfaces is proven by the layout
+names	field:DisplayResolution::m_height	keep	-1 when nothing fits
+names	field:DisplayResolution::m_width	keep	-1 when nothing fits
+names	function:BlackoutSystemPalette@DIRPAL.cpp	rename:ClearSystemPalette	done: body of CDibPal::ClearSystemPalette (surviving source, lineage row 972)
+names	function:BuildColorChannelTables	keep	fills the blend tables after the channel shifts change
+names	function:CreateDirectDrawVia	keep	the DDENUMCALLBACK that asks the factory of Init for a DirectDraw object; now has the SDK signature
+names	function:DDrawLogLine	keep	empty in retail; the log strings of the library go through it
+names	function:DdEnumModesCallback	keep	the DDENUMMODESCALLBACK of EnumerateDisplayModes; now has the SDK signature
+names	function:RestoreLostSurfaces	keep	calls the restore handler; its log line says restore handler
 names	global:g_ddBeepEnabled@DDrawMgrReportError.cpp	rename:s_beepEnabled	done: as s_logEnabled
 names	global:g_ddLogEnabled@DDrawMgrReportError.cpp	rename:s_logEnabled	done: a file static like the same four flags of the sound, input and network reporters; fits retail's .bss order
 names	global:g_ddMsgBoxEnabled@DDrawMgrReportError.cpp	rename:s_msgBoxEnabled	done: as s_logEnabled
 names	global:g_ddTraceEnabled@DDrawMgrReportError.cpp	rename:s_traceEnabled	done: as s_logEnabled
+names	global:g_directDrawMgr	keep	CreateDevice stores this, Clear resets it
+names	global:g_driverGuid@DDRAWMGR.cpp	keep	the GUID of the driver whose callback made the DirectDraw object; Init passes it to CreateDevice, CreateDirectDrawVia sets it
+names	global:g_restoreHandler	keep	the log line calls it restore handler
+names	method:CDDPalette::Apply	keep	writes the entries GetEntries read back into the palette object; dead in retail
+names	method:CDDPalette::BlendRange	keep	one step of a percent blend of a range towards a colour
+names	method:CDDPalette::CaptureSystemPalette	rename:MakeIdentity	proposal: body of CDibPal::MakeIdentity (surviving source, lineage row 973) plus writing the entries back; AniRecord.cpp calls it
+names	method:CDDPalette::Create	keep	makes the palette object from 256 entries
+names	method:CDDPalette::CreateFromTrailing	keep	from the 768 RGB bytes that end a file image
+names	method:CDDPalette::CreateRGB	keep	from 768 RGB bytes
+names	method:CDDPalette::Destroy	rename:Term	proposal: the sister class CDibPal of dibmgr has ~CDibPal() { Term(); }, the same inline destructor; inferred
+names	method:CDDPalette::DumpEntries	keep	logs the 256 entries
+names	method:CDDPalette::FadeRange	keep	blocking fade of a range to a colour
+names	method:CDDPalette::FadeToPalette	keep	blocking fade of a range to other entries
+names	method:CDDPalette::Flush	keep	ends a running fade on its target
+names	method:CDDPalette::GetEntries	keep	reads the entries of the palette object back
+names	method:CDDPalette::LoadBmp	keep	palette of a .BMP; CDibPal says InitBmp
+names	method:CDDPalette::LoadDefault	rename:LoadRes	done: it loads a PALETTE resource by name; the sister CDibPal::InitRes does the same after the same extension dispatch
+names	method:CDDPalette::LoadFromFile	keep	dispatch on the extension; CDibPal says Init
+names	method:CDDPalette::LoadPal	keep	768 bytes of a .PAL; CDibPal says InitPal
+names	method:CDDPalette::LoadPcx	keep	last 768 bytes of a .PCX; CDibPal says InitPcx
+names	method:CDDPalette::SetAndNotify	rename:SetEntries	done: it copies the entries, waits for the blank and calls IDirectDrawPalette::SetEntries; nothing is notified
+names	method:CDDPalette::SetEntriesQuad	rename:SetEntries	done: overload for RGBQUAD, as CDibPal overloads Init for its three entry types
+names	method:CDDPalette::SetEntriesRGB	rename:SetEntries	done: overload for RGB bytes
+names	method:CDDPalette::SetRange	keep	one colour for a range
+names	method:CDDPalette::StartFadeToColor	keep	starts the fade that Tick runs
+names	method:CDDPalette::StartFadeToPalette	keep	starts the fade that Tick runs
+names	method:CDDPalette::Tick	keep	one step of the running fade
+names	struct:CDDPalette	keep	inferred from CDDSurface; the library has no RTTI and no jump, so no build tests it
+names	struct:DisplayResolution	keep	result of the resolution searches
