@@ -13,7 +13,7 @@ names	macro:BF_PI_P_INIT	rename:bf_P	applied: our macro for the table the surviv
 names	macro:BF_PI_S_INIT	rename:bf_S	applied: our macro for the table the surviving file writes out twice
 names	file:CryptMgr.h	proven	lineage src-libs-cryptmgr-cryptmgr-h: the surviving header, word for word
 names	method:CCryptMgr::SetKey	proven	surviving cryptmgr.h; symbol ?SetKey@CCryptMgr@@QAEXPBD@Z in NOLF's CryptMgr.lib
-names	file:Blowfish.cpp	proven	lineage src-libs-cryptmgr-blowfish-cpp; NOLF's debug library names C:\\proj\\NOLF\\lt2\\lithshared\\cryptmgr\\blowfish.cpp
+names	file:Blowfish.cpp	proven	lineage src-libs-cryptmgr-blowfish-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\blowfish.cpp
 names	field:aword::m_byte0@Blowfish.cpp	rename:byte0	applied: the surviving text has byte[4] and byte0 to byte3 without m_
 names	field:aword::m_byte1@Blowfish.cpp	rename:byte1	applied: the surviving text has byte[4] and byte0 to byte3 without m_
 names	field:aword::m_byte2@Blowfish.cpp	rename:byte2	applied: the surviving text has byte[4] and byte0 to byte3 without m_
@@ -28,7 +28,7 @@ names	global:s_bf_S_Orig@Blowfish.cpp	rename:bf_S_Orig	applied: surviving text, 
 names	macro:S@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	macro:bf_N@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
 names	union:aword@Blowfish.cpp	proven	surviving blowfish.cpp, word for word
-names	file:CryptMgr.cpp	proven	lineage src-libs-cryptmgr-cryptmgr-cpp; NOLF's debug library names C:\\proj\\NOLF\\lt2\\lithshared\\cryptmgr\\CryptMgr.cpp
+names	file:CryptMgr.cpp	proven	lineage src-libs-cryptmgr-cryptmgr-cpp; NOLF's debug library names C:\proj\NOLF\lt2\lithshared\cryptmgr\CryptMgr.cpp
 constants	unparsed:BlowfishPi.h	keep	the digits of pi of Blowfish's initial tables; they stand in blowfish.cpp now
 constants	extent:c:@U@aword@FI@m_byte	keep	surviving blowfish.cpp, word for word
 constants	extent:c:Blowfish.cpp@s_bf_P/via:+[1]	keep	surviving blowfish.cpp, word for word
