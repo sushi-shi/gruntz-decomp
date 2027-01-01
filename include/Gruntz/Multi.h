@@ -11,11 +11,11 @@
 #include <Gruntz/MultiMgr.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
+#include <NetMgr/NetMgr.h>
 
 #include <dplay.h>
 
 class CGruntzMgr;
-class CNetMgr;
 class CPlayer;
 class CPlayerSlot;
 class CSession;
@@ -128,7 +128,10 @@ public:
         i32 unused8
     );
 
-    CString GetSessionName();
+    RVA(0x000b7a90, 0x23)
+    CString GetSessionName() {
+        return m_sessionName;
+    }
     void SetSessionName(CString s);
     RVA(0x000b7ad0, 0x23)
     CString GetPlayerName() {

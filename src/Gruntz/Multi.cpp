@@ -307,10 +307,6 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
 }
 
 RVA_COMPGEN(0x000b5fd0, 0x1e, ??_GCNetMgr@@UAEPAXI@Z)
-RVA(0x000b6000, 0x6d)
-CNetMgr::~CNetMgr() {
-    Term();
-}
 
 RVA(0x000b6110, 0xc7)
 void CMulti::Term() {
@@ -814,11 +810,6 @@ CNetService* CMulti::SelectNetworkService() {
         }
     }
     return m_netMgr->m_selectedProvider;
-}
-
-RVA(0x000b7a90, 0x23)
-CString CMulti::GetSessionName() {
-    return m_sessionName;
 }
 
 RVA(0x000b7b10, 0x27c)

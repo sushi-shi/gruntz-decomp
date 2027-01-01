@@ -130,7 +130,10 @@ public:
         m_directPlayBase = NULL;
         m_directPlay = NULL;
     }
-    virtual ~CNetMgr() OVERRIDE;
+    RVA(0x000b6000, 0x6d)
+    virtual ~CNetMgr() OVERRIDE {
+        Term();
+    }
 
     b32 Init(CNetService* provider, GUID appGuid);
     b32 Init(IDirectPlayLobby* lobby, GUID appGuid);
