@@ -1,6 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x15a210	dynamicmgr	?DrawObjectDebugGeometry@CDynamicMgr@@QAEXXZ	97.8145	95.5362	compiler state: with its old statements (CSprite* and the casts) in the present file it has the same 95.54
-0x15aaf0	dynamicmgr	?ComputeChecksum@CDynamicMgr@@QAEHXZ	100.0000	99.9259	compiler state: renamed (was SumWeighted), its list object is a CDynamic; with the old statements in the present file it has the same 99.93
-0x163300	levelplane	?ActivateVisibleObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: three locals went; with the old statements in the present file it has the same 99.93; names-in-front.md lists it as exact for half of the counts
-0x163370	levelplane	?DeactivateDistantObjects@CLevelPlane@@QAEHXZ	100.0000	99.9286	compiler state: with its old statements alone it has the same 99.93; one local more in ActivateVisibleObjects, in front of it, makes it exact
-0x163780	levelplane	?Save@CLevelPlane@@QAEHPAVCArchiver@@@Z	100.0000	99.9833	compiler state: with its old statements in the present file it has the same 99.98; old statements in the two functions in front make it exact and lower Load
