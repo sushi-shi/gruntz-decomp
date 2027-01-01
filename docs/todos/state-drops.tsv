@@ -33,3 +33,5 @@ rva	unit	function	lost_max	cur	cause
 0x0862f0	gruntzmgrcmd	?HandleCommand@CGruntzMgr@@UAEHHW4GruntzCommandId@@H@Z	98.7963	98.7661	SaveSlot::m_serial renamed to m_savePath at its one use; it already compiled at 98.7661 before the lane
 0x041aa0	fortresslogic	?Idle@CTeleporter@@QAEHXZ	100.0000	98.9103	edited: Expired(), no manager local, no casts, retail's name Idle; it compiled at 98.9103 before the lane and does so now; register of one addition near the end
 0x075e90	terraintileloader	?HandleToolAnimationCue@CTriggerMgr@@QAEHHHHHW4PickupType@@W4AnimationEventCode@@@Z	88.4970	87.8625	edited: the puddle key is written as the literal it is; the code is the same and it compiled at 87.8625 before the lane
+0x110c10	tileswitchlogic	?Tick@CTileTriggerLogic@@UAEHXZ	100.0000	99.6300	the tile and limit enumerators in front of it; every edit of its own statements kept it exact, one reload of the world pointer moved
+0x10f6a0	tilelogicpump	?Unset@CCheckpointTrigger@@QAEHXZ	100.0000	98.3602	was 98.3602 before the lane too; renamed from TryActivateCheckpoint and its locals renamed, order of two loads and one register choice
