@@ -759,7 +759,6 @@ order	gruntzmgr	0x210a78	.data:??_R0?AVCAttract@@@8	-	.data:??_R0?AVCCreditsStat
 order	gruntzmgr	0x210ab8	.data:??_R0?AVCMultiBootyState@@@8	-	.data:??_R0?AVCState@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x214390	.data:??_R0?AVCSBI_GruntMachine@@@8	.data:??_R0?AVCSBI_WellGoo@@@8	.data:??_R0?AVCSBI_WarlordHead@@@8	-	the declarations in front of it: the records follow a table walk
 order	gruntzstatusbar	0x2143d8	.data:??_R0?AVCSBI_ImageSetAni@@@8	-	.data:??_R0?AVCSBI_WellGoo@@@8	-	the declarations in front of it: the records follow a table walk
-order	zbitsetctdt	0x21ad24	.data:??_C@_03HOOK@?5?0?9?$AA@	-	-	-	where the compiler first needs it
 order	netmgr	0x224d38	.data:??_C@_0BK@EDFL@C?3?2Proj?2NetMgr?2NetMgr?4cpp?$AA@	-	-	-	where the compiler first needs it
 mention	battlezdlg	0x11cd0a	__imp__EnableWindow@8	-	?g_curDlg@NetLobby@@3PAUHWND__@@A	-	the place of what mentions it: a function, or a class's record
 mention	battlezdlg	0x1eb848	?GetRuntimeClass@CObject@@UBEPAUCRuntimeClass@@XZ	-	??_ECBrush@@UAEPAXI@Z	-	the place of what mentions it: a function, or a class's record
