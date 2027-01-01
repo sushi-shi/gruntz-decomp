@@ -508,8 +508,9 @@ b32 CMulti::OnUpdate() {
         tickAdvanced = true;
     }
     UpdateGameplayInput();
-    if (m_world->m_level->m_mainPlane) {
-        m_world->m_level->m_mainPlane->ActivateVisibleObjects();
+    CWorldMgr* level = m_world->GetLevel();
+    if (level->m_mainPlane != NULL) {
+        level->m_mainPlane->ActivateVisibleObjects();
     }
 
     if (tickAdvanced) {
