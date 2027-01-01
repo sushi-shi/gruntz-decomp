@@ -4078,8 +4078,8 @@ b32 CGruntMgr::RessurectGruntzInRadius(i32 centerX, i32 centerY, i32 radiusTiles
         i32 playerIndex = puddle->GetPlayerIndex();
         CPlayerSlot* player = &g_gameReg->GetPlayer(playerIndex);
         i32 aiType = 0;
-        b32 resurrected = false;
         i32 aiRadius = 0;
+        b32 resurrected = false;
 
         if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
             if (player->IsHumanControlled() == false) {
