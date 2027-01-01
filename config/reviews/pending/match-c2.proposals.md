@@ -110,8 +110,8 @@ None of these moves with the counts above unless it says so.
 
 ## For other owners
 
-- `CFlyingWarpStone::Update` (`GruntzStatusBar.cpp`) is exact and still has its
-  `@early-stop` mark.
+- `CFlyingWarpStone::Update` (`GruntzStatusBar.cpp`) has been exact (99.98 in this
+  tree, by the count) and still has its `@early-stop` mark.
 - `Coord` behaves like a class derived from `POINT` (MFC's `CPoint`) in
   `ResolveTileClaim` and `ClaimTilesAround`: a point is passed where a `Coord` is at
   hand and no constructor is charged. Not applied: the type is seen everywhere.
