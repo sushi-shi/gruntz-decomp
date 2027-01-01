@@ -1503,12 +1503,6 @@ flags = "cpp"
 
 
 [[unit]]
-unit = "destructbutton"
-source = "src/Gruntz/DestructButton.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
 unit = "dprintf"
 source = "src/Lith/dprintf.cpp"
 flags = "cpp"
