@@ -73,6 +73,14 @@ b32 CThing::Is() const { // why
 
     DATA(0x2000)
     static i32 s_count; /* a count */
+    if (s_count) {
+        s_count--;
+    }
+    // Or not.
+
+    else {
+        s_count++;
+    }
     return Ask(/* who */ m_owner, DATA_COMPGEN(0x3000, 0.5f)) /* else */ != false;
     // behind it
 }
@@ -94,6 +102,12 @@ public:
 
 b32 CThing::Is() const {
     static i32 s_count;
+    if (s_count) {
+        s_count--;
+    }
+    else {
+        s_count++;
+    }
     return Ask(m_owner, 0.5f) != false;
 }
 

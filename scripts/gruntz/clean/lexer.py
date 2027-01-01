@@ -153,7 +153,8 @@ def _closed(line):
 
 def tidy(text):
     """The lines without the gaps: a line from which everything was removed goes,
-    and the blank lines around it become one, or none at the edge of a block."""
+    and the blank lines around it become one, or none at the edge of a block and in
+    front of an `else`."""
     output, empty, removed = [], 0, False
     for line in text.split('\n'):
         rest = line.replace(GONE, '').strip()
@@ -170,7 +171,7 @@ def tidy(text):
             continue
         line = (_closed(line) if GONE in line else line).rstrip()
         edge = removed and (not output or re.search(r'\{$|^\s*(public|protected|private):$',
-                                                    output[-1]) or rest.startswith('}'))
+                                                    output[-1]) or re.match(r'\}|else\b', rest))
         if empty and output and not edge:
             output.append('')
         output.append(line)

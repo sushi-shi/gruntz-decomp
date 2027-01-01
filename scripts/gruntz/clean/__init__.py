@@ -58,6 +58,11 @@ INTS = '''#ifndef GRUNTZ_NO_PROJECT_INTS
 INTS_HEADER = f'''#ifndef GRUNTZ_PROJECTINTS_H
 #define GRUNTZ_PROJECTINTS_H
 
+// The project's integer types. A library whose own text uses none of them
+// defines GRUNTZ_NO_PROJECT_INTS in its StdAfx.h. This stays a header apart from
+// Ints.h: cl 5.0 compiles a few functions differently when a unit opens one
+// header less.
+
 {INTS}
 #endif
 '''
