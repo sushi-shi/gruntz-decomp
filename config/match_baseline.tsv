@@ -137,7 +137,7 @@ gamedevice	2	2
 gameinfo	9	9
 gamemgr	10	10
 gamewnd	17	17
-grunt	63	61
+grunt	63	62
 gruntbehavior	51	51
 gruntbombzstep	1	1
 gruntbrickzstep	1	1
@@ -2100,7 +2100,7 @@ grunt	?SetBombDestination@CGrunt@@QAEHXZ	100.0000	100.0000	25	n1:6715fc10e17f	0x
 grunt	?SetColor@CGrunt@@QAEXH@Z	100.0000	100.0000	9	n1:a65fb5fb16ef	0x57800	100.0000	
 grunt	?SetCurrentDestination@CGrunt@@QAEHXZ	99.1526	99.1526	61	n1:cb217da0139c	0x4c170	99.1526	
 grunt	?SetDirection@CGrunt@@QAEXHVCDirection@@@Z	100.0000	100.0000	19	n1:0259edd4439b	0x4ac10	100.0000	
-grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	0.0000	0.0000	53	n1:8643cb7e7839	0x4b370	99.9623	
+grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	100.0000	100.0000	54	n1:561707034d32	0x4b370	100.0000	
 grunt	?SetGruntActionTarget@CGrunt@@QAEHVCPoint@@HH@Z	100.0000	100.0000	10	n1:066cd0b56ae5	0x52ed0	100.0000	
 grunt	?SetImages@CGrunt@@QAEXHH@Z	100.0000	100.0000	13	n1:cfce7bb09624	0x48470	100.0000	
 grunt	?SetMaxStep@CMotionMgr@@QAEXN@Z	100.0000	100.0000	5	n1:5b4353508b0b	0x58ca0	100.0000	
