@@ -8305,23 +8305,40 @@ method:CBaseHashItem::NextInBin	method	CBaseHashItem::NextInBin	include/Lith/bas
 method:CBaseHashItem::Prev	method	CBaseHashItem::Prev	include/Lith/basehash.h	4	lineage	avp2-lith-basehash-h		not judged: library object	6ae183009171	auto:lineage	
 method:CBaseHashItem::PrevInBin	method	CBaseHashItem::PrevInBin	include/Lith/basehash.h	4	lineage	avp2-lith-basehash-h		not judged: no retail address	6ae183009171	auto:lineage	
 file:baselist.h	file	baselist.h	include/Lith/baselist.h	165	lineage	avp2-lith-baselist-h			5976cadf8975	auto:lineage	
-class:CBaseList	class	CBaseList	include/Lith/baselist.h	16	lineage	avp2-lith-baselist-h		not judged: no destructor or default constructor has a jump	21a2384081ce	auto:lineage	
-class:CBaseListItem	class	CBaseListItem	include/Lith/baselist.h	37	lineage	avp2-lith-baselist-h		not judged: no destructor or default constructor has a jump	21a2384081ce	auto:lineage	
+class:CBaseList	class	CBaseList	include/Lith/baselist.h	25	lineage	avp2-lith-baselist-h		not judged: no destructor or default constructor has a jump	21a2384081ce	auto:lineage	
+class:CBaseListItem	class	CBaseListItem	include/Lith/baselist.h	55	lineage	avp2-lith-baselist-h		not judged: no destructor or default constructor has a jump	21a2384081ce	auto:lineage	
 field:CBaseList::m_pFirst	field	CBaseList::m_pFirst	include/Lith/baselist.h	10	lineage	avp2-lith-baselist-h			e51bdfa15ae3	auto:lineage	
 field:CBaseList::m_pLast	field	CBaseList::m_pLast	include/Lith/baselist.h	10	lineage	avp2-lith-baselist-h			e51bdfa15ae3	auto:lineage	
 field:CBaseListItem::m_pNext	field	CBaseListItem::m_pNext	include/Lith/baselist.h	16	lineage	avp2-lith-baselist-h			e51bdfa15ae3	auto:lineage	
 field:CBaseListItem::m_pPrev	field	CBaseListItem::m_pPrev	include/Lith/baselist.h	16	lineage	avp2-lith-baselist-h			e51bdfa15ae3	auto:lineage	
-method:CBaseList::Delete	method	CBaseList::Delete	include/Lith/baselist.h	12	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
-method:CBaseList::FastDeleteAll	method	CBaseList::FastDeleteAll	include/Lith/baselist.h	0	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
-method:CBaseList::GetFirst	method	CBaseList::GetFirst	include/Lith/baselist.h	6	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
-method:CBaseList::GetLast	method	CBaseList::GetLast	include/Lith/baselist.h	2	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
+method:CBaseList::Delete	method	CBaseList::Delete	include/Lith/baselist.h	13	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
+method:CBaseList::FastDeleteAll	method	CBaseList::FastDeleteAll	include/Lith/baselist.h	1	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
+method:CBaseList::GetFirst	method	CBaseList::GetFirst	include/Lith/baselist.h	7	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
+method:CBaseList::GetLast	method	CBaseList::GetLast	include/Lith/baselist.h	3	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
 method:CBaseList::Insert	method	CBaseList::Insert	include/Lith/baselist.h	1	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
-method:CBaseList::InsertAfter	method	CBaseList::InsertAfter	include/Lith/baselist.h	0	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
-method:CBaseList::InsertBefore	method	CBaseList::InsertBefore	include/Lith/baselist.h	0	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
-method:CBaseList::InsertFirst	method	CBaseList::InsertFirst	include/Lith/baselist.h	8	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
-method:CBaseList::InsertLast	method	CBaseList::InsertLast	include/Lith/baselist.h	2	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
-method:CBaseListItem::Next	method	CBaseListItem::Next	include/Lith/baselist.h	10	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
-method:CBaseListItem::Prev	method	CBaseListItem::Prev	include/Lith/baselist.h	2	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
+method:CBaseList::InsertAfter	method	CBaseList::InsertAfter	include/Lith/baselist.h	1	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
+method:CBaseList::InsertBefore	method	CBaseList::InsertBefore	include/Lith/baselist.h	1	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
+method:CBaseList::InsertFirst	method	CBaseList::InsertFirst	include/Lith/baselist.h	9	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
+method:CBaseList::InsertLast	method	CBaseList::InsertLast	include/Lith/baselist.h	3	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
+method:CBaseListItem::Next	method	CBaseListItem::Next	include/Lith/baselist.h	11	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
+method:CBaseListItem::Prev	method	CBaseListItem::Prev	include/Lith/baselist.h	3	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
+file:baselistcounter.h	file	baselistcounter.h	include/Lith/baselistcounter.h	159	lineage	avp2-lith-baselistcounter-h			c6e372daac63	auto:lineage	
+class:CBaseListCounter	class	CBaseListCounter	include/Lith/baselistcounter.h	6	lineage	avp2-lith-baselistcounter-h		not judged: no destructor or default constructor has a jump	0b1443c2f22f	auto:lineage	
+class:CBaseListCounterItem	class	CBaseListCounterItem	include/Lith/baselistcounter.h	8	lineage	avp2-lith-baselistcounter-h		not judged: no destructor or default constructor has a jump	0b1443c2f22f	auto:lineage	
+field:CBaseListCounter::m_nCount	field	CBaseListCounter::m_nCount	include/Lith/baselistcounter.h	9	lineage	avp2-lith-baselistcounter-h			690e9c1e676d	auto:lineage	
+method:CBaseListCounter::Delete	method	CBaseListCounter::Delete	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::FastDeleteAll	method	CBaseListCounter::FastDeleteAll	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::GetFirst	method	CBaseListCounter::GetFirst	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::GetLast	method	CBaseListCounter::GetLast	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::GetNumItems	method	CBaseListCounter::GetNumItems	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::Insert	method	CBaseListCounter::Insert	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::InsertAfter	method	CBaseListCounter::InsertAfter	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::InsertBefore	method	CBaseListCounter::InsertBefore	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::InsertFirst	method	CBaseListCounter::InsertFirst	include/Lith/baselistcounter.h	1	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::InsertLast	method	CBaseListCounter::InsertLast	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounter::IsEmpty	method	CBaseListCounter::IsEmpty	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounterItem::Next	method	CBaseListCounterItem::Next	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
+method:CBaseListCounterItem::Prev	method	CBaseListCounterItem::Prev	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
 file:dprintf.h	file	dprintf.h	include/Lith/dprintf.h	160	lineage	avp2-lith-dprintf-h			6866f750f5e8	auto:lineage	
 function:dclrscr	function	dclrscr	include/Lith/dprintf.h	1	lineage	avp2-lith-dprintf-h		not judged: library object	6b044c1d6758	auto:lineage	
 function:dgotoxy	function	dgotoxy	include/Lith/dprintf.h	3	lineage	avp2-lith-dprintf-h		not judged: library object	6b044c1d6758	auto:lineage	
@@ -8351,18 +8368,18 @@ method:dprintfExcludeRegions::Add	method	dprintfExcludeRegions::Add	include/Lith
 method:dprintfExcludeRegions::In	method	dprintfExcludeRegions::In	include/Lith/dprintfinternals.h	6	lineage	dprintf-private-declaration-placement		not judged: library object	a92e73d02eed	auto:lineage	
 method:dprintfExcludeRegions::Scan	method	dprintfExcludeRegions::Scan	include/Lith/dprintfinternals.h	1	lineage	dprintf-private-declaration-placement		not judged: library object	a92e73d02eed	auto:lineage	
 file:lith.h	file	lith.h	include/Lith/lith.h	159	lineage	avp2-lith-lith-h			4c0fb29f5969	auto:lineage	
-file:lithtypes.h	file	lithtypes.h	include/Lith/lithtypes.h	4	lineage	avp2-lith-lithtypes-h			fb41ab84467b	auto:lineage	
+file:lithtypes.h	file	lithtypes.h	include/Lith/lithtypes.h	167	lineage	avp2-lith-lithtypes-h			fb41ab84467b	auto:lineage	
 macro:ASSERT	macro	ASSERT	include/Lith/lithtypes.h	14	lineage	avp2-lith-lithtypes-h			c8ec1fc4e654	auto:lineage	
-typedef:BOOL	typedef	BOOL	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
-typedef:BYTE	typedef	BYTE	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
-typedef:DWORD	typedef	DWORD	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
+typedef:BOOL	typedef	BOOL	include/Lith/lithtypes.h	387	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
+typedef:BYTE	typedef	BYTE	include/Lith/lithtypes.h	134	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
+typedef:DWORD	typedef	DWORD	include/Lith/lithtypes.h	492	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 typedef:INT16	typedef	INT16	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 typedef:INT32	typedef	INT32	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 typedef:INT8	typedef	INT8	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 typedef:UINT16	typedef	UINT16	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 typedef:UINT32	typedef	UINT32	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 typedef:UINT8	typedef	UINT8	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
-typedef:WORD	typedef	WORD	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
+typedef:WORD	typedef	WORD	include/Lith/lithtypes.h	144	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 file:virtlist.h	file	virtlist.h	include/Lith/virtlist.h	160	lineage	avp2-lith-virtlist-h			77f2b0d976d9	auto:lineage	
 class:CVirtBaseList	class	CVirtBaseList	include/Lith/virtlist.h	12	lineage	avp2-lith-virtlist-h		not judged: no destructor or default constructor has a jump	453b54b3d97c	auto:lineage	
 class:CVirtBaseListItem	class	CVirtBaseListItem	include/Lith/virtlist.h	25	lineage	avp2-lith-virtlist-h		not judged: no destructor or default constructor has a jump	453b54b3d97c	auto:lineage	

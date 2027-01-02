@@ -422,6 +422,8 @@ extent:c:@S@PcxHeader@FI@pal16	extent	extent PcxHeader::pal16	PcxRgb[16]	16	1	in
 preprocessor:FileImageRecords.h	preprocessor	include/Image/FileImageRecords.h		1	1	include/Image/FileImageRecords.h	1		0	013031d9590f	keep	pack(1): file records
 unparsed:ImageClipMacros.h	unparsed	include/Image/ImageClipMacros.h		0,1	12	include/Image/ImageClipMacros.h	1		0	33e7ff0de4be	arithmetic	last pixel against one past it, and the edge of the surface
 unparsed:basehash.h	unparsed	include/Lith/basehash.h		0	1	include/Lith/basehash.h	1		0	7f7bf28cfa37	keep	pure virtual functions
+unparsed:baselistcounter.h	unparsed	include/Lith/baselistcounter.h		0	1	include/Lith/baselistcounter.h	1		0	f4db041d6767	pending	
+value:c:@S@CBaseListCounter@FI@m_nCount	value	value CBaseListCounter::m_nCount	unsigned int	0	3	include/Lith/baselistcounter.h	1		0	db4d8bbdda46	pending	
 preprocessor:dprintfinternals.h	preprocessor	include/Lith/dprintfinternals.h		16	1	include/Lith/dprintfinternals.h	1		0	b36c41e5d2c8	keep	surviving Monolith source, word for word
 preprocessor:lithtypes.h	preprocessor	include/Lith/lithtypes.h		0,1	3	include/Lith/lithtypes.h	1		0	f27ecf0b6135	keep	surviving Monolith source, word for word
 unparsed:virtlist.h	unparsed	include/Lith/virtlist.h		0	2	include/Lith/virtlist.h	1		0	628f802647ad	keep	pure virtual functions
