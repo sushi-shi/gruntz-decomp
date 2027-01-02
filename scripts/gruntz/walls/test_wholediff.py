@@ -26,6 +26,10 @@ class Classes(unittest.TestCase):
         body = side("push esi", ("call 0x9", "?G@@YAXXZ"), "ret")
         self.assertEqual(summary(align(body, body)), "no difference")
 
+    def test_the_second_line_of_a_long_instruction_is_none(self):
+        self.assertEqual([x.text for x in side("mov DWORD PTR [esp+0x30],0x1", "00", "ret")],
+                         ["mov DWORD PTR [esp+0x30],0x1", "ret"])
+
     def test_registers_slots_and_operands(self):
         ours = side("mov eax,DWORD PTR [esi+0x10]", "mov ecx,DWORD PTR [esp+0x8]",
                     "add ecx,0x4", "ret")

@@ -54,7 +54,7 @@ from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from typing import NamedTuple
 
-from gruntz.walls.semdiff import Line, function_lines, pair_lines, try_pairs
+from gruntz.walls.semdiff import BYTES_ONLY, Line, function_lines, pair_lines, try_pairs
 
 SAME, REGISTER, STACK, ORDER, OPERAND, CALL, REFERENT, BRANCH, OURS, RETAIL = \
     " ", "R", "S", "O", "V", "C", "G", "B", "<", ">"
@@ -99,6 +99,8 @@ def instructions(lines: list[Line], own: str) -> list[Insn]:
     out = []
     for line in lines:
         text, ref, goes = line.asm, line.ref or "", None
+        if BYTES_ONLY.match(text):             # the rest of a long instruction's bytes
+            continue
         call, jump = _CALL.match(text), _JUMP.match(text)
         if call:
             # a self call has a relocation on one side only
