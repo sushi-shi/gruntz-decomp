@@ -168,7 +168,7 @@ public:
     virtual b32 UpdateDrag(i32 keyFlags, i32 x, i32 y);
     virtual void TermLevel();
     virtual void ClearLevelState();
-    virtual void ModeCleanup();
+    virtual void TermLevelResources();
 
     virtual b32 ShowPauseScreen();
 

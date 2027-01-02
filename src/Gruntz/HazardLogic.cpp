@@ -1083,7 +1083,7 @@ void CPathHazard::BuildStateMap() {
     CPathHazard::m_stateMap[id] = static_cast<CActHandler>(&CPathHazard::Moving);
 
     ACT_NAME_ID(id2, "B")
-    CPathHazard::m_stateMap[id2] = static_cast<CActHandler>(&CPathHazard::Pause);
+    CPathHazard::m_stateMap[id2] = static_cast<CActHandler>(&CPathHazard::Stopped);
 }
 
 inline b32 CPathHazard::CheckGruntContact() {
@@ -1196,7 +1196,7 @@ i32 CRainCloud::Moving() {
 }
 
 RVA(0x000b43f0, 0x1c7)
-i32 CPathHazard::Pause() {
+i32 CPathHazard::Stopped() {
     UpdateFlash();
 
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);

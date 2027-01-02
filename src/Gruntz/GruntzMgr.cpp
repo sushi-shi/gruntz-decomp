@@ -435,13 +435,13 @@ CGruntzMgr::~CGruntzMgr() {
 }
 
 RVA(0x00083450, 0x192d)
-b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
+b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
     if (!g_coordPool.Init(20000, 4)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1028);
         return false;
     }
 
-    if (!CGameMgr::Setup(pGameWnd, szCmdLine)) {
+    if (!CGameMgr::Init(pGameWnd, szCmdLine)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1122);
         return false;
     }

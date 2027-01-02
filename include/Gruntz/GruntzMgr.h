@@ -75,7 +75,7 @@ class CGruntzMgr : public CGameMgr {
 public:
     CGruntzMgr();
     virtual ~CGruntzMgr() OVERRIDE;
-    virtual b32 Setup(CGameWnd*, char*) OVERRIDE;
+    virtual b32 Init(CGameWnd*, const char*) OVERRIDE;
     RVA(0x00083300, 0x17)
     virtual b32 IsValid() OVERRIDE {
         if (m_world) {

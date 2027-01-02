@@ -103,7 +103,7 @@ public:
     virtual ~CGameMgr() {
         Term();
     }
-    virtual b32 Setup(CGameWnd* pGameWnd, char* szCmdLine);
+    virtual b32 Init(CGameWnd* pGameWnd, const char* szCmdLine);
     virtual void Term();
     RVA(0x00085560, 0xb)
     virtual b32 IsValid() {

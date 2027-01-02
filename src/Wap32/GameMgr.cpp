@@ -31,7 +31,7 @@ CGameMgr::CGameMgr() {
 }
 
 RVA(0x0013dd50, 0x54)
-b32 CGameMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
+b32 CGameMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
     if (!pGameWnd) {
         return false;
     }

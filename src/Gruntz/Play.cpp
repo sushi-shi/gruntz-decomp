@@ -1392,7 +1392,7 @@ void CPlay::ClearLevelState() {
 }
 
 RVA(0x000cb740, 0x8f)
-void CPlay::ModeCleanup() {
+void CPlay::TermLevelResources() {
     if (m_world) {
         m_world->GetSoundMgr()->StopAllStreams();
         m_world->GetSoundMgr()->ClearSounds();

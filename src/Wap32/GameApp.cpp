@@ -98,7 +98,7 @@ b32 CGameApp::Init(GameInfo* pGameInfo, WNDCLASSA* pWndClass, CREATESTRUCTA* pCr
         return false;
     }
 
-    if (!m_gameMgr->Setup(m_gameWnd, m_gameInfo.m_szCmdLine)) {
+    if (!m_gameMgr->Init(m_gameWnd, m_gameInfo.m_szCmdLine)) {
         delete m_gameMgr;
         m_gameMgr = NULL;
         return false;

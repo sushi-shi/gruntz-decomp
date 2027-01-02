@@ -135,7 +135,7 @@ public:
     }
 
     virtual i32 Moving();
-    virtual i32 Pause();
+    virtual i32 Stopped();
 
     virtual b32 AdvanceWaypoint();
 
