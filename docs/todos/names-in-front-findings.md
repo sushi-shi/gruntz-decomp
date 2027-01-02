@@ -296,7 +296,7 @@ With so many names more in front of everything these functions are exact: 15 dif
 | play | `?ProcessGruntzCommand@CPlay@@QAEHEEEGGEE@Z` | 96.95 | 14 | 12 |
 | serialobjectfactory | `?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z` | 99.99 | 0 | 0 |
 | worldmgr | `?LoadWwd@CWorldMgr@@UAEHPAUWwdHeader@@@Z` | 99.74 | 9 | 0 |
-| wwdgrid | `?Setup@CWwdGrid@@QAEHUtagRECT@@HH@Z` | 99.97 | 4 | 3 |
+| wwdgrid | `?Setup@CWwdGrid@@QAEHUtagRECT@@UtagSIZE@@@Z` | 99.97 | 4 | 3 |
 
 ## The lost scores
 
