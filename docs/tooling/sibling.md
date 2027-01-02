@@ -119,10 +119,11 @@ In brackets behind each: `sure` or `likely`, and the way.
 - `anchored`, `order`, `similar`: placed by the link order of a Gruntz build,
   see below.
 
-A function of fewer than 12 instructions is never claimed. Asked for functions
-whose place had been taken away, the search named another function in one case
-of twenty, nearly always the twin of a pair such as `ResolveLeftCollision` and
-`ResolveRightCollision`. Read `diff` before building on a `likely` one.
+A function of fewer than 12 instructions is never claimed, and `find` says so.
+Asked for functions whose place had been taken away, the search named another
+function in one case of twenty, nearly always the twin of a pair such as
+`ResolveLeftCollision` and `ResolveRightCollision`. Read `diff` before building on
+a `likely` one.
 
 ### The table of `census`
 

@@ -151,7 +151,8 @@ workers own other units and may be editing them right now.
 - `gruntz match <unit> --try FILE` scores another source for the unit without
   touching the tree; `--try include/X.h=FILE --units A,B` a header variant. A
   function keeps its row when the trial changes its signature: the `RVA()` label
-  pairs it.
+  pairs it. `--try FOLDER` takes every file below its `include/` and `src/` that is
+  not the tree's.
 - `gruntz walls diff <rva> --try FILE --against-tree` shows which differing rows
   that trial fixes and adds, `--structure` only the rows that differ with
   registers and stack slots masked; `keys`, `diagnose`, `semdiff`, `eh`,
