@@ -1623,16 +1623,15 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     }
 
     if (vk == VK_TAB) {
-        i32 current = m_focusPlayerIndex;
         i32 next;
         CPlayerSlot* player;
         if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0)) {
-            next = current - 1;
+            next = m_focusPlayerIndex - 1;
             if (next < 0) {
                 next = PLAYER_SLOT_COUNT - 1;
             }
             player = &g_pGruntzMgr->GetPlayer(next);
-            while (next != current) {
+            while (next != m_focusPlayerIndex) {
                 if (player->HasJoinedRound() != false && player->HasDropped() == false
                     && player->IsEliminated() == false) {
                     break;
@@ -1644,12 +1643,12 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                 player = &g_pGruntzMgr->GetPlayer(next);
             }
         } else {
-            next = current + 1;
+            next = m_focusPlayerIndex + 1;
             if (next >= PLAYER_SLOT_COUNT) {
                 next = 0;
             }
             player = &g_pGruntzMgr->GetPlayer(next);
-            while (next != current) {
+            while (next != m_focusPlayerIndex) {
                 if (player->HasJoinedRound() != false && player->HasDropped() == false
                     && player->IsEliminated() == false) {
                     break;
