@@ -222,8 +222,10 @@ rva	size	name	unit	note
 0x216104	0x4	__FPmtinit		LIBCMT fpinit.obj: pointer to a routine that only returns
 0x216108	0x4	__FPmtterm		LIBCMT fpinit.obj: pointer to a routine that only returns
 0x216120	0x4	__aexit_rtn		LIBCMT wincrt0.obj: pointer to __exit
+0x216450	0x4	?__pMyUnhandledExceptionFilter@@3PAXA		LIBCMT unhandld.obj: pointer to __CxxUnhandledExceptionFilter
 0x216464	0x4	?__pInconsistency@@3P6AXXZA		LIBCMT hooks.obj
 0x216528	0x18	__cfltcvt_tab		LIBCMT cmiscdat.obj: six pointers to __fptrap
+0x216550	0x48	___lc_category		LIBCMT setlocal.obj: six rows of a name, a locale and an init routine; static
 0x21ac88	0x4	?x_maxbit@ios@@0JA	library_data	iostream ios::bitalloc bit pool head (LIBCIMT _ios.obj .data +0; retail init 0x8000)
 0x21ac8c	0x4	?x_curindex@ios@@0HA	library_data	iostream ios::xalloc index (LIBCIMT _ios.obj .data +4; retail init -1)
 0x2256a0	0x18	?classCStringArray@CStringArray@@2UCRuntimeClass@@A	library_data	NAFXCW array_s.obj CRuntimeClass record; exact archive relocation witnesses
