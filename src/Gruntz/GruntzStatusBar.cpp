@@ -372,7 +372,6 @@ b32 CGruntzStatusBar::HitTestCollapsedSprite(i32 screenX, i32 screenY) {
     return true;
 }
 
-// @early-stop
 RVA(0x000fe910, 0xc30)
 b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
     CStatusBarItem* item = GetItemByPoint(screenX, screenY);
@@ -397,22 +396,23 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_TAB_GAME:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     SetMenuItemState(command, MENUITEM_SELECTED);
-                    return true;
+                    break;
                 case SBICMD_DOCK_LEFT:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     GoLeft();
-                    return true;
+                    break;
                 case SBICMD_DOCK_RIGHT:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     GoRight();
-                    return true;
+                    break;
                 case SBICMD_HIDE:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     Minimize();
-                    return true;
+                    break;
                 default:
                     return false;
             }
+            break;
 
         case TAB_GAME:
             if (m_dialogActive != false) {
@@ -427,7 +427,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                         IDX(CMD_PAUSE),
                         0
                     );
-                    return true;
+                    break;
                 case SBICMD_LOAD_GAME:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
@@ -436,7 +436,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                         IDX(CMD_LOAD_GAME),
                         0
                     );
-                    return true;
+                    break;
                 case SBICMD_SAVE_GAME:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
@@ -445,7 +445,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                         IDX(CMD_SAVE_GAME),
                         0
                     );
-                    return true;
+                    break;
                 case SBICMD_HELP:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
@@ -454,7 +454,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                         IDX(CMD_HELP),
                         0
                     );
-                    return true;
+                    break;
                 case SBICMD_SETTINGS:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
@@ -463,18 +463,18 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                         IDX(CMD_OPTIONS),
                         0
                     );
-                    return true;
+                    break;
                 case SBICMD_QUIT:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     if (g_pGruntzMgr->IsPaused() != false) {
                         g_pGruntzMgr->Pause(g_pGruntzMgr->TogglePause(), true);
                     }
                     (static_cast<CPlay*>(g_pGruntzMgr->m_curState))->OpenLevelOverlay(true);
-                    return true;
+                    break;
                 case SBICMD_GAME_TAB_MENU:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     SetGameTabContent(GAME_TAB_MENU, false);
-                    return true;
+                    break;
                 case SBICMD_DESTRUCT:
                     if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
                         break;
@@ -504,7 +504,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                             playState->SetDefeatCountdown(false, 2999);
                         }
                     }
-                    return true;
+                    break;
                 default:
                     return false;
             }
@@ -538,7 +538,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                         IDX(command) - IDX(SBICMD_STATZ_GRUNT_BAR_FIRST),
                         false
                     );
-                    return true;
+                    break;
                 case SBICMD_STATZ_ARROW_FIRST + 0x0:
                 case SBICMD_STATZ_ARROW_FIRST + 0x1:
                 case SBICMD_STATZ_ARROW_FIRST + 0x2:
@@ -556,10 +556,11 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_STATZ_ARROW_FIRST + 0xe:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     ToggleSideTab(IDX(command) - IDX(SBICMD_STATZ_ARROW_FIRST));
-                    return true;
+                    break;
                 default:
                     return false;
             }
+            break;
 
         case TAB_MULTIPLAYER:
             if (m_gameplayControlsDisabled != false) {
@@ -576,7 +577,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             RemoveAllItems(false);
             RestoreAllItems();
             Redraw();
-            return true;
+            break;
 
         case TAB_GRUNTZ:
             if (m_gameplayControlsDisabled != false) {
@@ -589,7 +590,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 return false;
             }
             GrabGrunt(IDX(command) - IDX(SBICMD_GRUNT_OVEN_FIRST));
-            return true;
+            break;
 
         case TAB_RESOURCE:
             if (m_gameplayControlsDisabled != false) {
@@ -604,19 +605,19 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 case SBICMD_TOOL_CHIP_LOWER_MIDDLE:
                 case SBICMD_TOOL_CHIP_BOTTOM:
                     GrabToolChip(IDX(command) - IDX(SBICMD_TOOL_CHIP_FIRST));
-                    return true;
+                    break;
                 case SBICMD_TOY_CHIP_TOP:
                 case SBICMD_TOY_CHIP_UPPER_MIDDLE:
                 case SBICMD_TOY_CHIP_LOWER_MIDDLE:
                 case SBICMD_TOY_CHIP_BOTTOM:
                     GrabToyChip(IDX(command) - IDX(SBICMD_TOY_CHIP_FIRST));
-                    return true;
+                    break;
                 case SBICMD_BRICK_CHIP_TOP:
                 case SBICMD_BRICK_CHIP_UPPER_MIDDLE:
                 case SBICMD_BRICK_CHIP_LOWER_MIDDLE:
                 case SBICMD_BRICK_CHIP_BOTTOM:
                     GrabBrickChip(IDX(command) - IDX(SBICMD_BRICK_CHIP_FIRST));
-                    return true;
+                    break;
             }
             break;
 
