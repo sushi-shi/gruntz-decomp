@@ -45,7 +45,7 @@ names	field:CDynamic::m_reserved16c	rename:m_unusedSpeed1	saved and loaded only;
 names	field:CDynamic::m_reserved170	rename:m_unusedSpeed2	saved and loaded only; behind m_speedX and m_speedY
 names	field:CDynamic::m_reserved17c	rename:m_unusedDelta	saved and loaded only; behind m_deltaX and m_deltaY
 names	field:CDynamic::m_reserved180	rename:m_gameFlags	a word of flags for the game: Claw sets and tests its bits 0x1 to 0x10000 (0x4a43e2, 0x4513f3); Gruntz clears, saves and loads it
-names	field:CSprite::m_reserved18c	rename:m_unusedFrameIndex	set to -1 with m_frameIndex, saved and loaded, never read, in Claw as here
+names	field:CSprite::m_reserved18c	rename:m_unusedFrameIndex	set to -1 with m_frameIndex, saved and loaded, never read
 names	field:CContainerObject::m_reserved1f8	rename:m_unused	only ever set to zero
 names	field:WwdGridNode::m_reserved08	rename:m_unused	only ever set to zero
 names	field:CGruntzMgr::m_reserved3c	rename:m_unusedManager	Term deletes it among the managers; nothing ever creates it
@@ -99,9 +99,9 @@ names	field:CGruntzStatusBar::m_reserved350	rename:m_unusedSaved2	saved and load
 names	field:CGruntzStatusBar::m_pad4e4	rename:m_unusedWord	nothing reads or writes it
 names	field:CGruntzStatusBar::m_reserved544	rename:m_unusedOne	set to 1, saved and loaded, never read
 names	field:CState::m_reserved38	rename:m_unusedFlag	set to zero, saved and loaded, never read
-names	field:CState::m_reserved44	rename:m_unusedIndex1	set to -1, saved and loaded, never read, in Get Medieval as here
-names	field:CState::m_reserved48	rename:m_unusedIndex2	set to -1, saved and loaded, never read, in Get Medieval as here
-names	field:CState::m_reserved14c	rename:m_unusedZero	set to zero, saved and loaded, never read, in Get Medieval as here
+names	field:CState::m_reserved44	rename:m_unusedIndex1	set to -1, saved and loaded, never read; Get Medieval's CState::Init (0x5e040) sets the same
+names	field:CState::m_reserved48	rename:m_unusedIndex2	set to -1, saved and loaded, never read; Get Medieval's CState::Init (0x5e040) sets the same
+names	field:CState::m_reserved14c	rename:m_unusedZero	set to zero, saved and loaded, never read; Get Medieval's CState::Init (0x5e040) sets the same
 names	field:CPreviewState::m_pad1b4	rename:m_unused	nothing reads or writes it
 names	field:CPlayer::m_reserved	rename:m_unused	only ever set to zero
 names	field:CAniSource::m_pad00	rename:m_reserved1	the ANI file's header; no reader looks at it
@@ -129,8 +129,8 @@ names	field:CCompConAI::m_reserved13c	rename:m_unusedValueIndex	set to zero wher
 names	field:CCompConAI::m_reserved144	rename:m_claimDelay	a random 5 to 8 seconds: the delay of m_claimTimer behind it, as in m_spawnTimer and m_gruntCreationTime; saved and loaded, never read
 names	field:CCompConAI::m_reserved14c	rename:m_claimLastFire	zero with the claim timer, as m_spawnLastFire with the spawn timer; saved and loaded, never read
 names	field:CNetMgr::m_reserved	rename:m_unused	the allocation in CMulti is this word longer than the last member used
-names	field:CUserScore::m_reserved00	rename:m_unusedHeader	cleared and copied with the record, used nowhere, in Claw as here
-names	field:CUserScore::m_reserved	rename:m_unusedTail	cleared and copied with the record, used nowhere, in Claw as here
+names	field:CUserScore::m_reserved00	rename:m_unusedHeader	cleared and copied with the record, used nowhere
+names	field:CUserScore::m_reserved	rename:m_unusedTail	cleared and copied with the record, used nowhere
 names	field:CUserBody::m_headerWord	rename:m_flags	Claw refuses to upload a user whose bit 0x4 is set here (1998-01-06, 0x4a1fbc)
 names	field:CUserBody::m_pad08	rename:m_unused	cleared and copied with the record, used nowhere
 names	field:WwdHeader::m_reserved04	rename:m_reserved1	zero in each of the 60 levels that came with the three level editors
