@@ -3804,7 +3804,7 @@ global:SE	global	SE	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	pro
 global:SW	global	SW	include/Gruntz/GruntDirStatics.h	25	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirSouthWest)
 global:W	global	W	include/Gruntz/GruntDirStatics.h	27	ours				011656c3d4e0	proven	bss order: the eight direction statics have no prefix, 106 of 106 units (was s_gruntDirWest)
 file:GruntDirection.h	file	GruntDirection.h	include/Gruntz/GruntDirection.h	112	ours				54009db10ece	pending	
-class:CDirection	class	CDirection	include/Gruntz/GruntDirection.h	34	ours			not judged: no destructor or default constructor has a jump	d538dbba8d9a	proven	jump table: operator== and operator!= on two references to it are free functions in the plain spelling (0.07% and 0.12%, the first of the list for both), and its Archive fits
+class:CDirection	class	CDirection	include/Gruntz/GruntDirection.h	33	ours			not judged: no destructor or default constructor has a jump	d538dbba8d9a	proven	jump table: operator== and operator!= on two references to it are free functions in the plain spelling (0.07% and 0.12%, the first of the list for both), and its Archive fits
 enum:GruntDirection	enum	GruntDirection	include/Gruntz/GruntDirection.h	9	ours				487816b7826d	pending	
 enumerator:GruntDirection::DIR_CENTER	enumerator	GruntDirection::DIR_CENTER	include/Gruntz/GruntDirection.h	3	ours				30fbaec5686e	pending	
 enumerator:GruntDirection::DIR_COUNT	enumerator	GruntDirection::DIR_COUNT	include/Gruntz/GruntDirection.h	2	ours				30fbaec5686e	pending	
@@ -9229,7 +9229,7 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	257	ours				147c9098506d	pending	
 typedef:b32	typedef	b32	include/Ints.h	3745	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	10047	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10048	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	561	ours				384d2ce2574b	pending	
@@ -11242,7 +11242,7 @@ file:Error.h	file	Error.h	include/ZTools/Error.h	168	ours				6853f40c8ec3	pendin
 class:_dhandler	class	_dhandler	include/ZTools/Error.h	4	ours			not judged: no destructor or default constructor has a jump	b08210cb6754	pending	
 class:zErrHandler	class	zErrHandler	include/ZTools/Error.h	19	lineage	hs-error-owner-identity		not judged: no destructor or default constructor has a jump	abb6843269ff	auto:lineage	
 class:zErrHandling	class	zErrHandling	include/ZTools/Error.h	22	rtti	RTTI class zErrHandling		not judged: no destructor or default constructor has a jump	5433cc7179ac	auto:rtti	
-class:zMinErr	class	zMinErr	include/ZTools/Error.h	8	lineage	reassess-zminerr-owner		not judged: no destructor or default constructor has a jump	abb6843269ff	auto:lineage	
+class:zMinErr	class	zMinErr	include/ZTools/Error.h	9	lineage	reassess-zminerr-owner		not judged: no destructor or default constructor has a jump	abb6843269ff	auto:lineage	
 enum:zErrHandler::error_mode	enum	zErrHandler::error_mode	include/ZTools/Error.h	4	ours				f2c5fb069ac2	pending	
 enumerator:zErrHandler::error_mode::EXCEPTION	enumerator	zErrHandler::error_mode::EXCEPTION	include/ZTools/Error.h	0	ours				18e69bcf320e	pending	
 enumerator:zErrHandler::error_mode::FCALL	enumerator	zErrHandler::error_mode::FCALL	include/ZTools/Error.h	5	ours				18e69bcf320e	pending	
@@ -11271,7 +11271,7 @@ global:zErrHandling::_nosuch	global	zErrHandling::_nosuch	include/ZTools/Error.h
 global:zErrHandling::_nullparg	global	zErrHandling::_nullparg	include/ZTools/Error.h	5	ours				0f09449221f1	pending	
 global:zErrHandling::_overflow	global	zErrHandling::_overflow	include/ZTools/Error.h	1	ours				0f09449221f1	pending	
 global:zErrHandling::_range	global	zErrHandling::_range	include/ZTools/Error.h	2	ours				0f09449221f1	pending	
-global:zMinErr::_quiet	global	zMinErr::_quiet	include/ZTools/Error.h	4	ours				0f09449221f1	pending	
+global:zMinErr::_quiet	global	zMinErr::_quiet	include/ZTools/Error.h	4	lineage	reassess-zminerr-quiet-storage			67decd4e8ce2	auto:lineage	
 global:zMinErr::caller_ip	global	zMinErr::caller_ip	include/ZTools/Error.h	7	ours				0f09449221f1	pending	
 global:zMinErr::ef	global	zMinErr::ef	include/ZTools/Error.h	6	ours				0f09449221f1	pending	
 method:zErrHandler::callfunc	method	zErrHandler::callfunc	include/ZTools/Error.h	1	ours			not judged: no retail address	44e4501ba09f	pending	
@@ -11612,7 +11612,6 @@ function:UpdateBattlezSpecialEligibility@CompConAI.cpp	function	UpdateBattlezSpe
 global:g_battlezClaimSearchActive@CompConAI.cpp	global	g_battlezClaimSearchActive	src/Gruntz/CompConAI.cpp	4	ours				bf8b369249b0	pending	
 global:g_battlezClaimTarget@CompConAI.cpp	global	g_battlezClaimTarget	src/Gruntz/CompConAI.cpp	2	ours				bf8b369249b0	pending	
 global:g_battlezWandUseChanceDenominator@CompConAI.cpp	global	g_battlezWandUseChanceDenominator	src/Gruntz/CompConAI.cpp	4	ours				bf8b369249b0	pending	
-global:s_gruntDirSpare@CompConAI.cpp	global	s_gruntDirSpare	src/Gruntz/CompConAI.cpp	0	ours				bf8b369249b0	todo	renamed from global:s_gruntDirSpare@BattlezMapConfig.cpp. @identity-TODO added: 0x24 unreferenced .bss bytes with an empty initializer; the name and the cell type are guesses
 file:ConMgr.cpp	file	ConMgr.cpp	src/Gruntz/ConMgr.cpp	1	ours				1fd2f94f98b4	keep	inferred: named after its class, which the jump table names (was LatencyList.cpp)
 file:Config_Audio.cpp	file	Config_Audio.cpp	src/Gruntz/Config_Audio.cpp	1	ours				197bf87909ed	keep	renamed from VideoConfig.cpp. done: Config_Audio.cpp, after its dialog
 enum:ConfigAudioDlgId@Config_Audio.cpp	enum	ConfigAudioDlgId	src/Gruntz/Config_Audio.cpp	0	ours				a3374df82f7a	keep	the control ids of Config_AudioDlg

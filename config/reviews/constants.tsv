@@ -651,7 +651,7 @@ return:c:@S@zBitSet@F@operator()#i#1/via:!=[1]	return	return zBitSet::operator()
 value:c:BitSet.h@S@zBitSet@F@zBitSet#*1C#i#@minSize	value	value zBitSet::minSize	u32	0	1	include/ZTools/BitSet.h	1		0	85356704c4b3	pending	
 value:c:BitSet.h@S@zBitSet@F@zBitSet#i#i#@sizehint	value	value zBitSet::sizehint	u32	0	1	include/ZTools/BitSet.h	1		0	cb2f85e1ccbe	pending	
 nodest:Error.h:geterr(void *, i32):trivial-function-literal	nodest	geterr(void *, i32): trivial-function-literal		0	1	include/ZTools/Error.h	1		0	e86ea7b7a7a2	pending	
-value:c:@S@zMinErr@_quiet	value	value zMinErr::_quiet	i32	0,1	2	include/ZTools/Error.h	1		0	09fcd076b0d8	pending	
+value:c:@S@zMinErr@_quiet	value	value zMinErr::_quiet	i32	0,1	3	include/ZTools/Error.h	2		0	09fcd076b0d8	pending	
 value:c:Error.h@MAX_DEDICATED	value	value MAX_DEDICATED	i32	32	1	include/ZTools/Error.h	1		0	1826dae1e724	auto:named-definition	
 value:c:Error.h@S@zErrHandling@F@reseterr#I#@n	value	value reseterr::n	i32	0	1	include/ZTools/Error.h	1		0	5a1d6aebca37	pending	
 value:c:Error.h@S@zErrHandling@F@zErrHandling#*$@S@zErrHandler#@p	value	value zErrHandling::p	zErrHandler *	0	1	include/ZTools/Error.h	1		0	698ec6bf92c7	pending	
@@ -1896,7 +1896,6 @@ call:c:@S@CPoint@F@CPoint#I#I#:argument:2/via:-[1]	call	call CPoint::CPoint(int,
 call:c:@S@CRect@F@CRect#I#I#I#I#:argument:1/via:-[1]	call	call CRect::CRect(int, int, int, int):argument:1 via -[1]	int	1,2,3,4,5,7,8	12	src/Gruntz/CompConAI.cpp	5		0	ff78d34c7c86	arithmetic	half extents of a tile search box
 call:c:@S@CRect@F@CRect#I#I#I#I#:argument:2/via:-[1]	call	call CRect::CRect(int, int, int, int):argument:2 via -[1]	int	1,2,3,4,5,7,8	12	src/Gruntz/CompConAI.cpp	5		0	bfe9f2cb8b43	keep	item coordinates in the bar
 call:c:@S@CTriggerMgr@F@GetTriggerSwitchFromID#I#I#:argument:1/via:+[0]/<<[1]	call	call CTriggerMgr::GetTriggerSwitchFromID(i32, i32):argument:1 via +[0]/<<[1]	i32	8	1	src/Gruntz/CompConAI.cpp	1		0	f9b0a2ef8e9c	pending	
-extent:c:CompConAI.cpp@s_gruntDirSpare	extent	extent s_gruntDirSpare	CDirection[3]	3	1	src/Gruntz/CompConAI.cpp	1		0	8ecdd5de5ae4	keep	renamed from extent:c:BattlezMapConfig.cpp@s_gruntDirSpare. 0x24 unreferenced bytes modelled as three cells; @identity-TODO added
 nodest:CompConAI.cpp:RouteToLinkedSwitch(CGrunt *, CPoint):comparison-or-bound	nodest	RouteToLinkedSwitch(CGrunt *, CPoint): comparison-or-bound		24	2	src/Gruntz/CompConAI.cpp	1		0	1e9052ee12e7	pending	
 nodest:CompConAI.cpp:RouteToNearbyEnemy(CGrunt *):comparison-or-bound	nodest	RouteToNearbyEnemy(CGrunt *): comparison-or-bound		100	1	src/Gruntz/CompConAI.cpp	1		0	7df7ad385c8c	keep	renamed from nodest:BattlezMapConfig.cpp:RouteToNearbyEnemy(CGrunt *):comparison-or-bound. milliseconds of dwell, written in decimal
 nodest:CompConAI.cpp:UpdateAllGruntz():trivial-function-literal	nodest	UpdateAllGruntz(): trivial-function-literal		0	1	src/Gruntz/CompConAI.cpp	1		0	3df670f0a353	keep	renamed from nodest:BattlezMapConfig.cpp:UpdateAllGruntz():trivial-function-literal. renamed from UpdateUnits(): trivial-function-literal. a counter starts at zero
@@ -5565,9 +5564,9 @@ value:c:deferr.cpp@S@zMinErr@F@catcher#*1C#I#S@e/via:/[1]	value	value catcher::e
 value:c:deferr.cpp@S@zMinErr@F@catcher#*1C#I#S@i	value	value catcher::i	i32	4,7	2	src/ZTools/errclass/deferr.cpp	1		0	571f429d4840	pending	
 extent:c:@S@zErrHandler@dl	extent	extent zErrHandler::dl	_dhandler[32]	32	1	src/ZTools/errclass/ehctdt.cpp	1		0	fdcc96ded743	pending	
 value:c:@S@zErrHandler@FI@evalue	value	value zErrHandler::evalue	short	0	1	src/ZTools/errclass/ehctdt.cpp	1		0	dd798417790b	pending	
+value:c:@S@zErrHandler@ndh	value	value zErrHandler::ndh	i32	0	3	src/ZTools/errclass/ehctdt.cpp	3		0	9999d7328b8f	pending	
 call:c:@F@strncat:argument:3	call	call strncat(char *, const char *, size_t):argument:3	size_t	79	1	src/ZTools/errclass/ehhandle.cpp	1		0	2fbe3fe593a9	pending	
 extent:c:ehhandle.cpp@S@zErrHandler@F@handle#*v#*1C#I#@buf	extent	extent handle::buf	char[160]	160	1	src/ZTools/errclass/ehhandle.cpp	1		0	6207fe024b0d	pending	
-value:c:@S@zErrHandler@ndh	value	value zErrHandler::ndh	i32	0	2	src/ZTools/errclass/ehhandle.cpp	2		0	9999d7328b8f	pending	
 value:c:ehhandle.cpp@S@zErrHandler@F@handle#*v#*1C#I#@rv/via:UNARY_OPERATOR	value	value handle::rv via UNARY_OPERATOR	i32	-1	2	src/ZTools/errclass/ehhandle.cpp	1		0	cc3133bbad27	pending	
 call:c:@F@memmove:argument:3/via:*[0]/-[1]	call	call memmove(void *, const void *, size_t):argument:3 via *[0]/-[1]	size_t	1	1	src/ZTools/errclass/ehset.cpp	1		0	c76795018473	pending	
 index:c:@S@zErrHandler@dl/via:+[1]	index	index zErrHandler::dl via +[1]		1	2	src/ZTools/errclass/ehset.cpp	1		0	365b8429a1b8	pending	
@@ -5585,6 +5584,7 @@ value:c:@S@zErrHandler@FI@slot/via:/[1]	value	value zErrHandler::slot via /[1]	i
 value:c:ehsrch.cpp@S@zErrHandler@F@srch#*v#@hi/via:-[1]	value	value srch::hi via -[1]	i32	1	2	src/ZTools/errclass/ehsrch.cpp	1		0	7df33425fdc8	pending	
 value:c:ehsrch.cpp@S@zErrHandler@F@srch#*v#@lo	value	value srch::lo	i32	0	1	src/ZTools/errclass/ehsrch.cpp	1		0	23132d5125ea	auto:local-zero-init	
 value:c:ehsrch.cpp@S@zErrHandler@F@srch#*v#@lo/via:+[1]	value	value srch::lo via +[1]	i32	1	1	src/ZTools/errclass/ehsrch.cpp	1		0	a78f2ce0a681	pending	
+value:c:@S@zMinErr@caller_ip	value	value zMinErr::caller_ip	unsigned long	0	1	src/ZTools/errclass/minerr.cpp	1		0	89475c80e9b9	pending	
 nodest:ptrcctdt.cpp:zPtrColl(cleanup_behaviour, dtorf_t):trivial-function-literal	nodest	zPtrColl(cleanup_behaviour, dtorf_t): trivial-function-literal		0	1	src/ZTools/ptrcoll/ptrcctdt.cpp	1		0	7e465ae76c96	pending	
 call:c:@S@zErrHandling@F@handle#*1C#I#1:argument:2	call	call zErrHandling::handle(const char *, i32):argument:2	i32	12,22,34	18	src/ZTools/ptree/ptadd.cpp	8	ENOMEM=12	1	36a845a62ef4	pending	
 value:c:@S@zPTree@FI@sbits/via:-=	value	value zPTree::sbits via -=	int	7	1	src/ZTools/ptree/ptadd.cpp	1		0	f812ebab8e65	pending	
