@@ -15,7 +15,7 @@ struct CUniformTileImageSet : public CTileImageSet {
         m_width = 0;
     }
 
-    virtual i32 Parse(WwdTileImageRecord* record) OVERRIDE;
+    virtual b32 Parse(WwdTileImageRecord* record) OVERRIDE;
     RVA(0x00161330, 0x1)
     virtual void FreePixels() OVERRIDE {}
     RVA(0x00161340, 0x6)
@@ -92,7 +92,7 @@ struct CRectTileImageSet : public CTileImageSet {
         m_width = 0;
     }
 
-    virtual i32 Parse(WwdTileImageRecord* record) OVERRIDE;
+    virtual b32 Parse(WwdTileImageRecord* record) OVERRIDE;
     RVA(0x00161420, 0x1)
     virtual void FreePixels() OVERRIDE {}
     RVA(0x00161430, 0x6)
@@ -139,7 +139,7 @@ struct CPixelTileImageSet : public CTileImageSet {
     }
     virtual ~CPixelTileImageSet() OVERRIDE;
 
-    virtual i32 Parse(WwdTileImageRecord* record) OVERRIDE;
+    virtual b32 Parse(WwdTileImageRecord* record) OVERRIDE;
     RVA(0x001614b0, 0x1c)
     virtual void FreePixels() OVERRIDE {
         if (m_pixels) {

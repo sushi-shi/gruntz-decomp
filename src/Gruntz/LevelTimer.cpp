@@ -4,6 +4,7 @@
 
 #include <Gruntz/LevelTimer.h>
 
+#include <Enums.h>
 #include <Gruntz/FortressLogic.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
@@ -14,6 +15,7 @@
 #include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
+#include <Gruntz/PlayIntervalMs.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialImageRefMacros.h>
 #include <Gruntz/UserLogicInline.h>
@@ -30,6 +32,18 @@
 #include <Wwd/PageMgr.h>
 
 #include <string.h>
+
+// Frames of the image set GAME_TIMER: 0 is blank, 1 to 9 are the digits.
+GZ_ENUM_CONST_BEGIN(LevelTimerFrame)
+    LEVELTIMER_FRAME_ZERO = 10,
+    LEVELTIMER_FRAME_COLON = 11
+GZ_ENUM_CONST_END(LevelTimerFrame)
+
+GZ_ENUM_CONST_BEGIN(LevelTimerLimits)
+    LEVELTIMER_MINUTES_MAX = 99,
+    LEVELTIMER_SECONDS_MAX = 59,
+    LEVELTIMER_BLINK_BELOW_MS = 10000
+GZ_ENUM_CONST_END(LevelTimerLimits)
 
 RVA(0x0009b770, 0xf1)
 i32 LevelTime(CDynamic* owner) {
@@ -48,39 +62,39 @@ CLevelTimer::CLevelTimer() {
 }
 
 RVA(0x0009bb00, 0x119)
-i32 CLevelTimer::Init(i32 originX, i32 originY) {
+b32 CLevelTimer::Init(i32 originX, i32 originY) {
     CImageSet* spr = g_pGruntzMgr->World()->FindImageSet("GAME_TIMER");
     m_timerImages = spr;
     if (!spr) {
-        return 0;
+        return false;
     }
 
-    m_frameMinTens = spr->GetAt(10);
+    m_frameMinTens = spr->GetAt(LEVELTIMER_FRAME_ZERO);
     if (!m_frameMinTens) {
-        return 0;
+        return false;
     }
-    m_frameMinOnes = spr->GetAt(10);
+    m_frameMinOnes = spr->GetAt(LEVELTIMER_FRAME_ZERO);
     if (!m_frameMinOnes) {
-        return 0;
+        return false;
     }
-    m_frameColon = spr->GetAt(11);
+    m_frameColon = spr->GetAt(LEVELTIMER_FRAME_COLON);
     if (!m_frameColon) {
-        return 0;
+        return false;
     }
-    m_frameSecTens = spr->GetAt(10);
+    m_frameSecTens = spr->GetAt(LEVELTIMER_FRAME_ZERO);
     if (!m_frameSecTens) {
-        return 0;
+        return false;
     }
-    m_frameSecOnes = spr->GetAt(10);
+    m_frameSecOnes = spr->GetAt(LEVELTIMER_FRAME_ZERO);
     if (!m_frameSecOnes) {
-        return 0;
+        return false;
     }
 
     m_baseX = originX;
     m_baseY = originY;
     m_active = true;
     m_running = false;
-    return 1;
+    return true;
 }
 
 RVA(0x0009bc70, 0x18)
@@ -89,10 +103,10 @@ void CLevelTimer::Term() {
 }
 
 RVA(0x0009bca0, 0x25d)
-i32 CLevelTimer::Update(unsigned long elapsedMs) {
+b32 CLevelTimer::Update(unsigned long elapsedMs) {
     static_cast<void>(elapsedMs);
     if (!m_running) {
-        return 1;
+        return true;
     }
 
     const CTimer& timer = m_countdown; // byte-evidenced: a second name for the interval
@@ -105,7 +119,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
         Stop();
         CPlay* ls = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
         ls->SetLevelTimeExpired(true);
-        ls->m_messageBlinkTimer.Start(0x1f4);
+        ls->m_messageBlinkTimer.Start(MESSAGE_BLINK_INTERVAL_MS);
         g_pGruntzMgr->GetGruntMgr()->StartPlayerDefeatSequence(g_curPlayer);
         CPlayerSlot* slot = &g_pGruntzMgr->GetPlayer(g_curPlayer);
         if (slot != NULL) {
@@ -118,10 +132,10 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
                 static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->SetDeath();
             }
         }
-        return 1;
+        return true;
     }
 
-    if (static_cast<u32>(v) < 0xea60) {
+    if (static_cast<u32>(v) < MILLIS_PER_MINUTE) {
         i32 key = g_pGruntzMgr->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
             CDynamic* hit = g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(key);
@@ -135,16 +149,16 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
     i32 d10min = t / (MILLIS_PER_MINUTE * 10);
     i32 d1min = t / MILLIS_PER_MINUTE % 10;
     if (d1min == 0 && d10min != 0) {
-        d1min = 10;
+        d1min = LEVELTIMER_FRAME_ZERO;
     }
     u32 r = t % MILLIS_PER_MINUTE;
-    i32 d10sec = r / 10000;
+    i32 d10sec = r / (MILLIS_PER_SECOND * 10);
     if (d10sec == 0 && (d10min != 0 || d1min != 0)) {
-        d10sec = 10;
+        d10sec = LEVELTIMER_FRAME_ZERO;
     }
     i32 d1sec = r / MILLIS_PER_SECOND % 10;
     if (d1sec == 0 && (d10min != 0 || d1min != 0 || d10sec != 0)) {
-        d1sec = 10;
+        d1sec = LEVELTIMER_FRAME_ZERO;
     }
 
     CImageSet* spr = m_timerImages;
@@ -152,17 +166,17 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
     m_frameMinOnes = spr->GetAt(d1min);
     m_frameSecTens = spr->GetAt(d10sec);
     m_frameSecOnes = spr->GetAt(d1sec);
-    return 1;
+    return true;
 }
 
 RVA(0x0009bfa0, 0xb4)
-i32 CLevelTimer::Draw(CVirtPage* target, b32 forceVisible) {
+b32 CLevelTimer::Draw(CVirtPage* target, b32 forceVisible) {
     if (!m_running) {
-        return 1;
+        return true;
     }
-    if (forceVisible == false && m_remainingMs < 0x2710
-        && static_cast<u32>(g_period500CountdownMs) >= 0xfa) {
-        return 1;
+    if (forceVisible == false && m_remainingMs < LEVELTIMER_BLINK_BELOW_MS
+        && static_cast<u32>(g_period500CountdownMs) >= FRAME_CLOCK_PERIOD_500_MS / 2) {
+        return true;
     }
     if (m_frameMinTens) {
         m_frameMinTens->RenderFrame(target, m_baseX - 0x22, m_baseY, 0);
@@ -179,15 +193,15 @@ i32 CLevelTimer::Draw(CVirtPage* target, b32 forceVisible) {
     if (m_frameSecOnes) {
         m_frameSecOnes->RenderFrame(target, m_baseX + 0x22, m_baseY, 0);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0009c090, 0x37)
 void CLevelTimer::SetTime(unsigned long minutes, unsigned long seconds) {
     u32 clampedMinutes = static_cast<u32>(minutes);
-    clampedMinutes = min(0x63, clampedMinutes);
+    clampedMinutes = min(LEVELTIMER_MINUTES_MAX, clampedMinutes);
     u32 clampedSeconds = static_cast<u32>(seconds);
-    clampedSeconds = min(0x3b, clampedSeconds);
+    clampedSeconds = min(LEVELTIMER_SECONDS_MAX, clampedSeconds);
     m_remainingMs = (clampedMinutes * 60 + clampedSeconds) * MILLIS_PER_SECOND;
 }
 
@@ -218,20 +232,20 @@ void CLevelTimer::AddTime(unsigned long minutes, unsigned long seconds) {
 }
 
 RVA(0x0009c1c0, 0xdb)
-i32 CLevelTimer::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+b32 CLevelTimer::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE: {
-            if (Save(ar) == 0) {
-                return 0;
+            if (Save(ar) == false) {
+                return false;
             }
             break;
         }
         case SERIAL_LOAD: {
-            if (Load(ar) == 0) {
-                return 0;
+            if (Load(ar) == false) {
+                return false;
             }
             break;
         }
@@ -240,17 +254,17 @@ i32 CLevelTimer::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_countdown);
 
     SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_elapsedTimer);
-    return 1;
+    return true;
 }
 
 RVA(0x0009c2e0, 0x2b6)
-i32 CLevelTimer::Save(CArchiver* ar) {
+b32 CLevelTimer::Save(CArchiver* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     CWap* mgr = g_pGruntzMgr->World();
     if (mgr == NULL) {
-        return 0;
+        return false;
     }
 
     ar->Write(&m_baseX, sizeof(m_baseX));
@@ -289,17 +303,17 @@ i32 CLevelTimer::Save(CArchiver* ar) {
 
     ar->Write(&m_running, sizeof(m_running));
     ar->Write(&m_remainingMs, sizeof(m_remainingMs));
-    return 1;
+    return true;
 }
 
 RVA(0x0009c650, 0x372)
-i32 CLevelTimer::Load(CArchiver* s) {
+b32 CLevelTimer::Load(CArchiver* s) {
     if (s == NULL) {
-        return 0;
+        return false;
     }
     CWap* reg = g_pGruntzMgr->World();
     if (reg == NULL) {
-        return 0;
+        return false;
     }
 
     char buf[SERIAL_NAME_LEN];
@@ -325,5 +339,5 @@ i32 CLevelTimer::Load(CArchiver* s) {
     s->Read(&m_running, sizeof(m_running));
     s->Read(&m_remainingMs, sizeof(m_remainingMs));
 
-    return 1;
+    return true;
 }

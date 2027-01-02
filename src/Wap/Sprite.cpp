@@ -174,7 +174,7 @@ b32 CSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             }
             break;
     }
-    return CDynamic::Archive(ar, mode, typeId, object) != 0;
+    return CDynamic::Archive(ar, mode, typeId, object) != false;
 }
 
 RVA(0x00150b00, 0x12b)

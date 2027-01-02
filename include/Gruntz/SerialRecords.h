@@ -10,7 +10,7 @@
 #include <Wwd/Archiver.h>
 
 RVA(0x00058ee0, 0x5c)
-inline i32 CTimer::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+inline b32 CTimer::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (mode != SERIAL_SAVE) {
         if (mode == SERIAL_LOAD) {
             ar->Read(&m_start, sizeof(m_start));
@@ -20,7 +20,7 @@ inline i32 CTimer::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         ar->Write(&m_start, sizeof(m_start));
         ar->Write(&m_interval, sizeof(m_interval));
     }
-    return 1;
+    return true;
 }
 
 inline void SerializeClockPair(CArchiver* ar, SerialMode mode, CTimer* timer) {

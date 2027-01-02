@@ -14,16 +14,16 @@
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00118040, 0xb6)
-i32 CUser::Init(const char* name, const char* location, unsigned long unused) {
+b32 CUser::Init(const char* name, const char* location, unsigned long unused) {
     if (name == NULL) {
-        return 0;
+        return false;
     }
     i32 nameLength = strlen(name);
     if (nameLength < 0) {
         goto fail;
     }
     if (nameLength > 16) {
-        return 0;
+        return false;
     }
     if (location != NULL) {
         // Retail bug: this measures the name a second time. The length of the location is never
@@ -42,24 +42,24 @@ i32 CUser::Init(const char* name, const char* location, unsigned long unused) {
         strcpy(m_body.m_location, location);
     }
     m_body.m_version = 1;
-    return 1;
+    return true;
 fail:
-    return 0;
+    return false;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00118130, 0x44)
-i32 CUser::CopyBody(char* body) {
+b32 CUser::CopyBody(char* body) {
     if (body != NULL) {
         i32 nameLength = strlen(body + offsetof(CUserBody, m_name));
         if (nameLength > 0 && nameLength < 16) {
             memcpy(&m_body, body, sizeof(m_body));
             Validate();
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 // @dead-code
@@ -134,9 +134,9 @@ i32 ValidateGameTime(CUserScore* t) {
 }
 
 RVA(0x00118330, 0x57)
-i32 BuildGameDate(CUserScore* out) {
+b32 BuildGameDate(CUserScore* out) {
     if (out == NULL) {
-        return 0;
+        return false;
     }
     CTime now = CTime::GetCurrentTime();
     i32 mon = now.GetMonth();
@@ -145,22 +145,22 @@ i32 BuildGameDate(CUserScore* out) {
     out->m_day = day;
     i32 year = now.GetYear();
     out->m_year = year;
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001183b0, 0x211)
-i32 CUser::FormatGameInfoString() {
+b32 CUser::FormatGameInfoString() {
     char* name = m_body.m_name;
     if (name == NULL) {
-        return 0;
+        return false;
     }
     if (strlen(name) == 0) {
-        return 0;
+        return false;
     }
     if (!Validate()) {
-        return 0;
+        return false;
     }
 
     g_infoMaster[0] = 0;
@@ -176,7 +176,7 @@ i32 CUser::FormatGameInfoString() {
 
     CUserScore* t = &m_body.m_bestScore;
     if (t == NULL) {
-        return 0;
+        return false;
     }
     if (!ValidateGameTime(t)) {
         memset(t, 0, sizeof(*t));
@@ -201,5 +201,5 @@ i32 CUser::FormatGameInfoString() {
             }
         }
     }
-    return 0;
+    return false;
 }

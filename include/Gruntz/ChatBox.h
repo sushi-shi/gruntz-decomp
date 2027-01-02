@@ -51,7 +51,7 @@ public:
 
     b32 Draw(CVirtPage* target);
 
-    i32 Update(unsigned long);
+    b32 Update(unsigned long);
 
     i32 m_originX;
     i32 m_originY;

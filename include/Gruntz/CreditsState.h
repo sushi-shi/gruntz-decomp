@@ -6,6 +6,7 @@
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/State.h>
 #include <Ints.h>
+#include <Wap32/ScreenGeometry.h>
 
 class CSmackMgr;
 
@@ -19,8 +20,8 @@ public:
         m_scrollTime = 0;
         m_scrollOffset = 0;
         m_scrollSpeed = 0;
-        m_scrollRect.SetRect(0, 0, 0x280, 0x1e0);
-        m_drawRect.SetRect(0, 0, 0x280, 0x1e0);
+        m_scrollRect.SetRect(0, 0, SCREEN_W_PX, SCREEN_H_PX);
+        m_drawRect.SetRect(0, 0, SCREEN_W_PX, SCREEN_H_PX);
         m_unusedPhase = 1;
         m_smackMgr = NULL;
         m_videoPlaying = false;

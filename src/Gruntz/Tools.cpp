@@ -165,19 +165,19 @@ b32 SaveScreenshot(
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00115220, 0xa4)
-i32 DrawGlyphString(CWap* ctx, i32 x, i32 y, const char* str, CImageSet* font, i32 advance) {
+b32 DrawGlyphString(CWap* ctx, i32 x, i32 y, const char* str, CImageSet* font, i32 advance) {
     if (!ctx) {
-        return 0;
+        return false;
     }
     if (!str) {
-        return 0;
+        return false;
     }
     if (!font) {
-        return 0;
+        return false;
     }
     i32 len = static_cast<i32>(strlen(str));
     if (len <= 0) {
-        return 0;
+        return false;
     }
     for (i32 i = 0; i < len; i++) {
         i32 c = static_cast<signed char>(str[i]);
@@ -187,37 +187,37 @@ i32 DrawGlyphString(CWap* ctx, i32 x, i32 y, const char* str, CImageSet* font, i
         }
         x += advance;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00115300, 0xf5)
-i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b32 useColorKey) {
+b32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b32 useColorKey) {
     if (!surfaceMgr) {
-        return 0;
+        return false;
     }
     if (!src) {
-        return 0;
+        return false;
     }
 
     CPage* node;
     if (useFront) {
         node = surfaceMgr->GetPageMgr()->GetFrontPage();
         if (!node) {
-            return 0;
+            return false;
         }
     } else {
         node = surfaceMgr->GetPageMgr()->GetBackPage();
         if (!node) {
-            return 0;
+            return false;
         }
     }
     CDirectDrawSurface* dst = node->GetSurface();
     if (!dst) {
-        return 0;
+        return false;
     }
     CDirectDrawSurface* srcHandle = src->m_surface;
     if (!srcHandle) {
-        return 0;
+        return false;
     }
     i32 dx = x - src->GetAnchorX();
     i32 dy = y - src->GetAnchorY();
@@ -231,11 +231,11 @@ i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b3
         flags |= DDBLTFAST_SRCCOLORKEY;
     }
     dst->BltFast(dx, dy, srcHandle, &rc2, flags);
-    return 1;
+    return true;
 }
 
 RVA(0x00115440, 0x45)
-i32 DrawTextToFrontSurface(
+b32 DrawTextToFrontSurface(
     CWap* surfaceMgr,
     CString* text,
     RECT* bounds,
@@ -249,7 +249,7 @@ i32 DrawTextToFrontSurface(
     CFrontPage* frontSurface = surfaceMgr->GetPageMgr()->GetFrontPage();
 
     if (frontSurface == NULL) {
-        return 0;
+        return false;
     }
     return EngStr_RenderText(
         surfaceMgr,
@@ -266,7 +266,7 @@ i32 DrawTextToFrontSurface(
 }
 
 RVA(0x001154b0, 0x45)
-i32 DrawTextToOverlaySurface(
+b32 DrawTextToOverlaySurface(
     CWap* surfaceMgr,
     CString* text,
     RECT* bounds,
@@ -280,7 +280,7 @@ i32 DrawTextToOverlaySurface(
     CVirtPage* overlaySurface = surfaceMgr->GetPageMgr()->GetOverlayPage();
 
     if (overlaySurface == NULL) {
-        return 0;
+        return false;
     }
     return EngStr_RenderText(
         surfaceMgr,
@@ -296,7 +296,7 @@ i32 DrawTextToOverlaySurface(
     );
 }
 RVA(0x00115520, 0x45)
-i32 DrawTextToBackSurface(
+b32 DrawTextToBackSurface(
     CWap* surfaceMgr,
     CString* text,
     RECT* bounds,
@@ -309,7 +309,7 @@ i32 DrawTextToBackSurface(
 ) {
     CVirtPage* backSurface = surfaceMgr->GetPageMgr()->GetBackPage();
     if (backSurface == NULL) {
-        return 0;
+        return false;
     }
     return EngStr_RenderText(
         surfaceMgr,
@@ -359,38 +359,38 @@ DATA(0x0024eb14)
 b32 g_fontsInitialized = false;
 
 RVA(0x00115810, 0xa3)
-i32 Tools_Init() {
+b32 Tools_Init() {
 
     if (!g_fontsInitialized) {
         if (!g_largeFont.LoadFont("large.fnt")) {
-            return 0;
+            return false;
         }
         if (!g_mediumFont.LoadFont("medium.fnt")) {
-            return 0;
+            return false;
         }
         if (!g_smallFont.LoadFont("small.fnt")) {
-            return 0;
+            return false;
         }
         if (!g_tinyFont.LoadFont("tiny.fnt")) {
-            return 0;
+            return false;
         }
 
         g_fontsInitialized = true;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x001158f0, 0x2e)
-i32 Tools_Term() {
+b32 Tools_Term() {
     g_largeFont.FreeMemory();
     g_mediumFont.FreeMemory();
     g_smallFont.FreeMemory();
     g_tinyFont.FreeMemory();
-    return 1;
+    return true;
 }
 
 RVA(0x00115930, 0x18f)
-i32 EngStr_RenderText(
+b32 EngStr_RenderText(
     void* worldContext,
     CString* text,
     RECT* bounds,
@@ -403,16 +403,16 @@ i32 EngStr_RenderText(
     i32 centerText
 ) {
     if (worldContext == NULL) {
-        return 0;
+        return false;
     }
     if (text == NULL) {
-        return 0;
+        return false;
     }
     if (bounds == NULL) {
-        return 0;
+        return false;
     }
     if (drawSurface == NULL) {
-        return 0;
+        return false;
     }
     FontSel selectedFont = static_cast<FontSel>(fontSelection);
     switch (selectedFont) {
@@ -437,11 +437,11 @@ i32 EngStr_RenderText(
         shadowBounds.OffsetRect(ENGSTR_SHADOW_OFFSET_X_PX, ENGSTR_SHADOW_OFFSET_Y_PX);
         g_textRenderer.SetColor(ENGSTR_SHADOW_COLOR);
 
-        g_textRenderer.DrawWrapped(*textToDraw, drawSurface, shadowBounds, 1, centerText, 0);
+        g_textRenderer.DrawWrapped(*textToDraw, drawSurface, shadowBounds, true, centerText, 0);
     }
     g_textRenderer.SetColor(RGB(red, green, blue));
-    g_textRenderer.DrawWrapped(*textToDraw, drawSurface, *textBounds, 1, centerText, 0);
-    return 1;
+    g_textRenderer.DrawWrapped(*textToDraw, drawSurface, *textBounds, true, centerText, 0);
+    return true;
 }
 
 RVA_COMPGEN(0x00115b30, 0x15, ??0CRect@@QAE@ABUtagRECT@@@Z)
@@ -449,7 +449,7 @@ RVA_COMPGEN(0x00115b30, 0x15, ??0CRect@@QAE@ABUtagRECT@@@Z)
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00115b60, 0x97)
-i32 DrawCenteredPageText(
+b32 DrawCenteredPageText(
     CWap* world,
     CString* text,
     RECT* bounds,
@@ -460,29 +460,39 @@ i32 DrawCenteredPageText(
     i32 blue
 ) {
     if (world == NULL) {
-        return 0;
+        return false;
     }
     CPage* renderSurface;
     if (useFrontPage != false) {
         renderSurface = world->GetPageMgr()->GetFrontPage();
         if (renderSurface == NULL) {
-            return 0;
+            return false;
         }
     } else {
         renderSurface = world->GetPageMgr()->GetBackPage();
         if (renderSurface == NULL) {
-            return 0;
+            return false;
         }
     }
     CDirectDrawSurface* surface = renderSurface->GetSurface();
     if (surface == NULL) {
-        return 0;
+        return false;
     }
 
     HDC hdc = NULL;
     surface->GetDirectDrawSurface()->GetDC(&hdc);
-    g_pGruntzMgr->GetChatMgr()
-        ->DrawCenteredString(text, hdc, bounds, useMessageFont, red, green, blue, 1, 2, 3);
+    g_pGruntzMgr->GetChatMgr()->DrawCenteredString(
+        text,
+        hdc,
+        bounds,
+        useMessageFont,
+        red,
+        green,
+        blue,
+        true,
+        ENGSTR_SHADOW_OFFSET_X_PX,
+        ENGSTR_SHADOW_OFFSET_Y_PX
+    );
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);
-    return 1;
+    return true;
 }

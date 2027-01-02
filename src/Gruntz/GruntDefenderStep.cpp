@@ -68,7 +68,7 @@ b32 CGrunt::UpdateDefender() {
         if (IsAttackQueued() == false) {
             if (m_attackWindupActive == false) {
                 if (m_stamina >= STAMINA_FULL) {
-                    if (TryAttackRememberedTarget(1) == NULL && (!atTarget || enemy != NULL)) {
+                    if (TryAttackRememberedTarget(true) == NULL && (!atTarget || enemy != NULL)) {
                         FinishCombat();
                     }
                 } else if (!atTarget) {
@@ -155,7 +155,7 @@ b32 CGrunt::UpdateDefender() {
                     }
                 }
 
-                MoveToTile(enemyTile.x, enemyTile.y, 0, GetBlockedMask(), 1, 0);
+                MoveToTile(enemyTile.x, enemyTile.y, 0, GetBlockedMask(), true, 0);
 
                 i32 saved = 0;
                 for (i32 restoreY = searchBounds.top; restoreY < searchBounds.bottom + 1;
@@ -194,11 +194,11 @@ b32 CGrunt::UpdateDefender() {
                                         RemoveCoordAt(next);
                                     }
                                 } else {
-                                    StopGrunt(1, 1);
+                                    StopGrunt(true, true);
                                     DeletePathList();
                                 }
                             } else {
-                                StopGrunt(1, 1);
+                                StopGrunt(true, true);
                                 DeletePathList();
                             }
                             return true;
@@ -208,7 +208,7 @@ b32 CGrunt::UpdateDefender() {
                 } else {
                     CPoint tile = ScreenTile(this);
                     if (tile != postTile) {
-                        MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), 1, 0);
+                        MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), true, 0);
                     }
                     ResetDwell();
                 }
@@ -216,14 +216,14 @@ b32 CGrunt::UpdateDefender() {
         } else {
             CPoint tile = ScreenTile(this);
             if (tile != postTile) {
-                MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), 1, 0);
+                MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), true, 0);
             }
         }
         ResetDwell();
     } else if (enemy == NULL && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
         CPoint tile = ScreenTile(this);
         if (tile != postTile) {
-            MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), 1, 0);
+            MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), true, 0);
         }
     }
 

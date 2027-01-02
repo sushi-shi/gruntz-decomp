@@ -379,11 +379,11 @@ BOOL PreventScreenSaver(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         i32 sc = wParam & 0xfff0;
         if (sc == SC_SCREENSAVE || sc == SC_MONITORPOWER) {
             if (!IsIconic(hWnd)) {
-                return 1;
+                return true;
             }
         }
     }
-    return 0;
+    return false;
 }
 
 RVA(0x00119320, 0x15)

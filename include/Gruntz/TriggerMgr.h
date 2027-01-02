@@ -21,14 +21,14 @@ public:
         m_initialized = false;
     }
 
-    i32 SerializeSwitchLogic(
+    b32 SerializeSwitchLogic(
         CArchiver* archive,
         SerialMode mode,
         LogicTypeId typeId,
         i32 payload,
         CTileTriggerSwitchLogic* logic
     );
-    i32 SerializeTriggerLogic(
+    b32 SerializeTriggerLogic(
         CArchiver* archive,
         SerialMode mode,
         LogicTypeId typeId,
@@ -52,13 +52,13 @@ public:
         return static_cast<CTileTriggerLogic*>(m_timedLogics.GetNext(position));
     }
 
-    i32 RemoveTrigger(CTileTriggerLogic* logic);
+    b32 RemoveTrigger(CTileTriggerLogic* logic);
 
     CTileTriggerLogic* GetTriggerFromID(i32 cellKey, GZ_ENUM_PARAM(TrigLogicId, i32) logicType);
-    i32 Update(unsigned long unusedFrameDelta);
-    i32 StartTimedTrigger(CTileTriggerLogic* logic);
+    b32 Update(unsigned long unusedFrameDelta);
+    b32 StartTimedTrigger(CTileTriggerLogic* logic);
 
-    i32 RemoveBrickz(CBrickzLogic* evt);
+    b32 RemoveBrickz(CBrickzLogic* evt);
 
     RVA(0x000c8640, 0x70)
     ~CTriggerMgr() {
@@ -113,8 +113,8 @@ public:
 
     CBrickzLogic* AddBrickz(i32 brickTile, i32 tileX, i32 tileY, i32 cellKey, i32 playerSlot);
 
-    i32 Init();
-    i32 RemoveTriggerSwitch(i32 cellKey, i32 logicType);
+    b32 Init();
+    b32 RemoveTriggerSwitch(i32 cellKey, i32 logicType);
 
     CTileTriggerSwitchLogic*
     GetTriggerSwitchFromID(i32 cellKey, GZ_ENUM_PARAM(TrigLogicId, i32) logicType);
@@ -141,16 +141,16 @@ public:
         i32 requiredPickupType
     );
 
-    i32 Archive(CArchiver* archive, i32 mode, u32 typeId, long payload);
+    b32 Archive(CArchiver* archive, i32 mode, u32 typeId, long payload);
 
     void* DeserializeLogic(CArchiver* archive, SerialMode mode, LogicTypeId typeId, i32 payload);
 
-    i32 Load(CArchiver* archive);
-    i32 Save(CArchiver* archive);
+    b32 Load(CArchiver* archive);
+    b32 Save(CArchiver* archive);
 
     void RemoveAll();
 
-    i32 RevealTileContents(i32 tileX, i32 tileY, i32 playerSlot);
+    b32 RevealTileContents(i32 tileX, i32 tileY, i32 playerSlot);
 
     void Term();
 

@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/LightFxColor.h>
 #include <Ints.h>
 
 #include <stddef.h>
@@ -24,11 +25,11 @@ public:
     CLightMgr();
     ~CLightMgr();
 
-    i32 Init(class CGruntzMgr* gameMgr, unsigned long flags);
+    b32 Init(class CGruntzMgr* gameMgr, unsigned long flags);
 
     void Term();
 
-    i32 ApplyShadeTable(CImageSet* imageSet, i32 tableIndex, ShadeMode mode);
+    b32 ApplyShadeTable(CImageSet* imageSet, i32 tableIndex, ShadeMode mode);
 
     CShadeTable* GetShadeTable(i32 tableIndex) const {
         return m_tables[tableIndex];
@@ -40,7 +41,7 @@ public:
 
     CShadeTableCache* m_cache;
     CShadeTable* m_greyTable;
-    CShadeTable* m_tables[10];
+    CShadeTable* m_tables[LMCT_COUNT];
 };
 
 inline CLightMgr::CLightMgr() {

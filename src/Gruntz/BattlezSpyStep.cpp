@@ -65,7 +65,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
                         0,
                         BATTLEZ_BLOCKED_TERRAIN
                             | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_HOLE),
-                        0,
+                        false,
                         BATTLEZ_ROUTE_BREAKABLE_BRICKZ
                     )) {
                     CPoint assignment(index, 0);
@@ -89,7 +89,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
             base.y,
             0,
             BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH),
-            0,
+            false,
             BATTLEZ_ROUTE_BREAKABLE_HOLEZ_BRICKZ_NO_TOGGLE_BRIDGE
         );
         unit->ResetDwell();

@@ -96,7 +96,7 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
             m_mapMgr->SetClipRect(NULL);
             if (GetAttackWaypointCount() != 0) {
                 CPoint* waypoint = GetAttackWaypoint(rand() % GetAttackWaypointCount());
-                unit->MoveToTile(waypoint->x, waypoint->y, 0, BATTLEZ_BLOCKED_TERRAIN, 0, 0);
+                unit->MoveToTile(waypoint->x, waypoint->y, 0, BATTLEZ_BLOCKED_TERRAIN, false, 0);
             }
             unit->ResetDwell();
         }

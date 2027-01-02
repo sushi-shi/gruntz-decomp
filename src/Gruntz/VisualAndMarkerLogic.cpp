@@ -408,7 +408,7 @@ i32 CMenuSparkle::Wait() {
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         CAniAdvanceCursor* cursor = &m_wwdObject->GetAnimationCursor();
         if (cursor != NULL) {
-            cursor->RestartAnimation(1);
+            cursor->RestartAnimation(true);
         }
         // Retail bug: the time until the next sparkle goes into another member than the one the
         // constructor sets and the count above runs down. That one stays at 0.
@@ -425,7 +425,7 @@ i32 GameIconFlashEffect(CDynamic* obj) {
     switch (static_cast<GameIconFlashState>(record->GetState())) {
         case GAME_ICON_FLASH_IDLE:
             obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
-            static_cast<CSprite*>(obj)->SetAnimationByName("GAME_ICONFLASH", 0);
+            static_cast<CSprite*>(obj)->SetAnimationByName("GAME_ICONFLASH", false);
             record->SetState(IDX(GAME_ICON_FLASH_ACTIVE));
             break;
         case GAME_ICON_FLASH_ACTIVE: {

@@ -59,8 +59,8 @@ b32 CGrunt::UpdateToolThief() {
                 // in the search below. The thief takes nothing, believes that it has stolen and
                 // never looks for another one.
                 if (tool != PICKUP_WARPSTONE && tool != PICKUP_BOMB) {
-                    GiveItem(tool, 1, 0, 0);
-                    target->GiveItem(PICKUP_NONE, 1, 0, 0);
+                    GiveItem(tool, true, 0, false);
+                    target->GiveItem(PICKUP_NONE, true, 0, false);
                     m_aiState = AISTATE_COOLDOWN;
                     DeletePathList();
                     return true;
@@ -82,7 +82,7 @@ b32 CGrunt::UpdateToolThief() {
                     return true;
                 }
                 if (m_stamina >= STAMINA_FULL) {
-                    CGrunt* attacked = TryAttackRememberedTarget(1);
+                    CGrunt* attacked = TryAttackRememberedTarget(true);
                     if (attacked != NULL) {
                         return true;
                     }
@@ -114,7 +114,7 @@ b32 CGrunt::UpdateToolThief() {
             }
             if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                 CPoint targetTile = ScreenTile(enemy);
-                if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
+                if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                     if (m_enemyDetectVoicePending != false) {
                         PlayVoiceInView(VOICE_ENEMYDETECT);
                         m_enemyDetectVoicePending = false;
@@ -161,7 +161,7 @@ b32 CGrunt::UpdateToolThief() {
             if (bestUnit != -1) {
                 m_arrivalCell.x = bestUnit;
                 CPoint targetTile = ScreenTile(g_pGruntzMgr->GetGruntMgr()->UnitAt(0, bestUnit));
-                if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
+                if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                 }
             }
@@ -170,7 +170,7 @@ b32 CGrunt::UpdateToolThief() {
     } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
         CPoint targetTile =
             g_pGruntzMgr->GetGruntMgr()->UnitAt(0, m_arrivalCell.x)->GetCurLocation();
-        MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0);
+        MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0);
         ResetDwell();
     }
     return true;

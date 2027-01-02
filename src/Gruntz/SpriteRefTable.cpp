@@ -16,14 +16,14 @@
 #include <stdio.h>
 
 RVA(0x000e2250, 0x26)
-i32 CGruntPaletteTable::Init(CShadeTableCache* cache, CWap* world) {
+b32 CGruntPaletteTable::Init(CShadeTableCache* cache, CWap* world) {
     if (!cache) {
-        return 0;
+        return false;
     }
     m_shadeCache = cache;
     m_world = world;
     m_built = false;
-    return 1;
+    return true;
 }
 
 RVA(0x000e2290, 0x2a)
@@ -32,7 +32,7 @@ void CGruntPaletteTable::Reset() {
     m_shadeCache = NULL;
     m_world = NULL;
     m_built = false;
-    for (i32 i = 0; i < 0x11; i++) {
+    for (i32 i = 0; i < TINT_COUNT; i++) {
         m_toolPalettes[i] = NULL;
         m_toyPalettes[i] = NULL;
     }
@@ -41,7 +41,7 @@ void CGruntPaletteTable::Reset() {
 RVA(0x000e22d0, 0x6e)
 void CGruntPaletteTable::Clear() {
     if (m_shadeCache) {
-        for (i32 i = 0; i < 0x11; i++) {
+        for (i32 i = 0; i < TINT_COUNT; i++) {
             CGruntPalette* a = GetTool(i);
             if (a) {
                 a->Free();
@@ -53,7 +53,7 @@ void CGruntPaletteTable::Clear() {
                 delete b;
             }
         }
-        for (i32 j = 0; j < 0x11; j++) {
+        for (i32 j = 0; j < TINT_COUNT; j++) {
             m_toolPalettes[j] = NULL;
             m_toyPalettes[j] = NULL;
         }
@@ -79,7 +79,7 @@ CGruntPalette* CGruntPaletteTable::GetToy(i32 colorId) {
 
 RVA(0x000e23c0, 0x2d)
 CShadeTable* CGruntPaletteTable::GetShadeTable(i32 colorIndex, i32 usingToy) {
-    if (static_cast<u32>(colorIndex) >= 0x11) {
+    if (static_cast<u32>(colorIndex) >= TINT_COUNT) {
         return NULL;
     }
     CGruntPalette* palette = usingToy ? m_toyPalettes[colorIndex] : m_toolPalettes[colorIndex];
@@ -90,197 +90,195 @@ CShadeTable* CGruntPaletteTable::GetShadeTable(i32 colorIndex, i32 usingToy) {
 }
 
 RVA(0x000e2400, 0x39e)
-i32 CGruntPaletteTable::BuildToolToyColorTable(CRezMgr* src) {
+b32 CGruntPaletteTable::BuildToolToyColorTable(CRezMgr* src) {
     if (!src) {
-        return 0;
+        return false;
     }
     if (m_built != false) {
-        return 1;
+        return true;
     }
     if (!LoadToolToyPalettes(src)) {
-        return 0;
+        return false;
     }
     CGruntPalette* r;
     r = Add("BLACKTOOL", TINT_BLACK);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[7] = r;
+    AT(m_toolPalettes, TINT_BLACK) = r;
     r = Add("BLACKTOY", TINT_BLACK);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[7] = r;
+    AT(m_toyPalettes, TINT_BLACK) = r;
     r = Add("DKBLUETOOL", TINT_DKBLUE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[8] = r;
+    AT(m_toolPalettes, TINT_DKBLUE) = r;
     r = Add("DKBLUETOY", TINT_DKBLUE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[8] = r;
+    AT(m_toyPalettes, TINT_DKBLUE) = r;
     r = Add("DKGREENTOOL", TINT_DKGREEN);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[9] = r;
+    AT(m_toolPalettes, TINT_DKGREEN) = r;
     r = Add("DKGREENTOY", TINT_DKGREEN);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[9] = r;
+    AT(m_toyPalettes, TINT_DKGREEN) = r;
     r = Add("TURQTOOL", TINT_TURQ);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[0xa] = r;
+    AT(m_toolPalettes, TINT_TURQ) = r;
     r = Add("TURQTOY", TINT_TURQ);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[0xa] = r;
+    AT(m_toyPalettes, TINT_TURQ) = r;
     r = Add("DKREDTOOL", TINT_DKRED);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[0xb] = r;
+    AT(m_toolPalettes, TINT_DKRED) = r;
     r = Add("DKREDTOY", TINT_DKRED);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[0xb] = r;
+    AT(m_toyPalettes, TINT_DKRED) = r;
     r = Add("PURPLETOOL", TINT_PURPLE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[4] = r;
+    AT(m_toolPalettes, TINT_PURPLE) = r;
     r = Add("PURPLETOY", TINT_PURPLE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[4] = r;
+    AT(m_toyPalettes, TINT_PURPLE) = r;
     r = Add("DKYELLOWTOOL", TINT_DKYELLOW);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[0xd] = r;
+    AT(m_toolPalettes, TINT_DKYELLOW) = r;
     r = Add("DKYELLOWTOY", TINT_DKYELLOW);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[0xd] = r;
+    AT(m_toyPalettes, TINT_DKYELLOW) = r;
     r = Add("GREYTOOL", TINT_GREY);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[0xe] = r;
+    AT(m_toolPalettes, TINT_GREY) = r;
     r = Add("GREYTOY", TINT_GREY);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[0xe] = r;
+    AT(m_toyPalettes, TINT_GREY) = r;
     r = Add("BLUETOOL", TINT_BLUE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[2] = r;
+    AT(m_toolPalettes, TINT_BLUE) = r;
     r = Add("BLUETOY", TINT_BLUE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[2] = r;
+    AT(m_toyPalettes, TINT_BLUE) = r;
     r = Add("GREENTOOL", TINT_GREEN);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[1] = r;
+    AT(m_toolPalettes, TINT_GREEN) = r;
     r = Add("GREENTOY", TINT_GREEN);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[1] = r;
+    AT(m_toyPalettes, TINT_GREEN) = r;
     r = Add("CYANTOOL", TINT_CYAN);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[0xf] = r;
+    AT(m_toolPalettes, TINT_CYAN) = r;
     r = Add("CYANTOY", TINT_CYAN);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[0xf] = r;
+    AT(m_toyPalettes, TINT_CYAN) = r;
     r = Add("REDTOOL", TINT_RED);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[3] = r;
+    AT(m_toolPalettes, TINT_RED) = r;
     r = Add("REDTOY", TINT_RED);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[3] = r;
+    AT(m_toyPalettes, TINT_RED) = r;
     r = Add("PINKTOOL", TINT_PINK);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[0xc] = r;
+    AT(m_toolPalettes, TINT_PINK) = r;
     r = Add("PINKTOY", TINT_PINK);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[0xc] = r;
+    AT(m_toyPalettes, TINT_PINK) = r;
     r = Add("YELLOWTOOL", TINT_YELLOW);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[5] = r;
+    AT(m_toolPalettes, TINT_YELLOW) = r;
     r = Add("YELLOWTOY", TINT_YELLOW);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[5] = r;
+    AT(m_toyPalettes, TINT_YELLOW) = r;
     r = Add("WHITETOOL", TINT_WHITE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[0x10] = r;
+    AT(m_toolPalettes, TINT_WHITE) = r;
     r = Add("WHITETOY", TINT_WHITE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[0x10] = r;
+    AT(m_toyPalettes, TINT_WHITE) = r;
     r = Add("ORANGETOOL", TINT_ORANGE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[0] = r;
+    AT(m_toolPalettes, TINT_ORANGE) = r;
     r = Add("ORANGETOY", TINT_ORANGE);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[0] = r;
+    AT(m_toyPalettes, TINT_ORANGE) = r;
     r = Add("HOTPINKTOOL", TINT_HOTPINK);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toolPalettes[6] = r;
+    AT(m_toolPalettes, TINT_HOTPINK) = r;
     r = Add("HOTPINKTOY", TINT_HOTPINK);
     if (!r) {
-        return 0;
+        return false;
     }
-    m_toyPalettes[6] = r;
+    AT(m_toyPalettes, TINT_HOTPINK) = r;
     m_built = true;
-    return 1;
+    return true;
 }
 
 RVA(0x000e2890, 0xb6)
 CGruntPalette* CGruntPaletteTable::Add(char* szName, ColorTint kind) {
-    CDDrawPaletteResource* rec = MapFind<CDDrawPaletteResource>(
-        m_world->GetPaletteRegistry()->m_palettesByName,
-        szName
-    );
+    CDDrawPaletteResource* rec =
+        MapFind<CDDrawPaletteResource>(m_world->GetPaletteRegistry()->m_palettesByName, szName);
     if (!rec) {
         return NULL;
     }
@@ -294,7 +292,7 @@ CGruntPalette* CGruntPaletteTable::Add(char* szName, ColorTint kind) {
         return NULL;
     }
     CGruntPalette* node = new CGruntPalette;
-    if (node->Build(m_shadeCache, alpha, kind) == 0) {
+    if (node->Build(m_shadeCache, alpha, kind) == false) {
         if (node) {
             node->Free();
             delete node;
@@ -305,7 +303,7 @@ CGruntPalette* CGruntPaletteTable::Add(char* szName, ColorTint kind) {
 }
 
 RVA(0x000e2980, 0x2cd)
-i32 CGruntPaletteTable::LoadToolToyPalettes(CRezMgr* src) {
+b32 CGruntPaletteTable::LoadToolToyPalettes(CRezMgr* src) {
 
     if (src && LoadGruntzPalette(src, "BLACKTOOL") && LoadGruntzPalette(src, "BLACKTOY")
         && LoadGruntzPalette(src, "DKBLUETOOL") && LoadGruntzPalette(src, "DKBLUETOY")
@@ -324,29 +322,26 @@ i32 CGruntPaletteTable::LoadToolToyPalettes(CRezMgr* src) {
         && LoadGruntzPalette(src, "WHITETOOL") && LoadGruntzPalette(src, "WHITETOY")
         && LoadGruntzPalette(src, "ORANGETOOL") && LoadGruntzPalette(src, "ORANGETOY")
         && LoadGruntzPalette(src, "HOTPINKTOOL") && LoadGruntzPalette(src, "HOTPINKTOY")) {
-        return 1;
+        return true;
     }
-    return 0;
+    return false;
 }
 
 RVA(0x000e2d10, 0xa1)
-i32 CGruntPaletteTable::LoadGruntzPalette(CRezMgr* src, const char* name) {
+b32 CGruntPaletteTable::LoadGruntzPalette(CRezMgr* src, const char* name) {
     if (!src) {
-        return 0;
+        return false;
     }
 
-    if (MapFind<CDDrawPaletteResource>(
-            m_world->GetPaletteRegistry()->m_palettesByName,
-            name
-        )) {
-        return 1;
+    if (MapFind<CDDrawPaletteResource>(m_world->GetPaletteRegistry()->m_palettesByName, name)) {
+        return true;
     }
 
     char buf[0x40];
     sprintf(buf, "GRUNTZ_PALETTEZ_%s", name);
     CRezItm* pal = (src)->GetRezFromPath(buf, REZ_TAG_PAL);
     if (!pal) {
-        return 0;
+        return false;
     }
     return m_world->GetPaletteRegistry()->LoadPalette(pal, NULL, 0) != NULL;
 }

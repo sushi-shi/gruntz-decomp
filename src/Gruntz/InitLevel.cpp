@@ -43,7 +43,7 @@ RVA_COMPGEN(0x00099ca0, 0x49, ??1CSetList@@QAE@XZ)
 RVA(0x00099d10, 0x20)
 b32 InitLevel(i32 levelIndex) {
     g_initLevel.Clear();
-    return g_initLevel.Init(levelIndex) != 0;
+    return g_initLevel.Init(levelIndex) != false;
 }
 
 RVA(0x00099d40, 0x2c0)

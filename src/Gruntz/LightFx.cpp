@@ -36,7 +36,7 @@ i32 LightFx(CDynamic* owner) {
 
 RVA(0x0009cf00, 0x1a5)
 CLightFx::CLightFx(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
-    m_shadeTableIndex = 2;
+    m_shadeTableIndex = LMCT_GREEN;
     m_deleteWhenComplete = true;
 }
 RVA_DYNINIT(0x0009d120, 0xa, CLightFx::m_stateMap)
@@ -86,7 +86,7 @@ void CLightFx::Init(
 }
 
 RVA(0x0009d660, 0xc8)
-i32 CLightFx::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+b32 CLightFx::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
         case SERIAL_SAVE:
@@ -108,7 +108,7 @@ i32 CLightFx::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
                 );
             break;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x0009d770, 0x25)

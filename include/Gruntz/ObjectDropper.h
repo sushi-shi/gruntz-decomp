@@ -27,7 +27,7 @@ public:
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_OBJECTDROPPER;
     }
-    virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
+    virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     CObjectDropper() {}
     CObjectDropper(CDynamic* obj);
 

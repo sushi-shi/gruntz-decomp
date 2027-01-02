@@ -9,7 +9,7 @@
 RVA(0x0016d190, 0x101)
 void* zPTree::lookup(const char* s) {
     if (s == NULL) {
-        handle(_nullparg, 0x16);
+        handle(_nullparg, EINVAL);
         return NULL;
     }
     p = root;

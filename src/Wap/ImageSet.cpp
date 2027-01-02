@@ -58,7 +58,7 @@ CImage* CImageSet::LoadFrame(char* path, i32 index, i32 keyed) {
 
     CImage* nf = new CImage(index, Owner());
 
-    if (nf->Create(path, keyed) == 0) {
+    if (nf->Create(path, keyed) == false) {
         if (nf != NULL) {
             delete nf;
         }
@@ -78,7 +78,7 @@ CImageSet::CreateDescriptorFrame(PidHeader* desc, FileImageFormat mode, i32 inde
 
     CImage* nf = new CImage(index, Owner());
 
-    if (nf->LoadDispatch(desc, mode, size, 1) == 0) {
+    if (nf->LoadDispatch(desc, mode, size, true) == false) {
         if (nf != NULL) {
             delete nf;
         }
@@ -97,7 +97,7 @@ CImage* CImageSet::CreateBlankFrame(i32 width, i32 height, i32 index, i32 keyed)
 
     CImage* nf = new CImage(index, Owner());
 
-    if (nf->CreateBlankSurface(width, height, keyed) == 0) {
+    if (nf->CreateBlankSurface(width, height, keyed) == false) {
         if (nf != NULL) {
             delete nf;
         }
@@ -197,7 +197,7 @@ i32 CImageSet::ReloadFrame(CRezItm* rec, i32 n, i32 flag) {
     if (el == NULL) {
         return 0;
     }
-    return el->Reload(rec, flag) != 0;
+    return el->Reload(rec, flag) != false;
 }
 
 RVA(0x001523f0, 0x82)

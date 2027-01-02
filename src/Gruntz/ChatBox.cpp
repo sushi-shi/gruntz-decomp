@@ -210,8 +210,8 @@ b32 CGruntzChatBox::HitTest(i32 x, i32 y) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00021260, 0x8)
-i32 CGruntzChatBox::Update(unsigned long) {
-    return 1;
+b32 CGruntzChatBox::Update(unsigned long) {
+    return true;
 }
 
 RVA_COMPGEN(0x000212e0, 0x1e, ??_GzPTree@@MAEPAXI@Z)

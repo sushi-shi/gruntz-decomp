@@ -481,11 +481,11 @@ inline void CGrunt::UnregisterFromBoard(i32 exitedLevel) {
 
 inline void CGrunt::SetBusyAndDeselect() {
     m_busy = true;
-    m_gruntMgr->DeselectGrunt(GetPlayerIndex(), GetUnitIndex(), 1);
+    m_gruntMgr->DeselectGrunt(GetPlayerIndex(), GetUnitIndex(), true);
 }
 
 inline void CGrunt::SettleKnockback() {
-    SnapForward(1);
+    SnapForward(true);
     m_gruntMgr->StepOnTile(this, m_tilePx);
 }
 

@@ -12,7 +12,7 @@ GZ_ENUM_CONST_END(EngStrLayout)
 
 class CWap;
 
-i32 EngStr_RenderText(
+b32 EngStr_RenderText(
     void* worldContext,
     class CString* text,
     struct tagRECT* bounds,
@@ -25,7 +25,7 @@ i32 EngStr_RenderText(
     i32 centerText
 );
 
-i32 DrawTextToFrontSurface(
+b32 DrawTextToFrontSurface(
     CWap* surfaceMgr,
     class CString* text,
     struct tagRECT* bounds,

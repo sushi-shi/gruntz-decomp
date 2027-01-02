@@ -5,7 +5,7 @@
 
 inline DWORD SurfaceCaps(CDirectDrawSurface* surface, DWORD mask) {
     DDSCAPS caps;
-    if (surface->GetDirectDrawSurface()->GetCaps(&caps) == 0) {
+    if (surface->GetDirectDrawSurface()->GetCaps(&caps) == DD_OK) {
         return caps.dwCaps & mask;
     }
     return 0;

@@ -50,7 +50,7 @@ b32 CGrunt::UpdateDumbChaser() {
                 return true;
             }
             if (m_stamina >= STAMINA_FULL) {
-                CGrunt* attacked = TryAttackRememberedTarget(1);
+                CGrunt* attacked = TryAttackRememberedTarget(true);
                 if (attacked != NULL) {
                     return true;
                 }
@@ -84,8 +84,8 @@ b32 CGrunt::UpdateDumbChaser() {
             if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                 if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                     CPoint targetTile = ScreenTile(enemy);
-                    if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
-                        StopGrunt(1, 1);
+                    if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+                        StopGrunt(true, true);
                         CPoint targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
                         m_aiState = AISTATE_CHASE;
@@ -101,11 +101,11 @@ b32 CGrunt::UpdateDumbChaser() {
                 SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
                 if (static_cast<u32>(destination.x) < g_pGruntzMgr->GetMapMgr()->GetWidth()
                     && static_cast<u32>(destination.y) < g_pGruntzMgr->GetMapMgr()->GetHeight()) {
-                    MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
+                    MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
                 }
                 i32 routeLength = CoordCount();
                 if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
-                    StopGrunt(1, 1);
+                    StopGrunt(true, true);
                 }
                 ResetDwell();
             }

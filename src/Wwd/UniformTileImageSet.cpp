@@ -5,7 +5,7 @@
 #include <Gruntz/ImageSets.h>
 
 RVA(0x00166d40, 0x24)
-i32 CUniformTileImageSet::Parse(WwdTileImageRecord* record) {
+b32 CUniformTileImageSet::Parse(WwdTileImageRecord* record) {
     // Byte-forced view of packed WWD storage.
     i32* cursor = reinterpret_cast<i32*>(record);
     cursor++;
@@ -13,5 +13,5 @@ i32 CUniformTileImageSet::Parse(WwdTileImageRecord* record) {
     m_width = *cursor++;
     m_height = *cursor++;
     m_attribute = *cursor++;
-    return 1;
+    return true;
 }

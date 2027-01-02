@@ -34,11 +34,11 @@ public:
 
     // clang-format off: an inserted brace pair makes the body dearer in the inline budget
     RVA(0x0001f940, 0x4c)
-    i32 Play(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping) {
+    b32 Play(i32 volumePercent, i32 panPercent, i32 frequencyOffsetPercent, b32 looping) {
         if (!g_soundEnabled)
-            return 0;
+            return false;
         if (g_engineTimeMs - m_lastPlayTimeMs < m_replayDelayMs)
-            return 0;
+            return false;
         m_lastPlayTimeMs = g_engineTimeMs;
         return m_sound->AcquireAndPlay(volumePercent, panPercent, frequencyOffsetPercent, looping);
     }

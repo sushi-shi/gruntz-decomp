@@ -471,7 +471,7 @@ void CCreditsState::ToggleCheat() {
         if (creditsSequence != NULL && currentSequence != creditsSequence) {
             m_mgr->GetMidiMgr()->m_currentSequence = creditsSequence;
             if (!creditsSequence->IsPlaying()) {
-                creditsSequence->Resume(0);
+                creditsSequence->Resume(false);
             }
         }
     }

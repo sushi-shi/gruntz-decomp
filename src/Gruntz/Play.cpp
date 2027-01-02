@@ -80,6 +80,7 @@
 #include <Gruntz/SerialRecordMacros.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialRefMacros.h>
+#include <Gruntz/SortKeyLayer.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
@@ -1146,7 +1147,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
         0,
         0,
         0,
-        80000,
+        SORTKEY_CURSOR_SNAP,
         "CursorSnapSprite",
         WWD_GAME_OBJECT_FLAGS_WORLD_SPACE_NO_HIT
     );
@@ -1411,7 +1412,7 @@ b32 CPlay::OnRestore() {
 
 RVA(0x000cba10, 0xb0)
 b32 CPlay::OnRebuild() {
-    if (IsValid() == 0) {
+    if (IsValid() == false) {
         return false;
     }
     SIZE
@@ -1445,7 +1446,7 @@ b32 CPlay::OnChar(i32 charCode, long keyData) {
     }
     if (m_waitingForStart != false) {
 
-        if (StartGame() == 0) {
+        if (StartGame() == false) {
             m_mgr->ReportError(IDX(IDS_INITIALIZE_GAME), 1110);
         }
         return true;
@@ -1925,7 +1926,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             g_pGruntzMgr->GetGruntMgr()->MakeExplosion(
                 (point.x & ~TILE_MASK_PX) + TILE_HALF_PX,
                 (point.y & ~TILE_MASK_PX) + TILE_HALF_PX,
-                -1,
+                IDX(PLAYER_SLOT_NONE),
                 1
             );
             return true;
@@ -1947,7 +1948,8 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                 == NULL) {
                 return true;
             }
-            m_mgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_REMOVE, -1);
+            m_mgr->GetGruntMgr()
+                ->RemoveGrunt(playerIndex, unitIndex, DEATH_REMOVE, IDX(PLAYER_SLOT_NONE));
             return true;
         }
 
@@ -2074,7 +2076,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         }
     }
 
-    g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(0);
+    g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(IDX(CURSOR_POINTER));
     SetCursor(IDX(CURSOR_POINTER), false);
     if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
         return true;
@@ -2238,10 +2240,10 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                     }
 
                     RECT box;
-                    box.left = target.x - 15;
-                    box.top = target.y - 15;
-                    box.right = target.x + 15;
-                    box.bottom = target.y + 15;
+                    box.left = target.x - GRUNT_PICK_HALF_PX;
+                    box.top = target.y - GRUNT_PICK_HALF_PX;
+                    box.right = target.x + GRUNT_PICK_HALF_PX;
+                    box.bottom = target.y + GRUNT_PICK_HALF_PX;
                     RECT tileExtents = {0, 0, 0, 0};
                     grunt = g_pGruntzMgr->GetGruntMgr()->FindGruntInArea(
                         target.x,
@@ -2309,7 +2311,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                 g_pGruntzMgr->GetGruntMgr()
                     ->OnAction(tileX, tileY, 0, 0, false, TARGET_SELECTION_TOY, true);
             }
-            g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(0);
+            g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(IDX(CURSOR_POINTER));
             SetCursor(IDX(CURSOR_POINTER), false);
             m_selectionAnchorX = x;
             m_selectionAnchorY = y;
@@ -3003,8 +3005,8 @@ b32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
         if (m_cursorSnapSprite != NULL) {
             m_cursorSnapSprite->Show();
         }
-        m_cursorOffset.x = 16;
-        m_cursorOffset.y = 16;
+        m_cursorOffset.x = TILE_HALF_PX;
+        m_cursorOffset.y = TILE_HALF_PX;
         m_cursorTargetValid = false;
     } else if (cursorId == IDX(CURSOR_FLAILINGGRUNT)) {
         if (!SetCursorImages("GAME_CURSORZ_FLAILINGGRUNT", 1, true, 100, true)) {
@@ -3672,12 +3674,12 @@ b32 CPlay::ProcessGruntzCommand(
                     playerIndex,
                     targetXOrPlayerIndex,
                     targetYOrUnitIndex,
-                    100000,
+                    SORTKEY_SCREEN_Y_BASE,
                     IDX(GRUNT_ENTRANCE_DROP),
                     g_defaultGruntColorIndex,
-                    0,
-                    0,
-                    0,
+                    IDX(PICKUP_NONE),
+                    IDX(PICKUP_NONE),
+                    IDX(AI_NONE),
                     0,
                     0,
                     0,
@@ -4007,7 +4009,7 @@ b32 CPlay::ProcessGruntzCommand(
                 || grunt->IsBusy() != false) {
                 return false;
             }
-            grunt->StopGrunt(1, 1);
+            grunt->StopGrunt(true, true);
             if (grunt->IsGuarding() != false) {
                 END_GUARD(grunt);
             }
@@ -4043,7 +4045,7 @@ b32 CPlay::AddGruntz() {
                 object->GetSmarts(),
                 x,
                 y,
-                100000,
+                SORTKEY_SCREEN_Y_BASE,
                 IDX(entranceMode),
                 object->GetScore(),
                 object->GetPowerup(),
@@ -4646,16 +4648,16 @@ b32 CPlay::AddObjects() {
                     // front of it and is counted behind the array. It should be skipped.
                     switch (static_cast<PlayerSlot>(object->GetSmarts())) {
                         case PLAYER_SLOT_0:
-                            flag = 0x100000;
+                            flag = IDX(CELL_FLAG_GUARDPOINT_PLAYER0);
                             break;
                         case PLAYER_SLOT_1:
-                            flag = 0x200000;
+                            flag = IDX(CELL_FLAG_GUARDPOINT_PLAYER1);
                             break;
                         case PLAYER_SLOT_2:
-                            flag = 0x400000;
+                            flag = IDX(CELL_FLAG_GUARDPOINT_PLAYER2);
                             break;
                         case PLAYER_SLOT_3:
-                            flag = 0x800000;
+                            flag = IDX(CELL_FLAG_GUARDPOINT_PLAYER3);
                             break;
                     }
                     guardPointCounts[object->GetSmarts()]++;
@@ -4666,7 +4668,7 @@ b32 CPlay::AddObjects() {
             g_pGruntzMgr->GetMapMgr()->SetCellFlags(
                 object->GetScreenX() >> TILE_SHIFT_PX,
                 object->GetScreenY() >> TILE_SHIFT_PX,
-                0x2000000
+                IDX(CELL_FLAG_TOOBSPIKEZ)
             );
         } else if (dispatch == WarpStonePad) {
             if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
@@ -4680,7 +4682,7 @@ b32 CPlay::AddObjects() {
 
     // Retail keeps the unwind state of a CString in code that the compiler removed here, and
     // nothing else reads the two counts. The text of the report is not known.
-    if (0) {
+    if (false) {
         CString s;
         s.Format(
             "%d %d %d %d %d",
@@ -4808,7 +4810,7 @@ b32 CPlay::AddEnemyGruntz() {
                 object->GetSmarts(),
                 x,
                 y,
-                100000,
+                SORTKEY_SCREEN_Y_BASE,
                 IDX(GRUNT_ENTRANCE_NONE),
                 object->GetScore(),
                 object->GetPowerup(),
@@ -4885,7 +4887,7 @@ b32 CPlay::DrawScreenTextImage(const char* name) {
         return false;
     }
     CImage image(0, world);
-    if (!image.Resolve(item, 1)) {
+    if (!image.Resolve(item, true)) {
         return false;
     }
     image.RenderFrame(backBuffer, SCREEN_HALF_W_PX, 344, 0);
@@ -5345,7 +5347,7 @@ b32 CPlay::EnterMode(GameStateId previousState) {
         if (previousState == GAMESTATE_HELP) {
             if (!m_world->GetPageMgr()->HasOverlay()
                 && !m_world->GetPageMgr()->CreateOverlay(
-                    0,
+                    false,
                     IDX(RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW)
                 )) {
                 return false;
@@ -6363,7 +6365,7 @@ b32 CPlay::ResetCursor() {
     if (g_pGruntzMgr->GetGruntMgr()->IsTargeting() != false) {
         changed = true;
     }
-    g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(0);
+    g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(IDX(CURSOR_POINTER));
     SetCursor(IDX(CURSOR_POINTER), false);
     return changed;
 }

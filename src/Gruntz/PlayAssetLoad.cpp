@@ -104,15 +104,15 @@
 class CImage;
 
 RVA(0x000db600, 0x8f)
-i32 CPlay::LoadLevelTiles(i32 force) {
+b32 CPlay::LoadLevelTiles(b32 force) {
     CPlay* self = this;
     if (!self->m_world) {
-        return 0;
+        return false;
     }
     if (!force
         && (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
                ->HasWithPrefix("ACTION")) {
-        return 1;
+        return true;
     }
 
     (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->RemoveWithPrefix("ACTION", "");
@@ -121,62 +121,62 @@ i32 CPlay::LoadLevelTiles(i32 force) {
 
     CRezDir* tiles = (self->m_levelResources)->GetDirFromPath("TILEZ");
     if (!tiles) {
-        return 0;
+        return false;
     }
     self->m_world->GetImageRegistry()->LoadImageSetsFromTree(tiles, "", "_");
-    return 1;
+    return true;
 }
 
 RVA(0x000db6c0, 0x70)
-i32 CPlay::LoadLevelSounds(i32 force) {
+b32 CPlay::LoadLevelSounds(b32 force) {
     CPlay* self = this;
     if (!self->m_world) {
-        return 0;
+        return false;
     }
     if (!force && (static_cast<CSoundMgr*>(self->m_world->GetSoundMgr()))->HasWithPrefix("LEVEL")) {
-        return 1;
+        return true;
     }
 
     (static_cast<CSoundMgr*>(self->m_world->GetSoundMgr()))->RemoveWithPrefix("LEVEL", "_");
 
     CRezDir* sounds = (self->m_levelResources)->GetDirFromPath("SOUNDZ");
     if (!sounds) {
-        return 0;
+        return false;
     }
     (static_cast<CSoundMgr*>(self->m_world->GetSoundMgr()))
         ->LoadFromTree(static_cast<CRezDir*>(sounds), "LEVEL", "_");
-    return 1;
+    return true;
 }
 
 RVA(0x000db750, 0x70)
-i32 CPlay::LoadLevelAnis(i32 force) {
+b32 CPlay::LoadLevelAnis(b32 force) {
     if (m_world == NULL) {
-        return 0;
+        return false;
     }
-    if (force == 0) {
-        if (m_world->m_aniMgr->HasWithPrefix("LEVEL") != 0) {
-            return 1;
+    if (force == false) {
+        if (m_world->m_aniMgr->HasWithPrefix("LEVEL") != false) {
+            return true;
         }
     }
     m_world->m_aniMgr->RemoveWithPrefix("LEVEL", "_");
     CRezDir* e = m_levelResources->GetDirFromPath("ANIZ");
     if (e == NULL) {
-        return 0;
+        return false;
     }
     m_world->m_aniMgr->LoadFromTree(static_cast<CRezDir*>(e), "LEVEL", "_");
-    return 1;
+    return true;
 }
 
 RVA(0x000db7e0, 0x84)
-i32 CPlay::LoadLevelImages(i32 force) {
+b32 CPlay::LoadLevelImages(b32 force) {
     CPlay* self = this;
     if (!self->m_world) {
-        return 0;
+        return false;
     }
     if (!force
         && (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
                ->HasWithPrefix("LEVEL")) {
-        return 1;
+        return true;
     }
 
     (static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->RemoveWithPrefix("LEVEL", "_");
@@ -184,72 +184,72 @@ i32 CPlay::LoadLevelImages(i32 force) {
 
     CRezDir* images = (self->m_levelResources)->GetDirFromPath("IMAGEZ");
     if (!images) {
-        return 0;
+        return false;
     }
     self->m_world->GetImageRegistry()->LoadImageSetsFromTree(images, "LEVEL", "_");
     g_imagesInSystemMemory = false;
-    return 1;
+    return true;
 }
 
 RVA(0x000db8a0, 0x67)
-i32 CPlay::LoadGameImages(i32 force) {
+b32 CPlay::LoadGameImages(b32 force) {
     CPlay* self = this;
     if (!self->m_world) {
-        return 0;
+        return false;
     }
     if ((static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))->HasWithPrefix("GAME")) {
-        return 1;
+        return true;
     }
 
     g_imagesInSystemMemory = true;
     CRezDir* images = (self->m_gameResources)->GetDirFromPath("IMAGEZ");
     if (!images) {
-        return 0;
+        return false;
     }
     self->m_world->GetImageRegistry()->LoadImageSetsFromTree(images, "GAME", "_");
     g_imagesInSystemMemory = false;
-    return 1;
+    return true;
 }
 
 RVA(0x000db930, 0x53)
-i32 CPlay::LoadGameSounds(i32 force) {
+b32 CPlay::LoadGameSounds(b32 force) {
     CPlay* self = this;
     if (!self->m_world) {
-        return 0;
+        return false;
     }
     if ((static_cast<CSoundMgr*>(self->m_world->GetSoundMgr()))->HasWithPrefix("GAME")) {
-        return 1;
+        return true;
     }
 
     CRezDir* sounds = (self->m_gameResources)->GetDirFromPath("SOUNDZ");
     if (!sounds) {
-        return 0;
+        return false;
     }
     (static_cast<CSoundMgr*>(self->m_world->GetSoundMgr()))
         ->LoadFromTree(static_cast<CRezDir*>(sounds), "GAME", "_");
-    return 1;
+    return true;
 }
 
 RVA(0x000db9b0, 0x53)
-i32 CPlay::LoadGameAnis(i32 force) {
+b32 CPlay::LoadGameAnis(b32 force) {
     CPlay* self = this;
     if (!self->m_world) {
-        return 0;
+        return false;
     }
     if (self->m_world->GetAniMgr()->HasWithPrefix("GAME")) {
-        return 1;
+        return true;
     }
 
     CRezDir* anims = (self->m_gameResources)->GetDirFromPath("ANIZ");
     if (!anims) {
-        return 0;
+        return false;
     }
     self->m_world->GetAniMgr()->LoadFromTree(static_cast<CRezDir*>(anims), "GAME", "_");
-    return 1;
+    return true;
 }
 
 RVA(0x000dba30, 0x1ca)
-i32 CPlay::LoadMusic(i32) {
+b32 CPlay::LoadMusic(i32) {
     m_mgr->GetMidiMgr()->ClearSequences();
 
     CRezDir* levelSet = m_levelResources->GetDirFromPath("MIDIZ");
@@ -308,63 +308,63 @@ i32 CPlay::LoadMusic(i32) {
             }
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000dbc80, 0x309)
-i32 CPlay::LoadWorld(i32 unused) {
+b32 CPlay::LoadWorld(i32 unused) {
     m_world->GetLevel()->ReleaseChildren();
     if (!m_mgr->m_strWorldFile.IsEmpty()) {
         if (m_mgr->IsBuiltInBattlezLevel() != false) {
             CString key = "BATTLEZ_" + m_mgr->GetExternalWorld();
             CRezItm* node = m_gameResources->GetRezFromPath(key, REZ_TAG_WWD);
             if (node == NULL) {
-                return 0;
+                return false;
             }
-            if (m_world->GetLevel()->LoadFromSource(node) == 0) {
-                return 0;
+            if (m_world->GetLevel()->LoadFromSource(node) == false) {
+                return false;
             }
         } else if (m_mgr->IsBuiltInMultiplayerLevel() != false) {
             CString key = "MULTI_" + m_mgr->GetExternalWorld();
             CRezItm* node = m_gameResources->GetRezFromPath(key, REZ_TAG_WWD);
             if (node == NULL) {
-                return 0;
+                return false;
             }
-            if (m_world->GetLevel()->LoadFromSource(node) == 0) {
-                return 0;
+            if (m_world->GetLevel()->LoadFromSource(node) == false) {
+                return false;
             }
         } else {
-            if (m_world->GetLevel()->LoadFromFile(m_mgr->GetExternalWorld()) == 0) {
-                return 0;
+            if (m_world->GetLevel()->LoadFromFile(m_mgr->GetExternalWorld()) == false) {
+                return false;
             }
         }
     } else {
         CString key;
         i32 sel = m_levelIndex;
         if (g_isSecretLevel != false) {
-            sel += 0x64;
+            sel += QUESTLEVEL_SECRET_OFFSET;
         }
-        if (sel > 0x24 && sel <= 0x28) {
-            key.Format("WORLDZ\\TRAINING%i", sel % 0x24);
+        if (sel > IDX(QUESTLEVEL_AREA_LAST) && sel <= IDX(QUESTLEVEL_TRAINING_LAST)) {
+            key.Format("WORLDZ\\TRAINING%i", sel % IDX(QUESTLEVEL_AREA_LAST));
         } else {
             key.Format("WORLDZ\\LEVEL%i", sel);
         }
         CRezItm* node = m_levelResources->GetRezFromPath(key, REZ_TAG_WWD);
         if (node == NULL) {
-            return 0;
+            return false;
         }
-        if (m_world->GetLevel()->LoadFromSource(node) == 0) {
-            return 0;
+        if (m_world->GetLevel()->LoadFromSource(node) == false) {
+            return false;
         }
     }
     m_world->GetLevel()->ResolveFillColors();
     m_world->GetLevel()->AddFlags(4);
     g_backView = m_world->GetLevel()->FindPlaneByName("BACK");
-    return 1;
+    return true;
 }
 
 RVA(0x000dc060, 0x51b)
-i32 CPlay::SetSoundDelays() {
+b32 CPlay::SetSoundDelays() {
     CSound* cue;
     cue = m_world->GetSoundMgr()->GetSound("GAME_PYRAMIDMOVE");
     if (cue != NULL) {
@@ -494,11 +494,11 @@ i32 CPlay::SetSoundDelays() {
     if (cue != NULL) {
         cue->m_replayDelayMs = 5000;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000dc6d0, 0x2e0)
-i32 CPlay::LoadGrunt(
+b32 CPlay::LoadGrunt(
     i32 gruntType,
     i32 loadAssets,
     i32 showLoadingText,
@@ -559,8 +559,9 @@ i32 CPlay::LoadGrunt(
             break;
         case PICKUP_TOOB:
             resourceGroup = "TOOBGRUNT";
-            if (LoadGrunt(resourceGroup, loadAssets, showLoadingText, multiplayerSession) == 0) {
-                return 0;
+            if (LoadGrunt(resourceGroup, loadAssets, showLoadingText, multiplayerSession)
+                == false) {
+                return false;
             }
             resourceGroup = "TOOBWATERGRUNT";
             return LoadGrunt(resourceGroup, loadAssets, showLoadingText, multiplayerSession);
@@ -617,18 +618,18 @@ i32 CPlay::LoadGrunt(
 }
 
 RVA(0x000dca70, 0x4a4)
-i32 CPlay::LoadGrunt(
+b32 CPlay::LoadGrunt(
     CString& resourceGroup,
-    i32 loadAssets,
-    i32 showLoadingText,
+    b32 loadAssets,
+    b32 showLoadingText,
     CMulti* multiplayerSession
 ) {
-    i32 result;
-    if (loadAssets != 0) {
-        if (m_world->GetImageRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup) == 0) {
+    b32 result;
+    if (loadAssets != false) {
+        if (m_world->GetImageRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup) == false) {
             g_pGruntzMgr->GetVoiceMgr()->StopAll();
             (static_cast<CGruntMgr*>(g_pGruntzMgr->GetGruntMgr()))->RestartLoopingSounds();
-            if (showLoadingText != 0) {
+            if (showLoadingText != false) {
                 CString cs;
                 cs.LoadString(IDS_LOADING);
                 RECT r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
@@ -639,7 +640,7 @@ i32 CPlay::LoadGrunt(
             g_imagesInSystemMemory = true;
             CRezDir* tree = m_gruntResources->GetDirFromPath("IMAGEZ_" + resourceGroup);
             if (tree == NULL) {
-                result = 0;
+                result = false;
                 goto done;
             }
             m_world->GetImageRegistry()
@@ -649,7 +650,7 @@ i32 CPlay::LoadGrunt(
                 multiplayerSession->SendKeepAliveMessage();
             }
         }
-        if (m_world->GetSoundMgr()->HasWithPrefix("GRUNTZ_" + resourceGroup) == 0) {
+        if (m_world->GetSoundMgr()->HasWithPrefix("GRUNTZ_" + resourceGroup) == false) {
             CRezDir* tree = m_gruntResources->GetDirFromPath("SOUNDZ_" + resourceGroup);
             if (tree != NULL) {
 
@@ -657,16 +658,16 @@ i32 CPlay::LoadGrunt(
                     ->LoadFromTree(static_cast<CRezDir*>(tree), "GRUNTZ_" + resourceGroup, "_");
             }
         }
-        if (m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_" + resourceGroup) == 0) {
+        if (m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_" + resourceGroup) == false) {
             CRezDir* tree = m_gruntResources->GetDirFromPath("ANIZ_" + resourceGroup);
             if (tree == NULL) {
-                result = 0;
+                result = false;
                 goto done;
             }
             m_world->GetAniMgr()
                 ->LoadFromTree(static_cast<CRezDir*>(tree), "GRUNTZ_" + resourceGroup, "_");
         }
-        result = 1;
+        result = true;
         goto done;
     }
 
@@ -682,7 +683,7 @@ i32 CPlay::LoadGrunt(
     if (m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_" + resourceGroup)) {
         m_world->GetAniMgr()->RemoveWithPrefix("GRUNTZ_" + resourceGroup, "_");
     }
-    result = 1;
+    result = true;
 done:
     return result;
 }
@@ -690,79 +691,79 @@ done:
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000dd050, 0x24b)
-i32 CPlay::LoadGruntz(CMulti* multiplayerSession) {
+b32 CPlay::LoadGruntz(CMulti* multiplayerSession) {
     CString s;
     s = "NORMALGRUNT";
     if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     s = "DEATHZ";
     if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     s = "ENTRANCEZ";
     if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     s = "EXITZ";
     if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     s = "GRUNTPUDDLE";
     if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     s = "PICKUPS";
     if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     s = "BOMBGRUNT";
     if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000dd340, 0x189)
-i32 CPlay::UnloadGruntz(CMulti* multiplayerSession) {
+b32 CPlay::UnloadGruntz(CMulti* multiplayerSession) {
     for (i32 id = IDX(PICKUP_BOOMERANG); id <= IDX(PICKUP_TOYZ_LAST); id++) {
         if (!LoadGrunt(static_cast<PickupType>(id), 0, 0, NULL)) {
-            return 0;
+            return false;
         }
     }
     if (!LoadGrunt(PICKUP_CONVERSION, 0, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     if (!LoadGrunt(PICKUP_DEATHTOUCH, 0, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     CString s("WARLORDZ_NAPOLEAN");
     if (!LoadGrunt(s, 0, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     s = "WARLORDZ_VIKING";
     if (!LoadGrunt(s, 0, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
     s = "WARLORDZ_PATTON";
     if (!LoadGrunt(s, 0, 0, multiplayerSession)) {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000dd540, 0x241)
-i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
+b32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
     CPlay* self = this;
     if (!self->m_world) {
-        return 0;
+        return false;
     }
     g_imagesInSystemMemory = true;
     if (!(static_cast<CImageSetMgr*>(self->m_world->GetImageRegistry()))
              ->HasWithPrefix("GRUNTZ_NORMALGRUNT")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_NORMALGRUNT");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_NORMALGRUNT", "_");
         if (multiplayerSession) {
@@ -773,7 +774,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
              ->HasWithPrefix("GRUNTZ_DEATHZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_DEATHZ");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_DEATHZ", "_");
         if (multiplayerSession) {
@@ -784,7 +785,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
              ->HasWithPrefix("GRUNTZ_ENTRANCEZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_ENTRANCEZ");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_ENTRANCEZ", "_");
         if (multiplayerSession) {
@@ -795,7 +796,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
              ->HasWithPrefix("GRUNTZ_EXITZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_EXITZ");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_EXITZ", "_");
         if (multiplayerSession) {
@@ -806,7 +807,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
              ->HasWithPrefix("GRUNTZ_GRUNTPUDDLE")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_GRUNTPUDDLE");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_GRUNTPUDDLE", "_");
         if (multiplayerSession) {
@@ -817,7 +818,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
              ->HasWithPrefix("GRUNTZ_PICKUPS")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_PICKUPS");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_PICKUPS", "_");
         if (multiplayerSession) {
@@ -828,7 +829,7 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
              ->HasWithPrefix("GRUNTZ_BOMBGRUNT")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("IMAGEZ_BOMBGRUNT");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetImageRegistry()->LoadImageSetsFromTree(s, "GRUNTZ_BOMBGRUNT", "_");
         if (multiplayerSession) {
@@ -836,14 +837,14 @@ i32 CPlay::LoadGruntzImages(CMulti* multiplayerSession) {
         }
     }
     g_imagesInSystemMemory = false;
-    return 1;
+    return true;
 }
 
 RVA(0x000dd830, 0x1e3)
-i32 CPlay::LoadGruntzSounds(CMulti* multiplayerSession) {
+b32 CPlay::LoadGruntzSounds(CMulti* multiplayerSession) {
     CPlay* self = this;
     if (!self->m_world) {
-        return 0;
+        return false;
     }
 
     if (!(static_cast<CSoundMgr*>(self->m_world->GetSoundMgr()))
@@ -911,19 +912,19 @@ i32 CPlay::LoadGruntzSounds(CMulti* multiplayerSession) {
             multiplayerSession->SendKeepAliveMessage();
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000ddaa0, 0x228)
-i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
+b32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
     CPlay* self = this;
     if (!self->m_world) {
-        return 0;
+        return false;
     }
     if (!self->m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_NORMALGRUNT")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("ANIZ_NORMALGRUNT");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetAniMgr()
             ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_NORMALGRUNT", "_");
@@ -934,7 +935,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
     if (!self->m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_DEATHZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("ANIZ_DEATHZ");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetAniMgr()->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_DEATHZ", "_");
         if (multiplayerSession) {
@@ -944,7 +945,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
     if (!self->m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_ENTRANCEZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("ANIZ_ENTRANCEZ");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetAniMgr()->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_ENTRANCEZ", "_");
         if (multiplayerSession) {
@@ -954,7 +955,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
     if (!self->m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_EXITZ")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("ANIZ_EXITZ");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetAniMgr()->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_EXITZ", "_");
         if (multiplayerSession) {
@@ -964,7 +965,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
     if (!self->m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_GRUNTPUDDLE")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("ANIZ_GRUNTPUDDLE");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetAniMgr()
             ->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_GRUNTPUDDLE", "_");
@@ -975,7 +976,7 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
     if (!self->m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_PICKUPS")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("ANIZ_PICKUPS");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetAniMgr()->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_PICKUPS", "_");
         if (multiplayerSession) {
@@ -985,12 +986,12 @@ i32 CPlay::LoadGruntzAnis(CMulti* multiplayerSession) {
     if (!self->m_world->GetAniMgr()->HasWithPrefix("GRUNTZ_BOMBGRUNT")) {
         CRezDir* s = (self->m_gruntResources)->GetDirFromPath("ANIZ_BOMBGRUNT");
         if (!s) {
-            return 0;
+            return false;
         }
         self->m_world->GetAniMgr()->LoadFromTree(static_cast<CRezDir*>(s), "GRUNTZ_BOMBGRUNT", "_");
         if (multiplayerSession) {
             multiplayerSession->SendKeepAliveMessage();
         }
     }
-    return 1;
+    return true;
 }

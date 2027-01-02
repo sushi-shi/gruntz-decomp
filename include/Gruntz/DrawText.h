@@ -9,7 +9,7 @@ class CString;
 struct tagRECT;
 typedef tagRECT RECT;
 
-i32 DrawTextToOverlaySurface(
+b32 DrawTextToOverlaySurface(
     CWap* surfaceMgr,
     CString* text,
     RECT* bounds,
@@ -20,7 +20,7 @@ i32 DrawTextToOverlaySurface(
     i32 blue,
     i32 centerText
 );
-i32 DrawTextToBackSurface(
+b32 DrawTextToBackSurface(
     CWap* surfaceMgr,
     CString* text,
     RECT* bounds,

@@ -5,7 +5,7 @@
 #include <Gruntz/ImageSets.h>
 
 RVA(0x00166990, 0x4c)
-i32 CRectTileImageSet::Parse(WwdTileImageRecord* record) {
+b32 CRectTileImageSet::Parse(WwdTileImageRecord* record) {
     // Byte-forced view of packed WWD storage.
     i32* cursor = reinterpret_cast<i32*>(record);
     cursor++;
@@ -18,7 +18,7 @@ i32 CRectTileImageSet::Parse(WwdTileImageRecord* record) {
     m_top = *cursor++;
     m_right = *cursor++;
     m_bottom = *cursor++;
-    return 1;
+    return true;
 }
 
 RVA(0x001669e0, 0x5e)

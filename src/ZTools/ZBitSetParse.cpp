@@ -16,7 +16,7 @@ zBitSet::zBitSet(const char* tokens, u32 minSize) : zErrHandling(&zBitSet::ceh) 
     const char* start;
     const char* q;
     if (tokens == NULL) {
-        handle(_nullparg, 0x16);
+        handle(_nullparg, EINVAL);
         return;
     }
     if (minSize == 0) {
@@ -131,11 +131,11 @@ zBitSet::zBitSet(const char* tokens, u32 minSize) : zErrHandling(&zBitSet::ceh) 
     return;
 
 oom: {
-    handle(_nomem, 0xc);
+    handle(_nomem, ENOMEM);
     return;
 }
 badchar: {
-    handle(_badarg, 0x16);
+    handle(_badarg, EINVAL);
     return;
 }
 }

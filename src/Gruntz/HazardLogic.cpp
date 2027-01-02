@@ -810,7 +810,8 @@ i32 CKitchenSlime::Idle() {
             NULL
         );
         if (grunt != NULL && grunt->GetPowerupType() != PICKUP_INVULNERABILITY) {
-            g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_MELT, -1);
+            g_pGruntzMgr->GetGruntMgr()
+                ->RemoveGrunt(playerIndex, unitIndex, DEATH_MELT, IDX(PLAYER_SLOT_NONE));
         }
     }
 
@@ -1219,7 +1220,8 @@ RVA(0x000b4640, 0x104)
 b32 CRainCloud::HandleCollision(i32 playerIndex, i32 unitIndex) {
     m_flashActive = true;
     m_flashTimer.Start(g_ButeMgr.GetDword("Hazardz", "RainCloudFlashTime", 2000));
-    g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
+    g_pGruntzMgr->GetGruntMgr()
+        ->RemoveGrunt(playerIndex, unitIndex, DEATH_ELECTROCUTE, IDX(PLAYER_SLOT_NONE));
 
     g_pGruntzMgr
         ->PlaySoundInView("LEVEL_CLOUDHAZARDKILL", m_object->m_screenX, m_object->m_screenY);

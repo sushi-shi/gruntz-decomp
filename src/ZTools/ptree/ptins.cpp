@@ -17,7 +17,7 @@ void* zPTree::insert(const char* s, void* d) {
 
     preview = false;
     if (s == NULL || d == NULL) {
-        handle(_nullparg, 0x16);
+        handle(_nullparg, EINVAL);
         return NULL;
     }
 
@@ -51,14 +51,14 @@ void* zPTree::insert(const char* s, void* d) {
     newbranch = q != NULL ? diffpos(s, q->symbol) : sbits - 1;
     t = new zPTreeNode;
     if (t == NULL) {
-        handle(_nomem, 0xc);
+        handle(_nomem, ENOMEM);
         return NULL;
     }
     t->index = newbranch;
     t->body = d;
     t->symbol = new char[(sbits >> 3) + 1];
     if (t->symbol == NULL) {
-        handle(_nomem, 0xc);
+        handle(_nomem, ENOMEM);
         return NULL;
     }
     strcpy(t->symbol, s);

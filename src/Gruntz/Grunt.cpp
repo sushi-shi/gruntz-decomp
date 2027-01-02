@@ -49,6 +49,7 @@
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelTimer.h>
 #include <Gruntz/LightFx.h>
+#include <Gruntz/LightFxColor.h>
 #include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
@@ -462,7 +463,7 @@ b32 CGrunt::IntersectsTileObjectAxes() {
 
     SET_POINT_COMPONENTS(b, m_object->m_screenX - 1000, m_object->m_screenY + 1000);
     SET_POINT_COMPONENTS(a, m_object->m_screenX + 1000, m_object->m_screenY - 1000);
-    return SegmentCrossesRect(&r, &b, &a) != 0;
+    return SegmentCrossesRect(&r, &b, &a) != false;
 }
 
 RVA(0x0004ac10, 0x402)
@@ -2273,7 +2274,7 @@ b32 CGrunt::SnapBack(b32 clearArrivalState) {
         i32 x = m_previousTilePx.x >> TILE_SHIFT_PX;
         i32 y = m_previousTilePx.y >> TILE_SHIFT_PX;
         i32 owner = board->OccupantAt(x, y);
-        if (owner != -1) {
+        if (owner != GRUNT_IDENTITY_NONE) {
             return false;
         }
     }
@@ -2308,7 +2309,7 @@ b32 CGrunt::SnapBack(b32 clearArrivalState) {
     m_previousTilePx = m_destinationPx;
     m_tileMoveCommitted = true;
 
-    StopGrunt(clearArrivalState, 1);
+    StopGrunt(clearArrivalState, true);
     if (m_betweenTiles != false) {
         m_gruntMgr->StepOnTile(this, m_tilePx);
         m_betweenTiles = false;
@@ -2322,7 +2323,7 @@ void CGrunt::SnapForward(b32 clearArrivalState) {
     m_object->SetScreenY(m_tilePx.y);
     CSprite* object = m_object;
     object->SetSortKey(object->m_screenY + SORTKEY_SCREEN_Y_BASE);
-    StopGrunt(clearArrivalState, 1);
+    StopGrunt(clearArrivalState, true);
     if (m_betweenTiles != false) {
 
         m_gruntMgr->StepOnTile(this, m_tilePx);
@@ -2741,12 +2742,13 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
             }
             CancelToolAnimationEffects();
             if (m_activePickupType == PICKUP_BOMB) {
-                m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                m_gruntMgr
+                    ->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, IDX(PLAYER_SLOT_NONE));
                 return true;
             }
         } else if (GetAnimationActName() == "G" || GetAnimationActName() == "L"
                    || GetAnimationActName() == "P") {
-            RESTORE_TOOL_AFTER_TOY_USE(1)
+            RESTORE_TOOL_AFTER_TOY_USE(true)
         } else if (GetAnimationActName() == "O") {
             SettleKnockback();
         } else if (GetAnimationActName() == "Q") {
@@ -2757,7 +2759,8 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         } else if (GetAnimationActName() == "N") {
             SettleTubeMove();
         } else if (GetAnimationActName() == "M") {
-            m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+            m_gruntMgr
+                ->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, IDX(PLAYER_SLOT_NONE));
             return true;
         }
     }
@@ -2806,27 +2809,27 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
 }
 
 RVA(0x00053b80, 0x340)
-i32 CGrunt::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+b32 CGrunt::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
 
     SERIALIZE_USER_LOGIC_OR_RETURN(ar, mode, typeId, object)
 
-    if (CWapX::Archive(ar, mode, typeId, object) == 0) {
-        return 0;
+    if (CWapX::Archive(ar, mode, typeId, object) == false) {
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
 
             if (Save(ar) == false) {
-                return 0;
+                return false;
             }
             break;
         case SERIAL_LOAD:
 
             if (Load(ar) == false) {
-                return 0;
+                return false;
             }
             break;
         case SERIAL_POSTLOAD:
@@ -2848,7 +2851,7 @@ i32 CGrunt::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     m_walkVoiceTiming.Archive(ar, mode, typeId, object);
     m_arrivalRerollTiming.Archive(ar, mode, typeId, object);
     m_holdTiming.Archive(ar, mode, typeId, object);
-    return 1;
+    return true;
 }
 
 RVA(0x00053f90, 0x11d0)
@@ -3331,7 +3334,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
-                9,
+                LMCT_GREY,
                 true
             );
             return m_gruntMgr->AffectGruntzInRadius(
@@ -3339,7 +3342,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 m_tilePx.y,
                 g_ButeMgr.GetInt("Spellz", "FreezeRadius", 8),
                 GRUNT_AREA_EFFECT_FREEZE,
-                -1
+                IDX(PLAYER_SLOT_NONE)
             );
         }
         case SPELL_HEALTH: {
@@ -3350,7 +3353,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
-                2,
+                LMCT_GREEN,
                 true
             );
             return m_gruntMgr->AffectGruntzInRadius(
@@ -3358,7 +3361,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 m_tilePx.y,
                 g_ButeMgr.GetInt("Spellz", "HealthRadius", 8),
                 GRUNT_AREA_EFFECT_HEAL,
-                -1
+                IDX(PLAYER_SLOT_NONE)
             );
         }
         case SPELL_RESURRECTION: {
@@ -3369,7 +3372,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
-                8,
+                LMCT_ORANGE,
                 true
             );
             return m_gruntMgr->RessurectGruntzInRadius(
@@ -3386,7 +3389,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
-                7,
+                LMCT_PURPLE,
                 true
             );
             return m_gruntMgr->AffectGruntzInRadius(
@@ -3394,7 +3397,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 m_tilePx.y,
                 g_ButeMgr.GetInt("Spellz", "ToyzRadius", 8),
                 GRUNT_AREA_EFFECT_GIVE_TOY,
-                -1
+                IDX(PLAYER_SLOT_NONE)
             );
         }
         case SPELL_TELEPORT: {
@@ -3405,7 +3408,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
-                3,
+                LMCT_BLUE,
                 true
             );
             return m_gruntMgr->AffectGruntzInRadius(
@@ -3413,7 +3416,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 m_tilePx.y,
                 g_ButeMgr.GetInt("Spellz", "TeleportRadius", 8),
                 GRUNT_AREA_EFFECT_TELEPORT,
-                -1
+                IDX(PLAYER_SLOT_NONE)
             );
         }
         case SPELL_ROLLING_BALLZ: {
@@ -3424,7 +3427,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 SORTKEY_OVERLAY,
                 "GAME_LIGHTING_FLASH",
                 "GAME_FLASH",
-                1,
+                LMCT_RED,
                 true
             );
 
@@ -3542,7 +3545,7 @@ b32 CGrunt::LoseItem() {
         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
     );
     lossAnimation->SetImageSetByName("GRUNTZ_" + m_animSetName + "_LOSEITEM");
-    lossAnimation->SetAnimationByName("GRUNTZ_" + m_animSetName + "_LOSEITEM", 0);
+    lossAnimation->SetAnimationByName("GRUNTZ_" + m_animSetName + "_LOSEITEM", false);
 
     PlayGruntVoiceInView(GRUNT_VOICE_LOSEITEM);
 
@@ -3691,7 +3694,7 @@ b32 CGrunt::FindAltPath() {
                     start,
                     *step,
                     &detour,
-                    1,
+                    true,
                     m_blockedMask | IDX(CELL_FLAG_OCCUPIED),
                     m_passableMask
                 );
@@ -3763,7 +3766,7 @@ b32 CGrunt::FindAltPath() {
                     tileX,
                     tileY,
                     &detour,
-                    0,
+                    false,
                     m_blockedMask | IDX(CELL_FLAG_OCCUPIED | CELL_FLAG_OBJECT | CELL_FLAG_DEATH),
                     m_passableMask
                 );
@@ -3787,7 +3790,7 @@ b32 CGrunt::FindAltPath() {
                                     target.x,
                                     target.y,
                                     &detour,
-                                    1,
+                                    true,
                                     m_blockedMask,
                                     m_passableMask
                                 )) {

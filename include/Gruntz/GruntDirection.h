@@ -41,7 +41,7 @@ public:
 
     void SetClockwise(i32 steps);
     void SetCounterClockwise(i32 steps);
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
 };
 
 bool operator==(const CDirection& a, const CDirection& b);

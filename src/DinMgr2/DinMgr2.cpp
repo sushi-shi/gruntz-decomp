@@ -184,7 +184,7 @@ b32 CDirectInputMgr::ResetJoystickStates() {
     i32 n = m_joysticks.GetSize();
     for (i32 i = 0; i < n; i++) {
         CGameDevice* d = static_cast<CGameDevice*>(m_joysticks.GetAt(i));
-        if (d != NULL && d->ResetState() == 0) {
+        if (d != NULL && d->ResetState() == false) {
             failed = true;
         }
     }

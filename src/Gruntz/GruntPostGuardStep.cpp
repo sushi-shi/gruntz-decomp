@@ -47,7 +47,7 @@ b32 CGrunt::UpdatePostGuard() {
             if (m_inCombat != false) {
                 if (m_attackQueued == false && m_attackWindupActive == false
                     && m_stamina >= STAMINA_FULL) {
-                    TryAttackRememberedTarget(1);
+                    TryAttackRememberedTarget(true);
                 }
             } else {
                 CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);

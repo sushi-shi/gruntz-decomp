@@ -22,7 +22,7 @@ public:
         return LOGIC_LEVELTIME;
     }
     RVA(0x000119b0, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CLevelTime() {}
@@ -33,15 +33,15 @@ public:
 class CLevelTimer {
 public:
     CLevelTimer();
-    i32 Init(i32 originX, i32 originY);
+    b32 Init(i32 originX, i32 originY);
     void Term();
-    i32 Update(unsigned long elapsedMs);
-    i32 Draw(CVirtPage* target, b32 forceVisible);
+    b32 Update(unsigned long elapsedMs);
+    b32 Draw(CVirtPage* target, b32 forceVisible);
     void SetTime(unsigned long minutes, unsigned long seconds);
     void AddTime(unsigned long minutes, unsigned long seconds);
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
-    i32 Save(CArchiver* ar);
-    i32 Load(CArchiver* ar);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
+    b32 Save(CArchiver* ar);
+    b32 Load(CArchiver* ar);
 
     void SetPosition(i32 x, i32 y) {
         m_baseX = x;

@@ -16,7 +16,7 @@ zErrHandler zBitSet::ceh("zBitSet: ");
 RVA(0x0016d710, 0x76)
 zBitSet::zBitSet() : zErrHandling(&zBitSet::ceh) {
     if (!fixup(defcap)) {
-        handle(_nomem, 0xc);
+        handle(_nomem, ENOMEM);
     }
 }
 
@@ -32,7 +32,7 @@ zBitSet::zBitSet(u32 idx, u32 sizehint) : zErrHandling(&zBitSet::ceh) {
         n = idx + 1;
     }
     if (!fixup(n)) {
-        handle(_nomem, 0xc);
+        handle(_nomem, ENOMEM);
     } else {
         u32* slot = body() + (idx >> 5);
         *slot |= 1u << (idx & 31);

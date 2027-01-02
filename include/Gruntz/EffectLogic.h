@@ -77,7 +77,7 @@ inline void CreateParticlez(
     );
     if (sprite != NULL) {
         sprite->SetImageSetByName(imageSetName);
-        sprite->SetAnimationByName(animationName, 0);
+        sprite->SetAnimationByName(animationName, false);
     }
 }
 

@@ -17,6 +17,6 @@ void ScreenPos_Shake(
     i32 minDelayMs,
     i32 maxDelayMs
 );
-i32 ScreenPos_Archive(CArchiver* ar, i32 mode, u32, long);
+b32 ScreenPos_Archive(CArchiver* ar, i32 mode, u32, long);
 
 #endif // GRUNTZ_GRUNTZ_SCREENPOS_H

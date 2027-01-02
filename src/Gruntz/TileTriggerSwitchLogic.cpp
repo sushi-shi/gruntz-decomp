@@ -901,7 +901,7 @@ b32 CBrickzLogic::SetTile(i32 brickTile) {
 RVA(0x00112ee0, 0x42b)
 b32 CBrickzLogic::Destroy(CGrunt* grunt) {
     BrickTileId newTile = m_brickTile;
-    BrickTileId brokenBrick = static_cast<BrickTileId>(0);
+    BrickTileId brokenBrick = BRICKTILE_NONE;
     switch (m_brickTile) {
         case BRICKTILE_RED_1:
             brokenBrick = BRICKTILE_RED_1;
@@ -1004,9 +1004,9 @@ b32 CBrickzLogic::Destroy(CGrunt* grunt) {
             break;
     }
 
-    if (IDX(brokenBrick) != 0 && grunt != NULL) {
+    if (brokenBrick != BRICKTILE_NONE && grunt != NULL) {
         if (brokenBrick == BRICKTILE_RED_1) {
-            grunt->GiveItem(PICKUP_NONE, 1, 0, 0);
+            grunt->GiveItem(PICKUP_NONE, true, 0, false);
             grunt->SetBusy(false);
         } else if (brokenBrick == BRICKTILE_BLUE_1) {
             g_pGruntzMgr->GetGruntMgr()->AffectGruntzInRadius(
@@ -1014,7 +1014,7 @@ b32 CBrickzLogic::Destroy(CGrunt* grunt) {
                 (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
                 1,
                 GRUNT_AREA_EFFECT_TELEPORT,
-                -1
+                IDX(PLAYER_SLOT_NONE)
             );
         } else if (brokenBrick == BRICKTILE_GOLD_1) {
             g_pGruntzMgr->PlaySoundAtTile("GRUNTZ_NORMALGRUNT_IMPACTMM3", m_tileX, m_tileY);
@@ -1025,7 +1025,7 @@ b32 CBrickzLogic::Destroy(CGrunt* grunt) {
             g_pGruntzMgr->GetGruntMgr()->MakeExplosion(
                 (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
                 (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
-                -1,
+                IDX(PLAYER_SLOT_NONE),
                 2
             );
         }
@@ -1042,7 +1042,7 @@ b32 CBrickzLogic::Destroy(CGrunt* grunt) {
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
         );
         if (spr != NULL) {
-            spr->SetAnimationByName("GAME_BRICKBREAK", 0);
+            spr->SetAnimationByName("GAME_BRICKBREAK", false);
 
             switch (brokenBrick) {
                 case BRICKTILE_RED_1:

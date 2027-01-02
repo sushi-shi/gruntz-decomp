@@ -94,7 +94,7 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         i32 durationMs = entry->GetDurationMs();
         m_activeWindow = g_ButeMgr.GetInt("Hazardz", "AniPad", 100) + durationMs;
     } else {
-        g_pGruntzMgr->ReportError(IDX(IDS_CONTINUE_GAME), 0x461);
+        g_pGruntzMgr->ReportError(IDX(IDS_CONTINUE_GAME), 1121);
     }
     if (m_object->GetDamage() == 0) {
         m_idleWindow = m_activeWindow;
@@ -162,7 +162,7 @@ i32 CStaticHazard::UpdateActiveState() {
             SWITCH_HAZARD_ANIMATION("LEVEL_STATICHAZARDIDLE")
             m_object->SetSortKey(0);
 
-            UPDATE_HAZARD_TILE_FLAGS(&=, ~0x8000000)
+            UPDATE_HAZARD_TILE_FLAGS(&=, ~IDX(CELL_FLAG_STATIC_HAZARD))
             return 0;
         }
     } else if (m_fired == false && m_object->GetDamage() == 0) {
@@ -188,18 +188,18 @@ i32 CStaticHazard::UpdateActiveState() {
                 playerIndex,
                 unitIndex,
                 static_cast<GruntDeathType>(m_object->GetSmarts()),
-                -1
+                IDX(PLAYER_SLOT_NONE)
             );
         }
         m_object->SetSortKey(m_object->GetHealth());
-        UPDATE_HAZARD_TILE_FLAGS(|=, 0x8000000)
+        UPDATE_HAZARD_TILE_FLAGS(|=, IDX(CELL_FLAG_STATIC_HAZARD))
     } else {
-        UPDATE_HAZARD_TILE_FLAGS(&=, ~0x8000000)
+        UPDATE_HAZARD_TILE_FLAGS(&=, ~IDX(CELL_FLAG_STATIC_HAZARD))
         m_object->SetSortKey(0);
     }
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
         SWITCH_HAZARD_ANIMATION("LEVEL_STATICHAZARDIDLE")
-        UPDATE_HAZARD_TILE_FLAGS(&=, ~0x8000000)
+        UPDATE_HAZARD_TILE_FLAGS(&=, ~IDX(CELL_FLAG_STATIC_HAZARD))
     }
     return 0;
 }

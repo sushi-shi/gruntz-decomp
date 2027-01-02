@@ -116,7 +116,7 @@ public:
 class CTimeBomb : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00012a20, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_TIMEBOMB;

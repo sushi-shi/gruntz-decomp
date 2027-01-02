@@ -8,6 +8,14 @@ GZ_ENUM_BEGIN(RockTileId)
     ROCKTILE_B_BROKEN = 0x5b
 GZ_ENUM_END(RockTileId)
 
+// What a crumbled bridge leaves: the middle tile of the water, and of the death
+// area in the tile sets of areas 1 to 4 and 5 to 8.
+GZ_ENUM_BEGIN(CrumbledTileId)
+    CRUMBLEDTILE_WATER = 0x9d,
+    CRUMBLEDTILE_DEATH_A = 0x75,
+    CRUMBLEDTILE_DEATH_B = 0x72
+GZ_ENUM_END(CrumbledTileId)
+
 GZ_ENUM_BEGIN(ArrowTileId)
     ARROWTILE_TWO_DIRECTIONAL_UP = 0xc9,
     ARROWTILE_TWO_DIRECTIONAL_DOWN = 0xca,

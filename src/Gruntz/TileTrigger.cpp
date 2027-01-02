@@ -362,7 +362,7 @@ i32 CCheckpointTrigger::Unset() {
 
     i32 occupant =
         g_pGruntzMgr->GetMapMgr()->OccupantAt(pickedSwitch->GetTileX(), pickedSwitch->GetTileY());
-    if (occupant == -1) {
+    if (occupant == GRUNT_IDENTITY_NONE) {
         return 0;
     }
     GruntIdentity identity;
@@ -377,7 +377,7 @@ i32 CCheckpointTrigger::Unset() {
     i32 y = grunt->GetSpriteObject()->m_screenY;
     i32 x = grunt->GetSpriteObject()->m_screenX;
     if (PtInRect(g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), x, y)) {
-        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(grunt, VOICE_CHECKPOINT_GOOD, -1, 0, -1, -1);
+        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(grunt, VOICE_CHECKPOINT_GOOD, -1, false, -1, -1);
     }
     return 0;
 }
@@ -389,7 +389,7 @@ i32 CCheckpointTrigger::Set() {
 }
 
 RVA(0x0010f9a0, 0x8f)
-i32 CCheckpointTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+b32 CCheckpointTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_LOAD:
             ar->Read(m_switchKeys, sizeof(m_switchKeys));

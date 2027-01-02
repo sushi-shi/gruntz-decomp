@@ -74,32 +74,33 @@ DATA(0x0024e0c0)
 u8 g_sfDeviceRatings[SF_MAX_DEVICES] = {0};
 
 RVA(0x000f8970, 0x3b4)
-i32 SF_Init() {
-    g_sfDll = LoadLibraryA("SFMAN32.DLL");
+b32 SF_Init() {
+    g_sfDll = LoadLibraryA(SF_MASTER_MANAGER_FILENAME);
     if (g_sfDll == NULL) {
-        return 0;
+        return false;
     }
 
     // API-forced: SFManager is an exported data table, not an exported function.
-    SFMANAGER* manager = reinterpret_cast<SFMANAGER*>(GetProcAddress(g_sfDll, "SFManager"));
+    SFMANAGER* manager =
+        reinterpret_cast<SFMANAGER*>(GetProcAddress(g_sfDll, SF_FUNCTION_TABLE_NAME));
     g_sfManagerFactory = manager;
     if (manager == NULL) {
         FreeLibrary(g_sfDll);
-        return 0;
+        return false;
     }
     // byte-evidenced: retail supplies its global pointer slot as the SDK DWORD output.
     // This preserves the Win32 storage alias, not portable C++ typed access.
     g_sfManagerResult =
         manager->SF_QueryInterface(ID_SFMANL100API, reinterpret_cast<PDWORD>(&g_sfDevice));
-    if (g_sfManagerResult != 0) {
+    if (g_sfManagerResult != SFERR_NOERR) {
         FreeLibrary(g_sfDll);
-        return 0;
+        return false;
     }
 
     g_sfDevice->SF_GetNumDevs(&g_sfDeviceCount);
     // Retail bug: the library stays loaded when there is no device. The other failures free it.
     if (g_sfDeviceCount == 0) {
-        return 0;
+        return false;
     }
 
     for (g_sfDeviceIndex = 0; g_sfDeviceIndex < g_sfDeviceCount; g_sfDeviceIndex++) {
@@ -107,8 +108,8 @@ i32 SF_Init() {
         g_sfCaps.m_SizeOf = sizeof(g_sfCaps);
         g_sfDevice->SF_GetDevCaps(g_sfDeviceIndex, &g_sfCaps);
         sprintf(g_sfTraceBuffer, "Querying %s ", g_sfCaps.m_DevName);
-        if (!(g_sfCaps.m_DevCaps & 0x40000000)) {
-            if (!(g_sfCaps.m_DevCaps & 0x80000000)) {
+        if (!(g_sfCaps.m_DevCaps & SFMANCAP_SOFTWARE_SYNTH_CAP)) {
+            if (!(g_sfCaps.m_DevCaps & SFMANCAP_DYNAMIC_MEM_CAP)) {
                 g_sfDevice->SF_Open(g_sfDeviceIndex);
                 g_sfDevice->SF_QueryStaticSampleMemorySize(
                     g_sfDeviceIndex,
@@ -147,7 +148,7 @@ i32 SF_Init() {
                 }
             }
             sprintf(g_sfTraceBuffer, "Best Device number is %d", g_sfDeviceId);
-            if (g_sfDevice->SF_Open(g_sfDeviceId) != 0) {
+            if (g_sfDevice->SF_Open(g_sfDeviceId) != SFERR_NOERR) {
                 g_sfDeviceRatings[g_sfDeviceId] = 0;
             } else {
                 g_sfOpenAttemptsRemaining = 0;
@@ -157,13 +158,13 @@ i32 SF_Init() {
 
     if (g_sfDeviceRatings[g_sfDeviceId] == 0) {
         FreeLibrary(g_sfDll);
-        return 0;
+        return false;
     }
 
     memset(&g_sfCaps, 0, sizeof(g_sfCaps));
     g_sfCaps.m_SizeOf = sizeof(g_sfCaps);
     g_sfDevice->SF_GetDevCaps(g_sfDeviceId, &g_sfCaps);
-    if (!(g_sfCaps.m_DevCaps & 0x80000000)) {
+    if (!(g_sfCaps.m_DevCaps & SFMANCAP_DYNAMIC_MEM_CAP)) {
         g_sfDevice->SF_QueryStaticSampleMemorySize(
             g_sfDeviceId,
             &g_sfTotalSampleBytes,
@@ -173,13 +174,15 @@ i32 SF_Init() {
         g_sfFreeSampleBytes = static_cast<DWORD>(-1);
     }
     g_sfDevice->SF_GetRouterID(g_sfDeviceId, &g_sfRouterId);
-    DWORD v = g_sfRouterId;
-    g_routerSysEx[7] = static_cast<unsigned char>((v & 0x7f));
-    g_routerSysEx[8] = static_cast<unsigned char>(((v >> 8) & 0x7f));
-    g_routerSysEx[9] = static_cast<unsigned char>(((v >> 0x10) & 0x7f));
-    g_routerSysEx[10] = static_cast<unsigned char>(((v >> 0x18) & 0x7f));
+    SFMAN_GET_ROUTING_INDEX(
+        g_sfRouterId,
+        g_routerSysEx[7],
+        g_routerSysEx[8],
+        g_routerSysEx[9],
+        g_routerSysEx[10]
+    );
     g_sfReady = true;
-    return 1;
+    return true;
 }
 
 RVA(0x000f8e20, 0x56)
@@ -196,14 +199,14 @@ void SF_Term() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000f8ea0, 0x6)
-i32 SF_Exist() {
+b32 SF_Exist() {
     return g_sfReady;
 }
 
 RVA(0x000f8ec0, 0x50)
-i32 SF_Clear() {
+b32 SF_Clear() {
     if (g_sfReady == false) {
-        return 0;
+        return false;
     }
     g_sfMidiLocation.m_PresetIndex = 0;
     for (i32 i = 1; i <= 0x7f; i++) {
@@ -212,13 +215,13 @@ i32 SF_Clear() {
         g_sfDevice->SF_ClearLoadedBank(g_sfDeviceId, &g_sfMidiLocation);
     }
     g_sfMidiLocation.m_BankIndex = 1;
-    return 1;
+    return true;
 }
 
 RVA(0x000f8f30, 0x160)
-i32 SF_Load(char drive) {
+b32 SF_Load(char drive) {
     if (g_sfReady == false) {
-        return 0;
+        return false;
     }
 
     GetCurrentDirectoryA(GRUNTZ_PATH_BUFFER_MAX_CHARS, g_sfDir);
@@ -237,7 +240,7 @@ i32 SF_Load(char drive) {
     g_sfBufferObject.m_Size = 0x80;
     g_sfBufferObject.m_Flag = 0;
     int hiVer = 0;
-    i32 res = 0x6b;
+    i32 res = SFERR_PATHNAME_INVALID;
     if (g_sfFreeSampleBytes >= 0x37115c) {
         hiVer = 1;
     }
@@ -245,11 +248,11 @@ i32 SF_Load(char drive) {
     if (SF_ExistFile(g_sfBufferObject.m_Buffer)) {
         res = g_sfDevice->SF_LoadBank(g_sfDeviceId, &g_sfMidiLocation, &g_sfBufferObject);
     }
-    if (res != 0) {
+    if (res != SFERR_NOERR) {
         g_sfBufferObject.m_Buffer = hiVer ? g_sfMusicPath4 : g_sfMusicPath;
         res = g_sfDevice->SF_LoadBank(g_sfDeviceId, &g_sfMidiLocation, &g_sfBufferObject);
     }
-    return res == 0;
+    return res == SFERR_NOERR;
 }
 
 RVA(0x000f90f0, 0x45)

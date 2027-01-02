@@ -61,7 +61,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
             {
                 CPoint targetTile = target->GetLocation();
                 ScreenTile(&targetTile);
-                if (defender->MoveToTile(targetTile.x, targetTile.y, 0, blockedMask, 0, 0)) {
+                if (defender->MoveToTile(targetTile.x, targetTile.y, 0, blockedMask, false, 0)) {
                     defender->SetAiState(AISTATE_ATTACK);
                     SetAssignedEnemy(defender, target);
                     defender->ResetDwell();
@@ -95,7 +95,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                             attackWaypoint->y,
                             0,
                             BATTLEZ_BLOCKED_TERRAIN,
-                            0,
+                            false,
                             0
                         );
                     }
@@ -125,8 +125,14 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                     {
                         CPoint targetTile = target->GetLocation();
                         ScreenTile(&targetTile);
-                        if (!defender
-                                 ->MoveToTile(targetTile.x, targetTile.y, 0, blockedMask, 0, 0)) {
+                        if (!defender->MoveToTile(
+                                targetTile.x,
+                                targetTile.y,
+                                0,
+                                blockedMask,
+                                false,
+                                0
+                            )) {
                             defender->SetArrivalCell(CPoint(-1, -1));
                             defender->SetAiState(AISTATE_SEEK);
                         }
@@ -155,7 +161,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                     attackWaypoint->y,
                     0,
                     BATTLEZ_BLOCKED_TERRAIN,
-                    0,
+                    false,
                     0
                 );
             }

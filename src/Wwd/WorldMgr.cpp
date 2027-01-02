@@ -1467,7 +1467,7 @@ b32 CWorldMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (m_mainPlane == NULL) {
         return false;
     }
-    return m_mainPlane->Archive(ar, mode, typeId, payload) != 0;
+    return m_mainPlane->Archive(ar, mode, typeId, payload) != false;
 }
 
 // @dead-code

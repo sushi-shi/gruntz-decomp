@@ -50,7 +50,7 @@ b32 CGrunt::UpdateObjectGuard() {
                 return true;
             }
             if (m_stamina >= STAMINA_FULL) {
-                CGrunt* attacked = TryAttackRememberedTarget(1);
+                CGrunt* attacked = TryAttackRememberedTarget(true);
                 if (attacked != NULL) {
                     return true;
                 }
@@ -89,19 +89,19 @@ b32 CGrunt::UpdateObjectGuard() {
                 if (tile.x < guarded.x && tile.y < guarded.y) {
                     CPoint next = m_tilePx;
                     next.x += 2 * TILE_SIZE_PX;
-                    SetFinalDestination(next, 0, GetBlockedMask(), 1, 0);
+                    SetFinalDestination(next, ARRIVAL_ACTION_NONE, GetBlockedMask(), true, 0);
                 } else if (tile.x < guarded.x && tile.y > guarded.y) {
                     CPoint next = m_tilePx;
                     next.y -= 2 * TILE_SIZE_PX;
-                    SetFinalDestination(next, 0, GetBlockedMask(), 1, 0);
+                    SetFinalDestination(next, ARRIVAL_ACTION_NONE, GetBlockedMask(), true, 0);
                 } else if (tile.x > guarded.x && tile.y < guarded.y) {
                     CPoint next = m_tilePx;
                     next.y += 2 * TILE_SIZE_PX;
-                    SetFinalDestination(next, 0, GetBlockedMask(), 1, 0);
+                    SetFinalDestination(next, ARRIVAL_ACTION_NONE, GetBlockedMask(), true, 0);
                 } else if (tile.x > guarded.x && tile.y > guarded.y) {
                     CPoint next = m_tilePx;
                     next.x -= 2 * TILE_SIZE_PX;
-                    SetFinalDestination(next, 0, GetBlockedMask(), 1, 0);
+                    SetFinalDestination(next, ARRIVAL_ACTION_NONE, GetBlockedMask(), true, 0);
                 } else {
                     m_aiState = AISTATE_RETURN;
                 }
@@ -118,7 +118,13 @@ b32 CGrunt::UpdateObjectGuard() {
                     || !IsEnemyInDefendRadius(m_arrivalCell.x, m_arrivalCell.y)) {
                     m_aiState = AISTATE_RETURN;
                 } else {
-                    SetFinalDestination(target->m_tilePx, 0, GetBlockedMask(), 1, 0);
+                    SetFinalDestination(
+                        target->m_tilePx,
+                        ARRIVAL_ACTION_NONE,
+                        GetBlockedMask(),
+                        true,
+                        0
+                    );
                     if (m_inCombat == false && m_stamina >= STAMINA_FULL
                         && IsPtInToolAA(
                             target->GetSpriteObject()->m_screenX,
@@ -142,7 +148,13 @@ b32 CGrunt::UpdateObjectGuard() {
         case AISTATE_RETURN: {
             i32 postX = m_defenderPx.x - TILE_SIZE_PX;
             i32 postY = m_defenderPx.y - TILE_SIZE_PX;
-            SetFinalDestination(CPoint(postX, postY), 0, GetBlockedMask(), 1, 0);
+            SetFinalDestination(
+                CPoint(postX, postY),
+                ARRIVAL_ACTION_NONE,
+                GetBlockedMask(),
+                true,
+                0
+            );
             if (m_object->m_screenX == postX && m_object->m_screenY == postY) {
                 m_aiState = AISTATE_SEEK;
                 break;

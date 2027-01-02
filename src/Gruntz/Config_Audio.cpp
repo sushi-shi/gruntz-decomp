@@ -257,19 +257,19 @@ void Audio_ReadDialog(HWND hDlg) {
         if (!g_disableSound) {
             g_pGruntzMgr->SetSound(IsDlgButtonChecked(hDlg, IDC_SOUND));
             i32 volume = GetScrollBarPos(hDlg, IDC_SOUND_VOLUME);
-            if (volume >= 0 && volume <= 100) {
+            if (volume >= 0 && volume <= VOLUME_PCT_MAX) {
                 g_pGruntzMgr->SetMasterSoundVolume(volume);
             }
             g_pGruntzMgr->SetVoiceEnabled(IsDlgButtonChecked(hDlg, IDC_VOICE));
             volume = GetScrollBarPos(hDlg, IDC_VOICE_VOLUME);
-            if (volume >= 0 && volume <= 100) {
+            if (volume >= 0 && volume <= VOLUME_PCT_MAX) {
                 g_pGruntzMgr->SetMasterVoiceVolume(volume);
             }
         }
         if (!g_disableAudio && !g_disableMusic && g_pGruntzMgr->GetMidiMgr()->IsEnabled()) {
             g_pGruntzMgr->SetMusic(IsDlgButtonChecked(hDlg, IDC_MUSIC));
             i32 volume = GetScrollBarPos(hDlg, IDC_MUSIC_VOLUME);
-            if (volume >= 0 && volume <= 100) {
+            if (volume >= 0 && volume <= VOLUME_PCT_MAX) {
                 g_pGruntzMgr->GetMidiMgr()->SetMasterVolume(volume);
             }
         }

@@ -22,7 +22,7 @@ struct WwdTileImageRecord {
 
 class CTileImageSet : public CObject {
 public:
-    virtual i32 Parse(WwdTileImageRecord* record);
+    virtual b32 Parse(WwdTileImageRecord* record);
     virtual void FreePixels();
     virtual i32 GetKind();
 

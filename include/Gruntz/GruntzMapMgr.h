@@ -78,12 +78,12 @@ inline i32 CGruntzMapMgr::OccupantAt(u32 x, u32 y) const {
     if (x < m_width && y < m_height) {
         return m_rows[y][x].m_occupantId;
     }
-    return -1;
+    return GRUNT_IDENTITY_NONE;
 }
 
 inline void CGruntzMapMgr::ReleaseCellOccupancy(i32 tileX, i32 tileY) {
     CellFlagsAtUnchecked(tileX, tileY) &= ~IDX(CELL_FLAG_OCCUPIED);
-    m_rows[tileY][tileX].m_occupantId = -1;
+    m_rows[tileY][tileX].m_occupantId = GRUNT_IDENTITY_NONE;
 }
 
 inline void

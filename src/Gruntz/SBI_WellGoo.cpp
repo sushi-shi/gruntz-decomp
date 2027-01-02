@@ -117,7 +117,7 @@ b32 CSBI_WellGoo::Draw() {
     }
     m_fillDestRect.top = static_cast<i32>(m_rect.bottom - fillHeight);
 
-    m_fillBlitter->Blit(&m_fillSourceRect, m_fillSurface, &m_fillSourceRect, 0, 0);
+    m_fillBlitter->Blit(&m_fillSourceRect, m_fillSurface, &m_fillSourceRect, false, false);
 
     m_fillSourceRect.right++;
     m_fillSourceRect.bottom++;

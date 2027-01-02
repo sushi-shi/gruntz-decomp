@@ -35,7 +35,7 @@ public:
         if (!m_silentMode) {
             CSound* cue = GetSound(key);
             if (cue)
-                return cue->Play(g_soundVolumePercent, 0, 0, 0);
+                return cue->Play(g_soundVolumePercent, 0, 0, false);
         }
         return false;
     }

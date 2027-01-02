@@ -192,7 +192,7 @@ b32 CGameWnd::DispatchCommand(WPARAM wParam, LPARAM lParam) {
     if (OnCommand(notifyCode, cmdId, lParam)) {
         return true;
     }
-    return m_owner->GetGameManager()->OnCommand(notifyCode, cmdId, lParam) != 0;
+    return m_owner->GetGameManager()->OnCommand(notifyCode, cmdId, lParam) != false;
 }
 
 RVA(0x0013d410, 0x5)

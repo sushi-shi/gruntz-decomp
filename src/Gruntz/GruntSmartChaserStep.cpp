@@ -95,7 +95,7 @@ b32 CGrunt::UpdateSmartChaser() {
                 return true;
             }
             if (m_stamina >= STAMINA_FULL) {
-                CGrunt* attacked = TryAttackRememberedTarget(1);
+                CGrunt* attacked = TryAttackRememberedTarget(true);
                 if (attacked != NULL) {
                     return true;
                 }
@@ -141,8 +141,8 @@ b32 CGrunt::UpdateSmartChaser() {
                         && IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                         CPoint targetTile = enemy->GetLocation();
                         ScreenTile(&targetTile);
-                        if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
-                            StopGrunt(1, 1);
+                        if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+                            StopGrunt(true, true);
                             CPoint targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                             m_arrivalCell = targetId;
                             m_aiState = AISTATE_CHASE;
@@ -159,11 +159,11 @@ b32 CGrunt::UpdateSmartChaser() {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
-                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
+                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
-                        StopGrunt(1, 1);
+                        StopGrunt(true, true);
                     }
                 } else {
                     ResetArrivalReroll();

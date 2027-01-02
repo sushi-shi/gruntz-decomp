@@ -1011,9 +1011,9 @@ b32 CMiniMap::OnRButtonUp(u16, i32 cursorX, i32 cursorY) {
         cell.y * TILE_SIZE_PX + TILE_HALF_PX,
         0,
         0,
-        0,
+        false,
         TARGET_SELECTION_AUTO,
-        1
+        true
     );
     return true;
 }

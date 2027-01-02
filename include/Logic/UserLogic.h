@@ -38,8 +38,8 @@ class CUserBase {
 public:
     virtual ~CUserBase() {}
     RVA(0x000087d0, 0x8)
-    virtual i32 Archive(CArchiver*, i32, u32, long) {
-        return 1;
+    virtual b32 Archive(CArchiver*, i32, u32, long) {
+        return true;
     }
     RVA(0x000087f0, 0x3)
     virtual unsigned long GetUserClassType() {
@@ -57,7 +57,7 @@ public:
     RVA(0x000138d0, 0x4b)
     CUserLogic() {}
     CUserLogic(CDynamic* obj);
-    virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
+    virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00008840, 0x4)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_NONE;
@@ -292,7 +292,7 @@ public:
     }
     ~CWapX();
 
-    i32 Archive(CArchiver* archive, i32 mode, u32 unusedTypeId, long object);
+    b32 Archive(CArchiver* archive, i32 mode, u32 unusedTypeId, long object);
 
     CDynamic* m_gameObject;
     CSprite* m_wwdObject;

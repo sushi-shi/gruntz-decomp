@@ -11,6 +11,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/MgrAutoScroll.h>
+#include <Gruntz/PlayHudLayoutPx.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/Timer.h>
@@ -75,11 +76,11 @@ void ScreenPos_Update(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag)
     i32 cx = screenSize.cx / 2;
     i32 cy = screenSize.cy / 2;
     if (bar->GetPos() != STATUSBAR_HIDDEN) {
-        cx -= 0xa0;
+        cx -= STATUSBAR_WIDTH_PX;
     }
     if (snapFlag) {
-        cx = 0x60;
-        cy = 0x60;
+        cx = VIEW_BOUNDS_MARGIN_PX;
+        cy = VIEW_BOUNDS_MARGIN_PX;
     }
 
     if (scrollX < cx - 1) {
@@ -123,10 +124,10 @@ void ScreenPos_Update(CGruntzMgr* pm, class CGruntzStatusBar* bar, b32 snapFlag)
     CWap* o = pm->World();
     SET_RECT_COMPONENTS(
         pm->m_viewBounds,
-        o->GetLevel()->m_mainPlane->GetPlaneViewRect()->left - 0x60,
-        o->GetLevel()->m_mainPlane->GetPlaneViewRect()->top - 0x60,
-        o->GetLevel()->m_mainPlane->GetPlaneViewRect()->right + 0x60,
-        o->GetLevel()->m_mainPlane->GetPlaneViewRect()->bottom + 0x60
+        o->GetLevel()->m_mainPlane->GetPlaneViewRect()->left - VIEW_BOUNDS_MARGIN_PX,
+        o->GetLevel()->m_mainPlane->GetPlaneViewRect()->top - VIEW_BOUNDS_MARGIN_PX,
+        o->GetLevel()->m_mainPlane->GetPlaneViewRect()->right + VIEW_BOUNDS_MARGIN_PX,
+        o->GetLevel()->m_mainPlane->GetPlaneViewRect()->bottom + VIEW_BOUNDS_MARGIN_PX
     );
 }
 
@@ -147,9 +148,9 @@ void ScreenPos_Shake(
 }
 
 RVA(0x000ec230, 0x11c)
-i32 ScreenPos_Archive(CArchiver* ar, i32 mode, u32, long) {
+b32 ScreenPos_Archive(CArchiver* ar, i32 mode, u32, long) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_SAVE:
@@ -179,5 +180,5 @@ i32 ScreenPos_Archive(CArchiver* ar, i32 mode, u32, long) {
             ar->Read(&g_lastScrollY, sizeof(g_lastScrollY));
             break;
     }
-    return 1;
+    return true;
 }

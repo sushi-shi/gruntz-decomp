@@ -183,18 +183,18 @@ b32 CGrunt::HandleCombatContact(
                 i32 targetPxY = (screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
                 i32 useResult;
                 if (arrivalAction == ARRIVAL_ACTION_USE_TOY) {
-                    if (IsPtInToyAA(targetPxX, targetPxY) != 0) {
+                    if (IsPtInToyAA(targetPxX, targetPxY) != false) {
                         FinishActiveAction();
                     }
                     useResult = m_gruntMgr->UseToy(m_playerIndex, m_unitIndex, screenX, screenY);
                 } else {
-                    if (IsPtInToolAA(targetPxX, targetPxY) != 0) {
+                    if (IsPtInToolAA(targetPxX, targetPxY) != false) {
                         FinishActiveAction();
                     }
                     useResult = m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, screenX, screenY);
                 }
-                if (useResult == 0 || useResult == 1) {
-                    if (useResult == 1) {
+                if (useResult == UNIT_ACTION_REFUSED || useResult == UNIT_ACTION_DONE) {
+                    if (useResult == UNIT_ACTION_DONE) {
                         StopGrunt(true, true);
                     }
                 }
@@ -236,7 +236,7 @@ b32 CGrunt::OnStruck(
                    m_unitIndex,
                    srcPlayerIndex,
                    IDX(enemy->GetColorIndex())
-               ) != 0) {
+               ) != false) {
             i32 health = enemy->GetHealth() + 25;
             enemy->SetHealth(min(health, HEALTH_FULL));
 
@@ -263,7 +263,12 @@ b32 CGrunt::OnStruck(
                 i32 enemyHealth = max(0, enemy->GetHealth() - damage * 3);
                 enemy->SetHealth(enemyHealth);
                 if (enemyHealth <= 0) {
-                    m_gruntMgr->RemoveGrunt(srcPlayerIndex, srcUnitIndex, DEATH_NORMAL, -1);
+                    m_gruntMgr->RemoveGrunt(
+                        srcPlayerIndex,
+                        srcUnitIndex,
+                        DEATH_NORMAL,
+                        IDX(PLAYER_SLOT_NONE)
+                    );
                 }
             }
         }

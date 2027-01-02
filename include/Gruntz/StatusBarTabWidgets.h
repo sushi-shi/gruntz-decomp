@@ -11,6 +11,7 @@
 #include <Gruntz/SBI_MenuItem.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/SmallIconFrame.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/Timer.h>
 #include <Ints.h>
@@ -45,7 +46,7 @@ public:
         Term();
     }
 
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual i32 Draw() OVERRIDE;
 
     virtual i32 Init(
@@ -79,9 +80,9 @@ public:
         m_toolBackgroundImage = NULL;
         m_toyBackgroundImage = NULL;
         m_groupBackgroundImage = NULL;
-        m_toyIconIndex = -1;
-        m_toolIconIndex = -1;
-        m_healthIconIndex = -1;
+        m_toyIconIndex = SMALLICON_NONE;
+        m_toolIconIndex = SMALLICON_NONE;
+        m_healthIconIndex = SMALLICON_NONE;
         m_groupMarker = 0;
         m_selectionFrames = NULL;
         m_selectionFrameIndex = -1;
@@ -93,7 +94,7 @@ public:
         Term();
     }
 
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual void Term() OVERRIDE;
     virtual i32 Update(unsigned long deltaMs) OVERRIDE;
     virtual i32 Draw() OVERRIDE;
@@ -155,7 +156,7 @@ public:
         Term();
     }
 
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual i32 Init(
         CGruntzStatusBar* owner,
         CWap* host,
@@ -203,7 +204,7 @@ public:
         Term();
     }
 
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
     virtual void Term() OVERRIDE;
     virtual i32 Update(unsigned long deltaMs) OVERRIDE;
     virtual i32 Draw() OVERRIDE;

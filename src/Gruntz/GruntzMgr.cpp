@@ -66,6 +66,7 @@
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/PathBuffer.h>
 #include <Gruntz/PickupType.h>
+#include <Gruntz/PlayHudLayoutPx.h>
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Resolution.h>
@@ -346,7 +347,7 @@ CGruntzMgr::CGruntzMgr() {
     m_mapMgr = NULL;
     m_gruntPalettes = NULL;
     m_lightMgr = NULL;
-    m_isLobbyLaunch = 0;
+    m_isLobbyLaunch = false;
     m_lobbyProbed = false;
     m_delayedQuitPending = false;
     m_unusedZero3 = 0;
@@ -3106,10 +3107,10 @@ void CGruntzMgr::RecomputeViewScale() {
     }
     SET_RECT_COMPONENTS(
         m_viewBounds,
-        World()->GetLevel()->m_mainPlane->GetPlaneViewRect()->left - 96,
-        World()->GetLevel()->m_mainPlane->GetPlaneViewRect()->top - 96,
-        World()->GetLevel()->m_mainPlane->GetPlaneViewRect()->right + 96,
-        World()->GetLevel()->m_mainPlane->GetPlaneViewRect()->bottom + 96
+        World()->GetLevel()->m_mainPlane->GetPlaneViewRect()->left - VIEW_BOUNDS_MARGIN_PX,
+        World()->GetLevel()->m_mainPlane->GetPlaneViewRect()->top - VIEW_BOUNDS_MARGIN_PX,
+        World()->GetLevel()->m_mainPlane->GetPlaneViewRect()->right + VIEW_BOUNDS_MARGIN_PX,
+        World()->GetLevel()->m_mainPlane->GetPlaneViewRect()->bottom + VIEW_BOUNDS_MARGIN_PX
     );
 }
 
@@ -3144,7 +3145,7 @@ b32 CGruntzMgr::IsInPlayState() {
     if (m_curState == NULL) {
         return false;
     }
-    return IsPlayState() != 0;
+    return IsPlayState() != false;
 }
 
 RVA(0x0008fa70, 0x2c)
@@ -4800,8 +4801,8 @@ unsigned long CGruntzMgr::GetLevelCRC(
         if (dir == NULL) {
             return 0;
         }
-        if (levelId > 36) {
-            sprintf(name, "TRAINING%i", levelId % 36);
+        if (levelId > IDX(QUESTLEVEL_AREA_LAST)) {
+            sprintf(name, "TRAINING%i", levelId % IDX(QUESTLEVEL_AREA_LAST));
         } else {
             sprintf(name, "LEVEL%i", levelId);
         }

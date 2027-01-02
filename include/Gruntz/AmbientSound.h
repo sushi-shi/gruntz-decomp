@@ -56,9 +56,9 @@ public:
         if (scale > 5) {
             scale -= 15;
         }
-        i32 volume = (scale * m_volumeLevel) / 100;
+        i32 volume = (scale * m_volumeLevel) / VOLUME_PCT_MAX;
         if (m_volumeScale > 0) {
-            volume = (volume * m_volumeScale) / 100;
+            volume = (volume * m_volumeScale) / VOLUME_PCT_MAX;
         }
         volume = DCLAMP(volume, 0, VOLUME_PCT_MAX);
         if (rampMs == 0) {

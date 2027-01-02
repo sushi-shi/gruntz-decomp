@@ -54,7 +54,7 @@ public:
     CGruntPaletteTable();
     ~CGruntPaletteTable();
 
-    i32 Init(CShadeTableCache* cache, CWap* world);
+    b32 Init(CShadeTableCache* cache, CWap* world);
 
     void Reset();
 
@@ -77,11 +77,11 @@ public:
 
     CGruntPalette* Add(char* szName, ColorTint kind);
 
-    i32 LoadGruntzPalette(CRezMgr* src, const char* name);
+    b32 LoadGruntzPalette(CRezMgr* src, const char* name);
 
-    i32 LoadToolToyPalettes(CRezMgr* src);
+    b32 LoadToolToyPalettes(CRezMgr* src);
 
-    i32 BuildToolToyColorTable(CRezMgr* src);
+    b32 BuildToolToyColorTable(CRezMgr* src);
 
     CShadeTableCache* m_shadeCache;
     CWap* m_world;

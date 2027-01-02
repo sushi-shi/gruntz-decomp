@@ -2,6 +2,7 @@
 #define GRUNTZ_GRUNTZ_QUESTLEVEL_H
 
 #include <Enums.h>
+#include <Gruntz/LevelArea.h>
 
 GZ_ENUM_BEGIN(QuestLevel)
     QUESTLEVEL_NONE = 0,
@@ -55,7 +56,14 @@ GZ_ENUM_BEGIN(QuestLevel)
 GZ_ENUM_END(QuestLevel)
 
 GZ_ENUM_CONST_BEGIN(QuestLevelConstants)
-    QUESTLEVEL_PER_AREA = 4
+    QUESTLEVEL_PER_AREA = 4,
+    QUESTLEVEL_SECRET_OFFSET = 100
 GZ_ENUM_CONST_END(QuestLevelConstants)
+
+inline LevelArea LevelAreaForLevel(i32 levelIndex) {
+    return static_cast<LevelArea>(
+        (levelIndex - 1) % IDX(QUESTLEVEL_AREA_LAST) / QUESTLEVEL_PER_AREA + 1
+    );
+}
 
 #endif // GRUNTZ_GRUNTZ_QUESTLEVEL_H

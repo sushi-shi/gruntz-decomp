@@ -25,7 +25,7 @@ class CToyPeek : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
     static void BuildStateMap();
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
 
     RVA(0x00011bf0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
@@ -80,7 +80,7 @@ class CInGameText : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
     static void BuildStateMap();
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00011d70, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_INGAMETEXT;

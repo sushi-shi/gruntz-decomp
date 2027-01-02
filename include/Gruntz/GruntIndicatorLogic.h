@@ -26,7 +26,7 @@ i32 GruntPowerupSprite(CDynamic*);
 class CGruntSelectedSprite : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00011e30, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTSELECTEDSPRITE;
@@ -50,7 +50,7 @@ public:
 class CGruntHealthSprite : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00011ef0, 0x4b)
     CGruntHealthSprite() {}
     RVA(0x00011f60, 0x6)
@@ -131,7 +131,7 @@ protected:
 class CGruntToySprite : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00012260, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTTOYSPRITE;
@@ -154,7 +154,7 @@ public:
 class CGruntPowerupSprite : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x00012320, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNTPOWERUPSPRITE;

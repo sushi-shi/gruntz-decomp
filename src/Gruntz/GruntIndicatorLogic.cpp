@@ -117,7 +117,7 @@ i32 CGruntSelectedSprite::Idle() {
 }
 
 RVA(0x0007ea70, 0x6f)
-i32 CGruntSelectedSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+b32 CGruntSelectedSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_gruntIdentity, sizeof(m_gruntIdentity));
@@ -191,7 +191,7 @@ i32 CGruntHealthSprite::Idle() {
 }
 
 RVA(0x0007f270, 0xa3)
-i32 CGruntHealthSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+b32 CGruntHealthSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_gruntIdentity, sizeof(m_gruntIdentity));
@@ -259,7 +259,7 @@ i32 CGruntToySprite::Idle() {
 }
 
 RVA(0x0007fa20, 0x89)
-i32 CGruntToySprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+b32 CGruntToySprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     switch (mode) {
         case SERIAL_SAVE:
             ar->Write(&m_gruntIdentity, sizeof(m_gruntIdentity));
@@ -366,7 +366,7 @@ i32 CGruntPowerupSprite::Idle() {
 }
 
 RVA(0x00080490, 0xbe)
-i32 CGruntPowerupSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+b32 CGruntPowerupSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     switch (mode) {
         case SERIAL_SAVE:
@@ -381,5 +381,5 @@ i32 CGruntPowerupSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long objec
             break;
         }
     }
-    return 1;
+    return true;
 }

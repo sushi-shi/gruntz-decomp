@@ -13,19 +13,19 @@
 #include <windowsx.h>
 
 RVA(0x000382c0, 0x52)
-i32 CControlMgr::Init(CDirectInputMgr* manager, i32 selection) {
+b32 CControlMgr::Init(CDirectInputMgr* manager, i32 selection) {
     if (manager == NULL) {
-        return 0;
+        return false;
     }
     ClearButtonState();
     m_suppressed = false;
     if (!SelectDevices(manager, static_cast<InputDeviceSel>(selection))) {
-        return 0;
+        return false;
     }
     SetDefaultKeys();
     Reset();
     Update();
-    return 1;
+    return true;
 }
 
 RVA(0x00038340, 0x46)
@@ -40,9 +40,9 @@ void CControlMgr::SetDefaultKeys() {
 }
 
 RVA(0x000383b0, 0x1c0)
-i32 CControlMgr::SelectDevices(CDirectInputMgr* manager, InputDeviceSel selection) {
+b32 CControlMgr::SelectDevices(CDirectInputMgr* manager, InputDeviceSel selection) {
     if (manager == NULL) {
-        return 0;
+        return false;
     }
     m_keyboard = NULL;
     m_joystick = NULL;
@@ -110,11 +110,11 @@ i32 CControlMgr::SelectDevices(CDirectInputMgr* manager, InputDeviceSel selectio
             break;
     }
     m_deviceSelection = selection;
-    return 1;
+    return true;
 }
 
 RVA(0x000385e0, 0x9f)
-i32 CControlMgr::Update() {
+b32 CControlMgr::Update() {
     if (m_primaryDevice != NULL) {
         m_heldButtons = m_primaryDevice->GetHeldButtons();
         m_pressedButtons = m_primaryDevice->GetPressedButtons();
@@ -138,11 +138,11 @@ i32 CControlMgr::Update() {
         m_pressedButtons = 0;
     }
     m_heldButtonsSnapshot = m_heldButtons;
-    return 1;
+    return true;
 }
 
 RVA(0x000386b0, 0x5d)
-i32 CControlMgr::Reset() {
+b32 CControlMgr::Reset() {
     CGameDevice* d = m_primaryDevice;
     if (d) {
         d->ResetState();
@@ -159,7 +159,7 @@ i32 CControlMgr::Reset() {
         }
     }
     ClearButtonState();
-    return 1;
+    return true;
 }
 
 // @dead-code
@@ -186,7 +186,7 @@ u8 CControlMgr::GetDirectionBits() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00038770, 0x40)
-i32 CControlMgr::SetDirectionBits(i32 flags) {
+b32 CControlMgr::SetDirectionBits(i32 flags) {
     m_heldButtons = 0;
     m_pressedButtons = 0;
     if (flags & IDX(INPUT_DIRECTION_LEFT)) {
@@ -201,7 +201,7 @@ i32 CControlMgr::SetDirectionBits(i32 flags) {
     if (flags & IDX(INPUT_DIRECTION_DOWN)) {
         m_heldButtons |= IDX(INPUT_DOWN);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000387c0, 0xd4)

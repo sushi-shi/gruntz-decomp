@@ -60,6 +60,11 @@ GZ_ENUM_CONST_BEGIN(GruntDirectionGrid)
     GRUNT_DIRECTION_GRID_WIDTH = 3
 GZ_ENUM_CONST_END(GruntDirectionGrid)
 
+GZ_ENUM_CONST_BEGIN(GruntHitExtents)
+    GRUNT_PICK_HALF_PX = 15,
+    GRUNT_BODY_HALF_PX = 7
+GZ_ENUM_CONST_END(GruntHitExtents)
+
 GZ_ENUM_CONST_BEGIN(GruntArrivalAction)
     ARRIVAL_ACTION_NONE = 0,
     ARRIVAL_ACTION_USE_TOOL = 2,
@@ -67,18 +72,23 @@ GZ_ENUM_CONST_BEGIN(GruntArrivalAction)
 GZ_ENUM_CONST_END(GruntArrivalAction)
 
 GZ_ENUM_CONST_BEGIN(ArrivalFlagsPreset)
+    BLOCKED_MASK_OWN = -1,
     BLOCKED_MASK_PLAYER =
         IDX(CELL_FLAG_SOLID | CELL_FLAG_WATER | CELL_FLAG_WATER_EDGE | CELL_FLAG_PYRAMID_UP),
     BLOCKED_MASK_PLAYER_QUESTZ = BLOCKED_MASK_PLAYER | IDX(CELL_FLAG_EXIT_AREA),
     BLOCKED_MASK_BATTLEZ = BLOCKED_MASK_PLAYER | IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW),
-    BLOCKED_MASK_ENEMY = BLOCKED_MASK_BATTLEZ | IDX(CELL_FLAG_SPIKEZ) | 0x18000000,
-    BLOCKED_MASK_GUARD = IDX(CELL_FLAG_DEATH | CELL_FLAG_SPIKEZ | CELL_FLAG_OBJECT) | 0x18000000
+    BLOCKED_MASK_ENEMY = BLOCKED_MASK_BATTLEZ
+                         | IDX(CELL_FLAG_SPIKEZ | CELL_FLAG_STATIC_HAZARD | CELL_FLAG_ROLLINGBALL),
+    BLOCKED_MASK_GUARD =
+        IDX(CELL_FLAG_DEATH | CELL_FLAG_SPIKEZ | CELL_FLAG_OBJECT | CELL_FLAG_STATIC_HAZARD
+            | CELL_FLAG_ROLLINGBALL)
 GZ_ENUM_CONST_END(ArrivalFlagsPreset)
 
 // Cells a grunt can be pushed or carried into although it would not walk there.
 GZ_ENUM_CONST_BEGIN(PassableFlagsPreset)
     PASSABLE_FLAGS_INVOLUNTARY =
-        IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW | CELL_FLAG_SPIKEZ) | 0x18000000
+        IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW | CELL_FLAG_SPIKEZ | CELL_FLAG_STATIC_HAZARD
+            | CELL_FLAG_ROLLINGBALL)
 GZ_ENUM_CONST_END(PassableFlagsPreset)
 
 GZ_ENUM_BEGIN(GruntAttackPose)
@@ -364,7 +374,7 @@ public:
     virtual ~CGrunt() OVERRIDE {
         Term();
     }
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x0000f2a0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_GRUNT;
@@ -507,7 +517,7 @@ public:
     }
     void RepathToward(CGrunt* target) {
         if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-            SetFinalDestination(target->m_tilePx, 0, m_blockedMask, 1, 0);
+            SetFinalDestination(target->m_tilePx, ARRIVAL_ACTION_NONE, m_blockedMask, true, 0);
             ResetDwell();
         }
     }
@@ -1060,7 +1070,7 @@ public:
     void ApplyPendingPickup() {
         PickupType mode = m_pendingPickupType;
         if (mode >= PICKUP_POWERUPZ_FIRST) {
-            GiveItem(mode, 1, 0, 1);
+            GiveItem(mode, true, 0, true);
             m_pendingPickupType = PICKUP_INVALID;
             m_helpMessageId = 0;
             return;
@@ -1073,7 +1083,7 @@ public:
             AcquireToy(IDX(mode));
             return;
         }
-        GiveItem(mode, 1, 0, 1);
+        GiveItem(mode, true, 0, true);
         m_pendingPickupType = PICKUP_INVALID;
     }
     b32 ApplyPendingBrick() {
@@ -1098,14 +1108,14 @@ public:
         CPoint saved = TilePx();
         center.x = (center.x & ~TILE_MASK_PX) + TILE_HALF_PX;
         center.y = (center.y & ~TILE_MASK_PX) + TILE_HALF_PX;
-        i32 redo = 1;
+        b32 redo = true;
         if (center.x != saved.x || center.y != saved.y) {
-            if (SnapBack(1)) {
+            if (SnapBack(true)) {
                 m_toobWaterMode = (m_toobWaterMode == false);
-                redo = 0;
+                redo = false;
             }
         }
-        SnapForward(1);
+        SnapForward(true);
         if (redo) {
             SET_ANIMATION_ACT("D");
             SetToobWaterMode(m_toobWaterMode);

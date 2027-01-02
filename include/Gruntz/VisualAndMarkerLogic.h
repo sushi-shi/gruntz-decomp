@@ -20,7 +20,7 @@ public:
         return LOGIC_ANICYCLE;
     }
     RVA(0x0000f470, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 
@@ -102,7 +102,7 @@ public:
         return LOGIC_SIMPLEANIMATION;
     }
     RVA(0x0000f930, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CSimpleAnimation() {}
@@ -173,7 +173,7 @@ public:
         return LOGIC_FRONTCANDYANI;
     }
     RVA(0x0000fdf0, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CFrontCandyAni() {}
@@ -198,7 +198,7 @@ public:
         return LOGIC_EYECANDYANI;
     }
     RVA(0x0000ff20, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 
@@ -228,7 +228,7 @@ public:
         return LOGIC_BEHINDCANDYANI;
     }
     RVA(0x00010050, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 };
@@ -299,7 +299,7 @@ public:
         return LOGIC_SINGLEANIMATION;
     }
     RVA(0x000104a0, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CSingleAnimation() {}

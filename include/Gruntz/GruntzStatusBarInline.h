@@ -9,6 +9,7 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SBI_ImageSet.h>
+#include <Gruntz/ToolCursorId.h>
 #include <Wap/ImageSet.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundMgr.h>
@@ -31,7 +32,8 @@ static __inline i32 GetResourceCategory(i32 pickup) {
 }
 
 inline b32 CGruntzStatusBar::BeginGruntPlacement(i32 slot) {
-    if (!(static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->SelectCursor(0x66)) {
+    if (!(static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
+             ->SelectCursor(IDX(CURSOR_FLAILINGGRUNT))) {
         return false;
     }
     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");

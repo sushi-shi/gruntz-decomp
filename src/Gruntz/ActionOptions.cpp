@@ -38,37 +38,37 @@ CActionOptions::CActionOptions() {
 }
 
 RVA(0x000090e0, 0x100)
-i32 CActionOptions::Init() {
+b32 CActionOptions::Init() {
     m_active = false;
     m_menuBarImage = g_pGruntzMgr->World()->FindFrame("GAME_ACTIONOPTIONZMENUBAR", 1);
     if (!m_menuBarImage) {
-        return 0;
+        return false;
     }
 
     CImageSet* spr = g_pGruntzMgr->World()->FindImageSet("GAME_INGAMEICONZ_NORMCHIPZ");
     m_normChipz = spr;
     if (!spr) {
-        return 0;
+        return false;
     }
 
     spr = g_pGruntzMgr->World()->FindImageSet("GAME_INGAMEICONZ_HIGHCHIPZ");
     m_highChipz = spr;
     if (!spr) {
-        return 0;
+        return false;
     }
 
     spr = g_pGruntzMgr->World()->FindImageSet("GAME_INGAMEICONZ_GREYCHIPZ");
     m_greyChipz = spr;
     if (!spr) {
-        return 0;
+        return false;
     }
 
     m_loaded = true;
-    return 1;
+    return true;
 }
 
 RVA(0x00009220, 0x8f)
-i32 CActionOptions::Init(
+b32 CActionOptions::Init(
     ActionOptionButtonState primaryState,
     ActionOptionButtonState secondaryState,
     i32 x,
@@ -77,7 +77,7 @@ i32 CActionOptions::Init(
     i32 unitIndex
 ) {
     if (m_active) {
-        return 0;
+        return false;
     }
     if (x - 0x25 < 0) {
         x = 0x25;
@@ -100,11 +100,11 @@ i32 CActionOptions::Init(
     m_screenY = yy;
     m_buttonState[0] = primaryState;
     m_buttonState[1] = secondaryState;
-    if (Refresh() == 0) {
-        return 0;
+    if (Refresh() == false) {
+        return false;
     }
     m_active = true;
-    return 1;
+    return true;
 }
 
 RVA(0x000092e0, 0x8)
@@ -113,11 +113,11 @@ void CActionOptions::Term() {
 }
 
 RVA(0x00009300, 0x14)
-i32 CActionOptions::Update(unsigned long unusedDeltaMs) {
+b32 CActionOptions::Update(unsigned long unusedDeltaMs) {
     if (m_active) {
         Refresh();
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00009330, 0x140)
@@ -172,9 +172,9 @@ i32 CActionOptions::Refresh() {
 }
 
 RVA(0x000094c0, 0x131)
-i32 CActionOptions::Draw() {
+b32 CActionOptions::Draw() {
     if (!m_active) {
-        return 1;
+        return true;
     }
     CWorldMgr* level = g_pGruntzMgr->World()->GetLevel();
     LONG sx = m_screenX;
@@ -194,7 +194,7 @@ i32 CActionOptions::Draw() {
         r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
         m_buttonFrame[1]->RenderFrameClipped(ctx, sx + 0x10, sy + 2, &r, 0);
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00009650, 0xcf)
@@ -273,17 +273,17 @@ void CActionOptions::TurnOff() {
 }
 
 RVA(0x00009810, 0x2df)
-i32 CActionOptions::Save(CArchiver* ar) {
+b32 CActionOptions::Save(CArchiver* ar) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     CGruntzMgr* reg = g_pGruntzMgr;
     if (reg == NULL) {
-        return 0;
+        return false;
     }
     CWap* mgr = reg->World();
     if (mgr == NULL) {
-        return 0;
+        return false;
     }
 
     ar->Write(this, 8);
@@ -305,21 +305,21 @@ i32 CActionOptions::Save(CArchiver* ar) {
     SERIAL_WRITE_FRAME_REF(ar, mgr, m_buttonFrame[0]);
 
     SERIAL_WRITE_FRAME_REF(ar, mgr, m_buttonFrame[1]);
-    return 1;
+    return true;
 }
 
 RVA(0x00009bb0, 0x367)
-i32 CActionOptions::Load(CArchiver* s) {
+b32 CActionOptions::Load(CArchiver* s) {
     if (s == NULL) {
-        return 0;
+        return false;
     }
     CGruntzMgr* gr = g_pGruntzMgr;
     if (gr == NULL) {
-        return 0;
+        return false;
     }
     CWap* mgr = gr->World();
     if (mgr == NULL) {
-        return 0;
+        return false;
     }
 
     char buf[SERIAL_NAME_LEN];
@@ -345,5 +345,5 @@ i32 CActionOptions::Load(CArchiver* s) {
 
     SERIAL_READ_FRAME(s, mgr, buf, idx, m_buttonFrame[1]);
 
-    return 1;
+    return true;
 }

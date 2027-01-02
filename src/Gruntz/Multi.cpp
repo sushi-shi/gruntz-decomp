@@ -443,7 +443,7 @@ b32 CMulti::RestartLevel(i32 level) {
     m_gameStarted = false;
     m_allPlayersReady = false;
     if (!m_mgr->SetGameLevel(level, false, 0)) {
-        m_mgr->ReportError(IDX(IDS_SET_GAME_STATE), 0x446);
+        m_mgr->ReportError(IDX(IDS_SET_GAME_STATE), 1094);
         return false;
     }
     m_waitingForPlayers = true;
@@ -658,7 +658,7 @@ void CMulti::DrawGameFrame() {
 
 RVA(0x000b72c0, 0x30b)
 b32 CMulti::SetupLobbyConnection() {
-    m_mgr->SetLobbyLaunch(0);
+    m_mgr->SetLobbyLaunch(false);
     m_lobbyLaunch = true;
     if (!m_netMgr) {
         return false;
@@ -2777,7 +2777,7 @@ b32 CMulti::CreateHostPlayer(
         return false;
     }
     m_localPlayerId = m_localPlayer->GetPlayerId();
-    return RegisterLocalPlayer(name, color, -1, m_localPlayerId) != 0;
+    return RegisterLocalPlayer(name, color, -1, m_localPlayerId) != false;
 }
 
 RVA(0x000bca50, 0x155)

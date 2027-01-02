@@ -17,7 +17,7 @@
 class CLightFx : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x000123e0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_LIGHTFX;

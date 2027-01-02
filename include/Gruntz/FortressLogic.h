@@ -23,7 +23,7 @@ public:
         return LOGIC_GRUNTSTARTINGPOINT;
     }
     RVA(0x000105d0, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
         SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
     }
 
@@ -157,7 +157,7 @@ public:
         return LOGIC_SECRETTELEPORTERTRIGGER;
     }
     RVA(0x00010a10, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     CSecretTeleporterTrigger() {}
@@ -180,7 +180,7 @@ public:
         return LOGIC_SECRETLEVELTRIGGER;
     }
     RVA(0x00010bb0, 0x47)
-    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
         OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
 
     RVA(0x00010b20, 0x4b)

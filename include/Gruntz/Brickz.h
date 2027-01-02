@@ -139,7 +139,13 @@ inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
 
     i32 oldFlags = cell->m_flags;
     i32 edgeBit = oldFlags & IDX(CELL_FLAG_OCCUPIED);
-    i32 keep = oldFlags & 0x1bf40000;
+    i32 keep =
+        oldFlags
+        & IDX(
+            CELL_FLAG_OBJECT | CELL_FLAG_GUARDPOINT_PLAYER0 | CELL_FLAG_GUARDPOINT_PLAYER1
+            | CELL_FLAG_GUARDPOINT_PLAYER2 | CELL_FLAG_GUARDPOINT_PLAYER3 | CELL_FLAG_TIME_BOMB
+            | CELL_FLAG_TOOBSPIKEZ | CELL_FLAG_STATIC_HAZARD | CELL_FLAG_ROLLINGBALL
+        );
 
     // Separate case bodies preserve the full tile dispatch table in VC5.
     switch (typeCode) {
@@ -500,14 +506,14 @@ inline void CMapMgr::SetClipRect(const RECT* src) {
     m_gridH = dst->bottom - dst->top;
 }
 
-inline i32 CMapMgr::InSearchBounds(i32 x, i32 y) const {
+inline b32 CMapMgr::InSearchBounds(i32 x, i32 y) const {
     if (static_cast<u32>(x - m_bounds.left) >= static_cast<u32>(m_gridW)) {
-        return 0;
+        return false;
     }
     if (static_cast<u32>(y - m_bounds.top) >= static_cast<u32>(m_gridH)) {
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }
 
 #endif // GRUNTZ_BRICKZ_H

@@ -987,7 +987,7 @@ b32 CDynamicMgr::SerializeObjects(CArchiver* ar, u32 flags) {
             i32 objectId = object->GetObjectId();
             ar->Write(&objectId, sizeof(objectId));
             if (object->Archive(ar, SERIAL_SAVE, flags, reinterpret_cast<long>(object))
-                == 0) { // proven: a long payload
+                == false) { // proven: a long payload
                 return false;
             }
         }
@@ -1017,7 +1017,7 @@ b32 CDynamicMgr::DeserializeObjects(CArchiver* ar, u32 count, u32 flags) {
             TRACE("%s\n", static_cast<LPCTSTR>(CString(obj->m_name)));
         }
         if (obj->Archive(ar, SERIAL_LOAD, flags, reinterpret_cast<long>(obj))
-            == 0) { // proven: a long payload
+            == false) { // proven: a long payload
             return false;
         }
     }

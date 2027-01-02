@@ -4,6 +4,7 @@
 #include <Enums.h>
 
 GZ_ENUM_BEGIN(PlayerSlot)
+    PLAYER_SLOT_NONE = -1,
     PLAYER_SLOT_0 = 0,
     PLAYER_SLOT_1 = 1,
     PLAYER_SLOT_2 = 2,

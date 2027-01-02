@@ -18,7 +18,7 @@ zBitSet& zBitSet::operator=(const zBitSet& that) {
             if (that.max > UPB) {
                 _body = static_cast<u32*>(malloc((that.max >> 5) * sizeof(*_body)));
                 if (!_body) {
-                    handle(_nomem, 0xc);
+                    handle(_nomem, ENOMEM);
                     max = UPB;
                     return *this;
                 }

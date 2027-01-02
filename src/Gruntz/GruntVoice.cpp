@@ -91,13 +91,13 @@ CVoiceTrigger::CVoiceTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     CENTER_OBJECT_ON_TILE(m_object);
     m_object->m_hitRect.left =
-        ScreenPos(m_object).x - (m_object->m_moveRect.left << TILE_SHIFT_PX) - 7;
+        ScreenPos(m_object).x - (m_object->m_moveRect.left << TILE_SHIFT_PX) - GRUNT_BODY_HALF_PX;
     m_object->m_hitRect.right =
-        ScreenPos(m_object).x + (m_object->m_moveRect.right << TILE_SHIFT_PX) + 7;
+        ScreenPos(m_object).x + (m_object->m_moveRect.right << TILE_SHIFT_PX) + GRUNT_BODY_HALF_PX;
     m_object->m_hitRect.top =
-        ScreenPos(m_object).y - (m_object->m_moveRect.top << TILE_SHIFT_PX) - 7;
+        ScreenPos(m_object).y - (m_object->m_moveRect.top << TILE_SHIFT_PX) - GRUNT_BODY_HALF_PX;
     m_object->m_hitRect.bottom =
-        ScreenPos(m_object).y + (m_object->m_moveRect.bottom << TILE_SHIFT_PX) + 7;
+        ScreenPos(m_object).y + (m_object->m_moveRect.bottom << TILE_SHIFT_PX) + GRUNT_BODY_HALF_PX;
 }
 
 RVA_DYNINIT(0x00119da0, 0xa, CGruntVoice::m_stateMap)
@@ -156,7 +156,7 @@ i32 CVoiceTrigger::Idle() {
         i32 hx = hs->m_screenX;
         if (::PtInRect(g_pGruntzMgr->GetViewBounds(), hx, hy)) {
             if (g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(hit, m_object->GetSmarts(), m_object->GetHealth(), 0, -1, -1)) {
+                    ->PlayVoice(hit, m_object->GetSmarts(), m_object->GetHealth(), false, -1, -1)) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }
         }
@@ -166,14 +166,14 @@ i32 CVoiceTrigger::Idle() {
 
 RVA(0x0011a7e0, 0x6e)
 
-i32 CGruntVoice::BeginPlayback(
+b32 CGruntVoice::BeginPlayback(
     i32 sourceObjectId,
     StreamVoice* stream,
     i32 priority,
     i32 positionMode
 ) {
     if (stream == NULL) {
-        return 0;
+        return false;
     }
     m_sourceObjectId = sourceObjectId;
     m_positionMode = positionMode;
@@ -182,7 +182,7 @@ i32 CGruntVoice::BeginPlayback(
     m_priority = priority;
     m_previousAnimationActId = m_logicRecord->GetState();
     m_logicRecord->SetState(ActFindId("B"));
-    return 1;
+    return true;
 }
 
 RVA(0x0011a870, 0x38)

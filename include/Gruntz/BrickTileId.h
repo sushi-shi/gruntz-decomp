@@ -4,6 +4,7 @@
 #include <Enums.h>
 
 GZ_ENUM_BEGIN(BrickTileId)
+    BRICKTILE_NONE = 0,
     BRICKTILE_PAD = 0x12d,
 
     BRICKTILE_BROWN_1 = 0x12f,

@@ -52,7 +52,7 @@ b32 CGrunt::UpdateCheapChaser() {
         if (IsAttackQueued() == false) {
             if (m_attackWindupActive == false) {
                 if (m_stamina >= STAMINA_FULL) {
-                    CGrunt* attacked = TryAttackRememberedTarget(1);
+                    CGrunt* attacked = TryAttackRememberedTarget(true);
                     if (attacked != NULL) {
                         SetAiState(AISTATE_RETREAT);
                         return true;
@@ -85,8 +85,8 @@ b32 CGrunt::UpdateCheapChaser() {
                 if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                     CPoint targetTile = enemy->GetLocation();
                     ScreenTile(&targetTile);
-                    if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
-                        StopGrunt(1, 1);
+                    if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+                        StopGrunt(true, true);
                         CPoint targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
                         SetAiState(AISTATE_CHASE);
@@ -102,11 +102,11 @@ b32 CGrunt::UpdateCheapChaser() {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
-                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
+                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
-                        StopGrunt(1, 1);
+                        StopGrunt(true, true);
                     }
                 } else {
                     ResetArrivalReroll();
@@ -200,7 +200,7 @@ b32 CGrunt::UpdateCheapChaser() {
                 }
                 if (clearOfTarget != false
                     && g_pGruntzMgr->GetMapMgr()->IsValidTile(retreatX, retreatY)) {
-                    MoveToTile(retreatX, retreatY, 0, GetBlockedMask(), 1, 0);
+                    MoveToTile(retreatX, retreatY, 0, GetBlockedMask(), true, 0);
                 }
             }
             break;

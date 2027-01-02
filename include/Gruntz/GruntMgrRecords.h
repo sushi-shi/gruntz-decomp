@@ -10,11 +10,6 @@
 #include <Gruntz/GruntMgr.h>
 #include <Ints.h>
 
-GZ_ENUM_CONST_BEGIN(GruntHitExtents)
-    GRUNT_PICK_HALF_PX = 15,
-    GRUNT_BODY_HALF_PX = 7
-GZ_ENUM_CONST_END(GruntHitExtents)
-
 class CGruntPuddle;
 class CGrunt;
 

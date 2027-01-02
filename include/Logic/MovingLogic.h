@@ -22,7 +22,7 @@ public:
     CMovingLogic() {}
     CMovingLogic(CDynamic* owner);
 
-    virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
+    virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
     RVA(0x00013bb0, 0x4)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_NONE;

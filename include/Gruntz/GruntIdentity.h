@@ -7,7 +7,8 @@
 
 GZ_ENUM_CONST_BEGIN(GruntIdentityPacking)
     GRUNT_IDENTITY_COMPONENT_MASK = 0xff,
-    GRUNT_IDENTITY_PLAYER_SHIFT = 8
+    GRUNT_IDENTITY_PLAYER_SHIFT = 8,
+    GRUNT_IDENTITY_NONE = -1
 GZ_ENUM_CONST_END(GruntIdentityPacking)
 
 struct GruntIdentity {

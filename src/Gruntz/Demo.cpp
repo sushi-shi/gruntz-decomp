@@ -74,7 +74,7 @@ b32 CDemo::LoadWorld(b32 reload) {
     if (node == NULL) {
         return false;
     }
-    if (m_world->GetLevel()->LoadFromSource(node) == 0) {
+    if (m_world->GetLevel()->LoadFromSource(node) == false) {
         return false;
     }
     m_world->GetLevel()->ResolveFillColors();

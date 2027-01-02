@@ -327,7 +327,7 @@ b32 CSoundMgr::ConfigurePrimaryFromFirstSound(b32 startPrimary) {
     if (cue->GetSound() == NULL) {
         return false;
     }
-    return ConfigurePrimaryFromSound(cue, startPrimary) != 0;
+    return ConfigurePrimaryFromSound(cue, startPrimary) != false;
 }
 
 RVA(0x001584f0, 0x80)

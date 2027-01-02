@@ -25,7 +25,7 @@ public:
     CGruntVoice(CDynamic* obj);
 
     virtual void ProcessState(u32 actionId) OVERRIDE;
-    i32 BeginPlayback(i32 sourceObjectId, StreamVoice* stream, i32 priority, i32 positionMode);
+    b32 BeginPlayback(i32 sourceObjectId, StreamVoice* stream, i32 priority, i32 positionMode);
     void Stop();
 
     i32 Idle();

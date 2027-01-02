@@ -7,7 +7,7 @@
 #include <string.h>
 
 RVA(0x00166d70, 0x8d)
-i32 CPixelTileImageSet::Parse(WwdTileImageRecord* record) {
+b32 CPixelTileImageSet::Parse(WwdTileImageRecord* record) {
     // Byte-forced view of packed WWD storage.
     i32* cursor = reinterpret_cast<i32*>(record);
     cursor++;
@@ -22,16 +22,16 @@ i32 CPixelTileImageSet::Parse(WwdTileImageRecord* record) {
         m_heightLog2++;
     }
     if ((1 << m_heightLog2) != m_width) {
-        return 0;
+        return false;
     }
 
     u8* dst = new u8[size];
     m_pixels = dst;
     if (dst == NULL) {
-        return 0;
+        return false;
     }
     memcpy(dst, cursor, m_byteSize);
-    return 1;
+    return true;
 }
 
 RVA(0x00166e00, 0x60)

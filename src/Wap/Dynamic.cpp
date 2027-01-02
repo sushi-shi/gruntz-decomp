@@ -187,7 +187,7 @@ b32 CDynamic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             break;
         }
     }
-    return m_logicRecord->Archive(ar, mode, typeId, object) != 0;
+    return m_logicRecord->Archive(ar, mode, typeId, object) != false;
 }
 
 // @dead-code

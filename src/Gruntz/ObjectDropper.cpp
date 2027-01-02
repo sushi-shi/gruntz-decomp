@@ -343,8 +343,13 @@ i32 CDroppedObject::Dropping() {
         }
         SwitchAnimationByName("LEVEL_DROPPEDOBJECTHIT", false);
         SET_ANIMATION_ACT("B");
-        g_pGruntzMgr->GetGruntMgr()
-            ->AffectGruntzInRadius(m_object->m_screenX, m_landY, 1, GRUNT_AREA_EFFECT_SQUASH, -1);
+        g_pGruntzMgr->GetGruntMgr()->AffectGruntzInRadius(
+            m_object->m_screenX,
+            m_landY,
+            1,
+            GRUNT_AREA_EFFECT_SQUASH,
+            IDX(PLAYER_SLOT_NONE)
+        );
         return 0;
     }
     m_object->m_screenY = screenY;

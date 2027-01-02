@@ -43,7 +43,7 @@ inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
     }                                                                                              \
     GiveItem(m_savedToolType, 1, 0, defer);                                                        \
     {                                                                                              \
-        i32 sortKey = m_object->m_screenY + 0x186a0;                                               \
+        i32 sortKey = m_object->m_screenY + SORTKEY_SCREEN_Y_BASE;                                 \
         CSprite* object = m_object;                                                                \
         object->SetSortKey(sortKey);                                                               \
     }                                                                                              \

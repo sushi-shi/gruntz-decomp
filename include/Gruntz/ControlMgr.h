@@ -5,11 +5,10 @@
 
 #include <Enums.h>
 #include <Gruntz/InputDeviceGroup.h>
+#include <Gruntz/InputDeviceSel.h>
 #include <Ints.h>
 
 #include <stddef.h>
-
-GZ_ENUM_FORWARD(InputDeviceSel);
 
 GZ_ENUM_FLAGS_BEGIN(InputDirectionBits, u8)
     INPUT_DIRECTION_LEFT = 0x1,
@@ -30,15 +29,15 @@ public:
     CControlMgr();
     ~CControlMgr();
 
-    i32 Init(CDirectInputMgr* manager, i32 selection);
+    b32 Init(CDirectInputMgr* manager, i32 selection);
 
-    i32 SelectDevices(CDirectInputMgr* manager, InputDeviceSel selection);
+    b32 SelectDevices(CDirectInputMgr* manager, InputDeviceSel selection);
 
     void SetDefaultKeys();
 
-    i32 Update();
+    b32 Update();
 
-    i32 Reset();
+    b32 Reset();
 
     void ClearButtonState() {
         m_pressedButtons = 0;
@@ -51,7 +50,7 @@ public:
     }
 
     u8 GetDirectionBits();
-    i32 SetDirectionBits(i32 flags);
+    b32 SetDirectionBits(i32 flags);
 
     CString GetDeviceString(b32 uppercase);
     static b32 FillInputListBox(HWND hDlg, u32 nID, i32 curSel);
@@ -74,7 +73,7 @@ inline CControlMgr::CControlMgr() {
     m_joystick = NULL;
     m_mouse = NULL;
     m_deviceGroup = NULL;
-    m_deviceSelection = static_cast<InputDeviceSel>(0);
+    m_deviceSelection = INPUTDEV_NONE;
 }
 
 inline CControlMgr::~CControlMgr() {
@@ -82,7 +81,7 @@ inline CControlMgr::~CControlMgr() {
     m_keyboard = NULL;
     m_joystick = NULL;
     m_deviceGroup = NULL;
-    m_deviceSelection = static_cast<InputDeviceSel>(0);
+    m_deviceSelection = INPUTDEV_NONE;
 }
 
 extern CControlMgr* g_gameplayInput;

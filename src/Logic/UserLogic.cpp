@@ -27,16 +27,16 @@ RVA_DYNINIT(0x0016e730, 0x51, g_actNames)
 RVA_DYNINIT(0x0016e790, 0xe, g_actNames)
 RVA_DYNINIT(0x0016e7a0, 0x48, g_actNames)
 DATA(0x002bf650)
-zDArray<CString> g_actNames(0x7d0, 0x7da);
+zDArray<CString> g_actNames(ACT_ID_FIRST, ACT_ID_LAST);
 DATA(0x0021aea8)
 i32 g_nextActId = ACT_ID_FIRST;
 DATA(0x002bf674)
 b32 g_logicTypesRegistered = false;
 
 RVA(0x0016e7f0, 0x1cf)
-i32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
+b32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (ar == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_LOAD: {
@@ -77,7 +77,7 @@ i32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             break;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA_COMPGEN(0x0016e9c0, 0x45, ??_G?$zSymTab@H@@UAEPAXI@Z)

@@ -55,7 +55,7 @@ b32 CGrunt::UpdateGauntletz() {
                 return true;
             }
             if (m_stamina >= STAMINA_FULL) {
-                CGrunt* attacked = TryAttackRememberedTarget(1);
+                CGrunt* attacked = TryAttackRememberedTarget(true);
                 if (attacked != NULL) {
                     return true;
                 }
@@ -95,10 +95,10 @@ b32 CGrunt::UpdateGauntletz() {
                             targetTile.y,
                             0,
                             GetBlockedMask(),
-                            0,
+                            false,
                             IDX(CELL_FLAG_BREAKABLE)
                         )) {
-                        StopGrunt(1, 1);
+                        StopGrunt(true, true);
                         CPoint targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
                         m_aiState = AISTATE_CHASE;
@@ -114,11 +114,11 @@ b32 CGrunt::UpdateGauntletz() {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
-                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
+                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
-                        StopGrunt(1, 1);
+                        StopGrunt(true, true);
                     }
                 } else {
                     ResetArrivalReroll();
@@ -138,9 +138,9 @@ b32 CGrunt::UpdateGauntletz() {
                 } else {
                     SetFinalDestination(
                         target->m_tilePx,
-                        0,
+                        ARRIVAL_ACTION_NONE,
                         GetBlockedMask(),
-                        0,
+                        false,
                         IDX(CELL_FLAG_BREAKABLE)
                     );
                     if (m_inCombat == false && m_stamina >= STAMINA_FULL
@@ -196,7 +196,7 @@ b32 CGrunt::UpdateGauntletz() {
         CPoint* step = GetHeadCoord();
         MapCell& cell = g_pGruntzMgr->GetMapMgr()->CellAtUnchecked(step->x, step->y);
         if ((cell.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
-            StopGrunt(1, 1);
+            StopGrunt(true, true);
             if (!CoordsEmpty()) {
                 DeletePathList();
             }

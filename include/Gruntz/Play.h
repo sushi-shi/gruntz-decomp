@@ -200,9 +200,9 @@ public:
     virtual i32 UpdateLogic();
 
 protected:
-    virtual i32 LoadMusic(i32);
+    virtual b32 LoadMusic(i32);
 
-    virtual i32 LoadWorld(i32);
+    virtual b32 LoadWorld(i32);
 
 public:
     CPoint* StartMarkerAt(i32 index) {
@@ -278,7 +278,7 @@ public:
     void DisplayImageMessage(i32 index, b32 useFront);
 
     void DrawSaveMessage(i32 messageId);
-    i32 LoadGruntz(CMulti* multiplayerSession);
+    b32 LoadGruntz(CMulti* multiplayerSession);
 
     b32 ChangeView();
     i32 GetMidi();
@@ -342,7 +342,7 @@ public:
     b32 RemoveInputMessages();
 
 protected:
-    i32 LoadLevelAnis(i32 force);
+    b32 LoadLevelAnis(b32 force);
 
 public:
     b32 DrawBanner();
@@ -380,19 +380,19 @@ public:
     b32 OpenLevelOverlay(b32 showQuitConfirmation);
 
 protected:
-    i32 LoadLevelTiles(i32 force);
+    b32 LoadLevelTiles(b32 force);
 
-    i32 LoadLevelSounds(i32 force);
-    i32 LoadLevelImages(i32 force);
-    i32 LoadGameImages(i32 force);
-    i32 LoadGameSounds(i32 force);
-    i32 LoadGameAnis(i32 force);
+    b32 LoadLevelSounds(b32 force);
+    b32 LoadLevelImages(b32 force);
+    b32 LoadGameImages(b32 force);
+    b32 LoadGameSounds(b32 force);
+    b32 LoadGameAnis(b32 force);
 
-    i32 LoadGruntzSounds(CMulti* multiplayerSession);
+    b32 LoadGruntzSounds(CMulti* multiplayerSession);
 
-    i32 LoadGruntzImages(CMulti* multiplayerSession);
+    b32 LoadGruntzImages(CMulti* multiplayerSession);
 
-    i32 LoadGruntzAnis(CMulti* multiplayerSession);
+    b32 LoadGruntzAnis(CMulti* multiplayerSession);
 
 public:
     b32 EnterMode(GameStateId previousState);
@@ -406,10 +406,10 @@ public:
     b32 AddEnemyGruntz();
 
 protected:
-    i32 SetSoundDelays();
+    b32 SetSoundDelays();
 
 public:
-    i32 UnloadGruntz(CMulti* multiplayerSession);
+    b32 UnloadGruntz(CMulti* multiplayerSession);
 
     b32 LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAssetGroups);
 
@@ -530,11 +530,11 @@ protected:
 public:
     b32 SetCursor(i32 cursorId, b32 targetValid);
     b32 LoadScrollSpeedOptions();
-    i32 LoadGrunt(i32 gruntType, i32 loadAssets, i32 showLoadingText, CMulti* multiplayerSession);
-    i32 LoadGrunt(
+    b32 LoadGrunt(i32 gruntType, i32 loadAssets, i32 showLoadingText, CMulti* multiplayerSession);
+    b32 LoadGrunt(
         CString& resourceGroup,
-        i32 loadAssets,
-        i32 showLoadingText,
+        b32 loadAssets,
+        b32 showLoadingText,
         CMulti* multiplayerSession
     );
 
@@ -549,7 +549,7 @@ GZ_ENUM_CONST_BEGIN(SecretLevel)
     SECRET_LEVEL_OFFSET = 100
 GZ_ENUM_CONST_END(SecretLevel)
 
-i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b32 useColorKey);
+b32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b32 useColorKey);
 i32 InitLevel(i32 levelIndex);
 void ActiveWait(u32 ms);
 

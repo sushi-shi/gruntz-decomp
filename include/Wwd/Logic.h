@@ -53,7 +53,7 @@ public:
     b32 Consume(u32 elapsedMs);
     void Update(CDynamic* object, u32 elapsedMs);
 
-    i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
+    b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
     i32 CacheTargetId(void* context);
     i32 Save(CArchiver* archive);
     i32 Load(CArchiver* archive);

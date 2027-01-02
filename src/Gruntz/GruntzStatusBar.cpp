@@ -226,7 +226,7 @@ b32 CGruntzStatusBar::GoLeft() {
         SetPos(STATUSBAR_DOCK_LEFT);
         (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->RestoreViewport();
         if (AddAllItems() == false) {
-            g_pGruntzMgr->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 0x448);
+            g_pGruntzMgr->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 1096);
             return false;
         }
         SetMenuItemState(IDX(m_activeTab), MENUITEM_SELECTED);
@@ -249,7 +249,7 @@ b32 CGruntzStatusBar::GoRight() {
     SetPos(STATUSBAR_DOCK_RIGHT);
     (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->RestoreViewport();
     if (AddAllItems() == false) {
-        g_pGruntzMgr->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 0x449);
+        g_pGruntzMgr->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 1097);
         return false;
     }
     SetMenuItemState(IDX(m_activeTab), MENUITEM_SELECTED);
@@ -1553,7 +1553,7 @@ b32 CGruntzStatusBar::SetGameTabContent(GameTabContent content, b32 forceReload)
     m_gameTabContent = content;
 
     if (!AddSelectedTabItems()) {
-        g_pGruntzMgr->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 0x44a);
+        g_pGruntzMgr->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 1098);
         return false;
     }
     Redraw();
@@ -2265,7 +2265,7 @@ b32 CGruntzStatusBar::RestoreAllItems() {
         return AddStatusBarSprite();
     }
     if (!AddAllItems()) {
-        g_pGruntzMgr->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 0x44b);
+        g_pGruntzMgr->ReportError(IDS_ADD_STATUS_BAR_ITEMS, 1099);
         return false;
     }
     SetMenuItemState(IDX(m_activeTab), MENUITEM_SELECTED);
@@ -2516,7 +2516,7 @@ void CGruntzStatusBar::ForceWellGooLevel(i32 value) {
 RVA(0x00105800, 0x9e)
 b32 CGruntzStatusBar::SelectUnitAndCenterCamera(i32 unitIndex, b32 trackUnit) {
     i32 playerIndex = g_curPlayer;
-    if (g_pGruntzMgr->GetGruntMgr()->SelectGrunt(playerIndex, unitIndex, 0, 0)) {
+    if (g_pGruntzMgr->GetGruntMgr()->SelectGrunt(playerIndex, unitIndex, false, false)) {
         CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
         if (grunt != NULL) {
             (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))

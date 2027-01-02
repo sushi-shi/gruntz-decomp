@@ -29,18 +29,18 @@ struct CUserBody {
 
 class CUser : public CObject {
 public:
-    i32 Init(const char* name, const char* location, unsigned long unused);
-    i32 CopyBody(char* body);
+    b32 Init(const char* name, const char* location, unsigned long unused);
+    b32 CopyBody(char* body);
     void Reset();
     i32 UpdateBestScore(i32 score, i32 timeMs, i32 gameType);
     i32 CopyIfLarger(CUserScore* src, i32 type);
     i32 Validate();
-    i32 FormatGameInfoString();
+    b32 FormatGameInfoString();
 
     CUserBody m_body;
 };
 
 i32 ValidateGameTime(CUserScore* t);
-i32 BuildGameDate(CUserScore* out);
+b32 BuildGameDate(CUserScore* out);
 
 #endif // GRUNTZ_GAMEINFO_H

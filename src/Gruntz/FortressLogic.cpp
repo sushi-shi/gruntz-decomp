@@ -392,7 +392,8 @@ i32 CExitTrigger::Idle() {
             }
             g_pGruntzMgr->GetStatsMgr()->RecordFlagCapture(hitPlayerIndex, owningPlayer);
             g_pGruntzMgr->GetGruntMgr()->StartPlayerDefeatSequence(owningPlayer);
-            g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(hitPlayerIndex, hitUnitIndex, DEATH_EXIT, -1);
+            g_pGruntzMgr->GetGruntMgr()
+                ->RemoveGrunt(hitPlayerIndex, hitUnitIndex, DEATH_EXIT, IDX(PLAYER_SLOT_NONE));
             if (m_warlordLogic != NULL) {
                 m_warlordLogic->SetDeath();
                 m_warlordLogic = NULL;
@@ -485,7 +486,7 @@ i32 CExitTrigger::Idle() {
                                 WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                             );
                             if (fx != NULL) {
-                                fx->SetAnimationByName("GAME_EXPLOSION3", 0);
+                                fx->SetAnimationByName("GAME_EXPLOSION3", false);
                                 fx->SetSmarts(0);
                                 fx->SetScore(0);
                             }
@@ -990,7 +991,8 @@ i32 CSecretLevelTrigger::Idle() {
             equipped = false;
         }
         if (equipped != false) {
-            g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_DRAIN, -1);
+            g_pGruntzMgr->GetGruntMgr()
+                ->RemoveGrunt(playerIndex, unitIndex, DEATH_DRAIN, IDX(PLAYER_SLOT_NONE));
         }
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     }
@@ -1079,7 +1081,8 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
             return;
     }
 
-    static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->LoadGrunt(m_warlordName, 1, 0, NULL);
+    static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
+        ->LoadGrunt(m_warlordName, true, false, NULL);
 
     m_idleAnims[0] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE1");
     m_idleAnims[1] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE2");
@@ -1534,7 +1537,9 @@ b32 CWarlord::SetBattleCry() {
 
 RVA(0x00045d30, 0x220)
 CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
-    m_object->SetSortKey(ScreenPos(m_object).y + m_object->GetFrameImage()->GetAnchorY() + 100000);
+    m_object->SetSortKey(
+        ScreenPos(m_object).y + m_object->GetFrameImage()->GetAnchorY() + SORTKEY_SCREEN_Y_BASE
+    );
     switch (static_cast<WarlordOwner>(m_object->m_smarts)) {
         case WARLORDZ_KING:
             SetImageSetByName("GAME_FORTRESSFLAGZ_KING");

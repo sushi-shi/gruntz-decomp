@@ -24,7 +24,7 @@ class CImageSet;
 class CActionOptions {
 public:
     CActionOptions();
-    i32 Init(
+    b32 Init(
         ActionOptionButtonState primaryState,
         ActionOptionButtonState secondaryState,
         i32 x,
@@ -33,14 +33,14 @@ public:
         i32 unitIndex
     );
     void Term();
-    i32 Update(unsigned long unusedDeltaMs);
-    i32 Refresh();
-    i32 Draw();
-    i32 OnMouseMove(i32 mx, i32 my);
+    b32 Update(unsigned long unusedDeltaMs);
+    b32 Refresh();
+    b32 Draw();
+    b32 OnMouseMove(i32 mx, i32 my);
     i32 GetAction(i32 mx, i32 my);
     void TurnOff();
-    i32 Save(CArchiver* ar);
-    i32 Init();
+    b32 Save(CArchiver* ar);
+    b32 Init();
 
     int Load(CArchiver* s);
 

@@ -36,11 +36,11 @@
 #include <stdlib.h>
 
 RVA(0x000810f0, 0xa80)
-i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
+b32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     m_world = g_pGruntzMgr->World();
     CPlane* grid = m_world->m_level->m_mainPlane;
     if (grid == NULL) {
-        return 0;
+        return false;
     }
     CMapMgr::Init(width, height, NULL);
     m_unusedSaved = 0;
@@ -64,7 +64,7 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
                 tileId &= 0xffff;
             }
             cell->m_flags = 0;
-            cell->m_occupantId = -1;
+            cell->m_occupantId = GRUNT_IDENTITY_NONE;
             cell->m_objectId = 0;
             cell->m_tileId = -1;
 
@@ -235,11 +235,11 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     }
 
     m_dirty = true;
-    return 1;
+    return true;
 }
 
 RVA(0x00081e10, 0x1a7)
-i32 CGruntzMapMgr::FindPathWithEndpointOverrides(
+b32 CGruntzMapMgr::FindPathWithEndpointOverrides(
     i32 startX,
     i32 startY,
     i32 goalX,
@@ -251,19 +251,19 @@ i32 CGruntzMapMgr::FindPathWithEndpointOverrides(
 ) {
     if (static_cast<u32>(startX) >= GetWidth() || static_cast<u32>(startY) >= GetHeight()
         || static_cast<u32>(goalX) >= GetWidth() || static_cast<u32>(goalY) >= GetHeight()) {
-        return 0;
+        return false;
     }
     b32 goalWasOccupied = (CellFlagsAtUnchecked(goalX, goalY) & IDX(CELL_FLAG_OCCUPIED)) != 0;
     i32 savedStartOccupantId = m_rows[startY][startX].m_occupantId;
     i32 savedGoalOccupantId = m_rows[goalY][goalX].m_occupantId;
     i32 savedStartFlags = CellFlagsAtUnchecked(startX, startY);
     i32 savedGoalFlags = CellFlagsAtUnchecked(goalX, goalY);
-    if (goalWasOccupied != 0) {
+    if (goalWasOccupied != false) {
         CellFlagsAtUnchecked(goalX, goalY) &= ~IDX(CELL_FLAG_OCCUPIED);
     }
 
-    m_rows[startY][startX].m_occupantId = -1;
-    m_rows[goalY][goalX].m_occupantId = -1;
+    m_rows[startY][startX].m_occupantId = GRUNT_IDENTITY_NONE;
+    m_rows[goalY][goalX].m_occupantId = GRUNT_IDENTITY_NONE;
     m_edgeMask = blockedMask & IDX(CELL_FLAG_OCCUPIED);
     if (clearEndpointFlags != 0) {
         CellFlagsAtUnchecked(startX, startY) = 0;
@@ -284,14 +284,14 @@ i32 CGruntzMapMgr::FindPathWithEndpointOverrides(
         CellFlagsAtUnchecked(startX, startY) = savedStartFlags;
         CellFlagsAtUnchecked(goalX, goalY) = savedGoalFlags;
     }
-    if (goalWasOccupied != 0) {
+    if (goalWasOccupied != false) {
         CellFlagsAtUnchecked(goalX, goalY) |= IDX(CELL_FLAG_OCCUPIED);
     }
     return blockedMask;
 }
 
 RVA(0x00082030, 0x1a1)
-i32 CGruntzMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
+b32 CGruntzMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
     MapCell* cell = m_cellPool;
     if (m_dirty != false) {
         for (u32 r = 0; r < m_height; r++) {
@@ -345,15 +345,15 @@ i32 CGruntzMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
         }
         m_dirty = false;
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00082250, 0x17c)
-i32 CGruntzMapMgr::IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1) {
+b32 CGruntzMapMgr::IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1) {
     if (x0 == x1 && y0 == y1) {
-        return 1;
+        return true;
     }
 
     i32 dy, dx;
@@ -365,14 +365,14 @@ i32 CGruntzMapMgr::IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1) {
         if (dx > 0) {
             for (i32 x = x0; x < x1; x++) {
                 if (CellFlagsAtUnchecked(x, yacc >> 16) != 0) {
-                    return 0;
+                    return false;
                 }
                 yacc += slope;
             }
         } else {
             for (i32 x = x0; x > x1; x--) {
                 if (CellFlagsAtUnchecked(x, yacc >> 16) != 0) {
-                    return 0;
+                    return false;
                 }
                 yacc += slope;
             }
@@ -383,20 +383,20 @@ i32 CGruntzMapMgr::IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1) {
         if (dy > 0) {
             for (i32 y = y0; y < y1; y++) {
                 if (CellFlagsAtUnchecked(xacc >> 16, y) != 0) {
-                    return 0;
+                    return false;
                 }
                 xacc += slope;
             }
         } else {
             for (i32 y = y0; y > y1; y--) {
                 if (CellFlagsAtUnchecked(xacc >> 16, y) != 0) {
-                    return 0;
+                    return false;
                 }
                 xacc += slope;
             }
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00082430, 0x161)
@@ -433,5 +433,5 @@ b32 CGruntzMapMgr::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
         }
     }
 
-    return CMapMgr::Archive(ar, mode, typeId, payload) != 0;
+    return CMapMgr::Archive(ar, mode, typeId, payload) != false;
 }

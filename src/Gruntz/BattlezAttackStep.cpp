@@ -54,10 +54,10 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                         targetTile.y,
                         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                         0,
-                        1,
+                        true,
                         0
                     )
-                    == 0) {
+                    == false) {
                     return true;
                 }
                 unit->SetAiAttackTarget(candidateTarget);
@@ -99,7 +99,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                 tile.y,
                 0,
                 BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
-                0,
+                false,
                 0
             )) {
             return true;
@@ -136,7 +136,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                     tile.y,
                     0,
                     BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
-                    0,
+                    false,
                     0
                 )) {
                 unit->SetArrivalCell(CPoint(-1, -1));
@@ -163,7 +163,7 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
                 target->GetSpriteObject()->m_screenX,
                 target->GetSpriteObject()->m_screenY
             )
-            != 0) {
+            != false) {
             unit->DeletePathList();
             unit->SetArrivalCell(CPoint(-1, -1));
             HandleUnitContact(unit, target);
@@ -175,7 +175,7 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
             i32 flags = unit->GetRouteBlockedMask();
             unit->SetRoutePassableMask(BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED_BRICKZ);
             CPoint tile = ScreenTile(target);
-            unit->MoveToTile(tile.x, tile.y, 0, flags, 0, unit->GetRoutePassableMask());
+            unit->MoveToTile(tile.x, tile.y, 0, flags, false, unit->GetRoutePassableMask());
             unit->ResetDwell();
         }
         return true;
@@ -277,10 +277,10 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                         unit->m_defenderPx.y,
                         0,
                         blockedMask,
-                        0,
+                        false,
                         passableMask
                     )
-                    == 0) {
+                    == false) {
                     i32 previousMask = unit->GetRoutePassableMask();
                     if (previousMask == g_battlezRoutePassableMask) {
                         unit->SetRoutePassableMask(BATTLEZ_ROUTE_HOLEZ);
@@ -308,10 +308,10 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                         baseTile,
                         0,
                         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH),
-                        1,
+                        true,
                         passableMask
                     )
-                    != 0) {
+                    != false) {
                     goto routeSuccess;
                 }
                 unit->ResetDwell();

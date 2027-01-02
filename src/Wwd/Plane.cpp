@@ -508,7 +508,7 @@ b32 CPlane::LoadObjectRecords(const char* recordCursor, i32 objectCount) {
             &largeRegionSize,
             &smallRegionSize
         )
-        == 0) {
+        == false) {
         delete m_spatialMgr;
         m_spatialMgr = NULL;
         return false;

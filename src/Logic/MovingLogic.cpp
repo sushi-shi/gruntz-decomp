@@ -179,9 +179,9 @@ inline void CMotionMgr::CorrectY(double position) {
 }
 
 RVA(0x0016f4a0, 0x1da)
-i32 CMovingLogic::Archive(CArchiver* arc, i32 mode, u32 typeId, long object) {
+b32 CMovingLogic::Archive(CArchiver* arc, i32 mode, u32 typeId, long object) {
     if (arc == NULL) {
-        return 0;
+        return false;
     }
     switch (mode) {
         case SERIAL_LOAD: {
@@ -216,5 +216,5 @@ i32 CMovingLogic::Archive(CArchiver* arc, i32 mode, u32 typeId, long object) {
             break;
         }
     }
-    return CUserLogic::Archive(arc, mode, typeId, object) != 0;
+    return CUserLogic::Archive(arc, mode, typeId, object) != false;
 }

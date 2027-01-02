@@ -60,14 +60,14 @@ b32 CGrunt::UpdateWandz() {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
-                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
+                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
-                        StopGrunt(1, 1);
+                        StopGrunt(true, true);
                     }
                 } else {
-                    SetIdle(1, 1, 0);
+                    SetIdle(true, true, false);
                     m_arrivalRerollTiming.Start(GetRandom(29999) + 30000);
                 }
                 ResetDwell();

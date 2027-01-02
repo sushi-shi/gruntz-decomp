@@ -44,6 +44,7 @@
 #include <Gruntz/ScanGridMacros.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
+#include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/TileCollisionKind.h>
@@ -440,7 +441,7 @@ b32 CCompConAI::Update() {
                 } else {
                     unit->SetAiState(AISTATE_SEEK);
                 }
-                unit->SetAcquireItem(IDX(unit->GetDefenderPickupType()), 1, 0, 0, 1);
+                unit->SetAcquireItem(IDX(unit->GetDefenderPickupType()), true, 0, 0, true);
 
                 switch (mode) {
                     case PICKUP_WINGZ: {
@@ -530,12 +531,12 @@ candidateFound:
             m_playerIndex,
             screen.x,
             screen.y,
-            100000,
+            SORTKEY_SCREEN_Y_BASE,
             GRUNT_ENTRANCE_DROP,
             g_defaultGruntColorIndex,
-            0,
-            0,
-            0,
+            IDX(PICKUP_NONE),
+            IDX(PICKUP_NONE),
+            IDX(AI_NONE),
             0,
             0,
             0,
@@ -546,12 +547,12 @@ candidateFound:
             m_playerIndex,
             screen.x,
             screen.y,
-            100000,
+            SORTKEY_SCREEN_Y_BASE,
             GRUNT_ENTRANCE_NONE,
             g_defaultGruntColorIndex,
-            0,
-            0,
-            0,
+            IDX(PICKUP_NONE),
+            IDX(PICKUP_NONE),
+            IDX(AI_NONE),
             0,
             0,
             0,
@@ -640,7 +641,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (IsGruntIdle(unit)) {
                 if (unit->GetEquippedToolType() == PICKUP_BRICK && unit->GetAiType() == AI_DEFENDER
                     && unit->GetAiState() == AISTATE_BATTLEZ_ROUTE_TARGET) {
-                    unit->SetAcquireItem(IDX(PICKUP_NONE), 1, 0, 0, 1);
+                    unit->SetAcquireItem(IDX(PICKUP_NONE), true, 0, 0, true);
                 }
             }
             if (unit->GetBattlezTask() == BZTASK_SEEK_SWITCH) {
@@ -727,9 +728,9 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN
                                            | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_OCCUPIED),
-                                       1,
+                                       true,
                                        0
-                                   ) != 0) {
+                                   ) != false) {
                                 DelayOrdersAfterEscape(unit);
                                 m_mapMgr->SetClipRect(NULL);
                                 return true;
@@ -741,9 +742,9 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN
                                            | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_OCCUPIED),
-                                       1,
+                                       true,
                                        0
-                                   ) != 0) {
+                                   ) != false) {
                                 DelayOrdersAfterEscape(unit);
                                 m_mapMgr->SetClipRect(NULL);
                                 return true;
@@ -759,9 +760,9 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN
                                            | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_OCCUPIED),
-                                       1,
+                                       true,
                                        0
-                                   ) != 0) {
+                                   ) != false) {
                                 DelayOrdersAfterEscape(unit);
                                 m_mapMgr->SetClipRect(NULL);
                                 return true;
@@ -775,9 +776,9 @@ b32 CCompConAI::UpdateAllGruntz() {
                                        0,
                                        BATTLEZ_BLOCKED_TERRAIN
                                            | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_OCCUPIED),
-                                       1,
+                                       true,
                                        0
-                                   ) != 0) {
+                                   ) != false) {
                                 DelayOrdersAfterEscape(unit);
                                 m_mapMgr->SetClipRect(NULL);
                                 return true;
@@ -831,7 +832,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 if (unit->IsInCombat() != false && unit->IsAttackQueued() == false
                     && unit->IsAttackWindupActive() == false
                     && unit->GetStamina() >= STAMINA_FULL) {
-                    if (unit->TryAttackRememberedTarget(0) != NULL) {
+                    if (unit->TryAttackRememberedTarget(false) != NULL) {
                         return true;
                     }
                 }
@@ -1041,7 +1042,7 @@ void CCompConAI::RerouteIdleUnit(
         row,
         0,
         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_HOLE),
-        0,
+        false,
         0
     );
 }
@@ -1230,7 +1231,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
                         ox * TILE_SIZE_PX + TILE_HALF_PX,
                         oy * TILE_SIZE_PX + TILE_HALF_PX
                     )
-                    != 0) {
+                    != false) {
                     m_gruntMgr->UseTool(
                         unit->GetPlayerIndex(),
                         unit->GetUnitIndex(),
@@ -1290,7 +1291,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
                 coord->x,
                 coord->y,
                 &list,
-                1,
+                true,
                 BATTLEZ_BLOCKED_TERRAIN
                     | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_OCCUPIED),
                 flags
@@ -1428,7 +1429,7 @@ b32 CCompConAI::HandleUnitContact(CGrunt* actor, CGrunt* other) {
     i32 roll = GetRandom(3);
     if (actor->GetCarriedToyType() != PICKUP_NONE && roll == 0) {
         CDynamic* ul = other->GetSpriteObject();
-        if (actor->IsPtInToyAA(ul->m_screenX, ul->m_screenY) != 0) {
+        if (actor->IsPtInToyAA(ul->m_screenX, ul->m_screenY) != false) {
             if (actor->GetCarriedToyType() == PICKUP_SCROLL) {
                 CDynamic* tl = actor->GetSpriteObject();
                 m_gruntMgr->UseToy(
@@ -1899,10 +1900,10 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                     ),
                     0,
                     BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_OCCUPIED),
-                    1,
+                    true,
                     0
                 )
-                == 0) {
+                == false) {
                 for (; scan.top < scan.bottom; scan.top++) {
                     MapCell* rowCell = &m_mapMgr->CellAtUnchecked(scan.left, scan.top);
                     for (i32 scanCol = scan.left; scanCol < scan.right; scanCol++) {
@@ -1917,13 +1918,13 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                     scanCol,
                                     scan.top,
                                     &path,
-                                    0,
+                                    false,
                                     IDX(CELL_FLAG_SOLID | CELL_FLAG_DEATH | CELL_FLAG_WATER
                                         | CELL_FLAG_SPIKEZ | CELL_FLAG_WATER_EDGE
                                         | CELL_FLAG_BRICKZ)
                                         | IDX(CELL_FLAG_OCCUPIED),
                                     0
-                                ) != 0
+                                ) != false
                                 && !path.IsEmpty()) {
                                 RECYCLE_HEAD_COORD(path)
                                 if (!path.IsEmpty()) {
@@ -2016,7 +2017,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                     (col << TILE_SHIFT_PX) + TILE_HALF_PX,
                                     (row << TILE_SHIFT_PX) + TILE_HALF_PX
                                 )
-                                != 0) {
+                                != false) {
                                 UseToolAt(g, CPoint(col, row));
                             }
                             // Retail bug: this leaves with the first tile of the map, so the other eight are
@@ -2034,7 +2035,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (t == PICKUP_SPY) {
             CBrickzLogic* r = m_tileTriggers->FindBrickStackAt(first.x, first.y);
             if (r != NULL) {
-                if (r->IsRevealedToPlayer(m_playerIndex) != 0) {
+                if (r->IsRevealedToPlayer(m_playerIndex) != false) {
                     g->DeletePathList();
                     ResolveTileClaim(g, first, true);
                     return true;
@@ -2061,7 +2062,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                 CBrickzLogic* r = m_tileTriggers->FindBrickStackAt(first.x, first.y);
                 if (r != NULL) {
                     BrickTileId k = r->GetBrickTile();
-                    if (r->IsRevealedToPlayer(m_playerIndex) != 0) {
+                    if (r->IsRevealedToPlayer(m_playerIndex) != false) {
                         if (k == BRICKTILE_GOLD_1 || k == BRICKTILE_GOLD_2_TOP
                             || k == BRICKTILE_GOLD_3_TOP) {
                             ResolveTileClaim(g, first, false);
@@ -2137,7 +2138,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (c0 & IDX(CELL_FLAG_OCCUPIED)) {
             return true;
         }
-        g->MoveToTile(col, row, 0, BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH), 1, 0);
+        g->MoveToTile(col, row, 0, BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH), true, 0);
     }
     return true;
 }
@@ -2175,11 +2176,11 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
                 cell.x,
                 cell.y,
                 &powerupPath,
-                1,
+                true,
                 IDX(blocked | CELL_FLAG_WATER | CELL_FLAG_WATER_EDGE),
                 0
             )
-            != 0) {
+            != false) {
             SetClaimTarget(cell);
             RecycleCoordList(powerupPath);
             return;
@@ -2188,7 +2189,7 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
     if (flags & IDX(CELL_FLAG_BRICKZ)) {
         CBrickzLogic* stack = m_tileTriggers->FindBrickStackAt(cell.x, cell.y);
         if (requireUnoccupied != false) {
-            if (stack != NULL && stack->IsRevealedToPlayer(m_playerIndex) == 0) {
+            if (stack != NULL && stack->IsRevealedToPlayer(m_playerIndex) == false) {
                 CPtrList hiddenPath(10);
                 CPoint start = ScreenTile(unit);
                 if (m_mapMgr->FindPathWithEndpointOverrides(
@@ -2197,11 +2198,11 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
                         cell.x,
                         cell.y,
                         &hiddenPath,
-                        1,
+                        true,
                         IDX(blocked),
                         0
                     )
-                    != 0) {
+                    != false) {
                     SetClaimTarget(cell);
                     RecycleCoordList(hiddenPath);
                 }
@@ -2231,11 +2232,11 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
                         cell.x,
                         cell.y,
                         &brickPath,
-                        1,
+                        true,
                         IDX(blocked),
                         0
                     )
-                    != 0) {
+                    != false) {
                     if (!brickPath.IsEmpty()) {
                         SetClaimTarget(cell);
                         RecycleCoordList(brickPath);
@@ -2322,7 +2323,7 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, CPoint cell, b32 requireUnoccupie
             target.y,
             0,
             BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_HOLE),
-            1,
+            true,
             0
         );
         if (restoreEntrance) {
@@ -2527,11 +2528,11 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, CPoint tile
                         target.x,
                         target.y,
                         &list,
-                        1,
+                        true,
                         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE),
                         flags
                     )
-                    != 0) {
+                    != false) {
                     if (!list.IsEmpty()) {
                         RECYCLE_HEAD_COORD(list)
                         if (!list.IsEmpty()) {
@@ -2674,7 +2675,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
                 }
                 // Retail bug: there is no break behind this, so every defender gets a brick at
                 // once, although no more than two gruntz are to carry one.
-                u->SetAcquireItem(IDX(PICKUP_BRICK), 1, 0, 0, 1);
+                u->SetAcquireItem(IDX(PICKUP_BRICK), true, 0, 0, true);
                 u->SetBattlezTask(BZTASK_CARRY_BRICK);
                 u->DeletePathList();
             }
@@ -2682,7 +2683,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
         }
 
         if (unit->GetEquippedToolType() == PICKUP_NONE) {
-            unit->SetAcquireItem(IDX(mode), 1, 0, 0, 1);
+            unit->SetAcquireItem(IDX(mode), true, 0, 0, true);
             return true;
         }
         if (mode != PICKUP_TOOB) {
@@ -2717,7 +2718,7 @@ b32 CCompConAI::GiveRandomResource(CGrunt* unit) {
         } else {
             mode = roll > m_squeakToyzPct ? PICKUP_YOYO : PICKUP_SQUEAKTOY;
         }
-        unit->SetAcquireItem(IDX(mode), 1, 0, 0, 1);
+        unit->SetAcquireItem(IDX(mode), true, 0, 0, true);
         return true;
     } else {
 
@@ -2776,7 +2777,7 @@ b32 CCompConAI::RouteUnitTo(
             clearEndpointFlags,
             blockedMask,
             passableMask
-        ) == 0
+        ) == false
         || list.IsEmpty()) {
         return false;
     }
@@ -2816,10 +2817,10 @@ b32 CCompConAI::RouteUnitToGoal(CGrunt* unit, CPoint goal, i32 blockedMask, i32 
                 goal.x,
                 goal.y,
                 &list,
-                0,
+                false,
                 blockedMask,
                 passableMask
-            ) != 0
+            ) != false
             && !list.IsEmpty()) {
             RECYCLE_HEAD_COORD(list)
             if (!list.IsEmpty()) {
@@ -2997,11 +2998,11 @@ b32 CCompConAI::ResurrectGrunt(i32 tileX, i32 tileY) {
         m_playerIndex,
         (tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
         (tileY << TILE_SHIFT_PX) + TILE_HALF_PX,
-        100000,
+        SORTKEY_SCREEN_Y_BASE,
         GRUNT_ENTRANCE_RESURRECT,
         IDX(m_game->GetPlayer(m_playerIndex).GetColor()),
-        0,
-        0,
+        IDX(PICKUP_NONE),
+        IDX(PICKUP_NONE),
         IDX(AI_BATTLEZ_PATH),
         0,
         0,
@@ -3054,7 +3055,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, CPoint tile) {
     if (cell != NULL) {
 
         const i32* p;
-        for (p = cell->GetLinkKeys(); p - cell->GetLinkKeys() < 24; p++) {
+        for (p = cell->GetLinkKeys(); p - cell->GetLinkKeys() < TILE_TRIGGER_SWITCH_MAX; p++) {
             i32 node = *p;
             if (node == 0) {
                 break;
@@ -3068,7 +3069,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, CPoint tile) {
             }
         }
 
-        for (p = cell->GetLinkKeys(); p - cell->GetLinkKeys() < 24; p++) {
+        for (p = cell->GetLinkKeys(); p - cell->GetLinkKeys() < TILE_TRIGGER_SWITCH_MAX; p++) {
             i32 node = *p;
             if (node == 0) {
                 break;
@@ -3110,11 +3111,11 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, CPoint tile) {
             best.x,
             best.y,
             &list,
-            1,
+            true,
             BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE),
             flags
         )
-        != 0) {
+        != false) {
         if (!list.IsEmpty()) {
             RECYCLE_HEAD_COORD(list)
             if (!list.IsEmpty()) {
