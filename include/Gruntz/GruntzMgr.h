@@ -91,6 +91,7 @@ public:
     void DoCheckpointDialog();
     void Exit();
 
+    b32 GetPortalPath(char* path);
     b32 LaunchPortal(b32 quitAfter);
 
     b32 LaunchApp(const char* sApp, const char* sPath);
@@ -629,7 +630,6 @@ extern b32 g_explosionz;
 extern GZ_ENUM_STORAGE(DebugDisplayFlags, u32) g_debugDisplayFlags;
 
 CString Custom_GetWorldFile(HWND parent, CString* out);
-b32 __stdcall GetPortalPath(char* path);
 
 char CD_GetDriveLetterWithGame();
 

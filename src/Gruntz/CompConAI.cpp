@@ -1853,11 +1853,11 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
 }
 
 // @identity-TODO: our name. Nothing calls it in any build, and the jump table excludes it.
-// `ret 4` says one argument; whether it is a member cannot be told.
+// `ret 4` says one argument. It stands between two members of the class, so it is taken as one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0002c670, 0x8)
-i32 __stdcall BattlezMapConfigAcceptAlwaysArg(i32) {
+i32 CCompConAI::AcceptAlwaysArg(i32) {
     return 1;
 }
 
@@ -3039,11 +3039,11 @@ b32 CCompConAI::ResurrectGrunt(i32 tileX, i32 tileY) {
 }
 
 // @identity-TODO: our name. Nothing calls it in any build, and the jump table excludes it.
-// `ret 24` says six arguments; whether it is a member cannot be told.
+// `ret 24` says six arguments. It stands between two members of the class, so it is taken as one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00030b00, 0x8)
-i32 __stdcall BattlezMapConfigAcceptAlwaysSixArgs(i32, i32, i32, i32, i32, i32) {
+i32 CCompConAI::AcceptAlwaysSixArgs(i32, i32, i32, i32, i32, i32) {
     return 1;
 }
 

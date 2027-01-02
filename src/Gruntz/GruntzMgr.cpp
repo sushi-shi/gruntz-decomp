@@ -3402,7 +3402,7 @@ i32 CGruntzMgr::DoDialogMFC(CDialog* dlg, b32 notify) {
 }
 
 RVA(0x00090550, 0x1e6)
-b32 __stdcall GetPortalPath(char* path) {
+b32 CGruntzMgr::GetPortalPath(char* path) {
     DWORD bufSize;
     char portalPath[256];
     CRegMgr reg;

@@ -126,6 +126,8 @@ public:
     b32 RouteToLinkedSwitch(CGrunt* unit, CPoint tile);
     CGrunt* PickRandomIdleUnit(i32 unused);
     b32 AcceptAlways(CGrunt* unit);
+    i32 AcceptAlwaysArg(i32);
+    i32 AcceptAlwaysSixArgs(i32, i32, i32, i32, i32, i32);
     b32 UpdateGauntletzGrunt(CGrunt* unit);
     b32 UpdateSpyzGrunt(CGrunt* unit);
     b32 UpdateAllGruntz();
