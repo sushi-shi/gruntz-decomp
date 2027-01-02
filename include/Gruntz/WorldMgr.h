@@ -19,7 +19,7 @@ struct WwdTileImageRecord;
 
 static const i32 s_tileInvisible = -1;
 
-#include <Gruntz/TileImageSet.h>
+#include <Wwd/TileImageSet.h>
 #include <Wap32/CoordUnset.h>
 
 class CRezItm;

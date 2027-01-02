@@ -5,8 +5,8 @@
 
 #include <Enums.h>
 #include <Gruntz/TileCollisionKind.h>
-#include <Gruntz/TileImageSet.h>
 #include <Ints.h>
+#include <Wwd/TileImageSet.h>
 
 #include <stddef.h>
 
