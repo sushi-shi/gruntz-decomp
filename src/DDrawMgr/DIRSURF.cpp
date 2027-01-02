@@ -872,7 +872,7 @@ b32 CDirectDrawSurface::RestoreSurface() {
     }
     // Retail bug: the answer is thrown away. Even when the handler has brought all surfaces back,
     // the caller is told that it failed and does not repeat the call.
-    RestoreLostSurfaces();
+    CDirectDrawMgr::RestoreLostSurfaces();
     return false;
 }
 

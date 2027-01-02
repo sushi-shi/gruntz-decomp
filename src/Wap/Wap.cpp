@@ -159,7 +159,7 @@ b32 CWap::IsValid() {
 
 RVA(0x00155f50, 0x10)
 void CWap::SetRestoreHandler(SurfaceRestoreFn handler) {
-    SetSurfaceRestoreHandler(handler);
+    CDirectDrawMgr::SetSurfaceRestoreHandler(handler);
 }
 
 RVA(0x00155f60, 0x56)

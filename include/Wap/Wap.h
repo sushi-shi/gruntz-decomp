@@ -170,6 +170,4 @@ public:
     WorldSerializationCallback m_serializationCallback;
 };
 
-extern void __cdecl SetSurfaceRestoreHandler(SurfaceRestoreFn handler);
-
 #endif // GRUNTZ_WAP_WAP_H

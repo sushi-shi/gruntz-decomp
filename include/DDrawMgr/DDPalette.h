@@ -94,8 +94,6 @@ struct DDModeInfo {
 
 class CSmackMgr;
 
-extern i32 RestoreLostSurfaces();
-
 HRESULT WINAPI DdEnumModesCallback(DDSURFACEDESC* mode, LPVOID context);
 
 #include <ddraw.h>

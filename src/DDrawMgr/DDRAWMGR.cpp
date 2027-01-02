@@ -707,12 +707,12 @@ b32 CDirectDrawMgr::GetDisplayMode(i32* pWidth, i32* pHeight, i32* pBpp) {
 }
 
 RVA(0x001437e0, 0xa)
-void SetSurfaceRestoreHandler(SurfaceRestoreFn handler) {
+void CDirectDrawMgr::SetSurfaceRestoreHandler(SurfaceRestoreFn handler) {
     g_restoreHandler = handler;
 }
 
 RVA(0x001437f0, 0x1b)
-b32 RestoreLostSurfaces() {
+b32 CDirectDrawMgr::RestoreLostSurfaces() {
     if (g_restoreHandler) {
         return g_restoreHandler();
     }

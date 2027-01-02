@@ -119,6 +119,9 @@ public:
 
     IDirectDrawSurface* GetGDISurface();
 
+    static void SetSurfaceRestoreHandler(b32(__cdecl* handler)());
+    static b32 RestoreLostSurfaces();
+
     i32 GetFreeVidMem();
 
     static void ReportError(char* file, i32 line, HRESULT hr);
