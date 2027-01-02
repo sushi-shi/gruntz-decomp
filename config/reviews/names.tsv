@@ -8278,7 +8278,7 @@ file:TypedList.h	file	TypedList.h	include/Lith/TypedList.h	154	ours				c66d46775
 class:CLTList	class	CLTList	include/Lith/TypedList.h	4	ours			not judged: no destructor or default constructor has a jump	3b641cb86825	keep	ours: the typed view of CBaseList that every list class of rezmgr.h and virtlist.h writes out; the word is the later SDK's (ltlink.h)
 method:CLTList::GetFirst	method	CLTList::GetFirst	include/Lith/TypedList.h	0	ours			not judged: no retail address	41b1d0c1b8cb	keep	inferred: each list of rezmgr.h and rezhash.h redeclares GetFirst with its own type this way
 method:CLTList::GetLast	method	CLTList::GetLast	include/Lith/TypedList.h	0	ours			not judged: no retail address	41b1d0c1b8cb	keep	inferred: CBaseList::GetLast with the type of the list
-file:basehash.h	file	basehash.h	include/Lith/basehash.h	160	lineage	avp2-lith-basehash-h			f625c9d9c66f	auto:lineage	
+file:basehash.h	file	basehash.h	include/Lith/basehash.h	159	lineage	avp2-lith-basehash-h			f625c9d9c66f	auto:lineage	
 class:CBaseHash	class	CBaseHash	include/Lith/basehash.h	41	lineage	avp2-lith-basehash-h		not judged: no destructor or default constructor has a jump	a70b48c98310	auto:lineage	
 class:CBaseHash::CHashBin	class	CBaseHash::CHashBin	include/Lith/basehash.h	2	lineage	avp2-lith-basehash-h		not judged: no destructor or default constructor has a jump	a70b48c98310	auto:lineage	
 class:CBaseHashItem	class	CBaseHashItem	include/Lith/basehash.h	64	lineage	avp2-lith-basehash-h		not judged: no destructor or default constructor has a jump	a70b48c98310	auto:lineage	
@@ -8299,7 +8299,7 @@ method:CBaseHashItem::Next	method	CBaseHashItem::Next	include/Lith/basehash.h	4	
 method:CBaseHashItem::NextInBin	method	CBaseHashItem::NextInBin	include/Lith/basehash.h	4	lineage	avp2-lith-basehash-h		not judged: no retail address	6ae183009171	auto:lineage	
 method:CBaseHashItem::Prev	method	CBaseHashItem::Prev	include/Lith/basehash.h	4	lineage	avp2-lith-basehash-h		not judged: library object	6ae183009171	auto:lineage	
 method:CBaseHashItem::PrevInBin	method	CBaseHashItem::PrevInBin	include/Lith/basehash.h	4	lineage	avp2-lith-basehash-h		not judged: no retail address	6ae183009171	auto:lineage	
-file:baselist.h	file	baselist.h	include/Lith/baselist.h	165	lineage	avp2-lith-baselist-h			5976cadf8975	auto:lineage	
+file:baselist.h	file	baselist.h	include/Lith/baselist.h	164	lineage	avp2-lith-baselist-h			5976cadf8975	auto:lineage	
 class:CBaseList	class	CBaseList	include/Lith/baselist.h	25	lineage	avp2-lith-baselist-h		not judged: no destructor or default constructor has a jump	21a2384081ce	auto:lineage	
 class:CBaseListItem	class	CBaseListItem	include/Lith/baselist.h	55	lineage	avp2-lith-baselist-h		not judged: no destructor or default constructor has a jump	21a2384081ce	auto:lineage	
 field:CBaseList::m_pFirst	field	CBaseList::m_pFirst	include/Lith/baselist.h	10	lineage	avp2-lith-baselist-h			e51bdfa15ae3	auto:lineage	
@@ -8317,7 +8317,7 @@ method:CBaseList::InsertFirst	method	CBaseList::InsertFirst	include/Lith/baselis
 method:CBaseList::InsertLast	method	CBaseList::InsertLast	include/Lith/baselist.h	3	lineage	avp2-lith-baselist-h		not judged: library object	a6c33b0673c2	auto:lineage	
 method:CBaseListItem::Next	method	CBaseListItem::Next	include/Lith/baselist.h	11	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
 method:CBaseListItem::Prev	method	CBaseListItem::Prev	include/Lith/baselist.h	3	lineage	avp2-lith-baselist-h		not judged: no retail address	a6c33b0673c2	auto:lineage	
-file:baselistcounter.h	file	baselistcounter.h	include/Lith/baselistcounter.h	159	lineage	avp2-lith-baselistcounter-h			c6e372daac63	auto:lineage	
+file:baselistcounter.h	file	baselistcounter.h	include/Lith/baselistcounter.h	158	lineage	avp2-lith-baselistcounter-h			c6e372daac63	auto:lineage	
 class:CBaseListCounter	class	CBaseListCounter	include/Lith/baselistcounter.h	6	lineage	avp2-lith-baselistcounter-h		not judged: no destructor or default constructor has a jump	0b1443c2f22f	auto:lineage	
 class:CBaseListCounterItem	class	CBaseListCounterItem	include/Lith/baselistcounter.h	8	lineage	avp2-lith-baselistcounter-h		not judged: no destructor or default constructor has a jump	0b1443c2f22f	auto:lineage	
 field:CBaseListCounter::m_nCount	field	CBaseListCounter::m_nCount	include/Lith/baselistcounter.h	9	lineage	avp2-lith-baselistcounter-h			690e9c1e676d	auto:lineage	
@@ -8334,7 +8334,7 @@ method:CBaseListCounter::InsertLast	method	CBaseListCounter::InsertLast	include/
 method:CBaseListCounter::IsEmpty	method	CBaseListCounter::IsEmpty	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
 method:CBaseListCounterItem::Next	method	CBaseListCounterItem::Next	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
 method:CBaseListCounterItem::Prev	method	CBaseListCounterItem::Prev	include/Lith/baselistcounter.h	0	lineage	avp2-lith-baselistcounter-h		not judged: no retail address	210bc4300f72	auto:lineage	
-file:dprintf.h	file	dprintf.h	include/Lith/dprintf.h	160	lineage	avp2-lith-dprintf-h			6866f750f5e8	auto:lineage	
+file:dprintf.h	file	dprintf.h	include/Lith/dprintf.h	159	lineage	avp2-lith-dprintf-h			6866f750f5e8	auto:lineage	
 function:dclrscr	function	dclrscr	include/Lith/dprintf.h	1	lineage	avp2-lith-dprintf-h		not judged: library object	6b044c1d6758	auto:lineage	
 function:dgotoxy	function	dgotoxy	include/Lith/dprintf.h	3	lineage	avp2-lith-dprintf-h		not judged: library object	6b044c1d6758	auto:lineage	
 function:dprintf	function	dprintf	include/Lith/dprintf.h	1	lineage	avp2-lith-dprintf-h		not judged: library object	6b044c1d6758	auto:lineage	
@@ -8362,8 +8362,8 @@ macro:MaxExcludeRegions	macro	MaxExcludeRegions	include/Lith/dprintfinternals.h	
 method:dprintfExcludeRegions::Add	method	dprintfExcludeRegions::Add	include/Lith/dprintfinternals.h	1	lineage	dprintf-private-declaration-placement		not judged: library object	a92e73d02eed	auto:lineage	
 method:dprintfExcludeRegions::In	method	dprintfExcludeRegions::In	include/Lith/dprintfinternals.h	6	lineage	dprintf-private-declaration-placement		not judged: library object	a92e73d02eed	auto:lineage	
 method:dprintfExcludeRegions::Scan	method	dprintfExcludeRegions::Scan	include/Lith/dprintfinternals.h	1	lineage	dprintf-private-declaration-placement		not judged: library object	a92e73d02eed	auto:lineage	
-file:lith.h	file	lith.h	include/Lith/lith.h	159	lineage	avp2-lith-lith-h			4c0fb29f5969	auto:lineage	
-file:lithtypes.h	file	lithtypes.h	include/Lith/lithtypes.h	167	lineage	avp2-lith-lithtypes-h			fb41ab84467b	auto:lineage	
+file:lith.h	file	lith.h	include/Lith/lith.h	158	lineage	avp2-lith-lith-h			4c0fb29f5969	auto:lineage	
+file:lithtypes.h	file	lithtypes.h	include/Lith/lithtypes.h	166	lineage	avp2-lith-lithtypes-h			fb41ab84467b	auto:lineage	
 macro:ASSERT	macro	ASSERT	include/Lith/lithtypes.h	14	lineage	avp2-lith-lithtypes-h			c8ec1fc4e654	auto:lineage	
 typedef:BOOL	typedef	BOOL	include/Lith/lithtypes.h	387	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 typedef:BYTE	typedef	BYTE	include/Lith/lithtypes.h	134	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
@@ -8375,7 +8375,7 @@ typedef:UINT16	typedef	UINT16	include/Lith/lithtypes.h	0	lineage	avp2-lith-litht
 typedef:UINT32	typedef	UINT32	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 typedef:UINT8	typedef	UINT8	include/Lith/lithtypes.h	0	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
 typedef:WORD	typedef	WORD	include/Lith/lithtypes.h	144	lineage	avp2-lith-lithtypes-h			0716238383a2	auto:lineage	
-file:virtlist.h	file	virtlist.h	include/Lith/virtlist.h	160	lineage	avp2-lith-virtlist-h			77f2b0d976d9	auto:lineage	
+file:virtlist.h	file	virtlist.h	include/Lith/virtlist.h	159	lineage	avp2-lith-virtlist-h			77f2b0d976d9	auto:lineage	
 class:CVirtBaseList	class	CVirtBaseList	include/Lith/virtlist.h	12	lineage	avp2-lith-virtlist-h		not judged: no destructor or default constructor has a jump	453b54b3d97c	auto:lineage	
 class:CVirtBaseListItem	class	CVirtBaseListItem	include/Lith/virtlist.h	25	lineage	avp2-lith-virtlist-h		not judged: no destructor or default constructor has a jump	453b54b3d97c	auto:lineage	
 field:CVirtBaseList::m_pFirst	field	CVirtBaseList::m_pFirst	include/Lith/virtlist.h	9	lineage	avp2-lith-virtlist-h			5474c93b04c4	auto:lineage	
@@ -8924,7 +8924,7 @@ method:CRegMgr::Set	method	CRegMgr::Set	include/RegMgr/RegMgr.h	42	ours			not ju
 method:CRegMgr::SetSubKey	method	CRegMgr::SetSubKey	include/RegMgr/RegMgr.h	1	ours			not judged: library object	5e9a29ab5121	proven	regmgr.h of No One Lives Forever: the class and its method, word for word
 method:CRegMgr::Term	method	CRegMgr::Term	include/RegMgr/RegMgr.h	2	ours			not judged: library object	5e9a29ab5121	proven	regmgr.h of No One Lives Forever: the class and its method, word for word
 file:RegMgr/StdAfx.h	file	StdAfx.h	include/RegMgr/StdAfx.h	1	lineage	src-libs-regmgr32-stdafx-h			43a053e76000	auto:lineage	
-file:RezTypeTag.h	file	RezTypeTag.h	include/RezMgr/RezTypeTag.h	159	ours				f467701f4ffe	keep	holds the enum of that name
+file:RezTypeTag.h	file	RezTypeTag.h	include/RezMgr/RezTypeTag.h	158	ours				f467701f4ffe	keep	holds the enum of that name
 enum:RezTypeTag	enum	RezTypeTag	include/RezMgr/RezTypeTag.h	1	ours				de4d951dd80f	keep	ours; the four-character types of the .REZ directory
 enumerator:RezTypeTag::REZ_TAG_ANI	enumerator	RezTypeTag::REZ_TAG_ANI	include/RezMgr/RezTypeTag.h	2	ours				c5ca3fe3e1b8	keep	the extension that the value spells
 enumerator:RezTypeTag::REZ_TAG_BMP	enumerator	RezTypeTag::REZ_TAG_BMP	include/RezMgr/RezTypeTag.h	4	ours				c5ca3fe3e1b8	keep	renamed from RezTypeTag::IMGTAG_PMB. 0x424d50 is 'BMP', as the other tags spell their extension; the old name read the bytes backwards and had a second prefix
@@ -8938,7 +8938,7 @@ enumerator:RezTypeTag::REZ_TAG_WAV	enumerator	RezTypeTag::REZ_TAG_WAV	include/Re
 enumerator:RezTypeTag::REZ_TAG_WWD	enumerator	RezTypeTag::REZ_TAG_WWD	include/RezMgr/RezTypeTag.h	10	ours				c5ca3fe3e1b8	keep	the extension that the value spells
 enumerator:RezTypeTag::REZ_TAG_XMI	enumerator	RezTypeTag::REZ_TAG_XMI	include/RezMgr/RezTypeTag.h	9	ours				c5ca3fe3e1b8	keep	the extension that the value spells
 file:RezMgr/StdAfx.h	file	StdAfx.h	include/RezMgr/StdAfx.h	3	lineage	avp2-rezmgr-stdafx-h			43a053e76000	auto:lineage	
-file:rezfile.h	file	rezfile.h	include/RezMgr/rezfile.h	159	lineage	avp2-rezmgr-rezfile-h			7e7b19e7f1b2	auto:lineage	
+file:rezfile.h	file	rezfile.h	include/RezMgr/rezfile.h	158	lineage	avp2-rezmgr-rezfile-h			7e7b19e7f1b2	auto:lineage	
 class:CBaseRezFile	class	CBaseRezFile	include/RezMgr/rezfile.h	28	lineage	avp2-rezmgr-rezfile-h		not judged: no destructor or default constructor has a jump	880cdfe275f7	auto:lineage	
 class:CBaseRezFileList	class	CBaseRezFileList	include/RezMgr/rezfile.h	2	lineage	avp2-rezmgr-rezfile-h		not judged: no destructor or default constructor has a jump	880cdfe275f7	auto:lineage	
 class:CRezFile	class	CRezFile	include/RezMgr/rezfile.h	12	lineage	avp2-rezmgr-rezfile-h		not judged: no destructor or default constructor has a jump	880cdfe275f7	auto:lineage	
@@ -8995,7 +8995,7 @@ method:CRezFileSingleFile::Write	method	CRezFileSingleFile::Write	include/RezMgr
 method:CRezFileSingleFileList::GetFirst	method	CRezFileSingleFileList::GetFirst	include/RezMgr/rezfile.h	3	lineage	avp2-rezmgr-rezfile-h		not judged: no retail address	b0b4a171ac86	auto:lineage	
 method:CRezFileSingleFileList::GetLast	method	CRezFileSingleFileList::GetLast	include/RezMgr/rezfile.h	1	lineage	avp2-rezmgr-rezfile-h		not judged: no retail address	b0b4a171ac86	auto:lineage	
 method:CRezFileSingleFileList::VirtualFoo	method	CRezFileSingleFileList::VirtualFoo	include/RezMgr/rezfile.h	0	lineage	avp2-rezmgr-rezfile-h		not judged: library object	b0b4a171ac86	auto:lineage	
-file:rezhash.h	file	rezhash.h	include/RezMgr/rezhash.h	159	lineage	avp2-rezmgr-rezhash-h			729732318d4c	auto:lineage	
+file:rezhash.h	file	rezhash.h	include/RezMgr/rezhash.h	158	lineage	avp2-rezmgr-rezhash-h			729732318d4c	auto:lineage	
 class:CRezDirHash	class	CRezDirHash	include/RezMgr/rezhash.h	28	lineage	avp2-rezmgr-rezhash-h		not judged: no destructor or default constructor has a jump	cef262f3722f	auto:lineage	
 class:CRezDirHashTable	class	CRezDirHashTable	include/RezMgr/rezhash.h	6	lineage	avp2-rezmgr-rezhash-h		not judged: no destructor or default constructor has a jump	cef262f3722f	auto:lineage	
 class:CRezItmHashByID	class	CRezItmHashByID	include/RezMgr/rezhash.h	19	lineage	avp2-rezmgr-rezhash-h		not judged: no destructor or default constructor has a jump	cef262f3722f	auto:lineage	
@@ -9070,7 +9070,7 @@ method:CRezTypeHashTable::GetFirstInBin	method	CRezTypeHashTable::GetFirstInBin	
 method:CRezTypeHashTable::GetLast	method	CRezTypeHashTable::GetLast	include/RezMgr/rezhash.h	0	lineage	avp2-rezmgr-rezhash-h		not judged: no retail address	1511172ceed2	auto:lineage	
 method:CRezTypeHashTable::HashFunc	method	CRezTypeHashTable::HashFunc	include/RezMgr/rezhash.h	2	lineage	avp2-rezmgr-rezhash-h		not judged: library object	1511172ceed2	auto:lineage	
 method:CRezTypeHashTable::Insert	method	CRezTypeHashTable::Insert	include/RezMgr/rezhash.h	1	lineage	avp2-rezmgr-rezhash-h		not judged: no retail address	1511172ceed2	auto:lineage	
-file:rezmgr.h	file	rezmgr.h	include/RezMgr/rezmgr.h	159	lineage	avp2-rezmgr-rezmgr-h			2aa59e5dfefb	auto:lineage	
+file:rezmgr.h	file	rezmgr.h	include/RezMgr/rezmgr.h	158	lineage	avp2-rezmgr-rezmgr-h			2aa59e5dfefb	auto:lineage	
 class:CRezDir	class	CRezDir	include/RezMgr/rezmgr.h	208	string	word in: CRezDir::Load Failed! (File is not sorted!)		not judged: no destructor or default constructor has a jump	9571030b1d05	proven	lineage: rezmgr.h; the error text CRezDir::Load Failed! quotes it
 class:CRezItm	class	CRezItm	include/RezMgr/rezmgr.h	153	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
 class:CRezMgr	class	CRezMgr	include/RezMgr/rezmgr.h	56	lineage	avp2-rezmgr-rezmgr-h		not judged: no destructor or default constructor has a jump	2db7932bbab5	auto:lineage	
@@ -9261,7 +9261,7 @@ struct:FileDirEntryDirHeader	struct	FileDirEntryDirHeader	include/RezMgr/rezmgri
 struct:FileDirEntryHeader	struct	FileDirEntryHeader	include/RezMgr/rezmgrinternals.h	0	lineage	rez-serialized-header-fields		not judged: no destructor or default constructor has a jump	700fede644e8	auto:lineage	
 struct:FileDirEntryRezHeader	struct	FileDirEntryRezHeader	include/RezMgr/rezmgrinternals.h	1	lineage	rez-serialized-header-fields		not judged: no destructor or default constructor has a jump	700fede644e8	auto:lineage	
 struct:FileMainHeaderStruct	struct	FileMainHeaderStruct	include/RezMgr/rezmgrinternals.h	3	lineage	rez-serialized-header-fields		not judged: no destructor or default constructor has a jump	700fede644e8	auto:lineage	
-file:reztypes.h	file	reztypes.h	include/RezMgr/reztypes.h	159	lineage	avp2-rezmgr-reztypes-h			567d649feb57	auto:lineage	
+file:reztypes.h	file	reztypes.h	include/RezMgr/reztypes.h	158	lineage	avp2-rezmgr-reztypes-h			567d649feb57	auto:lineage	
 typedef:REZCDIRNAME	typedef	REZCDIRNAME	include/RezMgr/reztypes.h	7	lineage	avp2-rezmgr-reztypes-h			d39332252bec	auto:lineage	
 typedef:REZCNAME	typedef	REZCNAME	include/RezMgr/reztypes.h	6	lineage	avp2-rezmgr-reztypes-h			d39332252bec	auto:lineage	
 typedef:REZDESC	typedef	REZDESC	include/RezMgr/reztypes.h	2	lineage	avp2-rezmgr-reztypes-h			d39332252bec	auto:lineage	
