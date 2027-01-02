@@ -921,7 +921,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
             if (sw->GetRequiredPickupType() == PICKUP_NONE) {
                 sw->SetDown();
             } else {
-                if (sw->GetRequiredPickupType() == ACTIVE_OR_SAVED_TOOL(g)
+                if (sw->GetRequiredPickupType() == g->GetEquippedToolType()
                     || sw->GetRequiredPickupType() == g->GetCarriedToyType()) {
                     sw->SetDown();
                 } else {
@@ -3092,8 +3092,8 @@ b32 CGruntMgr::OnAction(
                 i32 hitPlayerIndex = hit->GetPlayerIndex();
                 if (hitPlayerIndex == g_curPlayer && g_traitorMode == false
                     && (selectedGrunt != hit
-                        || (ACTIVE_OR_SAVED_TOOL(hit) != PICKUP_SPY
-                            && ACTIVE_OR_SAVED_TOOL(hit) != PICKUP_WAND))) {
+                        || (hit->GetEquippedToolType() != PICKUP_SPY
+                            && hit->GetEquippedToolType() != PICKUP_WAND))) {
                     g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
                         selectedGrunt,
                         VOICE_ACKNOWLEDGE_BADCOMMAND,
@@ -4211,7 +4211,7 @@ b32 CGruntMgr::ConvertGrunt(
     }
     CDynamic* sourceObject = sourceGrunt->GetSpriteObject();
     DECLARE_TILE_CENTER(sourceObject, spawnX, spawnY)
-    PickupType toolType = SAVED_OR_ACTIVE_TOOL(sourceGrunt);
+    PickupType toolType = sourceGrunt->GetEquippedToolType();
     PickupType carriedToyType = sourceGrunt->GetCarriedToyType();
     this->RemoveGrunt(srcPlayerIndex, srcUnitIndex, DEATH_REMOVE, dstPlayerIndex);
     CDynamicMgr* spriteGroup = m_world->GetDynamicMgr();

@@ -1068,7 +1068,7 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     CPoint pathHead = *static_cast<CPoint*>(path->GetHead());
     CPoint current = unit->GetCurLocation();
     MapCell pathHeadCell = m_mapMgr->CellAt(pathHead.x, pathHead.y);
-    PickupType prim = ACTIVE_OR_SAVED_TOOL(unit);
+    PickupType prim = unit->GetEquippedToolType();
 
     MapCell currentCell = m_mapMgr->CellAt(unit->GetCurLocation().x, unit->GetCurLocation().y);
 
@@ -1864,7 +1864,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     i32 ownFlags = m_mapMgr->CellAt(first.x, first.y).m_flags;
 
     i32 maskFlags = ownFlags & ~IDX(CELL_FLAG_OCCUPIED);
-    PickupType type = ACTIVE_OR_SAVED_TOOL(g);
+    PickupType type = g->GetEquippedToolType();
 
     if ((dest.m_flags & IDX(CELL_FLAG_SPIKEZ)) && g->GetAiState() == AISTATE_RETURN
         && SAVED_OR_ACTIVE_TOOL(g) != PICKUP_GRAVITYBOOTZ) {

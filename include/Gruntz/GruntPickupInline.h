@@ -12,9 +12,6 @@
     ((grunt->GetActivePickupType() > PICKUP_TOOLZ_LAST) ? grunt->GetSavedToolType()                \
                                                         : grunt->GetActivePickupType())
 
-#define ACTIVE_OR_SAVED_TOOL_OF(grunt, activePickupType)                                           \
-    ((activePickupType <= PICKUP_TOOLZ_LAST) ? activePickupType : grunt->GetSavedToolType())
-
 #define ADD_BATTLEZ_TRAVERSAL_FLAGS(grunt, flags)                                                  \
     {                                                                                              \
         if ((grunt)->GetEquippedToolType() == PICKUP_TOOB) {                                       \

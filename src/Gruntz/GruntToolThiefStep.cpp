@@ -134,15 +134,14 @@ b32 CGrunt::UpdateToolThief() {
             for (i32 unit = 0; unit < TM_UNITS_PER_PLAYER; unit++) {
                 CGrunt* candidate = g_pGruntzMgr->GetGruntMgr()->UnitAt(IDX(PLAYER_SLOT_0), unit);
                 if (candidate != NULL && candidate->IsEntranceCommitted() != false) {
-                    PickupType active = candidate->GetActivePickupType();
-                    if (ACTIVE_OR_SAVED_TOOL_OF(candidate, active) != PICKUP_NONE
-                        && ACTIVE_OR_SAVED_TOOL_OF(candidate, active) != PICKUP_WARPSTONE
-                        && ACTIVE_OR_SAVED_TOOL_OF(candidate, active) != PICKUP_BOMB) {
+                    if (candidate->GetEquippedToolType() != PICKUP_NONE
+                        && candidate->GetEquippedToolType() != PICKUP_WARPSTONE
+                        && candidate->GetEquippedToolType() != PICKUP_BOMB) {
                         b32 seekable = true;
                         if (candidate->GetPowerupType() == PICKUP_GHOST) {
                             seekable = false;
                         }
-                        if (ACTIVE_OR_SAVED_TOOL_OF(candidate, active) == PICKUP_WARPSTONE) {
+                        if (candidate->GetEquippedToolType() == PICKUP_WARPSTONE) {
                             seekable = false;
                         }
                         if (seekable) {

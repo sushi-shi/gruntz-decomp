@@ -97,7 +97,7 @@ b32 CSBI_SideTab::SetItemImage() {
     }
     i32 iconIndex;
     if (m_sampleMode == STATUS_SAMPLE_TOOL) {
-        iconIndex = IDX(ACTIVE_OR_SAVED_TOOL(unit));
+        iconIndex = IDX(unit->GetEquippedToolType());
         if (iconIndex == IDX(PICKUP_NONE)) {
             m_sampleMode = STATUS_SAMPLE_HEALTH;
         }
