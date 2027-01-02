@@ -72,14 +72,13 @@ b32 CSBI_FlashingImageSet::Update(unsigned long) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5c10, 0x54)
 b32 CSBI_FlashingImageSet::Draw() {
-    CImage* cel = m_frameSet->GetAt(m_frameIndex);
-    SetFrame(cel);
-    if (cel != NULL) {
+    SetFrame(m_frameSet->GetAt(m_frameIndex));
+    if (m_frame != NULL) {
         CVirtPage* surfaceCtx = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
-        cel->RenderFrame(
+        m_frame->RenderFrame(
             surfaceCtx,
-            cel->GetAnchorX() + m_rect.left,
-            cel->GetAnchorY() + m_rect.top,
+            m_frame->GetAnchorX() + m_rect.left,
+            m_frame->GetAnchorY() + m_rect.top,
             IDX(SPRITE_STATE_NONE)
         );
     }

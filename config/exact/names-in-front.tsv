@@ -88,11 +88,6 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x0dfd00	projectile	68764	68736 to 68767	-	-	-	0x0dfd00	99.9957	?Move@CProjectile@@UAEXXZ
 0x0e5410	savemgr	72872	72692 to 72934	-	-	-	0x0e5410	83.7083	?Encode@CSaveMgr@@QAEHPAX@Z
 0x0e5460	savemgr	-	-	-	-	-	0x0e5410	83.7600	?Decode@CSaveMgr@@QAEHPAX@Z
-0x0e5c10	sbi_flashingimageset	68703	68702 to 68705	-	-	-	0x0e5c10	77.1515	?Draw@CSBI_FlashingImageSet@@UAEHXZ
-0x0e6dd0	sbi_image	69070	69065 to 69071	-	-	-	0x0e6dd0	74.0714	?Draw@CSBI_Image@@UAEHXZ
-0x0e7440	sbi_imageset	66784	66781 to 66784	-	-	-	0x0e7440	87.8421	?Draw@CSBI_ImageSet@@UAEHXZ
-0x0e7b00	sbi_imagesetani	67584	67581 to 67584	-	-	-	0x0e7b00	99.7333	?Draw@CSBI_ImageSetAni@@UAEHXZ
-0x0eb880	sbi_warlordhead	67578	67576 to 67579	-	-	-	0x0eb880	96.4189	?Draw@CSBI_WarlordHead@@UAEHXZ
 0x14e540	shadetablecache	32904	32904	-	-	-	0x14e540	87.5275	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z
 0x14e9f0	shadetablecache	-	-	-	-	-	0x14e540	99.2571	?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z
 0x14eef0	shadetablecache	-	-	-	-	-	0x14e540	83.5227	?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ

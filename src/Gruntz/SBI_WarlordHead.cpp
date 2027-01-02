@@ -97,13 +97,12 @@ b32 CSBI_WarlordHead::Draw() {
             );
         }
 
-        CImage* head = m_frameSet->GetAt(m_frameIndex);
-        SetFrame(head);
-        if (head != NULL) {
-            head->RenderFrame(
+        SetFrame(m_frameSet->GetAt(m_frameIndex));
+        if (m_frame != NULL) {
+            m_frame->RenderFrame(
                 target,
-                m_rect.left + head->GetAnchorX(),
-                m_rect.top + head->GetAnchorY(),
+                m_rect.left + m_frame->GetAnchorX(),
+                m_rect.top + m_frame->GetAnchorY(),
                 IDX(SPRITE_STATE_NONE)
             );
         }

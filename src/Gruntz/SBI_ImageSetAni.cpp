@@ -81,13 +81,12 @@ b32 CSBI_ImageSetAni::Update(unsigned long) {
 RVA(0x000e7b00, 0xe1)
 b32 CSBI_ImageSetAni::Draw() {
     if (m_redrawFrames > 0) {
-        CImage* image = m_frameSet->GetAt(m_frameIndex);
-        SetFrame(image);
-        if (image != NULL) {
-            image->RenderFrame(
+        SetFrame(m_frameSet->GetAt(m_frameIndex));
+        if (m_frame != NULL) {
+            m_frame->RenderFrame(
                 g_pGruntzMgr->World()->GetPageMgr()->GetBackPage(),
-                m_rect.left + image->GetAnchorX(),
-                m_rect.top + image->GetAnchorY(),
+                m_rect.left + m_frame->GetAnchorX(),
+                m_rect.top + m_frame->GetAnchorY(),
                 IDX(SPRITE_STATE_NONE)
             );
         }

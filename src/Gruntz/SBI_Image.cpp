@@ -61,12 +61,11 @@ RVA(0x000e6dd0, 0x45)
 b32 CSBI_Image::Draw() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
-        CImage* image = m_frame;
-        if (image != NULL) {
-            image->RenderFrame(
+        if (m_frame != NULL) {
+            m_frame->RenderFrame(
                 g_pGruntzMgr->World()->GetPageMgr()->GetBackPage(),
-                m_rect.left + image->GetAnchorX(),
-                m_rect.top + image->GetAnchorY(),
+                m_rect.left + m_frame->GetAnchorX(),
+                m_rect.top + m_frame->GetAnchorY(),
                 IDX(SPRITE_STATE_NONE)
             );
         }

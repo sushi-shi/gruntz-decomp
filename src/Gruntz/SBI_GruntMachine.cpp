@@ -83,30 +83,27 @@ b32 CSBI_GruntMachine::Draw() {
 
         CVirtPage* target = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
 
-        CImage* image = m_backgroundImage;
-        if (image != NULL) {
-            image->RenderFrame(
+        if (m_backgroundImage != NULL) {
+            m_backgroundImage->RenderFrame(
                 target,
-                m_rect.left + image->GetAnchorX(),
-                m_rect.top + image->GetAnchorY(),
+                m_rect.left + m_backgroundImage->GetAnchorX(),
+                m_rect.top + m_backgroundImage->GetAnchorY(),
                 IDX(SPRITE_STATE_NONE)
             );
         }
-        image = m_rightFrame;
-        if (image != NULL) {
-            image->RenderFrame(
+        if (m_rightFrame != NULL) {
+            m_rightFrame->RenderFrame(
                 target,
-                m_rect.left + image->GetAnchorX() + 44,
-                m_rect.top + image->GetAnchorY(),
+                m_rect.left + m_rightFrame->GetAnchorX() + 44,
+                m_rect.top + m_rightFrame->GetAnchorY(),
                 IDX(SPRITE_STATE_NONE)
             );
         }
-        image = m_leftFrame;
-        if (image != NULL) {
-            image->RenderFrame(
+        if (m_leftFrame != NULL) {
+            m_leftFrame->RenderFrame(
                 target,
-                m_rect.left + image->GetAnchorX(),
-                m_rect.top + image->GetAnchorY(),
+                m_rect.left + m_leftFrame->GetAnchorX(),
+                m_rect.top + m_leftFrame->GetAnchorY(),
                 IDX(SPRITE_STATE_NONE)
             );
         }
