@@ -58,8 +58,8 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x0f42f0	gruntsmartchaserstep	68719	68672 to 68735	-	-	-	0x0f42f0	99.6252	?UpdateSmartChaser@CGrunt@@QAEHXZ
 0x0f8240	gruntwandzstep	68715	68608 to 68863	-	-	-	0x0f8240	99.9052	?UpdateWandz@CGrunt@@QAEHXZ
 0x082250	gruntzmapmgr	72884	72884	-	-	-	0x082250	99.7500	?IsDirectPath@CGruntzMapMgr@@QAEHHHHH@Z
-0x083450	gruntzmgr	80186	80185 to 80186	-	-	-	0x083450	99.7523	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z
-0x0862f0	gruntzmgr	78873	78873 to 78874	-	-	-	0x0862f0	99.9830	?OnCommand@CGruntzMgr@@UAEHGIJ@Z
+0x083450	gruntzmgr	77614	77614 to 77615	-	-	-	0x083450	99.7523	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z
+0x0862f0	gruntzmgr	78874	78874	-	-	-	0x0862f0	99.9830	?OnCommand@CGruntzMgr@@UAEHGIJ@Z
 0x092250	gruntzmgr	-	-	-	-	-	0x083450	91.9480	?ScanObjectsInRect@CGruntzMgr@@QAEHHHPAUtagRECT@@HP6AHPAVCDynamic@@H@ZH@Z
 0x0b1ee0	hazardlogic	72913	72913	-	-	-	0x0b1ee0	96.4494	?Stop@CSpotLight@@QAEHXZ
 0x0b4020	hazardlogic	-	-	-	-	-	0x0b1ee0	99.9899	?Moving@CPathHazard@@UAEHXZ
