@@ -50,8 +50,9 @@ inline CPoint ScreenTile(CDynamic* object) {
 }
 
 inline CPoint ScreenTile(CGrunt* unit) {
-    CDynamic* object = unit->GetSpriteObject();
-    CPoint out(object->m_screenX, object->m_screenY);
+    i32 x = unit->m_object->m_screenX;
+    i32 y = unit->m_object->m_screenY;
+    CPoint out(x, y);
     ScreenTile(&out);
     return out;
 }

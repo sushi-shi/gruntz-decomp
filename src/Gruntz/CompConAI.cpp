@@ -600,31 +600,11 @@ candidateFound:
     return true;
 }
 
-static inline void ExcludeBattlezSpecialAct(CGrunt* unit, const char* name, b32& eligible) {
-    if (unit->IsAnimationAct(name)) {
-        eligible = false;
-    }
-}
-
-static inline bool UpdateBattlezSpecialEligibility(CGrunt* unit, b32& eligible) {
-    ExcludeBattlezSpecialAct(unit, "I", eligible);
-    ExcludeBattlezSpecialAct(unit, "G", eligible);
-    ExcludeBattlezSpecialAct(unit, "L", eligible);
-    if (unit->IsAnimationAct("P")) {
-        return false;
-    }
-    ExcludeBattlezSpecialAct(unit, "J", eligible);
-    ExcludeBattlezSpecialAct(unit, "C", eligible);
-    ExcludeBattlezSpecialAct(unit, "R", eligible);
-    return true;
-}
-
 static inline void DelayOrdersAfterEscape(CGrunt* unit) {
     unit->m_arrivalRerollTiming.Clear();
     unit->m_arrivalRerollTiming.Start(8000);
 }
 
-// @early-stop
 RVA(0x000267c0, 0x2850)
 b32 CCompConAI::UpdateAllGruntz() {
     m_roundRobinTick++;
@@ -828,8 +808,26 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (unit->IsBusy() != false) {
                 special = false;
             }
-            if (!UpdateBattlezSpecialEligibility(unit, special)) {
+            if (unit->IsAnimationAct("I")) {
+                special = false;
+            }
+            if (unit->IsAnimationAct("G")) {
+                special = false;
+            }
+            if (unit->IsAnimationAct("L")) {
+                special = false;
+            }
+            if (unit->IsAnimationAct("P")) {
                 return false;
+            }
+            if (unit->IsAnimationAct("J")) {
+                special = false;
+            }
+            if (unit->IsAnimationAct("C")) {
+                special = false;
+            }
+            if (unit->IsAnimationAct("R")) {
+                special = false;
             }
             if (unit->GetPowerupType() == PICKUP_GHOST) {
                 special = false;
@@ -885,15 +883,11 @@ b32 CCompConAI::UpdateAllGruntz() {
         if (unit->GetEquippedToolType() == PICKUP_WAND && unit->GetHealth() > 26
             && rand() % g_battlezWandUseChanceDenominator == 0) {
             i32 radius = g_ButeMgr.GetInt("Spellz", "SpellRadius", 8);
-            CPoint lowerRight = unit->GetPos();
-            CPoint upperLeft = lowerRight;
-            ScreenTile(&lowerRight);
-            ScreenTile(&upperLeft);
             CRect spell(
-                upperLeft.x - radius,
-                upperLeft.y - radius,
-                lowerRight.x + radius,
-                lowerRight.y + radius
+                ScreenTile(unit).x - radius,
+                ScreenTile(unit).y - radius,
+                ScreenTile(unit).x + radius,
+                ScreenTile(unit).y + radius
             );
             for (i32 player = 0; player < PLAYER_SLOT_COUNT; ++player) {
                 if (player != m_playerIndex) {
@@ -1905,8 +1899,10 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             // Retail bug: the grunt is sent to the distance between two tiles, taken as a tile. It
             // should be sent to a tile.
             if (g->MoveToTile(
-                    (g->GetLocation().x >> TILE_SHIFT_PX) - first.x,
-                    g->GetCurLocation().y - first.y,
+                    CPoint(
+                        (g->GetLocation().x >> TILE_SHIFT_PX) - first.x,
+                        g->GetCurLocation().y - first.y
+                    ),
                     0,
                     BATTLEZ_BLOCKED_TERRAIN | BRICKZ_CELL_OCCUPIED,
                     1,
@@ -1920,9 +1916,10 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                         // Retail bug: the cell is not moved on with the column, so each column asks for the
                         // first cell of its row. It should ask for its own.
                         if (!(rowCell->m_flags & BRICKZ_CELL_OCCUPIED)) {
+                            CPoint start = ScreenTile(g);
                             if (m_mapMgr->FindPathWithEndpointOverrides(
-                                    g->GetScreenTileX(),
-                                    g->GetScreenTileY(),
+                                    start.x,
+                                    start.y,
                                     scanCol,
                                     scan.top,
                                     &path,
