@@ -2689,14 +2689,8 @@ b32 CGrunt::SetBombDestination() {
 }
 
 RVA(0x00052ed0, 0x42)
-b32 CGrunt::SetGruntActionTarget(
-    i32 targetPlayerIndex,
-    i32 targetUnitIndex,
-    i32 targetPxX,
-    i32 targetPxY
-) {
-    CPoint identity(targetPlayerIndex, targetUnitIndex);
-    m_arrivalCell = identity;
+b32 CGrunt::SetGruntActionTarget(CPoint targetId, i32 targetPxX, i32 targetPxY) {
+    m_arrivalCell = targetId;
     m_actionTargetsGrunt = true;
     m_defenderPx.x = (targetPxX & ~TILE_MASK_PX) + TILE_HALF_PX;
     m_defenderPx.y = (targetPxY & ~TILE_MASK_PX) + TILE_HALF_PX;

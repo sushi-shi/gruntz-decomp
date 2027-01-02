@@ -682,8 +682,7 @@ public:
     void FaceTowardTile(i32 tileX, i32 tileY);
     void SnapForward(b32 clearArrivalState);
     b32 SetBombDestination();
-    b32
-    SetGruntActionTarget(i32 targetPlayerIndex, i32 targetUnitIndex, i32 targetPxX, i32 targetPxY);
+    b32 SetGruntActionTarget(CPoint targetId, i32 targetPxX, i32 targetPxY);
     void SnapGrunt(b32 clearArrivalState);
     void SetColor(i32 colorIndex);
     b32 DropTool();

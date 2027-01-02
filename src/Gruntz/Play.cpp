@@ -3863,8 +3863,7 @@ b32 CPlay::ProcessGruntzCommand(
             );
             if (target != NULL && grunt->IsBusy() == false) {
                 grunt->SetGruntActionTarget(
-                    targetPlayerIndex,
-                    targetUnitIndex,
+                    CPoint(targetPlayerIndex, targetUnitIndex),
                     target->GetSpriteObject()->m_screenX,
                     target->GetSpriteObject()->m_screenY
                 );
@@ -3946,7 +3945,11 @@ b32 CPlay::ProcessGruntzCommand(
             }
             i32 targetX = target->GetSpriteObject()->m_screenX;
             i32 targetY = target->GetSpriteObject()->m_screenY;
-            grunt->SetGruntActionTarget(targetXOrPlayerIndex, targetYOrUnitIndex, targetX, targetY);
+            grunt->SetGruntActionTarget(
+                CPoint(targetXOrPlayerIndex, targetYOrUnitIndex),
+                targetX,
+                targetY
+            );
             i32 result = m_mgr->GetGruntMgr()->UseTool(playerIndex, unitIndex, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
                 if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
@@ -4027,8 +4030,7 @@ b32 CPlay::ProcessGruntzCommand(
             );
             if (target != NULL && grunt->IsBusy() == false) {
                 grunt->SetGruntActionTarget(
-                    targetPlayerIndex,
-                    targetUnitIndex,
+                    CPoint(targetPlayerIndex, targetUnitIndex),
                     target->GetSpriteObject()->m_screenX,
                     target->GetSpriteObject()->m_screenY
                 );
@@ -4111,7 +4113,11 @@ b32 CPlay::ProcessGruntzCommand(
             }
             i32 targetX = target->GetSpriteObject()->m_screenX;
             i32 targetY = target->GetSpriteObject()->m_screenY;
-            grunt->SetGruntActionTarget(targetXOrPlayerIndex, targetYOrUnitIndex, targetX, targetY);
+            grunt->SetGruntActionTarget(
+                CPoint(targetXOrPlayerIndex, targetYOrUnitIndex),
+                targetX,
+                targetY
+            );
             i32 result = m_mgr->GetGruntMgr()->UseToy(playerIndex, unitIndex, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
                 if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
