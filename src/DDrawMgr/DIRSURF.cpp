@@ -1411,10 +1411,10 @@ b32 CDirectDrawSurface::ScaleBlit(
     i32 destX,
     i32 destY,
     float scale,
-    i32 mode,
+    b32 useColorKey,
     i32 colorkey
 ) {
-    ImageRotateBlit(destX, destY, pivot, this, src, 0.0f, scale, mode, colorkey);
+    ImageRotateBlit(destX, destY, pivot, this, src, 0.0f, scale, useColorKey, colorkey);
     return true;
 }
 
@@ -1425,7 +1425,7 @@ b32 CDirectDrawSurface::StretchBlit(
     CDirectDrawSurface* src,
     RECT* srcRect,
     RECT* dstRect,
-    i32 mode,
+    b32 useColorKey,
     i32 colorkey
 ) {
     RECT sr;
@@ -1459,7 +1459,7 @@ b32 CDirectDrawSurface::StretchBlit(
         4,
         this,
         src,
-        mode,
+        useColorKey,
         colorkey,
         RASTER_CLIP_NONE,
         RASTER_CLIP_NONE,
@@ -1478,10 +1478,10 @@ b32 CDirectDrawSurface::RotateBlit(
     i32 destX,
     i32 destY,
     float angle,
-    i32 mode,
+    b32 useColorKey,
     i32 colorkey
 ) {
-    ImageRotateBlit(destX, destY, pivot, this, src, angle, 1.0f, mode, colorkey);
+    ImageRotateBlit(destX, destY, pivot, this, src, angle, 1.0f, useColorKey, colorkey);
     return true;
 }
 
@@ -1495,10 +1495,10 @@ b32 CDirectDrawSurface::RotateScaleBlit(
     i32 destY,
     float angle,
     float scale,
-    i32 mode,
+    b32 useColorKey,
     i32 colorkey
 ) {
-    ImageRotateBlit(destX, destY, pivot, this, src, angle, scale, mode, colorkey);
+    ImageRotateBlit(destX, destY, pivot, this, src, angle, scale, useColorKey, colorkey);
     return true;
 }
 

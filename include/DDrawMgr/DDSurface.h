@@ -180,36 +180,42 @@ public:
 
     void Invert();
 
-    i32 ScaleBlit(
+    b32 ScaleBlit(
         CDirectDrawSurface* src,
         i32* pivot,
         i32 destX,
         i32 destY,
         float scale,
-        i32 mode,
+        b32 useColorKey,
         i32 colorkey
     );
-    i32 RotateBlit(
+    b32 RotateBlit(
         CDirectDrawSurface* src,
         i32* pivot,
         i32 destX,
         i32 destY,
         float angle,
-        i32 mode,
+        b32 useColorKey,
         i32 colorkey
     );
-    i32 RotateScaleBlit(
+    b32 RotateScaleBlit(
         CDirectDrawSurface* src,
         i32* pivot,
         i32 destX,
         i32 destY,
         float angle,
         float scale,
-        i32 mode,
+        b32 useColorKey,
         i32 colorkey
     );
 
-    i32 StretchBlit(CDirectDrawSurface* src, RECT* srcRect, RECT* dstRect, i32 mode, i32 colorkey);
+    b32 StretchBlit(
+        CDirectDrawSurface* src,
+        RECT* srcRect,
+        RECT* dstRect,
+        b32 useColorKey,
+        i32 colorkey
+    );
 
     void DrawWall(i32 x0, i32 y0, i32 x1, i32 y1, i32 halfWidth, i16 color, RECT clip);
     b32 InitBmp(CDirectDrawMgr* manager, const char* path, i32 surfaceCaps);

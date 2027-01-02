@@ -13,7 +13,7 @@ void ImageRotateBlit(
     CDirectDrawSurface* src,
     float rot,
     float scale,
-    i32 mode,
+    b32 useColorKey,
     i32 colorkey
 );
 

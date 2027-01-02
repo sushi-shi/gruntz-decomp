@@ -573,13 +573,13 @@ RVA(0x00135b10, 0x6b)
 SoundSample::SoundSample(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner)
     : SoundBufferInstance(buffer, owner) {
     ASSERT(this != NULL);
-    m_instances.InsertFirst(&m_instanceNode);
+    m_instances.InsertFirst(this);
     SetReusable(TRUE);
 }
 
 RVA_COMPGEN(0x00135b80, 0x1e, ??_GSoundSample@@UAEPAXI@Z)
 
-RVA_COMPGEN(0x00135ba0, 0x1, ??1?$CLTList@USoundBufferNode@@@@QAE@XZ)
+RVA_COMPGEN(0x00135ba0, 0x1, ??1SoundInstanceList@@QAE@XZ)
 RVA(0x00135bb0, 0x63)
 SoundSample::~SoundSample() {
     ASSERT(this != NULL);
@@ -612,7 +612,7 @@ CDirectSoundBuffer* SoundSample::CreateInstance(BOOL reusable) {
         return NULL;
     }
     ASSERT(instance->m_pDSBuffer != NULL);
-    m_instances.InsertFirst(&instance->m_instanceNode);
+    m_instances.InsertFirst(instance);
     instance->SetReusable(reusable);
     return instance;
 }
@@ -631,7 +631,7 @@ void SoundSample::DestroyInstance(CDirectSoundBuffer* instance) {
         instance->m_pDSBuffer->Release();
         instance->m_pDSBuffer = NULL;
     }
-    m_instances.Delete(&instance->m_instanceNode);
+    m_instances.Delete(instance);
     if (instance != this) {
         delete instance;
     }
@@ -667,8 +667,8 @@ CDirectSoundBuffer* SoundSample::AcquireInstance() {
         instance = CreateInstance(TRUE);
     }
     if (instance) {
-        m_instances.Delete(&instance->m_instanceNode);
-        m_instances.InsertLast(&instance->m_instanceNode);
+        m_instances.Delete(instance);
+        m_instances.InsertLast(instance);
     }
     return instance;
 }

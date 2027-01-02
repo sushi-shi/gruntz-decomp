@@ -41,6 +41,9 @@ public:
     void SetReusable(b32 reusable) {
         m_reusable = reusable;
     }
+    SoundBufferNode* GetInstanceNode() {
+        return &m_instanceNode;
+    }
     b32 IsAvailable() {
         return m_reusable && !IsPlaying();
     }
@@ -144,6 +147,22 @@ public:
     virtual ~SoundBufferInstance() OVERRIDE;
 };
 
+class SoundInstanceList : public CBaseList {
+public:
+    SoundBufferNode* GetFirst() {
+        return static_cast<SoundBufferNode*>(CBaseList::GetFirst());
+    }
+    void InsertFirst(CDirectSoundBuffer* buffer) {
+        CBaseList::InsertFirst(buffer->GetInstanceNode());
+    }
+    void InsertLast(CDirectSoundBuffer* buffer) {
+        CBaseList::InsertLast(buffer->GetInstanceNode());
+    }
+    void Delete(CDirectSoundBuffer* buffer) {
+        CBaseList::Delete(buffer->GetInstanceNode());
+    }
+};
+
 class SoundSample : public SoundBufferInstance {
 public:
     SoundSample(IDirectSoundBuffer* buffer, CDirectSoundMgr* owner);
@@ -157,7 +176,7 @@ public:
     i32 Play();
     i32 AcquireAndPlay(i32 volumePct, i32 panPct, i32 frequencyOffsetPct, b32 looping);
 
-    CLTList<SoundBufferNode> m_instances;
+    SoundInstanceList m_instances;
 };
 
 i32 ParseWaveChunks(void* data, WAVEFORMATEX** outFormat, u8** outData, u32* outDataBytes);
