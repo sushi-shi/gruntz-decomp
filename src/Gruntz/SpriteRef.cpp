@@ -12,7 +12,7 @@
 #include <ShadeTable/ShadeTableCache.h>
 
 RVA(0x000e2df0, 0x3f0)
-i32 CGruntPalette::Build(CShadeTableCache* cache, CShadeTable* shade, ColorTint kind) {
+b32 CGruntPalette::Build(CShadeTableCache* cache, CShadeTable* shade, ColorTint kind) {
     m_cache = cache;
     m_shadeTable = shade;
     u8 r1, g1, b1;
@@ -209,7 +209,7 @@ i32 CGruntPalette::Build(CShadeTableCache* cache, CShadeTable* shade, ColorTint 
             b3 = 0x20;
             break;
         default:
-            return 0;
+            return false;
     }
     m_primaryTeamColor = static_cast<u16>(
         ((static_cast<u8>((static_cast<u8>(r1) >> static_cast<u8>(g_dwRightShiftR)))
@@ -232,7 +232,7 @@ i32 CGruntPalette::Build(CShadeTableCache* cache, CShadeTable* shade, ColorTint 
             << g_dwLeftShiftG)
          | static_cast<u8>((static_cast<u8>(b3) >> static_cast<u8>(g_dwRightShiftB))))
     );
-    return 1;
+    return true;
 }
 
 RVA(0x000e32e0, 0x25)

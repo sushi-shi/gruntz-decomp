@@ -211,21 +211,21 @@ void CLevelTimer::AddTime(unsigned long minutes, unsigned long seconds) {
         return;
     }
     u32 secs = static_cast<u32>(seconds);
-    secs = min(0x3b, secs);
+    secs = min(LEVELTIMER_SECONDS_MAX, secs);
     u32 mins = static_cast<u32>(minutes);
-    mins = min(0x63, mins);
+    mins = min(LEVELTIMER_MINUTES_MAX, mins);
     u32 cur = m_remainingMs;
     u32 carry = 0;
     u32 onClock;
-    if (cur % MILLIS_PER_MINUTE / MILLIS_PER_SECOND + secs > 0x3b) {
+    if (cur % MILLIS_PER_MINUTE / MILLIS_PER_SECOND + secs > LEVELTIMER_SECONDS_MAX) {
         carry = 1;
     }
 
     onClock = cur / MILLIS_PER_MINUTE;
     // Retail bug: the minute that the seconds carry over is left out of the test. 50:30 and 49:40
     // make 100:10, and the clock shows 00:10 then.
-    if (onClock + mins > 0x63) {
-        mins = 0x63 - onClock - carry;
+    if (onClock + mins > LEVELTIMER_MINUTES_MAX) {
+        mins = LEVELTIMER_MINUTES_MAX - onClock - carry;
     }
     u32 total = (secs + mins * 60) * MILLIS_PER_SECOND;
     m_countdown.m_interval += total;

@@ -1922,7 +1922,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                     SBI_DEFAULT,
                     SBI_DEFAULT,
                     0x64,
-                    1,
+                    true,
                     1
                 )) {
                 delete shredderAnimation;
@@ -1961,7 +1961,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                     SBI_DEFAULT,
                     SBI_DEFAULT,
                     0x64,
-                    1,
+                    true,
                     1
                 )) {
                 delete shredderAnimation;
@@ -2124,7 +2124,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                         SBI_DEFAULT,
                         SBI_DEFAULT,
                         0x64,
-                        0,
+                        false,
                         0
                     )) {
                     delete sampleArrow;

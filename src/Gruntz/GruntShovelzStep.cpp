@@ -61,7 +61,7 @@ b32 CGrunt::UpdateShovelz() {
                 return true;
             }
             if (m_stamina >= STAMINA_FULL) {
-                CGrunt* attacked = TryAttackRememberedTarget(1);
+                CGrunt* attacked = TryAttackRememberedTarget(true);
                 if (attacked != NULL) {
                     return true;
                 }
@@ -97,7 +97,7 @@ b32 CGrunt::UpdateShovelz() {
         }
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
             CPoint targetTile = ScreenTile(enemy);
-            if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
+            if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                 if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_enemyDetectVoicePending = false;
@@ -144,9 +144,9 @@ b32 CGrunt::UpdateShovelz() {
                         TileCenterPixel(bestTile.x),
                         TileCenterPixel(bestTile.y)
                     );
-                    StopGrunt(1, 1);
+                    StopGrunt(true, true);
                 } else {
-                    MoveToTile(bestTile.x, bestTile.y, 0, GetBlockedMask(), 1, 0);
+                    MoveToTile(bestTile.x, bestTile.y, 0, GetBlockedMask(), true, 0);
                 }
             }
             grid->SetClipRect(NULL);
@@ -162,7 +162,7 @@ b32 CGrunt::UpdateShovelz() {
     if ((cell.m_flags & IDX(CELL_FLAG_HOLE)) != 0 || (cell.m_flags & IDX(CELL_FLAG_MOUND)) != 0) {
         m_gruntMgr
             ->UseTool(GetPlayerIndex(), GetUnitIndex(), TileCenterPixel(col), TileCenterPixel(row));
-        StopGrunt(1, 1);
+        StopGrunt(true, true);
         ResetDwell();
     }
     return true;

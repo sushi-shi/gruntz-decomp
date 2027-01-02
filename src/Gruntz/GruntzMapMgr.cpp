@@ -351,9 +351,9 @@ b32 CGruntzMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00082250, 0x17c)
-i32 CGruntzMapMgr::IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1) {
+b32 CGruntzMapMgr::IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1) {
     if (x0 == x1 && y0 == y1) {
-        return 1;
+        return true;
     }
 
     i32 dy, dx;
@@ -365,14 +365,14 @@ i32 CGruntzMapMgr::IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1) {
         if (dx > 0) {
             for (i32 x = x0; x < x1; x++) {
                 if (CellFlagsAtUnchecked(x, yacc >> 16) != 0) {
-                    return 0;
+                    return false;
                 }
                 yacc += slope;
             }
         } else {
             for (i32 x = x0; x > x1; x--) {
                 if (CellFlagsAtUnchecked(x, yacc >> 16) != 0) {
-                    return 0;
+                    return false;
                 }
                 yacc += slope;
             }
@@ -383,20 +383,20 @@ i32 CGruntzMapMgr::IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1) {
         if (dy > 0) {
             for (i32 y = y0; y < y1; y++) {
                 if (CellFlagsAtUnchecked(xacc >> 16, y) != 0) {
-                    return 0;
+                    return false;
                 }
                 xacc += slope;
             }
         } else {
             for (i32 y = y0; y > y1; y--) {
                 if (CellFlagsAtUnchecked(xacc >> 16, y) != 0) {
-                    return 0;
+                    return false;
                 }
                 xacc += slope;
             }
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00082430, 0x161)

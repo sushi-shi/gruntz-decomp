@@ -178,7 +178,8 @@ i32 CRollingBall::Idle() {
         if (m_lifeTimer.Expired()) {
             anim->SetImageSetByName("LEVEL_ROLLINGBALL_EXPLOSION");
             SwitchAnimationByName("LEVEL_ROLLINGBALLEXPLOSION", 0);
-            g_pGruntzMgr->GetMapMgr()->ClearCellFlags(GetTileX(), GetTileY(), 0x10000000);
+            g_pGruntzMgr->GetMapMgr()
+                ->ClearCellFlags(GetTileX(), GetTileY(), IDX(CELL_FLAG_ROLLINGBALL));
             m_isEnding = true;
         }
     }
@@ -197,7 +198,8 @@ i32 CRollingBall::Idle() {
                 &unitIndex,
                 NULL
             )) {
-            g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, -1);
+            g_pGruntzMgr->GetGruntMgr()
+                ->RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, IDX(PLAYER_SLOT_NONE));
         }
     }
 
@@ -207,7 +209,7 @@ i32 CRollingBall::Idle() {
 
         i32 tileX = m_target.x >> TILE_SHIFT_PX;
         i32 tileY = m_target.y >> TILE_SHIFT_PX;
-        g_pGruntzMgr->GetMapMgr()->ClearCellFlags(tileX, tileY, 0x10000000);
+        g_pGruntzMgr->GetMapMgr()->ClearCellFlags(tileX, tileY, IDX(CELL_FLAG_ROLLINGBALL));
         i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
         if ((cellFlags & BLOCKED_MASK_TERRAIN) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
@@ -434,8 +436,11 @@ i32 CRollingBall::Idle() {
         m_posX += m_object->m_screenX;
         m_posY += m_object->m_screenY;
         m_overshoot = 0.0;
-        g_pGruntzMgr->GetMapMgr()
-            ->SetCellFlags(m_target.x >> TILE_SHIFT_PX, m_target.y >> TILE_SHIFT_PX, 0x10000000);
+        g_pGruntzMgr->GetMapMgr()->SetCellFlags(
+            m_target.x >> TILE_SHIFT_PX,
+            m_target.y >> TILE_SHIFT_PX,
+            IDX(CELL_FLAG_ROLLINGBALL)
+        );
     }
 
     double step = static_cast<double>(g_frameDelta) * m_speed;
@@ -602,17 +607,25 @@ i32 CSpotLight::Idle() {
             m_object->SetScreenX(grunt->GetSpriteObject()->m_screenX);
             m_object->SetScreenY(grunt->GetSpriteObject()->m_screenY);
             if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
-                g_pGruntzMgr->GetGruntMgr()
-                    ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_MELT, -1);
+                g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(
+                    m_targetPlayerIndex,
+                    m_targetUnitIndex,
+                    DEATH_MELT,
+                    IDX(PLAYER_SLOT_NONE)
+                );
                 i32 laser = g_pGruntzMgr->GetRandomNumber(1, 2);
                 CString name;
                 name.Format("LEVEL_UFOHAZARDLASER%d", laser);
                 g_pGruntzMgr->World()->GetSoundMgr()->PlaySound(name);
                 return 0;
             } else {
-                grunt->SnapForward(1);
-                g_pGruntzMgr->GetGruntMgr()
-                    ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_KAROKE, -1);
+                grunt->SnapForward(true);
+                g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(
+                    m_targetPlayerIndex,
+                    m_targetUnitIndex,
+                    DEATH_KAROKE,
+                    IDX(PLAYER_SLOT_NONE)
+                );
                 return 0;
             }
         }

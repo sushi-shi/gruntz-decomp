@@ -593,7 +593,7 @@ b32 CGrunt::SetFinalDestination(
         CPoint start = ScreenTile(TilePx());
         CPoint goal(targetPx.x, targetPx.y);
         ScreenTile(&goal);
-        if (blockedMask == -1) {
+        if (blockedMask == BLOCKED_MASK_OWN) {
             blockedMask = m_blockedMask;
         }
         m_arrivalTargetPx.x = targetPx.x;
@@ -611,7 +611,7 @@ b32 CGrunt::SetFinalDestination(
                 blockedMask,
                 passableMask
             )
-            != 0) {
+            != false) {
             if (!CoordsEmpty()) {
                 RecycleHeadCoord();
             }
@@ -643,7 +643,7 @@ b32 CGrunt::SetFinalDestination(
                                 clearEndpointFlags,
                                 blockedMask | IDX(CELL_FLAG_OCCUPIED),
                                 passableMask
-                            ) != 0
+                            ) != false
                             && !detour.IsEmpty()) {
                             if (detour.GetCount() <= stepCount + 3) {
                                 g_coordPool.Push(detour.RemoveHead());
@@ -727,7 +727,7 @@ b32 CGrunt::SetFinalDestination(
                         clearEndpointFlags,
                         blockedMask,
                         passableMask
-                    ) != 0
+                    ) != false
                     && !CoordsEmpty()) {
                     RecycleHeadCoord();
                     if (!CoordsEmpty()) {
@@ -860,7 +860,7 @@ b32 CGrunt::SetFinalDestination(
                             blockedMask,
                             passableMask
                         )
-                        != 0) {
+                        != false) {
                         if (!CoordsEmpty()) {
                             RecycleHeadCoord();
                         }
@@ -1377,7 +1377,7 @@ b32 CGrunt::Init(
     m_deathType = DEATH_NONE;
     m_pendingTrigger = false;
     m_unregisteredFromBoard = false;
-    m_killerPlayerIndex = -1;
+    m_killerPlayerIndex = IDX(PLAYER_SLOT_NONE);
     m_passableMask = 0;
     m_savedColorIndex = -1;
     m_lowStaminaCued = false;
@@ -1442,7 +1442,7 @@ b32 CGrunt::Init(
                     m_defenderPx = defender;
                     CPoint approach = defender;
                     approach.y -= TILE_SIZE_PX;
-                    SetFinalDestination(approach, ARRIVAL_ACTION_NONE, -1, 1, 0);
+                    SetFinalDestination(approach, ARRIVAL_ACTION_NONE, BLOCKED_MASK_OWN, true, 0);
                 }
                 break;
             case AI_BOMBER:

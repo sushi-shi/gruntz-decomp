@@ -3153,7 +3153,7 @@ b32 CGruntMgr::OnAction(
     }
 
     g_pGruntzMgr->GetVoiceMgr()
-        ->PlayVoice(selectedGrunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, 0, -1, -1);
+        ->PlayVoice(selectedGrunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
     return false;
 }
 
@@ -3173,7 +3173,7 @@ b32 CGruntMgr::OpenActionOptionsMenu(
                 delete menu;
                 m_actionOptionsMenu = NULL;
             }
-            g_pGruntzMgr->ReportError(IDX(IDS_INITIALIZE_GAME), 0x3ff);
+            g_pGruntzMgr->ReportError(IDX(IDS_INITIALIZE_GAME), 1023);
             return false;
         }
     }

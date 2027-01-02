@@ -124,7 +124,7 @@ b32 CMiniMap::Update(i32 elapsedMs, b32 forceRefresh) {
             u16* pixel = Pix16(pixels + m_surface->PixelOffset(x, y));
             i32 occupantId = m_mapMgr->OccupantAt(x, y);
             u16 color;
-            if (occupantId != -1) {
+            if (occupantId != GRUNT_IDENTITY_NONE) {
                 CGrunt* grunt = m_gruntMgr->UnitAt(
                     GruntIdentity::UnpackPlayerIndex(occupantId),
                     GruntIdentity::UnpackUnitIndex(occupantId)

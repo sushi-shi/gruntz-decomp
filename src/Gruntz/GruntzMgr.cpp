@@ -617,7 +617,10 @@ b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
     CWorldMgr* view = m_world->GetLevel();
     view->m_maxStepX = 14;
     view->m_maxStepY = 14;
-    m_world->m_pageMgr->CreateOverlay(false, 0x30000);
+    m_world->m_pageMgr->CreateOverlay(
+        false,
+        IDX(RENDER_BUFFER_SYSTEM_MEMORY | RENDER_BUFFER_SKIP_TRANSIENT_OVERLAY_DRAW)
+    );
     RecomputeViewScale();
     AddLogics(m_world);
     if (!MakeRezPath()) {
@@ -779,7 +782,7 @@ b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
     {
         CRezItm* stream = g_pGruntzMgr->GetRezMgr()->GetRezFromPath("GAME_ATTRIBUTEZ", REZ_TAG_TXT);
         // Dead trace: retail keeps two NULL-action unwind states and no conditional-temporary flag.
-        if (0) {
+        if (false) {
             AfxTrace("%s\n", static_cast<LPCTSTR>(CString("parsing ") + "GAME_ATTRIBUTEZ"));
         }
         g_ButeMgr.Init(&::DisplayMessage);

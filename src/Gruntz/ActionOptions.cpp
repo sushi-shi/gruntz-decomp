@@ -121,7 +121,7 @@ b32 CActionOptions::Update(unsigned long unusedDeltaMs) {
 }
 
 RVA(0x00009330, 0x140)
-i32 CActionOptions::Refresh() {
+b32 CActionOptions::Refresh() {
     CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
     if (grunt == NULL) {
         m_buttonIcon[1] = PICKUP_NONE;
@@ -168,7 +168,7 @@ i32 CActionOptions::Refresh() {
                 break;
         }
     }
-    return 1;
+    return true;
 }
 
 RVA(0x000094c0, 0x131)
@@ -198,13 +198,13 @@ b32 CActionOptions::Draw() {
 }
 
 RVA(0x00009650, 0xcf)
-i32 CActionOptions::OnMouseMove(i32 mx, i32 my) {
+b32 CActionOptions::OnMouseMove(i32 mx, i32 my) {
     if (!m_active) {
-        return 1;
+        return true;
     }
     CGrunt* unit = g_pGruntzMgr->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
     if (unit == NULL) {
-        return 1;
+        return true;
     }
 
     ActionOptionButtonState* btn = m_buttonState;
@@ -227,19 +227,19 @@ i32 CActionOptions::OnMouseMove(i32 mx, i32 my) {
         if (*btn == ACTIONOPTION_NORMAL) {
             *btn = ACTIONOPTION_SELECTED;
         }
-        return 1;
+        return true;
     }
 
     i32 xlo2 = x0 + 0x4;
     i32 xhi2 = x0 + 0x1c;
     if (mx < xhi2 && mx >= xlo2 && my < yhi && my >= ylo) {
         if (m_buttonState[1] != ACTIONOPTION_NORMAL) {
-            return 1;
+            return true;
         }
         m_buttonState[1] = ACTIONOPTION_SELECTED;
-        return 1;
+        return true;
     }
-    return 1;
+    return true;
 }
 
 RVA(0x00009760, 0x6c)

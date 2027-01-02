@@ -13,7 +13,7 @@ class CGruntPalette {
 public:
     CGruntPalette();
 
-    i32 Build(CShadeTableCache* cache, CShadeTable* shade, ColorTint kind);
+    b32 Build(CShadeTableCache* cache, CShadeTable* shade, ColorTint kind);
     void Free();
 
     void GetTeamColor(SpriteTeamColorVariant variant, u16& color) const {
