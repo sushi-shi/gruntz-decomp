@@ -49,7 +49,7 @@ bool operator!=(const CDirection& a, const CDirection& b) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003c850, 0x38)
-void CDirection::RotateClockwise(i32 steps) {
+void CDirection::SetClockwise(i32 steps) {
     if (steps > 0) {
         do {
             DirectionCell next =
@@ -64,7 +64,7 @@ void CDirection::RotateClockwise(i32 steps) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0003c8a0, 0x38)
-void CDirection::RotateCounterclockwise(i32 steps) {
+void CDirection::SetCounterClockwise(i32 steps) {
     if (steps > 0) {
         do {
             DirectionCell next =

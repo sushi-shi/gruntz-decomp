@@ -20,7 +20,7 @@ typedef HANDLE(WINAPI* CREATESNAPSHOT)(DWORD dwFlags, DWORD th32ProcessID);
 typedef BOOL(WINAPI* MODULEWALK)(HANDLE hSnapshot, LPMODULEENTRY32 lpme);
 
 RVA(0x00118930, 0x15)
-void SetActiveAndFocus(HWND hWnd) {
+void ForceActiveFocus(HWND hWnd) {
     SetActiveWindow(hWnd);
     SetFocus(hWnd);
 }

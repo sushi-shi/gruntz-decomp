@@ -39,8 +39,8 @@ public:
         m_direction = direction_;
     }
 
-    void RotateClockwise(i32 steps);
-    void RotateCounterclockwise(i32 steps);
+    void SetClockwise(i32 steps);
+    void SetCounterClockwise(i32 steps);
     i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object);
 };
 

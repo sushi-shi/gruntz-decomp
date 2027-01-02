@@ -5,6 +5,6 @@
 
 b32 CD_ExistGame();
 
-char GetGruntzDriveLetter();
+char CD_GetDriveLetterWithGame();
 
 #endif // GRUNTZ_UTILS_WINAPICDROM_H

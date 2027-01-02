@@ -13,7 +13,7 @@ char g_cdDriveLetter;
 
 RVA(0x0001fd50, 0xf)
 b32 CD_ExistGame() {
-    char cdDrive = GetGruntzDriveLetter();
+    char cdDrive = CD_GetDriveLetterWithGame();
     return cdDrive != 0;
 }
 
@@ -73,7 +73,7 @@ char CD_GetDriveLetter() {
 }
 
 RVA(0x0001ffe0, 0x192)
-char GetGruntzDriveLetter() {
+char CD_GetDriveLetterWithGame() {
     if (g_cdDriveLetter != 0) {
         return g_cdDriveLetter;
     }

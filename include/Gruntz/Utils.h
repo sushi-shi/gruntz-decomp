@@ -5,7 +5,7 @@
 
 struct tagMODULEENTRY32;
 
-void SetActiveAndFocus(HWND hWnd);
+void ForceActiveFocus(HWND hWnd);
 void SetTopmostStyle(HWND hWnd);
 void ClearTopmostStyle(HWND hWnd);
 
