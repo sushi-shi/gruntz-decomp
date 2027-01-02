@@ -150,6 +150,22 @@ class Orders(unittest.TestCase):
         self.assertEqual(found["`names` and `made`"].differ, 9)
         self.assertEqual(found["in front of everything"].first, 501)
 
+    def test_a_number_that_helps_alone_is_found_far_from_the_first_ones_too(self):
+        from types import SimpleNamespace
+
+        from gruntz.names_in_front.compiler import Count
+        from gruntz.walls.wholediff import Row
+        work = SimpleNamespace(own=Count(100, 900), told={}, name="f")
+        for right in (range(1, 10, 2), range(400, 480, 2), range(401, 480, 2)):
+            def each(copies, do):
+                codes = [("right", 1) if copy.own.made - 900 in right else ("plain", 30)
+                         for copy in copies]
+                return codes if do is keys.digests else [
+                    [Row("R", None, None)] if name == "right" else None for name, _apart in codes]
+            found = {way.name: way for way in keys.counted_ways(work, each, 30)}
+            self.assertEqual(found["`made` alone"].differ, 1)
+            self.assertIn(found["`made` alone"].first, right)
+
     def test_runs(self):
         self.assertEqual(keys.runs([-3, -2, 5, 7, 8]), "-3 to -2, 5, 7 to 8")
 

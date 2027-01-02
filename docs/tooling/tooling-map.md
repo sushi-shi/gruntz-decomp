@@ -306,8 +306,10 @@ temporaries only in 1 of them: no count of names helps. Expressions or locals ar
   [two counts](names-in-front.md#the-table), `names` for its own names and `made`
   for those of the expanded bodies. The function is compiled with up to 1,023
   more of `made` alone, of `names` alone, of both, and of every name in front
-  too, and the output has the best of each way: the differences left, the run of
-  numbers, and the option that shows that code in the other tools. These are
+  too (each number up to 63, then every seventh: a number may help alone, and
+  more than 1,023 are never tried), and the output has the best of each way: the
+  differences left, the run of numbers, and the option that shows that code in
+  the other tools. These are
   measured, not worked out from the keys: the back end goes over the names of an
   expanded body in the order of their keys, so a higher `made` also changes which
   name gets which number.

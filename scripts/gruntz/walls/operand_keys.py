@@ -22,8 +22,9 @@ would give that order:
                         (docs/tooling/names-in-front.md): `names`, for its own
                         names, and `made`, for those of the bodies expanded in
                         it. The function is compiled with up to 1,023 more of
-                        each alone, of both, and of every name in front too,
-                        and the best number of each way is said
+                        each alone, of both, and of every name in front too
+                        (each number to 63, then every seventh), and the best
+                        number of each way is said
     temporaries only    no number of names in front can. Expressions or locals
                         are missing (or too many) earlier in the function: the
                         temporaries from some place on need numbers so much higher
@@ -55,9 +56,11 @@ MOST = 4
 LISTED = 16
 #: How far the numbers of temporaries are moved to see what turns.
 REACH = 256
-#: So many names more are compiled, one number out of STEP and then those around
-#: the best; of the different codes, those nearest to retail's are compared.
-NAMES, STEP, COMPARED = 1024, 8, 24
+#: So many names more are compiled: each number up to EACH, one out of STEP behind
+#: it, and then those around the best; of the different codes, those nearest to
+#: retail's are compared. A hash often turns with the lowest bits of a number, so
+#: STEP is odd: a step of 8 never tries an odd number.
+NAMES, EACH, STEP, COMPARED = 1024, 64, 7, 24
 #: What a number in a hash belongs to. A name declared in front of the function;
 #: one of its own; one that the back end makes for a body expanded in it; a
 #: temporary of the back end; one of the front end, which no count moves.
@@ -426,7 +429,8 @@ def counted_ways(work: Work, each, now: int) -> list[Way]:
     def compiled(points: list[tuple[str, int]], do) -> dict[tuple[str, int], object]:
         return dict(zip(points, each([Copy(own=more(work.own, dict(WAYS)[name], by))
                                       for name, by in points], do)))
-    points = [(name, by) for name, _of in WAYS for by in range(STEP, NAMES, STEP)]
+    points = [(name, by) for name, _of in WAYS
+              for by in (*range(1, EACH), *range(EACH, NAMES, STEP))]
     codes = compiled(points, digests)
     near: dict[str, tuple[str, int]] = {}               # a code: one point that has it
     for point, (digest, _apart) in codes.items():
@@ -563,8 +567,8 @@ def verdicts(wrong: list[Trial], right: list[Order], comparisons: list[Compariso
     names, temporaries, out = of(wanted, NAME), of(wanted, TEMPORARY), []
     if names:
         out.append(f"a name decides {len(names)} of them, so a count of names can give "
-                   + ("it. " if len(names) == 1 else "them. ") + f"Compiled with up to {NAMES - 1} "
-                   f"names more than now, of {differences(before)} difference(s) are left at best:")
+                   + ("it. " if len(names) == 1 else "them. ") + f"Compiled with each of 1 to {EACH - 1} "
+                   f"names more than now and every {STEP}th number up to {NAMES - 1}, of {differences(before)} difference(s) are left at best:")
         out += [f"    {way.name:<22}  " + (
             "none of them helps" if way.differ >= differences(before) else
             f"{way.differ:>4} with " + (str(way.first) if way.first == way.last else
