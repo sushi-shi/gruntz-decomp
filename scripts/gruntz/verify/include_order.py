@@ -14,7 +14,8 @@ cl 5.0 emits a unit's inline members, vtables and deleting destructors in the
 order the classes are defined, so where retail shows that order it is the
 include order of the original file. A file listed in
 config/cleanliness/include-order-pinned.tsv keeps the written order of its
-project headers; every other check still applies to it.
+project headers, the own header among them if another stands in front of it;
+every other check still applies to it.
 
     python3 -m gruntz.verify.include_order            # report
     python3 -m gruntz.verify.include_order --gate     # exit 1 on violations
@@ -177,7 +178,13 @@ def parse(path: Path):
 
 
 def render(head, entries, tail, own, pinned=False):
-    """The canonical text. `pinned` keeps the project headers as written."""
+    """The canonical text. `pinned` keeps the project headers as written, and
+    the own header with them when it is not the first of them."""
+    if pinned:
+        project = [h for _, h in entries
+                   if classify(h, own) in (G_OWN, G_PROJECT)]
+        if project and project[0] != own:
+            own = None
     groups: dict[int, list] = {}
     seen: set[str] = set()
     for comments, h in entries:

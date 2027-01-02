@@ -823,6 +823,29 @@ class IncludeOrderControls(unittest.TestCase):
         for rel in io.pinned_orders():
             self.assertTrue((io.REPO / rel).is_file(), rel)
 
+    def test_a_pinned_file_may_write_a_header_in_front_of_its_own(self):
+        from gruntz.verify import include_order as io
+
+        def canonical(text, own, pinned):
+            with tempfile.TemporaryDirectory() as td:
+                p = Path(td) / "Probe.cpp"
+                p.write_text(text)
+                return "\n".join(io.render(*io.parse(p), own, pinned)) + "\n"
+
+        behind = ("#include <StdAfx.h>\n\n#include <rva.h>\n\n"
+                  "#include <Ints.h>\n#include <Enums.h>\n\n"
+                  "#include <string.h>\n\nint x;\n")
+        self.assertEqual(canonical(behind, "Enums.h", True), behind)
+        # without the pin, and in a pinned file that writes it first, it leads
+        first = behind.replace("#include <Ints.h>\n#include <Enums.h>\n",
+                               "#include <Enums.h>\n\n#include <Ints.h>\n")
+        self.assertEqual(canonical(behind, "Enums.h", False), first)
+        self.assertEqual(canonical(first, "Enums.h", True), first)
+        # the pin frees no other group: the prelude stays in front
+        late = behind.replace("#include <StdAfx.h>\n\n", "").replace(
+            "#include <Enums.h>\n", "#include <Enums.h>\n#include <StdAfx.h>\n")
+        self.assertEqual(canonical(late, "Enums.h", True), behind)
+
     def test_a_lost_line_aborts_the_rewrite(self):
         from gruntz.verify import include_order as io
         with tempfile.TemporaryDirectory() as td:

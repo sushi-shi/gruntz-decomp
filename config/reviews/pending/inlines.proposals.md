@@ -25,11 +25,12 @@ Bytes are those of the front end's stream of bodies. The names of helpers are ou
 
 ## Second set: places, and members that callers wrote out
 
-Four order rows went with the place of a body alone. Each place is read from what retail keeps side by side.
+Five order rows went with the place of a body alone. Each place is read from what retail keeps side by side.
 
 | row | what settles it |
 | :-- | :-- |
 | `compconai` `GetPos`, `GetNext` | `CGrunt::GetPos` stands in front of `IsAtSavedScreenPos`; more than 16,493 bytes are in front of `CGrunt` |
+| `gruntmgr` `CPoint::CPoint(int, int)` | `GruntMgr.cpp` reads `GruntzMgr.h` first: 52,021 is between `CGrunt::GetFinalDestination` and `CMapMgr::CellFlagsAt` |
 | `compconai` `zDArray<CString>::operator[]` | `CPlane::Align` is an inline member in the prelude. It is called one call down, through `CWorldMgr::Align`: 72 is left there for its cost of 107, so cl calls it. At the top of `TrySpawnGrunt` 1,652 is left and it would vanish |
 | `serialobjectfactory` `CGruntDirectionData` | the constructors of `CGrunt` are declared at the top of the class, in front of `~CGrunt`, so the implicit constructor is made before the destructor |
 
@@ -113,9 +114,11 @@ Offsets of the first function that retail wants behind a body of the prelude, an
 - The rows of `gruntmgr` in `config/exact/names-in-front.tsv` still name `StepOnTile` with `Coord`, so they tell nothing since `CPoint`.
 - The five step functions of the first set (`UpdateGauntletz`, `StepHitAndRunnerBehavior`, `UpdateScrollz`, `UpdateSmartChaser`, `UpdateWandz`) are exact again without a row.
 
-## For a decision: a unit whose own header is not the first
+## For `docs/todos/rule-exceptions.tsv`
 
-- Retail puts the constructor of `CPoint` (0x075a10) between `CGrunt::GetFinalDestination` and `CMapMgr::CellFlagsAt`. That follows if
-  `GruntMgr.cpp` includes `<Gruntz/GruntzMgr.h>` in front of `<Gruntz/GruntMgr.h>`; the order row of `gruntmgr` goes away and no score moves.
-- `gruntz verify include-order` wants the own header first, also in a pinned file, so the swap is not in this set and the row stays.
-  It needs an entry by which a pinned file may keep the place of its own header. The headers cannot say it: `GruntzMgr.h` includes `GruntMgr.h`.
+Decided by the coordinator: `GruntMgr.cpp` reads `GruntzMgr.h` in front of its own header. `gruntz verify include-order` now keeps the own
+header of a pinned file where it is written, if another project header stands in front of it; the groups are checked as before.
+
+```
+0x075a10	??0CPoint@@QAE@HH@Z	include-order: the own header of a unit is its first project header	src/Gruntz/GruntMgr.cpp includes <Gruntz/GruntzMgr.h> in front of <Gruntz/GruntMgr.h> (config/cleanliness/include-order-pinned.tsv)	retail has the constructor of CPoint, at 52,021 of the bodies of the prelude, between CGrunt::GetFinalDestination (0x0759e0) and CMapMgr::CellFlagsAt (0x075a40), so more than that is in front of the map and less in front of CGrunt. No score changes. A rule-clean form needs that many bytes of inline bodies in what GruntMgr.h reads in front of the map; it cannot read GruntzMgr.h, which includes it
+```

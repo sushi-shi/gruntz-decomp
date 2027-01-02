@@ -2,12 +2,14 @@
 # one (gruntz verify include-order). cl 5.0 emits the inline members, vtables
 # and deleting destructors of a unit in the order the classes are defined, so
 # retail's address order of those COMDATs is the include order of the original
-# file. Duplicates, the prelude and the group order are still checked.
+# file. The own header of a unit is the first of them unless the file writes
+# another in front. Duplicates, the prelude and the group order are still checked.
 # path	evidence
 src/Gruntz/Archive.cpp	retail 0x00f2a0-0x0135a0 and the vtables at 0x1e7154-0x1e885c: the inline members of the logic classes GameSerializationCallback creates stand in class-definition order
 src/Gruntz/GruntzMgr.cpp	retail 0x8c470-0x8d66b: the inline members of the states SetGameState creates stand in class-definition order: CState, CPlay, CAttract, CMenuState, CHelpState, CSplashState, CDemo, CMulti, CBootyState, CMultiBootyState, CCreditsState
 include/Gruntz/GruntMgr.h	retail 0x759e0-0x75a90: the inline members that FindDetourStep needs stand in class-definition order, CGrunt in front of CMapMgr; 0x853f0-0x85480 puts CGruntMgr (the closure for its CPtrList array) behind CMapMgr and in front of CGruntzMapMgr
 include/Gruntz/GruntzMgr.h	retail 0x85b50-0x860af: the destructors Term needs stand in class-definition order: CSaveMgr, CCommandMgr, CGruntMgr, CGruntzMapMgr, CVoiceMgr, CCheatMgr, CAmbientSoundMgr, CChatMgr, CDirectInputMgr, CMidiMgr; and 0x8c3d0 (CRgn) says that CState is defined behind them
+src/Gruntz/GruntMgr.cpp	retail 0x759e0-0x75a40: CPoint's constructor, at 52,021 of the prelude, stands between CGrunt::GetFinalDestination and CMapMgr::CellFlagsAt, so more than that is in front of the map and less in front of CGrunt: GruntzMgr.h, in front of the own header
 src/Gruntz/Play.cpp	retail 0xc8640-0xc8980: ~CTriggerMgr stands in front of the inline constructors of the status bar's records and of ~CGruntzStatusBar
 src/Wwd/WorldMgr.cpp	retail 0x161190-0x161590: the inline members of CWorldMgr stand in front of those of the three tile image sets
 src/Wap/Wap.cpp	retail 0x156cb0-0x157a70: the inline members of CArchiver and CFileArchiver stand behind those of every manager that CWap makes
