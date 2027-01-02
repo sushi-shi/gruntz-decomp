@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x04b370	grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	99.9458	0.0000	the count of names: the source is edited (the two masks through their getters), so its best starts again at the plain count; main 514960b16 reads 0.00 with the old source too. 99.96 with one name more (--count 1); abs(deltaX) > abs(deltaY) is ordered by a hash of two names
