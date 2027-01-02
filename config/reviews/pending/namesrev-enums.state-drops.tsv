@@ -1,3 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x04d800	grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	99.7193	compiler state: exact on main only by its told count, which no longer fits behind another count of enumerators; 99.7193 is the score without the row that the table itself gives
-0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	99.1610	99.1045	compiler state: another count of enumerators in front; one to three header names more gave 99.16 again in the last test
