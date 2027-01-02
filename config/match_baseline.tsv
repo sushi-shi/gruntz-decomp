@@ -137,7 +137,7 @@ gamedevice	2	2
 gameinfo	9	9
 gamemgr	10	10
 gamewnd	17	17
-grunt	63	61
+grunt	63	60
 gruntbehavior	51	51
 gruntbombzstep	1	1
 gruntbrickzstep	1	1
@@ -163,7 +163,7 @@ gruntwandzstep	1	1
 gruntzapp	16	16
 gruntzmapmgr	6	5
 gruntzmgr	223	220
-gruntzstatusbar	125	122
+gruntzstatusbar	125	123
 gruntzwnd	32	32
 hazardlogic	40	40
 helpstate	9	9
@@ -2079,7 +2079,7 @@ grunt	?FindAltPath@CGrunt@@QAEHXZ	100.0000	100.0000	34	n1:28d0a06b0cce	0x57db0	1
 grunt	?GetDirectionTo@CGrunt@@QAEPAVCDirection@@PAV1@_N@Z	100.0000	100.0000	7	n1:a4b509c597a7	0x4a780	100.0000	
 grunt	?GetNextTile@CGrunt@@QAE?AUtagPOINT@@XZ	100.0000	100.0000	6	n1:3021a4fff9c5	0x56f80	100.0000	
 grunt	?GiveItem@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	61	n1:e39d71eb3b9d	0x4dd50	100.0000	
-grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	100.0000	42	n1:3da639f917b9	0x4d800	100.0000	
+grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	99.7193	42	n1:3da639f917b9	0x4d800	100.0000	
 grunt	?Init@CMotionMgr@@QAEHNNNNNNNNNNN@Z	100.0000	100.0000	5	n1:1613a817044b	0x58bc0	100.0000	
 grunt	?IntersectsTileObjectAxes@CGrunt@@QAEHXZ	100.0000	100.0000	6	n1:23fa6d5779f8	0x4a9f0	100.0000	
 grunt	?IsPtInToolAA@CGrunt@@QAEHHH@Z	100.0000	100.0000	7	n1:1b67cf6ee8ca	0x51850	100.0000	
@@ -2098,7 +2098,7 @@ grunt	?SetAnis@CGrunt@@QAEXHH@Z	100.0000	100.0000	5	n1:b902e75c476b	0x49c60	100.
 grunt	?SetAttributes@CGrunt@@QAEXXZ	100.0000	100.0000	5	n1:851c6329e40d	0x48400	100.0000	
 grunt	?SetBombDestination@CGrunt@@QAEHXZ	100.0000	100.0000	25	n1:6715fc10e17f	0x52c70	100.0000	
 grunt	?SetColor@CGrunt@@QAEXH@Z	100.0000	100.0000	9	n1:a65fb5fb16ef	0x57800	100.0000	
-grunt	?SetCurrentDestination@CGrunt@@QAEHXZ	98.0011	98.0011	59	n1:4431c0557507	0x4c170	98.0011	
+grunt	?SetCurrentDestination@CGrunt@@QAEHXZ	98.2940	98.2940	60	n1:07df15be5d59	0x4c170	98.2940	
 grunt	?SetDirection@CGrunt@@QAEXHVCDirection@@@Z	100.0000	100.0000	19	n1:0259edd4439b	0x4ac10	100.0000	
 grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	0.0000	0.0000	53	n1:8643cb7e7839	0x4b370	99.9623	
 grunt	?SetGruntActionTarget@CGrunt@@QAEHVCPoint@@HH@Z	100.0000	100.0000	10	n1:066cd0b56ae5	0x52ed0	100.0000	
@@ -2181,7 +2181,7 @@ gruntcheapchaserstep	?UpdateCheapChaser@CGrunt@@QAEHXZ	100.0000	100.0000	78	n1:6
 gruntcombat	?AttackGrunt@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	27	n1:a235809e5a2b	0x5b050	100.0000	
 gruntcombat	?GetSound@CSoundMgr@@QAEPAVCSound@@PBD@Z	100.0000	100.0000	5	n1:4a7ed9903306	0x5b7e0	100.0000	
 gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	100.0000	100.0000	31	n1:03973915dc0a	0x59230	100.0000	
-gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	98.7236	98.7236	73	n1:05c976547db7	0x597a0	98.8087	
+gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	98.8603	98.8603	74	n1:c581c6ddaaf5	0x597a0	98.8603	
 gruntcombat	?ThrowProjectile@CGrunt@@QAEHHH@Z	100.0000	100.0000	16	n1:656b0155ded6	0x5b570	100.0000	
 gruntcombat	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	100.0000	100.0000	18	n1:d24a31f9b192	0x5b6f0	100.0000	
 gruntdefenderstep	?UpdateDefender@CGrunt@@QAEHXZ	100.0000	100.0000	54	n1:11e0e0cdc90c	0xee800	100.0000	
@@ -2643,7 +2643,7 @@ gruntzstatusbar	?LockDestructButton@CGruntzStatusBar@@QAEXH@Z	100.0000	100.0000	
 gruntzstatusbar	?Minimize@CGruntzStatusBar@@QAEHXZ	100.0000	100.0000	7	n1:55a44af24e42	0xfe600	100.0000	
 gruntzstatusbar	?OnLButtonDblClick@CGruntzStatusBar@@QAEHGHH@Z	100.0000	100.0000	23	n1:3ed221629913	0xff850	100.0000	
 gruntzstatusbar	?OnLButtonDblClick@CStatusBarItem@@UAEHGHH@Z	100.0000	100.0000	3	n1:f47a6235ad00	0x100550	100.0000	
-gruntzstatusbar	?OnLButtonDown@CGruntzStatusBar@@QAEHGHH@Z	99.7111	99.7111	50	n1:709f9e1721b1	0xfe910	99.7111	
+gruntzstatusbar	?OnLButtonDown@CGruntzStatusBar@@QAEHGHH@Z	100.0000	100.0000	51	n1:420f1ec8fa54	0xfe910	100.0000	
 gruntzstatusbar	?OnLButtonDown@CStatusBarItem@@UAEHGHH@Z	100.0000	100.0000	3	n1:f47a6235ad00	0x100530	100.0000	
 gruntzstatusbar	?OnLButtonUp@CGruntzStatusBar@@QAEHGHH@Z	100.0000	100.0000	3	n1:aa11fed449da	0xff9d0	100.0000	
 gruntzstatusbar	?OnLButtonUp@CStatusBarItem@@UAEHGHH@Z	100.0000	100.0000	2	n1:f47a6235ad00	0x100570	100.0000	
