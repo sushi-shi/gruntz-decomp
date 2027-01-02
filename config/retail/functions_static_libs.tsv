@@ -1798,7 +1798,7 @@ rva	name	lib	confidence	source
 0x1c9f53	?OnOpenDocument@CDocument@@UAEHPBD@Z	NAFXCW	LOW	anchored
 0x1ca095	Unmatched_1ca095	MSVC-EH	HIGH	asm-carveout
 0x1ca116	Funclet_1ca116	MSVC-EH	HIGH	asm-carveout
-0x1ca124	?OnSaveDocument@CDocument@@UAEHPBD@Z	NAFXCW	LOW	anchored
+0x1ca124	?OnSaveDocument@CDocument@@UAEHPBD@Z	NAFXCW	HIGH	member-bytes: nafxcw:doccore.obj
 0x1ca249	Funclet_1ca249	MSVC-EH	HIGH	asm-carveout
 0x1ca2c3	Unmatched_1ca2c3	MSVC-EH	HIGH	asm-carveout
 0x1ca2d1	?OnCloseDocument@CDocument@@UAEXXZ	NAFXCW	HIGH	anchored
