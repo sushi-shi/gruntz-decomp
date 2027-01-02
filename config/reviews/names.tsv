@@ -1667,6 +1667,7 @@ field:CMultiBootyState::m_toyIcons	field	CMultiBootyState::m_toyIcons	include/Gr
 field:CMultiBootyState::m_unused	field	CMultiBootyState::m_unused	include/Gruntz/BootyState.h	2	ours				18352f019d14	keep	renamed from CMultiBootyState::m_reserved1b4. only ever set to zero
 field:CMultiBootyState::m_winnerFortSprite	field	CMultiBootyState::m_winnerFortSprite	include/Gruntz/BootyState.h	9	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
 field:CMultiBootyState::m_winnerWarlordSprite	field	CMultiBootyState::m_winnerWarlordSprite	include/Gruntz/BootyState.h	10	ours				18352f019d14	keep	fits every reader and writer in BootyStateActivate.cpp
+global:s_warpLetterX	global	s_warpLetterX	include/Gruntz/BootyState.h	8	ours				bf0510d0a6bc	pending	renamed from global:s_warpLetterX@BootyState.cpp. reopened (was keep; changed: owner) renamed from global:s_warpLetterX@BootyStateActivate.cpp. renamed from g_bootyWarpLetterX. done; file local now
 method:CBootyState::FormatStatValue	method	CBootyState::FormatStatValue	include/Gruntz/BootyState.h	3	ours			out	fb2b1946e2ed	keep	ours, says what it does; retail's jump table refutes it as the original
 method:CBootyState::GetRandomStartPoint	method	CBootyState::GetRandomStartPoint	include/Gruntz/BootyState.h	1	ours			fits	fb2b1946e2ed	keep	renamed from CBootyState::PickGruntSprintStartPosition. done; inferred: fits as private void (int, int*, int*), 0.87%, and says what it does. The decoration QAEXHPAH1@Z of the lead is not one the compiler writes
 method:CBootyState::GetType	method	CBootyState::GetType	include/Gruntz/BootyState.h	0	ours			fits	fb2b1946e2ed	proven	jump table: 11 of 11 states (was GetStateId)
@@ -8167,7 +8168,7 @@ enumerator:WarlordOwner::WARLORDZ_PATTON	enumerator	WarlordOwner::WARLORDZ_PATTO
 enumerator:WarlordOwner::WARLORDZ_VIKING	enumerator	WarlordOwner::WARLORDZ_VIKING	include/Gruntz/WarlordOwner.h	3	string	word in: WARLORDZ_VIKING			1a06180a3501	proven	the string WARLORDZ_VIKING
 file:WarpLetter.h	file	WarpLetter.h	include/Gruntz/WarpLetter.h	2	ours				3cfa32a071be	keep	named for its enumeration
 enum:WarpLetter	enum	WarpLetter	include/Gruntz/WarpLetter.h	1	ours				c320a25fbcd5	keep	the four letters of WARP
-enumerator:WARPLETTER_COUNT	enumerator	WARPLETTER_COUNT	include/Gruntz/WarpLetter.h	13	ours				a1fb1d47ace1	keep	four letters
+enumerator:WARPLETTER_COUNT	enumerator	WARPLETTER_COUNT	include/Gruntz/WarpLetter.h	14	ours				a1fb1d47ace1	keep	four letters
 enumerator:WarpLetter::WARPLETTER_A	enumerator	WarpLetter::WARPLETTER_A	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
 enumerator:WarpLetter::WARPLETTER_P	enumerator	WarpLetter::WARPLETTER_P	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
 enumerator:WarpLetter::WARPLETTER_R	enumerator	WarpLetter::WARPLETTER_R	include/Gruntz/WarpLetter.h	1	ours				a1fb1d47ace1	keep	the letter itself
@@ -8260,7 +8261,7 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
 typedef:b32	typedef	b32	include/Ints.h	4102	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	9656	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	9657	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u16	typedef	u16	include/Ints.h	559	ours				384d2ce2574b	keep	ours: integer type of a stated width
@@ -12235,7 +12236,6 @@ global:s_toolCountRects@BootyState.cpp	global	s_toolCountRects	src/Gruntz/BootyS
 global:s_toolPos@BootyState.cpp	global	s_toolPos	src/Gruntz/BootyState.cpp	2	ours				45fc60ee9233	keep	renamed from global:s_toolPos@BootyStateActivate.cpp. renamed from g_bootyToolPos. done; file local now
 global:s_toyCountRects@BootyState.cpp	global	s_toyCountRects	src/Gruntz/BootyState.cpp	1	ours				45fc60ee9233	keep	renamed from global:s_toyCountRects@BootyStateActivate.cpp. the rectangles of that text in DrawBattleStats
 global:s_toyPos@BootyState.cpp	global	s_toyPos	src/Gruntz/BootyState.cpp	2	ours				45fc60ee9233	keep	renamed from global:s_toyPos@BootyStateActivate.cpp. renamed from g_bootyToyPos. done; file local now
-global:s_warpLetterX@BootyState.cpp	global	s_warpLetterX	src/Gruntz/BootyState.cpp	8	ours				45fc60ee9233	keep	renamed from global:s_warpLetterX@BootyStateActivate.cpp. renamed from g_bootyWarpLetterX. done; file local now
 global:s_warpLetters@BootyState.cpp	global	s_warpLetters	src/Gruntz/BootyState.cpp	1	ours				45fc60ee9233	keep	renamed from global:s_warpLetters@BootyStateActivate.cpp. renamed from g_bootyWarpLetterCharacters. done; file local now
 global:s_warpStonePos@BootyState.cpp	global	s_warpStonePos	src/Gruntz/BootyState.cpp	10	ours				45fc60ee9233	keep	renamed from global:s_warpStonePos@BootyStateActivate.cpp. renamed from g_bootyLetterCoords. done; file local now
 macro:STAT@BootyState.cpp	macro	STAT	src/Gruntz/BootyState.cpp	18	ours				a521cff3afc9	keep	the value of the current area or of the level

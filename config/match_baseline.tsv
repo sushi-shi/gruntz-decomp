@@ -844,7 +844,7 @@ bootystate	?UpdatePerfect@CBootyState@@QAEHXZ	100.0000	100.0000	19	n1:7de2b2ae1c
 bootystate	?UpdateRunningGruntz@CBootyState@@QAEHXZ	100.0000	100.0000	8	n1:d59b3c03d989	0x19b90	100.0000	
 bootystate	?UpdateScores@CBootyState@@QAEHXZ	100.0000	100.0000	26	n1:b276e337fec8	0x1a700	100.0000	
 bootystate	?UpdateText@CBootyState@@QAEXXZ	100.0000	100.0000	12	n1:851297899b6f	0x1c9d0	100.0000	
-bootystate	?UpdateWarp@CBootyState@@QAEHXZ	99.4216	99.4216	48	n1:f1866c14546d	0x1b690	99.4216	
+bootystate	?UpdateWarp@CBootyState@@QAEHXZ	99.4216	99.3843	48	n1:f1866c14546d	0x1b690	99.4216	
 bootystate	?UpdateWarpstonez@CBootyState@@QAEHXZ	100.0000	100.0000	14	n1:05c4da7da496	0x196c0	100.0000	
 butemgr	$anon_data_9986f62c45157566d4c893ad5b6462b2c533b008e10e51514f4b0ebd5e3c1e6c_0	100.0000	100.0000	1	cpp:n1:10433461d5c4	0x173290	100.0000	
 butemgr	$anon_data_e08e34e101e4a04c6f0eaba17e6cd9dae86755cb6bd89afd9cc9e210698d5e60_0	100.0000	100.0000	1	cpp:n1:10433461d5c4	0x173840	100.0000	
