@@ -152,7 +152,7 @@ rva	unit	function	lost_max	cur	cause
 0x0597a0	gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	98.81	98.72	edited: a look-up of the new tile that nothing reads stands in front of CanStepBetween; 16 instructions apart against 20, 2 in other registers against 24, and the dead store of the map is there; the stack slots count for more
 0x009330	actionoptions	?Refresh@CActionOptions@@QAEHXZ	100.0000	93.2432	the count: for the refresh lane; its own names (b32, true) left it at 100, ToolCursorId.h in GruntMgr.h moved it; exact with 228 more in front
 0x009650	actionoptions	?OnMouseMove@CActionOptions@@QAEHHH@Z	100.0000	94.0741	source hash renewed by a name; the count: exact with 185 more in front
-0x0798d0	gruntmgr	?OpenActionOptionsMenu@CGruntMgr@@QAEHHHHH@Z	100.0000	99.8507	source hash renewed by a name; the count: exact with 240 more in front
+0x0798d0	gruntmgr	?OpenActionOptionsMenu@CGruntMgr@@QAEHVCPoint@@HH@Z	100.0000	99.8507	source hash renewed by a name; the count: exact with 240 more in front
 0x082250	gruntzmapmgr	?IsDirectPath@CGruntzMapMgr@@QAEHHHHH@Z	100.0000	99.7500	the count: exact with 68846 names, one more than ours; the source is the same in every exact and every lower build
 0x0e2df0	spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	85.4642	the count: for the refresh lane; its own names (b32, true, false) left it at 96.4676, ToolCursorId.h in GruntMgr.h moved it; exact with 24 more in front
 0x0ecc90	gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	100.0000	99.9818	source hash renewed by a name; the count: exact with 68810:70747

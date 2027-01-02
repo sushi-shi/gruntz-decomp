@@ -100,7 +100,7 @@ thunk	gruntmgr	0x075c60	?FindGruntInArea@CGruntMgr@@QAEPAVCGrunt@@HHPBUtagRECT@@
 thunk	gruntmgr	0x077790	?ComputeCellFlags@CMapMgr@@QAEXHHH@Z	-	-	$at$4CE9cjbz	the original name
 thunk	gruntmgr	0x078680	?EnqueueSelectedToolUse@CGruntMgr@@QAEXHHHH@Z	-	-	$at$YK8FeJ6n	the original name
 thunk	gruntmgr	0x0788d0	?UpdateCameraTracking@CGruntMgr@@QAEHXZ	-	-	$at$GQ4rtLfy	the original name
-thunk	gruntmgr	0x0798d0	?OpenActionOptionsMenu@CGruntMgr@@QAEHHHHH@Z	-	-	$at$RnNByi4i	the original name
+thunk	gruntmgr	0x0798d0	?OpenActionOptionsMenu@CGruntMgr@@QAEHVCPoint@@HH@Z	-	-	$at$RnNByi4i	the original name
 thunk	gruntmgr	0x079fb0	?UnregisterUnit@CGruntMgr@@QAEXHHH@Z	-	-	$at$37Z4L16Z	the original name
 thunk	gruntmgr	0x07a3f0	?SpawnToyBox@CGruntMgr@@QAEHHHHW4PickupType@@H@Z	-	-	$at$y4AcSJiG	the original name
 thunk	gruntmgr	0x07a510	?StartPlayerDefeatSequence@CGruntMgr@@QAEHH@Z	-	-	$at$D2Eqgk7h	the original name

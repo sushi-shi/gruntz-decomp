@@ -72,7 +72,7 @@ rva	unit	function	lost_max	cur
 0x07b1b0	gruntmgr	?CheckActionOptions@CGruntMgr@@QAEHHH@Z	100.0000	95.7549
 0x078430	gruntmgr	?DeselectAllGruntz@CGruntMgr@@QAEXXZ	100.0000	99.3902
 0x079520	gruntmgr	?OnAction@CGruntMgr@@QAEHHHHHHHH@Z	99.8538	90.7510
-0x0798d0	gruntmgr	?OpenActionOptionsMenu@CGruntMgr@@QAEHHHHH@Z	100.0000	99.8507
+0x0798d0	gruntmgr	?OpenActionOptionsMenu@CGruntMgr@@QAEHVCPoint@@HH@Z	100.0000	99.8507
 0x07d450	gruntmgr	?ToggleToolTargeting@CGruntMgr@@QAEHXZ	100.0000	92.0121
 0x07d5c0	gruntmgr	?ToggleToyTargeting@CGruntMgr@@QAEHXZ	100.0000	99.1892
 0x0788d0	gruntmgr	?UpdateCameraTracking@CGruntMgr@@QAEHXZ	100.0000	99.1379
