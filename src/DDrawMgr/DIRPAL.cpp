@@ -519,7 +519,7 @@ b32 CDDPalette::MakeIdentity() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00148720, 0x9f)
-b32 ClearSystemPalette() {
+b32 CDDPalette::ClearSystemPalette() {
     HDC hScreenDC = GetDC(NULL);
     if (hScreenDC != NULL) {
         LogPal256 sysPal;

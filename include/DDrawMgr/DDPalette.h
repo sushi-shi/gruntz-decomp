@@ -65,6 +65,7 @@ public:
     void Apply(i32 flags);
     HRESULT SetRange(i32 start, i32 count, u8 r, u8 g, u8 b, u32 flags);
     b32 MakeIdentity();
+    static b32 ClearSystemPalette();
     void DumpEntries();
 
     POSITION m_pos;
