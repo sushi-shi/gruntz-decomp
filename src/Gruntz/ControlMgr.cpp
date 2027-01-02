@@ -10,7 +10,6 @@
 #include <MsgParam.h>
 
 #include <stddef.h>
-
 #include <windowsx.h>
 
 RVA(0x000382c0, 0x52)
