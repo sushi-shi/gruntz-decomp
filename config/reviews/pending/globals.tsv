@@ -1,6 +1,0 @@
-list	key	verdict	note
-globals	0x00245538	ok	the column of the dialog DEBUG_GRUNTTYPE behind g_nG, like its seven siblings; one definition, used by this file only, no declaration in a header; it fits retail's .bss order now
-globals	0x0024dae0	ok	file static of SF.cpp, used by this file only; 256 bytes, the path of Gruntz4.SF2 on the disc. The name is ours and fits its place
-globals	0x0024dbe0	ok	file static of SF.cpp, used by this file only; the first size SF_QueryStaticSampleMemorySize returns, which nothing reads. The name is ours and does not fit retail's .bss order
-globals	0x0024dc28	ok	file static of SF.cpp, used by this file only; 256 bytes, the path of Gruntz4.SF2 in the current directory. The name is ours and fits its place
-globals	0x0024e0a0	ok	file static of SF.cpp, used by this file only; the second size SF_QueryStaticSampleMemorySize returns; 0x37115c and more chooses the larger bank; zero-initialised, so the order tests no name. The name is ours
