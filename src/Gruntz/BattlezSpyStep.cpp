@@ -24,21 +24,18 @@ static inline b32 NearAttackWaypoint(CGrunt* unit, CCompConAI* opponent) {
     i32 tileX = sprite->m_screenX >> TILE_SHIFT_PX;
     i32 tileY = sprite->m_screenY >> TILE_SHIFT_PX;
     i32 count = opponent->GetAttackWaypointCount();
-    if (count > 0) {
-        for (i32 i = 0; i < count; ++i) {
-            CPoint waypoint = *opponent->GetAttackWaypoint(i);
-            i32 dx = abs(waypoint.x - tileX);
-            i32 dy = abs(waypoint.y - tileY);
-            i32 distance = dx + dy;
-            if (distance <= 6) {
-                nearby = true;
-            }
+    for (i32 i = 0; i < count; ++i) {
+        CPoint waypoint = *opponent->GetAttackWaypoint(i);
+        i32 dx = abs(waypoint.x - tileX);
+        i32 dy = abs(waypoint.y - tileY);
+        i32 distance = dx + dy;
+        if (distance <= 6) {
+            nearby = true;
         }
     }
     return nearby;
 }
 
-// @early-stop
 RVA(0x000358a0, 0x2d6)
 b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
     i32 targetPlayer = unit->ArrivalCell().x;
@@ -112,10 +109,9 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
     if (unit->ArrivalCell().y == 1) {
         return true;
     }
-    if (!NearAttackWaypoint(unit, opponent)) {
-        return true;
+    if (NearAttackWaypoint(unit, opponent)) {
+        unit->m_arrivalCell = CPoint(targetPlayer, 1);
+        unit->DeletePathList();
     }
-    unit->m_arrivalCell = CPoint(unit->m_arrivalCell.x, 1);
-    unit->DeletePathList();
     return true;
 }
