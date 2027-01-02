@@ -141,7 +141,7 @@ rva	unit	function	lost_max	cur	cause
 0x0f42f0	gruntsmartchaserstep	?UpdateSmartChaser@CGrunt@@QAEHXZ	100.0000	99.6265	operand order in CGruntMgr::UnitAt; exact with 160 names in front
 0x0f8240	gruntwandzstep	?UpdateWandz@CGrunt@@QAEHXZ	100.0000	99.9052	operand order; exact with 168 names in front
 0x07b1b0	gruntmgr	?CheckActionOptions@CGruntMgr@@QAEHHH@Z	100.0000	95.7549	the score it had; exact with 224 names in front
-0x02ab80	compconai	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z	100.0000	97.7232	the score it had; exact with 1 name in front, with no multiple of 4
+0x02ab80	compconai	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z	100.0000	97.7232	the count: GetCurLocation() for the tile; exact with an odd number of names more (1, 3, 5, 7, 9)
 0x0d0b30	play	?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z	100.0000	99.9755	the score it had; exact with 32 names in front
 0x077df0	gruntmgr	?GetClosestEnemyGrunt@CGruntMgr@@QAEPAVCGrunt@@PAV2@@Z	100.0000	99.9806	the score it had; exact with 8 names in front
 0x04b370	grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	99.9293	0.0000	the count: for the refresh lane. The unedited function reads 0.00 on main too since the globals landing (ec427bc69) moved declarations in front of it; on the tree before, the edited form read 99.9623 and the old one 99.9293
@@ -155,7 +155,8 @@ rva	unit	function	lost_max	cur	cause
 0x0798d0	gruntmgr	?OpenActionOptionsMenu@CGruntMgr@@QAEHVCPoint@@HH@Z	100.0000	99.8507	source hash renewed by a name; the count: exact with 240 more in front
 0x082250	gruntzmapmgr	?IsDirectPath@CGruntzMapMgr@@QAEHHHHH@Z	100.0000	99.7500	the count: exact with 68846 names, one more than ours; the source is the same in every exact and every lower build
 0x0e2df0	spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	85.4642	the count: for the refresh lane; its own names (b32, true, false) left it at 96.4676, ToolCursorId.h in GruntMgr.h moved it; exact with 24 more in front
-0x0ecc90	gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	100.0000	99.9818	source hash renewed by a name; the count: exact with 68810:70747
-0x0f36a0	gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	100.0000	99.9800	source hash renewed by a name; the count: exact with 321 more in front
+0x0ecc90	gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	100.0000	99.9818	reset: RandomExtentPoint() and GetCurLocation() as members; the score did not move
+0x0f36a0	gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	100.0000	99.9800	reset: RandomExtentPoint() and GetScreenTile() as members; the score did not move
 0x102250	gruntzstatusbar	?AddSelectedTabItems@CGruntzStatusBar@@QAEHXZ	100.0000	99.9867	the count: exact with 2920 to 8191 more names in front; the key of g_pGruntzMgr decides, whose declaration moved to GruntzMgr.h
 0x17f660	faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	99.2727	97.6145	the count: exact with 138 to 175 more names in front
+0x1936e0	bitarray	?realloc@zBitSet@@AAEHI@Z	100.0000	90.8000	the count: ztools.h is one header and the set keeps its bits in _body; exact with 105 to 120 names more

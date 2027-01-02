@@ -1,5 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x1936e0	bitarray	?realloc@zBitSet@@AAEHI@Z	100.0000	90.8000	the count: ztools.h is one header and the set keeps its bits in _body; exact with 105 to 120 names more
-0x02ab80	compconai	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z	100.0000	97.7232	the count: GetCurLocation() for the tile; exact with an odd number of names more (1, 3, 5, 7, 9)
-0x0f36a0	gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	100.0000	99.9800	reset: RandomExtentPoint() and GetScreenTile() as members; the score did not move
-0x0ecc90	gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	100.0000	99.9818	reset: RandomExtentPoint() and GetCurLocation() as members; the score did not move
