@@ -3053,7 +3053,7 @@ method:CGrunt::FinishActiveAction	method	CGrunt::FinishActiveAction	include/Grun
 method:CGrunt::FinishCombat	method	CGrunt::FinishCombat	include/Gruntz/Grunt.h	41	ours			not judged: no retail address	dfc02efd0d2e	keep	ours; says what its body does; callers sampled, not every one read
 method:CGrunt::FinishToobMoveAnimation	method	CGrunt::FinishToobMoveAnimation	include/Gruntz/Grunt.h	1	ours			out	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::Freeze	method	CGrunt::Freeze	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was UpdateFreezeAnimation)
-method:CGrunt::GetActivePickupType	method	CGrunt::GetActivePickupType	include/Gruntz/Grunt.h	35	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::GetActivePickupType	method	CGrunt::GetActivePickupType	include/Gruntz/Grunt.h	26	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetAiState	method	CGrunt::GetAiState	include/Gruntz/Grunt.h	29	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetAiType	method	CGrunt::GetAiType	include/Gruntz/Grunt.h	1	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetArrivalAction	method	CGrunt::GetArrivalAction	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -3072,7 +3072,7 @@ method:CGrunt::GetDefenderQueuePosition	method	CGrunt::GetDefenderQueuePosition	
 method:CGrunt::GetDefenderRadius	method	CGrunt::GetDefenderRadius	include/Gruntz/Grunt.h	5	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetDirectionTo	method	CGrunt::GetDirectionTo	include/Gruntz/Grunt.h	0	ours			out	dfc02efd0d2e	keep	renamed from MotionEntity::GetDirectionTo. done: CGrunt::GetDirectionTo; +0x78 and +0x80 are m_motion.m_position, +0x140 m_previousScreenPosition, and the function is exact with them
 method:CGrunt::GetDwell	method	CGrunt::GetDwell	include/Gruntz/Grunt.h	41	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::GetEquippedToolType	method	CGrunt::GetEquippedToolType	include/Gruntz/Grunt.h	63	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::GetEquippedToolType	method	CGrunt::GetEquippedToolType	include/Gruntz/Grunt.h	75	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetFinalDestination	method	CGrunt::GetFinalDestination	include/Gruntz/Grunt.h	23	ours			fits	dfc02efd0d2e	keep	inferred: jump table, 0.07% of names fit this slot by chance, as CPoint GetFinalDestination(): the source has that signature
 method:CGrunt::GetHeadCoord	method	CGrunt::GetHeadCoord	include/Gruntz/Grunt.h	16	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetHealth	method	CGrunt::GetHealth	include/Gruntz/Grunt.h	8	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -3086,7 +3086,7 @@ method:CGrunt::GetPowerupType	method	CGrunt::GetPowerupType	include/Gruntz/Grunt
 method:CGrunt::GetRouteBlockedMask	method	CGrunt::GetRouteBlockedMask	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetRoutePassableMask	method	CGrunt::GetRoutePassableMask	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetSavedColorIndex	method	CGrunt::GetSavedColorIndex	include/Gruntz/Grunt.h	3	ours			not judged: no retail address	dfc02efd0d2e	pending	
-method:CGrunt::GetSavedToolType	method	CGrunt::GetSavedToolType	include/Gruntz/Grunt.h	18	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::GetSavedToolType	method	CGrunt::GetSavedToolType	include/Gruntz/Grunt.h	6	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetScreenTile	method	CGrunt::GetScreenTile	include/Gruntz/Grunt.h	39	ours			not judged: no retail address	dfc02efd0d2e	pending	
 method:CGrunt::GetScreenTileX	method	CGrunt::GetScreenTileX	include/Gruntz/Grunt.h	6	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetScreenTileY	method	CGrunt::GetScreenTileY	include/Gruntz/Grunt.h	7	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -3657,10 +3657,9 @@ method:CGruntPaletteTable::LoadGruntzPalette	method	CGruntPaletteTable::LoadGrun
 method:CGruntPaletteTable::LoadToolToyPalettes	method	CGruntPaletteTable::LoadToolToyPalettes	include/Gruntz/GruntPaletteTable.h	1	ours			out	a6b817f320d5	keep	ours; out of the jump table: the lane of the function names has it
 method:CGruntPaletteTable::Reset	method	CGruntPaletteTable::Reset	include/Gruntz/GruntPaletteTable.h	1	ours			out	a6b817f320d5	keep	ours; out of the jump table: the lane of the function names has it
 file:GruntPickupInline.h	file	GruntPickupInline.h	include/Gruntz/GruntPickupInline.h	11	ours				77aedd724d42	keep	ours: tests of the picked-up tool
-macro:ACTIVE_OR_SAVED_TOOL	macro	ACTIVE_OR_SAVED_TOOL	include/Gruntz/GruntPickupInline.h	10	ours				2c5b8447cb26	keep	renamed from EQUIPPED_TOOL_TERNARY_LE. ours; the active pickup when it is a tool, otherwise the saved tool; the old name told the shape of the test
-macro:ACTIVE_OR_SAVED_TOOL_OF	macro	ACTIVE_OR_SAVED_TOOL_OF	include/Gruntz/GruntPickupInline.h	4	ours				2c5b8447cb26	keep	renamed from EQUIPPED_TOOL_OF_TERNARY_LE. ours; ACTIVE_OR_SAVED_TOOL for a pickup type already at hand
+macro:ACTIVE_OR_SAVED_TOOL	macro	ACTIVE_OR_SAVED_TOOL	include/Gruntz/GruntPickupInline.h	3	ours				2c5b8447cb26	keep	renamed from EQUIPPED_TOOL_TERNARY_LE. ours; the active pickup when it is a tool, otherwise the saved tool; the old name told the shape of the test
 macro:ADD_BATTLEZ_TRAVERSAL_FLAGS	macro	ADD_BATTLEZ_TRAVERSAL_FLAGS	include/Gruntz/GruntPickupInline.h	2	ours				2c5b8447cb26	keep	ours; says what it expands to; sites sampled, not every one read
-macro:SAVED_OR_ACTIVE_TOOL	macro	SAVED_OR_ACTIVE_TOOL	include/Gruntz/GruntPickupInline.h	3	ours				2c5b8447cb26	keep	renamed from EQUIPPED_TOOL_TERNARY_GT. ours; the same value with the arms exchanged, which its sites' bytes need; the old name told the shape of the test
+macro:SAVED_OR_ACTIVE_TOOL	macro	SAVED_OR_ACTIVE_TOOL	include/Gruntz/GruntPickupInline.h	2	ours				2c5b8447cb26	keep	renamed from EQUIPPED_TOOL_TERNARY_GT. ours; the same value with the arms exchanged, which its sites' bytes need; the old name told the shape of the test
 file:GruntSpriteMacros.h	file	GruntSpriteMacros.h	include/Gruntz/GruntSpriteMacros.h	20	ours				3ad7a22ed4e3	keep	ours: loads the poses of a grunt
 macro:DEATH_FRAME	macro	DEATH_FRAME	include/Gruntz/GruntSpriteMacros.h	13	ours				4c49abb5b3f0	keep	ours; says what it expands to; sites sampled, not every one read
 macro:LOAD_POSE	macro	LOAD_POSE	include/Gruntz/GruntSpriteMacros.h	18	ours				4c49abb5b3f0	keep	ours; says what it expands to; sites sampled, not every one read
@@ -5818,7 +5817,7 @@ file:PathBuffer.h	file	PathBuffer.h	include/Gruntz/PathBuffer.h	3	ours				3c818d
 enumerator:GRUNTZ_PATH_BUFFER_MAX_CHARS	enumerator	GRUNTZ_PATH_BUFFER_MAX_CHARS	include/Gruntz/PathBuffer.h	4	ours				c77eded84238	keep	ours; fits every use
 enumerator:GRUNTZ_PATH_BUFFER_SIZE	enumerator	GRUNTZ_PATH_BUFFER_SIZE	include/Gruntz/PathBuffer.h	9	ours				c77eded84238	keep	ours; fits every use
 file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	109	ours				91cf8eeb7889	keep	holds the enum of that name
-enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	144	ours				6e310f54722a	keep	ours; "pickup" is the word of the keys GRUNTZ_PICKUPS_*; the number of the help's appendix B
+enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	143	ours				6e310f54722a	keep	ours; "pickup" is the word of the keys GRUNTZ_PICKUPS_*; the number of the help's appendix B
 enumerator:PickupType::PICKUP_A	enumerator	PickupType::PICKUP_A	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BABYWALKER	enumerator	PickupType::PICKUP_BABYWALKER	include/Gruntz/PickupType.h	16	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BARE_HANDS_ICON	enumerator	PickupType::PICKUP_BARE_HANDS_ICON	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	keep	ours; the icon of a grunt without a tool (PICKUP_NONE) in the action options
@@ -5886,7 +5885,7 @@ enumerator:PickupType::PICKUP_TIMED_POWERUPZ_LAST	enumerator	PickupType::PICKUP_
 enumerator:PickupType::PICKUP_TOOB	enumerator	PickupType::PICKUP_TOOB	include/Gruntz/PickupType.h	37	ours				a97daf280bc3	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
 enumerator:PickupType::PICKUP_TOOLZ_END	enumerator	PickupType::PICKUP_TOOLZ_END	include/Gruntz/PickupType.h	3	ours				a97daf280bc3	keep	renamed from PickupType::PICKUP_EQUIPPABLE_END. see PICKUP_TOOLZ_FIRST
 enumerator:PickupType::PICKUP_TOOLZ_FIRST	enumerator	PickupType::PICKUP_TOOLZ_FIRST	include/Gruntz/PickupType.h	8	ours				a97daf280bc3	keep	renamed from PickupType::PICKUP_EQUIPPABLE_FIRST. ids 1 to 22 are the help's toolz (GAME_INGAMEICONZ_TOOLZ_*), beside PICKUP_TOYZ_FIRST, _BRICKZ_, _POWERUPZ_ and _CURSEZ_
-enumerator:PickupType::PICKUP_TOOLZ_LAST	enumerator	PickupType::PICKUP_TOOLZ_LAST	include/Gruntz/PickupType.h	26	ours				a97daf280bc3	keep	renamed from PickupType::PICKUP_EQUIPPABLE_LAST. see PICKUP_TOOLZ_FIRST
+enumerator:PickupType::PICKUP_TOOLZ_LAST	enumerator	PickupType::PICKUP_TOOLZ_LAST	include/Gruntz/PickupType.h	14	ours				a97daf280bc3	keep	renamed from PickupType::PICKUP_EQUIPPABLE_LAST. see PICKUP_TOOLZ_FIRST
 enumerator:PickupType::PICKUP_TOYBOX	enumerator	PickupType::PICKUP_TOYBOX	include/Gruntz/PickupType.h	12	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_TOYZ_FIRST	enumerator	PickupType::PICKUP_TOYZ_FIRST	include/Gruntz/PickupType.h	24	ours				a97daf280bc3	keep	ours; bounds of a group, in the help's words (toyz, brickz, powerupz, cursez)
 enumerator:PickupType::PICKUP_TOYZ_LAST	enumerator	PickupType::PICKUP_TOYZ_LAST	include/Gruntz/PickupType.h	11	ours				a97daf280bc3	keep	ours; bounds of a group, in the help's words (toyz, brickz, powerupz, cursez)
