@@ -1646,6 +1646,8 @@ done:
         }                                                                                          \
     }
 
+// Retail bug: a diagonal step is taken only when both side tiles forbid one. It should be taken
+// when neither does, as in CMapMgr::ExpandNeighbor.
 #define TRY_DETOUR_DIAGONAL(stepX, stepY, direction)                                               \
     {                                                                                              \
         *pCell = CPoint(stepX, stepY);                                                             \
