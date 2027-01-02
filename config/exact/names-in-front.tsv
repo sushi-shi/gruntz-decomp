@@ -39,12 +39,12 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x179e70	fontrenderer	38564	38562 to 38566	-	-	-	0x179e70	91.6921	?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z
 0x17a460	fontrenderer	-	-	-	-	-	0x179e70	99.4530	?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z
 0x041aa0	fortresslogic	70105	69888 to 70147	-	-	-	0x041aa0	98.9103	?Idle@CTeleporter@@QAEHXZ
-0x067b00	gruntbehavior	71190	71178 to 71191	-	-	-	0x067b00	99.9592	?GruntInRadius@CGrunt@@QAEHHH@Z
+0x067b00	gruntbehavior	71190	71178 to 71191	-	-	-	0x067b00	99.9592	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z
 0x067bd0	gruntbehavior	-	-	-	-	-	0x067b00	99.1475	?SetEnter@CGrunt@@QAEHH@Z
 0x059230	gruntcombat	69031	68859 to 69114	-	-	-	0x059230	97.5470	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z
 0x07e9f0	gruntindicatorlogic	68303	68099 to 68334	-	-	-	0x07e9f0	81.8182	?Idle@CGruntSelectedSprite@@QAEHXZ
 0x080410	gruntindicatorlogic	-	-	-	-	-	0x07e9f0	89.8214	?Idle@CGruntPowerupSprite@@QAEHXZ
-0x06c130	gruntmgr	71071	71053 to 71078	-	-	-	0x06c130	97.9412	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@UCoord@@@Z
+0x06c130	gruntmgr	71071	71053 to 71078	-	-	-	0x06c130	97.9412	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z
 0x06dae0	gruntmgr	72910	72909 to 72911	-	-	-	0x06dae0	98.7648	?UseTool@CGruntMgr@@QAEHHHHH@Z
 0x077df0	gruntmgr	-	-	-	-	-	0x06c130	99.9806	?GetClosestEnemyGrunt@CGruntMgr@@QAEPAVCGrunt@@PAV2@@Z
 0x078430	gruntmgr	-	-	-	-	-	0x06c130	99.3902	?DeselectAllGruntz@CGruntMgr@@QAEXXZ
@@ -53,7 +53,7 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x07cf40	gruntmgr	-	-	-	-	-	0x06c130	94.7345	?CenterOnGruntz@CGruntMgr@@QAEHH@Z
 0x07d450	gruntmgr	-	-	-	-	-	0x06c130	91.3976	?ToggleToolTargeting@CGruntMgr@@QAEHXZ
 0x07d5c0	gruntmgr	-	-	-	-	-	0x06c130	99.7297	?ToggleToyTargeting@CGruntMgr@@QAEHXZ
-0x083450	gruntzmgr	72354	72354	-	-	-	0x083450	99.7523	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z
+0x083450	gruntzmgr	72354	72354	-	-	-	0x083450	99.7523	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z
 0x0862f0	gruntzmgr	73621	73621	-	-	-	0x0862f0	99.9585	?OnCommand@CGruntzMgr@@UAEHGIJ@Z
 0x0b1ee0	hazardlogic	68169	68169	-	-	-	0x0b1ee0	92.7191	?Stop@CSpotLight@@QAEHXZ
 0x0b4020	hazardlogic	-	-	-	-	-	0x0b1ee0	99.9899	?Moving@CPathHazard@@UAEHXZ
