@@ -82,11 +82,11 @@ What the other builds say about the five beyond that:
   Get Medieval builds, registers and frame included. The count of names in
   front did not move them in any build we hold, so what separates us is
   probably our spelling.
-- `BrightRampTable` and `BlendTable` look like count cases. Claw has retail's
-  `BrightRampTable` in 1997-07 and again in 1998-04 and another version in
-  between, and a revision seldom goes back. Ours is 19 instructions from that
-  other version and 45 from retail's. `BlendTable` has three versions in Claw; ours is the one of
-  claw-1998-02-19 and claw-1998-04-03 but for the additional argument.
+- `BrightRampTable` and `BlendTable` are count cases: Claw's text did not change. Every other function of
+  the cache that Claw has is the same in all eight builds. Our `BlendTable` gives each of its three
+  versions in a window of 128 counts. Our `BrightRampTable` gives retail's code, which is also that
+  of 1997-07, 1997-08 and 1998-04, where the key of
+  its first parameter is even, and that of 1997-09 to 1998-02 where it is odd.
 
 | rva | function | MAX | build | the argument | other places |
 | --- | --- | --- | --- | --- | --- |

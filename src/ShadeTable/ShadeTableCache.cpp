@@ -142,13 +142,16 @@ CShadeTable* CShadeTableCache::FlashTable(
     return t;
 }
 
-// @early-stop
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0014e540, 0x2ea)
 CShadeTable*
 CShadeTableCache::BrightRampTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gamma, i32 baseArg) {
-    CShadeTable* t = new CShadeTable;
+    CShadeTable* t;
+    u8* data;
+    i32 i, j;
+
+    t = new CShadeTable;
     if (!t) {
         return NULL;
     }
@@ -157,17 +160,16 @@ CShadeTableCache::BrightRampTable(PALETTEENTRY* pal, i32 steps, i32 pct, i32 gam
     }
 
     m_arr.Add(t);
-    u8* data = t->GetData();
-    for (i32 i = 0; i < PALETTE_ENTRY_COUNT; i++) {
-        for (i32 j = 0; j < steps; j++) {
-            i32 green = pal[i].peGreen;
-            i32 blue = pal[i].peBlue;
-            i32 red = pal[i].peRed;
-            float luma =
-                static_cast<u8>((red * 0.5859375f) + (green * 0.296875f) + (blue * 0.109375f))
-                / 255.0f;
+    data = t->GetData();
+    for (i = 0; i < PALETTE_ENTRY_COUNT; i++) {
+        for (j = 0; j < steps; j++) {
+            u8 level = static_cast<u8>(
+                (pal[i].peRed * 0.5859375f) + (pal[i].peGreen * 0.296875f)
+                + (pal[i].peBlue * 0.109375f)
+            );
+            float luma = level / 255.0f;
             float factor = static_cast<float>(pow(1.0f / (luma + 1.0f), gamma));
-            float scale = static_cast<float>(j) / steps * ((pct - 100) * factor / 100.0f) + 1.0f;
+            float scale = (static_cast<float>(j) / steps) * ((pct - 100) * factor / 100.0f) + 1.0f;
             u8 rn = static_cast<u8>(
                 min(static_cast<float>(((baseArg & PIXEL_BYTE_MASK) + pal[i].peRed)) * scale,
                     255.0f)

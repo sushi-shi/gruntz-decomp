@@ -249,7 +249,8 @@ both, and not `/Ox`, which holds neither.
 | dibmgr, RegMgr, RezMgr | `<afxwin.h>`, `<afxext.h>` | I | the library's own surviving file, word for word |
 | ButeMgr | `<afxwin.h>`, `<afxext.h>`, `<afxcmn.h>` | I | the same |
 | lith, CryptMgr | no MFC | I | their surviving sources read no `stdafx.h` |
-| Wap, Wwd, ShadeBlit, ShadeTable, FaderMgr, Menu, SmackMgr, Logic | `<afxwin.h>`, `<afxext.h>`, `<afxtempl.h>` | I | the pattern of the surviving ones, and their headers do not compile without the templates |
+| ShadeTable | `<afxwin.h>`, `<afxext.h>`, `<afxcmn.h>`, `<afxtempl.h>` | I | ButeMgr's three in their order, and the templates that its headers need. With `<afxcmn.h>` all 26 functions of the cache have retail's code and no count is told |
+| Wap, Wwd, ShadeBlit, FaderMgr, Menu, SmackMgr, Logic | `<afxwin.h>`, `<afxext.h>`, `<afxtempl.h>` | I | the pattern of the surviving ones, and their headers do not compile without the templates |
 | DDrawMgr, DinMgr2, Dsndmgr, Font, MidiMgr, Motion, NetMgr, the application framework, zTools | `<afxwin.h>`, `<afxext.h>` | I | the pattern of the surviving ones |
 
 - None of the surviving libraries defines `VC_EXTRALEAN`, and every program does.

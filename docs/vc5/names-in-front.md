@@ -103,6 +103,15 @@ The front end keeps a release `TRACE`: the back end reads `1 ? (void)0 : AfxTrac
 numbers and drops it later. So a function in which only temporaries are missing, by tens and with no
 name, points to removed `TRACE`s or a look-up that nothing reads. The number says neither where nor how many.
 
+**The members of an array element have the keys of two names in them.** The hash of `pal[i].peGreen` is
+the offset ^ `i` ^ `pal` ^ a constant, so the order of three such members in a sum hangs on the two lowest bits
+of `i` ^ `pal`. Let `d` be the key of `i` less that of `pal`. With an even `d` the two bits are the same at every
+count; with an odd `d` the upper one turns with each count, and two orders come, each at half of all counts. So
+two orders of one sum in two builds of the same text say that `d` is odd. Each variable declared between the
+two adds one, and the order of the declarations counts, not that of the statements. Locals
+that the element is first copied into are replaced by temporaries: their sum is ordered by the statements, and no count
+turns it. `CShadeTableCache::BrightRampTable` is the example.
+
 **Live ranges have numbers of their own, too.** The register allocator counts the values that want a
 register apart from all this (next number `0x494238`; made at `0x40ebb6`) and has its own list of
 freed ones (`0x493230`, freed at `0x40ecd2`), also last in, first out. Two values that are loaded again
