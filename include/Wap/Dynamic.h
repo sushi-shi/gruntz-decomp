@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/Logic.h>
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
@@ -15,6 +14,7 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/Logic.h>
 #include <Wwd/RenderState.h>
 #include <Wwd/WwdGameObjectFlags.h>
 #include <Wwd/WwdObjectType.h>

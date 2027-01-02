@@ -2,13 +2,13 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/Logic.h>
 #include <DDrawMgr/LogicMgrFindInline.h>
 #include <Ints.h>
 #include <Wap/Dynamic.h>
 #include <Wap/DynamicInline.h>
 #include <Wap/Wap.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/Logic.h>
 #include <Wwd/VirtPage.h>
 
 #include <ddraw.h>

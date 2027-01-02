@@ -4,7 +4,6 @@
 
 #include <Wap/Dynamic.h>
 
-#include <DDrawMgr/Logic.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <DDrawMgr/LogicMgrFindInline.h>
 #include <Enums.h>
@@ -21,6 +20,7 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
+#include <Wwd/Logic.h>
 #include <Wwd/LogicRecordEvent.h>
 
 #include <string.h>

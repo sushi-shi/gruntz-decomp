@@ -1,11 +1,11 @@
 #ifndef GRUNTZ_GRUNTZ_LOGICRECORDHANDLER_H
 #define GRUNTZ_GRUNTZ_LOGICRECORDHANDLER_H
 
-#include <DDrawMgr/Logic.h>
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 #include <Wap/Dynamic.h>
+#include <Wwd/Logic.h>
 #include <Wwd/LogicRecordEvent.h>
 
 #define LOGIC_RECORD_DISPATCH(LEAF)                                                                \

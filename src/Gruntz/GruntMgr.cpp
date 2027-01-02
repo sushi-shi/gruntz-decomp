@@ -5,7 +5,6 @@
 #include <Gruntz/GruntMgr.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/Logic.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
@@ -91,6 +90,7 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
+#include <Wwd/Logic.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 

@@ -2,7 +2,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/Logic.h>
+#include <Wwd/Logic.h>
+
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 #include <Io/FileMem.h>

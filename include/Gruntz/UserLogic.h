@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/Logic.h>
 #include <Enums.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
@@ -17,6 +16,7 @@
 #include <Wap/WwdGridIter.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/Logic.h>
 #include <Wwd/WwdGameObjectFlags.h>
 #include <ZTools/BitSet.h>
 

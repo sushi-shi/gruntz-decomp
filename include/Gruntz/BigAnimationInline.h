@@ -2,11 +2,11 @@
 #define GRUNTZ_BIGANIMATIONINLINE_H
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/Logic.h>
-#include <DDrawMgr/LogicFlags.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/UserLogic.h>
 #include <Wap/Dynamic.h>
+#include <Wwd/Logic.h>
+#include <Wwd/LogicFlags.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
 template<class Logic> inline void CheckLargeAnimation(Logic* logic) {

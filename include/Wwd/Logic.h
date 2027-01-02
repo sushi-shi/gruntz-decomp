@@ -3,11 +3,11 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/LogicFlags.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/LogicFlags.h>
 #include <Wwd/LogicRecordEvent.h>
 
 #include <stddef.h>

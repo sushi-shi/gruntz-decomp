@@ -2,10 +2,10 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/Logic.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <Gruntz/MapStringToOb.h>
 #include <Utils/MapTyped.h>
+#include <Wwd/Logic.h>
 
 RVA(0x00165210, 0xa2)
 void CLogicMgr::Term() {
