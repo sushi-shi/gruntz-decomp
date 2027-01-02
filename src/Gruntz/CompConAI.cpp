@@ -2171,10 +2171,8 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
         CPtrList powerupPath(10);
         CPoint start = ScreenTile(unit);
         if (m_mapMgr->FindPathWithEndpointOverrides(
-                start.x,
-                start.y,
-                cell.x,
-                cell.y,
+                start,
+                cell,
                 &powerupPath,
                 true,
                 IDX(blocked | CELL_FLAG_WATER | CELL_FLAG_WATER_EDGE),
@@ -2193,10 +2191,8 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
                 CPtrList hiddenPath(10);
                 CPoint start = ScreenTile(unit);
                 if (m_mapMgr->FindPathWithEndpointOverrides(
-                        start.x,
-                        start.y,
-                        cell.x,
-                        cell.y,
+                        start,
+                        cell,
                         &hiddenPath,
                         true,
                         IDX(blocked),
@@ -2227,10 +2223,8 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
                 CPtrList brickPath(10);
                 CPoint start = ScreenTile(unit);
                 if (m_mapMgr->FindPathWithEndpointOverrides(
-                        start.x,
-                        start.y,
-                        cell.x,
-                        cell.y,
+                        start,
+                        cell,
                         &brickPath,
                         true,
                         IDX(blocked),
@@ -2812,10 +2806,8 @@ b32 CCompConAI::RouteUnitToGoal(CGrunt* unit, CPoint goal, i32 blockedMask, i32 
 
         CPoint start = ScreenTile(unit);
         if (m_mapMgr->FindPathWithEndpointOverrides(
-                start.x,
-                start.y,
-                goal.x,
-                goal.y,
+                start,
+                goal,
                 &list,
                 false,
                 blockedMask,
@@ -3106,10 +3098,8 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, CPoint tile) {
     }
     CPoint start = ScreenTile(unit);
     if (m_mapMgr->FindPathWithEndpointOverrides(
-            start.x,
-            start.y,
-            best.x,
-            best.y,
+            start,
+            best,
             &list,
             true,
             BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE),

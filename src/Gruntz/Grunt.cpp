@@ -603,10 +603,8 @@ b32 CGrunt::SetFinalDestination(
         b32 startWalking;
         i32 stepCount;
         if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
-                start.x,
-                start.y,
-                goal.x,
-                goal.y,
+                start,
+                goal,
                 GetCoordList(),
                 clearEndpointFlags,
                 blockedMask,
@@ -636,10 +634,8 @@ b32 CGrunt::SetFinalDestination(
                     if (m_aiType != AI_BATTLEZ_PATH) {
                         CPtrList detour(10);
                         if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
-                                start.x,
-                                start.y,
-                                goal.x,
-                                goal.y,
+                                start,
+                                goal,
                                 &detour,
                                 clearEndpointFlags,
                                 blockedMask | IDX(CELL_FLAG_OCCUPIED),
@@ -720,10 +716,8 @@ b32 CGrunt::SetFinalDestination(
                     }
                 }
                 if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
-                        start.x,
-                        start.y,
-                        goal.x,
-                        goal.y,
+                        start,
+                        goal,
                         GetCoordList(),
                         clearEndpointFlags,
                         blockedMask,
@@ -852,10 +846,8 @@ b32 CGrunt::SetFinalDestination(
                     targetPx.y = goal.y * TILE_SIZE_PX + TILE_HALF_PX;
                     clearEndpointFlags = true;
                     if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
-                            start.x,
-                            start.y,
-                            goal.x,
-                            goal.y,
+                            start,
+                            goal,
                             GetCoordList(),
                             clearEndpointFlags,
                             blockedMask,
@@ -3695,8 +3687,10 @@ b32 CGrunt::FindAltPath() {
 
                 CPtrList detour(10);
                 b32 found = map->FindPathWithEndpointOverrides(
-                    start,
-                    *step,
+                    start.x,
+                    start.y,
+                    step->x,
+                    step->y,
                     &detour,
                     true,
                     m_blockedMask | IDX(CELL_FLAG_OCCUPIED),
@@ -3751,10 +3745,9 @@ b32 CGrunt::FindAltPath() {
                 if (dy == 0 && dx == 0) {
                     continue;
                 }
-                i32 tileY = target.y + dy;
-                i32 tileX = target.x + dx;
+                CPoint tile(target.x + dx, target.y + dy);
 
-                i32 flags = map->CellFlagsAt(tileX, tileY);
+                i32 flags = map->CellFlagsAt(tile.x, tile.y);
                 if (!IsCellPassable(
                         flags,
                         m_blockedMask
@@ -3765,10 +3758,8 @@ b32 CGrunt::FindAltPath() {
                 }
                 CPtrList detour(10);
                 b32 found = map->FindPathWithEndpointOverrides(
-                    start.x,
-                    start.y,
-                    tileX,
-                    tileY,
+                    start,
+                    tile,
                     &detour,
                     false,
                     m_blockedMask | IDX(CELL_FLAG_OCCUPIED | CELL_FLAG_OBJECT | CELL_FLAG_DEATH),
@@ -3789,10 +3780,8 @@ b32 CGrunt::FindAltPath() {
                             detour.RemoveAll();
 
                             if (map->FindPathWithEndpointOverrides(
-                                    tileX,
-                                    tileY,
-                                    target.x,
-                                    target.y,
+                                    tile,
+                                    target,
                                     &detour,
                                     true,
                                     m_blockedMask,

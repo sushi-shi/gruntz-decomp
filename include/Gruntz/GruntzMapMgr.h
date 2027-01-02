@@ -33,8 +33,8 @@ public:
         i32 passableMask
     );
     b32 FindPathWithEndpointOverrides(
-        const CPoint& start,
-        const CPoint& goal,
+        POINT start,
+        POINT goal,
         CPtrList* outPath,
         b32 clearEndpointFlags,
         i32 blockedMask,
