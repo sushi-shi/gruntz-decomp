@@ -3769,7 +3769,7 @@ projectile	?BuildStateMap@CProjectile@@SAXXZ	100.0000	100.0000	6	n1:f2cf45a95d1b
 projectile	?BuildStateMap@CTimeBomb@@SAXXZ	100.0000	100.0000	6	n1:f2cf45a95d1b	0xe1990	100.0000	
 projectile	?Idle@CProjectile@@QAEHXZ	100.0000	100.0000	10	n1:edf4143e1e4d	0xe05e0	100.0000	
 projectile	?Idle@CTimeBomb@@QAEHXZ	100.0000	100.0000	20	n1:ecde43d8162e	0xe1e60	100.0000	
-projectile	?Init@CBoomerang@@UAEHHHHHHHH@Z	90.2764	90.2764	26	n1:7b08485c3345	0xe0690	90.2764	
+projectile	?Init@CBoomerang@@UAEHHHHHHHH@Z	91.7561	91.7561	27	n1:a3162c19d824	0xe0690	91.7561	
 projectile	?Init@CProjectile@@UAEHHHHHHHH@Z	100.0000	100.0000	37	n1:c24be9673860	0xdf050	100.0000	
 projectile	?Move@CBoomerang@@UAEXXZ	100.0000	100.0000	17	n1:81b830fe4119	0xe08b0	100.0000	
 projectile	?Move@CProjectile@@UAEXXZ	100.0000	100.0000	35	n1:728e30440cbb	0xdfd00	100.0000	

@@ -2484,14 +2484,14 @@ method:CMultiStartDlg::UpdateMapControls	method	CMultiStartDlg::UpdateMapControl
 method:CMultiStartDlg::UpdateNetControls	method	CMultiStartDlg::UpdateNetControls	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	keep	fits the jump table as it stands, like 59 of the class's 62 members
 method:CMultiStartDlg::UpdatePlayers	method	CMultiStartDlg::UpdatePlayers	include/Gruntz/Dialogs.h	4	ours			fits	ad309d486eeb	proven	jump table: the name fits its slot here and in CBattlezDlg
 file:DoubleVector.h	file	DoubleVector.h	include/Gruntz/DoubleVector.h	130	ours				f422bdf7bb22	keep	ours: the two vectors of doubles
-field:DoubleVector2::m_x	field	DoubleVector2::m_x	include/Gruntz/DoubleVector.h	87	ours				f6250943f091	keep	ours; the coordinates; the game's own points have no surviving name
-field:DoubleVector2::m_y	field	DoubleVector2::m_y	include/Gruntz/DoubleVector.h	87	ours				f6250943f091	keep	ours; the coordinates; the game's own points have no surviving name
+field:DoubleVector2::m_x	field	DoubleVector2::m_x	include/Gruntz/DoubleVector.h	88	ours				f6250943f091	keep	ours; the coordinates; the game's own points have no surviving name
+field:DoubleVector2::m_y	field	DoubleVector2::m_y	include/Gruntz/DoubleVector.h	88	ours				f6250943f091	keep	ours; the coordinates; the game's own points have no surviving name
 field:DoubleVector3::m_x	field	DoubleVector3::m_x	include/Gruntz/DoubleVector.h	64	ours				f6250943f091	keep	ours; the coordinates; the game's own points have no surviving name
 field:DoubleVector3::m_y	field	DoubleVector3::m_y	include/Gruntz/DoubleVector.h	60	ours				f6250943f091	keep	ours; the coordinates; the game's own points have no surviving name
 field:DoubleVector3::m_z	field	DoubleVector3::m_z	include/Gruntz/DoubleVector.h	41	ours				f6250943f091	keep	ours; the coordinates; the game's own points have no surviving name
 macro:VEC2_SET	macro	VEC2_SET	include/Gruntz/DoubleVector.h	18	ours				ddf5954dc656	keep	ours; sets the components; sites sampled, not every one read
 macro:VEC3_SET	macro	VEC3_SET	include/Gruntz/DoubleVector.h	10	ours				ddf5954dc656	keep	ours; sets the components; sites sampled, not every one read
-method:DoubleVector2::Init	method	DoubleVector2::Init	include/Gruntz/DoubleVector.h	2	ours			not judged: no retail address	889656380a4b	keep	ours; sets the components; sites sampled, not every one read
+method:DoubleVector2::Init	method	DoubleVector2::Init	include/Gruntz/DoubleVector.h	1	ours			not judged: no retail address	889656380a4b	keep	ours; sets the components; sites sampled, not every one read
 method:DoubleVector3::Init	method	DoubleVector3::Init	include/Gruntz/DoubleVector.h	0	ours			not judged: no retail address	889656380a4b	keep	ours; sets the components; sites sampled, not every one read
 struct:DoubleVector2	struct	DoubleVector2	include/Gruntz/DoubleVector.h	13	ours			not judged: no destructor or default constructor has a jump	565a1a74df71	keep	ours; two or three doubles; no RTTI and no decorated name holds it
 struct:DoubleVector3	struct	DoubleVector3	include/Gruntz/DoubleVector.h	10	ours			not judged: no destructor or default constructor has a jump	565a1a74df71	keep	ours; two or three doubles; no RTTI and no decorated name holds it
@@ -6379,7 +6379,7 @@ class:CTimeBomb	class	CTimeBomb	include/Gruntz/Projectile.h	10	rtti	RTTI class C
 field:CBoomerang::m_launchX	field	CBoomerang::m_launchX	include/Gruntz/Projectile.h	6	ours				5552690e05e6	pending	reopened (was keep; changed: owner) where it starts and comes back to
 field:CBoomerang::m_launchY	field	CBoomerang::m_launchY	include/Gruntz/Projectile.h	6	ours				5552690e05e6	pending	reopened (was keep; changed: owner) where it starts and comes back to
 field:CBoomerang::m_orbitAngle	field	CBoomerang::m_orbitAngle	include/Gruntz/Projectile.h	10	ours				5552690e05e6	pending	reopened (was keep; changed: owner) radians along the ellipse
-field:CBoomerang::m_orbitCenter	field	CBoomerang::m_orbitCenter	include/Gruntz/Projectile.h	13	ours				5552690e05e6	pending	reopened (was keep; changed: owner) centre of the ellipse the boomerang flies
+field:CBoomerang::m_orbitCenter	field	CBoomerang::m_orbitCenter	include/Gruntz/Projectile.h	14	ours				5552690e05e6	pending	reopened (was keep; changed: owner) centre of the ellipse the boomerang flies
 field:CBoomerang::m_orbitRadius	field	CBoomerang::m_orbitRadius	include/Gruntz/Projectile.h	11	ours				5552690e05e6	pending	reopened (was keep; changed: owner) half axes of the ellipse, signed by the direction of the throw
 field:CBoomerang::m_returning	field	CBoomerang::m_returning	include/Gruntz/Projectile.h	8	ours				5552690e05e6	pending	reopened (was keep; changed: owner) past the target, on the way back
 field:CProjectile::m_animations	field	CProjectile::m_animations	include/Gruntz/Projectile.h	22	ours				5552690e05e6	keep	animations 1 to 5 by height, then IMPACT and FALL
