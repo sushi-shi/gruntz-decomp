@@ -31,7 +31,7 @@ rva	unit	function	lost_max	cur	cause
 0x33520	gruntstatestep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	99.9948	99.2848	the names of BattlezRouteMaskPreset.h and MapCellFlags.h in front and the named route masks in the body; same calls, branches and constants as retail, only the registers of the second tile-distance expression differ (its best before was itself compiler state: the banked source compiled to 98.79)
 0x0b4020	hazardlogic	?Moving@CPathHazard@@UAEHXZ	100.0000	99.9899	the count: same code as before the edit (the three vectors); exact when the unit is told 7, 16 or 32 names more, 99.99 with 0 to 6, 64, 128 and 256
 0x0862f0	gruntzmgrcmd	?OnCommand@CGruntzMgr@@UAEHGIJ@Z	99.7946	99.7814	SaveSlot::m_serial renamed to m_savePath at its one use; it already compiled at 98.7661 before the lane; then its signature took the jump table form OnCommand(unsigned short, unsigned int, long): statements unchanged, 99.7946 to 99.7814
-0x041aa0	fortresslogic	?Idle@CTeleporter@@QAEHXZ	100.0000	98.9103	edited: Expired(), no manager local, no casts, retail's name Idle; it compiled at 98.9103 before the lane and does so now; register of one addition near the end
+0x041aa0	fortresslogic	?Idle@CTeleporter@@QAEHXZ	100.0000	98.9103	the count: for the refresh lane; accessors in place of members; exact with 168 to 176 more names made
 0x075e90	terraintileloader	?GruntUsingItem@CGruntMgr@@QAEHHHHHHH@Z	88.4970	87.8625	edited: the puddle key is written as the literal it is; the code is the same and it compiled at 87.8625 before the lane
 0x110c10	tileswitchlogic	?Toggle@CTileTriggerLogic@@UAEHXZ	100.0000	99.6300	the tile and limit enumerators in front of it; every edit of its own statements kept it exact, one reload of the world pointer moved
 0x10f6a0	tilelogicpump	?Unset@CCheckpointTrigger@@QAEHXZ	100.0000	98.3602	was 98.3602 before the lane too; renamed from TryActivateCheckpoint and its locals renamed, order of two loads and one register choice
@@ -76,7 +76,7 @@ rva	unit	function	lost_max	cur	cause
 0x0641b0	gruntbehavior	?SetExit@CGrunt@@QAEHXZ	100.0000	97.7778	inline budget of a helper it uses, statements right: RecordAt is one function now, called in retail and expanded here
 0x0cbcc0	play	?OnKeyDown@CPlay@@UAEHHJ@Z	98.3831	96.3092	inline budget of a helper it uses, statements right: PlaySound; about eleven inline calls are missing behind the last sound
 0x05d210	gruntbehavior	?StepBehavior@CGrunt@@UAEXPAD@Z	95.5161	94.0252	compiler state, no statement of its own at fault: renames and accessors; it stood at 94.55 before
-0x0cdb10	play	?OnLButtonDown@CPlay@@UAEHGHH@Z	95.2916	94.3638	compiler state, no statement of its own at fault: registers of the status bar test only, all 46 calls and references agree; 95.29 with the commands as free functions
+0x0cdb10	play	?OnLButtonDown@CPlay@@UAEHGHH@Z	100.0000	99.4845	the count: for the refresh lane; accessors in place of members; exact with 11 to 24 more names made than its row tells
 0x0b1af0	hazardlogic	?Idle@CSpotLight@@QAEHXZ	98.7540	97.8831	compiler state, no statement of its own at fault: GetValue is called by name; it goes between 97.88 and 98.75 with the headers in front
 0x0d1b60	play	?ProcessGruntzCommand@CPlay@@QAEHEEEGGEE@Z	86.9622	86.1025	inline budget of a helper it uses, statements right: PlaySound; GetSound is a call in retail, about 28 inline calls are missing behind it
 0x167ea0	worldmgrmove	?BroadPhase@CWorldMgr@@AAEHPAVCDynamic@@HH@Z	100.0000	99.3209	compiler state, no statement of its own at fault: the order of one load, after WorldMgrMove.cpp took /Ob2 and the position accessors; ten of the eleven functions are exact
@@ -128,7 +128,7 @@ rva	unit	function	lost_max	cur	cause
 0x0e5c10	aniplayer	?RenderCel@CAniPlayer@@QAEHXZ	100.0000	77.1515	the count: header order in GruntzMgr.h
 0x0e6dd0	sbi_image	?Draw@CSBI_Image@@UAEHXZ	74.0714	74.0357	the count: header order in GruntzMgr.h
 0x0e7440	sbi_imageset	?Draw@CSBI_ImageSet@@UAEHXZ	100.0000	88.1579	the count: header order in GruntzMgr.h
-0x10a0f0	gruntzstatusbar	?Update@CFlyingWarpStone@@QAEHK@Z	100.0000	99.9841	the count: header order in GruntzMgr.h
+0x10a0f0	gruntzstatusbar	?Update@CFlyingWarpStone@@QAEHK@Z	100.0000	99.9841	the count: for the refresh lane; CGruntzStatusBar::SetLayoutLocked in place of the member; exact with 8 to 15 more names
 0x110c10	tiletriggerswitchlogic	?Toggle@CTileTriggerLogic@@UAEHXZ	100.0000	99.6297	the count: header order in GruntzMgr.h
 0x09c0e0	leveltimer	?AddTime@CLevelTimer@@QAEXKK@Z	100.0000	99.8200	count: same bytes as before this lane (99.82); the cast of the time left went with its type, which renews the source hash; exact with 6150, 6160 or 6556 to 6560 names in front
 0x14c9f0	ddrawshadeblit	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z	94.3936	93.0678	edited: the three channels are locals as in the doubled rows; exact at 30 of the first 512 counts (145 to 151, 159, 177 to 183, 255, 273 to 279), at none before
@@ -146,3 +146,7 @@ rva	unit	function	lost_max	cur	cause
 0x0d0b30	play	?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z	100.0000	99.9755	the score it had; exact with 32 names in front
 0x077df0	gruntmgr	?GetClosestEnemyGrunt@CGruntMgr@@QAEPAVCGrunt@@PAV2@@Z	100.0000	99.9806	the score it had; exact with 8 names in front
 0x04b370	grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	99.9293	0.0000	the count: for the refresh lane. The unedited function reads 0.00 on main too since the globals landing (ec427bc69) moved declarations in front of it; on the tree before, the edited form read 99.9623 and the old one 99.9293
+0x07e9f0	gruntindicatorlogic	?Idle@CGruntSelectedSprite@@QAEHXZ	100.0000	81.8182	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 238 to 248 more names made
+0x080410	gruntindicatorlogic	?Idle@CGruntPowerupSprite@@QAEHXZ	100.0000	89.8214	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 256 to 264 more names made
+0x0d9290	play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	the count: for the refresh lane; CLogic::GetDispatch in place of the member, which changes nothing; exact without the row it shares with OnLButtonDown
+0x0c4230	multistartdlg	?UpdatePlayers@CMultiStartDlg@@QAEHH@Z	100.0000	99.9865	the count: for the refresh lane; accessors in place of members; exact with 70520 names in front
