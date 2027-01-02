@@ -6,35 +6,9 @@ counting over all of them.
 
 ## For the source lanes
 
-- **Names made of offsets.** 140 members `m_reserved<hex>` in 33 headers; 39 in
-  `include/DDrawMgr/Logic.h`, 20 in `CompConAI.h`, 12 in `Grunt.h`, 9 in
-  `include/Wap/Dynamic.h`. Without the matching tools the number says nothing,
-  and it is wrong as soon as a member is added in front.
-- **A header nobody includes**: `include/Gruntz/BattlezUnitKind.h`.
-- **Macros nobody uses**, 23 of them ours. `UserLogic.h`: `APPLY_NAME_INLINE`,
-  `HIDE_OBJECT_INLINE`, `SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM`.
-  `SortKeyMacros.h`: `SET_SORT_KEY_IF_CHANGED`. `SerialWorkerRefMacros.h`:
-  `GS_IDXREF`, `GS_NAMEREF`. `GruntActionInline.h`: `COMPLETE_ACTIVE_PICKUP`,
-  `SETTLE_ACTIVE_TUBE_MOVE`, `TERMINATE_ACTIVE_BOMB_RUN`.
-  `GruntRandomPointMacros.h`: all three `SELECT_RANDOM_EXTENT_POINT*`.
-  `GruntMovementMacros.h`: `GRUNT_SCREEN_Y_AT_SAVED_POS`,
-  `GRUNT_SCREEN_X_NOT_AT_SAVED_POS`, `GRUNT_SCREEN_Y_NOT_AT_SAVED_POS`,
-  `GRUNT_OBJECT_NOT_AT_SELF_SAVED_SCREEN_POS`, `GRUNT_X_AT_SAVED_POS`,
-  `COPY_LAST_TILE_TO_DEFENDER`, `SET_GRUNT_ARRIVAL_TARGET`.
-  `GruntCoordRecycleMacros.h`: `RECYCLE_GRUNT_COORDS_VIA_NEXTDATA`.
-  `TileCoordMacros.h`: `DECLARE_TILE_CENTER_PIXEL_PAIR_Y_FIRST`. `ImageSet.h`:
-  `IMAGE_SET_CONTAINS_FRAME`. `DirPal.h`: `COPY_RGB_PALETTE_DO`. (The unused ones
-  of `blowfishinternals.h` and `Dib.h` are Monolith's text.)
 - **Macro names that say how the code compiles**, not what it does:
-  `..._SEPARATE_BASE`, `..._UNSIGNED_CAST`, `..._PAIR_Y_FIRST`,
-  `..._VIA_NEXTDATA`, `..._DO`, `..._INLINE`.
-- **Headers away from their sources.** The library sources stand in folders of
-  their own now and 27 of their headers do not: `src/Menu` has its three in
-  `include/Gruntz`, `src/Wap` six in `include/Gruntz` and `include/Image`,
-  `src/Wwd` eight in `include/Gruntz`, `include/DDrawMgr` and `include/Io`, and
-  `ShadeTable`, `ShadeBlit`, `SmackMgr`, `FaderMgr`, `Motion`, `Logic` and
-  `Wap32` one or two each. A path is in front of every class, so moving one
-  turns the order of some type records.
+  `EQUIPPED_TOOL_TERNARY_LE`, `..._GT` and `EQUIPPED_TOOL_OF_TERNARY_LE`,
+  `SET_DRAW_FILL_SPLIT`.
 - **Integer types twice.** 197 files include `<rva.h>` and `<Ints.h>`; the first
   brings the second. In the export both stand there.
 - **Forward declarations of what the prelude defines**: `CString`, `CWnd`,
