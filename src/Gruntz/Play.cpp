@@ -3544,7 +3544,6 @@ b32 CPlay::RestoreCursorBackground() {
     return true;
 }
 
-// @early-stop
 RVA(0x000d12b0, 0x2d5)
 b32 CPlay::LoadScrollSpeedOptions() {
     DATA(0x0024c274)
@@ -3557,7 +3556,8 @@ b32 CPlay::LoadScrollSpeedOptions() {
     CPlane* mainPlane = m_mgr->World()->GetLevel()->m_mainPlane;
     i32 scrollX = mainPlane->GetScrollPixelX();
     i32 scrollY = mainPlane->GetScrollPixelY();
-    double speedFraction = m_mgr->GetScrollSpeed() * 0.01;
+    // cl keeps a node for the parentheses around the conversion; the load of the level hangs on it.
+    double speedFraction = (static_cast<double>(m_mgr->GetScrollSpeed())) * 0.01;
     i32 speed = static_cast<i32>(speedFraction * s_scrollSpeedRange + s_minScrollSpeed);
     SIZE
     modeSize = m_mgr->GetModeSize();
