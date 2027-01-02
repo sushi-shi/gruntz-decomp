@@ -842,7 +842,7 @@ void CPlane::ResolveFillColor() {
         return;
     }
 
-    CDDrawPaletteResource* owner = GetWorld()->m_paletteRegistry->m_activePalette;
+    CDDrawPaletteResource* owner = GetWorld()->m_paletteMgr->m_activePalette;
     if (owner == NULL) {
         return;
     }

@@ -10,9 +10,9 @@
 
 #include <stddef.h>
 
-class CDDrawPaletteRegistry : public CWapObj {
+class CPaletteMgr : public CWapObj {
 public:
-    CDDrawPaletteRegistry(CWap* owner);
+    CPaletteMgr(CWap* owner);
     virtual i32 IsValid() OVERRIDE;
     virtual i32 Init() OVERRIDE;
     virtual void Term() OVERRIDE;
@@ -25,7 +25,7 @@ public:
 
     virtual CDDrawPaletteResource*
     LoadPaletteFromTrailingData(CRezItm* src, const char* key, i32 flags);
-    virtual ~CDDrawPaletteRegistry() OVERRIDE;
+    virtual ~CPaletteMgr() OVERRIDE;
 
     CMapStringToOb m_palettesByName;
     CMapStringToOb m_unusedMap1;

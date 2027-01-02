@@ -13,7 +13,7 @@
 #include <string.h>
 
 RVA(0x00165810, 0xa9)
-void CDDrawPaletteRegistry::Term() {
+void CPaletteMgr::Term() {
     CObject* value = NULL;
     POSITION pos = m_palettesByName.GetStartPosition();
     CString key;
@@ -28,8 +28,7 @@ void CDDrawPaletteRegistry::Term() {
 }
 
 RVA(0x001658c0, 0xcc)
-CDDrawPaletteResource*
-CDDrawPaletteRegistry::LoadPalette(CRezItm* src, const char* key, i32 flags) {
+CDDrawPaletteResource* CPaletteMgr::LoadPalette(CRezItm* src, const char* key, i32 flags) {
     u8* data = src->Load();
     if (data == NULL) {
         return NULL;
@@ -55,8 +54,7 @@ CDDrawPaletteRegistry::LoadPalette(CRezItm* src, const char* key, i32 flags) {
 }
 
 RVA(0x00165990, 0x77)
-CDDrawPaletteResource*
-CDDrawPaletteRegistry::CreatePaletteFromRgb(u8* data, const char* key, i32 flags) {
+CDDrawPaletteResource* CPaletteMgr::CreatePaletteFromRgb(u8* data, const char* key, i32 flags) {
     CDDrawPaletteResource* palette =
         new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
     if (!palette->CreatePaletteFromRgb(data, flags)) {
@@ -70,8 +68,7 @@ CDDrawPaletteRegistry::CreatePaletteFromRgb(u8* data, const char* key, i32 flags
 }
 
 RVA(0x00165a10, 0x77)
-CDDrawPaletteResource*
-CDDrawPaletteRegistry::LoadPaletteFromFile(char* path, const char* key, i32 flags) {
+CDDrawPaletteResource* CPaletteMgr::LoadPaletteFromFile(char* path, const char* key, i32 flags) {
     CDDrawPaletteResource* palette =
         new CDDrawPaletteResource(m_palettesByName.GetCount(), m_world);
     if (!palette->LoadPaletteFromFile(path, flags)) {
@@ -86,7 +83,7 @@ CDDrawPaletteRegistry::LoadPaletteFromFile(char* path, const char* key, i32 flag
 
 RVA(0x00165a90, 0xf4)
 CDDrawPaletteResource*
-CDDrawPaletteRegistry::LoadPaletteFromTrailingData(CRezItm* src, const char* key, i32 flags) {
+CPaletteMgr::LoadPaletteFromTrailingData(CRezItm* src, const char* key, i32 flags) {
     if (src->GetType() != REZ_TAG_PCX) {
         return NULL;
     }
@@ -120,7 +117,7 @@ CDDrawPaletteRegistry::LoadPaletteFromTrailingData(CRezItm* src, const char* key
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00165b90, 0xa9)
-void CDDrawPaletteRegistry::ClearPalettes() {
+void CPaletteMgr::ClearPalettes() {
     CObject* value = NULL;
     POSITION pos = m_palettesByName.GetStartPosition();
     CString key;
@@ -137,7 +134,7 @@ void CDDrawPaletteRegistry::ClearPalettes() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00165c40, 0xe7)
-b32 CDDrawPaletteRegistry::RemovePalette(CObject* obj) {
+b32 CPaletteMgr::RemovePalette(CObject* obj) {
     CDDrawPaletteResource* palette = static_cast<CDDrawPaletteResource*>(obj);
     if (m_activePalette == palette) {
         m_activePalette = NULL;
@@ -161,7 +158,7 @@ b32 CDDrawPaletteRegistry::RemovePalette(CObject* obj) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00165d30, 0x5f)
-b32 CDDrawPaletteRegistry::RemovePaletteByName(const char* key) {
+b32 CPaletteMgr::RemovePaletteByName(const char* key) {
     CDDrawPaletteResource* palette = MapFind<CDDrawPaletteResource>(m_palettesByName, key);
     if (palette == NULL) {
         return false;

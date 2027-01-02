@@ -4,7 +4,7 @@
 
 ## Original occurrence and final source
 
-The one original cast in [DDrawPaletteRegistry.cpp](../../../src/Wwd/DDrawPaletteRegistry.cpp), `CDDrawPaletteRegistry::LoadPaletteFromTrailingData`, was:
+The one original cast in [DDrawPaletteRegistry.cpp](../../../src/Wwd/DDrawPaletteRegistry.cpp), `CPaletteMgr::LoadPaletteFromTrailingData`, was:
 
 ```cpp
 // key was an i32 parameter

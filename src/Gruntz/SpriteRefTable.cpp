@@ -278,7 +278,7 @@ b32 CGruntPaletteTable::BuildToolToyColorTable(CRezMgr* src) {
 RVA(0x000e2890, 0xb6)
 CGruntPalette* CGruntPaletteTable::Add(char* szName, ColorTint kind) {
     CDDrawPaletteResource* rec =
-        MapFind<CDDrawPaletteResource>(m_world->GetPaletteRegistry()->m_palettesByName, szName);
+        MapFind<CDDrawPaletteResource>(m_world->GetPaletteMgr()->m_palettesByName, szName);
     if (!rec) {
         return NULL;
     }
@@ -333,7 +333,7 @@ b32 CGruntPaletteTable::LoadGruntzPalette(CRezMgr* src, const char* name) {
         return false;
     }
 
-    if (MapFind<CDDrawPaletteResource>(m_world->GetPaletteRegistry()->m_palettesByName, name)) {
+    if (MapFind<CDDrawPaletteResource>(m_world->GetPaletteMgr()->m_palettesByName, name)) {
         return true;
     }
 
@@ -343,5 +343,5 @@ b32 CGruntPaletteTable::LoadGruntzPalette(CRezMgr* src, const char* name) {
     if (!pal) {
         return false;
     }
-    return m_world->GetPaletteRegistry()->LoadPalette(pal, NULL, 0) != NULL;
+    return m_world->GetPaletteMgr()->LoadPalette(pal, NULL, 0) != NULL;
 }

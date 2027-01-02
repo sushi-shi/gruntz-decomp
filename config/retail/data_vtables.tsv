@@ -176,7 +176,7 @@ rva	size	name	kind	note
 0x1efc58	0x20	??_7CWap@@6B@	primary	
 0x1efc78	0x24	??_7CAniMgr@@6B@	primary	animation registry
 0x1efca0	0x24	??_7CSoundMgr@@6B@	primary	sound-cue registry
-0x1efcc8	0x34	??_7CDDrawPaletteRegistry@@6B@	primary	palette registry
+0x1efcc8	0x34	??_7CPaletteMgr@@6B@	primary	palette manager
 0x1efd00	0x28	??_7CLogicMgr@@6B@	primary	
 0x1efd28	0x5c	??_7CImageSetMgr@@6B@	primary	
 0x1efd88	0x38	??_7CTransientDrawList@@6B@	primary	

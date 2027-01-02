@@ -28,7 +28,7 @@ class CImageSet;
 class CDynamicMgr;
 class CImageSetMgr;
 class CLogicMgr;
-class CDDrawPaletteRegistry;
+class CPaletteMgr;
 class CSoundMgr;
 class CAniMgr;
 class CDirectDrawMgr;
@@ -85,8 +85,8 @@ public:
     CTransientDrawList* GetTransientDrawList() const {
         return m_transientDrawList;
     }
-    CDDrawPaletteRegistry* GetPaletteRegistry() const {
-        return m_paletteRegistry;
+    CPaletteMgr* GetPaletteMgr() const {
+        return m_paletteMgr;
     }
 
     SoundStream* GetSoundStream() {
@@ -154,7 +154,7 @@ public:
     CImageSetMgr* m_imageRegistry;
 
     CLogicMgr* m_logicMgr;
-    CDDrawPaletteRegistry* m_paletteRegistry;
+    CPaletteMgr* m_paletteMgr;
     CDirectDrawMgr* m_directDrawMgr;
     SoundStream* m_soundStream;
 

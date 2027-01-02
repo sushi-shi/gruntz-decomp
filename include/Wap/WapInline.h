@@ -103,26 +103,26 @@ inline void CTransientImage::Term() {
 }
 
 RVA(0x00156cd0, 0x16)
-inline b32 CDDrawPaletteRegistry::IsValid() {
+inline b32 CPaletteMgr::IsValid() {
     return CWapObj::IsValid();
 }
 
 RVA(0x00156cf0, 0x6)
-inline unsigned long CDDrawPaletteRegistry::GetType() {
+inline unsigned long CPaletteMgr::GetType() {
     return CLASSID_PALETTE_REGISTRY;
 }
 
-inline CDDrawPaletteRegistry::CDDrawPaletteRegistry(CWap* owner) : CWapObj(owner, 0, 0) {
+inline CPaletteMgr::CPaletteMgr(CWap* owner) : CWapObj(owner, 0, 0) {
     m_activePalette = NULL;
 }
 
 RVA(0x00156d20, 0x82)
-inline CDDrawPaletteRegistry::~CDDrawPaletteRegistry() {
+inline CPaletteMgr::~CPaletteMgr() {
     Term();
 }
 
 RVA(0x00156db0, 0x6)
-inline b32 CDDrawPaletteRegistry::Init() {
+inline b32 CPaletteMgr::Init() {
     return true;
 }
 

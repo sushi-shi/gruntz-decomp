@@ -37,7 +37,7 @@ CWap::CWap() {
     m_transientDrawList = NULL;
     m_imageRegistry = NULL;
     m_logicMgr = NULL;
-    m_paletteRegistry = NULL;
+    m_paletteMgr = NULL;
     m_directDrawMgr = NULL;
     m_soundStream = NULL;
     m_level = NULL;
@@ -66,7 +66,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_transientDrawList = new CTransientDrawList(this);
     m_imageRegistry = new CImageSetMgr(this);
     m_logicMgr = new CLogicMgr(this);
-    m_paletteRegistry = new CDDrawPaletteRegistry(this);
+    m_paletteMgr = new CPaletteMgr(this);
     m_level = new CWorldMgr(this, 0, 0);
     m_soundMgr = new CSoundMgr(this);
     m_aniMgr = new CAniMgr(this);
@@ -89,7 +89,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         SetInitError(WORLDERR_LOGIC_MGR);
         return false;
     }
-    if (!m_paletteRegistry->Init()) {
+    if (!m_paletteMgr->Init()) {
         SetInitError(WORLDERR_PALETTE_REGISTRY);
         return false;
     }
@@ -144,7 +144,7 @@ void CWap::Term() {
     SAFE_DELETE(m_transientDrawList);
     SAFE_DELETE(m_imageRegistry);
     SAFE_DELETE(m_logicMgr);
-    SAFE_DELETE(m_paletteRegistry);
+    SAFE_DELETE(m_paletteMgr);
     SAFE_DELETE(m_aniMgr);
     SAFE_DELETE(m_directDrawMgr);
     SetSerializationCallback(NULL);
@@ -386,7 +386,7 @@ b32 CWap::LoadSnapshotHeader(
     return true;
 }
 
-RVA_COMPGEN(0x00156d00, 0x1e, ??_GCDDrawPaletteRegistry@@UAEPAXI@Z)
+RVA_COMPGEN(0x00156d00, 0x1e, ??_GCPaletteMgr@@UAEPAXI@Z)
 RVA_COMPGEN(0x00156df0, 0x1e, ??_GCImageSetMgr@@UAEPAXI@Z)
 RVA_COMPGEN(0x00156f30, 0x1e, ??_GCTransientDrawList@@UAEPAXI@Z)
 RVA_COMPGEN(0x001570b0, 0x1e, ??_GCTransientPixel@@UAEPAXI@Z)
