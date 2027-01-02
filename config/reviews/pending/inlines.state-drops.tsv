@@ -5,3 +5,4 @@ rva	unit	function	lost_max	cur	cause
 0x0cdb10	play	?OnLButtonDown@CPlay@@UAEHGHH@Z	100.0000	99.4845	the count: for the refresh lane; accessors in place of members; exact with 11 to 24 more names made than its row tells
 0x0d9290	play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	the count: for the refresh lane; CLogic::GetDispatch in place of the member, which changes nothing; exact without the row it shares with OnLButtonDown
 0x10a0f0	gruntzstatusbar	?Update@CFlyingWarpStone@@QAEHK@Z	100.0000	99.9841	the count: for the refresh lane; CGruntzStatusBar::SetLayoutLocked in place of the member; exact with 8 to 15 more names
+0x0c4230	multistartdlg	?UpdatePlayers@CMultiStartDlg@@QAEHH@Z	100.0000	99.9865	the count: for the refresh lane; accessors in place of members; exact with 70520 names in front

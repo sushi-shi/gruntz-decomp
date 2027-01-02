@@ -111,8 +111,9 @@ Offsets of the first function that retail wants behind a body of the prelude, an
 
 ## For the refresh of the counts
 
-Six edited functions wait for their count (the state drops of this lane). `gruntz walls keys` finds each exact at some count: one order of two
-operands decides, and only the hash of a name decides that.
+Seven edited functions wait for their count (the state drops of this lane). Each was compiled and is exact at some count: one order of two
+operands decides, and only the hash of a name decides that. `CGruntzMgr::Init` is not edited and dips to 99.75 on these headers; it was not
+searched to the end.
 
 ## For `docs/todos/rule-exceptions.tsv`
 

@@ -585,10 +585,10 @@ b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
         m_unusedLobbyFlag = 0;
     }
 
-    theApp.m_hInstance = m_owner->GetInstance();
+    theApp.m_hInstance = m_owner->m_hInstance;
     char dpBuf[256];
     strcpy(dpBuf, szCmdLine);
-    AfxWinInit(m_owner->GetInstance(), NULL, dpBuf, SW_SHOWNORMAL);
+    AfxWinInit(m_owner->m_hInstance, NULL, dpBuf, SW_SHOWNORMAL);
     m_strWorldFile.Empty();
 
     m_world = new CWap;
@@ -656,7 +656,7 @@ b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
     }
 
     m_midi = new CMidiMgr;
-    if (!m_midi->Init(m_owner->GetInstance(), m_gameWnd->m_hwnd, false)) {
+    if (!m_midi->Init(m_owner->m_hInstance, m_gameWnd->m_hwnd, false)) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1036);
         return false;
     }
@@ -681,7 +681,7 @@ b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
     g_inputMgr = new CDirectInputMgr;
     if (!g_inputMgr->Create(
             m_gameWnd->m_hwnd,
-            m_owner->GetInstance(),
+            m_owner->m_hInstance,
             IDX(DIN_CREATE_ASYNC_KEYBOARD | DIN_CREATE_NO_MOUSE | DIN_CREATE_NO_JOYSTICKS)
         )) {
         SAFE_DELETE(g_inputMgr);
