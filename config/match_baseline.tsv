@@ -2181,7 +2181,7 @@ gruntcheapchaserstep	?UpdateCheapChaser@CGrunt@@QAEHXZ	100.0000	100.0000	77	n1:0
 gruntcombat	?AttackGrunt@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	27	n1:a235809e5a2b	0x5b050	100.0000	
 gruntcombat	?GetSound@CSoundMgr@@QAEPAVCSound@@PBD@Z	100.0000	100.0000	5	n1:4a7ed9903306	0x5b7e0	100.0000	
 gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	100.0000	100.0000	31	n1:03973915dc0a	0x59230	100.0000	
-gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	98.8087	98.8087	72	n1:4db8efad3848	0x597a0	98.8087	
+gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	98.7236	98.7236	73	n1:05c976547db7	0x597a0	98.8087	
 gruntcombat	?ThrowProjectile@CGrunt@@QAEHHH@Z	100.0000	100.0000	16	n1:656b0155ded6	0x5b570	100.0000	
 gruntcombat	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	100.0000	100.0000	16	n1:f07286e775cd	0x5b6f0	100.0000	
 gruntdefenderstep	?UpdateDefender@CGrunt@@QAEHXZ	100.0000	100.0000	53	n1:a6407c2490f5	0xee800	100.0000	

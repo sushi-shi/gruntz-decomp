@@ -150,3 +150,4 @@ rva	unit	function	lost_max	cur	cause
 0x080410	gruntindicatorlogic	?Idle@CGruntPowerupSprite@@QAEHXZ	100.0000	89.8214	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 256 to 264 more names made
 0x0d9290	play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	the count: for the refresh lane; CLogic::GetDispatch in place of the member, which changes nothing; exact without the row it shares with OnLButtonDown
 0x0c4230	multistartdlg	?UpdatePlayers@CMultiStartDlg@@QAEHH@Z	100.0000	99.9865	the count: for the refresh lane; accessors in place of members; exact with 70520 names in front
+0x0597a0	gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	98.81	98.72	edited: a look-up of the new tile that nothing reads stands in front of CanStepBetween; 16 instructions apart against 20, 2 in other registers against 24, and the dead store of the map is there; the stack slots count for more

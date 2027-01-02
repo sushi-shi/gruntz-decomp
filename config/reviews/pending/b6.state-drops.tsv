@@ -1,2 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x0597a0	gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	98.81	98.72	edited: a look-up of the new tile that nothing reads stands in front of CanStepBetween; 16 instructions apart against 20, 2 in other registers against 24, and the dead store of the map is there; the stack slots count for more

@@ -4147,7 +4147,7 @@ global:g_gruntDestruction	global	g_gruntDestruction	include/Gruntz/GruntzMgr.h	8
 global:g_isSecretLevel	global	g_isSecretLevel	include/Gruntz/GruntzMgr.h	5	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_levelBias100. outside the lane. A boolean: 100 (SECRET_LEVEL_OFFSET) is added to the level number while it is set
 global:g_nAttractScreens	global	g_nAttractScreens	include/Gruntz/GruntzMgr.h	5	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_attractStateCount. inferred: .bss order, 2.4% of names fit this window by chance, best reading of those that do (bss-order-names.md); counts the TITLE%d screens; the n of its neighbours g_nG.. and g_nScreenShake..
 global:g_nHazardDeath	global	g_nHazardDeath	include/Gruntz/GruntzMgr.h	8	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_areaHazardDeath)
-global:g_pGruntzMgr	global	g_pGruntzMgr	include/Gruntz/GruntzMgr.h	1691	ours				2f16c3ab7bcd	keep	renamed from g_gameReg. inferred: RTTI proves the class CGruntzMgr and the object is no registry, as the old name said; the spelling is Monolith's habit: Shogo and Blood II (1997, 1998) have 12 global pointers to a class of the game, all named g_p..., and the 5 to a manager are g_p and the class without its C. No string holds the name, and its zero-initialised place in .bss tests none
+global:g_pGruntzMgr	global	g_pGruntzMgr	include/Gruntz/GruntzMgr.h	1692	ours				2f16c3ab7bcd	keep	renamed from g_gameReg. inferred: RTTI proves the class CGruntzMgr and the object is no registry, as the old name said; the spelling is Monolith's habit: Shogo and Blood II (1997, 1998) have 12 global pointers to a class of the game, all named g_p..., and the 5 to a manager are g_p and the class without its C. No string holds the name, and its zero-initialised place in .bss tests none
 global:g_rezSync	global	g_rezSync	include/Gruntz/GruntzMgr.h	4	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_localVersion. cross-file (GruntzMgr.cpp defines and reads it): the attribute General/RezSync is read into it; nothing of it is local
 global:g_sDebug1	global	g_sDebug1	include/Gruntz/GruntzMgr.h	7	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine1)
 global:g_sDebug2	global	g_sDebug2	include/Gruntz/GruntzMgr.h	4	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine2)
@@ -4217,7 +4217,7 @@ method:CGruntzMgr::GetGruntMgr	method	CGruntzMgr::GetGruntMgr	include/Gruntz/Gru
 method:CGruntzMgr::GetLevelCRC	method	CGruntzMgr::GetLevelCRC	include/Gruntz/GruntzMgr.h	4	ours			fits	ea12605d6fc3	keep	inferred: jump table: likely (was ResolveLevelChecksum)
 method:CGruntzMgr::GetLightMgr	method	CGruntzMgr::GetLightMgr	include/Gruntz/GruntzMgr.h	20	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::GetLightFxMgr. proposal: the class is CLightMgr, as GetMapMgr and GetCheatMgr
 method:CGruntzMgr::GetLobby	method	CGruntzMgr::GetLobby	include/Gruntz/GruntzMgr.h	1	ours			not judged: no retail address	ea12605d6fc3	pending	
-method:CGruntzMgr::GetMapMgr	method	CGruntzMgr::GetMapMgr	include/Gruntz/GruntzMgr.h	262	ours			fits	ea12605d6fc3	proven	jump table: with `GetCheatMgr` (was GetTileGrid)
+method:CGruntzMgr::GetMapMgr	method	CGruntzMgr::GetMapMgr	include/Gruntz/GruntzMgr.h	263	ours			fits	ea12605d6fc3	proven	jump table: with `GetCheatMgr` (was GetTileGrid)
 method:CGruntzMgr::GetMidiMgr	method	CGruntzMgr::GetMidiMgr	include/Gruntz/GruntzMgr.h	51	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::GetMidiManager. proposal: the class is CMidiMgr, as GetMapMgr and GetCheatMgr
 method:CGruntzMgr::GetModeSize	method	CGruntzMgr::GetModeSize	include/Gruntz/GruntzMgr.h	28	ours			not judged: no retail address	ea12605d6fc3	keep	fits every reader
 method:CGruntzMgr::GetNumPlayersPlaying	method	CGruntzMgr::GetNumPlayersPlaying	include/Gruntz/GruntzMgr.h	4	ours			fits	ea12605d6fc3	keep	inferred: jump table, 0.10% of names fit this slot by chance: counts the players that play (was CGruntzMgr::CountActivePlayers)
@@ -5077,7 +5077,7 @@ method:CMapMgr::Archive	method	CMapMgr::Archive	include/Gruntz/MapMgr.h	1	ours		
 method:CMapMgr::CanStepBetween	method	CMapMgr::CanStepBetween	include/Gruntz/MapMgr.h	4	ours			not judged: no retail address	23ce534dbc37	keep	our name; the test of a step between two cells, body in Brickz.h
 method:CMapMgr::CellAt	method	CMapMgr::CellAt	include/Gruntz/MapMgr.h	5	ours			not judged: no retail address	23ce534dbc37	keep	cell with a bounds test
 method:CMapMgr::CellAtUnchecked	method	CMapMgr::CellAtUnchecked	include/Gruntz/MapMgr.h	8	ours			not judged: no retail address	23ce534dbc37	keep	cell without a bounds test
-method:CMapMgr::CellFlagsAt	method	CMapMgr::CellFlagsAt	include/Gruntz/MapMgr.h	158	ours			out	23ce534dbc37	keep	flags of a cell; the jump table refuses it and gives no single name back
+method:CMapMgr::CellFlagsAt	method	CMapMgr::CellFlagsAt	include/Gruntz/MapMgr.h	159	ours			out	23ce534dbc37	keep	flags of a cell; the jump table refuses it and gives no single name back
 method:CMapMgr::CellFlagsAtUnchecked	method	CMapMgr::CellFlagsAtUnchecked	include/Gruntz/MapMgr.h	35	ours			not judged: no retail address	23ce534dbc37	keep	flags of a cell without a bounds test
 method:CMapMgr::CellTypeAt	method	CMapMgr::CellTypeAt	include/Gruntz/MapMgr.h	13	ours			not judged: no retail address	23ce534dbc37	keep	collision kind of a cell
 method:CMapMgr::ClearCellFlags	method	CMapMgr::ClearCellFlags	include/Gruntz/MapMgr.h	4	ours			not judged: no retail address	23ce534dbc37	keep	ours; says what its body does; the partner of CellFlagsAt and SetObjectIdAt
@@ -8273,7 +8273,7 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
 typedef:b32	typedef	b32	include/Ints.h	4045	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	9846	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	9847	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u16	typedef	u16	include/Ints.h	559	ours				384d2ce2574b	keep	ours: integer type of a stated width
@@ -10053,7 +10053,7 @@ enumerator:SCREEN_W_PX	enumerator	SCREEN_W_PX	include/Wap32/ScreenGeometry.h	48	
 file:TileGeometry.h	file	TileGeometry.h	include/Wap32/TileGeometry.h	139	ours				94298d828130	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:TILE_HALF_PX	enumerator	TILE_HALF_PX	include/Wap32/TileGeometry.h	226	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:TILE_MASK_PX	enumerator	TILE_MASK_PX	include/Wap32/TileGeometry.h	64	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-enumerator:TILE_SHIFT_PX	enumerator	TILE_SHIFT_PX	include/Wap32/TileGeometry.h	460	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
+enumerator:TILE_SHIFT_PX	enumerator	TILE_SHIFT_PX	include/Wap32/TileGeometry.h	462	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:TILE_SIZE_PX	enumerator	TILE_SIZE_PX	include/Wap32/TileGeometry.h	277	ours				5029fe5bd043	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 function:SquaredDistance	function	SquaredDistance	include/Wap32/TileGeometry.h	15	lineage	reassess-sqr-tile-geometry		not judged: no retail address	ac3fd946a593	auto:lineage	
 macro:CLAMP_UPPER_INPLACE	macro	CLAMP_UPPER_INPLACE	include/Wap32/TileGeometry.h	11	ours				835b602f7db2	keep	our name; no native witness, fits its uses
