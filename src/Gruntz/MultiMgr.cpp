@@ -152,8 +152,8 @@ void CMultiMgr::DisplayDebugInfo() {
                 player,
                 g,
                 grunt->GetHealth(),
-                grunt->GetSpriteObject()->m_screenX,
-                grunt->GetSpriteObject()->m_screenY,
+                grunt->m_object->m_screenX,
+                grunt->m_object->m_screenY,
                 grunt->m_facing.m_direction,
                 grunt->GetStamina(),
                 grunt->GetToyTimePercent(),
@@ -667,31 +667,33 @@ unsigned long CMultiMgr::CalcSyncCRC() {
     u32 sum = 0;
     for (i32 player = 0; player < PLAYER_SLOT_COUNT; player++) {
         for (i32 g = 0; g < TM_UNITS_PER_PLAYER; g++) {
-            CGrunt* grunt = m_owner->Mgr()->m_gruntMgr->UnitAt(player, g);
+            CGrunt* grunt = m_owner->Mgr()->GetGruntMgr()->UnitAt(player, g);
             if (grunt != NULL) {
                 sum += grunt->GetHealth();
-                sum += grunt->GetSpriteObject()->m_screenX;
-                sum += grunt->GetSpriteObject()->m_screenY;
-                sum += grunt->GetSpriteObject()->GetSortKey();
+                sum += grunt->m_object->m_screenX;
+                sum += grunt->m_object->m_screenY;
+                sum += grunt->m_object->GetSortKey();
                 sum += IDX(grunt->m_facing.m_direction);
                 sum += grunt->GetStamina();
                 sum += grunt->GetToyTimePercent();
                 sum += grunt->TilePx().x;
                 sum += grunt->TilePx().y;
-                PickupType carried = grunt->GetActivePickupType();
-                PickupType effective = grunt->GetEquippedToolType();
-                sum += IDX(effective);
+                PickupType active = grunt->GetActivePickupType();
+                PickupType tool = active;
+                if (active > PICKUP_TOOLZ_LAST) {
+                    tool = grunt->GetSavedToolType();
+                }
+                sum += IDX(tool);
                 sum += IDX(grunt->GetCarriedToyType());
-                sum += grunt->m_daFlag;
+                sum += grunt->GetDaFlag();
                 sum += grunt->IsEntranceCommitted();
                 sum += grunt->IsBusy();
-                i32 priority = WeaponPriority(carried);
-                sum += priority;
-                sum += grunt->m_inCombat;
+                sum += WeaponPriority(active);
+                sum += grunt->IsInCombat();
                 sum += grunt->IsAttackQueued();
                 sum += grunt->GetArrivalAction();
-                sum += grunt->m_attackWindupActive;
-                sum += grunt->m_neighborScanEnabled;
+                sum += grunt->IsAttackWindupActive();
+                sum += grunt->IsNeighborScanEnabled();
                 sum += g_frameTime;
                 sum += rand();
             }
