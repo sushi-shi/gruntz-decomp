@@ -2,11 +2,12 @@
 
 #include <rva.h>
 
+#include <Logic/UserLogic.h>
+
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Wap/Dynamic.h>
 #include <Wwd/FileMem.h>
 #include <ZTools/PTree.h>

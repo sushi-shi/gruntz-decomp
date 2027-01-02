@@ -37,7 +37,7 @@
 #include <Gruntz/State.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <RectMacros.h>
 #include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>

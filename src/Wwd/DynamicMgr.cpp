@@ -13,7 +13,7 @@
 #include <Gruntz/ObList.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sprite.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CallbackObject.h>
 #include <Wap/Dynamic.h>

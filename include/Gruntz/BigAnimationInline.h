@@ -3,7 +3,7 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Gruntz/ObjectCoordInline.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Wap/Dynamic.h>
 #include <Wwd/Logic.h>
 #include <Wwd/LogicFlags.h>

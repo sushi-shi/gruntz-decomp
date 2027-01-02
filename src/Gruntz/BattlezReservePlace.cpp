@@ -35,8 +35,8 @@
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
+#include <Logic/UserLogic.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/FileMem.h>

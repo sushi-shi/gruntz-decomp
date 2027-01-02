@@ -5,7 +5,7 @@
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Wap/Dynamic.h>
 
 RVA(0x0016e4c0, 0xf)

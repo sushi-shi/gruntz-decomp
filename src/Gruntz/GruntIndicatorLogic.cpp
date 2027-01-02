@@ -32,8 +32,8 @@
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Lith/BDefs.h>
+#include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/FileMem.h>

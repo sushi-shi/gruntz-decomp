@@ -10,7 +10,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/Timer.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 
 GZ_ENUM_BEGIN(ActionAreaColor)
     ACTION_AREA_BLUE = 1,

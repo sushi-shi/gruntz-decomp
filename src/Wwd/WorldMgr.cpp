@@ -10,7 +10,7 @@
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Wwd/WorldMgrInline.h>
 #include <Wwd/FileMem.h>
 #include <Pix16.h>

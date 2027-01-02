@@ -45,9 +45,9 @@
 #include <Gruntz/StaticHazard.h>
 #include <Gruntz/TimeBomb.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Utils/Square.h>

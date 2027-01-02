@@ -13,8 +13,8 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Timer.h>
-#include <Gruntz/UserLogic.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 
 GZ_ENUM_CONST_BEGIN(PathHazardConstants)
     PATHHAZARD_WAYPOINT_COUNT = 13,

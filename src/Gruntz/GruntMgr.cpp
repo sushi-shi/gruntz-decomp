@@ -74,10 +74,10 @@
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Lith/BDefs.h>
+#include <Logic/UserLogic.h>
 #include <RectMacros.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>

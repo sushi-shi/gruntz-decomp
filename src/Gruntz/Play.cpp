@@ -89,7 +89,7 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/View.h>
 #include <Gruntz/VoiceGroupId.h>

@@ -13,8 +13,8 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/RandomAmbientSound.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/UserLogic.h>
 #include <Lith/BDefs.h>
+#include <Logic/UserLogic.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Dynamic.h>

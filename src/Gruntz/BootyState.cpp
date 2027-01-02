@@ -47,13 +47,13 @@
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/String.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WarlordOwner.h>
 #include <Gruntz/WarpLetter.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>

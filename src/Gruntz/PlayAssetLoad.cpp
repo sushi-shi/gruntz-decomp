@@ -63,12 +63,12 @@
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/View.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>

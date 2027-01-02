@@ -7,7 +7,7 @@
 #include <Gruntz/LogicFnTable.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 
 class CWormhole : public CUserLogic, public CWapX {
 public:

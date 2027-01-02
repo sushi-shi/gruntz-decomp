@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <RectMacros.h>
 #include <Wap/Wap.h>
 #include <Wap/WwdGrid.h>

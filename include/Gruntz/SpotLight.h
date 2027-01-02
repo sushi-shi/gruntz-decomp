@@ -8,7 +8,7 @@
 #include <Gruntz/DoubleVector.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 
 GZ_ENUM_CONST_BEGIN(SpotLightScore)
     SPOTLIGHT_OF_UFO = 1

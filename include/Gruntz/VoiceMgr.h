@@ -6,8 +6,8 @@
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/SetList.h>
-#include <Gruntz/UserLogic.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <Wwd/DynamicMgr.h>
 
 class CGrunt;

@@ -80,12 +80,12 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
+#include <Logic/UserLogic.h>
 #include <Motion/MovingLogicSerial.h>
 #include <Pix16.h>
 #include <RectMacros.h>

@@ -7,7 +7,7 @@
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 
 class CArchiver;
 

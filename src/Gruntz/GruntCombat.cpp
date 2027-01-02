@@ -49,10 +49,10 @@
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
+#include <Logic/UserLogic.h>
 #include <Motion/MovingLogicSerial.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>

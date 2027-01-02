@@ -12,7 +12,7 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/StatusBarSprite.h>
 #include <Gruntz/TileTriggerTransition.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <ZTools/ZDArray.h>
 

@@ -14,7 +14,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/LogicRecordEvent.h>
 

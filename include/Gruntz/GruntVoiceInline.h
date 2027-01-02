@@ -5,7 +5,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
 #include <Wap/Dynamic.h>

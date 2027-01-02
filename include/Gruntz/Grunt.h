@@ -28,10 +28,10 @@
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/String.h>
 #include <Gruntz/Timer.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Logic/MovingLogic.h>
+#include <Logic/UserLogic.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>
 

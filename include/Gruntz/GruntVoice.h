@@ -6,7 +6,7 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/Timer.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 
 struct StreamVoice;
 

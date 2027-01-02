@@ -7,6 +7,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 
 #endif // GRUNTZ_GRUNTINDICATORSPRITE_H

@@ -19,7 +19,7 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wwd/FileMem.h>

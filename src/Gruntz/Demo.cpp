@@ -27,10 +27,10 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/Teleporter.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/Warlord.h>
 #include <Gruntz/Wormhole.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Wap/Wap.h>

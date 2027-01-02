@@ -44,8 +44,8 @@
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/Ufo.h>
-#include <Gruntz/UserLogic.h>
 #include <Lith/BDefs.h>
+#include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
 #include <Wap/Sound.h>

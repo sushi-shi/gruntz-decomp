@@ -83,7 +83,7 @@
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/Config_Audio.h>
 #include <Gruntz/Warlord.h>

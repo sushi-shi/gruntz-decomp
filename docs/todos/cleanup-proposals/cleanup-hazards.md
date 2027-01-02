@@ -5,7 +5,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
 
 ## `CUserLogic::GetScreenPos` returns a `Coord` by value
 
-- **Change.** In `include/Gruntz/UserLogic.h` replace
+- **Change.** In `include/Logic/UserLogic.h` replace
   `void GetScreenPos(Coord* out);` by an inline member that returns the value:
 
   ```cpp

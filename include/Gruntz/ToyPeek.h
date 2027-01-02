@@ -7,7 +7,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Timer.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 
 class CToyPeek : public CUserLogic, public CWapX {
 public:

@@ -7,8 +7,8 @@
 #include <Enums.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/UserLogic.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <SafeDelete.h>
 #include <Wap/CallbackObject.h>
 #include <Wap/CImage.h>

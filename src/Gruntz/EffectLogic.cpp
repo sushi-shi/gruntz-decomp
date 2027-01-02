@@ -23,8 +23,8 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>
+#include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/LogicRecordEvent.h>

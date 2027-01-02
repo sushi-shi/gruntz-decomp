@@ -54,13 +54,13 @@
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/Teleporter.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WarlordOwner.h>
 #include <Gruntz/Wormhole.h>
 #include <Gruntz/WwdGameReg.h>
+#include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
 #include <Wap/CImage.h>

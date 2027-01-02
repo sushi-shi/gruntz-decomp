@@ -7,9 +7,9 @@
 #include <Dsndmgr/VolumeScale.h>
 #include <Gruntz/AmbientSoundMgr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/UserLogic.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
+#include <Logic/UserLogic.h>
 #include <Wap32/CoordUnset.h>
 
 class CSoundMgr;

@@ -6,7 +6,7 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 
 class CSecretTeleporterTrigger : public CUserLogic, public CWapX {
 public:

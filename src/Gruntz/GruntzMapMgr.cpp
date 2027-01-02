@@ -22,8 +22,8 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/TileCollisionKind.h>
-#include <Gruntz/UserLogic.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>

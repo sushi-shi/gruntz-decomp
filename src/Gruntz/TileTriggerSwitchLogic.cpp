@@ -27,7 +27,7 @@
 #include <Gruntz/TileTriggerTransition.h>
 #include <Gruntz/ToggleTileId.h>
 #include <Gruntz/TriggerMgr.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Sound.h>

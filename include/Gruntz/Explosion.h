@@ -7,7 +7,7 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 
 GZ_ENUM_CONST_BEGIN(ExplosionScore)
     EXPLOSION_HITS_AREA = 1

@@ -4,8 +4,8 @@
 #include <rva.h>
 
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/UserLogic.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <Wap/WwdGridIter.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/AniAdvanceCursor.h>

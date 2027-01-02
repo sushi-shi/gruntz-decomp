@@ -2,8 +2,8 @@
 #define GRUNTZ_GRUNTZ_LOGICRECORDHANDLER_H
 
 #include <Gruntz/LogicEventDispatch.h>
-#include <Gruntz/UserLogic.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <Wap/Dynamic.h>
 #include <Wwd/Logic.h>
 #include <Wwd/LogicRecordEvent.h>

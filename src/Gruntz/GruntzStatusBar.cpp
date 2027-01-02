@@ -52,9 +52,9 @@
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
-#include <Gruntz/UserLogic.h>
 #include <Gruntz/WarlordHeadState.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <MakeRect.h>
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>

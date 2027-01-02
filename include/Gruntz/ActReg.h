@@ -5,7 +5,7 @@
 
 #include <Enums.h>
 #include <Gruntz/ActRegistry.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <ZTools/ZDArray.h>
 
 GZ_ENUM_CONST_BEGIN(ActIdRange)

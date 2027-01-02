@@ -38,7 +38,7 @@
 #include <Gruntz/LogicTypeTableInline.h>
 #include <Logic/MovingLogic.h>
 #include <Wap/SoundMgr.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Gruntz/SerialRecords.h>
 #include <Globals.h>
 #include <Gruntz/WapSerializationInline.h>

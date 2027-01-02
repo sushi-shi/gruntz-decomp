@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <Gruntz/GameObjectLogicTypes.h>
-#include <Gruntz/UserLogic.h>
+#include <Logic/UserLogic.h>
 #include <Wap/Wap.h>
 #include <Wwd/LogicMgrFindInline.h>
 
