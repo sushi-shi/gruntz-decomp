@@ -2,24 +2,18 @@
 
 #include <rva.h>
 
+#include <Gruntz/GruntIndicatorLogic.h>
+
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCellInline.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/GruntHealthSprite.h>
 #include <Gruntz/GruntMgr.h>
-#include <Gruntz/GruntPowerupSprite.h>
-#include <Gruntz/GruntSelectedSprite.h>
-#include <Gruntz/GruntStaminaSprite.h>
-#include <Gruntz/GruntToySprite.h>
-#include <Gruntz/GruntToyTimeSprite.h>
-#include <Gruntz/GruntWingzTimeSprite.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/LightMgr.h>
@@ -134,15 +128,6 @@ i32 CGruntSelectedSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long obje
             break;
     }
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
-}
-
-GZ_ENUM_CONST_BEGIN(GruntMeterFrame)
-    METER_FRAME_FULL = 1,
-    METER_FRAME_EMPTY = 21
-GZ_ENUM_CONST_END(GruntMeterFrame)
-
-static inline i32 MeterFrame(i32 percent) {
-    return METER_FRAME_EMPTY - ROUND(static_cast<double>(percent) * 0.2);
 }
 
 RVA(0x0007eb00, 0x170)

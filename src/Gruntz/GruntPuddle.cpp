@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/GruntPuddle.h>
+#include <Gruntz/FortressLogic.h>
 
 RVA(0x0007d810, 0x25)
 void CGruntPuddle::SetBute(char* key) {

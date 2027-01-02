@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/FortressLogic.h>
+
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Globals.h>
@@ -13,35 +15,26 @@
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordPool.h>
+#include <Gruntz/EffectLogic.h>
 #include <Gruntz/ErrorStringId.h>
-#include <Gruntz/ExitTrigger.h>
-#include <Gruntz/FortressFlag.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
-#include <Gruntz/GruntCreationPoint.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
-#include <Gruntz/GruntPuddle.h>
-#include <Gruntz/GruntStartingPoint.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelTimer.h>
 #include <Gruntz/LightMgr.h>
-#include <Gruntz/LogicFnTable.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/ObjectCoordInline.h>
-#include <Gruntz/Particlez.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
-#include <Gruntz/SecretLevelTrigger.h>
-#include <Gruntz/SecretTeleporterTrigger.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialRecords.h>
@@ -51,13 +44,10 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/State.h>
 #include <Gruntz/StatsMgr.h>
-#include <Gruntz/Teleporter.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/Warlord.h>
 #include <Gruntz/WarlordOwner.h>
-#include <Gruntz/Wormhole.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
@@ -1301,7 +1291,7 @@ i32 CWarlord::Panic() {
         }
     } else {
 
-        if (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->m_levelTimer->m_remainingMs
+        if (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->m_levelTimer->GetRemainingMs()
             == 0) {
             SetMoving();
             return 0;

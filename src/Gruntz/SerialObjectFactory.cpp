@@ -19,70 +19,21 @@
 // The class headers stand in retail's class-definition order: cl emits the inline
 // members and vtables of a unit in that order (include-order-pinned.tsv).
 #include <Gruntz/Grunt.h>
-#include <Gruntz/AniCycle.h>
-#include <Gruntz/SingleFrameMessage.h>
-#include <Gruntz/DoNothing.h>
-#include <Gruntz/DoNothingNormal.h>
-#include <Gruntz/SimpleAnimation.h>
-#include <Gruntz/FrontCandy.h>
-#include <Gruntz/BehindCandy.h>
-#include <Gruntz/EyeCandy.h>
-#include <Gruntz/FrontCandyAni.h>
-#include <Gruntz/EyeCandyAni.h>
-#include <Gruntz/BehindCandyAni.h>
-#include <Gruntz/MenuSparkle.h>
-#include <Gruntz/WayPoint.h>
-#include <Gruntz/GuardPoint.h>
-#include <Gruntz/SingleAnimation.h>
-#include <Gruntz/GruntStartingPoint.h>
-#include <Gruntz/GruntCreationPoint.h>
-#include <Gruntz/Warlord.h>
-#include <Gruntz/ExitTrigger.h>
-#include <Gruntz/Wormhole.h>
-#include <Gruntz/SecretTeleporterTrigger.h>
-#include <Gruntz/SecretLevelTrigger.h>
-#include <Gruntz/GruntPuddle.h>
-#include <Gruntz/Teleporter.h>
-#include <Gruntz/FortressFlag.h>
-#include <Gruntz/WarpStonePad.h>
-#include <Gruntz/TileTriggerSwitch.h>
+#include <Gruntz/VisualAndMarkerLogic.h>
+#include <Gruntz/FortressLogic.h>
 #include <Gruntz/TileTrigger.h>
-#include <Gruntz/CBrickz.h>
-#include <Gruntz/CheckpointTrigger.h>
-#include <Gruntz/TileSecretTrigger.h>
-#include <Gruntz/GiantRock.h>
-#include <Gruntz/CoveredPowerup.h>
-#include <Gruntz/TileTriggerTransition.h>
 #include <Gruntz/CursorSnapSprite.h>
-#include <Gruntz/LevelTime.h>
+#include <Gruntz/LevelTimer.h>
 #include <Gruntz/StatusBarSprite.h>
-#include <Gruntz/ToyPeek.h>
 #include <Gruntz/InGameIcon.h>
-#include <Gruntz/InGameText.h>
-#include <Gruntz/GruntSelectedSprite.h>
-#include <Gruntz/GruntHealthSprite.h>
-#include <Gruntz/GruntStaminaSprite.h>
-#include <Gruntz/GruntToyTimeSprite.h>
-#include <Gruntz/GruntWingzTimeSprite.h>
-#include <Gruntz/GruntToySprite.h>
-#include <Gruntz/GruntPowerupSprite.h>
+#include <Gruntz/GruntIndicatorLogic.h>
 #include <Gruntz/LightFx.h>
 #include <Gruntz/ObjectDropper.h>
-#include <Gruntz/DroppedObject.h>
-#include <Gruntz/DroppedObjectShadow.h>
 #include <Gruntz/Projectile.h>
-#include <Gruntz/Boomerang.h>
-#include <Gruntz/TimeBomb.h>
 #include <Gruntz/StaticHazard.h>
 #include <Gruntz/ToobSpikez.h>
-#include <Gruntz/Particlez.h>
-#include <Gruntz/Explosion.h>
-#include <Gruntz/RollingBall.h>
-#include <Gruntz/SpotLight.h>
-#include <Gruntz/KitchenSlime.h>
-#include <Gruntz/PathHazard.h>
-#include <Gruntz/RainCloud.h>
-#include <Gruntz/Ufo.h>
+#include <Gruntz/EffectLogic.h>
+#include <Gruntz/HazardLogic.h>
 #include <Gruntz/VoiceTrigger.h>
 
 #include <string.h>
@@ -155,7 +106,7 @@ b32 __cdecl GameSerializationCallback(
             break;
         case SERIAL_CREATE: {
             CUserLogic** result = static_cast<CUserLogic**>(payload);
-            switch (typeId) {
+            switch (IDX(typeId)) {
                 case LOGIC_GRUNT:
                     *result = new CGrunt();
                     break;

@@ -2,6 +2,8 @@
 
 #include <rva.h>
 
+#include <Gruntz/HazardLogic.h>
+
 #include <ButeMgr/ButeMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
@@ -12,9 +14,9 @@
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CardinalDir.h>
+#include <Gruntz/EffectLogic.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDeathType.h>
@@ -23,26 +25,20 @@
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/KitchenSlime.h>
+#include <Gruntz/HazardConstants.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LightMgr.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MovingDeathTileId.h>
-#include <Gruntz/Particlez.h>
-#include <Gruntz/PathHazard.h>
 #include <Gruntz/PickupType.h>
-#include <Gruntz/RainCloud.h>
-#include <Gruntz/RollingBall.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SpotLight.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/Ufo.h>
 #include <Lith/BDefs.h>
 #include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>

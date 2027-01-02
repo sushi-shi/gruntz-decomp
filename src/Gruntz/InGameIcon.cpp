@@ -14,14 +14,12 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/InGameText.h>
-#include <Gruntz/LogicFnTable.h>
+#include <Gruntz/InGameIconConstants.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
@@ -36,7 +34,6 @@
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TileSnapMacros.h>
-#include <Gruntz/ToyPeek.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Gruntz/WarpStoneFragment.h>
@@ -314,7 +311,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         }
     }
 
-    if (GetPickupType() == PICKUP_WARPSTONE && g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
+    if (GetSmarts() == IDX(PICKUP_WARPSTONE) && g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
         CString levelTag;
         levelTag.Format("Level%i", play->m_levelIndex);
@@ -358,11 +355,11 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
 RVA(0x00097680, 0x110)
 b32 CInGameIcon::SetColor() {
-    PickupType pickupType = GetPickupType();
+    PickupType pickupType = static_cast<PickupType>(GetSmarts());
     CShadeTable* palette;
     if (pickupType == PICKUP_TOYBOX) {
-        i32 playerIndex = GetPlayerIndex();
-        PickupType toyType = GetToyType();
+        i32 playerIndex = GetScore();
+        PickupType toyType = static_cast<PickupType>(GetPoints());
         if (toyType < PICKUP_TOYZ_FIRST || toyType > PICKUP_TOYZ_LAST) {
             return false;
         }
@@ -480,7 +477,7 @@ b32 CToyPeek::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 RVA(0x000984b0, 0x186)
 i32 CInGameIcon::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    PickupType pickupType = GetPickupType();
+    PickupType pickupType = static_cast<PickupType>(GetSmarts());
     if (pickupType == PICKUP_TOYBOX) {
         CMapMgr* tileGrid = g_pGruntzMgr->GetMapMgr();
         CPoint tile;
@@ -513,13 +510,13 @@ inline void CInGameIcon::PlayPickupSound() {
 RVA(0x000986b0, 0x30c)
 b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
     if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == g_curPlayer
-        || GetPickupType() == PICKUP_TOYBOX) {
-        PickupType pickupType = GetPickupType();
+        || GetSmarts() == IDX(PICKUP_TOYBOX)) {
+        PickupType pickupType = static_cast<PickupType>(GetSmarts());
         if (pickupType == PICKUP_TOYBOX) {
-            PickupType toyType = GetToyType();
+            PickupType toyType = static_cast<PickupType>(GetPoints());
             b32 animate = false;
             b32 fresh = true;
-            if (GetPlayerIndex() == playerIndex) {
+            if (GetScore() == playerIndex) {
                 animate = true;
                 fresh = false;
             }

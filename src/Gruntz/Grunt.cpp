@@ -20,7 +20,6 @@
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntActionInline.h>
@@ -31,17 +30,14 @@
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntDirectionInline.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/GruntHealthSprite.h>
 #include <Gruntz/GruntIdentity.h>
+#include <Gruntz/GruntIndicatorLogic.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPowerupSprite.h>
-#include <Gruntz/GruntSelectedSprite.h>
 #include <Gruntz/GruntSpriteMacros.h>
-#include <Gruntz/GruntToySprite.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>

@@ -19,10 +19,11 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CommandMgr.h>
 #include <Gruntz/CompConAI.h>
+#include <Gruntz/EffectLogic.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
+#include <Gruntz/FortressLogic.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
@@ -35,7 +36,6 @@
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -51,7 +51,6 @@
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/Multi.h>
-#include <Gruntz/Particlez.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayDefeatCountdown.h>
@@ -75,7 +74,6 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/Warlord.h>
 #include <Lith/BDefs.h>
 #include <Logic/UserLogic.h>
 #include <RectMacros.h>
@@ -1414,7 +1412,7 @@ void CGruntMgr::CheckExitLevel(i32 x, i32 y, const RECT* tileExtents) {
     }
     if (grunt->IsNotAnimationAct("B") && grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
         CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-        g_pGruntzMgr->m_statsMgr->m_elapsedTimeMs += play->m_levelTimer->m_elapsedTimer.Elapsed();
+        g_pGruntzMgr->m_statsMgr->m_elapsedTimeMs += play->m_levelTimer->GetElapsedMs();
         play->m_levelTimer->Stop();
         play->CancelDefeatCountdown();
         ExitGruntz(g_curPlayer);
@@ -2202,8 +2200,8 @@ i32 CGruntMgr::GruntUsingItem(
                         } else {
                             CInGameIcon* icon =
                                 static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
-                            if (icon->GetPickupType() == PICKUP_TOYBOX) {
-                                icon->SetPlayerIndex(playerIndex);
+                            if (icon->GetSmarts() == IDX(PICKUP_TOYBOX)) {
+                                icon->SetScore(playerIndex);
                                 icon->SetColor();
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
@@ -2225,7 +2223,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                                     );
                                     if (peek != NULL) {
-                                        peek->SetSmarts(IDX(icon->GetToyType()));
+                                        peek->SetSmarts(icon->GetPoints());
                                     }
                                 }
                             }
@@ -2261,8 +2259,8 @@ i32 CGruntMgr::GruntUsingItem(
                         } else {
                             CInGameIcon* icon =
                                 static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
-                            if (icon->GetPickupType() == PICKUP_TOYBOX) {
-                                icon->SetPlayerIndex(playerIndex);
+                            if (icon->GetSmarts() == IDX(PICKUP_TOYBOX)) {
+                                icon->SetScore(playerIndex);
                                 icon->SetColor();
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
@@ -2284,7 +2282,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                                     );
                                     if (peek != NULL) {
-                                        peek->SetSmarts(IDX(icon->GetToyType()));
+                                        peek->SetSmarts(icon->GetPoints());
                                     }
                                 }
                             }
@@ -2323,8 +2321,8 @@ i32 CGruntMgr::GruntUsingItem(
                         } else {
                             CInGameIcon* icon =
                                 static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
-                            if (icon->GetPickupType() == PICKUP_TOYBOX) {
-                                icon->SetPlayerIndex(playerIndex);
+                            if (icon->GetSmarts() == IDX(PICKUP_TOYBOX)) {
+                                icon->SetScore(playerIndex);
                                 icon->SetColor();
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
@@ -2346,7 +2344,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                                     );
                                     if (peek != NULL) {
-                                        peek->SetSmarts(IDX(icon->GetToyType()));
+                                        peek->SetSmarts(icon->GetPoints());
                                     }
                                 }
                             }
@@ -2382,8 +2380,8 @@ i32 CGruntMgr::GruntUsingItem(
                         } else {
                             CInGameIcon* icon =
                                 static_cast<CInGameIcon*>(mapped->GetLogicRecord()->UserLogic());
-                            if (icon->GetPickupType() == PICKUP_TOYBOX) {
-                                icon->SetPlayerIndex(playerIndex);
+                            if (icon->GetSmarts() == IDX(PICKUP_TOYBOX)) {
+                                icon->SetScore(playerIndex);
                                 icon->SetColor();
                                 if (playerIndex == g_curPlayer) {
                                     CreateLightFx(
@@ -2405,7 +2403,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                                     );
                                     if (peek != NULL) {
-                                        peek->SetSmarts(IDX(icon->GetToyType()));
+                                        peek->SetSmarts(icon->GetPoints());
                                     }
                                 }
                             }
@@ -2978,7 +2976,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                     if (occupant != NULL) {
                         CInGameIcon* icon =
                             static_cast<CInGameIcon*>(occupant->GetLogicRecord()->UserLogic());
-                        if (icon != NULL && icon->GetPickupType() == PICKUP_TOYBOX) {
+                        if (icon != NULL && icon->GetSmarts() == IDX(PICKUP_TOYBOX)) {
                             play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
                             return true;
                         }

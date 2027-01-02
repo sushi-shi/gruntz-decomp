@@ -18,6 +18,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/HazardConstants.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>

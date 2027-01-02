@@ -86,7 +86,7 @@
 #include <Logic/UserLogic.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/Config_Audio.h>
-#include <Gruntz/Warlord.h>
+#include <Gruntz/FortressLogic.h>
 #include <Wap/CImage.h>
 #include <Ints.h>
 #include <Wwd/FileMem.h>
@@ -1006,7 +1006,7 @@ void CGruntzMgr::FinalizeLevelAndShowResults() {
     if (m_gameMode == GAMEMODE_BATTLEZ) {
 
         g_pGruntzMgr->m_statsMgr->m_elapsedTimeMs +=
-            static_cast<CPlay*>(currentState)->m_levelTimer->m_elapsedTimer.Elapsed();
+            static_cast<CPlay*>(currentState)->m_levelTimer->GetElapsedMs();
         SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
         return;
     }

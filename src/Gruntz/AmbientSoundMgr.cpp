@@ -8,7 +8,6 @@
 #include <Globals.h>
 #include <Gruntz/AmbientSound.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/RandomAmbientSound.h>

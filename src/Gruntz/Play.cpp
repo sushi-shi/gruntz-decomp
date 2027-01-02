@@ -21,7 +21,7 @@
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
-#include <Gruntz/CBrickz.h>
+#include <Gruntz/TileTrigger.h>
 #include <Gruntz/ChatBox.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
@@ -35,7 +35,12 @@
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameObjectLogicTypes.h>
+#include <Gruntz/VisualAndMarkerLogic.h>
+#include <Gruntz/ToobSpikez.h>
+#include <Gruntz/StatusBarSprite.h>
+#include <Gruntz/LightFx.h>
+#include <Gruntz/InGameIcon.h>
+#include <Gruntz/GruntIndicatorLogic.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
@@ -94,7 +99,7 @@
 #include <Gruntz/View.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/Warlord.h>
+#include <Gruntz/FortressLogic.h>
 #include <Wwd/WorldMgr.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Wap/CImage.h>
@@ -4937,8 +4942,7 @@ b32 CPlay::OnStatusBarMove(i32 dock, i32) {
         if (timer != NULL) {
             timerX -= TIMER_MARGIN_RIGHT_PX;
             timerY -= TIMER_MARGIN_BOTTOM_PX;
-            timer->m_baseX = timerX;
-            timer->m_baseY = timerY;
+            timer->SetPosition(timerX, timerY);
         }
     } else if (dock == STATUSBAR_DOCK_RIGHT) {
         m_chatBox->SetPos(CHATBOX_WITH_RIGHT_STATUSBAR);
@@ -4946,8 +4950,7 @@ b32 CPlay::OnStatusBarMove(i32 dock, i32) {
         if (timer != NULL) {
             timerX -= STATUSBAR_WIDTH_PX + TIMER_MARGIN_RIGHT_PX;
             timerY -= TIMER_MARGIN_BOTTOM_PX;
-            timer->m_baseX = timerX;
-            timer->m_baseY = timerY;
+            timer->SetPosition(timerX, timerY);
         }
     } else {
         m_chatBox->SetPos(CHATBOX_WITH_HIDDEN_STATUSBAR);
@@ -4955,8 +4958,7 @@ b32 CPlay::OnStatusBarMove(i32 dock, i32) {
         if (timer != NULL) {
             timerX -= TIMER_MARGIN_RIGHT_PX;
             timerY -= TIMER_MARGIN_BOTTOM_PX;
-            timer->m_baseX = timerX;
-            timer->m_baseY = timerY;
+            timer->SetPosition(timerX, timerY);
         }
     }
 

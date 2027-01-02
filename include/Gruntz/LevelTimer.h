@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_LEVELTIMER_H
-#define GRUNTZ_LEVELTIMER_H
+#ifndef GRUNTZ_GRUNTZ_LEVELTIMER_H
+#define GRUNTZ_GRUNTZ_LEVELTIMER_H
 
 #include <rva.h>
 
@@ -7,10 +7,28 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Timer.h>
 #include <Ints.h>
+#include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 
 class CVirtPage;
+
+#define LOGIC_LEVELTIME 1022
+
+class CLevelTime : public CUserLogic, public CWapX {
+public:
+    RVA(0x00011990, 0x6)
+    virtual unsigned long GetUserClassType() OVERRIDE {
+        return LOGIC_LEVELTIME;
+    }
+    RVA(0x000119b0, 0x47)
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object)
+        OVERRIDE{SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)}
+
+    CLevelTime() {}
+
+    CLevelTime(CDynamic* obj);
+};
 
 class CLevelTimer {
 public:
@@ -24,6 +42,15 @@ public:
     i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     i32 Save(CArchiver* ar);
     i32 Load(CArchiver* ar);
+
+    void SetPosition(i32 x, i32 y) {
+        m_baseX = x;
+        m_baseY = y;
+    }
+
+    u32 GetElapsedMs() const {
+        return m_elapsedTimer.Elapsed();
+    }
 
     u32 GetRemainingMs() const {
         return m_remainingMs;
@@ -74,4 +101,6 @@ public:
     m_frameSecOnes = NULL;                                                                         \
     m_active = false
 
-#endif // GRUNTZ_LEVELTIMER_H
+i32 LevelTime(CDynamic*);
+
+#endif // GRUNTZ_GRUNTZ_LEVELTIMER_H

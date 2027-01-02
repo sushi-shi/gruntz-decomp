@@ -30,4 +30,7 @@ public:
     u32 m_demoCountdownMs;
 };
 
+i32 DemoMover(CDynamic*);
+i32 DemoSign(CDynamic*);
+
 #endif // GRUNTZ_GRUNTZ_CDEMO_H

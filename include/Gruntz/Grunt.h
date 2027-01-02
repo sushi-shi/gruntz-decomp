@@ -25,6 +25,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialRecords.h>
+#include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/String.h>
 #include <Gruntz/Timer.h>
@@ -160,6 +161,8 @@ struct GruntOrder {
     i32 m_type;
     i32 m_arguments[10];
 };
+
+#define LOGIC_GRUNT 1000
 
 class CGrunt : public CMovingLogic, public CWapX {
 public:
@@ -1165,5 +1168,7 @@ public:
 #define STOP_GRUNT_LOOP_SOUNDS                                                                     \
     StopLoopingToySound();                                                                         \
     StopLoopingPowerupSound()
+
+i32 Grunt(CDynamic*);
 
 #endif // SRC_GRUNTZ_GRUNT_H

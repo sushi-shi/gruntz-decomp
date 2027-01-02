@@ -3,7 +3,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/GameObjectLogicTypes.h>
+#include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Wap/Wap.h>
 #include <Wwd/LogicMgrFindInline.h>

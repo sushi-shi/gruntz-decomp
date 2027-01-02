@@ -5,13 +5,12 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/StatusBarSprite.h>
-#include <Gruntz/TileTriggerTransition.h>
+#include <Gruntz/TileTrigger.h>
 #include <Logic/UserLogic.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <ZTools/ZDArray.h>

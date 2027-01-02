@@ -17,6 +17,8 @@ GZ_ENUM_BEGIN(ActionAreaColor)
     ACTION_AREA_RED = 2
 GZ_ENUM_END(ActionAreaColor)
 
+#define LOGIC_ACTIONAREA 1059
+
 class CActionArea : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
@@ -40,5 +42,7 @@ public:
     b32 m_dimming;
     CTimer m_pulseTimer;
 };
+
+i32 ActionArea(CDynamic*);
 
 #endif // GRUNTZ_CACTIONAREA_H

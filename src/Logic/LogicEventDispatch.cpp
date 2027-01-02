@@ -4,7 +4,6 @@
 
 #include <Logic/LogicEventDispatch.h>
 
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Logic/UserLogic.h>
 #include <Wap/Dynamic.h>

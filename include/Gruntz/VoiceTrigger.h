@@ -8,6 +8,8 @@
 #include <Gruntz/SerialArchive.h>
 #include <Logic/UserLogic.h>
 
+#define LOGIC_VOICETRIGGER 1067
+
 class CVoiceTrigger : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
@@ -28,5 +30,7 @@ public:
 
     i32 Idle();
 };
+
+i32 VoiceTrigger(CDynamic*);
 
 #endif // GRUNTZ_CVOICETRIGGER_H

@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_CPARTICLEZ_H
-#define GRUNTZ_CPARTICLEZ_H
+#ifndef GRUNTZ_GRUNTZ_EFFECTLOGIC_H
+#define GRUNTZ_GRUNTZ_EFFECTLOGIC_H
 
 #include <rva.h>
 
@@ -10,6 +10,8 @@
 #include <Logic/UserLogic.h>
 #include <Wap/Dynamic.h>
 #include <Wwd/DynamicMgr.h>
+
+#define LOGIC_PARTICLEZ 1052
 
 class CParticlez : public CUserLogic, public CWapX {
 public:
@@ -30,6 +32,33 @@ public:
     static void BuildStateMap();
     i32 Idle();
 };
+
+#define LOGIC_EXPLOSION 1051
+
+class CExplosion : public CUserLogic, public CWapX {
+public:
+    static CActReg m_stateMap;
+    static void BuildStateMap();
+    RVA(0x00012e00, 0x6)
+    virtual unsigned long GetUserClassType() OVERRIDE {
+        return LOGIC_EXPLOSION;
+    }
+    RVA(0x00012e20, 0x47)
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE {
+        SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE(ar, mode, typeId, object)
+    }
+
+public:
+    CExplosion() {}
+    CExplosion(CDynamic* obj);
+
+    virtual void ProcessState(u32 id) OVERRIDE;
+
+    i32 Idle();
+};
+
+i32 Particlez(CDynamic*);
+i32 Explosion(CDynamic*);
 
 inline void CreateParticlez(
     CDynamicMgr* group,
@@ -52,4 +81,4 @@ inline void CreateParticlez(
     }
 }
 
-#endif // GRUNTZ_CPARTICLEZ_H
+#endif // GRUNTZ_GRUNTZ_EFFECTLOGIC_H

@@ -2,41 +2,26 @@
 
 #include <rva.h>
 
+#include <Gruntz/VisualAndMarkerLogic.h>
+
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
-#include <Gruntz/AniCycle.h>
-#include <Gruntz/BehindCandy.h>
-#include <Gruntz/BehindCandyAni.h>
 #include <Gruntz/BigAnimationInline.h>
-#include <Gruntz/DoNothing.h>
-#include <Gruntz/DoNothingNormal.h>
-#include <Gruntz/EyeCandy.h>
-#include <Gruntz/EyeCandyAni.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/FrontCandy.h>
-#include <Gruntz/FrontCandyAni.h>
 #include <Gruntz/GameIconFlashState.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/GuardPoint.h>
-#include <Gruntz/LogicFnTable.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/LogicTypeTableInline.h>
-#include <Gruntz/MenuSparkle.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SimpleAnimation.h>
-#include <Gruntz/SingleAnimation.h>
-#include <Gruntz/SingleFrameMessage.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/WayPoint.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Logic/UserLogic.h>

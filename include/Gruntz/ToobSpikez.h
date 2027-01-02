@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_CTOOBSPIKEZ_H
-#define GRUNTZ_CTOOBSPIKEZ_H
+#ifndef GRUNTZ_GRUNTZ_TOOBSPIKEZ_H
+#define GRUNTZ_GRUNTZ_TOOBSPIKEZ_H
 
 #include <rva.h>
 
@@ -7,6 +7,8 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Logic/UserLogic.h>
+
+#define LOGIC_TOOBSPIKEZ 1048
 
 class CToobSpikez : public CUserLogic, public CWapX {
 public:
@@ -28,4 +30,6 @@ public:
     static void BuildStateMap();
 };
 
-#endif // GRUNTZ_CTOOBSPIKEZ_H
+i32 ToobSpikez(CDynamic*);
+
+#endif // GRUNTZ_GRUNTZ_TOOBSPIKEZ_H

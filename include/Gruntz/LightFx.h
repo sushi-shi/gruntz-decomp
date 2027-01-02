@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_CLIGHTFX_H
-#define GRUNTZ_GRUNTZ_CLIGHTFX_H
+#ifndef GRUNTZ_GRUNTZ_LIGHTFX_H
+#define GRUNTZ_GRUNTZ_LIGHTFX_H
 
 #include <rva.h>
 
@@ -12,10 +12,12 @@
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/Logic.h>
 
+#define LOGIC_LIGHTFX 1037
+
 class CLightFx : public CUserLogic, public CWapX {
 public:
     static CActReg m_stateMap;
-    virtual i32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
+    virtual i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     RVA(0x000123e0, 0x6)
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_LIGHTFX;
@@ -63,4 +65,6 @@ inline void CreateLightFx(
     logic->Init(imageSetName, animationName, shadeTableIndex, deleteWhenComplete);
 }
 
-#endif // GRUNTZ_GRUNTZ_CLIGHTFX_H
+i32 LightFx(CDynamic*);
+
+#endif // GRUNTZ_GRUNTZ_LIGHTFX_H

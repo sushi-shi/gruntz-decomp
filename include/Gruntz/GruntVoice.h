@@ -46,4 +46,6 @@ public:
     i32 m_positionMode;
 };
 
+i32 GruntVoice(CDynamic*);
+
 #endif // GRUNTZ_GRUNTZ_CGRUNTVOICE_H

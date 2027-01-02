@@ -11,6 +11,7 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/BrickzLogic.h>
 #include <Gruntz/BridgeTileId.h>
+#include <Gruntz/EffectLogic.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
@@ -20,11 +21,10 @@
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/Particlez.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/TileCoordMacros.h>
+#include <Gruntz/TileTrigger.h>
 #include <Gruntz/TileTriggerLogic.h>
-#include <Gruntz/TileTriggerTransition.h>
 #include <Gruntz/ToggleTileId.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Logic/UserLogic.h>

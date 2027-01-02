@@ -4,9 +4,28 @@
 
 #include <Gruntz/GameObjectLogicTypes.h>
 
+#include <Gruntz/ActionArea.h>
+#include <Gruntz/AmbientSoundMgr.h>
+#include <Gruntz/CursorSnapSprite.h>
+#include <Gruntz/Demo.h>
+#include <Gruntz/EffectLogic.h>
+#include <Gruntz/FortressLogic.h>
+#include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/ObjTypeRegistrars.h>
+#include <Gruntz/GruntIndicatorLogic.h>
+#include <Gruntz/GruntVoice.h>
+#include <Gruntz/HazardLogic.h>
+#include <Gruntz/InGameIcon.h>
+#include <Gruntz/LevelTimer.h>
+#include <Gruntz/LightFx.h>
+#include <Gruntz/ObjectDropper.h>
+#include <Gruntz/Projectile.h>
 #include <Gruntz/StaticHazard.h>
+#include <Gruntz/StatusBarSprite.h>
+#include <Gruntz/TileTrigger.h>
+#include <Gruntz/ToobSpikez.h>
+#include <Gruntz/VisualAndMarkerLogic.h>
+#include <Gruntz/VoiceTrigger.h>
 #include <Wap/Wap.h>
 #include <Wwd/LogicMgr.h>
 

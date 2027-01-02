@@ -1,17 +1,14 @@
-#ifndef GRUNTZ_CSTATICHAZARD_H
-#define GRUNTZ_CSTATICHAZARD_H
+#ifndef GRUNTZ_GRUNTZ_STATICHAZARD_H
+#define GRUNTZ_GRUNTZ_STATICHAZARD_H
 
 #include <rva.h>
 
-#include <Enums.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Logic/UserLogic.h>
 
-GZ_ENUM_CONST_BEGIN(StaticHazardConstants)
-    HAZARD_AREA_HALF_PX = 7
-GZ_ENUM_CONST_END(StaticHazardConstants)
+#define LOGIC_STATICHAZARD 1046
 
 class CStaticHazard : public CUserLogic, public CWapX {
 public:
@@ -20,7 +17,7 @@ public:
     virtual unsigned long GetUserClassType() OVERRIDE {
         return LOGIC_STATICHAZARD;
     }
-    virtual b32 Archive(CArchiver*, i32, u32, long) OVERRIDE;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
     CStaticHazard() {}
     CStaticHazard(CDynamic* obj);
     static void BuildStateMap();
@@ -36,6 +33,6 @@ public:
     i32 m_tileRow;
 };
 
-i32 StaticHazard(CDynamic* obj);
+i32 StaticHazard(CDynamic*);
 
-#endif // GRUNTZ_CSTATICHAZARD_H
+#endif // GRUNTZ_GRUNTZ_STATICHAZARD_H

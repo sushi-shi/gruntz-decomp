@@ -122,4 +122,9 @@ inline void CAmbientSoundMgr::SetEnabled(b32 enabled) {
     }
 }
 
+i32 GlobalAmbientSound(CDynamic*);
+i32 AmbientSound(CDynamic*);
+i32 AmbientPosSound(CDynamic*);
+i32 SpotAmbientSound(CDynamic*);
+
 #endif // GRUNTZ_CAMBIENTSOUNDMGR_H

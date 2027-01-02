@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_COBJECTDROPPER_H
-#define GRUNTZ_COBJECTDROPPER_H
+#ifndef GRUNTZ_GRUNTZ_OBJECTDROPPER_H
+#define GRUNTZ_GRUNTZ_OBJECTDROPPER_H
 
 #include <rva.h>
 
@@ -11,12 +11,12 @@
 #include <Gruntz/Timer.h>
 #include <Logic/UserLogic.h>
 
-class CArchiver;
-
 GZ_ENUM_BEGIN(ObjectDropScope)
     OBJECT_DROP_ALL_PLAYERS = 0,
     OBJECT_DROP_PLAYER_ZERO_ONLY = 1
 GZ_ENUM_END(ObjectDropScope)
+
+#define LOGIC_OBJECTDROPPER 1039
 
 class CObjectDropper : public CUserLogic, public CWapX {
 public:
@@ -47,4 +47,51 @@ public:
     CTimer m_dropTiming;
 };
 
-#endif // GRUNTZ_COBJECTDROPPER_H
+#define LOGIC_DROPPEDOBJECT 1044
+
+class CDroppedObject : public CUserLogic, public CWapX {
+public:
+    static CActReg m_stateMap;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+
+    RVA(0x00012560, 0x6)
+    virtual unsigned long GetUserClassType() OVERRIDE {
+        return LOGIC_DROPPEDOBJECT;
+    }
+    virtual i32 Hit() OVERRIDE;
+
+    CDroppedObject() {}
+    CDroppedObject(CDynamic* obj);
+    static void BuildStateMap();
+    virtual void ProcessState(u32 id) OVERRIDE;
+    i32 Dropping();
+
+    double m_fallSpeed;
+    double m_fallY;
+    i32 m_landY;
+};
+
+#define LOGIC_DROPPEDOBJECTSHADOW 1045
+
+class CDroppedObjectShadow : public CUserLogic, public CWapX {
+public:
+    static CActReg m_stateMap;
+    virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long object) OVERRIDE;
+    RVA(0x00012620, 0x6)
+    virtual unsigned long GetUserClassType() OVERRIDE {
+        return LOGIC_DROPPEDOBJECTSHADOW;
+    }
+
+    CDroppedObjectShadow() {}
+    CDroppedObjectShadow(CDynamic* obj);
+
+    virtual void ProcessState(u32 id) OVERRIDE;
+    static void BuildStateMap();
+    i32 Idle();
+};
+
+i32 ObjectDropper(CDynamic*);
+i32 DroppedObject(CDynamic*);
+i32 DroppedObjectShadow(CDynamic*);
+
+#endif // GRUNTZ_GRUNTZ_OBJECTDROPPER_H

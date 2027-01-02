@@ -17,7 +17,7 @@
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
-#include <Gruntz/GameObjectLogicTypes.h>
+#include <Gruntz/FortressLogic.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
@@ -30,10 +30,10 @@
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPickupInline.h>
-#include <Gruntz/GruntPuddle.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/InGameIcon.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapMgr.h>
@@ -51,6 +51,7 @@
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/VisualAndMarkerLogic.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Lith/BDefs.h>

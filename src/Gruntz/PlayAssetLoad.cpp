@@ -12,7 +12,6 @@
 #include <Gruntz/AmbientSoundMgr.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/Brickz.h>
-#include <Gruntz/CBrickz.h>
 #include <Gruntz/ChatBox.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
@@ -24,9 +23,9 @@
 #include <Gruntz/DrawDebugStats.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
+#include <Gruntz/FortressLogic.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/Grunt.h>
@@ -60,12 +59,12 @@
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/String.h>
+#include <Gruntz/TileTrigger.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/View.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/Warlord.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Logic/UserLogic.h>

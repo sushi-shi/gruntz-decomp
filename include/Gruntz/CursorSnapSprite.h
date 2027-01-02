@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_CCURSORSNAPSPRITE_H
-#define GRUNTZ_CCURSORSNAPSPRITE_H
+#ifndef GRUNTZ_GRUNTZ_CURSORSNAPSPRITE_H
+#define GRUNTZ_GRUNTZ_CURSORSNAPSPRITE_H
 
 #include <rva.h>
 
@@ -7,6 +7,8 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Logic/UserLogic.h>
+
+#define LOGIC_CURSORSNAPSPRITE 1021
 
 class CCursorSnapSprite : public CUserLogic, public CWapX {
 public:
@@ -28,4 +30,6 @@ public:
     i32 Idle();
 };
 
-#endif // GRUNTZ_CCURSORSNAPSPRITE_H
+i32 CursorSnapSprite(CDynamic*);
+
+#endif // GRUNTZ_GRUNTZ_CURSORSNAPSPRITE_H

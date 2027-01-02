@@ -10,7 +10,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -18,15 +17,15 @@
 #include <Gruntz/GruntVoiceActReg.h>
 #include <Gruntz/GruntVoiceInline.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/HazardLogic.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TileSnapMacros.h>
-#include <Gruntz/TileTriggerTransition.h>
+#include <Gruntz/TileTrigger.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/Ufo.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/VoiceTrigger.h>
 #include <Utils/MapTyped.h>

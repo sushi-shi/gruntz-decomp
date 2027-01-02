@@ -8,7 +8,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>

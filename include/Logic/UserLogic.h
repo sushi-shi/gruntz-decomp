@@ -123,6 +123,19 @@ public:
         ScreenTile(out);
     }
 
+    i32 GetSmarts() const {
+        return m_object->GetSmarts();
+    }
+    i32 GetPoints() const {
+        return m_object->GetPoints();
+    }
+    i32 GetScore() const {
+        return m_object->GetScore();
+    }
+    void SetScore(i32 score) {
+        m_object->SetScore(score);
+    }
+
     i32 GetTileX() {
         CPoint pos;
         GetScreenPos(&pos);

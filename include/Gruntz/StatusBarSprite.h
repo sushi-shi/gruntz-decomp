@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_CSTATUSBARSPRITE_H
-#define GRUNTZ_CSTATUSBARSPRITE_H
+#ifndef GRUNTZ_GRUNTZ_STATUSBARSPRITE_H
+#define GRUNTZ_GRUNTZ_STATUSBARSPRITE_H
 
 #include <rva.h>
 
@@ -7,6 +7,8 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Logic/UserLogic.h>
+
+#define LOGIC_STATUSBARSPRITE 1023
 
 class CStatusBarSprite : public CUserLogic, public CWapX {
 public:
@@ -28,4 +30,6 @@ public:
     i32 Idle();
 };
 
-#endif // GRUNTZ_CSTATUSBARSPRITE_H
+i32 StatusBarSprite(CDynamic*);
+
+#endif // GRUNTZ_GRUNTZ_STATUSBARSPRITE_H
