@@ -37,7 +37,6 @@ b32 CFaderFlat::Init(CFaderInit* pInit) {
     return true;
 }
 
-// @early-stop
 RVA(0x0017f660, 0x2e6)
 void CFaderFlat::RenderFrame(u32 frame) {
     u16* sourceBits = static_cast<u16*>(m_sourceSurface->Lock(NULL));
@@ -53,7 +52,7 @@ void CFaderFlat::RenderFrame(u32 frame) {
     i32 rightWidth = width - leftWidth;
     i32 y = max(0, bandTop);
     while (y < bandRows + bandTop) {
-        double shown = sin(static_cast<float>(y - bandTop) / bandRows * 1.570795f);
+        double shown = sin((static_cast<float>(y - bandTop) / bandRows) * 1.570795f);
         i32 leftShown = static_cast<i32>(shown * leftWidth);
         i32 rightShown = static_cast<i32>(shown * rightWidth);
         memcpy(
