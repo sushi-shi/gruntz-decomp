@@ -170,8 +170,9 @@ b32 CProjectile::Init(
             m_timePerTile = g_ButeMgr.GetDword("Projectile", "WingzProjectileTimePerTile", 3000);
             StartSoundLoop("GRUNTZ_WINGZGRUNT_WINGZGRUNTLOOP");
             m_isArcing = false;
-            i32 tileDx = abs((m_targetPxX >> TILE_SHIFT_PX) - GetTileX());
-            i32 tileDy = abs((m_targetPxY >> TILE_SHIFT_PX) - GetTileY());
+            CSprite* object = m_object;
+            i32 tileDx = abs((m_targetPxX >> TILE_SHIFT_PX) - (object->m_screenX >> TILE_SHIFT_PX));
+            i32 tileDy = abs((m_targetPxY >> TILE_SHIFT_PX) - (object->m_screenY >> TILE_SHIFT_PX));
             tileCount = Max(tileDx, tileDy);
             break;
         }

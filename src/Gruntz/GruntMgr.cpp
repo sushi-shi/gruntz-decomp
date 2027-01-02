@@ -2196,6 +2196,8 @@ i32 CGruntMgr::GruntUsingItem(
                             objectId
                         );
                         if (mapped == NULL) {
+                            // Retail bug: this clears the cell the spy stands on. The object that is
+                            // gone was read from the cell at (x, y), which should be cleared.
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
                             CInGameIcon* icon =
@@ -2253,6 +2255,8 @@ i32 CGruntMgr::GruntUsingItem(
                             objectId
                         );
                         if (mapped == NULL) {
+                            // Retail bug: this clears the cell the spy stands on. The object that is
+                            // gone was read from the cell at (x, y), which should be cleared.
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
                             CInGameIcon* icon =
@@ -2313,6 +2317,8 @@ i32 CGruntMgr::GruntUsingItem(
                             objectId
                         );
                         if (mapped == NULL) {
+                            // Retail bug: this clears the cell the spy stands on. The object that is
+                            // gone was read from the cell at (x, y), which should be cleared.
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
                             CInGameIcon* icon =
@@ -2370,6 +2376,8 @@ i32 CGruntMgr::GruntUsingItem(
                             objectId
                         );
                         if (mapped == NULL) {
+                            // Retail bug: this clears the cell the spy stands on. The object that is
+                            // gone was read from the cell at (x, y), which should be cleared.
                             g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
                         } else {
                             CInGameIcon* icon =
