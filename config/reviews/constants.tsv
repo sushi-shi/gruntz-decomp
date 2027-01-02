@@ -264,7 +264,6 @@ return:c:@F@GetRandom#I#/via:-[0]/%[1]	return	return GetRandom(i32) via -[0]/%[1
 return:c:@F@GetRandom#I#/via:-[1]	return	return GetRandom(i32) via -[1]	i32	1	1	include/Gruntz/GameRand.h	1		0	0ebd60860e23	pending	
 return:c:@F@GetRandom#I#I#/via:+[0]/%[1]/+[1]	return	return GetRandom(i32, i32) via +[0]/%[1]/+[1]	i32	1	1	include/Gruntz/GameRand.h	1		0	6f7afcc33fc7	pending	
 value:c:GameRand.h@F@GetRandom#I#@range/via:UNARY_OPERATOR	value	value GetRandom::range via UNARY_OPERATOR	i32	-1	1	include/Gruntz/GameRand.h	1		0	9864be940072	pending	
-extent:c:@g_strAreaNames	extent	extent g_strAreaNames	CString[8]	8	2	include/Gruntz/GameText.h	2		0	b4e4069848ef	pending	
 call:c:@S@CGrunt@F@SnapBack#I#:argument:1	call	call CGrunt::SnapBack(b32):argument:1	b32	1	1	include/Gruntz/Grunt.h	1		0	b4d891842105	auto:proven-replacement	
 call:c:@S@CGrunt@F@SnapForward#I#:argument:1	call	call CGrunt::SnapForward(b32):argument:1	b32	1	3	include/Gruntz/Grunt.h	3		0	c45dd98688fb	auto:proven-replacement	
 call:c:@S@CTimer@F@Start#i#:argument:1/via:+[1]	call	call CTimer::Start(u32):argument:1 via +[1]	u32	30000	2	include/Gruntz/Grunt.h	2		0	fd35e66897c9	arithmetic	GetRandom(29999) + 30000: 30 to 60 seconds to the next reroll
@@ -310,7 +309,7 @@ call:c:@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#:argument:3/via:UNARY_O
 call:c:@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#:argument:4/via:UNARY_OPERATOR	call	call CVoiceMgr::PlayGruntVoice(CGrunt *, i32, i32, i32, i32):argument:4 via UNARY_OPERATOR	i32	-1	1	include/Gruntz/GruntzMgr.h	1		0	3cb4dc00b95e	pending	
 call:c:@S@CVoiceMgr@F@PlayGruntVoice#*$@S@CGrunt#I#I#I#I#:argument:5/via:UNARY_OPERATOR	call	call CVoiceMgr::PlayGruntVoice(CGrunt *, i32, i32, i32, i32):argument:5 via UNARY_OPERATOR	i32	-1	1	include/Gruntz/GruntzMgr.h	1		0	af400e9822f5	pending	
 extent:c:@S@CGruntzMgr@FI@m_players	extent	extent CGruntzMgr::m_players	CPlayerSlot[4]	4	1	include/Gruntz/GruntzMgr.h	1		0	317f2e6c67e8	count/size	PLAYER_SLOT_COUNT; PlayerSlot.h would have to stand in front of GruntzMgr.h, which moves every unit
-extent:c:@g_szMsg	extent	extent g_szMsg	char[256]	256	2	include/Gruntz/GruntzMgr.h	2		0	6ceadf4d0b23	count/size	renamed from extent g_msgScratch. a text buffer
+extent:c:@g_strAreaNames	extent	extent g_strAreaNames	CString[8]	8	2	include/Gruntz/GruntzMgr.h	2		0	b4e4069848ef	pending	
 nodest:GruntzMgr.h:GetRandomNumber(i32, i32):trivial-function-literal	nodest	GetRandomNumber(i32, i32): trivial-function-literal		0,1	2	include/Gruntz/GruntzMgr.h	1		0	8bffa16791da	pending	
 operand(&):c:@S@CGruntzMgr@F@GetRandomNumber#	operand(&)	operand(&) CGruntzMgr::GetRandomNumber()	i32	1	1	include/Gruntz/GruntzMgr.h	1		0	e6c71e3ee697	pending	
 operand(>=):c:GruntzMgr.h@S@CGruntzMgr@F@GetPlayerColor#I#@playerIndex	operand(>=)	operand(>=) GetPlayerColor::playerIndex	i32	0	1	include/Gruntz/GruntzMgr.h	1		0	d246d74d6d57	auto:sign-test	
@@ -2861,6 +2860,7 @@ call:c:@S@FreeNodePool>#$@S@CPoint@F@Init#I#I#:argument:1	call	call FreeNodePool
 call:c:@S@FreeNodePool>#$@S@CPoint@F@Init#I#I#:argument:2	call	call FreeNodePool::Init(i32, i32):argument:2	i32	4	1	src/Gruntz/GruntzMgr.cpp	1		0	798517ee7376	keep	renamed from call:c:@S@FreeNodePool>#$@S@Coord@F@Init#I#I#:argument:2. where a coordinate node keeps its link
 call:c:@S@IDirectPlayLobby@F@GetConnectionSettings#l#*v#*l#:argument:1	call	call IDirectPlayLobby::GetConnectionSettings(DWORD, LPVOID, LPDWORD):argument:1	DWORD	0	2	src/Gruntz/GruntzMgr.cpp	1		0	5275e9e7d661	keep	the settings of this application
 extent:c:@g_nDvdMovieNumbers	extent	extent g_nDvdMovieNumbers	i32[16]	16	1	src/Gruntz/GruntzMgr.cpp	1		0	a05c3be1a8bf	count/size	renamed from extent g_unreferencedGruntzMgrValues. MovieId -1 to 14
+extent:c:@g_szMsg	extent	extent g_szMsg	char[256]	256	1	src/Gruntz/GruntzMgr.cpp	1		0	c2e652711527	pending	reopened (was count/size; changed: sites) renamed from extent g_msgScratch. a text buffer
 extent:c:GruntzMgr.cpp@F@Debug_PositionDlg#*$@S@HWND__#i#i#L#@szValue	extent	extent Debug_PositionDlg::szValue	char[64]	64	1	src/Gruntz/GruntzMgr.cpp	1		0	d26c88061ff6	count/size	a text buffer
 extent:c:GruntzMgr.cpp@F@GetPortalPath#*C#@portalPath	extent	extent GetPortalPath::portalPath	char[256]	256	1	src/Gruntz/GruntzMgr.cpp	1		0	6b00e6e2c4c4	count/size	renamed from extent LaunchPortalExe::regBuf. a text buffer
 extent:c:GruntzMgr.cpp@S@CGruntzMgr@F@GetLevelCRC#I#I#I#I#$@S@CString#@name	extent	extent GetLevelCRC::name	char[32]	32	1	src/Gruntz/GruntzMgr.cpp	1		0	7fd7c47184b3	count/size	renamed from extent GetLevelCRC::scratch. a text buffer

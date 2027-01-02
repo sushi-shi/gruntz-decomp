@@ -1433,8 +1433,8 @@ macro:HAS	macro	HAS	include/Enums.h	104	ours				b6a495f506f5	pending
 macro:IDX	macro	IDX	include/Enums.h	2076	ours				b6a495f506f5	pending	
 file:FaderMgr/StdAfx.h	file	StdAfx.h	include/FaderMgr/StdAfx.h	9	ours				3f466a8ccecd	pending	
 file:Font.h	file	Font.h	include/Font/Font.h	3	ours				f082d3d92718	keep	the font file and its renderer: the whole of one archive between NetMgr.lib and the FEC archive (config/link_archives.tsv, anon26)
-class:Font	class	Font	include/Font/Font.h	21	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	keep	our name: a library class without RTTI or a jump. LithTech's later LithFont shares nothing with it
-class:FontRenderer	class	FontRenderer	include/Font/Font.h	13	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	keep	our name: a library class without RTTI or a jump; draws and measures with the font it is given
+class:Font	class	Font	include/Font/Font.h	17	asset-key	"Font"		not judged: no destructor or default constructor has a jump	c8554ea0a006	keep	our name: a library class without RTTI or a jump. LithTech's later LithFont shares nothing with it
+class:FontRenderer	class	FontRenderer	include/Font/Font.h	12	ours			not judged: no destructor or default constructor has a jump	0e879ccbb4b8	keep	our name: a library class without RTTI or a jump; draws and measures with the font it is given
 field:Font::m_glyphBitmaps	field	Font::m_glyphBitmaps	include/Font/Font.h	12	ours				752748834fa3	keep	fits every reader and writer
 field:Font::m_glyphCount	field	Font::m_glyphCount	include/Font/Font.h	13	ours				752748834fa3	keep	fits every reader and writer
 field:Font::m_glyphSizes	field	Font::m_glyphSizes	include/Font/Font.h	15	ours				752748834fa3	keep	fits every reader and writer
@@ -1444,10 +1444,6 @@ field:FontRenderer::m_color	field	FontRenderer::m_color	include/Font/Font.h	6	ou
 field:FontRenderer::m_font	field	FontRenderer::m_font	include/Font/Font.h	28	ours				752748834fa3	keep	fits every reader and writer
 field:FontRenderer::m_highlightEnabled	field	FontRenderer::m_highlightEnabled	include/Font/Font.h	2	ours				752748834fa3	keep	fits every reader and writer
 field:FontRenderer::m_shadowEnabled	field	FontRenderer::m_shadowEnabled	include/Font/Font.h	2	ours				752748834fa3	keep	fits every reader and writer
-global:g_largeFont	global	g_largeFont	include/Font/Font.h	3	ours				fd081961c8e7	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
-global:g_mediumFont	global	g_mediumFont	include/Font/Font.h	3	ours				fd081961c8e7	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
-global:g_smallFont	global	g_smallFont	include/Font/Font.h	3	ours				fd081961c8e7	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
-global:g_tinyFont	global	g_tinyFont	include/Font/Font.h	3	ours				fd081961c8e7	keep	Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
 method:Font::AllocateMemory	method	Font::AllocateMemory	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
 method:Font::FreeMemory	method	Font::FreeMemory	include/Font/Font.h	7	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
 method:Font::GetGlyphBitmap	method	Font::GetGlyphBitmap	include/Font/Font.h	1	ours			not judged: library object	4b20ab4b8873	keep	says what it does; library object without a jump, no name in any build
@@ -2127,7 +2123,7 @@ enumerator:ColorTint::TINT_RED	enumerator	ColorTint::TINT_RED	include/Gruntz/Col
 enumerator:ColorTint::TINT_TURQ	enumerator	ColorTint::TINT_TURQ	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_WHITE	enumerator	ColorTint::TINT_WHITE	include/Gruntz/ColorTint.h	10	ours				c77466084abe	pending	
 enumerator:ColorTint::TINT_YELLOW	enumerator	ColorTint::TINT_YELLOW	include/Gruntz/ColorTint.h	6	ours				c77466084abe	pending	
-enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	17	ours				c77466084abe	pending	
+enumerator:TINT_COUNT	enumerator	TINT_COUNT	include/Gruntz/ColorTint.h	16	ours				c77466084abe	pending	
 file:ColorTintRef.h	file	ColorTintRef.h	include/Gruntz/ColorTintRef.h	4	ours				5f83a899bb52	pending	
 function:TintColorRef	function	TintColorRef	include/Gruntz/ColorTintRef.h	10	ours			not judged: no retail address	06085fabfa14	keep	ours; the COLORREF of a ColorTint
 file:CommandMgr.h	file	CommandMgr.h	include/Gruntz/CommandMgr.h	103	ours				a5bafb3b0624	keep	inferred: named after its class, which the jump table names (was GruntzCmdMgr.h)
@@ -2446,8 +2442,6 @@ method:CCreditsState::Term	method	CCreditsState::Term	include/Gruntz/CreditsStat
 method:CCreditsState::ToggleCheat	method	CCreditsState::ToggleCheat	include/Gruntz/CreditsState.h	2	ours			fits	f82e5bdf9f8f	keep	inferred: jump table, 0.17% of names fit this slot by chance: turns the flashing credits on and off (was CCreditsState::LoadCreditzAssets)
 method:CCreditsState::UpdateCredits	method	CCreditsState::UpdateCredits	include/Gruntz/CreditsState.h	1	ours			fits	f82e5bdf9f8f	keep	inferred: fits its narrow slot in the jump table (0.15%); a pair, both private; the state is CCreditsState (was DrawScrollingCredits)
 method:CCreditsState::UpdateMovie	method	CCreditsState::UpdateMovie	include/Gruntz/CreditsState.h	1	ours			fits	f82e5bdf9f8f	keep	inferred: fits its narrow slot in the jump table (0.07%); a pair, both private; beside the proven PlayMovie of CGruntzMgr (was StepVideo)
-file:CurPlayer.h	file	CurPlayer.h	include/Gruntz/CurPlayer.h	109	ours				a3a9acc709a3	pending	
-global:g_curPlayer	global	g_curPlayer	include/Gruntz/CurPlayer.h	138	ours				25ba65b8d0b8	keep	ours; the index of the player at this computer
 file:CursorSnapSprite.h	file	CursorSnapSprite.h	include/Gruntz/CursorSnapSprite.h	4	ours				18982bb6861a	keep	named for CCursorSnapSprite (RTTI)
 class:CCursorSnapSprite	class	CCursorSnapSprite	include/Gruntz/CursorSnapSprite.h	10	rtti	RTTI class CCursorSnapSprite		fits	7cd44319d07d	auto:rtti	
 global:CCursorSnapSprite::m_stateMap	global	CCursorSnapSprite::m_stateMap	include/Gruntz/CursorSnapSprite.h	1	ours				20112d2754e9	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CCursorSnapSprite>::s_table)
@@ -3069,7 +3063,6 @@ method:CFlyingWarpStone::Update	method	CFlyingWarpStone::Update	include/Gruntz/F
 file:Fonts.h	file	Fonts.h	include/Gruntz/Fonts.h	2	ours				e0d8ff293e32	pending	
 function:Tools_Init	function	Tools_Init	include/Gruntz/Fonts.h	1	ours			fits	d4fb83533f39	keep	inferred: jump table, 0.20% of names fit this slot by chance: pair with Tools_Term; prefix of the file (was InitializeFonts)
 function:Tools_Term	function	Tools_Term	include/Gruntz/Fonts.h	1	ours			fits	d4fb83533f39	keep	inferred: jump table, 0.05% of names fit this slot by chance: see Tools_Init (was FreeFontsMemory)
-global:g_fontsInitialized	global	g_fontsInitialized	include/Gruntz/Fonts.h	2	ours				7ba724960374	keep	ours; set by Tools_Init, which runs once
 file:FortressFlag.h	file	FortressFlag.h	include/Gruntz/FortressFlag.h	5	ours				d90014a9e303	keep	named for what it declares
 class:CFortressFlag	class	CFortressFlag	include/Gruntz/FortressFlag.h	10	rtti	RTTI class CFortressFlag		fits	837808b3434f	auto:rtti	
 global:CFortressFlag::m_stateMap	global	CFortressFlag::m_stateMap	include/Gruntz/FortressFlag.h	3	ours				0999188f79ac	proven	bss order: the act table is the public static m_stateMap of the logic itself, 49 of 51 logics (was CActRegPool<CFortressFlag>::s_table)
@@ -3228,8 +3221,6 @@ function:WayPoint	function	WayPoint	include/Gruntz/GameObjectLogicTypes.h	3	stri
 function:Wormhole	function	Wormhole	include/Gruntz/GameObjectLogicTypes.h	1	asset-key	"Wormhole"		fits	0b904977c9af	proven	jump table: 74 of 74 dispatchers carry the registered name (was DispatchWormholeLogic)
 file:GameRand.h	file	GameRand.h	include/Gruntz/GameRand.h	109	ours				d71ca430d443	pending	
 function:GetRandom	function	GetRandom	include/Gruntz/GameRand.h	68	lineage	blood2-getrandom-range		not judged: no retail address	f27476c90f26	auto:lineage	
-file:GameRegMfcPtr.h	file	GameRegMfcPtr.h	include/Gruntz/GameRegMfcPtr.h	105	ours				f94e6b9d1fc4	pending	
-global:g_gameReg	global	g_gameReg	include/Gruntz/GameRegMfcPtr.h	1699	ours				45fb5aaaf0f6	keep	the lane globals renames it to g_pGruntzMgr
 file:GameRegistry.h	file	GameRegistry.h	include/Gruntz/GameRegistry.h	112	ours				8fdb4a6bbbd3	pending	
 file:GameStateId.h	file	GameStateId.h	include/Gruntz/GameStateId.h	104	ours				2b7ef18a047b	pending	
 enum:GameStateId	enum	GameStateId	include/Gruntz/GameStateId.h	25	ours				95a036421ef5	pending	
@@ -3253,18 +3244,6 @@ file:GameTabContent.h	file	GameTabContent.h	include/Gruntz/GameTabContent.h	14	o
 enum:GameTabContent	enum	GameTabContent	include/Gruntz/GameTabContent.h	3	ours				65714936d0e3	keep	fits every use
 enumerator:GameTabContent::GAME_TAB_MENU	enumerator	GameTabContent::GAME_TAB_MENU	include/Gruntz/GameTabContent.h	6	ours				6c306bd03410	keep	fits every use
 enumerator:GameTabContent::GAME_TAB_MISSION_STATUS	enumerator	GameTabContent::GAME_TAB_MISSION_STATUS	include/Gruntz/GameTabContent.h	2	ours				6c306bd03410	keep	fits every use
-file:GameText.h	file	GameText.h	include/Gruntz/GameText.h	6	ours				dd9c9043b36c	pending	
-global:g_msgCaption	global	g_msgCaption	include/Gruntz/GameText.h	0	ours				33a5e70cdf81	todo	declared, defined and used nowhere: a leftover (proposals)
-global:g_sDebug1	global	g_sDebug1	include/Gruntz/GameText.h	7	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine1)
-global:g_sDebug2	global	g_sDebug2	include/Gruntz/GameText.h	4	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine2)
-global:g_sDebug3	global	g_sDebug3	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine3)
-global:g_sDebug4	global	g_sDebug4	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine4)
-global:g_sDebug5	global	g_sDebug5	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine5)
-global:g_sDebug6	global	g_sDebug6	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine6)
-global:g_sDebug7	global	g_sDebug7	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine7)
-global:g_sDebug8	global	g_sDebug8	include/Gruntz/GameText.h	3	ours				33a5e70cdf81	keep	inferred: bss order, likely (was g_profileTextLine8)
-global:g_strAreaNames	global	g_strAreaNames	include/Gruntz/GameText.h	1	ours				33a5e70cdf81	keep	inferred: bss order, 0.004% of random names put these five in order: g_szMsg, g_ButeMgr, g_strAreaNames, g_nScreenShakeDelayMin and ...Max (was g_areaNames)
-global:theApp	global	theApp	include/Gruntz/GameText.h	1	ours				33a5e70cdf81	proven	bss order: the name AppWizard writes, window of 3.7% (was g_gruntzWinApp)
 file:GiantRock.h	file	GiantRock.h	include/Gruntz/GiantRock.h	2	ours				607388cee9a7	pending	
 class:CGiantRock	class	CGiantRock	include/Gruntz/GiantRock.h	3	rtti	RTTI class CGiantRock		fits	f244066ae095	auto:rtti	
 method:CGiantRock::GetUserClassType	method	CGiantRock::GetUserClassType	include/Gruntz/GiantRock.h	0	ours			fits	b119b53efc2b	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -3917,6 +3896,7 @@ field:CGruntMgr::m_unitCountByPlayer	field	CGruntMgr::m_unitCountByPlayer	includ
 field:CGruntMgr::m_unitExited	field	CGruntMgr::m_unitExited	include/Gruntz/GruntMgr.h	10	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_units	field	CGruntMgr::m_units	include/Gruntz/GruntMgr.h	11	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_world	field	CGruntMgr::m_world	include/Gruntz/GruntMgr.h	60	ours				0becc27e0095	keep	read every reader and writer; the name fits
+global:g_curPlayer	global	g_curPlayer	include/Gruntz/GruntMgr.h	138	ours				f3ea7d25ddb6	pending	reopened (was keep; changed: owner) ours; the index of the player at this computer
 global:g_defaultGruntColorIndex	global	g_defaultGruntColorIndex	include/Gruntz/GruntMgr.h	7	ours				f3ea7d25ddb6	keep	the colour SpawnGrunt gives a unit without one of its own; saved with the level, never written otherwise
 method:CGruntMgr::ActionOptionsOff	method	CGruntMgr::ActionOptionsOff	include/Gruntz/GruntMgr.h	9	ours			fits	869366db64f9	keep	inferred: jump table, 0.17% of names fit this slot by chance: closes the action options menu (was CGruntMgr::CloseActionOptionsMenu)
 method:CGruntMgr::AddCameraSprite	method	CGruntMgr::AddCameraSprite	include/Gruntz/GruntMgr.h	2	ours			fits	869366db64f9	keep	inferred: jump table: likely (was LoadCameraSprite)
@@ -4558,17 +4538,43 @@ function:GetPortalPath	function	GetPortalPath	include/Gruntz/GruntzMgr.h	1	ours	
 function:PsycheDlg	function	PsycheDlg	include/Gruntz/GruntzMgr.h	1	ours			fits	d0f42a5492a5	proven	jump table: named after the dialog resource, 12 of 12 (was PsycheDialogProc)
 function:ResetPlayerColorAvailability	function	ResetPlayerColorAvailability	include/Gruntz/GruntzMgr.h	3	ours			out	d0f42a5492a5	keep	it does that; the declaration in Play.h is the one to keep
 function:RestoreGameGraphics	function	RestoreGameGraphics	include/Gruntz/GruntzMgr.h	2	ours			out	d0f42a5492a5	keep	the handler CWap calls to restore the surfaces
+global:g_areaPitDeath	global	g_areaPitDeath	include/Gruntz/GruntzMgr.h	10	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) fits every reader and writer
+global:g_battlezTurnPlayerIndex	global	g_battlezTurnPlayerIndex	include/Gruntz/GruntzMgr.h	5	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) ours; fits its users; the .bss order does not contradict it
+global:g_cfgWord	global	g_cfgWord	include/Gruntz/GruntzMgr.h	1	ours				2f16c3ab7bcd	pending	reopened (was todo; changed: owner) defined zero, sent and never read: nothing says what it was; of 44 names g_dwBuild fits the .bss order, about what chance gives
 global:g_debugDisplayFlags	global	g_debugDisplayFlags	include/Gruntz/GruntzMgr.h	29	ours				2f16c3ab7bcd	keep	fits every reader and writer
+global:g_disableAudio	global	g_disableAudio	include/Gruntz/GruntzMgr.h	11	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
+global:g_disableDirectVideo	global	g_disableDirectVideo	include/Gruntz/GruntzMgr.h	2	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
+global:g_disableJoystick	global	g_disableJoystick	include/Gruntz/GruntzMgr.h	2	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
+global:g_disableMusic	global	g_disableMusic	include/Gruntz/GruntzMgr.h	5	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
+global:g_disableSound	global	g_disableSound	include/Gruntz/GruntzMgr.h	6	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
+global:g_disableSoundFonts	global	g_disableSoundFonts	include/Gruntz/GruntzMgr.h	2	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
+global:g_dplayAppGuid	global	g_dplayAppGuid	include/Gruntz/GruntzMgr.h	2	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) ours; the application GUID that both Init overloads of CNetMgr take
+global:g_enableEmulation	global	g_enableEmulation	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
+global:g_enableHiColor	global	g_enableHiColor	include/Gruntz/GruntzMgr.h	4	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
+global:g_enableHqMovie	global	g_enableHqMovie	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) ours; the negation of the registry value "Disable High Quality Movie"
+global:g_enableTriple	global	g_enableTriple	include/Gruntz/GruntzMgr.h	1	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
+global:g_enableTrueColor	global	g_enableTrueColor	include/Gruntz/GruntzMgr.h	2	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
 global:g_explosionz	global	g_explosionz	include/Gruntz/GruntzMgr.h	8	ours				2f16c3ab7bcd	keep	fits every reader and writer
+global:g_gameReg	global	g_gameReg	include/Gruntz/GruntzMgr.h	1699	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) the lane globals renames it to g_pGruntzMgr
+global:g_gameVersion	global	g_gameVersion	include/Gruntz/GruntzMgr.h	2	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_remoteVersion. cross-file (GruntzMgr.cpp defines it): a constant of this program that both sides send and compare; nothing of it is remote
 global:g_gooPuddlez	global	g_gooPuddlez	include/Gruntz/GruntzMgr.h	8	ours				2f16c3ab7bcd	keep	fits every reader and writer
 global:g_gruntCreation	global	g_gruntCreation	include/Gruntz/GruntzMgr.h	8	ours				2f16c3ab7bcd	keep	fits every reader and writer
 global:g_gruntDestruction	global	g_gruntDestruction	include/Gruntz/GruntzMgr.h	8	ours				2f16c3ab7bcd	keep	fits every reader and writer
-global:g_monolithOverlayVisible	global	g_monolithOverlayVisible	include/Gruntz/GruntzMgr.h	8	ours				2f16c3ab7bcd	keep	fits every reader and writer
-global:g_resolutionChanged	global	g_resolutionChanged	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	keep	fits every reader and writer
-global:g_roundStartTimeMs	global	g_roundStartTimeMs	include/Gruntz/GruntzMgr.h	2	ours				2f16c3ab7bcd	keep	fits every reader and writer
-global:g_szMsg	global	g_szMsg	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	keep	inferred: bss order, 0.004% of random names put these five in order: g_szMsg, g_ButeMgr, g_strAreaNames, g_nScreenShakeDelayMin and ...Max (was g_msgScratch); the external of that name in NetMgr.h was ours and is the file static s_szMsg now
-global:g_warpX	global	g_warpX	include/Gruntz/GruntzMgr.h	5	ours				2f16c3ab7bcd	keep	fits every reader and writer
-global:g_warpY	global	g_warpY	include/Gruntz/GruntzMgr.h	5	ours				2f16c3ab7bcd	keep	fits every reader and writer
+global:g_isSecretLevel	global	g_isSecretLevel	include/Gruntz/GruntzMgr.h	5	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_levelBias100. outside the lane. A boolean: 100 (SECRET_LEVEL_OFFSET) is added to the level number while it is set
+global:g_nAttractScreens	global	g_nAttractScreens	include/Gruntz/GruntzMgr.h	11	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_attractStateCount. inferred: .bss order, 2.4% of names fit this window by chance, best reading of those that do (bss-order-names.md); counts the TITLE%d screens; the n of its neighbours g_nG.. and g_nScreenShake..
+global:g_nHazardDeath	global	g_nHazardDeath	include/Gruntz/GruntzMgr.h	8	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_areaHazardDeath)
+global:g_rezSync	global	g_rezSync	include/Gruntz/GruntzMgr.h	4	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_localVersion. cross-file (GruntzMgr.cpp defines and reads it): the attribute General/RezSync is read into it; nothing of it is local
+global:g_sDebug1	global	g_sDebug1	include/Gruntz/GruntzMgr.h	7	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine1)
+global:g_sDebug2	global	g_sDebug2	include/Gruntz/GruntzMgr.h	4	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine2)
+global:g_sDebug3	global	g_sDebug3	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine3)
+global:g_sDebug4	global	g_sDebug4	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine4)
+global:g_sDebug5	global	g_sDebug5	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine5)
+global:g_sDebug6	global	g_sDebug6	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine6)
+global:g_sDebug7	global	g_sDebug7	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine7)
+global:g_sDebug8	global	g_sDebug8	include/Gruntz/GruntzMgr.h	3	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine8)
+global:g_strAreaNames	global	g_strAreaNames	include/Gruntz/GruntzMgr.h	1	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, 0.004% of random names put these five in order: g_szMsg, g_ButeMgr, g_strAreaNames, g_nScreenShakeDelayMin and ...Max (was g_areaNames)
+global:g_traitorMode	global	g_traitorMode	include/Gruntz/GruntzMgr.h	12	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) the cheat toggle shows "Traitor Mode" for it (GruntzMgrCmd.cpp)
+global:theApp	global	theApp	include/Gruntz/GruntzMgr.h	1	ours				2f16c3ab7bcd	pending	reopened (was proven; changed: owner) bss order: the name AppWizard writes, window of 3.7% (was g_gruntzWinApp)
 method:CGruntzMgr::AddChatStateText	method	CGruntzMgr::AddChatStateText	include/Gruntz/GruntzMgr.h	9	ours			fits	ea12605d6fc3	keep	inferred: jump table, 0.07% of names fit this slot by chance: prints '%s is ON' to the chat (was CGruntzMgr::ShowToggleMessage)
 method:CGruntzMgr::AddChatText	method	CGruntzMgr::AddChatText	include/Gruntz/GruntzMgr.h	75	ours			fits	ea12605d6fc3	keep	inferred: fits its narrow slot in the jump table (0.10%); it hands its text to CChatMgr::AddString, which fits beside it (was AppendChatMessage)
 method:CGruntzMgr::AddPrevState	method	CGruntzMgr::AddPrevState	include/Gruntz/GruntzMgr.h	1	ours			fits	ea12605d6fc3	proven	jump table: with `RemovePrevState` and `GetPrevState` (was PushState)
@@ -5900,7 +5906,6 @@ function:FillSessionList	function	FillSessionList	include/Gruntz/Multi.h	1	ours	
 function:Multi_JoinDlg	function	Multi_JoinDlg	include/Gruntz/Multi.h	1	ours			fits	e57b8fcb9ef2	proven	jump table: named after the dialog resource, 12 of 12 (was MultiJoinDlgProc)
 function:Multi_ServiceDlg	function	Multi_ServiceDlg	include/Gruntz/Multi.h	2	ours			fits	e57b8fcb9ef2	proven	jump table: named after the dialog resource, 12 of 12 (was NetSetupDlgProc)
 function:Multi_UpdateSelection	function	Multi_UpdateSelection	include/Gruntz/Multi.h	1	ours			fits	e57b8fcb9ef2	keep	inferred: jump table: the prefix of its neighbours (was RefreshSessionSelection)
-global:g_battlezTurnPlayerIndex	global	g_battlezTurnPlayerIndex	include/Gruntz/Multi.h	5	ours				f791362420d2	keep	ours; fits its users; the .bss order does not contradict it
 global:g_dropPlayerId	global	g_dropPlayerId	include/Gruntz/Multi.h	7	ours				f791362420d2	keep	ours; the player DoDropPlayer found dead, for the drop dialog
 global:g_dropPlayerName	global	g_dropPlayerName	include/Gruntz/Multi.h	3	ours				f791362420d2	keep	renamed from g_sessionName. done; holds the name of the player to drop, never a session; fits
 global:g_gruntzLogFile	global	g_gruntzLogFile	include/Gruntz/Multi.h	4	ours				f791362420d2	keep	the CFile on c:\gruntz.log
@@ -5908,6 +5913,7 @@ global:g_hostServicesMode	global	g_hostServicesMode	include/Gruntz/Multi.h	5	our
 global:g_netMessageEditHwnd	global	g_netMessageEditHwnd	include/Gruntz/Multi.h	16	ours				f791362420d2	keep	ours; fits its users; the .bss order does not contradict it
 global:g_playerRosterChanged	global	g_playerRosterChanged	include/Gruntz/Multi.h	9	ours				f791362420d2	keep	ours; set by every change of the players, cleared by the start dialog that redraws them
 global:g_playersInOptionsCount	global	g_playersInOptionsCount	include/Gruntz/Multi.h	5	ours				f791362420d2	keep	ours; raised by NETMSG_OPTIONS_OPENED and lowered by _CLOSED; the options dialog waits for zero
+global:g_roundStartTimeMs	global	g_roundStartTimeMs	include/Gruntz/Multi.h	2	ours				f791362420d2	pending	reopened (was keep; changed: owner) fits every reader and writer
 method:CMulti::AppendEditLine	method	CMulti::AppendEditLine	include/Gruntz/Multi.h	3	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
 method:CMulti::ApplyGameSettings	method	CMulti::ApplyGameSettings	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	renamed from CMulti::ApplyGameConfig. done; ours; the same words
 method:CMulti::ApplyPlayerTable	method	CMulti::ApplyPlayerTable	include/Gruntz/Multi.h	1	ours			out	58c2787434ec	keep	ours, not the original: it is out of its slot and no name tried fits; it says what the function does
@@ -6601,17 +6607,9 @@ field:CPlay::m_viewportResizeMode	field	CPlay::m_viewportResizeMode	include/Grun
 field:CPlay::m_waitingForStart	field	CPlay::m_waitingForStart	include/Gruntz/Play.h	18	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_warpStonePositions	field	CPlay::m_warpStonePositions	include/Gruntz/Play.h	9	ours				a3de2154bde8	keep	renamed from CPlay::m_anchors. outside the lane (GruntMgr.cpp, InGameIcon.cpp). The tiles of the four warp stone pieces
 function:ActiveWait	function	ActiveWait	include/Gruntz/Play.h	10	ours			not judged: library object	3372ce713b09	keep	describes the function; our name; retail's table does not say otherwise
-function:FindAvailablePlayerColor	function	FindAvailablePlayerColor	include/Gruntz/Play.h	4	ours			out	3372ce713b09	keep	describes the function; our name; retail's table does not say otherwise
-function:GetColorName	function	GetColorName	include/Gruntz/Play.h	1	ours			out	3372ce713b09	keep	describes the function; our name; retail's table does not say otherwise
-function:GetDifficultyName	function	GetDifficultyName	include/Gruntz/Play.h	1	ours			out	3372ce713b09	keep	describes the function; our name; retail's table does not say otherwise
-function:IsPlayerColorAvailable	function	IsPlayerColorAvailable	include/Gruntz/Play.h	3	ours			out	3372ce713b09	keep	describes the function; our name; retail's table does not say otherwise
 function:LayerBlitFrame	function	LayerBlitFrame	include/Gruntz/Play.h	6	ours			out	3372ce713b09	keep	describes the function; our name; retail's table does not say otherwise
-function:SetPlayerColorAvailable	function	SetPlayerColorAvailable	include/Gruntz/Play.h	13	ours			out	3372ce713b09	keep	describes the function; our name; retail's table does not say otherwise
-global:g_areaPitDeath	global	g_areaPitDeath	include/Gruntz/Play.h	10	ours				325e02760f98	keep	fits every reader and writer
-global:g_isSecretLevel	global	g_isSecretLevel	include/Gruntz/Play.h	5	ours				325e02760f98	keep	renamed from g_levelBias100. outside the lane. A boolean: 100 (SECRET_LEVEL_OFFSET) is added to the level number while it is set
-global:g_nHazardDeath	global	g_nHazardDeath	include/Gruntz/Play.h	8	ours				325e02760f98	keep	inferred: bss order, likely (was g_areaHazardDeath)
-global:g_playerColorAvailable	global	g_playerColorAvailable	include/Gruntz/Play.h	4	ours				325e02760f98	keep	fits every reader and writer
-global:g_skipNextRestoreMessage	global	g_skipNextRestoreMessage	include/Gruntz/Play.h	4	ours				325e02760f98	keep	fits every reader and writer
+global:g_warpX	global	g_warpX	include/Gruntz/Play.h	5	ours				325e02760f98	pending	reopened (was keep; changed: owner) fits every reader and writer
+global:g_warpY	global	g_warpY	include/Gruntz/Play.h	5	ours				325e02760f98	pending	reopened (was keep; changed: owner) fits every reader and writer
 method:CPlay::AddEnemyGruntz	method	CPlay::AddEnemyGruntz	include/Gruntz/Play.h	1	ours			fits	10251683e091	keep	renamed from CPlay::AddLevelGruntz. done; inferred: fits retail's jump table (0.35%), it places the computer players' gruntz
 method:CPlay::AddGruntz	method	CPlay::AddGruntz	include/Gruntz/Play.h	1	ours			fits	10251683e091	proven	jump table: with `CGruntMgr::AddGrunt` (was PlaceStartGruntz)
 method:CPlay::AddObjects	method	CPlay::AddObjects	include/Gruntz/Play.h	1	ours			fits	10251683e091	keep	renamed from CPlay::ValidateLevelTiles. done; inferred: fits retail's jump table, beside AddGruntz; it makes the level's objects and triggers
@@ -6864,8 +6862,11 @@ field:CPlayerSlot::m_ready	field	CPlayerSlot::m_ready	include/Gruntz/PlayerSlot.
 field:CPlayerSlot::m_warlordObjectId	field	CPlayerSlot::m_warlordObjectId	include/Gruntz/PlayerSlot.h	8	ours				affbd301d2b4	keep	says what the member holds
 field:PlayerLatency::m_averageRoundTripMs	field	PlayerLatency::m_averageRoundTripMs	include/Gruntz/PlayerSlot.h	6	ours				affbd301d2b4	keep	ours: the average round trip and its samples; the destructor refutes the name as the original
 field:PlayerLatency::m_sampleCount	field	PlayerLatency::m_sampleCount	include/Gruntz/PlayerSlot.h	5	ours				affbd301d2b4	keep	ours: the average round trip and its samples; the destructor refutes the name as the original
-global:g_colorNames	global	g_colorNames	include/Gruntz/PlayerSlot.h	1	ours				780392f2e2b3	keep	fits every reader and writer
-global:g_difficultyNames	global	g_difficultyNames	include/Gruntz/PlayerSlot.h	1	ours				780392f2e2b3	keep	fits every reader and writer
+function:FindAvailablePlayerColor	function	FindAvailablePlayerColor	include/Gruntz/PlayerSlot.h	4	ours			out	b50f461fd185	pending	reopened (was keep; changed: owner) describes the function; our name; retail's table does not say otherwise
+function:GetColorName	function	GetColorName	include/Gruntz/PlayerSlot.h	1	ours			out	b50f461fd185	pending	reopened (was keep; changed: owner) describes the function; our name; retail's table does not say otherwise
+function:GetDifficultyName	function	GetDifficultyName	include/Gruntz/PlayerSlot.h	1	ours			out	b50f461fd185	pending	reopened (was keep; changed: owner) describes the function; our name; retail's table does not say otherwise
+function:IsPlayerColorAvailable	function	IsPlayerColorAvailable	include/Gruntz/PlayerSlot.h	3	ours			out	b50f461fd185	pending	reopened (was keep; changed: owner) describes the function; our name; retail's table does not say otherwise
+function:SetPlayerColorAvailable	function	SetPlayerColorAvailable	include/Gruntz/PlayerSlot.h	13	ours			out	b50f461fd185	pending	reopened (was keep; changed: owner) describes the function; our name; retail's table does not say otherwise
 method:CPlayerSlot::ActivatePlayer	method	CPlayerSlot::ActivatePlayer	include/Gruntz/PlayerSlot.h	0	ours			fits	af2e2b5a9915	keep	inferred: jump table, 0.10% of names fit this slot by chance: protected; gives the slot its start values (was CPlayerSlot::ClearRoundState)
 method:CPlayerSlot::Archive	method	CPlayerSlot::Archive	include/Gruntz/PlayerSlot.h	1	ours			fits	af2e2b5a9915	proven	jump table: the family Archive, fits its slot (was Serialize)
 method:CPlayerSlot::ChangeColor	method	CPlayerSlot::ChangeColor	include/Gruntz/PlayerSlot.h	1	ours			fits	af2e2b5a9915	keep	inferred: jump table: likely (was TrySetColor)
@@ -7100,24 +7101,6 @@ enumerator:ResourceSlotRow::RESOURCE_ROW_LOWER_MIDDLE	enumerator	ResourceSlotRow
 enumerator:ResourceSlotRow::RESOURCE_ROW_NONE	enumerator	ResourceSlotRow::RESOURCE_ROW_NONE	include/Gruntz/ResourceSlotRow.h	5	ours				eacc42bc68bb	keep	fits every use
 enumerator:ResourceSlotRow::RESOURCE_ROW_TOP	enumerator	ResourceSlotRow::RESOURCE_ROW_TOP	include/Gruntz/ResourceSlotRow.h	6	ours				eacc42bc68bb	keep	fits every use
 enumerator:ResourceSlotRow::RESOURCE_ROW_UPPER_MIDDLE	enumerator	ResourceSlotRow::RESOURCE_ROW_UPPER_MIDDLE	include/Gruntz/ResourceSlotRow.h	6	ours				eacc42bc68bb	keep	fits every use
-file:RezSync.h	file	RezSync.h	include/Gruntz/RezSync.h	11	ours				e3baf1551ffa	pending	
-function:DisplayMessage	function	DisplayMessage	include/Gruntz/RezSync.h	1	lineage	bute-parser-source-identities		fits	443e9b324a53	keep	inferred: fits its narrow slot in the jump table (0.07%); it only calls the proven CGruntzMgr::DisplayMessage (was ButeParseErrorSink)
-global:g_cfgWord	global	g_cfgWord	include/Gruntz/RezSync.h	1	ours				2d7e256ea30e	todo	defined zero, sent and never read: nothing says what it was; of 44 names g_dwBuild fits the .bss order, about what chance gives
-global:g_disableAudio	global	g_disableAudio	include/Gruntz/RezSync.h	11	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_disableDirectVideo	global	g_disableDirectVideo	include/Gruntz/RezSync.h	2	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_disableJoystick	global	g_disableJoystick	include/Gruntz/RezSync.h	2	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_disableMusic	global	g_disableMusic	include/Gruntz/RezSync.h	5	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_disableSound	global	g_disableSound	include/Gruntz/RezSync.h	6	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_disableSoundFonts	global	g_disableSoundFonts	include/Gruntz/RezSync.h	2	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_dplayAppGuid	global	g_dplayAppGuid	include/Gruntz/RezSync.h	2	ours				2d7e256ea30e	keep	ours; the application GUID that both Init overloads of CNetMgr take
-global:g_enableEmulation	global	g_enableEmulation	include/Gruntz/RezSync.h	3	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_enableHiColor	global	g_enableHiColor	include/Gruntz/RezSync.h	4	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_enableHqMovie	global	g_enableHqMovie	include/Gruntz/RezSync.h	3	ours				2d7e256ea30e	keep	ours; the negation of the registry value "Disable High Quality Movie"
-global:g_enableTriple	global	g_enableTriple	include/Gruntz/RezSync.h	1	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_enableTrueColor	global	g_enableTrueColor	include/Gruntz/RezSync.h	2	ours				2d7e256ea30e	proven	the registry value it is read from and written to: "Disable Audio", "Disable Sound", "Disable Music", "Disable Joystick", "Disable SoundFonts", "Disable Direct Video Access", "Enable Triple", "Enable HiColor", "Enable TrueColor", "Enable Emulation"
-global:g_gameVersion	global	g_gameVersion	include/Gruntz/RezSync.h	2	ours				2d7e256ea30e	keep	renamed from g_remoteVersion. cross-file (GruntzMgr.cpp defines it): a constant of this program that both sides send and compare; nothing of it is remote
-global:g_nAttractScreens	global	g_nAttractScreens	include/Gruntz/RezSync.h	11	ours				2d7e256ea30e	keep	renamed from g_attractStateCount. inferred: .bss order, 2.4% of names fit this window by chance, best reading of those that do (bss-order-names.md); counts the TITLE%d screens; the n of its neighbours g_nG.. and g_nScreenShake..
-global:g_rezSync	global	g_rezSync	include/Gruntz/RezSync.h	4	ours				2d7e256ea30e	keep	renamed from g_localVersion. cross-file (GruntzMgr.cpp defines and reads it): the attribute General/RezSync is read into it; nothing of it is local
 file:RockNeighborMask.h	file	RockNeighborMask.h	include/Gruntz/RockNeighborMask.h	1	ours				485db4cb0491	keep	named for what it declares
 enumerator:ROCKADJ_ABOVE	enumerator	ROCKADJ_ABOVE	include/Gruntz/RockNeighborMask.h	6	ours				8970b6874035	keep	names its value at every use in the lane's files
 enumerator:ROCKADJ_BELOW	enumerator	ROCKADJ_BELOW	include/Gruntz/RockNeighborMask.h	6	ours				8970b6874035	keep	names its value at every use in the lane's files
@@ -7751,6 +7734,7 @@ field:CState::m_statusBarDragOffsetX	field	CState::m_statusBarDragOffsetX	includ
 field:CState::m_statusBarDragOffsetY	field	CState::m_statusBarDragOffsetY	include/Gruntz/State.h	6	ours				af2086da2056	keep	says what the member holds
 field:CState::m_versionString	field	CState::m_versionString	include/Gruntz/State.h	6	ours				af2086da2056	keep	says what the member holds
 field:CState::m_world	field	CState::m_world	include/Gruntz/State.h	517	ours				af2086da2056	keep	says what the member holds
+global:g_skipNextRestoreMessage	global	g_skipNextRestoreMessage	include/Gruntz/State.h	4	ours				e20d490e58fc	pending	reopened (was keep; changed: owner) fits every reader and writer
 method:CState::Archive	method	CState::Archive	include/Gruntz/State.h	1	ours			fits	7062cb6e687d	keep	renamed from CPlay::SerializeHeader. done: proven, the function every class has, int Archive(CArchiver*, int, unsigned int, long); fits its slot, stands in the object of State.cpp, and is exact with these types (99.52 before)
 method:CState::CircleFadeIn	method	CState::CircleFadeIn	include/Gruntz/State.h	0	ours			fits	7062cb6e687d	keep	inferred: jump table: the pair, in and out, with one signature (was FadeLightToBackBuffer)
 method:CState::CircleFadeOut	method	CState::CircleFadeOut	include/Gruntz/State.h	0	ours			fits	7062cb6e687d	keep	inferred: jump table: the pair, in and out, with one signature (was FadeLightToBlack)
@@ -8418,8 +8402,6 @@ method:CToyPeek::BuildStateMap	method	CToyPeek::BuildStateMap	include/Gruntz/Toy
 method:CToyPeek::GetUserClassType	method	CToyPeek::GetUserClassType	include/Gruntz/ToyPeek.h	0	ours			fits	90d7992a156c	proven	jump table: 70 of 70 (was GetTypeTag)
 method:CToyPeek::Idle	method	CToyPeek::Idle	include/Gruntz/ToyPeek.h	1	ours			fits	90d7992a156c	proven	jump table: state "A", as the third list says (was Update)
 method:CToyPeek::ProcessState	method	CToyPeek::ProcessState	include/Gruntz/ToyPeek.h	0	ours			fits	90d7992a156c	proven	jump table: 52 of 52 logics (was FireActivation)
-file:TraitorMode.h	file	TraitorMode.h	include/Gruntz/TraitorMode.h	24	ours				b092b45ea2ed	keep	declares g_traitorMode
-global:g_traitorMode	global	g_traitorMode	include/Gruntz/TraitorMode.h	12	ours				75965b96beab	proven	the cheat toggle shows "Traitor Mode" for it (GruntzMgrCmd.cpp)
 file:TriggerGridDimensions.h	file	TriggerGridDimensions.h	include/Gruntz/TriggerGridDimensions.h	107	ours				1bd73bd91522	pending	
 enumerator:TM_UNITS_PER_PLAYER	enumerator	TM_UNITS_PER_PLAYER	include/Gruntz/TriggerGridDimensions.h	77	ours				ddb609283211	pending	
 file:TriggerMgr.h	file	TriggerMgr.h	include/Gruntz/TriggerMgr.h	12	ours				c7ca242e56c3	keep	inferred: named after its class, which the jump table names (was TileTriggerContainer.h)
@@ -8551,6 +8533,7 @@ typedef:CUserLogic::ActCallback	typedef	CUserLogic::ActCallback	include/Gruntz/U
 file:Utils.h	file	Utils.h	include/Gruntz/Utils.h	9	ours				aa61755c7eea	pending	
 function:CheckHeap	function	CheckHeap	include/Gruntz/Utils.h	0	lineage	avp2-memoryutils-checkheap		fits	3fa981dd725b	auto:lineage	
 function:ClearTopmostStyle	function	ClearTopmostStyle	include/Gruntz/Utils.h	0	ours			out	b038a17c856b	keep	ours; out of the jump table: the lane of the function names has it
+function:DisplayMessage	function	DisplayMessage	include/Gruntz/Utils.h	1	lineage	bute-parser-source-identities		fits	3fa981dd725b	auto:lineage	reopened (was keep; changed: owner) inferred: fits its narrow slot in the jump table (0.07%); it only calls the proven CGruntzMgr::DisplayMessage (was ButeParseErrorSink)
 function:DissectTime	function	DissectTime	include/Gruntz/Utils.h	1	lineage	shogoserv-utils-dissecttime		fits	3fa981dd725b	auto:lineage	
 function:ExistFile	function	ExistFile	include/Gruntz/Utils.h	15	ours			fits	b038a17c856b	proven	jump table, narrow slot 0.15%: beside `ExistProcess`; found again in `SF_ExistFile` (was FileExists)
 function:ExistProcess	function	ExistProcess	include/Gruntz/Utils.h	2	lineage	autorun-utils-existprocess		fits	3fa981dd725b	auto:lineage	
@@ -9225,7 +9208,7 @@ function:FillPolygon	function	FillPolygon	include/Image/RasterVtx.h	1	ours			not
 function:RotateRasterize	function	RotateRasterize	include/Image/RasterVtx.h	2	ours			not judged: library object	b7184d8200f0	pending	
 struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no destructor or default constructor has a jump	3b16a4205eb7	pending	
 file:Ints.h	file	Ints.h	include/Ints.h	257	ours				147c9098506d	pending	
-typedef:b32	typedef	b32	include/Ints.h	3745	ours				384d2ce2574b	pending	
+typedef:b32	typedef	b32	include/Ints.h	3741	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
 typedef:i32	typedef	i32	include/Ints.h	10040	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
@@ -10468,7 +10451,6 @@ enumerator:ENGSTR_SHADOW_OFFSET_X_PX	enumerator	ENGSTR_SHADOW_OFFSET_X_PX	includ
 enumerator:ENGSTR_SHADOW_OFFSET_Y_PX	enumerator	ENGSTR_SHADOW_OFFSET_Y_PX	include/Wap32/EngStr.h	1	ours				5a94aaa7acc3	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 function:DrawTextToFrontSurface	function	DrawTextToFrontSurface	include/Wap32/EngStr.h	10	ours			out	90ab27c57921	keep	our name; no native witness, fits its uses
 function:EngStr_RenderText	function	EngStr_RenderText	include/Wap32/EngStr.h	3	ours			out	90ab27c57921	todo	declared here, defined outside the lane; underscore prefix is an old file-derived name
-global:g_textRenderer	global	g_textRenderer	include/Wap32/EngStr.h	8	ours				6eb2d682d974	keep	our name; no native witness, fits its uses
 file:GameApp.h	file	GameApp.h	include/Wap32/GameApp.h	133	ours				30439f156219	keep	header named for the one enum, class or helper group it declares; our name, no quoted original
 enumerator:GAMEAPP_FPS_SAMPLE_INTERVAL_MS	enumerator	GAMEAPP_FPS_SAMPLE_INTERVAL_MS	include/Wap32/GameApp.h	1	ours				e631bba220c3	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
 enumerator:GAMEAPP_FPS_SAMPLE_SECONDS	enumerator	GAMEAPP_FPS_SAMPLE_SECONDS	include/Wap32/GameApp.h	2	ours				e631bba220c3	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
@@ -11733,6 +11715,7 @@ function:BeginLog@GruntzMgr.cpp	function	BeginLog	src/Gruntz/GruntzMgr.cpp	0	our
 function:EndLog@GruntzMgr.cpp	function	EndLog	src/Gruntz/GruntzMgr.cpp	0	ours			fits	2350ac5310cd	proven	jump table, with BeginLog
 global:g_graphicsRestoreEnabled@GruntzMgr.cpp	global	g_graphicsRestoreEnabled	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	keep	guards RestoreGameGraphics against itself
 global:g_logFile@GruntzMgr.cpp	global	g_logFile	src/Gruntz/GruntzMgr.cpp	4	ours				c00dfe90b312	keep	what BeginLog opens; g_fp fits the .bss window (800 in 787..840), lead
+global:g_monolithOverlayVisible@GruntzMgr.cpp	global	g_monolithOverlayVisible	src/Gruntz/GruntzMgr.cpp	8	ours				c00dfe90b312	pending	renamed from global:g_monolithOverlayVisible. reopened (was keep; changed: owner) fits every reader and writer
 global:g_nDvdMovieNumbers@GruntzMgr.cpp	global	g_nDvdMovieNumbers	src/Gruntz/GruntzMgr.cpp	0	ours				c00dfe90b312	keep	renamed from g_unreferencedGruntzMgrValues. done: the values are 1 to 10 at MovieId + 1 and -1 where no movie is
 global:g_nGAIType@GruntzMgr.cpp	global	g_nGAIType	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntAiType)
 global:g_nGCol@GruntzMgr.cpp	global	g_nGCol	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntColumn)
@@ -11743,6 +11726,8 @@ global:g_nGRow@GruntzMgr.cpp	global	g_nGRow	src/Gruntz/GruntzMgr.cpp	3	ours				c
 global:g_nGTool@GruntzMgr.cpp	global	g_nGTool	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntTool)
 global:g_nGToy@GruntzMgr.cpp	global	g_nGToy	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	proven	bss order: the eight labels of the dialog DEBUG_GRUNTTYPE behind g_nG, all in order (was g_debugGruntToy)
 global:g_rcGMove@GruntzMgr.cpp	global	g_rcGMove	src/Gruntz/GruntzMgr.cpp	12	ours				c00dfe90b312	keep	inferred: bss order, 2.0% of names fit by chance: the dialog's group is Move Rect, and the storage is aligned to 8 as one RECT is (was four g_debugGruntMove...)
+global:g_resolutionChanged@GruntzMgr.cpp	global	g_resolutionChanged	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_resolutionChanged. reopened (was keep; changed: owner) fits every reader and writer
+global:g_szMsg@GruntzMgr.cpp	global	g_szMsg	src/Gruntz/GruntzMgr.cpp	3	ours				c00dfe90b312	pending	renamed from global:g_szMsg. reopened (was keep; changed: owner) inferred: bss order, 0.004% of random names put these five in order: g_szMsg, g_ButeMgr, g_strAreaNames, g_nScreenShakeDelayMin and ...Max (was g_msgScratch); the external of that name in NetMgr.h was ours and is the file static s_szMsg now
 file:GruntzStatusBar.cpp	file	GruntzStatusBar.cpp	src/Gruntz/GruntzStatusBar.cpp	1	ours				5769dd99f367	keep	inferred: named after its class, which the jump table names (was StatusBarMgr.cpp)
 file:GruntzWnd.cpp	file	GruntzWnd.cpp	src/Gruntz/GruntzWnd.cpp	1	ours				166c596111c0	keep	the class it defines
 file:HazardLogic.cpp	file	HazardLogic.cpp	src/Gruntz/HazardLogic.cpp	1	ours				8406bbee2e4a	keep	the unit of the six level hazards of one retail object; its original file name is not in the executable
@@ -11854,6 +11839,9 @@ file:PlayAssetLoad.cpp	file	PlayAssetLoad.cpp	src/Gruntz/PlayAssetLoad.cpp	1	our
 file:PlayerSlot.cpp	file	PlayerSlot.cpp	src/Gruntz/PlayerSlot.cpp	1	ours				a0c5234959a6	keep	renamed from GruntzPlayer.cpp. done: PlayerSlot.cpp, after CPlayerSlot; between Play.cpp and PlayAssetLoad.cpp in the link order
 function:FillColorCombo@PlayerSlot.cpp	function	FillColorCombo	src/Gruntz/PlayerSlot.cpp	0	ours			out	5a7c60737fcc	keep	renamed from function:FillColorCombo@GruntzPlayer.cpp. ours: dead code; no pair of names from 30,000 fits both
 function:FillDifficultyCombo@PlayerSlot.cpp	function	FillDifficultyCombo	src/Gruntz/PlayerSlot.cpp	0	ours			out	5a7c60737fcc	keep	renamed from function:FillDifficultyCombo@GruntzPlayer.cpp. ours: dead code; no pair of names from 30,000 fits both
+global:g_colorNames@PlayerSlot.cpp	global	g_colorNames	src/Gruntz/PlayerSlot.cpp	1	ours				dfe2bdb30612	pending	renamed from global:g_colorNames. reopened (was keep; changed: owner) fits every reader and writer
+global:g_difficultyNames@PlayerSlot.cpp	global	g_difficultyNames	src/Gruntz/PlayerSlot.cpp	1	ours				dfe2bdb30612	pending	renamed from global:g_difficultyNames. reopened (was keep; changed: owner) fits every reader and writer
+global:g_playerColorAvailable@PlayerSlot.cpp	global	g_playerColorAvailable	src/Gruntz/PlayerSlot.cpp	4	ours				dfe2bdb30612	pending	renamed from global:g_playerColorAvailable. reopened (was keep; changed: owner) fits every reader and writer
 global:s_defaultMaxGruntz@PlayerSlot.cpp	global	s_defaultMaxGruntz	src/Gruntz/PlayerSlot.cpp	3	ours				dfe2bdb30612	keep	ours; the named number of its three sites
 global:s_noNetworkPlayer@PlayerSlot.cpp	global	s_noNetworkPlayer	src/Gruntz/PlayerSlot.cpp	3	ours				dfe2bdb30612	keep	ours; the named number of its three sites
 file:PreviewState.cpp	file	PreviewState.cpp	src/Gruntz/PreviewState.cpp	1	ours				04fc0fb9dd1f	keep	renamed from LevelPreview.cpp. done: PreviewState.cpp, after the class; in front of Projectile.cpp in the link order
@@ -11955,6 +11943,12 @@ file:ToobSpikez.cpp	file	ToobSpikez.cpp	src/Gruntz/ToobSpikez.cpp	1	ours				77cf
 file:Tools.cpp	file	Tools.cpp	src/Gruntz/Tools.cpp	1	ours				383131e23ccd	keep	inferred from the alphabetical slot between ToobSpikez and TriggerMgr
 function:DrawCenteredPageText@Tools.cpp	function	DrawCenteredPageText	src/Gruntz/Tools.cpp	0	ours			out	c479615810ad	keep	ours; out of the jump table: the lane of the function names has it
 function:DrawGlyphString@Tools.cpp	function	DrawGlyphString	src/Gruntz/Tools.cpp	0	ours			out	c479615810ad	keep	ours; out of the jump table: the lane of the function names has it
+global:g_fontsInitialized@Tools.cpp	global	g_fontsInitialized	src/Gruntz/Tools.cpp	2	ours				1e0f8b50cbfe	pending	renamed from global:g_fontsInitialized. reopened (was keep; changed: owner) ours; set by Tools_Init, which runs once
+global:g_largeFont@Tools.cpp	global	g_largeFont	src/Gruntz/Tools.cpp	3	ours				1e0f8b50cbfe	pending	renamed from global:g_largeFont. reopened (was keep; changed: owner) Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+global:g_mediumFont@Tools.cpp	global	g_mediumFont	src/Gruntz/Tools.cpp	3	ours				1e0f8b50cbfe	pending	renamed from global:g_mediumFont. reopened (was keep; changed: owner) Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+global:g_smallFont@Tools.cpp	global	g_smallFont	src/Gruntz/Tools.cpp	3	ours				1e0f8b50cbfe	pending	renamed from global:g_smallFont. reopened (was keep; changed: owner) Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
+global:g_textRenderer@Tools.cpp	global	g_textRenderer	src/Gruntz/Tools.cpp	8	ours				1e0f8b50cbfe	pending	renamed from global:g_textRenderer. reopened (was keep; changed: owner) our name; no native witness, fits its uses
+global:g_tinyFont@Tools.cpp	global	g_tinyFont	src/Gruntz/Tools.cpp	3	ours				1e0f8b50cbfe	pending	renamed from global:g_tinyFont. reopened (was keep; changed: owner) Tools.cpp loads large.fnt, medium.fnt, small.fnt and tiny.fnt into them; the .bss order refutes all four spellings and 40,000 others
 file:TriggerMgr.cpp	file	TriggerMgr.cpp	src/Gruntz/TriggerMgr.cpp	1	ours				3a2f02e6f095	keep	inferred: named after its class, which the jump table names (was TileTriggerContainer.cpp)
 macro:DESERIALIZE_TRIGGER_LOGIC@TriggerMgr.cpp	macro	DESERIALIZE_TRIGGER_LOGIC	src/Gruntz/TriggerMgr.cpp	13	ours				7989ca7f0143	keep	ours; says what it expands to; sites sampled, not every one read
 file:Utils.cpp	file	Utils.cpp	src/Gruntz/Utils.cpp	1	ours				852bda77ddb2	pending	
