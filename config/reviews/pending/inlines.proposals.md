@@ -100,7 +100,7 @@ Offsets of the first function that retail wants behind a body of the prelude, an
 | `play` | `SetViewCenter` | 327,785 | 309,299 | 351,521 |
 | `battlezdlg` | `DoDataExchange` | 138,982 | 102,313 | 145,671 |
 
-- **42.5 to 43.4 KB more stand in front**, where at least 30.3 to 36.7 were missing. Most were ours already, in headers that these units did not read.
+- **42.2 to 43.4 KB more stand in front**, where at least 30.3 to 36.7 were missing. Most were ours already, in headers that these units did not read.
 - **Two units say when it is too much**: `gruntbehavior` allows 11.8 KB more (`CAni::RecordAt` behind its last function), `grunt` 26.8.
   So no further body is wanted by a row of these headers.
 - **Still missing**: 34 KB in front of `CGruntMgr::GetClosestEnemyGrunt` (`CPlane::SetValue`), more than `gruntbehavior` allows in the shared headers, so
