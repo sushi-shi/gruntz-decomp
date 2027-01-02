@@ -658,20 +658,16 @@ i32 CDirectDrawSurface::BltFast(u32 x, u32 y, CDirectDrawSurface* src, RECT* src
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013f020, 0x43f)
 b32 CDirectDrawSurface::ShadeBlt(RECT* dstRect, CDirectDrawSurface* src, RECT* srcRect, i32 shade) {
-    RECT dr, sr;
+    CRect dr, sr;
     CopyRect(&dr, dstRect);
     CopyRect(&sr, srcRect);
     if (m_bytesPerPixel != PIXEL16_BYTES_PER_PIXEL) {
         return false;
     }
-    i32 srcW = sr.right - sr.left;
-    i32 dstW = dr.right - dr.left;
-    if (dstW != srcW) {
+    if (dr.Width() != sr.Width()) {
         return false;
     }
-    i32 srcH = sr.bottom - sr.top;
-    i32 dstH = dr.bottom - dr.top;
-    if (dstH != srcH) {
+    if (dr.Height() != sr.Height()) {
         return false;
     }
     if (dr.left < 0 || dr.top < 0 || dr.right > GetWidth() || dr.bottom > GetHeight()) {
@@ -679,7 +675,7 @@ b32 CDirectDrawSurface::ShadeBlt(RECT* dstRect, CDirectDrawSurface* src, RECT* s
     }
     // Retail bug: the source rectangle is held against its own size and not the source surface's,
     // so every one that does not begin at 0 is refused.
-    if (sr.left < 0 || sr.top < 0 || sr.right > srcW || sr.bottom > srcH) {
+    if (sr.left < 0 || sr.top < 0 || sr.right > sr.Width() || sr.bottom > sr.Height()) {
         return false;
     }
 
@@ -689,8 +685,8 @@ b32 CDirectDrawSurface::ShadeBlt(RECT* dstRect, CDirectDrawSurface* src, RECT* s
     srcPix += sr.top * (src->m_ddsd.lPitch / 2) + sr.left;
     i32 dstStep = m_ddsd.lPitch / 2 - (dr.right - dr.left);
     i32 srcStep = src->m_ddsd.lPitch / 2 - (sr.right - sr.left);
-    i32 height = dr.bottom - dr.top;
-    i32 width = dr.right - dr.left;
+    i32 height = dr.Height();
+    i32 width = dr.Width();
     u16 red, green, blue;
     u16* scratch = new u16[width * 2];
     i32 level = static_cast<u8>(shade) / (256 / BLEND_LEVEL_COUNT);
