@@ -436,10 +436,9 @@ b32 CBoomerang::Init(
     double angularRate = 3.1415927 / ((timePerTile / TILE_SIZE_PX) * m_flightDist);
     m_launchX = m_object->m_screenX;
     m_launchY = m_object->m_screenY;
-    m_orbitCenter.Init(
-        (static_cast<double>(m_targetPxX) + m_object->m_screenX) / 2,
-        (static_cast<double>(m_targetPxY) + m_object->m_screenY) / 2
-    );
+    double y = (static_cast<double>(m_targetPxY) + m_object->m_screenY) / 2;
+    m_orbitCenter.m_x = (static_cast<double>(m_targetPxX) + m_object->m_screenX) / 2;
+    m_orbitCenter.m_y = y;
     m_orbitRadius.Init(m_orbitCenter.m_x - m_launchX, m_orbitCenter.m_y - m_launchY);
     m_orbitAngle = 0.0;
     m_speed = angularRate;
