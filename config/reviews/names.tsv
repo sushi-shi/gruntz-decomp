@@ -8273,7 +8273,7 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
 typedef:b32	typedef	b32	include/Ints.h	4056	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	9836	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	9834	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u16	typedef	u16	include/Ints.h	559	ours				384d2ce2574b	keep	ours: integer type of a stated width
@@ -9289,7 +9289,6 @@ field:CDDrawShadeBlit::m_colorKey	field	CDDrawShadeBlit::m_colorKey	include/Shad
 field:CDDrawShadeBlit::m_doubleScanlines	field	CDDrawShadeBlit::m_doubleScanlines	include/ShadeBlit/DDrawShadeBlit.h	11	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_dstBpp	field	CDDrawShadeBlit::m_dstBpp	include/ShadeBlit/DDrawShadeBlit.h	32	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_greenTable	field	CDDrawShadeBlit::m_greenTable	include/ShadeBlit/DDrawShadeBlit.h	13	ours				4f87633cd5c3	keep	one blend level of g_BlendGreen
-field:CDDrawShadeBlit::m_height	field	CDDrawShadeBlit::m_height	include/ShadeBlit/DDrawShadeBlit.h	11	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_isRgb555	field	CDDrawShadeBlit::m_isRgb555	include/ShadeBlit/DDrawShadeBlit.h	8	ours				4f87633cd5c3	keep	the destination is 5-5-5 and not 5-6-5
 field:CDDrawShadeBlit::m_light	field	CDDrawShadeBlit::m_light	include/ShadeBlit/DDrawShadeBlit.h	16	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_palette	field	CDDrawShadeBlit::m_palette	include/ShadeBlit/DDrawShadeBlit.h	25	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
@@ -9298,8 +9297,8 @@ field:CDDrawShadeBlit::m_rleData	field	CDDrawShadeBlit::m_rleData	include/ShadeB
 field:CDDrawShadeBlit::m_rleLen	field	CDDrawShadeBlit::m_rleLen	include/ShadeBlit/DDrawShadeBlit.h	28	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_shadeMode	field	CDDrawShadeBlit::m_shadeMode	include/ShadeBlit/DDrawShadeBlit.h	15	ours				4f87633cd5c3	keep	renamed from CDDrawShadeBlit::m_drawType. proposal: its type is ShadeMode; same outside users as m_palDescr
 field:CDDrawShadeBlit::m_shadeTable	field	CDDrawShadeBlit::m_shadeTable	include/ShadeBlit/DDrawShadeBlit.h	29	ours				4f87633cd5c3	keep	renamed from CDDrawShadeBlit::m_palDescr. proposal: it is a CShadeTable, and SBI_WellGoo.cpp, SBI_WarlordHead.cpp, WwdGameObject.cpp and GruntzMgr.cpp use it
+field:CDDrawShadeBlit::m_size	field	CDDrawShadeBlit::m_size	include/ShadeBlit/DDrawShadeBlit.h	53	ours				4f87633cd5c3	keep	renamed from CDDrawShadeBlit::m_width. read with every reader and writer in the lane; the name fits
 field:CDDrawShadeBlit::m_srcBpp	field	CDDrawShadeBlit::m_srcBpp	include/ShadeBlit/DDrawShadeBlit.h	50	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
-field:CDDrawShadeBlit::m_width	field	CDDrawShadeBlit::m_width	include/ShadeBlit/DDrawShadeBlit.h	45	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:PidWriteHeader::m_flags	field	PidWriteHeader::m_flags	include/ShadeBlit/DDrawShadeBlit.h	5	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:PidWriteHeader::m_height	field	PidWriteHeader::m_height	include/ShadeBlit/DDrawShadeBlit.h	1	ours				4f87633cd5c3	keep	read with every reader and writer in the lane; the name fits
 field:PidWriteHeader::m_id	field	PidWriteHeader::m_id	include/ShadeBlit/DDrawShadeBlit.h	1	ours				4f87633cd5c3	keep	renamed from PidWriteHeader::m_formatTag. done: CDib::InitPid of the surviving dibmgr reads the words as id, flags, width, height, x, y, user1, user2

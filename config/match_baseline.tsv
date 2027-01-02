@@ -86,7 +86,7 @@ ddrawoverlaysurface	2	2
 ddrawpaletteregistry	12	12
 ddrawpaletteresource	6	6
 ddrawprimarysurface	3	3
-ddrawshadeblit	22	19
+ddrawshadeblit	22	20
 ddrawzbuffersurface	2	2
 debugtiming	2	2
 deferr	1	1
@@ -988,7 +988,7 @@ cimage	?BlitShade@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	100.000
 cimage	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	100.0000	12	n1:abc2e9ec6781	0x154750	100.0000	
 cimage	?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	100.0000	12	n1:fe64fb7bd86e	0x1544d0	100.0000	
 cimage	?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z	100.0000	100.0000	12	n1:e813038e166e	0x154270	100.0000	
-cimage	?BuildShadeBlitter@CImage@@QAEHPAUPidHeader@@I@Z	100.0000	100.0000	11	n1:b225f91a2107	0x153180	100.0000	
+cimage	?BuildShadeBlitter@CImage@@QAEHPAUPidHeader@@I@Z	100.0000	100.0000	12	n1:1fba57f50307	0x153180	100.0000	
 cimage	?CopyFrom@CImage@@QAEHPAV1@@Z	100.0000	100.0000	3	n1:edc5f6365f47	0x1532b0	100.0000	
 cimage	?Create@CImage@@UAEHPADH@Z	100.0000	100.0000	10	n1:9eb065267a21	0x152e90	100.0000	
 cimage	?CreateBlankSurface@CImage@@UAEHHHH@Z	100.0000	100.0000	11	n1:c86489e13172	0x1530e0	100.0000	
@@ -1285,23 +1285,23 @@ ddrawprimarysurface	?CreatePrimary@CDDrawPrimarySurface@@UAEHPAVCDirectDrawMgr@@
 ddrawprimarysurface	?Init@CDDrawPrimarySurface@@UAEHPAVCDirectDrawMgr@@PBU_DDSURFACEDESC@@@Z	100.0000	100.0000	5	n1:7417639e81c3	0x148b50	100.0000	
 ddrawprimarysurface	?InstallColorFormat@CDDrawPrimarySurface@@UAEHXZ	100.0000	100.0000	4	n1:8ab71fec6848	0x148b80	100.0000	
 ddrawshadeblit	??0CDDrawShadeBlit@@QAE@XZ	100.0000	100.0000	3	n1:6c37d175aa21	0x148ce0	100.0000	
-ddrawshadeblit	?Blit@CDDrawShadeBlit@@QAEHPAUtagRECT@@PAVCDirectDrawSurface@@0HH@Z	100.0000	100.0000	9	n1:bc20d109b792	0x1497f0	100.0000	
-ddrawshadeblit	?BlitAt@CDDrawShadeBlit@@QAEHPAVCDirectDrawSurface@@HHHH@Z	100.0000	100.0000	3	n1:c762e02a6995	0x149780	100.0000	
-ddrawshadeblit	?BlitCopyForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	100.0000	100.0000	10	n1:6a7678bc2394	0x149950	100.0000	
-ddrawshadeblit	?BlitCopyMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	100.0000	100.0000	10	n1:763d00adc869	0x149d00	100.0000	
-ddrawshadeblit	?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	98.0765	98.0765	13	n1:9199bd30e729	0x14a200	98.0765	
-ddrawshadeblit	?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	97.6336	97.6336	16	n1:d190addf9bcd	0x14b770	97.6336	
-ddrawshadeblit	?Build@CDDrawShadeBlit@@QAEHPAUPidHeader@@HE@Z	100.0000	100.0000	6	n1:0a86c6e18b6c	0x1490d0	100.0000	
+ddrawshadeblit	?Blit@CDDrawShadeBlit@@QAEHPAUtagRECT@@PAVCDirectDrawSurface@@0HH@Z	100.0000	100.0000	10	n1:7a8a946e8376	0x1497f0	100.0000	
+ddrawshadeblit	?BlitAt@CDDrawShadeBlit@@QAEHPAVCDirectDrawSurface@@HHHH@Z	100.0000	100.0000	4	n1:2fdf289a461c	0x149780	100.0000	
+ddrawshadeblit	?BlitCopyForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	100.0000	100.0000	11	n1:c4cedb3dc5ee	0x149950	100.0000	
+ddrawshadeblit	?BlitCopyMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	100.0000	100.0000	11	n1:3a7b1f58f185	0x149d00	100.0000	
+ddrawshadeblit	?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	98.0765	98.0765	14	n1:0c75903befef	0x14a200	98.0765	
+ddrawshadeblit	?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	95.1650	95.1650	17	n1:edfc1be18f26	0x14b770	97.6336	
+ddrawshadeblit	?Build@CDDrawShadeBlit@@QAEHPAUPidHeader@@HE@Z	100.0000	100.0000	7	n1:5267dd94894e	0x1490d0	100.0000	
 ddrawshadeblit	?BuildFromSurface@CDDrawShadeBlit@@QAEHPAVCDirectDrawSurface@@HPAUtagPALETTEENTRY@@@Z	100.0000	100.0000	10	n1:9a8f1c96f714	0x148f50	100.0000	
-ddrawshadeblit	?BuildRle@CDDrawShadeBlit@@QAEHPAEHHHHPAUtagPALETTEENTRY@@@Z	98.5786	98.5786	10	n1:a5fd79d3946f	0x148d40	98.5786	
+ddrawshadeblit	?BuildRle@CDDrawShadeBlit@@QAEHPAEHHHHPAUtagPALETTEENTRY@@@Z	100.0000	100.0000	11	n1:3a3791cc3de7	0x148d40	100.0000	
 ddrawshadeblit	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z	100.0000	100.0000	10	n1:06d229b3c318	0x14c9f0	100.0000	
 ddrawshadeblit	?ConvertRowDoubleForward@CDDrawShadeBlit@@QAEXPAE0HH@Z	100.0000	100.0000	11	n1:a1175778b0a9	0x14d5e0	100.0000	
 ddrawshadeblit	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z	100.0000	100.0000	9	n1:b1c8cc7236ab	0x14d950	100.0000	
 ddrawshadeblit	?ConvertRowMirrored@CDDrawShadeBlit@@QAEXPAE0H@Z	100.0000	100.0000	13	n1:f1c7ecfecb6d	0x14cfc0	100.0000	
-ddrawshadeblit	?Decompress@CDDrawShadeBlit@@QAEHPAE@Z	100.0000	100.0000	6	n1:62e5416cfd15	0x1494b0	100.0000	
-ddrawshadeblit	?EncodeRle16@CDDrawShadeBlit@@QAEPAEPBE@Z	100.0000	100.0000	8	n1:e53e566183ba	0x1495d0	100.0000	
+ddrawshadeblit	?Decompress@CDDrawShadeBlit@@QAEHPAE@Z	100.0000	100.0000	7	n1:0144375c8f7c	0x1494b0	100.0000	
+ddrawshadeblit	?EncodeRle16@CDDrawShadeBlit@@QAEPAEPBE@Z	100.0000	100.0000	9	n1:ead0e1f32d51	0x1495d0	100.0000	
 ddrawshadeblit	?LoadFromFile@CDDrawShadeBlit@@QAEHVCString@@W4ColorDepth@@@Z	100.0000	100.0000	5	n1:b05d2eddb19e	0x148fc0	100.0000	
-ddrawshadeblit	?SavePid@CDDrawShadeBlit@@QAEHVCString@@HH@Z	100.0000	100.0000	7	n1:dc784ea180b6	0x1493b0	100.0000	
+ddrawshadeblit	?SavePid@CDDrawShadeBlit@@QAEHVCString@@HH@Z	100.0000	100.0000	8	n1:2fd357272b5d	0x1493b0	100.0000	
 ddrawshadeblit	?Select@CDDrawShadeBlit@@QAEXW4ShadeMode@@PAUCShadeTable@@@Z	100.0000	100.0000	2	n1:afb9a6f12ad9	0x14dd90	100.0000	
 ddrawshadeblit	?SetDefaultShadeTable@CDDrawShadeBlit@@SAXPAUCShadeTable@@W4ShadeMode@@@Z	100.0000	100.0000	3	n1:d0ae56a40b11	0x14dcf0	100.0000	
 ddrawshadeblit	?Teardown@CDDrawShadeBlit@@QAEXXZ	100.0000	100.0000	3	n1:39d20da41885	0x148d10	100.0000	
@@ -1813,7 +1813,7 @@ faderflat	?FinishFrame@CFaderFlat@@QAEXXZ	100.0000	100.0000	1	n1:7bb9cf808c1c	0x
 faderflat	?GetFrameCount@CFaderFlat@@UAEIXZ	100.0000	100.0000	5	n1:1be8d2937603	0x17f950	100.0000	
 faderflat	?Init@CFaderFlat@@QAEHPAVCFaderInit@@@Z	100.0000	100.0000	8	n1:fdc093703a59	0x17f5e0	100.0000	
 faderflat	?PrepareFrame@CFaderFlat@@QAEXXZ	100.0000	100.0000	1	n1:7bb9cf808c1c	0x17f980	100.0000	
-faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	99.2727	97.6145	12	n1:f01efcc7b73d	0x17f660	99.2727	
+faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	97.6145	97.6145	13	n1:428cdce4c5fa	0x17f660	99.2727	
 faderlight	??0CFaderLight@@QAE@XZ	100.0000	100.0000	2	n1:6bbc1419de3e	0x180410	100.0000	
 faderlight	??1CFaderLight@@UAE@XZ	100.0000	100.0000	3	n1:8fca28aa5be4	0x180450	100.0000	
 faderlight	??_GCFaderLight@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:d8e4d711240c	0x180430	100.0000	
