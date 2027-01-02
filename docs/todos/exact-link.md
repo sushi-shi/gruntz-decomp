@@ -77,8 +77,11 @@ exact link's `mention` rows hold what is left, all 456 with them:
 - `worldmgr` asks for the three tile image sets in the order of their class
   records.
 - Spellings the arrival order does not decide, because either gives retail's
-  order: `_getcwd` in `customworlddialog`, `_chdir` and `_getcwd` in
-  `fecmgr`, and each `stricmp` call.
+  order: `_chdir` and `_getcwd` in `fecmgr`, and each `stricmp` call.
+  `customworlddialog` asks for `getcwd` by its old name, as it does for
+  `chdir`: the alias object of `oldnames.lib` leaves no byte, and the count of
+  objects in the `Rich` block needs one such object since `CControlMgr` is one
+  file (inferred: the count fits, the place is the likeliest of three).
 
 ## Source: preludes and precompiled headers
 
