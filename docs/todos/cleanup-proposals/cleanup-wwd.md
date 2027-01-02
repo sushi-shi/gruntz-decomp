@@ -95,7 +95,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
     `IsKindUnique`, `LoadObjects`, `SerializeObjects`, `DeserializeObjects`,
     `DispatchSerializationToObjects`, `WriteObjectSnapshots`; parameters
     `InsertSorted(addToMaps)` and `UpdateObjects(advanceClock)`.
-  - `include/Gruntz/WwdGrid.h`, `WwdGridIter.h`: results of `Setup` and
+  - `include/Wap/WwdGrid.h`, `WwdGridIter.h`: results of `Setup` and
     `Add`; parameters `Query(doRemove)`, `CWwdGridIter::Start`/`Init(remove)`.
   - `include/Gruntz/AniAdvanceCursor.h`: results of `Serialize`,
     `Deserialize`, `Archive`; parameter

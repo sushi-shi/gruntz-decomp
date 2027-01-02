@@ -3,8 +3,8 @@
 
 #include <rva.h>
 
-#include <Gruntz/WwdGrid.h>
 #include <Ints.h>
+#include <Wap/WwdGrid.h>
 
 struct WwdRegion;
 

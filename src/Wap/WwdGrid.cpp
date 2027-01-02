@@ -2,7 +2,8 @@
 
 #include <rva.h>
 
-#include <Gruntz/WwdGrid.h>
+#include <Wap/WwdGrid.h>
+
 #include <Gruntz/WwdGridIter.h>
 #include <Wwd/ObjectActivationGrid.h>
 

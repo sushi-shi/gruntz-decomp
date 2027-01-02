@@ -3,8 +3,8 @@
 
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
-#include <Gruntz/WwdGrid.h>
 #include <Wap/CallbackObject.h>
+#include <Wap/WwdGrid.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WwdSpatialMgr.h>
 
