@@ -221,7 +221,7 @@ b32 CImage::CopyFrom(CImage* other) {
     b32 copied = m_surface->Blt(other->m_surface);
     // Retail bug: Blt answers with an HRESULT, so this is true when the copy has failed and false
     // when it was made.
-    return copied != 0;
+    return copied != false;
 }
 
 // @dead-code

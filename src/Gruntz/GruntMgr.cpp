@@ -1533,7 +1533,7 @@ b32 CGruntMgr::Update(unsigned long deltaMs) {
         CPlay* obj = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
         if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
             i32 idx = obj->CheckAllWarpStones();
-            if (idx != -1) {
+            if (idx != IDX(PLAYER_SLOT_NONE)) {
                 // Retail bug: this is the fourth player, where the loop above ended, and not the
                 // winner. The winner's warlord and gruntz celebrate only if the fourth player is
                 // still in the game, and then it is the fourth player's warlord that does.

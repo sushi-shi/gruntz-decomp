@@ -6025,7 +6025,7 @@ b32 CPlay::DoRandomColors(b32 active) {
     } else {
         m_randomColorsCurseActive = false;
         StopCurseMidi();
-        g_pGruntzMgr->GetGruntMgr()->DoRandomColors(-1, false);
+        g_pGruntzMgr->GetGruntMgr()->DoRandomColors(IDX(PLAYER_SLOT_NONE), false);
     }
     m_randomColorsCurseTimer.Start(CURSE_DURATION_MS);
     return true;
@@ -6546,7 +6546,7 @@ i32 CPlay::CheckAllWarpStones() {
                         g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(cell->x, cell->y, 0);
                         m_placedObjectCells[group].RemoveAt(i);
                         g_coordPool.Push(cell);
-                        return -1;
+                        return IDX(PLAYER_SLOT_NONE);
                     }
                     if (occupant->GetSmarts() != IDX(PICKUP_WARPSTONE)) {
                         done = true;
@@ -6563,7 +6563,7 @@ i32 CPlay::CheckAllWarpStones() {
             }
         }
     }
-    return -1;
+    return IDX(PLAYER_SLOT_NONE);
 }
 
 RVA(0x000da200, 0x9b)

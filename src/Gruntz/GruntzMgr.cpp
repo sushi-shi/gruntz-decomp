@@ -1230,7 +1230,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             if (!FindPlayState()) {
                 return false;
             }
-            m_gruntMgr->DoRandomColors(-1, true);
+            m_gruntMgr->DoRandomColors(IDX(PLAYER_SLOT_NONE), true);
             World()->GetSoundMgr()->PlaySound("GAME_MAJORCHEAT");
             AddChatText("How about a little color in your Gruntz?");
             return true;

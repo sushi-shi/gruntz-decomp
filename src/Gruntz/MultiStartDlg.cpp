@@ -1071,7 +1071,7 @@ RVA(0x000c4b30, 0x1f)
 i32 CMultiStartDlg::GetLocalSlot() {
     CPlayerSlot* player = m_gameManager->FindPlayerByNetworkId(g_multi->GetLocalPlayerId());
     if (player == NULL) {
-        return -1;
+        return IDX(PLAYER_SLOT_NONE);
     }
     return player->GetPlayerIndex();
 }
