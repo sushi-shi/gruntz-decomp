@@ -479,7 +479,6 @@ b32 CCompConAI::Update() {
     return true;
 }
 
-// @early-stop
 RVA(0x00026470, 0x29d)
 b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
     i32 occupied = 0;
@@ -517,7 +516,7 @@ b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
     return true;
 
 candidateFound:
-    POINT screen =
+    CPoint screen =
         m_game->World()->GetLevel()->Align(cand->x << TILE_SHIFT_PX, cand->y << TILE_SHIFT_PX);
     i32 cell;
     if (allowReserved != false) {
