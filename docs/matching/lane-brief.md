@@ -140,6 +140,12 @@ workers own other units and may be editing them right now.
   that place is an accepted reading: apply it, say in one line of comment that
   its condition and words are ours, and give the row for
   `docs/todos/rule-exceptions.tsv`. Find the sign first; do not try places.
+- **Between two members is a member.** A function that stands between two
+  methods of one class in retail's order was most likely written as that
+  class's member, also when it never uses `this`. A caller that loads `ecx`
+  in front of the call, a `ret N` without being a callback, or the member form
+  of the name fitting its jump-table slot shows it; a one-use private helper is
+  the exception.
 - **Exception tables are not scored.** A function at 100 can still have wrong
   ones (`gruntz walls eh`). They number the objects, temporaries and `new`s in
   the order of the source, so a state too few names a missing object below 100
@@ -198,7 +204,11 @@ workers own other units and may be editing them right now.
   If none changes it, the line *pairs of operands that only a hash orders* says
   whether temporaries are left that can stand the wrong way round. Each told
   number is a forced decision: look for the source reason first
-  ([names in front](../tooling/names-in-front.md)).
+  ([names in front](../tooling/names-in-front.md)). Write a row only for a
+  function of your own unit (`--write UNIT`); never run `--refresh`: one
+  dedicated lane refreshes the whole table on main after landings. A function
+  you edited that lost its row goes into your state-drops file with the cause
+  "the count: for the refresh lane".
 - `gruntz sema xref`, `gruntz sema disasm`, `gruntz sema class`: the retail
   image, assembly only.
 

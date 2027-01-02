@@ -200,3 +200,12 @@ Keep scratch files under your own worktree's ignored
 `build/scratch/`, never in a directory shared with other workers (they
 overwrite each other's scripts there); keep them small and delete them when
 done.
+
+## The told counts
+
+A header edit moves the count of names in front of the units that read it, so
+functions that are exact by a row of `config/exact/names-in-front.tsv` can
+dip. Do not run `gruntz names-in-front --refresh`: one dedicated lane does that
+on main after landings. An unedited function that dips with its best held needs
+nothing; one you edited goes into your state-drops file with the cause "the
+count: for the refresh lane".
