@@ -43,7 +43,7 @@ aniadvancecursor	14	14
 aniframerecord	4	4
 animatedmenuitem	8	8
 animgr	14	14
-archive	246	246
+archive	246	245
 attract	10	10
 basehash	13	13
 baselist	5	5
@@ -137,7 +137,7 @@ gamedevice	2	2
 gameinfo	9	9
 gamemgr	10	10
 gamewnd	17	17
-grunt	63	60
+grunt	63	61
 gruntbehavior	51	51
 gruntbombzstep	1	1
 gruntbrickzstep	1	0
@@ -621,7 +621,7 @@ archive	?Archive@CWayPoint@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	6	n1:bca34
 archive	?Archive_Assert@@YAHPAVCArchiver@@HPBDH@Z	100.0000	100.0000	6	n1:e44ff3046bda	0x13610	100.0000	
 archive	?Archive_Load@@YAHPAVCGruntzMgr@@PBD@Z	100.0000	100.0000	10	n1:847599c84945	0xd210	100.0000	
 archive	?Archive_Save@@YAHPAVCGruntzMgr@@PBD@Z	100.0000	100.0000	13	n1:5611580e9e7d	0xd170	100.0000	
-archive	?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z	100.0000	100.0000	11	n1:23596412c15f	0xd2a0	100.0000	
+archive	?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z	100.0000	99.9944	11	n1:23596412c15f	0xd2a0	100.0000	
 archive	?GetUserClassType@CAniCycle@@UAEKXZ	100.0000	100.0000	2	n1:dd31f72ca38f	0xf450	100.0000	
 archive	?GetUserClassType@CBehindCandy@@UAEKXZ	100.0000	100.0000	2	n1:dd31f72ca38f	0xfb70	100.0000	
 archive	?GetUserClassType@CBehindCandyAni@@UAEKXZ	100.0000	100.0000	2	n1:dd31f72ca38f	0x10030	100.0000	
@@ -1078,7 +1078,7 @@ compconai	?QueueForTool@CCompConAI@@QAEHPAVCGrunt@@W4PickupType@@@Z	100.0000	100
 compconai	?RepathAroundBlockedTiles@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	40	n1:abb397ecf9f2	0x2a570	100.0000	
 compconai	?RerouteIdleUnit@CCompConAI@@QAEXPAVCGrunt@@HHHHH@Z	100.0000	100.0000	7	n1:ddf333867f1b	0x29af0	100.0000	
 compconai	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	67	n1:1374d94dd5a4	0x2c690	100.0000	
-compconai	?ResolveTileClaim@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@H@Z	100.0000	100.0000	28	n1:b0e0087d3856	0x2dfa0	100.0000	
+compconai	?ResolveTileClaim@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@H@Z	100.0000	100.0000	29	n1:68c4c51172bd	0x2dfa0	100.0000	
 compconai	?ResurrectGrunt@CCompConAI@@QAEHHH@Z	100.0000	100.0000	29	n1:40270b7301c4	0x30990	100.0000	
 compconai	?RouteToLinkedSwitch@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@@Z	100.0000	100.0000	36	n1:8fc9dd499c5c	0x30b20	100.0000	
 compconai	?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	99.9685	99.9685	50	n1:41399ef37a15	0x2e3a0	99.9685	
@@ -2079,7 +2079,7 @@ grunt	?FindAltPath@CGrunt@@QAEHXZ	100.0000	100.0000	34	n1:28d0a06b0cce	0x57db0	1
 grunt	?GetDirectionTo@CGrunt@@QAEPAVCDirection@@PAV1@_N@Z	100.0000	100.0000	7	n1:a4b509c597a7	0x4a780	100.0000	
 grunt	?GetNextTile@CGrunt@@QAE?AUtagPOINT@@XZ	100.0000	100.0000	6	n1:3021a4fff9c5	0x56f80	100.0000	
 grunt	?GiveItem@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	61	n1:e39d71eb3b9d	0x4dd50	100.0000	
-grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	99.7193	42	n1:3da639f917b9	0x4d800	100.0000	
+grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	100.0000	42	n1:3da639f917b9	0x4d800	100.0000	
 grunt	?Init@CMotionMgr@@QAEHNNNNNNNNNNN@Z	100.0000	100.0000	5	n1:1613a817044b	0x58bc0	100.0000	
 grunt	?IntersectsTileObjectAxes@CGrunt@@QAEHXZ	100.0000	100.0000	6	n1:23fa6d5779f8	0x4a9f0	100.0000	
 grunt	?IsPtInToolAA@CGrunt@@QAEHHH@Z	100.0000	100.0000	7	n1:1b67cf6ee8ca	0x51850	100.0000	
