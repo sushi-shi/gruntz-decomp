@@ -318,9 +318,9 @@ b32 CPlayerSlot::ChangeColor(i32 color) {
     if (m_color == color) {
         return true;
     }
-    if (IsColorAvail(static_cast<ColorTint>(color))) {
-        SetColorAvail(m_color, true);
-        SetColorAvail(static_cast<ColorTint>(color), false);
+    if (IsColorAvail(color)) {
+        SetColorAvail(IDX(m_color), true);
+        SetColorAvail(color, false);
         m_color = static_cast<ColorTint>(color);
         return true;
     }
@@ -328,23 +328,23 @@ b32 CPlayerSlot::ChangeColor(i32 color) {
 }
 
 RVA(0x000db280, 0x1b)
-GZ_ENUM_RETURN(ColorTint, i32) CPlayerSlot::FindFreeColor() {
+i32 CPlayerSlot::FindFreeColor() {
     for (i32 i = 0; i < TINT_COUNT; i++) {
         if (g_playerColorAvailable[i]) {
-            return static_cast<ColorTint>(i);
+            return i;
         }
     }
-    return TINT_ORANGE;
+    return IDX(TINT_ORANGE);
 }
 
 RVA(0x000db2b0, 0x10)
-void CPlayerSlot::SetColorAvail(GZ_ENUM_PARAM(ColorTint, i32) color, b32 available) {
-    g_playerColorAvailable[IDX(color)] = available;
+void CPlayerSlot::SetColorAvail(i32 color, b32 available) {
+    g_playerColorAvailable[color] = available;
 }
 
 RVA(0x000db2d0, 0xc)
-b32 CPlayerSlot::IsColorAvail(GZ_ENUM_PARAM(ColorTint, i32) color) {
-    return g_playerColorAvailable[IDX(color)];
+b32 CPlayerSlot::IsColorAvail(i32 color) {
+    return g_playerColorAvailable[color];
 }
 
 // @dead-code

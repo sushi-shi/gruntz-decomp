@@ -536,7 +536,7 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
         if (player->IsHumanControlled() && player->IsActive()) {
             g_multi->DropLobbyPlayer(player->GetPlayerIndex());
         } else if (!player->IsHumanControlled() && player->IsActive()) {
-            CPlayerSlot::SetColorAvail(player->GetColor(), true);
+            CPlayerSlot::SetColorAvail(IDX(player->GetColor()), true);
         }
         player->m_active = false;
         player->m_ready = false;
@@ -547,10 +547,10 @@ void CMultiStartDlg::HandleTypeSelchange(i32 slot) {
             if (player->m_humanControlled && player->m_active) {
                 g_multi->DropLobbyPlayer(player->GetPlayerIndex());
                 player->m_color = static_cast<ColorTint>(CPlayerSlot::FindFreeColor());
-                CPlayerSlot::SetColorAvail(player->GetColor(), false);
+                CPlayerSlot::SetColorAvail(IDX(player->GetColor()), false);
             } else if (!player->m_active) {
                 player->m_color = static_cast<ColorTint>(CPlayerSlot::FindFreeColor());
-                CPlayerSlot::SetColorAvail(player->GetColor(), false);
+                CPlayerSlot::SetColorAvail(IDX(player->GetColor()), false);
             }
             player->m_ready = true;
             player->SetHumanControlled(false);
@@ -1075,12 +1075,12 @@ b32 CMultiStartDlg::ChangeColor(i32 slot, i32 color) {
     CPlayerSlot* player = &m_gameManager->GetPlayer(slot);
     ColorTint tint = static_cast<ColorTint>(color);
     if (g_multi->m_isHost) {
-        if (!CPlayerSlot::IsColorAvail(tint)) {
+        if (!CPlayerSlot::IsColorAvail(IDX(tint))) {
             g_multi->DisplayError("Someone has already selected that color.", 0);
             return false;
         }
-        CPlayerSlot::SetColorAvail(player->GetColor(), true);
-        CPlayerSlot::SetColorAvail(tint, false);
+        CPlayerSlot::SetColorAvail(IDX(player->GetColor()), true);
+        CPlayerSlot::SetColorAvail(IDX(tint), false);
     }
     player->m_color = tint;
     return true;

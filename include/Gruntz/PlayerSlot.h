@@ -67,9 +67,9 @@ public:
     static CString GetColorString(i32 color, b32 upper);
     static CString GetSkillString(i32 difficulty, b32 upper);
     static void ResetColorAvail();
-    static GZ_ENUM_RETURN(ColorTint, i32) FindFreeColor();
-    static void SetColorAvail(GZ_ENUM_PARAM(ColorTint, i32) color, b32 available);
-    static b32 IsColorAvail(GZ_ENUM_PARAM(ColorTint, i32) color);
+    static i32 FindFreeColor();
+    static void SetColorAvail(i32 color, b32 available);
+    static b32 IsColorAvail(i32 color);
 
     b32 IsHumanControlled() const {
         return m_humanControlled;

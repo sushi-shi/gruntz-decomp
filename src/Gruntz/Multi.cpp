@@ -1078,7 +1078,7 @@ b32 CMulti::StartSession() {
                 return false;
             }
             player->m_active = false;
-            CPlayerSlot::SetColorAvail(player->GetColor(), true);
+            CPlayerSlot::SetColorAvail(IDX(player->GetColor()), true);
             SendPlayerTable(NULL);
         }
         if (m_isHost == false && m_removedByHost == false) {
@@ -1560,10 +1560,10 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             }
 
             CNetPlayerRegistrationPacket* registration = wire.m_playerRegistration;
-            if (!CPlayerSlot::IsColorAvail(static_cast<ColorTint>(registration->m_color))) {
-                registration->m_color = CPlayerSlot::FindFreeColor();
+            if (!CPlayerSlot::IsColorAvail(IDX(registration->m_color))) {
+                registration->m_color = static_cast<ColorTint>(CPlayerSlot::FindFreeColor());
             }
-            CPlayerSlot::SetColorAvail(static_cast<ColorTint>(registration->m_color), false);
+            CPlayerSlot::SetColorAvail(IDX(registration->m_color), false);
             RegisterPlayerFromPacket(registration);
             SendPlayerTable(NULL);
             SendGameSettings(senderPlayer);
@@ -1802,7 +1802,7 @@ b32 CMulti::RemovePlayer(unsigned long playerId) {
         g_playersInOptionsCount--;
     }
     slot->m_active = false;
-    CPlayerSlot::SetColorAvail(slot->GetColor(), true);
+    CPlayerSlot::SetColorAvail(IDX(slot->GetColor()), true);
 
     CString line = slot->GetName() + " has left the game.";
     m_mgr->GetChatMgr()->AddString(line, GAME_TEXT_SHADOW, 17);
@@ -1945,7 +1945,7 @@ b32 CMulti::ApplyPlayerTable(CNetPlayerTablePacket* packet) {
             player->m_name = packet->m_rows[i].m_name;
             player->m_networkPlayerId = packet->m_rows[i].m_networkPlayerId;
             if (m_isHost == false && player->IsActive()) {
-                CPlayerSlot::SetColorAvail(player->GetColor(), false);
+                CPlayerSlot::SetColorAvail(IDX(player->GetColor()), false);
             }
         }
     }
@@ -1998,7 +1998,7 @@ b32 CMulti::RegisterPlayer(
         }
     }
 
-    CPlayerSlot::SetColorAvail(color, false);
+    CPlayerSlot::SetColorAvail(IDX(color), false);
 
     slot->m_name = CString(name);
     slot->m_color = color;
@@ -2036,7 +2036,7 @@ b32 CMulti::DeactivatePlayer(i32 slotIndex) {
         return false;
     }
     player->m_active = false;
-    CPlayerSlot::SetColorAvail(player->GetColor(), true);
+    CPlayerSlot::SetColorAvail(IDX(player->GetColor()), true);
     return true;
 }
 

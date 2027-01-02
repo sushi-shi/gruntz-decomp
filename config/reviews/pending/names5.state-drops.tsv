@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x0b5460	multi	?Init@CMulti@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	99.9652	the count: only the name of a call changed, ResetPlayerColorAvailability to CPlayerSlot::ResetColorAvail

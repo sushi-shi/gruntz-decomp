@@ -215,7 +215,7 @@ b32 CGruntCreationPoint::Archive(CArchiver* ar, i32 mode, u32 typeId, long objec
             if (g_pGruntzMgr->GetPlayer(m_object->GetSmarts()).IsActive() != false) {
                 idx = IDX(g_pGruntzMgr->GetPlayer(m_object->GetSmarts()).GetColor());
             } else {
-                idx = IDX(CPlayerSlot::FindFreeColor());
+                idx = CPlayerSlot::FindFreeColor();
             }
         } else {
             idx = m_object->GetSmarts();
