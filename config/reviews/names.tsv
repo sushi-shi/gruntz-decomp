@@ -3509,7 +3509,7 @@ field:CGruntMgr::m_teleportLoop	field	CGruntMgr::m_teleportLoop	include/Gruntz/G
 field:CGruntMgr::m_teleportWanted	field	CGruntMgr::m_teleportWanted	include/Gruntz/GruntMgr.h	6	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_unitCountByPlayer	field	CGruntMgr::m_unitCountByPlayer	include/Gruntz/GruntMgr.h	16	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_unitExited	field	CGruntMgr::m_unitExited	include/Gruntz/GruntMgr.h	10	ours				0becc27e0095	keep	read every reader and writer; the name fits
-field:CGruntMgr::m_units	field	CGruntMgr::m_units	include/Gruntz/GruntMgr.h	11	ours				0becc27e0095	keep	read every reader and writer; the name fits
+field:CGruntMgr::m_units	field	CGruntMgr::m_units	include/Gruntz/GruntMgr.h	10	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_unusedSaved	field	CGruntMgr::m_unusedSaved	include/Gruntz/GruntMgr.h	4	ours				0becc27e0095	keep	renamed from CGruntMgr::m_reserved274. sixteen bytes saved and loaded in one piece, used nowhere
 field:CGruntMgr::m_world	field	CGruntMgr::m_world	include/Gruntz/GruntMgr.h	60	ours				0becc27e0095	keep	read every reader and writer; the name fits
 global:g_curPlayer	global	g_curPlayer	include/Gruntz/GruntMgr.h	138	ours				f3ea7d25ddb6	pending	reopened (was keep; changed: owner) ours; the index of the player at this computer
@@ -3599,7 +3599,7 @@ method:CGruntMgr::StopSelectedGruntz	method	CGruntMgr::StopSelectedGruntz	includ
 method:CGruntMgr::Term	method	CGruntMgr::Term	include/Gruntz/GruntMgr.h	1	ours			fits	869366db64f9	proven	jump table: common to the managers (was Cleanup)
 method:CGruntMgr::ToggleToolTargeting	method	CGruntMgr::ToggleToolTargeting	include/Gruntz/GruntMgr.h	1	ours			out	869366db64f9	keep	read the body and the callers; the name fits
 method:CGruntMgr::ToggleToyTargeting	method	CGruntMgr::ToggleToyTargeting	include/Gruntz/GruntMgr.h	1	ours			out	869366db64f9	keep	read the body and the callers; the name fits
-method:CGruntMgr::UnitAt	method	CGruntMgr::UnitAt	include/Gruntz/GruntMgr.h	110	ours			not judged: no retail address	869366db64f9	keep	read the body and the callers; the name fits
+method:CGruntMgr::UnitAt	method	CGruntMgr::UnitAt	include/Gruntz/GruntMgr.h	111	ours			not judged: no retail address	869366db64f9	keep	read the body and the callers; the name fits
 method:CGruntMgr::UnregisterUnit	method	CGruntMgr::UnregisterUnit	include/Gruntz/GruntMgr.h	14	ours			out	869366db64f9	keep	read the body and the callers; the name fits
 method:CGruntMgr::Update	method	CGruntMgr::Update	include/Gruntz/GruntMgr.h	4	ours			fits	869366db64f9	proven	jump table: found independently in the tile-trigger lane (was UpdateFrame)
 method:CGruntMgr::UpdateCameraTracking	method	CGruntMgr::UpdateCameraTracking	include/Gruntz/GruntMgr.h	2	ours			out	869366db64f9	keep	read the body and the callers; the name fits
@@ -7639,7 +7639,7 @@ function:SaveFrontBufferShotImpl	function	SaveFrontBufferShotImpl	include/Gruntz
 function:SaveOverlayBufferShot	function	SaveOverlayBufferShot	include/Gruntz/Tools.h	1	ours			out	9f87f0336b69	keep	ours; saves the overlay buffer, called by CSaveMgr::Save after CopyFrontToOverlay
 function:SaveScreenshot	function	SaveScreenshot	include/Gruntz/Tools.h	3	ours			out	9f87f0336b69	keep	saves a surface, scaled, as a BMP; counts "Screen Dump Count" up when no name is given
 file:TriggerGridDimensions.h	file	TriggerGridDimensions.h	include/Gruntz/TriggerGridDimensions.h	107	ours				1bd73bd91522	keep	holds the enum of that name
-enumerator:TM_UNITS_PER_PLAYER	enumerator	TM_UNITS_PER_PLAYER	include/Gruntz/TriggerGridDimensions.h	77	ours				ddb609283211	pending	
+enumerator:TM_UNITS_PER_PLAYER	enumerator	TM_UNITS_PER_PLAYER	include/Gruntz/TriggerGridDimensions.h	78	ours				ddb609283211	pending	
 file:TriggerMgr.h	file	TriggerMgr.h	include/Gruntz/TriggerMgr.h	12	ours				c7ca242e56c3	keep	inferred: named after its class, which the jump table names (was TileTriggerContainer.h)
 class:CTriggerMgr	class	CTriggerMgr	include/Gruntz/TriggerMgr.h	46	ours			fits	ea6c830f951d	proven	jump table: destructor, Init, Term, Update, Archive, Save, Load, RemoveAll and 8 members
 field:CTriggerMgr::m_brickStacks	field	CTriggerMgr::m_brickStacks	include/Gruntz/TriggerMgr.h	14	ours				1fae05026289	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
@@ -8191,7 +8191,7 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
 typedef:b32	typedef	b32	include/Ints.h	3757	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	10036	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	10029	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u16	typedef	u16	include/Ints.h	561	ours				384d2ce2574b	keep	ours: integer type of a stated width
