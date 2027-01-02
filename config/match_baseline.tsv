@@ -167,7 +167,7 @@ gruntzstatusbar	125	121
 gruntzwnd	32	32
 hazardlogic	40	38
 helpstate	9	9
-imagepolyclip	8	6
+imagepolyclip	8	8
 imageset	16	16
 imagesetmgr	26	26
 infblock	5	5
@@ -289,7 +289,7 @@ voicemgr	20	20
 wap	84	84
 winapicdrom	5	5
 winmain	1	1
-worldmgr	101	98
+worldmgr	101	99
 worldmgrmove	11	11
 wwdgrid	13	12
 wwdspatialmgr	19	19
@@ -2540,11 +2540,11 @@ helpstate	?OnRestore@CHelpState@@UAEHXZ	100.0000	100.0000	8	n1:a3e05fd24274	0x95
 helpstate	?OnUpdate@CHelpState@@UAEHXZ	100.0000	100.0000	22	n1:c7614a6b00b3	0x951f0	100.0000	
 helpstate	?Term@CHelpState@@UAEXXZ	100.0000	100.0000	1	n1:a201bc19d9f8	0x95120	100.0000	
 imagepolyclip	?ClipPolygonToRect@@YAHPAUClipVtx@@HHHHH@Z	100.0000	100.0000	5	n1:429c4a4d757e	0x1461b0	100.0000	
-imagepolyclip	?DrawTexturedPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@1HH@Z	99.1604	99.1604	18	n1:16bbd923e2a9	0x146a20	99.1604	
-imagepolyclip	?FillPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@F@Z	100.0000	100.0000	13	n1:81716b4f0ba3	0x146fe0	100.0000	
+imagepolyclip	?DrawTexturedPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@1HH@Z	100.0000	100.0000	19	n1:ce1167df85b6	0x146a20	100.0000	
+imagepolyclip	?FillPolygon@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@F@Z	100.0000	100.0000	14	n1:b510c2ca3ed0	0x146fe0	100.0000	
 imagepolyclip	?ImageRotateBlit@@YAXHHPAHPAVCDirectDrawSurface@@1MMHH@Z	100.0000	100.0000	6	n1:21e032b24a1c	0x145f60	100.0000	
 imagepolyclip	?IsPowerOf2@@YAHH@Z	100.0000	100.0000	2	n1:deb482161760	0x145e00	100.0000	
-imagepolyclip	?PolyIsConvexCW@@YAHPAUClipVtx@@H@Z	98.1982	98.1982	7	n1:8e5d93b80e5a	0x145e30	98.1982	
+imagepolyclip	?PolyIsConvexCW@@YAHPAUClipVtx@@H@Z	100.0000	100.0000	8	n1:72253f2adc7b	0x145e30	100.0000	
 imagepolyclip	?ProjectWallQuad@@YAHPAVCDirectDrawSurface@@HHHHHFUtagRECT@@@Z	100.0000	100.0000	11	n1:0f54c82bafdc	0x1471d0	100.0000	
 imagepolyclip	?RotateRasterize@@YAHPAUClipVtx@@HPAVCDirectDrawSurface@@1HHHHHH@Z	100.0000	100.0000	10	n1:e7fe5a1996c7	0x146550	100.0000	
 imageset	?AddFrameAt@CImageSet@@QAEXPAVCObject@@H@Z	100.0000	100.0000	5	n1:2ce3ac03fe58	0x1521c0	100.0000	
@@ -4635,7 +4635,7 @@ worldmgr	?GetTileAtHead@CWorldMgr@@QAE?AW4TileCollisionKind@@PAVCDynamic@@H@Z	10
 worldmgr	?GetTileAttribute@CWorldMgr@@QAE?AW4TileCollisionKind@@HH@Z	100.0000	100.0000	14	n1:497bdb838211	0x161270	100.0000	
 worldmgr	?GetTileSpan@CWorldMgr@@AAEHHHPAH0@Z	100.0000	100.0000	12	n1:814298fff267	0x15ffe0	100.0000	
 worldmgr	?GetType@CWorldMgr@@UAEKXZ	100.0000	100.0000	2	n1:dd31f72ca38f	0x1611b0	100.0000	
-worldmgr	?InflateMainBlock@CWorldMgr@@QAEPAEPAUWwdHeader@@PAEI@Z	93.9000	93.9000	12	n1:f9b3e8a95fc2	0x160790	93.9000	
+worldmgr	?InflateMainBlock@CWorldMgr@@QAEPAEPAUWwdHeader@@PAEI@Z	100.0000	100.0000	13	n1:01a8709226f1	0x160790	100.0000	
 worldmgr	?IsClimbTop@CWorldMgr@@AAEHHH@Z	100.0000	100.0000	2	n1:65673ad4b02d	0x15fc30	100.0000	
 worldmgr	?IsOnFloor@CWorldMgr@@QAEHPAVCDynamic@@H@Z	100.0000	100.0000	3	n1:43fc0cae63e2	0x160210	100.0000	
 worldmgr	?IsOnGround@CWorldMgr@@QAEHPAVCDynamic@@H@Z	100.0000	100.0000	3	n1:c04e96532b50	0x160080	100.0000	
