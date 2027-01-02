@@ -2764,7 +2764,7 @@ index:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@detail	index	index ShowError::de
 operand(<=):c:@F@LoadStringA	operand(<=)	operand(<=) LoadStringA(HINSTANCE, UINT, LPSTR, int)	int	0	2	src/Gruntz/GruntzApp.cpp	1		0	6021c19e0f33	auto:sign-test	
 operand(>):c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@detailVal	operand(>)	operand(>) ShowError::detailVal	i32	0	1	src/Gruntz/GruntzApp.cpp	1		0	421036e8539f	auto:sign-test	
 value:c:GruntzApp.cpp@S@CGruntzApp@F@ShowError#@id	value	value ShowError::id	i32	0	1	src/Gruntz/GruntzApp.cpp	1		1	8b959e9fc032	keep	no error code given
-call:c:@F@GetRandom#I#I#:argument:1	call	call GetRandom(i32, i32):argument:1	i32	0,1,6000,20000	13	src/Gruntz/GruntzMapMgr.cpp	7	GRUNT_IDLE2=1;SPELL_FREEZE=1	2	27c082dc2337	pending	
+call:c:@F@GetRandom#I#I#:argument:1	call	call GetRandom(i32, i32):argument:1	i32	0,1,6000,20000	13	src/Gruntz/GruntzMapMgr.cpp	7	SPELL_FREEZE=1	1	27c082dc2337	pending	
 call:c:@S@CMapMgr@F@CellFlagsAtUnchecked#I#I#:argument:1/via:>>[1]	call	call CMapMgr::CellFlagsAtUnchecked(i32, i32):argument:1 via >>[1]	i32	16	2	src/Gruntz/GruntzMapMgr.cpp	1		0	2682ef727a13	pending	
 call:c:@S@CMapMgr@F@CellFlagsAtUnchecked#I#I#:argument:2/via:>>[1]	call	call CMapMgr::CellFlagsAtUnchecked(i32, i32):argument:2 via >>[1]	i32	16	2	src/Gruntz/GruntzMapMgr.cpp	1		0	a1725ad30172	pending	
 call:c:@S@CPtrArray@F@SetSize#I#I#:argument:2/via:UNARY_OPERATOR	call	call CPtrArray::SetSize(int, int):argument:2 via UNARY_OPERATOR	int	-1	1	src/Gruntz/GruntzMapMgr.cpp	1		0	7ecf7be1c0b4	pending	reopened (was keep; changed: sites) MFC's default nGrowBy; the lane's sites call SetSize(count) now, the other files' sites are untouched

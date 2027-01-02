@@ -138,7 +138,7 @@ gameinfo	9	9
 gamemgr	10	10
 gamewnd	17	17
 grunt	63	59
-gruntbehavior	51	50
+gruntbehavior	51	51
 gruntbombzstep	1	1
 gruntbrickzstep	1	0
 gruntcheapchaserstep	1	1
@@ -2161,7 +2161,7 @@ gruntbehavior	?SetDeath@CGrunt@@QAEHHH@Z	100.0000	100.0000	60	n1:71f3acd9b412	0x
 gruntbehavior	?SetEnter@CGrunt@@QAEHH@Z	100.0000	100.0000	32	n1:ef2c3702dadc	0x67bd0	100.0000	
 gruntbehavior	?SetExit@CGrunt@@QAEHXZ	100.0000	100.0000	36	n1:df8a40026c39	0x641b0	100.0000	
 gruntbehavior	?SetFreeze@CGrunt@@QAEHXZ	100.0000	100.0000	36	n1:7a9834473a0b	0x692f0	100.0000	
-gruntbehavior	?SetIdle@CGrunt@@QAEHHHH@Z	98.9426	98.9426	33	n1:d6fb186d199b	0x62e10	98.9426	
+gruntbehavior	?SetIdle@CGrunt@@QAEHHHH@Z	100.0000	100.0000	34	n1:bf9d0ef006fa	0x62e10	100.0000	
 gruntbehavior	?SetMoving@CGrunt@@QAEHXZ	100.0000	100.0000	29	n1:699e35bd25a1	0x637a0	100.0000	
 gruntbehavior	?SetMovingDeath@CGrunt@@QAEHXZ	100.0000	100.0000	16	n1:853650fef5e3	0x6a060	100.0000	
 gruntbehavior	?SetProjectile@CGrunt@@QAEHXZ	100.0000	100.0000	12	n1:939da8f2a91c	0x61bc0	100.0000	
