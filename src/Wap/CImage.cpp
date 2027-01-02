@@ -5,7 +5,6 @@
 #include <Wap/CImage.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
@@ -15,6 +14,7 @@
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
+#include <ShadeBlit/DDrawShadeBlit.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wwd/PageMgr.h>

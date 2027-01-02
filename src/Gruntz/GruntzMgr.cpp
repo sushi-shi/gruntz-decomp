@@ -10,7 +10,7 @@
 #include <Io/FecMgr.h>
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawShadeBlit.h>
+#include <ShadeBlit/DDrawShadeBlit.h>
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>

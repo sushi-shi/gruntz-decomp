@@ -5,12 +5,12 @@
 #include <Wap/ImageSet.h>
 
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
 #include <Ints.h>
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
+#include <ShadeBlit/DDrawShadeBlit.h>
 #include <Wap/CImage.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>

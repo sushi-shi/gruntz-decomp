@@ -2,8 +2,9 @@
 
 #include <rva.h>
 
+#include <ShadeBlit/DDrawShadeBlit.h>
+
 #include <DDrawMgr/BlendTable.h>
-#include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelFormatMacros.h>

@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_IMAGE_CIMAGESHADE_H
 #define GRUNTZ_IMAGE_CIMAGESHADE_H
 
-#include <DDrawMgr/DDrawShadeBlit.h>
+#include <ShadeBlit/DDrawShadeBlit.h>
 #include <Wap/CImage.h>
 
 #include <stddef.h>
