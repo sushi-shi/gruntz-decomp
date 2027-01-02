@@ -141,7 +141,7 @@ b32 CMenuState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateI
         return false;
     }
 
-    m_menuMusicCue = g_gameReg->World()->GetSoundMgr()->GetSound("MENU_MENU");
+    m_menuMusicCue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound("MENU_MENU");
     return true;
 }
 
@@ -167,7 +167,7 @@ b32 CMenuState::OnEnter(i32 previousState) {
     char titleName[32];
 
     if (previousState != GAMESTATE_ATTRACT) {
-        i32 titleNumber = g_gameReg->m_numRuns % g_nAttractScreens + 1;
+        i32 titleNumber = g_pGruntzMgr->m_numRuns % g_nAttractScreens + 1;
         sprintf(stateName, "STATEZ_ATTRACT");
         sprintf(titleName, "TITLE%d", titleNumber);
 
@@ -205,14 +205,14 @@ void CMenuState::StartLoopingMusic() {
     if (m_menuMusicCue == NULL) {
         return;
     }
-    if (!g_gameReg->IsSoundEnabled()) {
+    if (!g_pGruntzMgr->IsSoundEnabled()) {
         return;
     }
     b32 soundEnabled = g_soundEnabled;
     if (!soundEnabled) {
         g_soundEnabled = true;
     }
-    m_menuMusicCue->Play(g_gameReg->GetSoundVolume(), 0, 0, true);
+    m_menuMusicCue->Play(g_pGruntzMgr->GetSoundVolume(), 0, 0, true);
     if (!soundEnabled) {
         g_soundEnabled = soundEnabled;
     }
@@ -313,7 +313,7 @@ b32 CMenuState::OnRebuild() {
 
     World()->GetPageMgr()->GetBackPage()->GetSurface()->Fill(0);
 
-    i32 titleNumber = g_gameReg->m_numRuns % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->m_numRuns % g_nAttractScreens + 1;
     sprintf(stateName, "STATEZ_ATTRACT");
     sprintf(titleName, "TITLE%d", titleNumber);
 

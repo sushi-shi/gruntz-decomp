@@ -26,7 +26,7 @@
      && (m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1), true))
 
 inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
-    CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, usingToy);
+    CShadeTable* table = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, usingToy);
     CSprite* sprite = grunt->GetSpriteObject();
     ShadeMode mode = sprite->GetShadeMode();
     SET_DRAW_FILL_SPLIT(grunt->GetSpriteObject(), sprite, mode, table);
@@ -48,7 +48,7 @@ inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
 
 #define RESTORE_TOOL_AFTER_TOY_USE(defer)                                                          \
     if (m_activePickupType == PICKUP_SCROLL) {                                                     \
-        g_gameReg->GetVoiceMgr()->StopGruntTalking(m_object->GetObjectId());                       \
+        g_pGruntzMgr->GetVoiceMgr()->StopGruntTalking(m_object->GetObjectId());                    \
     }                                                                                              \
     GiveItem(m_savedToolType, 1, 0, defer);                                                        \
     {                                                                                              \

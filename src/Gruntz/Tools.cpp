@@ -149,8 +149,8 @@ b32 SaveScreenshot(
 
     SET_RECT_COMPONENTS(srcRect, 0, 0, 0, 0);
     SET_RECT_COMPONENTS(dstRect, 0, 0, 0, 0);
-    srcRect.right = g_gameReg->GetModeSize().cx;
-    srcRect.bottom = g_gameReg->GetModeSize().cy;
+    srcRect.right = g_pGruntzMgr->GetModeSize().cx;
+    srcRect.bottom = g_pGruntzMgr->GetModeSize().cy;
     dstRect.right = width;
     dstRect.bottom = height;
     if (image->BltEx(&dstRect, src, &srcRect, DDBLT_WAIT, NULL)) {
@@ -481,7 +481,7 @@ i32 DrawCenteredPageText(
 
     HDC hdc = NULL;
     surface->GetDirectDrawSurface()->GetDC(&hdc);
-    g_gameReg->GetChatMgr()
+    g_pGruntzMgr->GetChatMgr()
         ->DrawCenteredString(text, hdc, bounds, useMessageFont, red, green, blue, 1, 2, 3);
     surface->GetDirectDrawSurface()->ReleaseDC(hdc);
     return 1;

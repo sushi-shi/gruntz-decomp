@@ -829,7 +829,7 @@ void* CTriggerMgr::DeserializeLogic(
             obj->SetOwner(this);
             obj->SetType(id);
 
-            CWorldMgr* level = g_gameReg->World()->GetLevel();
+            CWorldMgr* level = g_pGruntzMgr->World()->GetLevel();
             TileCollisionKind tileKind = level->LookupTile(obj->GetTileX(), obj->GetTileY());
             if (tileKind == TILEKIND_PYRAMID_LATCH_A || tileKind == TILEKIND_PYRAMID_LATCH_B) {
                 this->m_pyramidLatchTrigger = obj;
@@ -856,7 +856,7 @@ i32 CTriggerMgr::Save(CArchiver* archive) {
     if (archive == NULL) {
         return 0;
     }
-    if (g_gameReg->World() == NULL) {
+    if (g_pGruntzMgr->World() == NULL) {
         return 0;
     }
     archive->Write(&m_initialized, sizeof(m_initialized));
@@ -868,7 +868,7 @@ i32 CTriggerMgr::Load(CArchiver* archive) {
     if (archive == NULL) {
         return 0;
     }
-    if (g_gameReg->World() == NULL) {
+    if (g_pGruntzMgr->World() == NULL) {
         return 0;
     }
     archive->Read(&m_initialized, sizeof(m_initialized));

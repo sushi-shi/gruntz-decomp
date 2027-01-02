@@ -143,7 +143,7 @@ void CVoiceTrigger::BuildStateMap() {
 RVA(0x0011a700, 0xae)
 i32 CVoiceTrigger::Idle() {
     i32 playerIndex, unitIndex;
-    CGrunt* hit = g_gameReg->GetGruntMgr()->FindGruntInArea(
+    CGrunt* hit = g_pGruntzMgr->GetGruntMgr()->FindGruntInArea(
         m_object->m_screenX,
         m_object->m_screenY,
         &m_object->m_moveRect,
@@ -155,8 +155,8 @@ i32 CVoiceTrigger::Idle() {
         CDynamic* hs = hit->GetSpriteObject();
         i32 hy = hs->m_screenY;
         i32 hx = hs->m_screenX;
-        if (::PtInRect(g_gameReg->GetViewBounds(), hx, hy)) {
-            if (g_gameReg->GetVoiceMgr()
+        if (::PtInRect(g_pGruntzMgr->GetViewBounds(), hx, hy)) {
+            if (g_pGruntzMgr->GetVoiceMgr()
                     ->PlayVoice(hit, m_object->GetSmarts(), m_object->GetHealth(), 0, -1, -1)) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }

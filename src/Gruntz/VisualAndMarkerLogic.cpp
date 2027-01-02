@@ -163,7 +163,7 @@ RVA(0x000ab310, 0x18d)
 CSingleFrameMessage::CSingleFrameMessage(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     m_object->SetImageFrameByName("GAME_MESSAGEZ", m_wwdObject->m_id);
-    CRect bounds = g_gameReg->GetViewRect();
+    CRect bounds = g_pGruntzMgr->GetViewRect();
     i32 centerY = bounds.top + bounds.Height() / 2;
     GetOwnObject()->SetScreenX(bounds.left + bounds.Width() / 2);
     GetOwnObject()->SetScreenY(centerY);

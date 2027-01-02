@@ -44,7 +44,7 @@ RVA(0x000e35f0, 0x77)
 BOOL CALLBACK SaveMgr_SaveDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
-            g_saveDlgSaveGame = g_gameReg->GetSaveMgr();
+            g_saveDlgSaveGame = g_pGruntzMgr->GetSaveMgr();
             g_focusedSlotCommand = -1;
             Save_InitDialog(hDlg, g_saveDlgSaveGame);
             return true;
@@ -103,10 +103,10 @@ BOOL CALLBACK SaveMgr_InfoDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
                 return true;
             }
             g_pDibMgr = new CDibMgr;
-            if (!g_pDibMgr->Init(g_gameReg->m_owner->m_hInstance, hDlg, 0)) {
+            if (!g_pDibMgr->Init(g_pGruntzMgr->m_owner->m_hInstance, hDlg, 0)) {
                 break;
             }
-            Info_InitDialog(hDlg, g_gameReg->GetSaveMgr(), g_dialogSaveSlot);
+            Info_InitDialog(hDlg, g_pGruntzMgr->GetSaveMgr(), g_dialogSaveSlot);
             return true;
         case WM_COMMAND:
             if (wParam != IDCANCEL && wParam != IDOK) {
@@ -133,7 +133,7 @@ BOOL CALLBACK SaveMgr_DeleteDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
                 EndDialog(hDlg, 0);
                 return true;
             }
-            SetSaveSlotDialogName(hDlg, g_gameReg->GetSaveMgr(), g_dialogSaveSlot);
+            SetSaveSlotDialogName(hDlg, g_pGruntzMgr->GetSaveMgr(), g_dialogSaveSlot);
             return true;
         case WM_COMMAND:
             if (wParam == IDCANCEL) {
@@ -141,8 +141,8 @@ BOOL CALLBACK SaveMgr_DeleteDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
                 return true;
             }
             if (wParam == IDOK) {
-                g_gameReg->GetSaveMgr()->DeleteSlot(g_dialogSaveSlot);
-                g_gameReg->GetSaveMgr()->Save(NULL, IDS_SAVING_GAME);
+                g_pGruntzMgr->GetSaveMgr()->DeleteSlot(g_dialogSaveSlot);
+                g_pGruntzMgr->GetSaveMgr()->Save(NULL, IDS_SAVING_GAME);
                 EndDialog(hDlg, 1);
                 return true;
             }
@@ -159,7 +159,7 @@ BOOL CALLBACK SaveMgr_OverwriteDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lP
                 EndDialog(hDlg, 0);
                 return true;
             }
-            SetSaveSlotDialogName(hDlg, g_gameReg->GetSaveMgr(), g_dialogSaveSlot);
+            SetSaveSlotDialogName(hDlg, g_pGruntzMgr->GetSaveMgr(), g_dialogSaveSlot);
             return true;
         case WM_COMMAND:
             if (wParam == IDCANCEL) {
@@ -387,7 +387,7 @@ b32 Save_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        g_gameReg->DoDialog("GAME_INFO", SaveMgr_InfoDlg, false);
+        g_pGruntzMgr->DoDialog("GAME_INFO", SaveMgr_InfoDlg, false);
         EnableWindow(hDlg, true);
         return false;
     }
@@ -431,7 +431,7 @@ b32 Save_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        b32 deleted = g_gameReg->DoDialog("GAME_DELETE", SaveMgr_DeleteDlg, false);
+        b32 deleted = g_pGruntzMgr->DoDialog("GAME_DELETE", SaveMgr_DeleteDlg, false);
         EnableWindow(hDlg, true);
         if (!deleted) {
             return false;
@@ -497,18 +497,19 @@ b32 Save_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame) {
             g_dialogSaveSlot = saveGame->GetSlot(slot);
             if (g_dialogSaveSlot != NULL) {
                 EnableWindow(hDlg, false);
-                b32 overwrite = g_gameReg->DoDialog("GAME_OVERWRITE", SaveMgr_OverwriteDlg, false);
+                b32 overwrite =
+                    g_pGruntzMgr->DoDialog("GAME_OVERWRITE", SaveMgr_OverwriteDlg, false);
                 EnableWindow(hDlg, true);
                 if (!overwrite) {
                     return true;
                 }
             }
         }
-        saveGame->SetSlot(slot, name, g_gameReg);
-        g_gameReg->FillSaveInfo(saveGame->GetSlot(slot), name);
+        saveGame->SetSlot(slot, name, g_pGruntzMgr);
+        g_pGruntzMgr->FillSaveInfo(saveGame->GetSlot(slot), name);
         EndDialog(hDlg, 1);
         if (!saveGame->Save(saveGame->GetSlot(slot)->m_savePath, IDS_SAVING_GAME)) {
-            g_gameReg->DisplayMessage("ERROR - Cannot Save Game.");
+            g_pGruntzMgr->DisplayMessage("ERROR - Cannot Save Game.");
         }
         return true;
     }

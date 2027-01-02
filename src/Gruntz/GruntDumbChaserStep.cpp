@@ -99,8 +99,8 @@ b32 CGrunt::UpdateDumbChaser() {
                 && static_cast<u32>(GetDwell()) > DWELL_WANDER_MS) {
                 CDynamic* object = m_object;
                 SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                if (static_cast<u32>(destination.x) < g_gameReg->GetMapMgr()->GetWidth()
-                    && static_cast<u32>(destination.y) < g_gameReg->GetMapMgr()->GetHeight()) {
+                if (static_cast<u32>(destination.x) < g_pGruntzMgr->GetMapMgr()->GetWidth()
+                    && static_cast<u32>(destination.y) < g_pGruntzMgr->GetMapMgr()->GetHeight()) {
                     MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                 }
                 i32 routeLength = CoordCount();

@@ -52,7 +52,7 @@ b32 CGrunt::UpdateScrollz() {
                     enemy->GetSpriteObject()->m_screenY
                 )) {
                 if (m_carriedToyType == PICKUP_SCROLL) {
-                    g_gameReg->GetGruntMgr()->UseToy(
+                    g_pGruntzMgr->GetGruntMgr()->UseToy(
                         m_playerIndex,
                         m_unitIndex,
                         enemy->GetSpriteObject()->m_screenX,
@@ -83,7 +83,7 @@ b32 CGrunt::UpdateScrollz() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
+                    if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
                         MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
@@ -113,7 +113,7 @@ b32 CGrunt::UpdateScrollz() {
                             target->GetSpriteObject()->m_screenY
                         )) {
                         if (m_carriedToyType == PICKUP_SCROLL) {
-                            g_gameReg->GetGruntMgr()->UseToy(
+                            g_pGruntzMgr->GetGruntMgr()->UseToy(
                                 m_playerIndex,
                                 m_unitIndex,
                                 target->GetSpriteObject()->m_screenX,
@@ -149,7 +149,7 @@ b32 CGrunt::UpdateScrollz() {
                     )
                     && IsGruntAtSavedScreenPos(target)) {
                     if (m_carriedToyType == PICKUP_SCROLL) {
-                        g_gameReg->GetGruntMgr()->UseToy(
+                        g_pGruntzMgr->GetGruntMgr()->UseToy(
                             m_playerIndex,
                             m_unitIndex,
                             target->GetSpriteObject()->m_screenX,

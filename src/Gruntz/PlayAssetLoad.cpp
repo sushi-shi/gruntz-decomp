@@ -633,15 +633,15 @@ i32 CState::SetAssetGroupLoaded(
     i32 result;
     if (loadAssets != 0) {
         if (m_world->GetImageRegistry()->HasWithPrefix("GRUNTZ_" + resourceGroup) == 0) {
-            g_gameReg->GetVoiceMgr()->StopAll();
-            (static_cast<CGruntMgr*>(g_gameReg->GetGruntMgr()))->RestartLoopingSounds();
+            g_pGruntzMgr->GetVoiceMgr()->StopAll();
+            (static_cast<CGruntMgr*>(g_pGruntzMgr->GetGruntMgr()))->RestartLoopingSounds();
             if (showLoadingText != 0) {
                 CString cs;
                 cs.LoadString(IDS_LOADING);
-                RECT r = g_gameReg->World()->GetLevel()->GetViewportRect();
+                RECT r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
                 RECT r2;
                 CopyRect(&r2, &r);
-                DrawTextToFrontSurface(g_gameReg->World(), &cs, &r2, 0x82, 1, 0xff, 0xff, 0, 1);
+                DrawTextToFrontSurface(g_pGruntzMgr->World(), &cs, &r2, 0x82, 1, 0xff, 0xff, 0, 1);
             }
             g_imagesInSystemMemory = true;
             CRezDir* tree = m_gruntResources->GetDirFromPath("IMAGEZ_" + resourceGroup);

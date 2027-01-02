@@ -284,7 +284,7 @@ b32 CCreditsState::InitAttractTitle() {
     }
     char attractPath[32];
     char titleName[32];
-    i32 titleNumber = g_gameReg->m_numRuns % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->m_numRuns % g_nAttractScreens + 1;
     sprintf(attractPath, "STATEZ_ATTRACT");
     sprintf(titleName, "TITLE%d", titleNumber);
     CRezDir* creditsResources = m_stateResources;
@@ -462,13 +462,13 @@ void CCreditsState::ToggleCheat() {
         }
         CMidi* monolithSequence = m_mgr->GetMidiMgr()->FindSequence("MONOLITH");
         if (monolithSequence != NULL) {
-            g_gameReg->GetMidiMgr()->m_currentSequence = monolithSequence;
-            g_gameReg->GetMidiMgr()->RestartCurrent(false);
+            g_pGruntzMgr->GetMidiMgr()->m_currentSequence = monolithSequence;
+            g_pGruntzMgr->GetMidiMgr()->RestartCurrent(false);
         }
     } else {
         m_danceTextTimer = 0;
         CMidi* currentSequence = m_mgr->GetMidiMgr()->m_currentSequence;
-        CMidi* monolithSequence = g_gameReg->GetMidiMgr()->FindSequence("MONOLITH");
+        CMidi* monolithSequence = g_pGruntzMgr->GetMidiMgr()->FindSequence("MONOLITH");
         if (currentSequence == monolithSequence && monolithSequence != NULL
             && monolithSequence->IsPlaying()) {
             monolithSequence->End();

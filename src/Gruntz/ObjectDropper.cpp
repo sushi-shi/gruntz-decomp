@@ -103,10 +103,13 @@ CObjectDropper::CObjectDropper(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_dropScope = OBJECT_DROP_ALL_PLAYERS;
     m_lastDropPlayerIndex = -1;
     m_lastDropUnitIndex = -1;
-    if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+    if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         m_dropScope = OBJECT_DROP_PLAYER_ZERO_ONLY;
     }
-    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK));
+    m_object->SetDrawFill(
+        SHADE_DST_BY_SRC_16,
+        g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK)
+    );
     m_dropTiming.Clear();
     SET_HIT_RECT(1)
 }
@@ -131,7 +134,7 @@ void CObjectDropper::BuildStateMap() {
 
 RVA(0x000c62e0, 0x2dd)
 i32 CObjectDropper::Idle() {
-    if (m_dropTiming.Expired() && !g_gameReg->IsEasyMode()) {
+    if (m_dropTiming.Expired() && !g_pGruntzMgr->IsEasyMode()) {
         CSprite* object = m_object;
         RECT box;
         SET_RECT_XY_EXTENTS(
@@ -143,7 +146,7 @@ i32 CObjectDropper::Idle() {
         );
         i32 playerIndex;
         i32 unitIndex;
-        CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
+        CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->FindGruntInArea(
             object->m_screenX,
             object->m_screenY,
             &object->m_hitRect,
@@ -158,9 +161,9 @@ i32 CObjectDropper::Idle() {
             i32 x = target->m_screenX;
             i32 y = target->m_screenY;
             i32 cellFlags =
-                g_gameReg->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
+                g_pGruntzMgr->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
             if ((cellFlags & IDX(CELL_FLAG_DEATH)) == 0) {
-                g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+                g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     x,
                     y,
@@ -180,7 +183,7 @@ i32 CObjectDropper::Idle() {
     double drift = g_frameDelta * m_speed;
     if (m_travelDx > 0) {
         m_posX += drift;
-        if (m_posX >= g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth()) {
+        if (m_posX >= g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth()) {
             m_posX = 0.0;
             m_lastDropPlayerIndex = -1;
             m_lastDropUnitIndex = -1;
@@ -188,14 +191,14 @@ i32 CObjectDropper::Idle() {
     } else if (m_travelDx < 0) {
         m_posX -= drift;
         if (m_posX < 0.0) {
-            m_posX = g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth() - 1;
+            m_posX = g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth() - 1;
             m_lastDropPlayerIndex = -1;
             m_lastDropUnitIndex = -1;
         }
     }
     if (m_travelDy > 0) {
         m_posY += drift;
-        if (m_posY > g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight()) {
+        if (m_posY > g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight()) {
             m_posY = 0.0;
             m_lastDropPlayerIndex = -1;
             m_lastDropUnitIndex = -1;
@@ -203,7 +206,7 @@ i32 CObjectDropper::Idle() {
     } else if (m_travelDy < 0) {
         m_posY -= drift;
         if (m_posY < 0.0) {
-            m_posY = g_gameReg->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight() - 1;
+            m_posY = g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight() - 1;
             m_lastDropPlayerIndex = -1;
             m_lastDropUnitIndex = -1;
         }
@@ -244,7 +247,7 @@ b32 CObjectDropper::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         case SERIAL_POSTLOAD:
             m_object->SetDrawFill(
                 SHADE_DST_BY_SRC_16,
-                g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK)
+                g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK)
             );
             break;
     }
@@ -297,7 +300,7 @@ i32 CDroppedObject::Dropping() {
     if (screenY > m_landY) {
         i32 x = m_object->m_screenX;
         i32 cellFlags =
-            g_gameReg->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, m_landY >> TILE_SHIFT_PX);
+            g_pGruntzMgr->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, m_landY >> TILE_SHIFT_PX);
         if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD)) == 0) {
             if ((cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
                 // Retail bug: this is never true, since the death flag is set here, too.
@@ -306,7 +309,7 @@ i32 CDroppedObject::Dropping() {
                 if (cellFlags == IDX(CELL_FLAG_REVEALED_POWERUP)) {
                     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 } else {
-                    switch (g_gameReg->GetCurrentState()->GetLevelArea()) {
+                    switch (g_pGruntzMgr->GetCurrentState()->GetLevelArea()) {
                         case AREA_HIGH_ON_SWEETZ:
                         case AREA_HIGH_ROLLERZ:
                         case AREA_GRUNTZ_IN_SPACE:
@@ -316,9 +319,9 @@ i32 CDroppedObject::Dropping() {
                             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                             // fall through
                         default:
-                            if (::PtInRect(g_gameReg->GetViewBounds(), x, m_landY)) {
+                            if (::PtInRect(g_pGruntzMgr->GetViewBounds(), x, m_landY)) {
                                 CreateParticlez(
-                                    g_gameReg->World()->GetDynamicMgr(),
+                                    g_pGruntzMgr->World()->GetDynamicMgr(),
                                     x,
                                     m_landY,
                                     "LEVEL_DEATHSPLASH",
@@ -332,9 +335,9 @@ i32 CDroppedObject::Dropping() {
                 }
             }
         } else {
-            if (::PtInRect(g_gameReg->GetViewBounds(), x, m_landY)) {
+            if (::PtInRect(g_pGruntzMgr->GetViewBounds(), x, m_landY)) {
                 CreateParticlez(
-                    g_gameReg->World()->GetDynamicMgr(),
+                    g_pGruntzMgr->World()->GetDynamicMgr(),
                     x,
                     m_landY,
                     "GAME_WATER",
@@ -344,7 +347,7 @@ i32 CDroppedObject::Dropping() {
         }
         SwitchAnimationByName("LEVEL_DROPPEDOBJECTHIT", false);
         SET_ANIMATION_ACT("B");
-        g_gameReg->GetGruntMgr()
+        g_pGruntzMgr->GetGruntMgr()
             ->AffectGruntzInRadius(m_object->m_screenX, m_landY, 1, GRUNT_AREA_EFFECT_SQUASH, -1);
         return 0;
     }
@@ -385,7 +388,10 @@ CDroppedObjectShadow::CDroppedObjectShadow(CDynamic* obj) : CUserLogic(obj), CWa
     SetImageSetByName("LEVEL_OBJECTDROPPER_SHADOW");
     SwitchAnimationByName("LEVEL_DROPPEDOBJECTSHADOW", false);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK));
+    m_object->SetDrawFill(
+        SHADE_DST_BY_SRC_16,
+        g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK)
+    );
     m_object->SetSortKey(SORTKEY_ACTOR_BEHIND);
 }
 
@@ -411,7 +417,7 @@ RVA(0x000c7ab0, 0x67)
 i32 CDroppedObjectShadow::Idle() {
     i32 event = m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (event == ANIM_EVENT_EFFECT_FRAME) {
-        g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+        g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
             0,
             m_object->m_screenX,
             m_object->m_screenY,
@@ -432,7 +438,7 @@ b32 CDroppedObjectShadow::Archive(CArchiver* ar, i32 mode, u32 typeId, long obje
     if (mode == SERIAL_POSTLOAD) {
         m_object->SetDrawFill(
             SHADE_DST_BY_SRC_16,
-            g_gameReg->GetLightMgr()->GetShadeTable(LMCT_BLACK)
+            g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK)
         );
     }
     return true;

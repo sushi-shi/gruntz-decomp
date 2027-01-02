@@ -553,7 +553,7 @@ public:
     CPlayerSlot m_players[4];
 };
 
-extern CGruntzMgr* g_gameReg;
+extern CGruntzMgr* g_pGruntzMgr;
 extern CWinApp theApp;
 
 extern CString g_strAreaNames[8];
@@ -568,7 +568,7 @@ extern CString g_sDebug7;
 extern CString g_sDebug8;
 
 inline void CGrunt::PlayVoiceInView(i32 tag) {
-    CGruntzMgr* reg = g_gameReg;
+    CGruntzMgr* reg = g_pGruntzMgr;
     if (::PtInRect(
             reg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
             m_object->m_screenX,
@@ -579,7 +579,7 @@ inline void CGrunt::PlayVoiceInView(i32 tag) {
 }
 
 inline void CGrunt::PlayGruntVoiceInView(i32 cue) {
-    CGruntzMgr* reg = g_gameReg;
+    CGruntzMgr* reg = g_pGruntzMgr;
     if (::PtInRect(
             reg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(),
             m_object->m_screenX,
@@ -590,7 +590,7 @@ inline void CGrunt::PlayGruntVoiceInView(i32 cue) {
 }
 
 inline void BlockQuestzExitArea(CGrunt* grunt) {
-    if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+    if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         grunt->m_blockedMask |= IDX(CELL_FLAG_EXIT_AREA);
     }
 }

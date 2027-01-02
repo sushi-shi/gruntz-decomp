@@ -146,7 +146,7 @@ RVA_COMPGEN(0x00085460, 0x8, ??_FCPtrList@@QAEXXZ)
 
 RVA(0x000b5460, 0x914)
 b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
-    g_gameReg->SetGameMode(GAMEMODE_MULTIPLAYER);
+    g_pGruntzMgr->SetGameMode(GAMEMODE_MULTIPLAYER);
     if (gameManager == NULL) {
         return false;
     }
@@ -196,7 +196,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
 
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
         m_playerLatencyMs[i] = 0;
-        g_gameReg->GetPlayer(i).m_latency.Clear();
+        g_pGruntzMgr->GetPlayer(i).m_latency.Clear();
     }
 
     m_mgr->SetLoadingSaveGame(false);
@@ -630,9 +630,9 @@ void CMulti::DrawGameFrame() {
         } else {
             SetRect(
                 &rc,
-                g_gameReg->GetModeSize().cx - 140,
+                g_pGruntzMgr->GetModeSize().cx - 140,
                 5,
-                g_gameReg->GetModeSize().cx - 20,
+                g_pGruntzMgr->GetModeSize().cx - 20,
                 125
             );
         }
@@ -653,7 +653,7 @@ void CMulti::DrawGameFrame() {
         backBuffer->DrawBox(&m_selectionRect, 0xff);
     }
     m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Flip(NULL);
-    ScreenPos_Update(g_gameReg, m_statusBar, m_tinyViewportCurseActive);
+    ScreenPos_Update(g_pGruntzMgr, m_statusBar, m_tinyViewportCurseActive);
     if (m_world->m_level->m_mainPlane != NULL) {
         m_world->m_level->m_mainPlane->DeactivateDistantObjects();
     }
@@ -684,7 +684,7 @@ b32 CMulti::SetupLobbyConnection() {
     if (!m_stateResources) {
         return false;
     }
-    i32 titleNumber = g_gameReg->m_numRuns % g_nAttractScreens + 1;
+    i32 titleNumber = g_pGruntzMgr->m_numRuns % g_nAttractScreens + 1;
     CString title;
     title.Format("TITLE%d", titleNumber);
 
@@ -833,9 +833,9 @@ BOOL CALLBACK Multi_ServiceDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam
             }
 
             DWORD size = 10;
-            g_gameReg->m_settings->Get("Player Name", nameBuf, size, "Player");
+            g_pGruntzMgr->m_settings->Get("Player Name", nameBuf, size, "Player");
             size = 64;
-            g_gameReg->m_settings->Get("Game Name", gameBuf, size, "Multiplayer Gruntz");
+            g_pGruntzMgr->m_settings->Get("Game Name", gameBuf, size, "Multiplayer Gruntz");
 
             HWND nameEdit = GetDlgItem(hDlg, IDC_NET_PLAYER_NAME);
             Edit_LimitText(nameEdit, 9);
@@ -1055,7 +1055,7 @@ b32 CMulti::HostSession() {
 
 RVA(0x000b85a0, 0xd2)
 void CMulti::SaveDelaySettings() {
-    CRegMgr* reg = g_gameReg->m_settings;
+    CRegMgr* reg = g_pGruntzMgr->m_settings;
 
     CString cmdDelayName = m_providerConfigPrefix + "_CmdDelay";
     CString resendName = m_providerConfigPrefix + "_Resend";
@@ -1228,7 +1228,7 @@ b32 CMulti::VerifyCustomLevel(CSession* session, CPlayer* localPlayer) {
 
     if (m_customLevelVerificationPending) {
         b32 usesCustomLevel = m_usesCustomLevel;
-        i32 checksum = g_gameReg->GetLevelCRC(
+        i32 checksum = g_pGruntzMgr->GetLevelCRC(
             false,
             false,
             usesCustomLevel,
@@ -1239,7 +1239,7 @@ b32 CMulti::VerifyCustomLevel(CSession* session, CPlayer* localPlayer) {
         g_connectMulti->m_levelChecksumsMatch = false;
         if (!g_connectMulti->ExchangeLevelChecksums(checksum)) {
             m_customLevelVerificationPending = false;
-            g_gameReg->DisplayMessage(
+            g_pGruntzMgr->DisplayMessage(
                 "Unable to verify custom level with other players. The game will not start."
             );
             return false;
@@ -1248,7 +1248,7 @@ b32 CMulti::VerifyCustomLevel(CSession* session, CPlayer* localPlayer) {
         if (g_connectMulti->m_levelChecksumsMatch) {
             return true;
         }
-        g_gameReg->DisplayMessage("Not all players have the (same) custom level.");
+        g_pGruntzMgr->DisplayMessage("Not all players have the (same) custom level.");
         m_customLevelVerificationPending = false;
         return false;
     }
@@ -1629,7 +1629,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             i32 stamp = msg->m_value;
             i32 delta = timeGetTime();
             delta -= stamp;
-            CPlayerSlot* player = g_gameReg->FindPlayerByNetworkId(senderId);
+            CPlayerSlot* player = g_pGruntzMgr->FindPlayerByNetworkId(senderId);
             if (player == NULL) {
                 return true;
             }
@@ -1641,7 +1641,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (IsHost() == false) {
                 break;
             }
-            CPlayerSlot* player = g_gameReg->FindPlayerByNetworkId(senderId);
+            CPlayerSlot* player = g_pGruntzMgr->FindPlayerByNetworkId(senderId);
             if (player == NULL) {
                 return true;
             }
@@ -1660,7 +1660,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             return true;
 
         case NETMSG_LEVEL_CHECKSUM: {
-            CPlayerSlot* player = g_gameReg->FindPlayerByNetworkId(senderId);
+            CPlayerSlot* player = g_pGruntzMgr->FindPlayerByNetworkId(senderId);
             if (player == NULL) {
                 return true;
             }
@@ -2378,7 +2378,7 @@ b32 CMulti::WaitForOtherPlayers() {
         if (remoteCount != 0) {
             SendToOthers(NETMSG_PLAYER_READY, DPSEND_GUARANTEED);
             CString waitStr("Waiting for other playerz...");
-            CGruntzMgr* g = g_gameReg;
+            CGruntzMgr* g = g_pGruntzMgr;
 
             RECT rc;
             tagSIZE mode = g->GetModeSize();
@@ -2419,7 +2419,7 @@ b32 CMulti::WaitForOtherPlayers() {
 
             g_roundStartTimeMs = timeGetTime();
 
-            if (g_gameReg->IsMusicEnabled()) {
+            if (g_pGruntzMgr->IsMusicEnabled()) {
                 char sequenceName[64];
                 wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
                 m_mgr->GetMidiMgr()->PlaySequence(sequenceName, true);
@@ -2479,7 +2479,7 @@ b32 CMulti::ExchangeLevelChecksums(i32 checksum) {
         b32 allReceived = true;
         b32 allAgree = true;
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-            CPlayerSlot* player = &g_gameReg->GetPlayer(i);
+            CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(i);
             if (player->GetNetworkPlayerId() != m_localPlayerId && player->IsActive()
                 && player->IsHumanControlled()) {
                 if (!m_levelChecksumReceived[i]) {

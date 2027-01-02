@@ -17,7 +17,7 @@
 
 #define PLAY_TAB_SOUND(tab, key)                                                                   \
     if (m_activeTab == tab && m_position != STATUSBAR_HIDDEN) {                                    \
-        g_gameReg->World()->GetSoundMgr()->PlaySound(key);                                         \
+        g_pGruntzMgr->World()->GetSoundMgr()->PlaySound(key);                                      \
     }
 
 static __inline i32 GetResourceCategory(i32 pickup) {
@@ -31,10 +31,10 @@ static __inline i32 GetResourceCategory(i32 pickup) {
 }
 
 inline b32 CGruntzStatusBar::BeginGruntPlacement(i32 slot) {
-    if (!(static_cast<CPlay*>(g_gameReg->GetCurrentState()))->SelectCursor(0x66)) {
+    if (!(static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->SelectCursor(0x66)) {
         return false;
     }
-    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+    g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
     m_selectedGruntOvenSlot = slot;
     m_gruntOvenSlots[slot].m_frameIndex = GRUNT_OVEN_FRAME_EMPTY;
     if (m_gruntOvenImages[slot]) {

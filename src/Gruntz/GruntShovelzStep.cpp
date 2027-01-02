@@ -45,7 +45,7 @@ b32 CGrunt::UpdateShovelz() {
     if (IsAnimationAct("I")) {
         return true;
     }
-    CMapMgr* grid = g_gameReg->GetMapMgr();
+    CMapMgr* grid = g_pGruntzMgr->GetMapMgr();
     grid->SetClipRect(NULL);
 
     i32 tileX = GetCurLocation().x;

@@ -490,7 +490,7 @@ b32 CGruntzSingleCommand::Save(CArchiver* s) {
     if (!s) {
         return false;
     }
-    if (!g_gameReg->World()) {
+    if (!g_pGruntzMgr->World()) {
         return false;
     }
     s->Write(&m_playerIndex, sizeof(m_playerIndex));
@@ -509,7 +509,7 @@ b32 CGruntzSingleCommand::Load(CArchiver* s) {
     if (!s) {
         return false;
     }
-    if (!g_gameReg->World()) {
+    if (!g_pGruntzMgr->World()) {
         return false;
     }
     s->Read(&m_playerIndex, sizeof(m_playerIndex));
@@ -548,7 +548,7 @@ b32 CGruntzMultiCommand::Save(CArchiver* s) {
     if (!s) {
         return false;
     }
-    if (!g_gameReg->World()) {
+    if (!g_pGruntzMgr->World()) {
         return false;
     }
     s->Write(&m_playerIndex, sizeof(m_playerIndex));
@@ -566,7 +566,7 @@ b32 CGruntzMultiCommand::Load(CArchiver* s) {
     if (!s) {
         return false;
     }
-    if (!g_gameReg->World()) {
+    if (!g_pGruntzMgr->World()) {
         return false;
     }
     s->Read(&m_playerIndex, sizeof(m_playerIndex));
@@ -641,7 +641,7 @@ b32 CCommandMgr::Save(CArchiver* stream) {
     if (!stream) {
         return false;
     }
-    if (!g_gameReg->World()) {
+    if (!g_pGruntzMgr->World()) {
         return false;
     }
     return true;
@@ -652,7 +652,7 @@ b32 CCommandMgr::Load(CArchiver* stream) {
     if (!stream) {
         return false;
     }
-    if (!g_gameReg->World()) {
+    if (!g_pGruntzMgr->World()) {
         return false;
     }
     return true;

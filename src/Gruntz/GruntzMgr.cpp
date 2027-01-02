@@ -266,7 +266,7 @@ DATA(0x00245568)
 i32 g_nGAIType;
 
 DATA(0x0024556c)
-CGruntzMgr* g_gameReg = NULL;
+CGruntzMgr* g_pGruntzMgr = NULL;
 
 DATA(0x00245570)
 CDirectInputMgr* g_inputMgr = NULL;
@@ -765,7 +765,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
         ReportError(IDX(IDS_INITIALIZE_GAME), 1046);
     }
 
-    g_gameReg = this;
+    g_pGruntzMgr = this;
     g_gameClockMs = timeGetTime();
     g_frameDelta = 0;
     for (i32 slot = 0; slot < PLAYER_SLOT_COUNT; ++slot) {
@@ -776,7 +776,7 @@ b32 CGruntzMgr::Setup(CGameWnd* pGameWnd, char* szCmdLine) {
     }
 
     {
-        CRezItm* stream = g_gameReg->GetRezMgr()->GetRezFromPath("GAME_ATTRIBUTEZ", REZ_TAG_TXT);
+        CRezItm* stream = g_pGruntzMgr->GetRezMgr()->GetRezFromPath("GAME_ATTRIBUTEZ", REZ_TAG_TXT);
         // Dead trace: retail keeps two NULL-action unwind states and no conditional-temporary flag.
         if (0) {
             AfxTrace("%s\n", static_cast<LPCTSTR>(CString("parsing ") + "GAME_ATTRIBUTEZ"));
@@ -949,7 +949,7 @@ void CGruntzMgr::Term() {
         m_connSettings = NULL;
     }
     CGameMgr::Term();
-    g_gameReg = NULL;
+    g_pGruntzMgr = NULL;
 }
 
 RVA_COMPGEN(0x00085b50, 0x56, ??1CSaveMgr@@QAE@XZ)
@@ -962,10 +962,10 @@ RVA_COMPGEN(0x00086040, 0x49, ??1CMidiMgr@@QAE@XZ)
 
 RVA(0x000860b0, 0xe8)
 void CGruntzMgr::UpdateStats() {
-    if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+    if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
         return;
     }
-    CState* currentState = g_gameReg->m_curState;
+    CState* currentState = g_pGruntzMgr->m_curState;
 
     m_statsMgr->m_gruntzExited += m_gruntMgr->m_gruntzExitedByPlayer[g_curPlayer];
     m_statsMgr->m_gruntzLost += m_gruntMgr->m_gruntzLostByPlayer[g_curPlayer];
@@ -978,13 +978,15 @@ void CGruntzMgr::UpdateStats() {
 
     if (!GetCheatMgr()->HasUsedCheats()) {
         m_statsMgr->UpdateLevelStats(currentState->m_levelIndex, false);
-        g_gameReg->m_saveMgr->UpdateMaxLevel(static_cast<QuestLevel>(currentState->m_levelIndex));
-        g_gameReg->m_saveMgr->UpdateLastLevel(
+        g_pGruntzMgr->m_saveMgr->UpdateMaxLevel(
+            static_cast<QuestLevel>(currentState->m_levelIndex)
+        );
+        g_pGruntzMgr->m_saveMgr->UpdateLastLevel(
             static_cast<QuestLevel>(
                 (currentState->m_levelIndex % IDX(QUESTLEVEL_TRAINING_LAST)) + 1
             )
         );
-        g_gameReg->m_saveMgr->Save(NULL, IDX(IDS_SAVING_GAME));
+        g_pGruntzMgr->m_saveMgr->Save(NULL, IDX(IDS_SAVING_GAME));
     }
     m_statsMgr->SetLevel(currentState->m_levelIndex);
     m_statsMgr->SetCustomLevel(false);
@@ -1000,15 +1002,15 @@ void CGruntzMgr::FinalizeLevelAndShowResults() {
         SetGameState(GAMESTATE_BOOTY, 1, false, 0);
         return;
     }
-    g_gameReg->m_statsMgr->SetLevel(currentState->m_levelIndex);
+    g_pGruntzMgr->m_statsMgr->SetLevel(currentState->m_levelIndex);
     if (m_gameMode == GAMEMODE_BATTLEZ) {
 
-        g_gameReg->m_statsMgr->m_elapsedTimeMs +=
+        g_pGruntzMgr->m_statsMgr->m_elapsedTimeMs +=
             static_cast<CPlay*>(currentState)->m_levelTimer->m_elapsedTimer.Elapsed();
         SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
         return;
     }
-    CStatsMgr* gameStats = g_gameReg->m_statsMgr;
+    CStatsMgr* gameStats = g_pGruntzMgr->m_statsMgr;
     u32 now = timeGetTime();
     gameStats->m_elapsedTimeMs += (now - g_roundStartTimeMs);
     SetGameState(GAMESTATE_MULTIBOOTY, 1, false, 0);
@@ -1165,10 +1167,12 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
                 return false;
             }
             m_gruntMgr->StartPlayerDefeatSequence(IDX(PLAYER_SLOT_ALL));
-            i32 warlordId = g_gameReg->GetPlayer(0).GetWarlordObjectId();
+            i32 warlordId = g_pGruntzMgr->GetPlayer(0).GetWarlordObjectId();
             if (warlordId) {
-                CDynamic* object =
-                    LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, warlordId);
+                CDynamic* object = LookupObjectById(
+                    g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
+                    warlordId
+                );
                 if (object != NULL) {
                     CWarlord* warlord =
                         static_cast<CWarlord*>(object->GetLogicRecord()->UserLogic());
@@ -1856,8 +1860,8 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             SaveFrontBufferShot(
                 m_settings,
                 this,
-                g_gameReg->GetModeSize().cx,
-                g_gameReg->GetModeSize().cy,
+                g_pGruntzMgr->GetModeSize().cx,
+                g_pGruntzMgr->GetModeSize().cy,
                 NULL,
                 false
             );
@@ -1935,24 +1939,24 @@ b32 RestoreGameGraphics() {
     // Retail bug: this is set back only at the end. After one restore that failed or came too
     // early the game never restores its graphics again.
     g_graphicsRestoreEnabled = false;
-    if (g_gameReg == NULL) {
+    if (g_pGruntzMgr == NULL) {
         return false;
     }
-    CWap* world = g_gameReg->World();
+    CWap* world = g_pGruntzMgr->World();
     if (world == NULL) {
         return false;
     }
     if (world->GetImageRegistry() == NULL) {
         return false;
     }
-    if (g_gameReg->GetCurrentState() == NULL) {
+    if (g_pGruntzMgr->GetCurrentState() == NULL) {
         return false;
     }
-    if (!g_gameReg->GetCurrentState()->OnRestore()) {
-        g_gameReg->ReportError(IDX(IDS_RESTORE_GAME), 1077);
+    if (!g_pGruntzMgr->GetCurrentState()->OnRestore()) {
+        g_pGruntzMgr->ReportError(IDX(IDS_RESTORE_GAME), 1077);
         return false;
     }
-    g_gameReg->ResetGameTime();
+    g_pGruntzMgr->ResetGameTime();
     g_graphicsRestoreEnabled = true;
     return true;
 }
@@ -2492,7 +2496,7 @@ BOOL CALLBACK Debug_PositionDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
 
     switch (msg) {
         case WM_INITDIALOG: {
-            CPlane* plane = g_gameReg->World()->GetLevel()->m_mainPlane;
+            CPlane* plane = g_pGruntzMgr->World()->GetLevel()->m_mainPlane;
             i32 x = plane->GetScrollPixelX();
             i32 y = plane->GetScrollPixelY();
             SetDlgItemInt(hDlg, IDC_POSITION_X, x, false);
@@ -2511,13 +2515,21 @@ BOOL CALLBACK Debug_PositionDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
                 g_warpX = x;
                 g_warpY = y;
                 if (IsDlgButtonChecked(hDlg, IDC_POSITION_SAVE_WARP)) {
-                    sprintf(szValue, "Level %i Warp X", g_gameReg->GetCurrentState()->m_levelIndex);
-                    g_gameReg->m_settings->Set(szValue, x);
-                    sprintf(szValue, "Level %i Warp Y", g_gameReg->GetCurrentState()->m_levelIndex);
-                    g_gameReg->m_settings->Set(szValue, y);
-                    g_gameReg->m_settings->Set(
+                    sprintf(
+                        szValue,
+                        "Level %i Warp X",
+                        g_pGruntzMgr->GetCurrentState()->m_levelIndex
+                    );
+                    g_pGruntzMgr->m_settings->Set(szValue, x);
+                    sprintf(
+                        szValue,
+                        "Level %i Warp Y",
+                        g_pGruntzMgr->GetCurrentState()->m_levelIndex
+                    );
+                    g_pGruntzMgr->m_settings->Set(szValue, y);
+                    g_pGruntzMgr->m_settings->Set(
                         "Last Warp Level",
-                        g_gameReg->GetCurrentState()->m_levelIndex
+                        g_pGruntzMgr->GetCurrentState()->m_levelIndex
                     );
                 }
                 EndDialog(hDlg, true);
@@ -2557,7 +2569,7 @@ BOOL CALLBACK Debug_JumpLevelDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPar
             SetDlgItemInt(
                 hDlg,
                 IDC_JUMPLEVEL_LEVEL,
-                g_gameReg->GetCurrentState()->m_levelIndex,
+                g_pGruntzMgr->GetCurrentState()->m_levelIndex,
                 false
             );
             return true;
@@ -2592,7 +2604,7 @@ BOOL CALLBACK Debug_SkillDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) 
             SetDlgItemInt(
                 hDlg,
                 IDC_SETSKILL_SKILL,
-                g_gameReg->GetCurrentState()->m_levelIndex,
+                g_pGruntzMgr->GetCurrentState()->m_levelIndex,
                 false
             );
             return true;
@@ -2670,9 +2682,9 @@ b32 CGruntzMgr::Pause(b32 pauseGame, b32 pauseMusic) {
 RVA(0x0008eaf0, 0x10b)
 b32 CGruntzMgr::WarpToPosition() {
     char key[64];
-    sprintf(key, "Level %i Warp X", g_gameReg->GetCurrentState()->m_levelIndex);
+    sprintf(key, "Level %i Warp X", g_pGruntzMgr->GetCurrentState()->m_levelIndex);
     i32 x = m_settings->Get(key, WARP_UNSET);
-    sprintf(key, "Level %i Warp Y", g_gameReg->GetCurrentState()->m_levelIndex);
+    sprintf(key, "Level %i Warp Y", g_pGruntzMgr->GetCurrentState()->m_levelIndex);
     i32 y = m_settings->Get(key, WARP_UNSET);
     if (x != WARP_UNSET && y != WARP_UNSET) {
         if (m_curState->GetType() != GAMESTATE_PLAY) {
@@ -4229,7 +4241,7 @@ b32 CGruntzMgr::DoQuickSave() {
     }
     FillSaveInfo(m_saveSlot, NULL);
 
-    if (!g_gameReg->m_saveMgr->Save(m_saveSlot->m_savePath, IDX(IDS_QUICKSAVING_GAME))) {
+    if (!g_pGruntzMgr->m_saveMgr->Save(m_saveSlot->m_savePath, IDX(IDS_QUICKSAVING_GAME))) {
         DisplayMessage("ERROR - Cannot Save Game.");
         return true;
     }
@@ -4647,7 +4659,7 @@ b32 CGruntzMgr::Load(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
-    if (g_gameReg->World() == NULL) {
+    if (g_pGruntzMgr->World() == NULL) {
         return false;
     }
     g_syncCount++;

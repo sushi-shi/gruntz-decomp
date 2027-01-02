@@ -200,16 +200,16 @@ CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj) : CUserLogic(obj), CWapX
     // Retail bug: for a player who does not take part nothing sets this, and it is used all the
     // same to pick the colours below. The object is marked for removal, so nobody sees them.
     i32 idx;
-    if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-        if (g_gameReg->GetPlayer(m_object->GetSmarts()).IsActive() != false) {
-            idx = IDX(g_gameReg->GetPlayerColor(m_object->GetSmarts()));
+    if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
+        if (g_pGruntzMgr->GetPlayer(m_object->GetSmarts()).IsActive() != false) {
+            idx = IDX(g_pGruntzMgr->GetPlayerColor(m_object->GetSmarts()));
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
     } else {
         idx = m_object->GetSmarts();
     }
-    CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(idx, 0);
+    CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(idx, 0);
 
     m_object->SetDrawFill(SHADE_PAL_16, sel);
     CENTER_OBJECT_ON_TILE(m_object);
@@ -221,18 +221,18 @@ b32 CGruntCreationPoint::Archive(CArchiver* ar, i32 mode, u32 typeId, long objec
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode != SERIAL_SAVE && mode == SERIAL_POSTLOAD) {
         i32 idx;
-        if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
-            if (g_gameReg->GetPlayer(m_object->GetSmarts()).IsActive() != false) {
-                idx = IDX(g_gameReg->GetPlayer(m_object->GetSmarts()).GetColor());
+        if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
+            if (g_pGruntzMgr->GetPlayer(m_object->GetSmarts()).IsActive() != false) {
+                idx = IDX(g_pGruntzMgr->GetPlayer(m_object->GetSmarts()).GetColor());
             } else {
                 idx = IDX(FindAvailablePlayerColor());
             }
         } else {
             idx = m_object->GetSmarts();
         }
-        CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(idx, 0);
+        CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(idx, 0);
         if (sel == NULL) {
-            sel = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+            sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
         }
         m_object->SetDrawFill(SHADE_PAL_16, sel);
     }
@@ -273,13 +273,13 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_HIT_RECT(1)
     SwitchAnimationByName("GAME_CYCLE100", 0);
     m_warlordLogic = NULL;
-    CPlayerSlot* slot = &g_gameReg->m_players[m_object->m_smarts];
+    CPlayerSlot* slot = &g_pGruntzMgr->m_players[m_object->m_smarts];
     if (slot->m_active == false) {
         m_active = false;
         return;
     }
     slot->SetFocus(ScreenPos(m_object).x, ScreenPos(m_object).y);
-    CDynamic* e = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    CDynamic* e = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         ScreenPos(m_object).x,
         ScreenPos(m_object).y,
@@ -293,9 +293,9 @@ CExitTrigger::CExitTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
         m_warlordLogic = static_cast<CWarlord*>(e->GetLogicRecord()->UserLogic());
         if (m_object->m_smarts == g_curPlayer) {
-            g_gameReg->GetGruntMgr()->m_localWarlord = m_warlordLogic;
+            g_pGruntzMgr->GetGruntMgr()->m_localWarlord = m_warlordLogic;
         }
-        CPlayerSlot* slot2 = &g_gameReg->m_players[m_object->m_smarts];
+        CPlayerSlot* slot2 = &g_pGruntzMgr->m_players[m_object->m_smarts];
         if (slot2 != NULL) {
             slot2->m_warlordObjectId = e->GetObjectId();
         }
@@ -308,7 +308,7 @@ b32 CExitTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     CArchiver* arc = ar;
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_FROM_OR_RETURN(ar, arc, mode, typeId, object)
 
-    CWap* holder = g_gameReg->World();
+    CWap* holder = g_pGruntzMgr->World();
     switch (mode) {
         case SERIAL_LOAD: {
             i32 key;
@@ -367,15 +367,15 @@ void CExitTrigger::BuildStateMap() {
 RVA(0x0003f5f0, 0x526)
 i32 CExitTrigger::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
-    if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+    if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         CSprite* trig = m_object;
-        g_gameReg->GetGruntMgr()
+        g_pGruntzMgr->GetGruntMgr()
             ->CheckExitLevel(trig->m_screenX, trig->m_screenY, &trig->m_hitRect);
     } else if (m_active != false) {
         i32 hitPlayerIndex;
         i32 hitUnitIndex;
         CSprite* obj = m_object;
-        if (g_gameReg->GetGruntMgr()->FindGruntInArea(
+        if (g_pGruntzMgr->GetGruntMgr()->FindGruntInArea(
                 obj->m_screenX,
                 obj->m_screenY,
                 &obj->m_hitRect,
@@ -392,27 +392,27 @@ i32 CExitTrigger::Idle() {
                 return 0;
             }
             m_active = false;
-            CPlayerSlot* loser = &g_gameReg->GetPlayer(owningPlayer);
-            CPlayerSlot* winner = &g_gameReg->GetPlayer(hitPlayerIndex);
+            CPlayerSlot* loser = &g_pGruntzMgr->GetPlayer(owningPlayer);
+            CPlayerSlot* winner = &g_pGruntzMgr->GetPlayer(hitPlayerIndex);
             if (loser != NULL) {
-                g_gameReg->GetChatMgr()->AddString(
+                g_pGruntzMgr->GetChatMgr()->AddString(
                     loser->GetName() + " was conquered by " + winner->GetName() + "!",
                     GAME_TEXT_FLAGS_NONE,
                     0x11
                 );
                 loser->SetEliminated(true);
             }
-            g_gameReg->GetStatsMgr()->RecordFlagCapture(hitPlayerIndex, owningPlayer);
-            g_gameReg->GetGruntMgr()->StartPlayerDefeatSequence(owningPlayer);
-            g_gameReg->GetGruntMgr()->RemoveGrunt(hitPlayerIndex, hitUnitIndex, DEATH_EXIT, -1);
+            g_pGruntzMgr->GetStatsMgr()->RecordFlagCapture(hitPlayerIndex, owningPlayer);
+            g_pGruntzMgr->GetGruntMgr()->StartPlayerDefeatSequence(owningPlayer);
+            g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(hitPlayerIndex, hitUnitIndex, DEATH_EXIT, -1);
             if (m_warlordLogic != NULL) {
                 m_warlordLogic->SetDeath();
                 m_warlordLogic = NULL;
             }
-            CPlayerSlot* claimed = &g_gameReg->GetPlayer(hitPlayerIndex);
+            CPlayerSlot* claimed = &g_pGruntzMgr->GetPlayer(hitPlayerIndex);
             if (claimed != NULL) {
                 CDynamic* warlordObj = LookupObjectById(
-                    g_gameReg->World()->GetDynamicMgr()->m_objectsById,
+                    g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
                     claimed->GetWarlordObjectId()
                 );
                 CWarlord* wl = static_cast<CWarlord*>(warlordObj->GetLogicRecord()->UserLogic());
@@ -420,15 +420,15 @@ i32 CExitTrigger::Idle() {
                     wl->SetJoy();
                 }
             }
-            CDynamicMgr* grp = g_gameReg->World()->GetDynamicMgr();
+            CDynamicMgr* grp = g_pGruntzMgr->World()->GetDynamicMgr();
             POSITION pos = grp->GetHeadPosition();
             while (pos != NULL) {
                 CDynamic* cur = grp->GetNextObject(pos);
                 if (cur->GetLogicRecord()->GetDispatch() == GruntCreationPoint
                     && cur->GetSmarts() == owningPlayer) {
                     cur->SetSmarts(hitPlayerIndex);
-                    CShadeTable* tbl = g_gameReg->GruntPalettes()->GetShadeTable(
-                        IDX(g_gameReg->GetPlayer(hitPlayerIndex).GetColor()),
+                    CShadeTable* tbl = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
+                        IDX(g_pGruntzMgr->GetPlayer(hitPlayerIndex).GetColor()),
                         0
                     );
                     cur->SetDrawFill(SHADE_PAL_16, tbl);
@@ -436,23 +436,24 @@ i32 CExitTrigger::Idle() {
                         CPoint* mark = g_coordPool.Pop();
                         mark->x = (cur->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
                         mark->y = (cur->m_screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
-                        static_cast<CPlay*>(g_gameReg->GetCurrentState())->m_startMarkers.Add(mark);
+                        static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
+                            ->m_startMarkers.Add(mark);
                     }
                 }
                 if (cur->GetLogicRecord()->GetDispatch() == FortressFlag
                     && cur->GetSmarts() == owningPlayer) {
                     cur->SetSmarts(hitPlayerIndex);
-                    CShadeTable* tbl = g_gameReg->GruntPalettes()->GetShadeTable(
-                        IDX(g_gameReg->GetPlayer(hitPlayerIndex).GetColor()),
+                    CShadeTable* tbl = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
+                        IDX(g_pGruntzMgr->GetPlayer(hitPlayerIndex).GetColor()),
                         0
                     );
                     cur->SetDrawFill(SHADE_PAL_16, tbl);
                 }
             }
             if (owningPlayer == g_curPlayer) {
-                g_gameReg->GetGruntMgr()->BeginLevelFinish(FINISH_REASON_BATTLEZ_DEFEAT);
+                g_pGruntzMgr->GetGruntMgr()->BeginLevelFinish(FINISH_REASON_BATTLEZ_DEFEAT);
             } else {
-                CPlayerSlot* board = &g_gameReg->GetPlayer(owningPlayer);
+                CPlayerSlot* board = &g_pGruntzMgr->GetPlayer(owningPlayer);
                 if (board != NULL && board->IsHumanControlled() == false) {
                     board->GetCompConAI()->Deactivate();
                 }
@@ -462,7 +463,7 @@ i32 CExitTrigger::Idle() {
             if (lostPlayer == g_curPlayer) {
                 return 0;
             }
-            CPlayerSlot* slot = &g_gameReg->GetPlayer(lostPlayer);
+            CPlayerSlot* slot = &g_pGruntzMgr->GetPlayer(lostPlayer);
             if (slot->HasJoinedRound() == false) {
                 return 0;
             }
@@ -478,7 +479,7 @@ i32 CExitTrigger::Idle() {
                 m_warlordLogic->SetDeath();
                 m_warlordLogic = NULL;
             }
-            CDynamicMgr* grp = g_gameReg->World()->GetDynamicMgr();
+            CDynamicMgr* grp = g_pGruntzMgr->World()->GetDynamicMgr();
             POSITION pos = grp->GetHeadPosition();
             while (pos != NULL) {
                 CDynamic* cur = grp->GetNextObject(pos);
@@ -487,8 +488,8 @@ i32 CExitTrigger::Idle() {
                     if (cur->GetSmarts() == m_object->GetSmarts()) {
                         i32 x = cur->m_screenX;
                         i32 y = cur->m_screenY;
-                        if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-                            CSprite* fx = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+                        if (::PtInRect(g_pGruntzMgr->GetViewBounds(), x, y)) {
+                            CSprite* fx = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                                 0,
                                 x,
                                 y,
@@ -506,7 +507,7 @@ i32 CExitTrigger::Idle() {
                     }
                 }
             }
-            g_gameReg->GetGruntMgr()->ExitGruntz(m_object->GetSmarts());
+            g_pGruntzMgr->GetGruntMgr()->ExitGruntz(m_object->GetSmarts());
         }
     }
     return 0;
@@ -522,10 +523,10 @@ CWormhole::CWormhole(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     i32 kind = m_object->GetSmarts();
     CShadeTable* color;
     if (kind == -1) {
-        CLightMgr* lightFxMgr = g_gameReg->GetLightMgr();
+        CLightMgr* lightFxMgr = g_pGruntzMgr->GetLightMgr();
         color = lightFxMgr->GetShadeTable(g_ButeMgr.GetInt("Wormhole", "EntranceColor", 3));
     } else {
-        color = g_gameReg->GetLightMgr()->GetShadeTable(kind);
+        color = g_pGruntzMgr->GetLightMgr()->GetShadeTable(kind);
     }
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, color);
 }
@@ -537,10 +538,10 @@ b32 CWormhole::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         i32 kind = m_object->GetSmarts();
         CShadeTable* color;
         if (kind == -1) {
-            CLightMgr* lightFxMgr = g_gameReg->GetLightMgr();
+            CLightMgr* lightFxMgr = g_pGruntzMgr->GetLightMgr();
             color = lightFxMgr->GetShadeTable(g_ButeMgr.GetInt("Wormhole", "EntranceColor", 3));
         } else {
-            color = g_gameReg->GetLightMgr()->GetShadeTable(kind);
+            color = g_pGruntzMgr->GetLightMgr()->GetShadeTable(kind);
         }
         m_object->SetDrawFill(SHADE_DST_BY_SRC_16, color);
     }
@@ -582,13 +583,13 @@ i32 CWormhole::Idle() {
         return 0;
     }
 
-    CObList* list = g_gameReg->World()->GetDynamicMgr()->GetList();
+    CObList* list = g_pGruntzMgr->World()->GetDynamicMgr()->GetList();
     if (list == NULL) {
         return 0;
     }
     POSITION pos = list->GetHeadPosition();
     while (pos != NULL) {
-        CDynamic* obj = g_gameReg->World()->GetDynamicMgr()->GetNextObject(pos);
+        CDynamic* obj = g_pGruntzMgr->World()->GetDynamicMgr()->GetNextObject(pos);
         if (obj != NULL) {
             CLogic* record = obj->GetLogicRecord();
             if (record->GetDispatch() == &Teleporter && obj->m_screenX == teleporterX
@@ -646,7 +647,7 @@ b32 CGruntPuddle::Init(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i3
     m_gaugePoints = gaugePoints;
     m_playerIndex = playerIndex;
     m_colorIndex = colorIndex;
-    CShadeTable* shade = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, 0);
+    CShadeTable* shade = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, 0);
     m_object->SetDrawFill(SHADE_PAL_16, shade);
     m_wwdObject->Show();
     SET_ANIMATION_ACT("B");
@@ -661,14 +662,14 @@ b32 CGruntPuddle::Init(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i3
 RVA(0x00040d20, 0xe3)
 i32 CGruntPuddle::Idle() {
     if (m_placed != false) {
-        CGruntzMgr* reg = g_gameReg;
+        CGruntzMgr* reg = g_pGruntzMgr;
         i32 ty = m_tile.y;
         CMapMgr* grid = reg->GetMapMgr();
         i32 tx = m_tile.x;
         i32 flags = grid->CellFlagsAt(tx, ty);
         if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-            CGruntMgr* manager = g_gameReg->GetGruntMgr();
+            CGruntMgr* manager = g_pGruntzMgr->GetGruntMgr();
             POSITION pos = manager->GetPuddleHeadPosition();
             while (pos != NULL) {
                 POSITION current = pos;
@@ -716,9 +717,9 @@ b32 CGruntPuddle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Read(&m_colorIndex, sizeof(m_colorIndex));
             break;
         case SERIAL_POSTLOAD: {
-            CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(m_colorIndex, 0);
+            CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(m_colorIndex, 0);
             if (sel == NULL) {
-                sel = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+                sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
             }
             m_object->SetDrawFill(SHADE_PAL_16, sel);
             break;
@@ -757,7 +758,7 @@ void CTeleporter::SetColor() {
         }
     }
 
-    CShadeTable* color = g_gameReg->GetLightMgr()->GetShadeTable(m_object->GetHealth());
+    CShadeTable* color = g_pGruntzMgr->GetLightMgr()->GetShadeTable(m_object->GetHealth());
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, color);
 }
 
@@ -842,8 +843,8 @@ i32 CTeleporter::Idle() {
         CSprite* o = m_object;
         i32 y = o->m_screenY;
         i32 x = o->m_screenX;
-        if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
-            g_gameReg->GetGruntMgr()->m_teleportWanted = true;
+        if (::PtInRect(g_pGruntzMgr->GetViewBounds(), x, y)) {
+            g_pGruntzMgr->GetGruntMgr()->m_teleportWanted = true;
         }
     }
     if (m_armed == false) {
@@ -863,7 +864,7 @@ i32 CTeleporter::Idle() {
     i32 playerIndex;
     i32 unitIndex;
     CGrunt* grunt =
-        g_gameReg->GetGruntMgr()
+        g_pGruntzMgr->GetGruntMgr()
             ->FindGruntAtPoint(o->m_screenX, o->m_screenY, &playerIndex, &unitIndex, true);
     if (grunt == NULL) {
         return 0;
@@ -871,10 +872,10 @@ i32 CTeleporter::Idle() {
 
     if (static_cast<TeleporterKind>(m_object->GetSmarts()) == TELEPORTER_SECRET) {
         grunt->Teleport(m_object->m_speedX, m_object->m_speedY, true, true);
-        g_gameReg->GetStatsMgr()->m_secretsFound++;
+        g_pGruntzMgr->GetStatsMgr()->m_secretsFound++;
         SwitchAnimationByName("GAME_TELEPORTERCLOSE", 0);
         CSprite* s = m_object;
-        CSprite* spawned = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+        CSprite* spawned = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
             0,
             s->GetPowerup() * TILE_SIZE_PX + TILE_HALF_PX,
             s->GetDamage() * TILE_SIZE_PX + TILE_HALF_PX,
@@ -891,7 +892,7 @@ i32 CTeleporter::Idle() {
         }
     } else {
         CSprite* s = m_object;
-        CSprite* spawned = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+        CSprite* spawned = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
             0,
             s->m_speedX * TILE_SIZE_PX + TILE_HALF_PX,
             s->m_speedY * TILE_SIZE_PX + TILE_HALF_PX,
@@ -908,9 +909,9 @@ i32 CTeleporter::Idle() {
 
     m_armed = false;
     m_closing = true;
-    if (grunt == g_gameReg->GetGruntMgr()->SoleSelectedGrunt() && playerIndex == g_curPlayer) {
+    if (grunt == g_pGruntzMgr->GetGruntMgr()->SoleSelectedGrunt() && playerIndex == g_curPlayer) {
         CDynamic* g = grunt->GetSpriteObject();
-        static_cast<CPlay*>(g_gameReg->m_curState)->SetViewCenter(g->m_screenX, g->m_screenY);
+        static_cast<CPlay*>(g_pGruntzMgr->m_curState)->SetViewCenter(g->m_screenX, g->m_screenY);
     }
     return 0;
 }
@@ -918,7 +919,7 @@ i32 CTeleporter::Idle() {
 RVA(0x00041e90, 0x1ac)
 CSecretTeleporterTrigger::CSecretTeleporterTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
-    if (g_gameReg->IsEasyMode()) {
+    if (g_pGruntzMgr->IsEasyMode()) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     } else {
         CENTER_OBJECT_ON_TILE(m_object);
@@ -926,7 +927,7 @@ CSecretTeleporterTrigger::CSecretTeleporterTrigger(CDynamic* obj) : CUserLogic(o
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         Hide();
         SET_ANIMATION_ACT("A");
-        g_gameReg->GetStatsMgr()->AddAvailableSecret();
+        g_pGruntzMgr->GetStatsMgr()->AddAvailableSecret();
     }
 }
 
@@ -951,7 +952,7 @@ void CSecretTeleporterTrigger::BuildStateMap() {
 
 RVA(0x000424b0, 0x1a0)
 CSecretLevelTrigger::CSecretLevelTrigger(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
-    if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ && g_gameReg->IsCustomLevel() == false) {
+    if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ && g_pGruntzMgr->IsCustomLevel() == false) {
         CENTER_OBJECT_ON_TILE(m_object);
         m_object->SetSortKey(0);
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
@@ -986,7 +987,7 @@ i32 CSecretLevelTrigger::Idle() {
     i32 playerIndex, unitIndex;
     CSprite* spr = m_object;
     CGrunt* hit =
-        g_gameReg->GetGruntMgr()
+        g_pGruntzMgr->GetGruntMgr()
             ->FindGruntAtPoint(spr->m_screenX, spr->m_screenY, &playerIndex, &unitIndex, true);
     if (hit != NULL) {
         spr = m_object;
@@ -1001,7 +1002,7 @@ i32 CSecretLevelTrigger::Idle() {
             equipped = false;
         }
         if (equipped != false) {
-            g_gameReg->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_DRAIN, -1);
+            g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_DRAIN, -1);
         }
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     }
@@ -1013,11 +1014,11 @@ i32 CSecretTeleporterTrigger::Idle() {
     i32 playerIndex, unitIndex;
     CSprite* o = m_object;
     CGrunt* hit =
-        g_gameReg->GetGruntMgr()
+        g_pGruntzMgr->GetGruntMgr()
             ->FindGruntAtPoint(o->m_screenX, o->m_screenY, &playerIndex, &unitIndex, true);
     if (hit != NULL) {
         o = m_object;
-        CSprite* spr = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+        CSprite* spr = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
             0,
             (o->GetScore() << TILE_SHIFT_PX) + TILE_HALF_PX,
             (o->GetPoints() << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1036,7 +1037,7 @@ i32 CSecretTeleporterTrigger::Idle() {
             spr->SetPoints(m_object->GetPoints());
             spr->SetHealth(0);
             CSprite* eo = hit->GetSpriteObject();
-            CGruntzMgr* g = g_gameReg;
+            CGruntzMgr* g = g_pGruntzMgr;
             i32 ey = eo->m_screenY;
             i32 ex = eo->m_screenX;
             CPlane* rc = g->World()->GetLevel()->m_mainPlane;
@@ -1058,13 +1059,13 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     i32 owner = m_object->GetSmarts();
     i32 warlord = owner + 1;
-    i32 cfg = IDX(g_gameReg->GetPlayer(owner).GetColor());
+    i32 cfg = IDX(g_pGruntzMgr->GetPlayer(owner).GetColor());
     if (cfg < 0 || cfg >= TINT_COUNT) {
         cfg = 0;
     }
-    CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(cfg, 0);
+    CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(cfg, 0);
     if (sel == NULL) {
-        sel = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+        sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
     }
     m_object->SetDrawFill(SHADE_PAL_16, sel);
 
@@ -1086,11 +1087,11 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
             m_deathVoice = VOICE_DEATHZVIKING;
             break;
         default:
-            g_gameReg->ReportError(IDX(IDS_DEFAULT_ERROR), 1001);
+            g_pGruntzMgr->ReportError(IDX(IDS_DEFAULT_ERROR), 1001);
             return;
     }
 
-    g_gameReg->GetCurrentState()->SetAssetGroupLoaded(m_warlordName, 1, 0, NULL);
+    g_pGruntzMgr->GetCurrentState()->SetAssetGroupLoaded(m_warlordName, 1, 0, NULL);
 
     m_idleAnims[0] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE1");
     m_idleAnims[1] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE2");
@@ -1205,12 +1206,12 @@ b32 CWarlord::Archive(CArchiver* ar, i32 mode, u32 typeId, long obj) {
         }
         case SERIAL_POSTLOAD: {
 
-            CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(
-                IDX(g_gameReg->GetPlayer(m_object->GetSmarts()).GetColor()),
+            CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
+                IDX(g_pGruntzMgr->GetPlayer(m_object->GetSmarts()).GetColor()),
                 0
             );
             if (sel == NULL) {
-                sel = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+                sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
             }
             m_object->SetDrawFill(SHADE_PAL_16, sel);
             break;
@@ -1263,7 +1264,7 @@ i32 CWarlord::Moving() {
         return 0;
     }
 
-    CGruntzMgr* reg = g_gameReg;
+    CGruntzMgr* reg = g_pGruntzMgr;
     if (reg->GetGameMode() != GAMEMODE_QUESTZ) {
         CSprite* o = m_object;
         i32 dist = reg->GetGruntMgr()
@@ -1290,9 +1291,9 @@ i32 CWarlord::Panic() {
         return 0;
     }
 
-    if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+    if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
         CSprite* o = m_object;
-        i32 dist = g_gameReg->GetGruntMgr()
+        i32 dist = g_pGruntzMgr->GetGruntMgr()
                        ->NearestOtherPlayerUnitDistSq(o->GetSmarts(), o->m_screenX, o->m_screenY);
         if (dist >= g_ButeMgr.GetInt("Warlordz", "PanicRadius", 64)) {
             SetJoy();
@@ -1300,12 +1301,13 @@ i32 CWarlord::Panic() {
         }
     } else {
 
-        if (static_cast<CPlay*>(g_gameReg->GetCurrentState())->m_levelTimer->m_remainingMs == 0) {
+        if (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->m_levelTimer->m_remainingMs
+            == 0) {
             SetMoving();
             return 0;
         }
         if (m_cooldownTimer.Expired()) {
-            g_gameReg->GetVoiceMgr()->PlayWarlordVoice(
+            g_pGruntzMgr->GetVoiceMgr()->PlayWarlordVoice(
                 m_object->GetObjectId(),
                 VOICE_WARLORDZSINGLEPLAYER_PANIC,
                 -1,
@@ -1322,10 +1324,10 @@ RVA(0x00044e70, 0x87)
 i32 CWarlord::Joy() {
     ADVANCE_CURRENT_ANIMATION_CURSOR(sub, g_engineFrameDelta)
     if (sub->IsComplete()) {
-        CGruntMgr* h = g_gameReg->GetGruntMgr();
+        CGruntMgr* h = g_pGruntzMgr->GetGruntMgr();
         if (h->GetFinishState() != FINISH_STATE_ACTIVE && m_object->GetSmarts() == g_curPlayer) {
             h->SetLocalWarlord(NULL);
-            g_gameReg->GetGruntMgr()->StartFinishDelay(1000);
+            g_pGruntzMgr->GetGruntMgr()->StartFinishDelay(1000);
         }
         SetMoving();
     }
@@ -1348,9 +1350,9 @@ i32 CWarlord::Death() {
         CSprite* o = m_object;
         i32 y = o->m_screenY;
         i32 x = o->m_screenX;
-        if (::PtInRect(g_gameReg->GetViewBounds(), x, y)) {
+        if (::PtInRect(g_pGruntzMgr->GetViewBounds(), x, y)) {
             CreateParticlez(
-                g_gameReg->World()->GetDynamicMgr(),
+                g_pGruntzMgr->World()->GetDynamicMgr(),
                 x - 30,
                 y + 10,
                 "LEVEL_FORTSPLASH",
@@ -1358,13 +1360,13 @@ i32 CWarlord::Death() {
             );
         }
 
-        CGruntMgr* h = g_gameReg->GetGruntMgr();
+        CGruntMgr* h = g_pGruntzMgr->GetGruntMgr();
         if (h->GetFinishState() != FINISH_STATE_ACTIVE && m_object->GetSmarts() == g_curPlayer) {
             h->SetLocalWarlord(NULL);
-            g_gameReg->GetGruntMgr()->StartFinishDelay(1000);
+            g_pGruntzMgr->GetGruntMgr()->StartFinishDelay(1000);
         }
 
-        CPlayerSlot* slot = &g_gameReg->GetPlayer(m_object->GetSmarts());
+        CPlayerSlot* slot = &g_pGruntzMgr->GetPlayer(m_object->GetSmarts());
         if (slot != NULL) {
             slot->SetWarlordObjectId(0);
         }
@@ -1394,8 +1396,8 @@ b32 CWarlord::SetPanic() {
 
     if (m_deathStarted == false) {
         if (!IsAnimationAct("D")) {
-            if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-                g_gameReg->GetVoiceMgr()->PlayWarlordVoice(
+            if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
+                g_pGruntzMgr->GetVoiceMgr()->PlayWarlordVoice(
                     m_object->GetObjectId(),
                     VOICE_WARLORDZSINGLEPLAYER_PANIC,
                     -1,
@@ -1405,8 +1407,8 @@ b32 CWarlord::SetPanic() {
                 m_cooldownTimer.Start(30000);
             } else {
                 if (m_notifyTimer.Expired()
-                    && g_gameReg->GetGruntMgr()->GetLocalWarlord() == this) {
-                    g_gameReg->GetVoiceMgr()->PlayWarlordVoice(
+                    && g_pGruntzMgr->GetGruntMgr()->GetLocalWarlord() == this) {
+                    g_pGruntzMgr->GetVoiceMgr()->PlayWarlordVoice(
                         m_object->GetObjectId(),
                         VOICE_WARLORDZMULTIPLAYER_PANIC,
                         -1,
@@ -1416,7 +1418,7 @@ b32 CWarlord::SetPanic() {
                     RVA_DYNINIT(0x000455d0, 0xa, s_alert)
                     DATA(0x002446fc)
                     static CString s_alert("ALERT - Your Fort is under attack!");
-                    g_gameReg->GetChatMgr()->AddString(
+                    g_pGruntzMgr->GetChatMgr()->AddString(
                         static_cast<LPCTSTR>(
                             g_ButeMgr.GetString("Warlordz", "NotifyString", s_alert)
                         ),
@@ -1441,7 +1443,7 @@ b32 CWarlord::SetPanic() {
 
 #define PLAY_WARLORD_VOICE(questzCue, otherCue)                                                    \
     {                                                                                              \
-        CGruntzMgr* g = g_gameReg;                                                                 \
+        CGruntzMgr* g = g_pGruntzMgr;                                                              \
         if (g->GetGameMode() == GAMEMODE_QUESTZ) {                                                 \
             CSprite* h = m_object;                                                                 \
             i32 cue = (questzCue);                                                                 \
@@ -1462,7 +1464,7 @@ b32 CWarlord::SetDeath() {
     }
     m_deathStarted = true;
 
-    CGruntzMgr* g = g_gameReg;
+    CGruntzMgr* g = g_pGruntzMgr;
     if (g->GetGameMode() == GAMEMODE_QUESTZ) {
         CSprite* h = m_object;
         i32 x = h->m_screenX;
@@ -1565,8 +1567,8 @@ CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SET_ANIMATION_ACT("A");
     SwitchAnimationByName("GAME_CYCLE100", 0);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
-    i32 idx = IDX(g_gameReg->m_players[GetOwnObject()->m_smarts].m_color);
-    CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(idx, 0);
+    i32 idx = IDX(g_pGruntzMgr->m_players[GetOwnObject()->m_smarts].m_color);
+    CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(idx, 0);
     m_object->SetDrawFill(SHADE_PAL_16, sel);
 }
 
@@ -1599,8 +1601,8 @@ RVA(0x00046410, 0x92)
 b32 CFortressFlag::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode == SERIAL_POSTLOAD) {
-        i32 idx = IDX(g_gameReg->GetPlayer(m_object->GetSmarts()).GetColor());
-        CShadeTable* sel = g_gameReg->GruntPalettes()->GetShadeTable(idx, 0);
+        i32 idx = IDX(g_pGruntzMgr->GetPlayer(m_object->GetSmarts()).GetColor());
+        CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(idx, 0);
         m_object->SetDrawFill(SHADE_PAL_16, sel);
     }
     return true;

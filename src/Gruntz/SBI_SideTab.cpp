@@ -57,12 +57,12 @@ b32 CSBI_SideTab::Init(
 
     if (onLeft) {
         m_backgroundImage =
-            g_gameReg->World()->FindFrame("GAME_STATUSBAR_TABZ_STATZTAB_TABONLEFT", 1);
+            g_pGruntzMgr->World()->FindFrame("GAME_STATUSBAR_TABZ_STATZTAB_TABONLEFT", 1);
         m_drawPosition.x = owner->GetBarRect()->left - (rc.right - rc.left) / 2;
         m_iconOffsetX = 1;
     } else {
         m_backgroundImage =
-            g_gameReg->World()->FindFrame("GAME_STATUSBAR_TABZ_STATZTAB_TABONRIGHT", 1);
+            g_pGruntzMgr->World()->FindFrame("GAME_STATUSBAR_TABZ_STATZTAB_TABONRIGHT", 1);
         m_drawPosition.x = (rc.right - rc.left) / 2 + owner->GetBarRect()->right;
         m_iconOffsetX = -1;
     }
@@ -93,7 +93,7 @@ b32 CSBI_SideTab::UpdateSampleIcon() {
     if (m_sampleMode == STATUS_SAMPLE_NONE) {
         return false;
     }
-    CGrunt* unit = g_gameReg->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    CGrunt* unit = g_pGruntzMgr->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
     if (unit == NULL) {
         m_owner->HideSideTab(m_unitIndex);
         return false;
@@ -117,7 +117,7 @@ b32 CSBI_SideTab::UpdateSampleIcon() {
         return true;
     }
     m_iconImage =
-        g_gameReg->World()->FindFrame("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", iconIndex);
+        g_pGruntzMgr->World()->FindFrame("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", iconIndex);
     m_iconIndex = iconIndex;
     return true;
 }
@@ -125,7 +125,7 @@ b32 CSBI_SideTab::UpdateSampleIcon() {
 RVA(0x000e99c0, 0x4c)
 b32 CSBI_SideTab::Draw() {
     if (m_hasSample) {
-        CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
+        CVirtPage* target = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
         m_backgroundImage->RenderFrame(target, m_drawPosition.x, m_drawPosition.y, 0);
         m_iconImage->RenderFrame(target, m_drawPosition.x + m_iconOffsetX, m_drawPosition.y, 0);
     }
@@ -137,7 +137,7 @@ b32 CSBI_SideTab::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
-    CWap* world = g_gameReg->World();
+    CWap* world = g_pGruntzMgr->World();
     if (world == NULL) {
         return false;
     }

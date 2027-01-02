@@ -40,24 +40,24 @@ CActionOptions::CActionOptions() {
 RVA(0x000090e0, 0x100)
 i32 CActionOptions::Init() {
     m_active = false;
-    m_menuBarImage = g_gameReg->World()->FindFrame("GAME_ACTIONOPTIONZMENUBAR", 1);
+    m_menuBarImage = g_pGruntzMgr->World()->FindFrame("GAME_ACTIONOPTIONZMENUBAR", 1);
     if (!m_menuBarImage) {
         return 0;
     }
 
-    CImageSet* spr = g_gameReg->World()->FindImageSet("GAME_INGAMEICONZ_NORMCHIPZ");
+    CImageSet* spr = g_pGruntzMgr->World()->FindImageSet("GAME_INGAMEICONZ_NORMCHIPZ");
     m_normChipz = spr;
     if (!spr) {
         return 0;
     }
 
-    spr = g_gameReg->World()->FindImageSet("GAME_INGAMEICONZ_HIGHCHIPZ");
+    spr = g_pGruntzMgr->World()->FindImageSet("GAME_INGAMEICONZ_HIGHCHIPZ");
     m_highChipz = spr;
     if (!spr) {
         return 0;
     }
 
-    spr = g_gameReg->World()->FindImageSet("GAME_INGAMEICONZ_GREYCHIPZ");
+    spr = g_pGruntzMgr->World()->FindImageSet("GAME_INGAMEICONZ_GREYCHIPZ");
     m_greyChipz = spr;
     if (!spr) {
         return 0;
@@ -82,7 +82,7 @@ i32 CActionOptions::Init(
     if (x - 0x25 < 0) {
         x = 0x25;
     } else {
-        i32 limit = (g_gameReg->World()->GetLevel()->m_mainPlane)->GetPlanePixelWidth();
+        i32 limit = (g_pGruntzMgr->World()->GetLevel()->m_mainPlane)->GetPlanePixelWidth();
         if (x + 0x25 >= limit) {
             x = limit - 0x26;
         }
@@ -122,7 +122,7 @@ i32 CActionOptions::Update(unsigned long unusedDeltaMs) {
 
 RVA(0x00009330, 0x140)
 i32 CActionOptions::Refresh() {
-    CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
     if (grunt == NULL) {
         m_buttonIcon[1] = PICKUP_NONE;
         m_buttonIcon[0] = PICKUP_NONE;
@@ -176,22 +176,22 @@ i32 CActionOptions::Draw() {
     if (!m_active) {
         return 1;
     }
-    CWorldMgr* level = g_gameReg->World()->GetLevel();
+    CWorldMgr* level = g_pGruntzMgr->World()->GetLevel();
     LONG sx = m_screenX;
     LONG sy = m_screenY;
     level->WorldToViewport(&sx, &sy);
 
-    CGruntzMgr* game = g_gameReg;
+    CGruntzMgr* game = g_pGruntzMgr;
     CVirtPage* ctx = game->World()->GetPageMgr()->GetBackPage();
-    LevelCoordRect r = g_gameReg->World()->GetLevel()->GetViewportRect();
+    LevelCoordRect r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
     m_menuBarImage->RenderFrameClipped(ctx, sx, sy, &r, 0);
 
     if (m_buttonFrame[0]) {
-        r = g_gameReg->World()->GetLevel()->GetViewportRect();
+        r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
         m_buttonFrame[0]->RenderFrameClipped(ctx, sx - 0xc, sy + 2, &r, 0);
     }
     if (m_buttonFrame[1]) {
-        r = g_gameReg->World()->GetLevel()->GetViewportRect();
+        r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
         m_buttonFrame[1]->RenderFrameClipped(ctx, sx + 0x10, sy + 2, &r, 0);
     }
     return 1;
@@ -202,7 +202,7 @@ i32 CActionOptions::OnMouseMove(i32 mx, i32 my) {
     if (!m_active) {
         return 1;
     }
-    CGrunt* unit = g_gameReg->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    CGrunt* unit = g_pGruntzMgr->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
     if (unit == NULL) {
         return 1;
     }
@@ -277,7 +277,7 @@ i32 CActionOptions::Save(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
-    CGruntzMgr* reg = g_gameReg;
+    CGruntzMgr* reg = g_pGruntzMgr;
     if (reg == NULL) {
         return 0;
     }
@@ -313,7 +313,7 @@ i32 CActionOptions::Load(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
-    CGruntzMgr* gr = g_gameReg;
+    CGruntzMgr* gr = g_pGruntzMgr;
     if (gr == NULL) {
         return 0;
     }

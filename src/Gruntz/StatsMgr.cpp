@@ -394,7 +394,7 @@ void CStatsMgr::UpdateLevelStats(i32 levelNumber, b32 writeAvailableCounts) {
         levelStats->m_secretsFound = m_secretsFound;
         levelStats->m_coinsCollected = m_coinsCollected;
         levelStats->m_warpLetterFound = m_warpLetterFound;
-        levelStats->m_isEasyMode = g_gameReg->GetEasyMode();
+        levelStats->m_isEasyMode = g_pGruntzMgr->GetEasyMode();
     } else {
         levelStats->m_toyzAvailable = m_toyzAvailable;
         levelStats->m_toolzAvailable = m_toolzAvailable;

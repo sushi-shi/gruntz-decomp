@@ -56,7 +56,7 @@ CMultiStartDlg::CMultiStartDlg(CGruntzMgr* gameManager, CWnd* pParent) : CDialog
     m_gameManager = gameManager;
     m_usesCustomMap = false;
     m_latencyList = NULL;
-    g_multi = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+    g_multi = static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState());
 }
 
 RVA_COMPGEN(0x000c1810, 0x1e, ??_GCMultiStartDlg@@UAEPAXI@Z)
@@ -216,7 +216,7 @@ b32 CMultiStartDlg::UpdateNetControls() {
 
 RVA(0x000c20a0, 0x45a)
 void CMultiStartDlg::DoDataExchange(CDataExchange* pDX) {
-    CRegMgr* reg = g_gameReg->m_settings;
+    CRegMgr* reg = g_pGruntzMgr->m_settings;
     if (!pDX->m_bSaveAndValidate) {
         GetDlgItem(IDC_GAME_NAME)->SetWindowTextA(g_multi->GetSessionName());
         NetLobby::g_curDlg = GetSafeHwnd();
@@ -620,9 +620,9 @@ b32 CMultiStartDlg::UpdateButtonColours() {
         ScreenToClient(&rect);
         CBrush brush;
         if (colourControl->IsWindowEnabled()) {
-            g_gameReg->GetRandomNumber();
-            g_gameReg->GetRandomNumber();
-            i32 shade = g_gameReg->GetRandomNumber() % 0xff;
+            g_pGruntzMgr->GetRandomNumber();
+            g_pGruntzMgr->GetRandomNumber();
+            i32 shade = g_pGruntzMgr->GetRandomNumber() % 0xff;
             brush.CreateSolidBrush(RGB(shade, shade, shade));
         } else {
             brush.CreateSolidBrush(RGB(128, 128, 128));
@@ -857,7 +857,7 @@ b32 CMultiStartDlg::UpdatePlayers(b32 force) {
     i32 localSlot = GetLocalSlot();
     b32 localReadyFlag = g_multi->m_isHost ? m_gameManager->GetPlayer(localSlot).m_ready : true;
     for (i32 slot = 0; slot < PLAYER_SLOT_COUNT; slot++) {
-        CPlayerSlot* player = &g_gameReg->GetPlayer(slot);
+        CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(slot);
         if (player) {
             if (player->GetNetworkPlayerId() != g_multi->m_localPlayerId
                 && player->IsHumanControlled() && player->IsActive()) {
@@ -977,7 +977,7 @@ void CMultiStartDlg::OnUpdate() {
     }
     if (g_latencyDisplayTick == 0) {
         for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-            CPlayerSlot* player = &g_gameReg->GetPlayer(i);
+            CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(i);
             CWnd* latencyValueControl;
             CWnd* latencyUnitControl;
             switch (static_cast<PlayerSlot>(i)) {
@@ -1102,7 +1102,7 @@ void CMultiStartDlg::OnOK() {
     }
     g_multi->SendToOthers(NETMSG_VERIFY_CUSTOM_LEVEL, DPSEND_GUARANTEED);
     b32 usesCustomLevel = g_multi->m_usesCustomLevel;
-    i32 levelChecksum = g_gameReg->GetLevelCRC(
+    i32 levelChecksum = g_pGruntzMgr->GetLevelCRC(
         false,
         false,
         usesCustomLevel,
@@ -1113,7 +1113,7 @@ void CMultiStartDlg::OnOK() {
     if (!g_multi->ExchangeLevelChecksums(levelChecksum)) {
         g_multi->m_customLevelVerificationPending = false;
         EnableWindow(false);
-        g_gameReg->DisplayMessage(
+        g_pGruntzMgr->DisplayMessage(
             "Unable to verify custom level with other players. The game will not start."
         );
         EnableWindow(true);
@@ -1123,7 +1123,7 @@ void CMultiStartDlg::OnOK() {
     } else {
         g_multi->m_customLevelVerificationPending = false;
         EnableWindow(false);
-        g_gameReg->DisplayMessage("Not all players have the (same) custom level.");
+        g_pGruntzMgr->DisplayMessage("Not all players have the (same) custom level.");
         EnableWindow(true);
     }
 }
@@ -1154,28 +1154,28 @@ void CMultiStartDlg::HandleNameChange(i32 slot) {}
 RVA(0x000c4ee0, 0x33)
 void CMultiStartDlg::OnSelchangeMaxgruntz1() {
     CComboBox* combo = GetMaxGruntzComboBox(0);
-    g_gameReg->GetPlayer(0).m_maxGruntz = combo->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(0).m_maxGruntz = combo->GetCurSel() + 1;
     BroadcastPlayerSlotChanges();
 }
 
 RVA(0x000c4f30, 0x33)
 void CMultiStartDlg::OnSelchangeMaxgruntz2() {
     CComboBox* combo = GetMaxGruntzComboBox(1);
-    g_gameReg->GetPlayer(1).m_maxGruntz = combo->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(1).m_maxGruntz = combo->GetCurSel() + 1;
     BroadcastPlayerSlotChanges();
 }
 
 RVA(0x000c4f80, 0x33)
 void CMultiStartDlg::OnSelchangeMaxgruntz3() {
     CComboBox* combo = GetMaxGruntzComboBox(2);
-    g_gameReg->GetPlayer(2).m_maxGruntz = combo->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(2).m_maxGruntz = combo->GetCurSel() + 1;
     BroadcastPlayerSlotChanges();
 }
 
 RVA(0x000c4fd0, 0x33)
 void CMultiStartDlg::OnSelchangeMaxgruntz4() {
     CComboBox* combo = GetMaxGruntzComboBox(3);
-    g_gameReg->GetPlayer(3).m_maxGruntz = combo->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(3).m_maxGruntz = combo->GetCurSel() + 1;
     BroadcastPlayerSlotChanges();
 }
 
@@ -1204,7 +1204,7 @@ void CMultiStartDlg::HandleChangeReady(i32 slot) {
         return;
     }
     b32 checked = readyCheck->GetCheck();
-    CPlayerSlot* player = &g_gameReg->GetPlayer(slot);
+    CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(slot);
     if (!player) {
         return;
     }

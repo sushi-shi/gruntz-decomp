@@ -38,7 +38,7 @@ BOOL CALLBACK Multi_PauseDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) 
     switch (msg) {
         case WM_INITDIALOG:
             NetLobby::g_curDlg = hDlg;
-            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            g_currentMulti = static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState());
             Multi_PauseDlg_Init(hDlg, g_currentMulti);
             GetAsyncKeyState(VK_PAUSE);
             return true;
@@ -91,7 +91,7 @@ BOOL CALLBACK Multi_OptionzDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam
     switch (msg) {
         case WM_INITDIALOG:
             NetLobby::g_curDlg = hDlg;
-            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            g_currentMulti = static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState());
             Multi_OptionzDlg_Init(hDlg, g_currentMulti);
             return true;
         case WM_COMMAND:
@@ -136,7 +136,7 @@ BOOL CALLBACK Multi_MenuDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             NetLobby::g_curDlg = hDlg;
-            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            g_currentMulti = static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState());
             Multi_MenuDlg_Init(hDlg, g_currentMulti);
             return true;
         case WM_COMMAND:
@@ -184,7 +184,7 @@ BOOL CALLBACK Multi_SyncDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
             NetLobby::g_curDlg = hDlg;
-            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            g_currentMulti = static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState());
             Multi_SyncDlg_Init(hDlg, g_currentMulti);
             return true;
         case WM_COMMAND:
@@ -254,7 +254,7 @@ BOOL CALLBACK Multi_DropPlayerDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPa
     switch (msg) {
         case WM_INITDIALOG:
             NetLobby::g_curDlg = hDlg;
-            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            g_currentMulti = static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState());
             Multi_DropPlayerDlg_Init(hDlg, g_currentMulti);
             return true;
         case WM_COMMAND:
@@ -364,7 +364,7 @@ BOOL CALLBACK Multi_DropInDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
     switch (msg) {
         case WM_INITDIALOG:
             NetLobby::g_curDlg = hDlg;
-            g_currentMulti = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+            g_currentMulti = static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState());
             Multi_DropInDlg_Init(hDlg, g_currentMulti);
             return true;
         case WM_COMMAND:

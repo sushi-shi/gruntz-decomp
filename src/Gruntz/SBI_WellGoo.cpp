@@ -50,14 +50,14 @@ b32 CSBI_WellGoo::Init(
         return false;
     }
     m_fillSurface =
-        g_gameReg->World()->GetDirectDrawMgr()->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
+        g_pGruntzMgr->World()->GetDirectDrawMgr()->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
     if (m_fillSurface == NULL) {
         return false;
     }
-    i32 colorIndex = IDX(g_gameReg->GetPlayer(g_curPlayer).GetColor());
-    CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, 0);
+    i32 colorIndex = IDX(g_pGruntzMgr->GetPlayer(g_curPlayer).GetColor());
+    CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, 0);
     if (shadeTable == NULL) {
-        shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+        shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
     }
 
     SetFrame(m_world->FindFrame(key, WELL_GOO_FRAME_FILL));
@@ -107,7 +107,7 @@ b32 CSBI_WellGoo::Draw() {
         return true;
     }
 
-    CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
+    CVirtPage* target = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
     m_bottomImage->RenderFrame(target, m_centerX, m_rect.bottom + 3, 0);
 
     double fillHeight =
@@ -135,7 +135,7 @@ b32 CSBI_WellGoo::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
-    CWap* world = g_gameReg->World();
+    CWap* world = g_pGruntzMgr->World();
     if (world == NULL) {
         return false;
     }
@@ -163,16 +163,16 @@ b32 CSBI_WellGoo::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
         case SERIAL_POSTLOAD: {
             // Retail bug: Init has made a surface already, and it is lost here without being
             // removed.
-            m_fillSurface = g_gameReg->World()
+            m_fillSurface = g_pGruntzMgr->World()
                                 ->GetDirectDrawMgr()
                                 ->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
             if (m_fillSurface == NULL) {
                 return false;
             }
-            i32 colorIndex = IDX(g_gameReg->GetPlayer(g_curPlayer).GetColor());
-            CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, 0);
+            i32 colorIndex = IDX(g_pGruntzMgr->GetPlayer(g_curPlayer).GetColor());
+            CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, 0);
             if (shadeTable == NULL) {
-                shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+                shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
             }
             SetImageShadeMode(m_frame, SHADE_PAL_16);
             SetImageShadeTable(m_frame, shadeTable);

@@ -1006,7 +1006,7 @@ b32 CMiniMap::OnRButtonUp(u16, i32 cursorX, i32 cursorY) {
     if (!ScreenPointToCell(cursorX, cursorY, &cell, MINIMAP_SNAP_MARGIN_PX)) {
         return false;
     }
-    g_gameReg->GetGruntMgr()->OnAction(
+    g_pGruntzMgr->GetGruntMgr()->OnAction(
         cell.x * TILE_SIZE_PX + TILE_HALF_PX,
         cell.y * TILE_SIZE_PX + TILE_HALF_PX,
         0,

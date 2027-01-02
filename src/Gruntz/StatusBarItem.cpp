@@ -18,7 +18,7 @@ b32 CStatusBarItem::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
-    if (g_gameReg->World() == NULL) {
+    if (g_pGruntzMgr->World() == NULL) {
         return false;
     }
     switch (mode) {

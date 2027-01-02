@@ -115,7 +115,7 @@ b32 CVoiceMgr::PlayGruntVoice(
     }
     // Retail bug: the roll has 101 values and 0 passes, so a voice of 0 percent, as every one
     // without an entry is, is still heard one time in 101. It should be held against 1 to 100.
-    if (percent < 100 && g_gameReg->GetRandomNumber(0, 100) > percent) {
+    if (percent < 100 && g_pGruntzMgr->GetRandomNumber(0, 100) > percent) {
         return false;
     }
     if (priority == VOICE_DEFAULT_PRIORITY) {
@@ -146,20 +146,20 @@ b32 CVoiceMgr::PlayGruntVoice(
         if (secondSourceObjectId == grunt->GetSpriteObject()->GetObjectId()) {
             slotIndex = 1;
             if (firstPriority != 0 && m_streamVoices[0] != NULL) {
-                m_streamVoices[0]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+                m_streamVoices[0]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
             }
         } else if (secondPriority != 0 && m_streamVoices[1] != NULL) {
-            m_streamVoices[1]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+            m_streamVoices[1]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
         }
     } else {
         slotIndex = 1;
         if (firstSourceObjectId == grunt->GetSpriteObject()->GetObjectId()) {
             slotIndex = 0;
             if (secondPriority != 0 && m_streamVoices[1] != NULL) {
-                m_streamVoices[1]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+                m_streamVoices[1]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
             }
         } else if (firstPriority != 0 && m_streamVoices[0] != NULL) {
-            m_streamVoices[0]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+            m_streamVoices[0]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
         }
     }
     if (m_streamVoices[slotIndex] == NULL) {
@@ -212,7 +212,7 @@ b32 CVoiceMgr::PlayVoice(
     if (percent == VOICE_DEFAULT_PERCENT) {
         percent = g_ButeMgr.GetInt(voiceSection, "Per", 100);
     }
-    if (percent < 100 && g_gameReg->GetRandomNumber(0, 100) > percent) {
+    if (percent < 100 && g_pGruntzMgr->GetRandomNumber(0, 100) > percent) {
         return false;
     }
     if (priority == VOICE_DEFAULT_PRIORITY) {
@@ -244,22 +244,22 @@ b32 CVoiceMgr::PlayVoice(
         if (secondSourceObjectId == sourceObjectId) {
             slotIndex = 1;
             if (firstPriority != 0 && m_streamVoices[0] != NULL) {
-                m_streamVoices[0]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+                m_streamVoices[0]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
             }
             // Retail bug: the other three arms test the stream here. A voice without a speaker does
             // not turn this one down.
         } else if (secondPriority != 0 && sourceObjectId != 0) {
-            m_streamVoices[1]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+            m_streamVoices[1]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
         }
     } else {
         slotIndex = 1;
         if (firstSourceObjectId == sourceObjectId) {
             slotIndex = 0;
             if (secondPriority != 0 && m_streamVoices[1] != NULL) {
-                m_streamVoices[1]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+                m_streamVoices[1]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
             }
         } else if (firstPriority != 0 && m_streamVoices[0] != NULL) {
-            m_streamVoices[0]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+            m_streamVoices[0]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
         }
     }
     if (m_streamVoices[slotIndex] == NULL) {
@@ -312,7 +312,7 @@ b32 CVoiceMgr::PlayWarlordVoice(
     if (percent == VOICE_DEFAULT_PERCENT) {
         percent = g_ButeMgr.GetInt(voiceSection, "Per", 100);
     }
-    if (percent < 100 && g_gameReg->GetRandomNumber(0, 100) > percent) {
+    if (percent < 100 && g_pGruntzMgr->GetRandomNumber(0, 100) > percent) {
         return false;
     }
     if (priority == VOICE_DEFAULT_PRIORITY) {
@@ -340,20 +340,20 @@ b32 CVoiceMgr::PlayWarlordVoice(
         if (secondSourceObjectId == sourceObjectId) {
             slotIndex = 1;
             if (firstPriority != 0 && m_streamVoices[0] != NULL) {
-                m_streamVoices[0]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+                m_streamVoices[0]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
             }
         } else if (secondPriority != 0 && m_streamVoices[1] != NULL) {
-            m_streamVoices[1]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+            m_streamVoices[1]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
         }
     } else {
         slotIndex = 1;
         if (firstSourceObjectId == sourceObjectId) {
             slotIndex = 0;
             if (secondPriority != 0 && m_streamVoices[1] != NULL) {
-                m_streamVoices[1]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+                m_streamVoices[1]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
             }
         } else if (firstPriority != 0 && m_streamVoices[0] != NULL) {
-            m_streamVoices[0]->SetVolumePercent(g_gameReg->GetVoiceVolume() / 2);
+            m_streamVoices[0]->SetVolumePercent(g_pGruntzMgr->GetVoiceVolume() / 2);
         }
     }
     if (m_streamVoices[slotIndex] == NULL) {
@@ -496,11 +496,11 @@ CRezItm* CVoiceMgr::SelectVoiceVariant(i32 voiceGroup, i32 variantIndex) {
 
     i32 selectedIndex = variantIndex;
     if (selectedIndex == VOICE_ANY_VARIANT || selectedIndex >= group->GetCount()) {
-        selectedIndex = g_gameReg->GetRandomNumber(0, group->GetCount() - 1);
+        selectedIndex = g_pGruntzMgr->GetRandomNumber(0, group->GetCount() - 1);
         if (group->GetCount() > 1) {
             i32 tries = 5;
             while (selectedIndex == group->GetLastPicked() && tries > 0) {
-                selectedIndex = g_gameReg->GetRandomNumber(0, group->GetCount() - 1);
+                selectedIndex = g_pGruntzMgr->GetRandomNumber(0, group->GetCount() - 1);
                 tries--;
             }
         }

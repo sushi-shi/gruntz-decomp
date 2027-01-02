@@ -106,7 +106,7 @@ b32 CGrunt::UpdateTimeBombz() {
                     m_arrivalCell.x + 5,
                     m_arrivalCell.y + 5
                 );
-                g_gameReg->GetMapMgr()->SetClipRect(&box);
+                g_pGruntzMgr->GetMapMgr()->SetClipRect(&box);
 
                 CDWordArray ring;
                 ring.Add(((m_arrivalCell.x - 2) << 16) | (m_arrivalCell.y - 2));
@@ -130,21 +130,21 @@ b32 CGrunt::UpdateTimeBombz() {
                     DWORD tile = ring.GetAt(choice);
                     i32 col = HIWORD(tile);
                     i32 row = LOWORD(tile);
-                    CMapMgr* grid = g_gameReg->GetMapMgr();
-                    if (g_gameReg->GetMapMgr()->IsValidTile(col, row)) {
+                    CMapMgr* grid = g_pGruntzMgr->GetMapMgr();
+                    if (g_pGruntzMgr->GetMapMgr()->IsValidTile(col, row)) {
                         i32 flags = grid->CellFlagsAt(col, row);
                         if ((flags & BRICKZ_BLOCKED_MASK) == 0) {
                             if (MoveToTile(col, row, 0, GetBlockedMask(), 1, 0)) {
                                 m_aiState = AISTATE_COOLDOWN;
                                 ResetDwell();
-                                g_gameReg->GetMapMgr()->SetClipRect(NULL);
+                                g_pGruntzMgr->GetMapMgr()->SetClipRect(NULL);
                                 return true;
                             }
                         }
                     }
                     ring.RemoveAt(choice, 1);
                 }
-                g_gameReg->GetMapMgr()->SetClipRect(NULL);
+                g_pGruntzMgr->GetMapMgr()->SetClipRect(NULL);
                 m_aiState = AISTATE_SEEK;
             }
             break;
@@ -162,9 +162,10 @@ b32 CGrunt::UpdateTimeBombz() {
         POSITION pos = CoordHead();
         CPoint step = *GetNextCoord(pos);
         CPoint next = *GetCoordAt(pos);
-        if ((g_gameReg->GetMapMgr()->CellFlagsAt(next.x, next.y) & IDX(CELL_FLAG_BREAKABLE)) != 0) {
+        if ((g_pGruntzMgr->GetMapMgr()->CellFlagsAt(next.x, next.y) & IDX(CELL_FLAG_BREAKABLE))
+            != 0) {
             DeletePathList();
-            g_gameReg->GetGruntMgr()->UseTool(
+            g_pGruntzMgr->GetGruntMgr()->UseTool(
                 m_playerIndex,
                 m_unitIndex,
                 TileCenterPixel(step.x),
@@ -177,7 +178,8 @@ b32 CGrunt::UpdateTimeBombz() {
     }
     if (!CoordsEmpty()) {
         CPoint step = *GetHeadCoord();
-        if ((g_gameReg->GetMapMgr()->CellFlagsAt(step.x, step.y) & IDX(CELL_FLAG_BREAKABLE)) != 0) {
+        if ((g_pGruntzMgr->GetMapMgr()->CellFlagsAt(step.x, step.y) & IDX(CELL_FLAG_BREAKABLE))
+            != 0) {
             SetArrivalCell(step);
             DeletePathList();
             m_aiState = AISTATE_BACK_OFF_THEN_SEEK;

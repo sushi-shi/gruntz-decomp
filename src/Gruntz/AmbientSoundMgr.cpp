@@ -351,8 +351,8 @@ void CAmbientSound::Update(i32 x, i32 y, b32 immediate) {
         if (inRange == false) {
             return;
         }
-        if (g_gameReg->IsSoundEnabled() == false
-            || g_gameReg->m_ambientSoundMgr->IsEnabled() == false) {
+        if (g_pGruntzMgr->IsSoundEnabled() == false
+            || g_pGruntzMgr->m_ambientSoundMgr->IsEnabled() == false) {
             return;
         }
         if (immediate != false) {
@@ -463,16 +463,16 @@ i32 AmbientSound(CDynamic* obj) {
             obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
         }
         CSound* cue = sprite->m_soundCue;
-        if (cue != NULL && g_gameReg != NULL) {
+        if (cue != NULL && g_pGruntzMgr != NULL) {
             RECT region;
             CopyRect(&region, &obj->m_hitRect);
             if (record->m_minX > 0 || record->m_maxX > 0) {
                 SetRect(&region, record->m_minX, record->m_minY, record->m_maxX, record->m_maxY);
             }
-            if (g_gameReg->m_ambientSoundMgr != NULL) {
+            if (g_pGruntzMgr->m_ambientSoundMgr != NULL) {
                 CAmbientSound* placed;
                 if (obj->m_moveRect.top > 0) {
-                    placed = g_gameReg->m_ambientSoundMgr->AddRandom(
+                    placed = g_pGruntzMgr->m_ambientSoundMgr->AddRandom(
                         cue->GetSound(),
                         VOLUME_PCT_MAX,
                         &region,
@@ -485,7 +485,7 @@ i32 AmbientSound(CDynamic* obj) {
                     );
                 } else {
                     placed =
-                        g_gameReg->m_ambientSoundMgr
+                        g_pGruntzMgr->m_ambientSoundMgr
                             ->Add(cue->GetSound(), VOLUME_PCT_MAX, &region, obj->GetDamage(), 0);
                 }
                 if (placed != NULL && obj->m_attackRect.top > 0) {
@@ -526,8 +526,8 @@ i32 SpotAmbientSound(CDynamic* obj) {
             obj->ClearFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
             record->m_positionedSound = NULL;
             CSound* cue = sprite->m_soundCue;
-            if (cue != NULL && g_gameReg != NULL) {
-                CAmbientSoundMgr* worldSounds = g_gameReg->m_ambientSoundMgr;
+            if (cue != NULL && g_pGruntzMgr != NULL) {
+                CAmbientSoundMgr* worldSounds = g_pGruntzMgr->m_ambientSoundMgr;
                 if (worldSounds != NULL) {
                     POINT position;
                     position.x = obj->m_screenX;
@@ -550,7 +550,7 @@ i32 SpotAmbientSound(CDynamic* obj) {
         case ACT_LEAVE_ACTIVE_REGION: {
             CAmbientPosSound* sound = record->m_positionedSound;
             if (sound != NULL) {
-                g_gameReg->m_ambientSoundMgr->Remove(sound);
+                g_pGruntzMgr->m_ambientSoundMgr->Remove(sound);
                 record->m_positionedSound = NULL;
                 record->SetEventCode(AMBIENT_SOUND_UNPLACED);
             }
@@ -589,7 +589,7 @@ void CRandomAmbientSound::Update(i32 x, i32 y, b32 immediate) {
     m_playPhase ^= 1;
     if (m_playPhase != false) {
         m_countdownMs =
-            g_gameReg->GetRandomNumber(m_playDuration.GetMin(), m_playDuration.GetMax());
+            g_pGruntzMgr->GetRandomNumber(m_playDuration.GetMin(), m_playDuration.GetMax());
         i32 fadeMs = m_countdownMs / 2;
         if (fadeMs > AMBIENT_FADE_MS) {
             fadeMs = AMBIENT_FADE_MS;
@@ -597,7 +597,7 @@ void CRandomAmbientSound::Update(i32 x, i32 y, b32 immediate) {
         SetPlaying(true, VOLUME_PCT_MAX, fadeMs);
     } else {
         m_countdownMs =
-            g_gameReg->GetRandomNumber(m_silenceDuration.GetMin(), m_silenceDuration.GetMax());
+            g_pGruntzMgr->GetRandomNumber(m_silenceDuration.GetMin(), m_silenceDuration.GetMax());
         i32 fadeMs = m_countdownMs / 2;
         if (fadeMs > AMBIENT_FADE_MS) {
             fadeMs = AMBIENT_FADE_MS;
@@ -615,6 +615,6 @@ void CRandomAmbientSound::SetTimes(
 ) {
     m_playDuration.Set(playDurationMin, playDurationMax);
     m_silenceDuration.Set(silenceDurationMin, silenceDurationMax);
-    m_countdownMs = g_gameReg->GetRandomNumber(playDurationMin, playDurationMax);
+    m_countdownMs = g_pGruntzMgr->GetRandomNumber(playDurationMin, playDurationMax);
     m_playPhase = true;
 }

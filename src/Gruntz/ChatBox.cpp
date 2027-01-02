@@ -48,10 +48,10 @@ void CGruntzChatBox::SetPos(i32 layout) {
 
     if (layout == CHATBOX_WITH_RIGHT_STATUSBAR || layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
         m_originX = 0;
-        m_originY = g_gameReg->GetModeSize().cy - 66;
+        m_originY = g_pGruntzMgr->GetModeSize().cy - 66;
     } else if (layout == CHATBOX_WITH_LEFT_STATUSBAR) {
         m_originX = 160;
-        m_originY = g_gameReg->GetModeSize().cy - 66;
+        m_originY = g_pGruntzMgr->GetModeSize().cy - 66;
     }
     m_gameText->m_reserved34 = 1;
 }
@@ -62,8 +62,8 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
         return;
     }
 
-    if (g_gameReg->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
-        CMulti* multi = static_cast<CMulti*>(g_gameReg->GetCurrentState());
+    if (g_pGruntzMgr->GetCurrentState()->GetType() == GAMESTATE_MULTI) {
+        CMulti* multi = static_cast<CMulti*>(g_pGruntzMgr->GetCurrentState());
         // The temporary shares m_inputText storage. Broadcasting can modify that buffer
         // without CString copy-on-write or updating its cached length.
         char* input = const_cast<char*>(static_cast<const char*>(m_gameText->GetCurInput()));
@@ -80,7 +80,7 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
                 CString text;
                 text.Format("STATEZ_CREDITZ_PALETTEZ_%s", static_cast<const char*>(resourceName));
 
-                CRezItm* source = g_gameReg->GetRezMgr()->GetRezFromPath(
+                CRezItm* source = g_pGruntzMgr->GetRezMgr()->GetRezFromPath(
                     static_cast<const char*>(text),
                     REZ_TAG_TXT
                 );
@@ -103,14 +103,14 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
                             continue;
                         }
                         if (bute.GetInt(text, "NonCheat", 0) == 1) {
-                            if (g_gameReg->GetCheatMgr()->AddNonCheat(
+                            if (g_pGruntzMgr->GetCheatMgr()->AddNonCheat(
                                     static_cast<const char*>(code),
                                     bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT))
                                 )) {
                                 enabled++;
                             }
                         } else {
-                            if (g_gameReg->GetCheatMgr()->SetCheat(
+                            if (g_pGruntzMgr->GetCheatMgr()->SetCheat(
                                     static_cast<const char*>(code),
                                     bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT)),
                                     0
@@ -124,12 +124,12 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
                             "Congratulations!  You have just enabled %d new cheats!\n",
                             enabled
                         );
-                        g_gameReg->AddChatText(static_cast<const char*>(text));
+                        g_pGruntzMgr->AddChatText(static_cast<const char*>(text));
                     }
                 }
             }
         } else {
-            g_gameReg->GetCheatMgr()->TryCheat(m_gameText->GetCurInput());
+            g_pGruntzMgr->GetCheatMgr()->TryCheat(m_gameText->GetCurInput());
         }
     }
     m_gameText->EndInput();
@@ -190,17 +190,17 @@ RVA(0x00021140, 0xda)
 b32 CGruntzChatBox::HitTest(i32 x, i32 y) {
     if (m_inputActive) {
         if (m_layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
-            if ((x < 64 && y >= g_gameReg->GetModeSize().cy - 64)
-                || (x > 64 && y >= g_gameReg->GetModeSize().cy - 32)) {
+            if ((x < 64 && y >= g_pGruntzMgr->GetModeSize().cy - 64)
+                || (x > 64 && y >= g_pGruntzMgr->GetModeSize().cy - 32)) {
                 return true;
             }
         } else {
             // Retail bug: the left part is not moved by m_originX as the right one is. With the
             // status bar on the left a click on the face in the chat box goes through to the
             // level.
-            if ((x < 64 && y >= g_gameReg->GetModeSize().cy - 64)
+            if ((x < 64 && y >= g_pGruntzMgr->GetModeSize().cy - 64)
                 || (x > m_originX + 64 && x < m_originX + 480
-                    && y >= g_gameReg->GetModeSize().cy - 32)) {
+                    && y >= g_pGruntzMgr->GetModeSize().cy - 32)) {
                 return true;
             }
         }

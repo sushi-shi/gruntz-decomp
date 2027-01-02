@@ -66,7 +66,7 @@ b32 CSBI_Image::Draw() {
         CImage* image = m_frame;
         if (image != NULL) {
             image->RenderFrame(
-                g_gameReg->World()->GetPageMgr()->GetBackPage(),
+                g_pGruntzMgr->World()->GetPageMgr()->GetBackPage(),
                 m_rect.left + image->GetAnchorX(),
                 m_rect.top + image->GetAnchorY(),
                 0
@@ -81,7 +81,7 @@ b32 CSBI_Image::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
     if (ar == NULL) {
         return false;
     }
-    CWap* world = g_gameReg->World();
+    CWap* world = g_pGruntzMgr->World();
     if (world == NULL) {
         return false;
     }

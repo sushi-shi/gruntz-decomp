@@ -79,8 +79,8 @@ public:
             if (m_isPlaying != false) {
                 return;
             }
-            if (g_gameReg->IsSoundEnabled() == false
-                || g_gameReg->m_ambientSoundMgr->IsEnabled() == false) {
+            if (g_pGruntzMgr->IsSoundEnabled() == false
+                || g_pGruntzMgr->m_ambientSoundMgr->IsEnabled() == false) {
                 return;
             }
             if (rampMs == 0) {

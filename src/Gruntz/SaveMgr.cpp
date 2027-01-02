@@ -95,15 +95,15 @@ b32 CSaveMgr::Save(char* savePath, i32 messageId) {
     file.Close();
     Decode();
     if (savePath != NULL) {
-        CPlay* state = static_cast<CPlay*>(g_gameReg->GetCurrentState());
-        g_gameReg->World()->GetPageMgr()->CopyFrontToOverlay();
+        CPlay* state = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
+        g_pGruntzMgr->World()->GetPageMgr()->CopyFrontToOverlay();
         state->DrawSaveMessage(messageId);
-        if (!Archive_Save(g_gameReg, savePath)) {
+        if (!Archive_Save(g_pGruntzMgr, savePath)) {
             return false;
         }
         if (!SaveOverlayBufferShot(
-                g_gameReg->m_settings,
-                g_gameReg,
+                g_pGruntzMgr->m_settings,
+                g_pGruntzMgr,
                 SCREEN_HALF_W_PX,
                 SCREEN_HALF_H_PX,
                 savePath,
@@ -201,17 +201,17 @@ b32 CSaveMgr::VerifySlot(SaveSlot* slot) {
     b32 isCustom = slot->m_isCustom;
     const char* levelName = (!isBattlez && !isCustom) ? "" : slot->m_levelName;
     i32 checksum =
-        g_gameReg
+        g_pGruntzMgr
             ->GetLevelCRC(!isBattlez, isBattlez, isCustom, slot->m_levelId, CString(levelName));
     if (checksum == 0) {
-        g_gameReg->DisplayMessage(
+        g_pGruntzMgr->DisplayMessage(
             "The level that this game was saved on does not exist!\n\nThis "
             "saved game cannot be loaded and should be deleted."
         );
         return false;
     }
     if (slot->m_levelChecksum != checksum) {
-        g_gameReg->DisplayMessage(
+        g_pGruntzMgr->DisplayMessage(
             "The level that this game was saved on has changed!\n\nThis "
             "saved game cannot be loaded and should be deleted."
         );
@@ -229,7 +229,7 @@ i32 CSaveMgr::ComputeLevelChecksum(SaveSlot* slot) {
     b32 isCustom = slot->m_isCustom;
     const char* levelName = (!isBattlez && !isCustom) ? "" : slot->m_levelName;
 
-    return g_gameReg
+    return g_pGruntzMgr
         ->GetLevelCRC(!isBattlez, isBattlez, isCustom, slot->m_levelId, CString(levelName));
 }
 

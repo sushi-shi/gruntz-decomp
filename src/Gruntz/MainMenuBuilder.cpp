@@ -160,7 +160,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
         NULL,
         MENU_ITEM_FLAGS_NONE
     );
-    if (!g_gameReg->GetSaveMgr()->IsCampaignComplete()) {
+    if (!g_pGruntzMgr->GetSaveMgr()->IsCampaignComplete()) {
         item->SetState(MENU_ITEM_DISABLED);
     }
     page->AddItem("CREDITZ", "MENU_MOVIEZ_CREDITZ", IDX(CMD_CREDITS), NULL, MENU_ITEM_FLAGS_NONE);
@@ -180,7 +180,7 @@ b32 BuildMainMenu(CMenuTree* menuTree, i32 previousStateId) {
         delete page;
         return false;
     }
-    completedLevel = g_gameReg->GetSaveMgr()->GetCompletedLevel();
+    completedLevel = g_pGruntzMgr->GetSaveMgr()->GetCompletedLevel();
     page->AddItem("TRAINING", "MENU_QUESTZ_TRAINING", 0, "TRAINING", MENU_ITEM_FLAGS_NONE);
     page->AddItem(
         "AREA1",

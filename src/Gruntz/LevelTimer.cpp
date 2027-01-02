@@ -52,7 +52,7 @@ CLevelTimer::CLevelTimer() {
 
 RVA(0x0009bb00, 0x119)
 i32 CLevelTimer::Init(i32 originX, i32 originY) {
-    CImageSet* spr = g_gameReg->World()->FindImageSet("GAME_TIMER");
+    CImageSet* spr = g_pGruntzMgr->World()->FindImageSet("GAME_TIMER");
     m_timerImages = spr;
     if (!spr) {
         return 0;
@@ -106,18 +106,18 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
     if (v == 0) {
 
         Stop();
-        CPlay* ls = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+        CPlay* ls = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
         ls->m_levelTimeExpired = true;
         ls->m_messageBlinkTimer.Start(0x1f4);
-        g_gameReg->GetGruntMgr()->StartPlayerDefeatSequence(g_curPlayer);
-        CPlayerSlot* slot = &g_gameReg->GetPlayer(g_curPlayer);
+        g_pGruntzMgr->GetGruntMgr()->StartPlayerDefeatSequence(g_curPlayer);
+        CPlayerSlot* slot = &g_pGruntzMgr->GetPlayer(g_curPlayer);
         if (slot != NULL) {
             slot->SetEliminated(true);
         }
-        i32 key = g_gameReg->GetPlayer(0).GetWarlordObjectId();
+        i32 key = g_pGruntzMgr->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
             CDynamic* hit =
-                LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, key);
+                LookupObjectById(g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById, key);
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
                 static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->SetDeath();
             }
@@ -126,10 +126,10 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
     }
 
     if (static_cast<u32>(v) < 0xea60) {
-        i32 key = g_gameReg->GetPlayer(0).GetWarlordObjectId();
+        i32 key = g_pGruntzMgr->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
             CDynamic* hit =
-                LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, key);
+                LookupObjectById(g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById, key);
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
                 static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->SetPanic();
             }
@@ -253,7 +253,7 @@ i32 CLevelTimer::Save(CArchiver* ar) {
     if (ar == NULL) {
         return 0;
     }
-    CWap* mgr = g_gameReg->World();
+    CWap* mgr = g_pGruntzMgr->World();
     if (mgr == NULL) {
         return 0;
     }
@@ -302,7 +302,7 @@ i32 CLevelTimer::Load(CArchiver* s) {
     if (s == NULL) {
         return 0;
     }
-    CWap* reg = g_gameReg->World();
+    CWap* reg = g_pGruntzMgr->World();
     if (reg == NULL) {
         return 0;
     }

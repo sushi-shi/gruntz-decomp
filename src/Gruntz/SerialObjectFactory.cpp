@@ -367,7 +367,7 @@ b32 __cdecl GameSerializationCallback(
     }
 
     // byte-evidenced: the last parameter of the Archive family is a long that carries the payload.
-    return g_gameReg->Archive(archive, mode, typeId, reinterpret_cast<long>(payload)) != false;
+    return g_pGruntzMgr->Archive(archive, mode, typeId, reinterpret_cast<long>(payload)) != false;
 }
 
 RVA_COMPGEN(0x0000f2c0, 0x1e, ??_GCGrunt@@UAEPAXI@Z)
@@ -530,7 +530,7 @@ b32 Archive_Assert(CArchiver* ar, i32 mode, const char* file, i32 line) {
         ar->Read(&marker, sizeof(marker));
         if (marker != g_syncCount + SERIAL_SYNC_MARKER_BASE) {
             wsprintfA(g_syncErrMsgBuf, "save/load out of sync at %s, %d", file, line);
-            g_gameReg->DisplayMessage(g_syncErrMsgBuf);
+            g_pGruntzMgr->DisplayMessage(g_syncErrMsgBuf);
             return false;
         }
     }

@@ -65,7 +65,7 @@ i32 CAniPlayer::RenderCel() {
     CImage* cel = m_frameSet->GetAt(m_frameIndex);
     SetFrame(cel);
     if (cel != NULL) {
-        CVirtPage* surfaceCtx = g_gameReg->World()->GetPageMgr()->GetBackPage();
+        CVirtPage* surfaceCtx = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
         cel->RenderFrame(
             surfaceCtx,
             cel->GetAnchorX() + m_rect.left,

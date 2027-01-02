@@ -82,7 +82,7 @@ RVA(0x000eb880, 0xbd)
 b32 CSBI_WarlordHead::Draw() {
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
-        CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
+        CVirtPage* target = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
 
         CImage* background;
         if (m_displayState == IDX(WARLORD_HEAD_VIEWED)) {
@@ -118,7 +118,7 @@ b32 CSBI_WarlordHead::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload)
     if (ar == NULL) {
         return false;
     }
-    if (g_gameReg->World() == NULL) {
+    if (g_pGruntzMgr->World() == NULL) {
         return false;
     }
     switch (mode) {

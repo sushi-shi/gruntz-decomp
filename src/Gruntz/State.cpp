@@ -638,7 +638,7 @@ b32 CState::Load(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
-    if (g_gameReg->World() == NULL) {
+    if (g_pGruntzMgr->World() == NULL) {
         return false;
     }
     ar->Read(&m_levelIndex, sizeof(m_levelIndex));

@@ -21,9 +21,9 @@
 
 #define SELECTION_GROUP_KEY(slot)                                                                  \
     if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {                                  \
-        g_gameReg->GetGruntMgr()->GroupSelectedGruntz(slot);                                       \
+        g_pGruntzMgr->GetGruntMgr()->GroupSelectedGruntz(slot);                                    \
     } else {                                                                                       \
-        g_gameReg->GetGruntMgr()->SelectGroup(slot);                                               \
+        g_pGruntzMgr->GetGruntMgr()->SelectGroup(slot);                                            \
     }
 
 inline void CPlay::UpdateAmbientMusic() {
@@ -31,7 +31,7 @@ inline void CPlay::UpdateAmbientMusic() {
         if (m_introMusicTimer.Expired()) {
             char sequenceName[64];
             wsprintfA(sequenceName, "AMBIENT%d", GetMidi());
-            if (g_gameReg->m_musicEnabled != false) {
+            if (g_pGruntzMgr->m_musicEnabled != false) {
                 m_mgr->m_midi->PlaySequence(sequenceName, true);
             } else {
                 m_mgr->m_midi->SelectSequence(sequenceName);

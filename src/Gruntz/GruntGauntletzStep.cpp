@@ -113,7 +113,7 @@ b32 CGrunt::UpdateGauntletz() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
+                    if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
                         MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
@@ -193,13 +193,13 @@ b32 CGrunt::UpdateGauntletz() {
 
     if (!CoordsEmpty()) {
         CPoint* step = GetHeadCoord();
-        MapCell& cell = g_gameReg->GetMapMgr()->CellAtUnchecked(step->x, step->y);
+        MapCell& cell = g_pGruntzMgr->GetMapMgr()->CellAtUnchecked(step->x, step->y);
         if ((cell.m_flags & IDX(CELL_FLAG_BREAKABLE)) != 0) {
             StopGrunt(1, 1);
             if (!CoordsEmpty()) {
                 DeletePathList();
             }
-            g_gameReg->GetGruntMgr()->UseTool(
+            g_pGruntzMgr->GetGruntMgr()->UseTool(
                 m_playerIndex,
                 m_unitIndex,
                 TileCenterPixel(step->x),

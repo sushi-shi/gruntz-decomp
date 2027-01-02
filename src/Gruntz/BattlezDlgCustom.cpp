@@ -51,11 +51,11 @@ void CBattlezDlgCustom::DoDataExchange(CDataExchange* pDX) {
         DATA(0x00229e44)
         static CString s_custom("custom\\");
         if (h != -1) {
-            if (g_gameReg->IsCustomBattlezLevel(s_custom + fd.name)) {
+            if (g_pGruntzMgr->IsCustomBattlezLevel(s_custom + fd.name)) {
                 list->AddString(CString(fd.name));
             }
             while (_findnext(h, &fd) != -1) {
-                if (g_gameReg->IsCustomBattlezLevel(s_custom + fd.name)) {
+                if (g_pGruntzMgr->IsCustomBattlezLevel(s_custom + fd.name)) {
                     list->AddString(CString(fd.name));
                 }
             }

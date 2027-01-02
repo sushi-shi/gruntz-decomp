@@ -51,7 +51,7 @@ i32 StaticHazard(CDynamic* owner) {
 
 #define UPDATE_HAZARD_TILE_FLAGS(op, mask)                                                         \
     {                                                                                              \
-        CMapMgr* grid = g_gameReg->GetMapMgr();                                                    \
+        CMapMgr* grid = g_pGruntzMgr->GetMapMgr();                                                 \
         i32 row = m_tileRow;                                                                       \
         i32 col = m_tileCol;                                                                       \
         if (static_cast<u32>(col) < grid->m_width && static_cast<u32>(row) < grid->m_height) {     \
@@ -69,7 +69,7 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_tileCol = ScreenPos(m_object).x >> TILE_SHIFT_PX;
     m_tileRow = ScreenPos(m_object).y >> TILE_SHIFT_PX;
     m_object->SetHealth(0);
-    switch (g_gameReg->GetCurrentState()->GetLevelArea()) {
+    switch (g_pGruntzMgr->GetCurrentState()->GetLevelArea()) {
         case AREA_TROUBLE_IN_THE_TROPICZ:
         case AREA_HIGH_ON_SWEETZ:
         case AREA_MINIATURE_MASTERZ:
@@ -90,12 +90,12 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_activeWindow = 0;
     m_idleWindow = m_object->GetDamage();
     m_pulseEpoch = g_frameTime;
-    CAni* entry = g_gameReg->World()->GetAniMgr()->GetAni("LEVEL_STATICHAZARDGO");
+    CAni* entry = g_pGruntzMgr->World()->GetAniMgr()->GetAni("LEVEL_STATICHAZARDGO");
     if (entry != NULL) {
         i32 durationMs = entry->GetDurationMs();
         m_activeWindow = g_ButeMgr.GetInt("Hazardz", "AniPad", 100) + durationMs;
     } else {
-        g_gameReg->ReportError(IDX(IDS_DEFAULT_ERROR), 0x461);
+        g_pGruntzMgr->ReportError(IDX(IDS_DEFAULT_ERROR), 0x461);
     }
     if (m_object->GetDamage() == 0) {
         m_idleWindow = m_activeWindow;
@@ -125,7 +125,7 @@ void CStaticHazard::BuildStateMap() {
 
 RVA(0x000fc0b0, 0xb2)
 i32 CStaticHazard::Idle() {
-    if (g_gameReg->IsEasyMode()) {
+    if (g_pGruntzMgr->IsEasyMode()) {
         return 0;
     }
     u32 phase = g_frameTime - m_pulseEpoch;
@@ -177,7 +177,7 @@ i32 CStaticHazard::UpdateActiveState() {
     if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_EFFECT_FRAME) {
         i32 playerIndex;
         i32 unitIndex;
-        CGrunt* victim = g_gameReg->GetGruntMgr()->FindGruntAtPoint(
+        CGrunt* victim = g_pGruntzMgr->GetGruntMgr()->FindGruntAtPoint(
             m_object->m_screenX,
             m_object->m_screenY,
             &playerIndex,
@@ -185,7 +185,7 @@ i32 CStaticHazard::UpdateActiveState() {
             false
         );
         if (victim != NULL) {
-            g_gameReg->GetGruntMgr()->RemoveGrunt(
+            g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(
                 playerIndex,
                 unitIndex,
                 static_cast<GruntDeathType>(m_object->GetSmarts()),

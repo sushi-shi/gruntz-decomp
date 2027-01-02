@@ -41,7 +41,7 @@
 
 RVA(0x000f0db0, 0x48)
 b32 IsPuddleAt(i32 tileX, i32 tileY) {
-    CGruntMgr* manager = g_gameReg->GetGruntMgr();
+    CGruntMgr* manager = g_pGruntzMgr->GetGruntMgr();
     CPoint tile(tileX, tileY);
     POSITION pos = manager->GetPuddleHeadPosition();
     while (pos != NULL) {
@@ -64,7 +64,7 @@ b32 CGrunt::UpdateGooberz() {
         return true;
     }
     m_defenderPx = m_tilePx;
-    CMapMgr* grid = g_gameReg->GetMapMgr();
+    CMapMgr* grid = g_pGruntzMgr->GetMapMgr();
     grid->SetClipRect(NULL);
 
     i32 tileX = GetCurLocation().x;

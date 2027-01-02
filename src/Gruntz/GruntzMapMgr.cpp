@@ -37,7 +37,7 @@
 
 RVA(0x000810f0, 0xa80)
 i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
-    m_world = g_gameReg->m_world;
+    m_world = g_pGruntzMgr->m_world;
     CPlane* grid = m_world->m_level->m_mainPlane;
     if (grid == NULL) {
         return 0;
@@ -68,7 +68,7 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
             cell->m_objectId = 0;
             cell->m_tileId = -1;
 
-            if (g_gameReg->IsEasyMode()) {
+            if (g_pGruntzMgr->IsEasyMode()) {
                 BridgeTileId bridgeTile = static_cast<BridgeTileId>(tileId);
                 if (bridgeTile == BRIDGETILE_WATER_UP_ALT) {
                     grid->SetValue(tileX, tileY, IDX(BRIDGETILE_WATER_UP));
@@ -79,7 +79,7 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
                 }
             }
 
-            if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+            if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
                 switch (static_cast<BrickTileId>(tileId)) {
                     case BRICKTILE_BROWN_1:
                     case BRICKTILE_RED_1:
@@ -206,9 +206,9 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
         }
     }
 
-    CDynamicMgr* childGroup = g_gameReg->m_world->m_dynamicMgr;
+    CDynamicMgr* childGroup = g_pGruntzMgr->m_world->m_dynamicMgr;
     for (CDynamic* obj = childGroup->GetFirstObject(); obj != NULL;
-         obj = g_gameReg->m_world->m_dynamicMgr->GetNextObject()) {
+         obj = g_pGruntzMgr->m_world->m_dynamicMgr->GetNextObject()) {
 
         if (obj->m_logicRecord->m_dispatch == &ExitTrigger) {
             i32 tileX = obj->m_screenX / TILE_SIZE_PX;

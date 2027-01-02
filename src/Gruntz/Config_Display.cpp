@@ -32,18 +32,18 @@ BOOL CALLBACK Config_DisplayDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lPara
 
 RVA(0x00037870, 0x3c)
 void Display_FillDialog(HWND hDlg) {
-    if (g_gameReg == NULL) {
+    if (g_pGruntzMgr == NULL) {
         return;
     }
-    CheckDlgButton(hDlg, 0x46f, g_gameReg->m_isHighDetail);
-    CheckDlgButton(hDlg, 0x4d5, g_gameReg->IsEffectsEnabled());
+    CheckDlgButton(hDlg, 0x46f, g_pGruntzMgr->m_isHighDetail);
+    CheckDlgButton(hDlg, 0x4d5, g_pGruntzMgr->IsEffectsEnabled());
 }
 
 RVA(0x000378c0, 0x40)
 void Display_ReadDialog(HWND hDlg) {
-    if (g_gameReg == NULL) {
+    if (g_pGruntzMgr == NULL) {
         return;
     }
-    g_gameReg->m_isHighDetail = IsDlgButtonChecked(hDlg, 0x46f);
-    g_gameReg->SetEffectsEnabled(IsDlgButtonChecked(hDlg, 0x4d5));
+    g_pGruntzMgr->m_isHighDetail = IsDlgButtonChecked(hDlg, 0x46f);
+    g_pGruntzMgr->SetEffectsEnabled(IsDlgButtonChecked(hDlg, 0x4d5));
 }

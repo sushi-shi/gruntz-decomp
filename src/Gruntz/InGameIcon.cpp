@@ -161,25 +161,25 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ1") == 0) {
             m_object->m_smarts = IDX(PICKUP_WARPSTONE);
             m_object->m_health = IDX(WARPSTONE_FRAGMENT_FIRST);
-            static_cast<CPlay*>(g_gameReg->GetCurrentState())
+            static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
                 ->SetWarpStonePosition(0, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ2") == 0) {
             m_object->m_smarts = IDX(PICKUP_WARPSTONE);
             m_object->m_health = IDX(WARPSTONE_FRAGMENT_SECOND);
-            static_cast<CPlay*>(g_gameReg->GetCurrentState())
+            static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
                 ->SetWarpStonePosition(1, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ3") == 0) {
             m_object->m_smarts = IDX(PICKUP_WARPSTONE);
             m_object->m_health = IDX(WARPSTONE_FRAGMENT_THIRD);
-            static_cast<CPlay*>(g_gameReg->GetCurrentState())
+            static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
                 ->SetWarpStonePosition(2, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ4") == 0) {
             m_object->m_smarts = IDX(PICKUP_WARPSTONE);
             m_object->m_health = IDX(WARPSTONE_FRAGMENT_FOURTH);
-            static_cast<CPlay*>(g_gameReg->GetCurrentState())
+            static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
                 ->SetWarpStonePosition(3, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WELDERZ") == 0) {
@@ -259,28 +259,28 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
             SetPickupSoundCue("GAME_POWERUP");
             glitter = ICON_GLITTER_POWERUP_RED;
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETW") == 0) {
-            if (g_gameReg->IsEasyMode()) {
+            if (g_pGruntzMgr->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
             m_object->m_smarts = IDX(PICKUP_W);
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETA") == 0) {
-            if (g_gameReg->IsEasyMode()) {
+            if (g_pGruntzMgr->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
             m_object->m_smarts = IDX(PICKUP_A);
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETR") == 0) {
-            if (g_gameReg->IsEasyMode()) {
+            if (g_pGruntzMgr->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
             m_object->m_smarts = IDX(PICKUP_R);
             SetPickupSoundCue("GAME_POWERUP");
         } else if (name.Compare("GAME_INGAMEICONZ_SECRETP") == 0) {
-            if (g_gameReg->IsEasyMode()) {
+            if (g_pGruntzMgr->IsEasyMode()) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 return;
             }
@@ -314,8 +314,8 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         }
     }
 
-    if (GetPickupType() == PICKUP_WARPSTONE && g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
-        CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+    if (GetPickupType() == PICKUP_WARPSTONE && g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
+        CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
         CString levelTag;
         levelTag.Format("Level%i", play->m_levelIndex);
         CString imageSetName;
@@ -326,7 +326,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
 
     if (glitter != ICON_GLITTER_NONE) {
-        m_glitterSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+        m_glitterSprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
             0,
             ScreenPos(m_object).x,
             ScreenPos(m_object).y,
@@ -348,7 +348,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         return;
     }
 
-    g_gameReg->GetMapMgr()->SetObjectIdAt(
+    g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(
         m_object->GetScreenX() >> TILE_SHIFT_PX,
         m_object->GetScreenY() >> TILE_SHIFT_PX,
         m_object->GetObjectId()
@@ -366,13 +366,13 @@ b32 CInGameIcon::SetColor() {
         if (toyType < PICKUP_TOYZ_FIRST || toyType > PICKUP_TOYZ_LAST) {
             return false;
         }
-        i32 colorIndex = IDX(g_gameReg->GetPlayer(playerIndex).GetColor());
+        i32 colorIndex = IDX(g_pGruntzMgr->GetPlayer(playerIndex).GetColor());
         if (colorIndex < 0 || colorIndex >= TINT_COUNT) {
             colorIndex = IDX(TINT_ORANGE);
         }
-        palette = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, false);
+        palette = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, false);
         if (palette == NULL) {
-            palette = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
+            palette = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
         }
     } else if (pickupType == PICKUP_SCROLL || pickupType == PICKUP_WAND) {
         i32 colorIndex;
@@ -399,9 +399,9 @@ b32 CInGameIcon::SetColor() {
                 colorIndex = IDX(TINT_BLACK);
                 break;
         }
-        palette = g_gameReg->GruntPalettes()->GetShadeTable(colorIndex, false);
+        palette = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, false);
         if (palette == NULL) {
-            palette = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
+            palette = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
         }
     } else {
         return true;
@@ -462,7 +462,7 @@ RVA(0x00098340, 0x71)
 i32 CToyPeek::Idle() {
     i32 tileX = GetTileX();
     i32 tileY = (m_object->m_screenY + TOY_PEEK_RISE_PX) >> TILE_SHIFT_PX;
-    if (!m_countdownTiming.Expired() && g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY) != 0) {
+    if (!m_countdownTiming.Expired() && g_pGruntzMgr->GetMapMgr()->ObjectIdAt(tileX, tileY) != 0) {
         return 0;
     }
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -482,12 +482,12 @@ i32 CInGameIcon::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     PickupType pickupType = GetPickupType();
     if (pickupType == PICKUP_TOYBOX) {
-        CMapMgr* tileGrid = g_gameReg->GetMapMgr();
+        CMapMgr* tileGrid = g_pGruntzMgr->GetMapMgr();
         CPoint tile;
         GetScreenTile(&tile);
         i32 cellFlags = tileGrid->CellFlagsAt(tile.x, tile.y);
         if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
-            g_gameReg->GetMapMgr()->SetObjectIdAt(tile.x, tile.y, 0);
+            g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(tile.x, tile.y, 0);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
     } else if ((pickupType == PICKUP_WAND || pickupType == PICKUP_SCROLL)
@@ -495,8 +495,8 @@ i32 CInGameIcon::Idle() {
                && m_colorCycleTimer.Expired()) {
         m_object->SetDrawFill(
             SHADE_PAL_16,
-            g_gameReg->GruntPalettes()
-                ->GetShadeTable(g_gameReg->GetRandomNumber(0, TINT_COUNT - 1), false)
+            g_pGruntzMgr->GruntPalettes()
+                ->GetShadeTable(g_pGruntzMgr->GetRandomNumber(0, TINT_COUNT - 1), false)
         );
         m_colorCycleTimer.Start(250);
     }
@@ -505,14 +505,14 @@ i32 CInGameIcon::Idle() {
 
 inline void CInGameIcon::PlayPickupSound() {
     if (m_pickupSoundCue != NULL
-        && ::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
+        && ::PtInRect(g_pGruntzMgr->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
         m_pickupSoundCue->Play(g_soundVolumePercent, 0, 0, false);
     }
 }
 
 RVA(0x000986b0, 0x30c)
 b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
-    if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == g_curPlayer
+    if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == g_curPlayer
         || GetPickupType() == PICKUP_TOYBOX) {
         PickupType pickupType = GetPickupType();
         if (pickupType == PICKUP_TOYBOX) {
@@ -524,7 +524,7 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
                 fresh = false;
             }
             i32 scrollSpell = m_object->m_faceDirection;
-            CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
+            CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             b32 given;
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 given = false;
@@ -535,7 +535,7 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
             }
             if (given != false) {
                 PlayPickupSound();
-                g_gameReg->GetMapMgr()->SetObjectIdAt(
+                g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(
                     m_object->m_screenX >> TILE_SHIFT_PX,
                     m_object->m_screenY >> TILE_SHIFT_PX,
                     0
@@ -546,17 +546,17 @@ b32 CInGameIcon::GiveToGrunt(i32 playerIndex, i32 unitIndex) {
         } else {
             i32 scrollSpell = m_object->m_faceDirection;
             b32 given =
-                g_gameReg->GetGruntMgr()
+                g_pGruntzMgr->GetGruntMgr()
                     ->GivePickup(playerIndex, unitIndex, pickupType, false, scrollSpell, true);
             if (given != false) {
                 if (pickupType == PICKUP_WARPSTONE) {
-                    CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
+                    CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
                     if (grunt != NULL) {
                         grunt->m_warpstoneAnchorIndex = m_object->m_health;
                     }
                 }
                 PlayPickupSound();
-                g_gameReg->GetMapMgr()->SetObjectIdAt(
+                g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(
                     m_object->m_screenX >> TILE_SHIFT_PX,
                     m_object->m_screenY >> TILE_SHIFT_PX,
                     0
@@ -588,16 +588,16 @@ i32 CInGameIcon::WaitingToRespawn() {
 
         i32 tileX = m_object->m_screenX >> TILE_SHIFT_PX;
         i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
-        i32 occupantId = g_gameReg->GetMapMgr()->ObjectIdAt(tileX, tileY);
+        i32 occupantId = g_pGruntzMgr->GetMapMgr()->ObjectIdAt(tileX, tileY);
         if (occupantId != 0) {
             CDynamic* occupant =
-                LookupObjectById(g_gameReg->World()->GetDynamicMgr()->m_objectsById, occupantId);
+                LookupObjectById(g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById, occupantId);
             if (occupant != NULL) {
                 occupant->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }
-            g_gameReg->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
+            g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
         }
-        g_gameReg->GetMapMgr()->SetObjectIdAt(GetTileX(), GetTileY(), m_object->GetObjectId());
+        g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(GetTileX(), GetTileY(), m_object->GetObjectId());
     }
     return 0;
 }
@@ -648,7 +648,7 @@ b32 CInGameIcon::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 
 RVA(0x00099110, 0x215)
 CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
-    if (g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
+    if (g_pGruntzMgr->GetGameMode() == GAMEMODE_MULTIPLAYER) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         return;
     }
@@ -659,12 +659,12 @@ CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     InGameTextVisibility visibilityMode = static_cast<InGameTextVisibility>(m_object->GetHealth());
     if (visibilityMode == INGAME_TEXT_EASY_ONLY) {
-        if (!g_gameReg->IsEasyMode()) {
+        if (!g_pGruntzMgr->IsEasyMode()) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             return;
         }
     } else if (visibilityMode == INGAME_TEXT_NORMAL_ONLY) {
-        if (g_gameReg->IsEasyMode()) {
+        if (g_pGruntzMgr->IsEasyMode()) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             return;
         }
@@ -701,7 +701,7 @@ i32 CInGameText::Idle() {
 
     i32 playerIndex;
     i32 unitIndex;
-    CGrunt* reader = g_gameReg->GetGruntMgr()->FindGruntAtPoint(
+    CGrunt* reader = g_pGruntzMgr->GetGruntMgr()->FindGruntAtPoint(
         m_object->m_screenX,
         m_object->m_screenY,
         &playerIndex,
@@ -724,7 +724,7 @@ i32 CInGameText::Idle() {
             return 0;
         }
 
-        g_gameReg->PlaySoundInView("GAME_HELPBOOK", m_object->m_screenX, m_object->m_screenY);
+        g_pGruntzMgr->PlaySoundInView("GAME_HELPBOOK", m_object->m_screenX, m_object->m_screenY);
 
         m_lastReaderPlayerIndex = playerIndex;
         m_lastReaderUnitIndex = unitIndex;
@@ -758,7 +758,7 @@ b32 CInGameText::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 RVA(0x00099b10, 0x36)
 void CInGameIcon::SetPickupSoundCue(const char* soundKey) {
     if (soundKey != NULL) {
-        m_pickupSoundCue = g_gameReg->World()->GetSoundMgr()->GetSound(soundKey);
+        m_pickupSoundCue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(soundKey);
     } else {
         m_pickupSoundCue = NULL;
     }

@@ -14,7 +14,7 @@
 
 inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {
     CDynamic* resolved = LookupSpriteObjectById(
-        g_gameReg->World()->GetDynamicMgr()->m_objectsById,
+        g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
         m_sourceObjectId
     );
     if (resolved == NULL) {
@@ -32,7 +32,7 @@ inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {
 
 inline b32 CGruntVoice::PositionIndicatorAtSourceObject() {
     CDynamic* resolved = LookupSpriteObjectById(
-        g_gameReg->World()->GetDynamicMgr()->m_objectsById,
+        g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
         m_sourceObjectId
     );
 

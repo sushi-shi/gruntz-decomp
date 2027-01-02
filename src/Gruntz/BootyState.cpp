@@ -79,12 +79,12 @@
 #include <string.h>
 
 #define STAT(getter, field)                                                                        \
-    ((m_showAreaSummary && g_gameReg->GetStatsMgr()->IsCurrentAreaComplete())                      \
-         ? g_gameReg->GetStatsMgr()->getter()                                                      \
-         : g_gameReg->GetStatsMgr()->field)
+    ((m_showAreaSummary && g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete())                   \
+         ? g_pGruntzMgr->GetStatsMgr()->getter()                                                   \
+         : g_pGruntzMgr->GetStatsMgr()->field)
 
 static inline CSprite* CreateSimpleAnimationSprite(i32 sortKey) {
-    return g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    return g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         0,
         0,
@@ -355,7 +355,11 @@ b32 CBootyState::OnEnter(i32 previousState) {
     m_world->GetPageMgr()->CopyOverlayToBack();
     DissolveFadeIn(80, 1000, 0, true);
 
-    g_gameReg->World()->GetSoundMgr()->PlaySound("BOOTY_LOOP", g_gameReg->GetSoundVolume(), true);
+    g_pGruntzMgr->World()->GetSoundMgr()->PlaySound(
+        "BOOTY_LOOP",
+        g_pGruntzMgr->GetSoundVolume(),
+        true
+    );
     return true;
 }
 
@@ -373,7 +377,7 @@ b32 CBootyState::OnExit(i32 nextState) {
 
 RVA(0x00018f00, 0x4fb)
 b32 CBootyState::ShowSecretz() {
-    if (m_showCampaignSecret && g_gameReg->GetStatsMgr()->IsGamePerfect()) {
+    if (m_showCampaignSecret && g_pGruntzMgr->GetStatsMgr()->IsGamePerfect()) {
         CString title;
         if (!LoadScreen("multi", 0, 0, 0, 0, true)) {
             return false;
@@ -423,8 +427,8 @@ b32 CBootyState::ShowSecretz() {
         return true;
     } else {
         i32 coinPercent =
-            static_cast<i32>(g_gameReg->GetStatsMgr()->GetAreaCoinPercentage() * 100.0f);
-        i32 area = (g_gameReg->GetStatsMgr()->GetLevelNumber() - 1) / QUESTLEVEL_PER_AREA;
+            static_cast<i32>(g_pGruntzMgr->GetStatsMgr()->GetAreaCoinPercentage() * 100.0f);
+        i32 area = (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() - 1) / QUESTLEVEL_PER_AREA;
         i32 cheatCount =
             (coinPercent >= 100) ? BOOTY_CHEATS_PER_AREA : ((coinPercent >= 50) ? 2 : 1);
 
@@ -510,13 +514,14 @@ b32 CBootyState::ShowSecretz() {
 RVA(0x00019540, 0x12a)
 b32 CBootyState::InitWarpstonez() {
     i32 i;
-    m_warpStonePieceIndex = (g_gameReg->GetStatsMgr()->GetLevelNumber() - 1) % QUESTLEVEL_PER_AREA;
+    m_warpStonePieceIndex =
+        (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() - 1) % QUESTLEVEL_PER_AREA;
     m_pieceOrbitRadius = 200;
     m_pieceOrbitAngle = 0;
     m_pieceOrbitX = 0;
     m_pieceOrbitY = 0;
     for (i = 0; i < 4; i++) {
-        m_warpStonePieceSprites[i] = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+        m_warpStonePieceSprites[i] = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
             0,
             0,
             0,
@@ -589,7 +594,7 @@ b32 CBootyState::UpdateWarpstonez() {
 
 RVA(0x00019920, 0x1f0)
 b32 CBootyState::InitRunningGruntz() {
-    CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
+    CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
     if (shadeTable == NULL) {
         return false;
     }
@@ -699,67 +704,68 @@ void CBootyState::GetRandomStartPoint(i32 direction, i32* x, i32* y) {
     }
     switch (static_cast<GruntDirection>(direction)) {
         case DIR_NORTH:
-            *x = g_gameReg->GetRandomNumber(0, SCREEN_W_PX);
+            *x = g_pGruntzMgr->GetRandomNumber(0, SCREEN_W_PX);
             *y = SCREEN_H_PX;
             return;
         case DIR_SOUTH:
-            *x = g_gameReg->GetRandomNumber(0, SCREEN_W_PX);
+            *x = g_pGruntzMgr->GetRandomNumber(0, SCREEN_W_PX);
             *y = 0;
             return;
         case DIR_EAST:
             *x = 0;
-            *y = g_gameReg->GetRandomNumber(0, SCREEN_H_PX);
+            *y = g_pGruntzMgr->GetRandomNumber(0, SCREEN_H_PX);
             return;
         case DIR_WEST:
             *x = SCREEN_W_PX;
-            *y = g_gameReg->GetRandomNumber(0, SCREEN_H_PX);
+            *y = g_pGruntzMgr->GetRandomNumber(0, SCREEN_H_PX);
             return;
         case DIR_NORTHEAST:
-            if (g_gameReg->GetRandomNumber(0, 1)) {
+            if (g_pGruntzMgr->GetRandomNumber(0, 1)) {
                 *x = 0;
-                *y = g_gameReg->GetRandomNumber(0, SCREEN_HALF_H_PX) + SCREEN_HALF_H_PX;
+                *y = g_pGruntzMgr->GetRandomNumber(0, SCREEN_HALF_H_PX) + SCREEN_HALF_H_PX;
                 return;
             }
-            *x = g_gameReg->GetRandomNumber(0, SCREEN_HALF_W_PX);
+            *x = g_pGruntzMgr->GetRandomNumber(0, SCREEN_HALF_W_PX);
             *y = SCREEN_H_PX;
             return;
         case DIR_NORTHWEST:
-            if (g_gameReg->GetRandomNumber(0, 1)) {
+            if (g_pGruntzMgr->GetRandomNumber(0, 1)) {
                 *x = SCREEN_W_PX;
-                *y = g_gameReg->GetRandomNumber(0, SCREEN_HALF_H_PX) + SCREEN_HALF_H_PX;
+                *y = g_pGruntzMgr->GetRandomNumber(0, SCREEN_HALF_H_PX) + SCREEN_HALF_H_PX;
                 return;
             }
-            *x = g_gameReg->GetRandomNumber(0, SCREEN_HALF_W_PX) + SCREEN_HALF_W_PX;
+            *x = g_pGruntzMgr->GetRandomNumber(0, SCREEN_HALF_W_PX) + SCREEN_HALF_W_PX;
             *y = SCREEN_H_PX;
             return;
         case DIR_SOUTHEAST:
-            if (g_gameReg->GetRandomNumber(0, 1)) {
-                *x = g_gameReg->GetRandomNumber(0, SCREEN_HALF_W_PX);
+            if (g_pGruntzMgr->GetRandomNumber(0, 1)) {
+                *x = g_pGruntzMgr->GetRandomNumber(0, SCREEN_HALF_W_PX);
                 *y = 0;
                 return;
             }
             *x = 0;
-            *y = g_gameReg->GetRandomNumber(0, SCREEN_HALF_H_PX);
+            *y = g_pGruntzMgr->GetRandomNumber(0, SCREEN_HALF_H_PX);
             return;
         case DIR_SOUTHWEST:
-            if (g_gameReg->GetRandomNumber(0, 1)) {
-                *x = g_gameReg->GetRandomNumber(0, SCREEN_HALF_W_PX) + SCREEN_HALF_W_PX;
+            if (g_pGruntzMgr->GetRandomNumber(0, 1)) {
+                *x = g_pGruntzMgr->GetRandomNumber(0, SCREEN_HALF_W_PX) + SCREEN_HALF_W_PX;
                 *y = 0;
                 return;
             }
             *x = SCREEN_W_PX;
-            *y = g_gameReg->GetRandomNumber(0, SCREEN_HALF_H_PX);
+            *y = g_pGruntzMgr->GetRandomNumber(0, SCREEN_HALF_H_PX);
             return;
     }
 }
 
 RVA(0x0001a040, 0x55e)
 b32 CBootyState::InitScores() {
-    CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
+    CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
     if (shadeTable == NULL) {
         return false;
     }
-    CShadeTable* toyShadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), true);
+    CShadeTable* toyShadeTable =
+        g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), true);
 
     CRezDir* goKartImagez = m_gruntResources->GetDirFromPath("IMAGEZ_GOKARTGRUNT");
     if (goKartImagez == NULL) {
@@ -779,7 +785,7 @@ b32 CBootyState::InitScores() {
     if (m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)] == NULL) {
         return false;
     }
-    CLightMgr* lightMgr = g_gameReg->GetLightMgr();
+    CLightMgr* lightMgr = g_pGruntzMgr->GetLightMgr();
     CShadeTable* secretShadeTable =
         lightMgr->GetShadeTable(g_ButeMgr.GetInt("Wormhole", "SecretColor", LMCT_RED));
     m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)]->SetImageSetByName("GAME_WORMHOLE");
@@ -939,7 +945,7 @@ b32 CBootyState::UpdateScores() {
                     (s_scoreValueRects[i].top + s_scoreValueRects[i].bottom) / 2 - 16
                 );
                 if (!explosionHeard) {
-                    g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_EXPLOSION1");
+                    g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_EXPLOSION1");
                     explosionHeard = true;
                 }
             }
@@ -1019,7 +1025,7 @@ b32 CBootyState::UpdateScores() {
             m_bombSprites[i]->Hide();
             m_goKartSprites[i]->Hide();
             m_scoreIndex++;
-            g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_EXPLOSION1");
+            g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_EXPLOSION1");
             if (m_scoreIndex >= IDX(BOOTYSTAT_COUNT)) {
                 return true;
             }
@@ -1091,13 +1097,13 @@ void CBootyState::FormatStatValue(CString* text, BootyStatRow row) {
 
 RVA(0x0001b450, 0x1ac)
 b32 CBootyState::InitWarp() {
-    if (g_gameReg->GetStatsMgr()->IsCustomLevel()) {
+    if (g_pGruntzMgr->GetStatsMgr()->IsCustomLevel()) {
         return true;
     }
-    if (g_gameReg->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
+    if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
         return true;
     }
-    CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
+    CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
     if (shadeTable == NULL) {
         return false;
     }
@@ -1119,7 +1125,7 @@ b32 CBootyState::InitWarp() {
         DATA(0x0022af0c)
         static CString s_imageSetName;
         const char* prefix =
-            (i < (g_gameReg->GetStatsMgr()->GetLevelNumber() - 1) % QUESTLEVEL_PER_AREA + 1)
+            (i < (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() - 1) % QUESTLEVEL_PER_AREA + 1)
                 ? "GAME_INGAMEICONZ_"
                 : "BOOTY_DIM";
         s_imageSetName.Format("%sSECRET%c", prefix, s_warpLetters[i]);
@@ -1134,10 +1140,10 @@ b32 CBootyState::InitWarp() {
 // @early-stop
 RVA(0x0001b690, 0x7e0)
 b32 CBootyState::UpdateWarp() {
-    if (g_gameReg->GetStatsMgr()->IsCustomLevel()) {
+    if (g_pGruntzMgr->GetStatsMgr()->IsCustomLevel()) {
         return true;
     }
-    if (g_gameReg->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
+    if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
         return true;
     }
     if (m_warpLetterIndex >= WARPLETTER_COUNT) {
@@ -1145,14 +1151,15 @@ b32 CBootyState::UpdateWarp() {
     }
 
     if (m_skipAnimations) {
-        if (g_gameReg->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)) {
+        if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)) {
             for (i32 i = 0; i < WARPLETTER_COUNT; i++) {
-                if (i <= (g_gameReg->GetStatsMgr()->GetLevelNumber() - 1) % QUESTLEVEL_PER_AREA) {
+                if (i
+                    <= (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() - 1) % QUESTLEVEL_PER_AREA) {
                     m_letterIcons[i]->Hide();
                     m_letterGruntSprites[i]->SetScreenX(s_warpLetterX[i]);
                     m_letterGruntSprites[i]->SetScreenY(WARPLETTER_Y);
                     m_letterGruntSprites[i]->Show();
-                    if (!g_gameReg->GetStatsMgr()->GotWarpLetter(i)) {
+                    if (!g_pGruntzMgr->GetStatsMgr()->GotWarpLetter(i)) {
                         m_letterGruntSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_SOUTH_IDLE");
                         m_letterGruntSprites[i]->SetAnimationByName(
                             "GRUNTZ_NORMALGRUNT_IDLE4",
@@ -1192,14 +1199,14 @@ b32 CBootyState::UpdateWarp() {
     }
 
     if (!m_missingLetterSoundStarted && m_letterGruntSprites[m_warpLetterIndex]->GetScreenY() <= 405
-        && !g_gameReg->GetStatsMgr()->GotWarpLetter(m_warpLetterIndex)) {
+        && !g_pGruntzMgr->GetStatsMgr()->GotWarpLetter(m_warpLetterIndex)) {
         m_missingLetterSoundStarted = true;
-        g_gameReg->World()->GetSoundMgr()->PlaySound("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
+        g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
     }
 
     if (m_missingLetterSoundStarted) {
         CSound* cue =
-            g_gameReg->World()->GetSoundMgr()->GetSound("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
+            g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GRUNTZ_WANDGRUNT_WANDZGRUNTUI1D");
         if (cue == NULL) {
             return true;
         }
@@ -1216,10 +1223,10 @@ b32 CBootyState::UpdateWarp() {
         GetWarpLetterName(&letter, m_warpLetterIndex);
 
         CShadeTable* shadeTable =
-            g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
+            g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
         if (shadeTable != NULL) {
-            if (g_gameReg->GetStatsMgr()->GotWarpLetter(m_warpLetterIndex)) {
-                g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_FLAGRISE");
+            if (g_pGruntzMgr->GetStatsMgr()->GotWarpLetter(m_warpLetterIndex)) {
+                g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_FLAGRISE");
                 m_letterGruntSprites[m_warpLetterIndex]->SetImageSetByName("GRUNTZ_PICKUPS");
                 m_letterGruntSprites[m_warpLetterIndex]->SetAnimationByName(
                     "GRUNTZ_PICKUPS_" + letter,
@@ -1227,10 +1234,10 @@ b32 CBootyState::UpdateWarp() {
                 );
                 m_letterGruntSprites[m_warpLetterIndex]->SetDrawFill(SHADE_PAL_16, shadeTable);
                 m_letterIcons[m_warpLetterIndex]->Hide();
-                g_gameReg->GetVoiceMgr()->PlayVoice(
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
                     NULL,
                     VOICE_PICKUPZ_GENERIC,
-                    g_gameReg->GetRandomNumber(0, 16),
+                    g_pGruntzMgr->GetRandomNumber(0, 16),
                     1,
                     -1,
                     -1
@@ -1247,9 +1254,9 @@ b32 CBootyState::UpdateWarp() {
                 m_letterGruntSprites[m_warpLetterIndex]->SetDrawFill(SHADE_PAL_16, shadeTable);
                 m_letterIcons[m_warpLetterIndex]->Hide();
                 m_warpLetterIndex++;
-                g_gameReg->GetVoiceMgr()->PlayVoice(NULL, VOICE_BOOTY_SOUNDZ, 0, 1, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(NULL, VOICE_BOOTY_SOUNDZ, 0, 1, -1, -1);
                 if (m_warpLetterIndex
-                    == g_gameReg->GetStatsMgr()->GetLevelNumber() % QUESTLEVEL_PER_AREA) {
+                    == g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() % QUESTLEVEL_PER_AREA) {
                     m_warpLetterIndex = WARPLETTER_COUNT;
                     return true;
                 }
@@ -1268,7 +1275,7 @@ b32 CBootyState::UpdateWarp() {
         if (m_letterGruntSprites[m_warpLetterIndex]->GetAnimationCursor().IsComplete()) {
             m_warpLetterIndex++;
             if (m_warpLetterIndex
-                == g_gameReg->GetStatsMgr()->GetLevelNumber() % QUESTLEVEL_PER_AREA) {
+                == g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() % QUESTLEVEL_PER_AREA) {
                 m_warpLetterIndex = WARPLETTER_COUNT;
                 return true;
             }
@@ -1292,7 +1299,7 @@ b32 CBootyState::UpdateWarp() {
 
 RVA(0x0001c070, 0x59)
 b32 CBootyState::InitPerfect() {
-    m_bootyPerfectSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    m_bootyPerfectSprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         -PERFECT_MARGIN_PX,
         240,
@@ -1310,14 +1317,14 @@ b32 CBootyState::InitPerfect() {
 
 RVA(0x0001c0f0, 0xd5)
 b32 CBootyState::UpdatePerfect() {
-    if (!g_gameReg->GetStatsMgr()->IsLevelPerfect(-1)) {
+    if (!g_pGruntzMgr->GetStatsMgr()->IsLevelPerfect(-1)) {
         return true;
     }
     i32 x = m_bootyPerfectSprite->GetScreenX();
     if (x == -PERFECT_MARGIN_PX) {
-        g_gameReg->World()->GetSoundMgr()->PlaySound(
+        g_pGruntzMgr->World()->GetSoundMgr()->PlaySound(
             "BOOTY_PERFECT",
-            g_gameReg->GetSoundVolume(),
+            g_pGruntzMgr->GetSoundVolume(),
             false
         );
     }
@@ -1354,15 +1361,15 @@ b32 CBootyState::OnUpdate() {
     switch (m_sequencePhase) {
         case BOOTYSEQ_START:
             m_sequencePhase = BOOTYSEQ_WARPSTONEZ;
-            g_gameReg->World()->GetSoundMgr()->PlaySound("BOOTY_WARP");
+            g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("BOOTY_WARP");
             // FALL THROUGH
         case BOOTYSEQ_WARPSTONEZ:
             if (!UpdateWarpstonez()) {
                 break;
             }
             m_sequencePhase = BOOTYSEQ_SCORES;
-            g_gameReg->World()->GetSoundMgr()->PlaySound("BOOTY_BOOM");
-            if (m_showAreaSummary && g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()
+            g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("BOOTY_BOOM");
+            if (m_showAreaSummary && g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()
                 && !g_isSecretLevel) {
                 RECT rect = {0, 36, 490, 100};
                 CString text("World Completed!");
@@ -1413,26 +1420,26 @@ b32 CBootyState::OnUpdate() {
             UpdateScores();
             UpdateWarp();
             UpdatePerfect();
-            if (!m_completionHintHandled && !g_gameReg->GetStatsMgr()->IsCustomLevel()) {
+            if (!m_completionHintHandled && !g_pGruntzMgr->GetStatsMgr()->IsCustomLevel()) {
                 CString text;
                 RECT rect;
-                if (g_gameReg->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
-                    if (g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()) {
+                if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
+                    if (g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()) {
                         text = "You have completed training! Now, grab the pebble from my hand.";
                     } else {
                         text = "You are closer to achieving mastery! Keep training!";
                     }
                     SetRect(&rect, 404, 170, 611, SCREEN_H_PX);
                 } else {
-                    if (g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()) {
-                        if (g_gameReg->GetStatsMgr()->GotAllWarpLetters()) {
+                    if (g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()) {
+                        if (g_pGruntzMgr->GetStatsMgr()->GotAllWarpLetters()) {
                             text.Format(
                                 "WARP letterz recovered! Prepare to receive your cheat codez!"
                             );
                         } else {
                             text = "WARP letterz not recovered! No cheatz for you.";
                         }
-                    } else if (g_gameReg->GetStatsMgr()->m_warpLetterFound) {
+                    } else if (g_pGruntzMgr->GetStatsMgr()->m_warpLetterFound) {
                         text = "Keep finding those WARP letterz!";
                     } else {
                         text = "Collect all four WARP letterz to receive secret bonus!";
@@ -1452,7 +1459,7 @@ b32 CBootyState::OnUpdate() {
                     true
                 );
                 m_completionHintHandled = true;
-            } else if (g_gameReg->GetStatsMgr()->IsCustomLevel()) {
+            } else if (g_pGruntzMgr->GetStatsMgr()->IsCustomLevel()) {
                 m_completionHintHandled = true;
             }
             break;
@@ -1541,7 +1548,7 @@ void CBootyState::UpdateText() {
     // left out, so a player who switches back to the game reads "World Completed!" where "Level
     // Completed!" stood.
     if (m_completionTitleVisible) {
-        if (g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()) {
+        if (g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()) {
             RECT rect = {0, 36, 490, 100};
             CString text("World Completed!");
             DrawTextToOverlaySurface(
@@ -1572,24 +1579,24 @@ void CBootyState::UpdateText() {
         }
     }
 
-    if (!g_gameReg->GetStatsMgr()->IsCustomLevel() && m_completionHintVisible) {
+    if (!g_pGruntzMgr->GetStatsMgr()->IsCustomLevel() && m_completionHintVisible) {
         CString text;
         RECT rect;
-        if (g_gameReg->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
-            if (g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()) {
+        if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
+            if (g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()) {
                 text = "You have completed training! Now, grab the pebble from my hand.";
             } else {
                 text = "You are closer to achieving mastery! Keep training!";
             }
             SetRect(&rect, 404, 170, 611, SCREEN_H_PX);
         } else {
-            if (g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()) {
-                if (g_gameReg->GetStatsMgr()->GotAllWarpLetters()) {
+            if (g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()) {
+                if (g_pGruntzMgr->GetStatsMgr()->GotAllWarpLetters()) {
                     text.Format("WARP letterz recovered! Prepare to receive your cheat codez!");
                 } else {
                     text = "WARP letterz not recovered! No cheatz for you.";
                 }
-            } else if (g_gameReg->GetStatsMgr()->m_warpLetterFound) {
+            } else if (g_pGruntzMgr->GetStatsMgr()->m_warpLetterFound) {
                 text = "Keep finding those WARP letterz!";
             } else {
                 text = "Collect all four WARP letterz to receive secret bonus!";
@@ -1630,19 +1637,19 @@ b32 CBootyState::HandleContinueInput() {
         m_skipAnimations = true;
         return true;
     }
-    if (g_gameReg->GetStatsMgr()->IsCustomLevel()) {
-        PostMessage(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
+    if (g_pGruntzMgr->GetStatsMgr()->IsCustomLevel()) {
+        PostMessage(g_pGruntzMgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
     } else {
-        if (!m_showAreaSummary && g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()) {
+        if (!m_showAreaSummary && g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()) {
             m_showAreaSummary = true;
-            g_gameReg->World()->GetSoundMgr()->PlaySound("GRUNTZ_WANDGRUNT_WANDZGRUNTI3A");
-            if (g_gameReg->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)) {
+            g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GRUNTZ_WANDGRUNT_WANDZGRUNTI3A");
+            if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)) {
                 for (i = 0; i < WARPLETTER_COUNT; i++) {
                     m_letterIcons[i]->Hide();
                     m_letterGruntSprites[i]->SetScreenX(s_warpLetterX[i]);
                     m_letterGruntSprites[i]->SetScreenY(WARPLETTER_Y);
                     m_letterGruntSprites[i]->Show();
-                    if (!g_gameReg->GetStatsMgr()->GotWarpLetter(i)) {
+                    if (!g_pGruntzMgr->GetStatsMgr()->GotWarpLetter(i)) {
                         m_letterGruntSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_SOUTH_IDLE");
                         m_letterGruntSprites[i]->SetAnimationByName(
                             "GRUNTZ_NORMALGRUNT_IDLE4",
@@ -1678,10 +1685,10 @@ b32 CBootyState::HandleContinueInput() {
             UpdateText();
             return true;
         }
-        if (m_showAreaSummary && g_gameReg->GetStatsMgr()->IsCurrentAreaComplete()
-            && g_gameReg->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)
+        if (m_showAreaSummary && g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()
+            && g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)
             && m_sequencePhase == BOOTYSEQ_FINISHED
-            && g_gameReg->GetStatsMgr()->GotAllWarpLetters()) {
+            && g_pGruntzMgr->GetStatsMgr()->GotAllWarpLetters()) {
             if (!ShowSecretz()) {
                 return false;
             }
@@ -1690,7 +1697,7 @@ b32 CBootyState::HandleContinueInput() {
             m_sequencePhase = BOOTYSEQ_SECRET_BONUS;
             return true;
         }
-        if (m_sequencePhase == BOOTYSEQ_SECRET_BONUS && g_gameReg->GetStatsMgr()->IsGamePerfect()
+        if (m_sequencePhase == BOOTYSEQ_SECRET_BONUS && g_pGruntzMgr->GetStatsMgr()->IsGamePerfect()
             && !m_showCampaignSecret) {
             m_showCampaignSecret = true;
             if (!ShowSecretz()) {
@@ -1700,13 +1707,13 @@ b32 CBootyState::HandleContinueInput() {
             DissolveFadeIn(80, 1000, 0, true);
             return true;
         }
-        if (g_gameReg->GetStatsMgr()->GetLevelNumber() == IDX(QUESTLEVEL_CAMPAIGN_LAST)) {
+        if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() == IDX(QUESTLEVEL_CAMPAIGN_LAST)) {
             m_world->GetSoundMgr()->StopAllStreams();
-            g_gameReg->PlayMovie(IDX(MOVIE_ENTRY_ENDING));
-            PostMessage(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_CREDITS), 0);
+            g_pGruntzMgr->PlayMovie(IDX(MOVIE_ENTRY_ENDING));
+            PostMessage(g_pGruntzMgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_CREDITS), 0);
         } else {
-            g_gameReg->SetGameLevel(
-                g_gameReg->GetStatsMgr()->GetLevelNumber() % IDX(QUESTLEVEL_TRAINING_LAST) + 1,
+            g_pGruntzMgr->SetGameLevel(
+                g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() % IDX(QUESTLEVEL_TRAINING_LAST) + 1,
                 false,
                 1
             );
@@ -1750,7 +1757,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         return false;
     }
     char area[128];
-    sprintf(area, "AREA%i", IDX(LevelAreaForLevel(g_gameReg->GetStatsMgr()->GetLevelNumber())));
+    sprintf(area, "AREA%i", IDX(LevelAreaForLevel(g_pGruntzMgr->GetStatsMgr()->GetLevelNumber())));
     m_levelResources = m_resourceArchive->GetDirFromPath(area);
     if (m_levelResources == NULL) {
         return false;
@@ -1767,11 +1774,11 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
 
     m_reserved1b4 = 0;
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        if (!g_gameReg->GetPlayer(i).HasJoinedRound()) {
+        if (!g_pGruntzMgr->GetPlayer(i).HasJoinedRound()) {
             continue;
         }
-        CShadeTable* playerShadeTable = g_gameReg->GruntPalettes()->GetShadeTable(
-            IDX(g_gameReg->GetPlayer(i).GetColor()),
+        CShadeTable* playerShadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
+            IDX(g_pGruntzMgr->GetPlayer(i).GetColor()),
             false
         );
         if (playerShadeTable == NULL) {
@@ -1798,7 +1805,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
             m_gruntSprites[i]->SetDrawFill(SHADE_PAL_16, playerShadeTable);
             m_gruntSprites[i]->Hide();
         } else {
-            key.Format("GRUNTZ_NORMALGRUNT_IDLE%d", g_gameReg->GetRandomNumber(0, 1) ? 1 : 4);
+            key.Format("GRUNTZ_NORMALGRUNT_IDLE%d", g_pGruntzMgr->GetRandomNumber(0, 1) ? 1 : 4);
             m_gruntSprites[i] = CreateSimpleAnimationSprite(0);
             if (m_gruntSprites[i] == NULL) {
                 return false;
@@ -1809,7 +1816,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
             m_gruntSprites[i]->Hide();
         }
 
-        BuildPickupIconKey(&key, g_gameReg->GetStatsMgr()->GetMostCollectedTool(i));
+        BuildPickupIconKey(&key, g_pGruntzMgr->GetStatsMgr()->GetMostCollectedTool(i));
         m_toolIcons[i] = CreateSimpleAnimationSprite(0);
         if (m_toolIcons[i] == NULL) {
             return false;
@@ -1820,11 +1827,11 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         m_toolIcons[i]->Hide();
 
         CShadeTable* whiteShadeTable =
-            g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_WHITE), false);
+            g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_WHITE), false);
         if (whiteShadeTable == NULL) {
             return false;
         }
-        BuildPickupIconKey(&key, g_gameReg->GetStatsMgr()->GetMostCollectedToy(i));
+        BuildPickupIconKey(&key, g_pGruntzMgr->GetStatsMgr()->GetMostCollectedToy(i));
         m_toyIcons[i] = CreateSimpleAnimationSprite(0);
         if (m_toyIcons[i] == NULL) {
             return false;
@@ -1834,7 +1841,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         m_toyIcons[i]->SetDrawFill(SHADE_PAL_16, whiteShadeTable);
         m_toyIcons[i]->Hide();
 
-        BuildPickupIconKey(&key, g_gameReg->GetStatsMgr()->GetMostCollectedTimedPowerup(i));
+        BuildPickupIconKey(&key, g_pGruntzMgr->GetStatsMgr()->GetMostCollectedTimedPowerup(i));
         m_timedPowerupIcons[i] = CreateSimpleAnimationSprite(0);
         if (m_timedPowerupIcons[i] == NULL) {
             return false;
@@ -1844,7 +1851,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         m_timedPowerupIcons[i]->SetDrawFill(SHADE_PAL_16, whiteShadeTable);
         m_timedPowerupIcons[i]->Hide();
 
-        BuildPickupIconKey(&key, g_gameReg->GetStatsMgr()->GetMostCollectedCurse(i));
+        BuildPickupIconKey(&key, g_pGruntzMgr->GetStatsMgr()->GetMostCollectedCurse(i));
         m_curseIcons[i] = CreateSimpleAnimationSprite(0);
         if (m_curseIcons[i] == NULL) {
             return false;
@@ -1877,9 +1884,9 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
         CString tabKey;
         CString flagKey;
-        CPlayerSlot* player = &g_gameReg->GetPlayer(i);
+        CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(i);
         CShadeTable* playerShadeTable =
-            g_gameReg->GruntPalettes()->GetShadeTable(IDX(player->GetColor()), false);
+            g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(player->GetColor()), false);
         if (playerShadeTable == NULL) {
             return false;
         }
@@ -1887,7 +1894,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         flagKey.Format("GAME_FORTRESSFLAGZ_%s", static_cast<const char*>(GetWarlord(i)));
 
         m_tabSprites[i] =
-            g_gameReg->World()
+            g_pGruntzMgr->World()
                 ->GetDynamicMgr()
                 ->CreateSprite(0, 0, 0, 0, "DoNothing", WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
         if (m_tabSprites[i] == NULL) {
@@ -1899,7 +1906,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         m_tabSprites[i]->Hide();
 
         m_flagSprites[i] =
-            g_gameReg->World()
+            g_pGruntzMgr->World()
                 ->GetDynamicMgr()
                 ->CreateSprite(0, 0, 0, 0, "DoNothing", WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
         if (m_flagSprites[i] == NULL) {
@@ -1916,8 +1923,8 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         m_tabSprites[i]->Show();
     }
 
-    CShadeTable* winnerShadeTable = g_gameReg->GruntPalettes()->GetShadeTable(
-        IDX(g_gameReg->GetPlayer(GetWinningPlayerIndex()).GetColor()),
+    CShadeTable* winnerShadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
+        IDX(g_pGruntzMgr->GetPlayer(GetWinningPlayerIndex()).GetColor()),
         false
     );
     if (winnerShadeTable == NULL) {
@@ -1959,10 +1966,10 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
     m_winnerWarlordSprite->Show();
 
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        i32 captureCount = g_gameReg->GetStatsMgr()->CountAllFlagCaptures(i);
+        i32 captureCount = g_pGruntzMgr->GetStatsMgr()->CountAllFlagCaptures(i);
         i32 placed = 0;
         for (i32 owner = 0; owner < PLAYER_SLOT_COUNT; owner++) {
-            i32 captured = g_gameReg->GetStatsMgr()->GetFlagCapture(i, owner);
+            i32 captured = g_pGruntzMgr->GetStatsMgr()->GetFlagCapture(i, owner);
             if (captured != 0) {
                 i32 x = s_flagPos[i].x;
                 i32 y = s_flagPos[i].y;
@@ -1996,7 +2003,11 @@ b32 CMultiBootyState::OnEnter(i32 previousState) {
     m_world->GetPageMgr()->CopyOverlayToBack();
     DissolveFadeIn(80, 1000, 0, true);
 
-    g_gameReg->World()->GetSoundMgr()->PlaySound("BOOTY_LOOP", g_gameReg->GetSoundVolume(), true);
+    g_pGruntzMgr->World()->GetSoundMgr()->PlaySound(
+        "BOOTY_LOOP",
+        g_pGruntzMgr->GetSoundVolume(),
+        true
+    );
     return true;
 }
 
@@ -2173,7 +2184,7 @@ CString CMultiBootyState::GetWarlord(i32 playerIndex) {
 RVA(0x0001ecf0, 0x2a)
 i32 CMultiBootyState::GetWinningPlayerIndex() {
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        CPlayerSlot* player = &g_gameReg->GetPlayer(i);
+        CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(i);
         if (player->HasJoinedRound() && !player->IsEliminated()) {
             return player->GetPlayerIndex();
         }
@@ -2189,8 +2200,8 @@ void CMultiBootyState::DrawBattleStats() {
     i32 row;
 
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        if (g_gameReg->GetPlayer(i).HasJoinedRound()) {
-            text.Format("%d", g_gameReg->GetStatsMgr()->GetCursePickupCount(i));
+        if (g_pGruntzMgr->GetPlayer(i).HasJoinedRound()) {
+            text.Format("%d", g_pGruntzMgr->GetStatsMgr()->GetCursePickupCount(i));
             rect.CopyRect(&s_curseCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,
@@ -2204,7 +2215,7 @@ void CMultiBootyState::DrawBattleStats() {
                 true
             );
 
-            text.Format("%d", g_gameReg->GetStatsMgr()->GetTimedPowerupPickupCount(i));
+            text.Format("%d", g_pGruntzMgr->GetStatsMgr()->GetTimedPowerupPickupCount(i));
             rect.CopyRect(&s_powerupCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,
@@ -2218,7 +2229,7 @@ void CMultiBootyState::DrawBattleStats() {
                 true
             );
 
-            text.Format("%d", g_gameReg->GetStatsMgr()->GetToyPickupCount(i));
+            text.Format("%d", g_pGruntzMgr->GetStatsMgr()->GetToyPickupCount(i));
             rect.CopyRect(&s_toyCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,
@@ -2232,7 +2243,7 @@ void CMultiBootyState::DrawBattleStats() {
                 true
             );
 
-            text.Format("%d", g_gameReg->GetStatsMgr()->GetToolPickupCount(i));
+            text.Format("%d", g_pGruntzMgr->GetStatsMgr()->GetToolPickupCount(i));
             rect.CopyRect(&s_toolCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,
@@ -2246,7 +2257,7 @@ void CMultiBootyState::DrawBattleStats() {
                 true
             );
 
-            text.Format("%d", g_gameReg->GetStatsMgr()->m_gruntzSpawnedByPlayer[i]);
+            text.Format("%d", g_pGruntzMgr->GetStatsMgr()->m_gruntzSpawnedByPlayer[i]);
             rect.CopyRect(&s_gruntCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,
@@ -2260,7 +2271,7 @@ void CMultiBootyState::DrawBattleStats() {
                 true
             );
 
-            text.Format("%d", g_gameReg->GetStatsMgr()->GetKillz(i));
+            text.Format("%d", g_pGruntzMgr->GetStatsMgr()->GetKillz(i));
             rect.CopyRect(&s_killCountRects[i]);
             DrawTextToOverlaySurface(
                 m_world,
@@ -2315,7 +2326,7 @@ void CMultiBootyState::DrawBattleStats() {
     }
 
     for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
-        CPlayerSlot* player = &g_gameReg->GetPlayer(i);
+        CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(i);
         if (player->HasJoinedRound()) {
             COLORREF color;
             switch (player->GetColor()) {
@@ -2412,7 +2423,7 @@ b32 CMultiBootyState::OnUpdate() {
     m_world->GetDynamicMgr()->UpdateObjects(true);
     m_world->GetDynamicMgr()->RenderChildren(m_world->GetPageMgr()->GetBackPage());
 
-    u32 seconds = g_gameReg->GetStatsMgr()->m_elapsedTimeMs / MILLIS_PER_SECOND;
+    u32 seconds = g_pGruntzMgr->GetStatsMgr()->m_elapsedTimeMs / MILLIS_PER_SECOND;
     CString text;
     RECT rect;
     SetRect(&rect, 8, 65, 203, 174);
@@ -2481,7 +2492,7 @@ b32 CMultiBootyState::OnPaint() {
 RVA(0x0001f8a0, 0x30)
 b32 CMultiBootyState::HandleContinueInput() {
     if (m_sequencePhase == BOOTYSEQ_FINISHED) {
-        PostMessage(g_gameReg->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
+        PostMessage(g_pGruntzMgr->GetGameWindow()->GetHwnd(), WM_COMMAND, IDX(CMD_MAIN_MENU), 0);
     }
     return true;
 }

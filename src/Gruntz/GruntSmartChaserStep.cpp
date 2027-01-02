@@ -53,7 +53,7 @@ b32 CGrunt::UpdateSmartChaser() {
             continue;
         }
         for (i32 candidateUnit = 0; candidateUnit < TM_UNITS_PER_PLAYER; candidateUnit++) {
-            CGrunt* candidate = g_gameReg->GetGruntMgr()->UnitAt(candidatePlayer, candidateUnit);
+            CGrunt* candidate = g_pGruntzMgr->GetGruntMgr()->UnitAt(candidatePlayer, candidateUnit);
             if (candidate != NULL && candidate->IsEntranceCommitted() != false
                 && candidate->GetPowerupType() != GRUNT_GHOST) {
                 i32 ownRank = WeaponPriority(m_activePickupType);
@@ -158,7 +158,7 @@ b32 CGrunt::UpdateSmartChaser() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
+                    if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
                         MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();

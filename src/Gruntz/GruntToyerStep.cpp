@@ -53,7 +53,7 @@ b32 CGrunt::UpdateToyThief() {
     }
     if (IsGruntAtSavedScreenPos(enemy)
         && IsPtInToyAA(enemy->GetSpriteObject()->m_screenX, enemy->GetSpriteObject()->m_screenY)) {
-        g_gameReg->GetGruntMgr()->UseToy(
+        g_pGruntzMgr->GetGruntMgr()->UseToy(
             m_playerIndex,
             m_unitIndex,
             enemy->GetSpriteObject()->m_screenX,

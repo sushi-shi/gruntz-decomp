@@ -302,8 +302,8 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
 
 RVA(0x00025c20, 0x55)
 b32 CCompConAI::AddGruntz() {
-    if (g_gameReg->GetPlayer(m_playerIndex).IsHumanControlled() == false
-        && g_gameReg->GetPlayer(m_playerIndex).IsActive() != false) {
+    if (g_pGruntzMgr->GetPlayer(m_playerIndex).IsHumanControlled() == false
+        && g_pGruntzMgr->GetPlayer(m_playerIndex).IsActive() != false) {
         for (i32 i = 0; i < m_spawnTiles.GetSize(); i++) {
             this->TrySpawnGrunt(false);
         }

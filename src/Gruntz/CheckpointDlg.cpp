@@ -31,6 +31,6 @@ RVA(0x00023590, 0x31)
 void CCheckpointDlg::OnAgain() {
     CButton* doNotAsk = static_cast<CButton*>(GetDlgItem(IDC_AGAIN));
     i32 checked = doNotAsk->GetCheck();
-    CGruntzMgr* gameManager = g_gameReg;
+    CGruntzMgr* gameManager = g_pGruntzMgr;
     gameManager->m_checkpointPrompts = checked == BST_UNCHECKED;
 }

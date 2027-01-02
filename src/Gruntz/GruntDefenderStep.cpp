@@ -114,12 +114,12 @@ b32 CGrunt::UpdateDefender() {
             }
 
             if (reachArea.PtInRect(CPoint(enemyTile.x, enemyTile.y)) && m_defenderRadius > 1) {
-                RECT searchBounds = g_gameReg->GetMapMgr()->GetSearchBounds();
+                RECT searchBounds = g_pGruntzMgr->GetMapMgr()->GetSearchBounds();
                 CDWordArray savedFlags;
                 for (i32 saveY = searchBounds.top; saveY < searchBounds.bottom + 1; saveY++) {
                     for (i32 saveX = searchBounds.left; saveX < searchBounds.right + 1; saveX++) {
-                        if (g_gameReg->GetMapMgr()->IsValidTile(saveX, saveY)) {
-                            savedFlags.Add(g_gameReg->GetMapMgr()->CellFlagsAt(saveX, saveY));
+                        if (g_pGruntzMgr->GetMapMgr()->IsValidTile(saveX, saveY)) {
+                            savedFlags.Add(g_pGruntzMgr->GetMapMgr()->CellFlagsAt(saveX, saveY));
                         }
                     }
                 }
@@ -129,27 +129,28 @@ b32 CGrunt::UpdateDefender() {
                 for (i32 x = postX - m_defenderRadius; x < postX + m_defenderRadius + 1; x++) {
                     i32 top = postY - m_defenderRadius;
                     i32 bottom = postY + m_defenderRadius;
-                    if (g_gameReg->GetMapMgr()->IsValidTile(x, top)
+                    if (g_pGruntzMgr->GetMapMgr()->IsValidTile(x, top)
                         && (x != enemyTile.x || top != enemyTile.y)) {
-                        g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(x, top) = IDX(CELL_FLAG_SOLID);
+                        g_pGruntzMgr->GetMapMgr()->CellFlagsAtUnchecked(x, top) =
+                            IDX(CELL_FLAG_SOLID);
                     }
-                    if (g_gameReg->GetMapMgr()->IsValidTile(x, bottom)
+                    if (g_pGruntzMgr->GetMapMgr()->IsValidTile(x, bottom)
                         && (x != enemyTile.x || bottom != enemyTile.y)) {
-                        g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(x, bottom) =
+                        g_pGruntzMgr->GetMapMgr()->CellFlagsAtUnchecked(x, bottom) =
                             IDX(CELL_FLAG_SOLID);
                     }
                 }
                 for (i32 y = postY - m_defenderRadius; y < postY + m_defenderRadius + 1; y++) {
                     i32 left = postX - m_defenderRadius;
                     i32 right = postX + m_defenderRadius;
-                    if (g_gameReg->GetMapMgr()->IsValidTile(left, y)
+                    if (g_pGruntzMgr->GetMapMgr()->IsValidTile(left, y)
                         && (left != enemyTile.x || y != enemyTile.y)) {
-                        g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(left, y) =
+                        g_pGruntzMgr->GetMapMgr()->CellFlagsAtUnchecked(left, y) =
                             IDX(CELL_FLAG_SOLID);
                     }
-                    if (g_gameReg->GetMapMgr()->IsValidTile(right, y)
+                    if (g_pGruntzMgr->GetMapMgr()->IsValidTile(right, y)
                         && (right != enemyTile.x || y != enemyTile.y)) {
-                        g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(right, y) =
+                        g_pGruntzMgr->GetMapMgr()->CellFlagsAtUnchecked(right, y) =
                             IDX(CELL_FLAG_SOLID);
                     }
                 }
@@ -161,8 +162,8 @@ b32 CGrunt::UpdateDefender() {
                      restoreY++) {
                     for (i32 restoreX = searchBounds.left; restoreX < searchBounds.right + 1;
                          restoreX++) {
-                        if (g_gameReg->GetMapMgr()->IsValidTile(restoreX, restoreY)) {
-                            g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(restoreX, restoreY) =
+                        if (g_pGruntzMgr->GetMapMgr()->IsValidTile(restoreX, restoreY)) {
+                            g_pGruntzMgr->GetMapMgr()->CellFlagsAtUnchecked(restoreX, restoreY) =
                                 savedFlags.GetAt(saved++);
                         }
                     }
@@ -226,6 +227,6 @@ b32 CGrunt::UpdateDefender() {
         }
     }
 
-    g_gameReg->GetMapMgr()->SetClipRect(NULL);
+    g_pGruntzMgr->GetMapMgr()->SetClipRect(NULL);
     return true;
 }

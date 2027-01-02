@@ -121,7 +121,7 @@ b32 CSBI_StatzTabGruntBar::Update(unsigned long) {
 
 RVA(0x000ea4e0, 0x172)
 b32 CSBI_StatzTabGruntBar::Draw() {
-    CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
+    CVirtPage* target = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
     if (m_redrawFrames > 0) {
         m_redrawFrames--;
         m_healthBackgroundImage->RenderFrame(
@@ -203,7 +203,7 @@ b32 CSBI_StatzTabGruntBar::UpdateIcons() {
     b32 iconsChanged = false;
     i32 playerIndex = m_playerIndex;
     i32 unitIndex = m_unitIndex;
-    CGruntMgr* triggerMgr = g_gameReg->GetGruntMgr();
+    CGruntMgr* triggerMgr = g_pGruntzMgr->GetGruntMgr();
     CGrunt* unit = triggerMgr->UnitAt(playerIndex, unitIndex);
 
     i32 healthIconIndex;
@@ -299,7 +299,7 @@ b32 CSBI_StatzTabGruntBar::Archive(CArchiver* ar, i32 mode, u32 typeId, long pay
     if (ar == NULL) {
         return false;
     }
-    CWap* world = g_gameReg->World();
+    CWap* world = g_pGruntzMgr->World();
     if (world == NULL) {
         return false;
     }

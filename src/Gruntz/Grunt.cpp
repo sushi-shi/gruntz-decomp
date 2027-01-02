@@ -514,7 +514,7 @@ b32 CGrunt::Select() {
         return true;
     }
 
-    if (m_guarding != false && g_gameReg->GetGameMode() == GAMEMODE_MULTIPLAYER) {
+    if (m_guarding != false && g_pGruntzMgr->GetGameMode() == GAMEMODE_MULTIPLAYER) {
         m_gruntMgr->ClearPlayerDefender(m_playerIndex, m_unitIndex);
     } else if (m_guarding != false) {
         END_GUARD(this);
@@ -605,7 +605,7 @@ b32 CGrunt::SetFinalDestination(
         i32 passableMask = extraPassableMask | m_passableMask;
         b32 startWalking;
         i32 stepCount;
-        if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
+        if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
                 start.x,
                 start.y,
                 goal.x,
@@ -624,8 +624,8 @@ b32 CGrunt::SetFinalDestination(
             stepCount = CoordCount();
             if (stepCount != 0) {
                 CPoint* step = GetHeadCoord();
-                i32 stepFlags = g_gameReg->GetMapMgr()->CellFlagsAt(step->x, step->y);
-                i32 startFlags = g_gameReg->GetMapMgr()->CellFlagsAt(start.x, start.y);
+                i32 stepFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(step->x, step->y);
+                i32 startFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(start.x, start.y);
                 if (!(startFlags & IDX(CELL_FLAG_ARROW))
                     && ((stepFlags & BRICKZ_CELL_OCCUPIED)
                         || !IsCellPassable(stepFlags, blockedMask, passableMask))) {
@@ -638,7 +638,7 @@ b32 CGrunt::SetFinalDestination(
                     }
                     if (m_aiType != AI_BATTLEZ_PATH) {
                         CPtrList detour(10);
-                        if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
+                        if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
                                 start.x,
                                 start.y,
                                 goal.x,
@@ -670,7 +670,7 @@ b32 CGrunt::SetFinalDestination(
             }
         } else {
             b32 rerouted = false;
-            CMapMgr* map = g_gameReg->GetMapMgr();
+            CMapMgr* map = g_pGruntzMgr->GetMapMgr();
             if (map->CellTypeAt(goal.x, goal.y) == TILEKIND_GIANT_ROCK) {
                 RockNeighborMask rocks =
                     (map->CellTypeAt(goal.x, goal.y + 1) == TILEKIND_GIANT_ROCK) ? ROCKADJ_BELOW
@@ -722,7 +722,7 @@ b32 CGrunt::SetFinalDestination(
                         map->CellFlagsAtUnchecked(x, y) = 0;
                     }
                 }
-                if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
+                if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
                         start.x,
                         start.y,
                         goal.x,
@@ -782,7 +782,8 @@ b32 CGrunt::SetFinalDestination(
                         if (deltaX > 0) {
                             for (i32 tileX = start.x; blocked == false; tileX++) {
                                 i32 tileY = position >> 16;
-                                i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
+                                i32 cellFlags =
+                                    g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
                                 if ((cellFlags & blockedMask) != 0
                                     && (cellFlags & m_passableMask) == 0) {
                                     blocked = true;
@@ -795,7 +796,8 @@ b32 CGrunt::SetFinalDestination(
                         } else {
                             for (i32 tileX = start.x; blocked == false; tileX--) {
                                 i32 tileY = position >> 16;
-                                i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
+                                i32 cellFlags =
+                                    g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
                                 if ((cellFlags & blockedMask) != 0
                                     && (cellFlags & m_passableMask) == 0) {
                                     blocked = true;
@@ -812,7 +814,8 @@ b32 CGrunt::SetFinalDestination(
                         if (deltaY > 0) {
                             for (i32 tileY = start.y; blocked == false; tileY++) {
                                 i32 tileX = position >> 16;
-                                i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
+                                i32 cellFlags =
+                                    g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
                                 if ((cellFlags & blockedMask) != 0
                                     && (cellFlags & m_passableMask) == 0) {
                                     blocked = true;
@@ -825,7 +828,8 @@ b32 CGrunt::SetFinalDestination(
                         } else {
                             for (i32 tileY = start.y; blocked == false; tileY--) {
                                 i32 tileX = position >> 16;
-                                i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
+                                i32 cellFlags =
+                                    g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
                                 if ((cellFlags & blockedMask) != 0
                                     && (cellFlags & m_passableMask) == 0) {
                                     blocked = true;
@@ -850,7 +854,7 @@ b32 CGrunt::SetFinalDestination(
                     targetPx.x = goal.x * TILE_SIZE_PX + TILE_HALF_PX;
                     targetPx.y = goal.y * TILE_SIZE_PX + TILE_HALF_PX;
                     clearEndpointFlags = true;
-                    if (g_gameReg->GetMapMgr()->FindPathWithEndpointOverrides(
+                    if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
                             start.x,
                             start.y,
                             goal.x,
@@ -898,7 +902,7 @@ b32 CGrunt::SetCurrentDestination() {
     CPoint destination = GetFinalDestination();
     if (m_tilePx != destination) {
         if (m_aiType == AI_BATTLEZ_PATH) {
-            CCompConAI* ai = g_gameReg->GetPlayer(m_playerIndex).GetCompConAI();
+            CCompConAI* ai = g_pGruntzMgr->GetPlayer(m_playerIndex).GetCompConAI();
             if (ai != NULL && ai->ValidateUnitPath(this) == false) {
                 StopGrunt(true, true);
                 return false;
@@ -921,7 +925,7 @@ b32 CGrunt::SetCurrentDestination() {
                 (step.x << TILE_SHIFT_PX) + TILE_HALF_PX,
                 (step.y << TILE_SHIFT_PX) + TILE_HALF_PX
             );
-            i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(
+            i32 flags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(
                 target.x >> TILE_SHIFT_PX,
                 target.y >> TILE_SHIFT_PX
             );
@@ -937,7 +941,7 @@ b32 CGrunt::SetCurrentDestination() {
                 || !CAN_ENTER_CELL(flags, m_blockedMask, m_passableMask)) {
                 if (m_busy == false
                     && !(
-                        g_gameReg->GetMapMgr()
+                        g_pGruntzMgr->GetMapMgr()
                             ->CellFlagsAt(m_tilePx.x >> TILE_SHIFT_PX, m_tilePx.y >> TILE_SHIFT_PX)
                         & IDX(CELL_FLAG_ARROW)
                     )) {
@@ -971,7 +975,7 @@ b32 CGrunt::SetCurrentDestination() {
                             target.y = (head->y << TILE_SHIFT_PX) + TILE_HALF_PX;
                             current = ScreenTile(this);
                             direction = MovementDirection(current, *head);
-                            if (g_gameReg->GetMapMgr()->CellFlagsAtUnchecked(head->x, head->y)
+                            if (g_pGruntzMgr->GetMapMgr()->CellFlagsAtUnchecked(head->x, head->y)
                                 & BRICKZ_CELL_OCCUPIED) {
                                 SetDirection(1000, direction);
                                 StopGrunt(true, false);
@@ -985,7 +989,7 @@ b32 CGrunt::SetCurrentDestination() {
                         }
                     }
                 } else if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
-                    i32 occupant = g_gameReg->GetMapMgr()->OccupantAt(
+                    i32 occupant = g_pGruntzMgr->GetMapMgr()->OccupantAt(
                         target.x >> TILE_SHIFT_PX,
                         target.y >> TILE_SHIFT_PX
                     );
@@ -1028,7 +1032,7 @@ b32 CGrunt::SetCurrentDestination() {
                     }
                 } else {
                     CPoint beyond(target.x * 2 - m_tilePx.x, target.y * 2 - m_tilePx.y);
-                    if (!(g_gameReg->GetMapMgr()->CellFlagsAt(
+                    if (!(g_pGruntzMgr->GetMapMgr()->CellFlagsAt(
                               (beyond.x >> TILE_SHIFT_PX),
                               (beyond.y >> TILE_SHIFT_PX)
                           )
@@ -1052,7 +1056,7 @@ b32 CGrunt::SetCurrentDestination() {
                 }
                 CPoint from = ScreenTile(TilePx());
                 CPoint to(target.x >> TILE_SHIFT_PX, target.y >> TILE_SHIFT_PX);
-                if (g_gameReg->GetMapMgr()
+                if (g_pGruntzMgr->GetMapMgr()
                         ->CanStepBetween(from.x, from.y, to.x, to.y, m_blockedMask, m_passableMask)
                     == false) {
                     SetDirection(1000, direction);
@@ -1070,8 +1074,8 @@ b32 CGrunt::SetCurrentDestination() {
             i32 oldY = m_tilePx.y >> TILE_SHIFT_PX;
             i32 newX = target.x >> TILE_SHIFT_PX;
             i32 newY = target.y >> TILE_SHIFT_PX;
-            g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
-            g_gameReg->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
+            g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
+            g_pGruntzMgr->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
             m_tilePx = target;
             CalcSpeed(1.0);
             m_betweenTiles = true;
@@ -1122,7 +1126,7 @@ b32 CGrunt::ShowHealthSprite() {
         return false;
     }
 
-    m_healthSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    m_healthSprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 25,
@@ -1149,7 +1153,7 @@ b32 CGrunt::ShowToySprite() {
         return false;
     }
 
-    m_toySprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    m_toySprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 25,
@@ -1176,7 +1180,7 @@ b32 CGrunt::ShowStaminaSprite() {
         return false;
     }
 
-    m_staminaSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    m_staminaSprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 32,
@@ -1206,7 +1210,7 @@ b32 CGrunt::ShowToyTimeSprite() {
     HideStaminaSprite();
     HideWingzTimeSprite();
 
-    m_toyTimeSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    m_toyTimeSprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 32,
@@ -1235,7 +1239,7 @@ b32 CGrunt::ShowWingzTimeSprite() {
 
     HideToyTimeSprite();
 
-    m_wingzTimeSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    m_wingzTimeSprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY - 38,
@@ -1264,7 +1268,7 @@ b32 CGrunt::CreatePowerupSprite(i32 powerupId) {
         return false;
     }
 
-    m_powerupSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    m_powerupSprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -1291,7 +1295,7 @@ b32 CGrunt::ShowSelectedSprite() {
         return false;
     }
 
-    m_selectedSprite = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    m_selectedSprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -1335,7 +1339,7 @@ b32 CGrunt::Init(
         }
     } else {
         m_blockedMask = BLOCKED_MASK_PLAYER;
-        if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+        if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
             m_blockedMask = BLOCKED_MASK_PLAYER_QUESTZ;
         }
     }
@@ -1403,16 +1407,16 @@ b32 CGrunt::Init(
     if (m_colorIndex < PICKUP_NONE || m_colorIndex >= PICKUP_MOVEICON_END) {
         m_colorIndex = PICKUP_NONE;
     }
-    CShadeTable* shade = g_gameReg->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), false);
+    CShadeTable* shade = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), false);
     if (shade == NULL) {
-        shade = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
+        shade = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
     }
     m_object->SetDrawFill(SHADE_PAL_16, shade);
     if (entranceMode != GRUNT_ENTRANCE_NONE) {
         SetEnter(entranceMode);
     } else {
 
-        g_gameReg->GetMapMgr()->AcquireCellOccupancy(
+        g_pGruntzMgr->GetMapMgr()->AcquireCellOccupancy(
             m_tilePx.x >> TILE_SHIFT_PX,
             m_tilePx.y >> TILE_SHIFT_PX,
             m_playerIndex,
@@ -1970,7 +1974,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             return true;
         }
         case PICKUP_MEGAPHONE: {
-            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+            CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
             CGruntzStatusBar* sb = play->m_statusBar;
             if (sb->m_layoutLocked == false) {
                 if (sb->GetPos() == STATUSBAR_HIDDEN) {
@@ -1992,19 +1996,19 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         }
         case PICKUP_SCREENSHAKE: {
             if (m_playerIndex != g_curPlayer) {
-                static_cast<CPlay*>(g_gameReg->GetCurrentState())->DoScreenShake(true);
+                static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->DoScreenShake(true);
             }
             return true;
         }
         case PICKUP_BLACKSCREEN: {
             if (m_playerIndex != g_curPlayer) {
-                static_cast<CPlay*>(g_gameReg->GetCurrentState())->DoBlackScreen(true);
+                static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->DoBlackScreen(true);
             }
             return true;
         }
         case PICKUP_MINICAM: {
             if (m_playerIndex != g_curPlayer) {
-                static_cast<CPlay*>(g_gameReg->GetCurrentState())->SetTinyViewportCurse(true);
+                static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->SetTinyViewportCurse(true);
             }
             return true;
         }
@@ -2012,23 +2016,24 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         case PICKUP_A:
         case PICKUP_R:
         case PICKUP_P: {
-            g_gameReg->m_statsMgr->m_warpLetterFound = true;
+            g_pGruntzMgr->m_statsMgr->m_warpLetterFound = true;
             return true;
         }
         case PICKUP_HELPBOX: {
-            (static_cast<CPlay*>(g_gameReg->GetCurrentState()))->ShowHelpMessage(m_helpMessageId);
+            (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
+                ->ShowHelpMessage(m_helpMessageId);
             return true;
         }
         case PICKUP_COIN: {
-            g_gameReg->m_statsMgr->m_coinsCollected++;
+            g_pGruntzMgr->m_statsMgr->m_coinsCollected++;
             return true;
         }
         case PICKUP_STOPWATCH: {
-            CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+            CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
             if (play->m_levelTimer != NULL) {
                 i32 mins = g_ButeMgr.GetInt("Powerupz", "StopwatchMinutes", 1);
                 i32 secs = g_ButeMgr.GetInt("Powerupz", "StopwatchSeconds", 0);
-                if (g_gameReg->IsEasyMode()) {
+                if (g_pGruntzMgr->IsEasyMode()) {
                     secs += secs;
                     mins += mins;
                     if (secs > 59) {
@@ -2049,7 +2054,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
     }
 
     {
-        CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+        CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
         if (pickupType == PICKUP_TOOB) {
             play->LoadGrunt(PICKUP_TOOB, true, true, NULL);
         } else {
@@ -2076,7 +2081,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
                 }
             }
         }
-        TileCollisionKind tk = g_gameReg->GetMapMgr()->CellTypeAt(
+        TileCollisionKind tk = g_pGruntzMgr->GetMapMgr()->CellTypeAt(
             m_tilePx.x >> TILE_SHIFT_PX,
             m_tilePx.y >> TILE_SHIFT_PX
         );
@@ -2111,7 +2116,7 @@ b32 CGrunt::SetToobWaterMode(b32 isWater) {
     } else {
         m_animSetName = "TOOBGRUNT";
     }
-    g_gameReg->GetCurrentState()->SetAssetGroupLoaded(m_animSetName, true, true, NULL);
+    g_pGruntzMgr->GetCurrentState()->SetAssetGroupLoaded(m_animSetName, true, true, NULL);
     SetAttributes();
     SetImages(false, false);
     SetAnis(false, false);
@@ -2188,9 +2193,9 @@ b32 CGrunt::AcquireToy(i32 toyType) {
             break;
     }
 
-    g_gameReg->GetCurrentState()->SetAssetGroupLoaded(name, true, true, NULL);
+    g_pGruntzMgr->GetCurrentState()->SetAssetGroupLoaded(name, true, true, NULL);
 
-    TileCollisionKind tileKind = g_gameReg->GetMapMgr()->CellTypeAt(
+    TileCollisionKind tileKind = g_pGruntzMgr->GetMapMgr()->CellTypeAt(
         m_tilePx.x >> TILE_SHIFT_PX,
         m_tilePx.y >> TILE_SHIFT_PX
     );
@@ -2268,7 +2273,7 @@ void CGrunt::FaceTowardTile(i32 tileX, i32 tileY) {
 RVA(0x00051510, 0x20f)
 b32 CGrunt::SnapBack(b32 clearArrivalState) {
     {
-        CGruntzMapMgr* board = g_gameReg->GetMapMgr();
+        CGruntzMapMgr* board = g_pGruntzMgr->GetMapMgr();
         i32 x = m_previousTilePx.x >> TILE_SHIFT_PX;
         i32 y = m_previousTilePx.y >> TILE_SHIFT_PX;
         i32 owner = board->OccupantAt(x, y);
@@ -2300,8 +2305,8 @@ b32 CGrunt::SnapBack(b32 clearArrivalState) {
     i32 oldX = m_tilePx.x >> TILE_SHIFT_PX;
     i32 newX = m_previousTilePx.x >> TILE_SHIFT_PX;
     i32 newY = m_previousTilePx.y >> TILE_SHIFT_PX;
-    g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
-    g_gameReg->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
+    g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
+    g_pGruntzMgr->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
 
     m_tilePx = m_previousTilePx;
     m_previousTilePx = m_destinationPx;
@@ -2409,9 +2414,9 @@ b32 CGrunt::SetRandomDestination() {
     CDirection facing;
     i32 index;
 
-    if (g_gameReg->GetMapMgr()->CellFlagsAt(lastTileX, lastTileY) & IDX(CELL_FLAG_ARROW)) {
+    if (g_pGruntzMgr->GetMapMgr()->CellFlagsAt(lastTileX, lastTileY) & IDX(CELL_FLAG_ARROW)) {
 
-        switch (g_gameReg->GetMapMgr()->CellTypeAt(lastTileX, lastTileY)) {
+        switch (g_pGruntzMgr->GetMapMgr()->CellTypeAt(lastTileX, lastTileY)) {
             case TILEKIND_ARROW_UP_A:
             case TILEKIND_ARROW_UP_B:
                 next = CPoint(tile.x, tile.y - TILE_SIZE_PX);
@@ -2470,10 +2475,10 @@ b32 CGrunt::SetRandomDestination() {
                 break;
         }
         CPoint nextTile(next.x >> TILE_SHIFT_PX, next.y >> TILE_SHIFT_PX);
-        i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(nextTile.x, nextTile.y);
+        i32 flags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(nextTile.x, nextTile.y);
         if ((flags & BRICKZ_CELL_OCCUPIED) && !(flags & IDX(CELL_FLAG_ARROW))) {
 
-            i32 occupant = g_gameReg->GetMapMgr()->OccupantAt(nextTile.x, nextTile.y);
+            i32 occupant = g_pGruntzMgr->GetMapMgr()->OccupantAt(nextTile.x, nextTile.y);
             m_gruntMgr->RemoveGrunt(
                 GruntIdentity::UnpackPlayerIndex(occupant),
                 GruntIdentity::UnpackUnitIndex(occupant),
@@ -2537,7 +2542,7 @@ b32 CGrunt::SetRandomDestination() {
                         break;
                 }
                 CPoint targetCell(next.x >> TILE_SHIFT_PX, next.y >> TILE_SHIFT_PX);
-                if (g_gameReg->GetMapMgr()->CanStepBetween(
+                if (g_pGruntzMgr->GetMapMgr()->CanStepBetween(
                         lastTileX,
                         lastTileY,
                         targetCell.x,
@@ -2602,7 +2607,7 @@ b32 CGrunt::SetRandomDestination() {
                         break;
                 }
                 CPoint targetCell(next.x >> TILE_SHIFT_PX, next.y >> TILE_SHIFT_PX);
-                if (g_gameReg->GetMapMgr()->CanStepBetween(
+                if (g_pGruntzMgr->GetMapMgr()->CanStepBetween(
                         lastTileX,
                         lastTileY,
                         targetCell.x,
@@ -2629,8 +2634,8 @@ b32 CGrunt::SetRandomDestination() {
     i32 oldX = m_tilePx.x >> TILE_SHIFT_PX;
     i32 newX = next.x >> TILE_SHIFT_PX;
     i32 newY = next.y >> TILE_SHIFT_PX;
-    g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
-    g_gameReg->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
+    g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
+    g_pGruntzMgr->GetMapMgr()->AcquireCellOccupancy(newX, newY, m_playerIndex, m_unitIndex);
 
     m_tilePx = next;
     CalcSpeed(1.0);
@@ -2671,7 +2676,7 @@ b32 CGrunt::SetBombDestination() {
     }
 
     i32 flags =
-        g_gameReg->GetMapMgr()->CellFlagsAt(next.x >> TILE_SHIFT_PX, next.y >> TILE_SHIFT_PX);
+        g_pGruntzMgr->GetMapMgr()->CellFlagsAt(next.x >> TILE_SHIFT_PX, next.y >> TILE_SHIFT_PX);
     if ((flags & (BRICKZ_CELL_OCCUPIED | BRICKZ_BLOCKED_MASK)) || (flags & IDX(CELL_FLAG_ARROW))) {
         return false;
     }
@@ -2680,8 +2685,8 @@ b32 CGrunt::SetBombDestination() {
 
     m_previousTilePx = m_tilePx;
     CPoint oldCell = ScreenTile(TilePx());
-    g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldCell.x, oldCell.y);
-    g_gameReg->GetMapMgr()->AcquireCellOccupancy(
+    g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldCell.x, oldCell.y);
+    g_pGruntzMgr->GetMapMgr()->AcquireCellOccupancy(
         next.x >> TILE_SHIFT_PX,
         next.y >> TILE_SHIFT_PX,
         m_playerIndex,
@@ -2726,7 +2731,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     if (m_entranceCommitted == false) {
         return true;
     }
-    i32 flags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
+    i32 flags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
     if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_SPIKES)))
         || (flags & IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW))) {
         return false;
@@ -2735,7 +2740,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
     if (GetAnimationActName() != "A" && GetAnimationActName() != "D") {
         if (GetAnimationActName() == "I") {
             if (m_activePickupType == PICKUP_WAND) {
-                g_gameReg->GetVoiceMgr()->StopGruntTalking(m_object->GetObjectId());
+                g_pGruntzMgr->GetVoiceMgr()->StopGruntTalking(m_object->GetObjectId());
             }
             CancelToolAnimationEffects();
             if (m_activePickupType == PICKUP_BOMB) {
@@ -2772,7 +2777,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         m_object->m_screenY = spawnPy;
         i32 oldX = m_tilePx.x >> TILE_SHIFT_PX;
         i32 oldY = m_tilePx.y >> TILE_SHIFT_PX;
-        g_gameReg->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
+        g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
         m_tilePx.x = -1;
         m_tilePx.y = -1;
         StopGrunt(true, true);
@@ -2782,7 +2787,7 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
             m_routePassableMask = 0;
         }
         if (spawnWormhole != false) {
-            CSprite* spawned = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+            CSprite* spawned = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 spawnPx,
                 spawnPy,
@@ -2828,7 +2833,7 @@ i32 CGrunt::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             }
             break;
         case SERIAL_POSTLOAD:
-            m_gruntMgr = g_gameReg->GetGruntMgr();
+            m_gruntMgr = g_pGruntzMgr->GetGruntMgr();
             break;
     }
     m_facing.Archive(ar, mode, typeId, object);
@@ -3029,7 +3034,7 @@ b32 CGrunt::Load(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
-    CWap* world = g_gameReg->World();
+    CWap* world = g_pGruntzMgr->World();
     if (world == NULL) {
         return false;
     }
@@ -3203,7 +3208,7 @@ b32 CGrunt::Load(CArchiver* ar) {
     }
 
     b32 usingToy = m_activePickupType >= PICKUP_TOYZ_FIRST;
-    CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), usingToy);
+    CShadeTable* table = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), usingToy);
     CSprite* object = m_object;
     object->SetDrawFill(SHADE_PAL_16, table);
 
@@ -3306,7 +3311,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
     SpellId spell = static_cast<SpellId>(spellOverride);
     if (spellOverride == IDX(SPELL_RANDOM)) {
         i32 spellCount = SPELL_COUNT_QUESTZ;
-        if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
+        if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
             spellCount = SPELL_COUNT_BATTLEZ;
         }
         if (spellCount == 0) {
@@ -3323,7 +3328,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
     switch (spell) {
         case SPELL_FREEZE: {
             CreateLightFx(
-                g_gameReg->World()->GetDynamicMgr(),
+                g_pGruntzMgr->World()->GetDynamicMgr(),
                 m_tilePx.x,
                 m_tilePx.y,
                 SORTKEY_OVERLAY,
@@ -3342,7 +3347,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
         }
         case SPELL_HEALTH: {
             CreateLightFx(
-                g_gameReg->World()->GetDynamicMgr(),
+                g_pGruntzMgr->World()->GetDynamicMgr(),
                 m_tilePx.x,
                 m_tilePx.y,
                 SORTKEY_OVERLAY,
@@ -3361,7 +3366,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
         }
         case SPELL_RESURRECTION: {
             CreateLightFx(
-                g_gameReg->World()->GetDynamicMgr(),
+                g_pGruntzMgr->World()->GetDynamicMgr(),
                 m_tilePx.x,
                 m_tilePx.y,
                 SORTKEY_OVERLAY,
@@ -3378,7 +3383,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
         }
         case SPELL_RANDOM_TOYZ: {
             CreateLightFx(
-                g_gameReg->World()->GetDynamicMgr(),
+                g_pGruntzMgr->World()->GetDynamicMgr(),
                 m_tilePx.x,
                 m_tilePx.y,
                 SORTKEY_OVERLAY,
@@ -3397,7 +3402,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
         }
         case SPELL_TELEPORT: {
             CreateLightFx(
-                g_gameReg->World()->GetDynamicMgr(),
+                g_pGruntzMgr->World()->GetDynamicMgr(),
                 m_tilePx.x,
                 m_tilePx.y,
                 SORTKEY_OVERLAY,
@@ -3416,7 +3421,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
         }
         case SPELL_ROLLING_BALLZ: {
             CreateLightFx(
-                g_gameReg->World()->GetDynamicMgr(),
+                g_pGruntzMgr->World()->GetDynamicMgr(),
                 m_tilePx.x,
                 m_tilePx.y,
                 SORTKEY_OVERLAY,
@@ -3426,7 +3431,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 true
             );
 
-            CSprite* northBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+            CSprite* northBall = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 m_tilePx.x,
                 m_tilePx.y - TILE_SIZE_PX,
@@ -3444,7 +3449,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
 
-            CSprite* eastBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+            CSprite* eastBall = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 m_tilePx.x + TILE_SIZE_PX,
                 m_tilePx.y,
@@ -3462,7 +3467,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
 
-            CSprite* southBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+            CSprite* southBall = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 m_tilePx.x,
                 m_tilePx.y + TILE_SIZE_PX,
@@ -3480,7 +3485,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
 
-            CSprite* westBall = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+            CSprite* westBall = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                 0,
                 m_tilePx.x - TILE_SIZE_PX,
                 m_tilePx.y,
@@ -3513,7 +3518,7 @@ void CGrunt::SetColor(i32 colorIndex) {
     if (colorIndex < 0 || colorIndex >= IDX(PICKUP_TIMEBOMB)) {
         m_colorIndex = PICKUP_NONE;
     }
-    CShadeTable* table = g_gameReg->GruntPalettes()->GetShadeTable(
+    CShadeTable* table = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
         IDX(m_colorIndex),
         m_activePickupType >= PICKUP_TOYZ_FIRST
     );
@@ -3531,7 +3536,7 @@ b32 CGrunt::LoseItem() {
         return false;
     }
 
-    CSprite* lossAnimation = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    CSprite* lossAnimation = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -3562,7 +3567,7 @@ b32 CGrunt::DropTool() {
     i32 centerY = (screenY & ~TILE_MASK_PX) + TILE_HALF_PX;
     i32 tileX = centerX >> TILE_SHIFT_PX;
     i32 tileY = centerY >> TILE_SHIFT_PX;
-    i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
+    i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
     if ((cellFlags & BRICKZ_BLOCKED_MASK) || (cellFlags & IDX(CELL_FLAG_DEATH))) {
         return false;
     }
@@ -3576,10 +3581,10 @@ void CGrunt::StartLoopingToySound(const char* key) {
     if (sound != NULL) {
         return;
     }
-    if (g_gameReg->IsSoundEnabled() == false) {
+    if (g_pGruntzMgr->IsSoundEnabled() == false) {
         return;
     }
-    CWap* world = g_gameReg->World();
+    CWap* world = g_pGruntzMgr->World();
     CSound* cue = world->GetSoundMgr()->GetSound(key);
     if (cue == NULL) {
         return;
@@ -3591,7 +3596,7 @@ void CGrunt::StartLoopingToySound(const char* key) {
     if (sound == NULL) {
         return;
     }
-    sound->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
+    sound->ApplyAndPlay(g_pGruntzMgr->GetSoundVolume(), 0, 0, true);
 }
 
 RVA(0x00057c10, 0x1e)
@@ -3611,7 +3616,7 @@ void CGrunt::StartLoopingPowerupSound(const char* key) {
     }
     // Retail bug: nothing asks whether the sound is switched off, as the twin for the toys does.
     // The loop of a powerup is heard even then.
-    CSound* cue = g_gameReg->World()->GetSoundMgr()->GetSound(key);
+    CSound* cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(key);
     if (cue == NULL) {
         return;
     }
@@ -3622,7 +3627,7 @@ void CGrunt::StartLoopingPowerupSound(const char* key) {
     if (sound == NULL) {
         return;
     }
-    sound->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
+    sound->ApplyAndPlay(g_pGruntzMgr->GetSoundVolume(), 0, 0, true);
 }
 
 RVA(0x00057ce0, 0x1e)
@@ -3638,16 +3643,16 @@ void CGrunt::StopLoopingPowerupSound() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00057d10, 0x4e)
 void CGrunt::RestartLoopingSounds() {
-    if (g_gameReg->IsSoundEnabled() == false) {
+    if (g_pGruntzMgr->IsSoundEnabled() == false) {
         return;
     }
     CDirectSoundBuffer* vehicleSound = m_vehicleLoopSound;
     if (vehicleSound != NULL) {
-        vehicleSound->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
+        vehicleSound->ApplyAndPlay(g_pGruntzMgr->GetSoundVolume(), 0, 0, true);
     }
     CDirectSoundBuffer* powerupSound = m_powerupLoopSound;
     if (powerupSound != NULL) {
-        powerupSound->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
+        powerupSound->ApplyAndPlay(g_pGruntzMgr->GetSoundVolume(), 0, 0, true);
     }
 }
 
@@ -3658,7 +3663,7 @@ void CGrunt::StopAllLoopingSounds() {
 
 RVA(0x00057db0, 0x8f8)
 b32 CGrunt::FindDetour() {
-    CMapMgr* map = g_gameReg->GetMapMgr();
+    CMapMgr* map = g_pGruntzMgr->GetMapMgr();
 
     CPtrList* route = GetCoordList();
     if (CoordsEmpty()) {

@@ -101,7 +101,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                 if (IsArrivalRerollPending()) {
                     CDynamic* object = m_object;
                     SELECT_RANDOM_EXTENT_POINT_SPANS_FIRST(object, spanX, spanY, destination)
-                    if (g_gameReg->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
+                    if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
                         MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), 1, 0);
                     }
                     i32 routeLength = CoordCount();
@@ -182,7 +182,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                 if (static_cast<u32>(m_arrivalCell.x) < PLAYER_SLOT_COUNT
                     && static_cast<u32>(m_arrivalCell.y) < TM_UNITS_PER_PLAYER) {
                     CGrunt* target =
-                        g_gameReg->GetGruntMgr()->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
+                        g_pGruntzMgr->GetGruntMgr()->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
                     if (target != NULL) {
                         CRect targetArea(
                             target->GetCurLocation().x - 2,
@@ -196,7 +196,7 @@ b32 CGrunt::StepHitAndRunnerBehavior() {
                     }
                 }
                 if (clearOfTarget != false
-                    && g_gameReg->GetMapMgr()->IsValidTile(retreatX, retreatY)) {
+                    && g_pGruntzMgr->GetMapMgr()->IsValidTile(retreatX, retreatY)) {
                     MoveToTile(retreatX, retreatY, 0, GetBlockedMask(), 1, 0);
                 }
             }

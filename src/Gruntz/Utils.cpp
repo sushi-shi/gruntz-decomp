@@ -388,7 +388,7 @@ BOOL PreventScreenSaver(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 
 RVA(0x00119320, 0x15)
 void DisplayMessage(const char* msg) {
-    if (g_gameReg) {
-        g_gameReg->DisplayMessage(msg);
+    if (g_pGruntzMgr) {
+        g_pGruntzMgr->DisplayMessage(msg);
     }
 }

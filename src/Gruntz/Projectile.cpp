@@ -208,7 +208,7 @@ b32 CProjectile::Init(
     m_curY = m_object->m_screenY;
     m_arrived = false;
 
-    m_shadow = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+    m_shadow = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
         0,
         m_object->m_screenX,
         m_object->m_screenY,
@@ -253,7 +253,7 @@ void CProjectile::Move() {
     }
 
     if (m_weaponType == PICKUP_WINGZ) {
-        if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
+        if (::PtInRect(g_pGruntzMgr->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
             StartSoundLoop("GRUNTZ_WINGZGRUNT_PROJECTILELOOP");
         } else {
             StopSound();
@@ -334,7 +334,7 @@ void CProjectile::Move() {
     m_arrived = true;
     b32 falls = false;
     if (m_weaponType != PICKUP_WINGZ) {
-        i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(
+        i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(
             m_targetPxX >> TILE_SHIFT_PX,
             m_targetPxY >> TILE_SHIFT_PX
         );
@@ -343,7 +343,7 @@ void CProjectile::Move() {
                 if ((cellFlags & IDX(CELL_FLAG_REVEALED_POWERUP)) != 0) {
                     falls = true;
                 } else {
-                    switch (g_gameReg->GetCurrentState()->GetLevelArea()) {
+                    switch (g_pGruntzMgr->GetCurrentState()->GetLevelArea()) {
                         case AREA_HIGH_ON_SWEETZ:
                         case AREA_HIGH_ROLLERZ:
                         case AREA_GRUNTZ_IN_SPACE:
@@ -352,9 +352,13 @@ void CProjectile::Move() {
                         case AREA_HONEY_I_SHRUNK_THE_GRUNTZ:
                             break;
                         default:
-                            if (::PtInRect(g_gameReg->GetViewBounds(), m_targetPxX, m_targetPxY)) {
+                            if (::PtInRect(
+                                    g_pGruntzMgr->GetViewBounds(),
+                                    m_targetPxX,
+                                    m_targetPxY
+                                )) {
                                 CreateParticlez(
-                                    g_gameReg->World()->GetDynamicMgr(),
+                                    g_pGruntzMgr->World()->GetDynamicMgr(),
                                     m_targetPxX,
                                     m_targetPxY,
                                     "LEVEL_DEATHSPLASH",
@@ -367,9 +371,9 @@ void CProjectile::Move() {
                 }
             }
         } else {
-            if (::PtInRect(g_gameReg->GetViewBounds(), m_targetPxX, m_targetPxY)) {
+            if (::PtInRect(g_pGruntzMgr->GetViewBounds(), m_targetPxX, m_targetPxY)) {
                 CreateParticlez(
-                    g_gameReg->World()->GetDynamicMgr(),
+                    g_pGruntzMgr->World()->GetDynamicMgr(),
                     m_targetPxX,
                     m_targetPxY,
                     "GAME_WATER",
@@ -444,7 +448,7 @@ b32 CBoomerang::Init(
     m_orbitRadius.Init(m_orbitCenter.m_x - m_launchX, m_orbitCenter.m_y - m_launchY);
     m_orbitAngle = 0.0;
     m_speed = angularRate;
-    CGrunt* sourceGrunt = g_gameReg->GetGruntMgr()->UnitAt(sourcePlayerIndex, sourceUnitIndex);
+    CGrunt* sourceGrunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(sourcePlayerIndex, sourceUnitIndex);
     if (sourceGrunt != NULL) {
         double holdMs = timePerTile * m_flightDist / TILE_HALF_PX;
         sourceGrunt->StartHold(static_cast<i32>(holdMs + 500));
@@ -511,7 +515,7 @@ void CProjectile::ScanTargets(b32 returned) {
     );
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
         for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {
-            CGrunt* grunt = g_gameReg->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
+            CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(playerIndex, unitIndex);
             if (grunt == NULL || grunt->IsEntranceCommitted() == false) {
                 continue;
             }
@@ -558,7 +562,7 @@ void CProjectile::ScanTargets(b32 returned) {
 
 RVA(0x000e0d40, 0x6c2)
 b32 CProjectile::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
-    CWap* world = g_gameReg->World();
+    CWap* world = g_pGruntzMgr->World();
     if (world == NULL) {
         return false;
     }
@@ -653,7 +657,7 @@ b32 CProjectile::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 
 RVA(0x000e15d0, 0x155)
 b32 CBoomerang::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
-    if (g_gameReg->World() == NULL) {
+    if (g_pGruntzMgr->World() == NULL) {
         return false;
     }
     switch (mode) {
@@ -718,19 +722,19 @@ CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
     CPoint tileCoord(m_object->m_screenX, m_object->m_screenY);
     ScreenTile(&tileCoord);
-    g_gameReg->GetMapMgr()->SetCellFlags(tileCoord.x, tileCoord.y, IDX(CELL_FLAG_TIME_BOMB));
+    g_pGruntzMgr->GetMapMgr()->SetCellFlags(tileCoord.x, tileCoord.y, IDX(CELL_FLAG_TIME_BOMB));
     m_object->m_smarts = -1;
 }
 
 RVA(0x000e1e60, 0x1ac)
 i32 CTimeBomb::Idle() {
-    i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(
+    i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(
         m_object->m_screenX >> TILE_SHIFT_PX,
         m_object->m_screenY >> TILE_SHIFT_PX
     );
     if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-        g_gameReg->GetMapMgr()->ClearCellFlags(
+        g_pGruntzMgr->GetMapMgr()->ClearCellFlags(
             m_object->m_screenX >> TILE_SHIFT_PX,
             m_object->m_screenY >> TILE_SHIFT_PX,
             IDX(CELL_FLAG_TIME_BOMB)
@@ -746,12 +750,12 @@ i32 CTimeBomb::Idle() {
             m_fastPhase = true;
         } else {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-            g_gameReg->GetMapMgr()->ClearCellFlags(
+            g_pGruntzMgr->GetMapMgr()->ClearCellFlags(
                 m_object->m_screenX >> TILE_SHIFT_PX,
                 m_object->m_screenY >> TILE_SHIFT_PX,
                 IDX(CELL_FLAG_TIME_BOMB)
             );
-            g_gameReg->GetGruntMgr()
+            g_pGruntzMgr->GetGruntMgr()
                 ->MakeExplosion(m_object->m_screenX, m_object->m_screenY, m_object->GetSmarts(), 1);
         }
     }
@@ -760,7 +764,7 @@ i32 CTimeBomb::Idle() {
 
 RVA(0x000e2080, 0xc1)
 b32 CTimeBomb::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
-    if (g_gameReg->World() == NULL) {
+    if (g_pGruntzMgr->World() == NULL) {
         return false;
     }
     m_phaseTimer.Archive(ar, mode, typeId, object);
@@ -777,12 +781,12 @@ b32 CTimeBomb::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 
 RVA(0x000e2190, 0x83)
 b32 CProjectile::StartSoundLoop(const char* key) {
-    if (m_sound == NULL && g_gameReg->IsSoundEnabled() != false) {
-        CSound* cue = g_gameReg->World()->GetSoundMgr()->GetSound(key);
+    if (m_sound == NULL && g_pGruntzMgr->IsSoundEnabled() != false) {
+        CSound* cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(key);
         if (cue != NULL && cue->GetSound() != NULL) {
             m_sound = cue->GetSound()->AcquireInstance();
             if (m_sound != NULL) {
-                m_sound->ApplyAndPlay(g_gameReg->GetSoundVolume(), 0, 0, true);
+                m_sound->ApplyAndPlay(g_pGruntzMgr->GetSoundVolume(), 0, 0, true);
                 return true;
             }
         }

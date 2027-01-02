@@ -9,8 +9,8 @@
     do {                                                                                           \
         CString message;                                                                           \
         message.Format((messageFormat), (x), (y));                                                 \
-        g_gameReg->DisplayMessage(message);                                                        \
-        g_gameReg->ReportError(IDX(errorClass), IDX(errorSite));                                   \
+        g_pGruntzMgr->DisplayMessage(message);                                                     \
+        g_pGruntzMgr->ReportError(IDX(errorClass), IDX(errorSite));                                \
     } while (0)
 
 #endif

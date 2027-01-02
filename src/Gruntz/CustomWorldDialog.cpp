@@ -55,13 +55,13 @@ RVA(0x0003ad90, 0x97)
 CString Custom_GetWorldFile(HWND parent, CString* outSource) {
     g_customLevelPath.Empty();
     if (parent == NULL) {
-        parent = g_gameReg->GetGameWindow()->GetHwnd();
+        parent = g_pGruntzMgr->GetGameWindow()->GetHwnd();
     }
-    g_customWorldGameWorld = g_gameReg->World();
+    g_customWorldGameWorld = g_pGruntzMgr->World();
     g_customWorldParent = parent;
 
-    g_customWorldInst = g_gameReg->m_owner->m_hInstance;
-    b32 accepted = g_gameReg->DoDialog("CUSTOM_WORLD", Custom_WorldDlg, false);
+    g_customWorldInst = g_pGruntzMgr->m_owner->m_hInstance;
+    b32 accepted = g_pGruntzMgr->DoDialog("CUSTOM_WORLD", Custom_WorldDlg, false);
     if (!accepted) {
         g_customLevelPath.Empty();
     }
@@ -132,7 +132,7 @@ b32 InitDialog(HWND hDlg) {
     while (bContinue) {
         char levelName[256];
         sprintf(levelName, "%s", fd.name);
-        if (!g_gameReg->IsCustomBattlezLevel(levelName)) {
+        if (!g_pGruntzMgr->IsCustomBattlezLevel(levelName)) {
             i32 len = strlen(levelName);
             if (len > 4) {
                 levelName[len - 4] = 0;
@@ -166,7 +166,7 @@ b32 InitInfo(HWND hDlg) {
     }
     char baseLevel[32];
     WwdHeader info;
-    if (g_gameReg->World()->GetLevel()->IsValidWwd(g_customLevelPath, &info)) {
+    if (g_pGruntzMgr->World()->GetLevel()->IsValidWwd(g_customLevelPath, &info)) {
         sprintf(baseLevel, "%i", LevelNumber(info.m_name));
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_NAME, g_selectedLevelName);
         SetDlgItemTextA(hDlg, IDC_CUSTOM_WORLD_AUTHOR, info.m_author);
@@ -219,7 +219,7 @@ i32 Custom_GetWorldLevel(CString name) {
         return -1;
     }
 
-    CWorldMgr* level = g_gameReg->World()->GetLevel();
+    CWorldMgr* level = g_pGruntzMgr->World()->GetLevel();
     if (level == NULL) {
         return -1;
     }

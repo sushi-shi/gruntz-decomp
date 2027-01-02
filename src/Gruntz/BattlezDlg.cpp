@@ -56,7 +56,7 @@ RVA_COMPGEN(0x00014c90, 0x47, ??1CBattlezDlg@@UAE@XZ)
 
 RVA(0x00014d00, 0xa68)
 void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
-    CRegMgr* reg = g_gameReg->m_settings;
+    CRegMgr* reg = g_pGruntzMgr->m_settings;
     char text[256];
     i32 i;
 
@@ -69,8 +69,8 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
             g_lastDiffs[i] = reg->Get(text, IDX(BZDIFF_NORMAL));
             sprintf(text, "LastColour%d", i);
             g_lastColours[i] =
-                static_cast<ColorTint>(reg->Get(text, IDX(g_gameReg->GetPlayer(i).GetColor())));
-            g_gameReg->GetPlayer(i).m_color = g_lastColours[i];
+                static_cast<ColorTint>(reg->Get(text, IDX(g_pGruntzMgr->GetPlayer(i).GetColor())));
+            g_pGruntzMgr->GetPlayer(i).m_color = g_lastColours[i];
         }
 
         CEdit* mapEdit = static_cast<CEdit*>(GetMapEdit());
@@ -283,7 +283,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
         if (g_battlezResetOptions) {
             g_battlezResetOptions = false;
         }
-        CRegMgr* settings = g_gameReg->m_settings;
+        CRegMgr* settings = g_pGruntzMgr->m_settings;
         g_ButeMgr.GetDword("Battlez", "DefaultMaxGruntz", 8);
         for (i = 0; i < PLAYER_SLOT_COUNT; i++) {
             sprintf(text, "LastMaxGruntz%d", i);
@@ -295,7 +295,7 @@ void CBattlezDlg::DoDataExchange(CDataExchange* pDX) {
                 settings->Set(text, s_noComputerPlayer);
             }
             sprintf(text, "LastColour%d", i);
-            settings->Set(text, IDX(g_gameReg->GetPlayer(i).GetColor()));
+            settings->Set(text, IDX(g_pGruntzMgr->GetPlayer(i).GetColor()));
         }
         NetLobby::g_curDlg = NULL;
     }
@@ -524,9 +524,9 @@ void CBattlezDlg::UpdateButtonColours() {
         ScreenToClient(&rect);
         CBrush brush;
         if (colorControl->IsWindowEnabled()) {
-            g_gameReg->GetRandomNumber();
-            g_gameReg->GetRandomNumber();
-            i32 shade = g_gameReg->GetRandomNumber() % 255;
+            g_pGruntzMgr->GetRandomNumber();
+            g_pGruntzMgr->GetRandomNumber();
+            i32 shade = g_pGruntzMgr->GetRandomNumber() % 255;
             brush.CreateSolidBrush(RGB(shade, shade, shade));
         } else {
             brush.CreateSolidBrush(RGB(128, 128, 128));
@@ -769,20 +769,20 @@ void CBattlezDlg::HandleNameChange(i32 slot) {}
 
 RVA(0x00017560, 0x28)
 void CBattlezDlg::OnSelchangeMaxgruntz1() {
-    g_gameReg->GetPlayer(0).m_maxGruntz = GetMaxGruntzComboBox(0)->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(0).m_maxGruntz = GetMaxGruntzComboBox(0)->GetCurSel() + 1;
 }
 
 RVA(0x000175a0, 0x28)
 void CBattlezDlg::OnSelchangeMaxgruntz2() {
-    g_gameReg->GetPlayer(1).m_maxGruntz = GetMaxGruntzComboBox(1)->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(1).m_maxGruntz = GetMaxGruntzComboBox(1)->GetCurSel() + 1;
 }
 
 RVA(0x000175e0, 0x28)
 void CBattlezDlg::OnSelchangeMaxgruntz3() {
-    g_gameReg->GetPlayer(2).m_maxGruntz = GetMaxGruntzComboBox(2)->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(2).m_maxGruntz = GetMaxGruntzComboBox(2)->GetCurSel() + 1;
 }
 
 RVA(0x00017620, 0x28)
 void CBattlezDlg::OnSelchangeMaxgruntz4() {
-    g_gameReg->GetPlayer(3).m_maxGruntz = GetMaxGruntzComboBox(3)->GetCurSel() + 1;
+    g_pGruntzMgr->GetPlayer(3).m_maxGruntz = GetMaxGruntzComboBox(3)->GetCurSel() + 1;
 }

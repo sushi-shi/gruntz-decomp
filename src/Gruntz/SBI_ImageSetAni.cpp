@@ -87,7 +87,7 @@ b32 CSBI_ImageSetAni::Draw() {
         SetFrame(image);
         if (image != NULL) {
             image->RenderFrame(
-                g_gameReg->World()->GetPageMgr()->GetBackPage(),
+                g_pGruntzMgr->World()->GetPageMgr()->GetBackPage(),
                 m_rect.left + image->GetAnchorX(),
                 m_rect.top + image->GetAnchorY(),
                 0
@@ -160,7 +160,7 @@ b32 CSBI_ImageSetAni::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload)
     if (ar == NULL) {
         return false;
     }
-    if (g_gameReg->World() == NULL) {
+    if (g_pGruntzMgr->World() == NULL) {
         return false;
     }
     switch (mode) {

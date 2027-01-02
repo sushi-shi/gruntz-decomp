@@ -18,13 +18,13 @@ RVA(0x0009dff0, 0x8c)
 BOOL CALLBACK SaveMgr_LoadDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
     switch (msg) {
         case WM_INITDIALOG:
-            s_loadDlgSaveGame = g_gameReg->GetSaveMgr();
+            s_loadDlgSaveGame = g_pGruntzMgr->GetSaveMgr();
             Load_InitDialog(hDlg, s_loadDlgSaveGame);
             return true;
 
         case WM_COMMAND:
             if (wParam == IDCANCEL || wParam == IDOK) {
-                CPlay* play = g_gameReg->FindPlayState();
+                CPlay* play = g_pGruntzMgr->FindPlayState();
                 if (play) {
                     play->m_redrawFrames = 2;
                 }
@@ -190,7 +190,7 @@ b32 Load_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        g_gameReg->DoDialog("GAME_INFO", SaveMgr_InfoDlg, false);
+        g_pGruntzMgr->DoDialog("GAME_INFO", SaveMgr_InfoDlg, false);
         EnableWindow(hDlg, true);
         return false;
     }
@@ -234,7 +234,7 @@ b32 Load_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame) {
             return false;
         }
         EnableWindow(hDlg, false);
-        b32 deleted = g_gameReg->DoDialog("GAME_DELETE", SaveMgr_DeleteDlg, false);
+        b32 deleted = g_pGruntzMgr->DoDialog("GAME_DELETE", SaveMgr_DeleteDlg, false);
         EnableWindow(hDlg, true);
         if (!deleted) {
             return false;
@@ -300,9 +300,9 @@ b32 Load_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame) {
         if (!valid) {
             return true;
         }
-        g_gameReg->SetSaveSlot(saveSlot);
+        g_pGruntzMgr->SetSaveSlot(saveSlot);
         PostMessageA(
-            g_gameReg->GetGameWindow()->GetHwnd(),
+            g_pGruntzMgr->GetGameWindow()->GetHwnd(),
             WM_COMMAND,
             IDX(CMD_LOAD_SAVED_GAME),
             0

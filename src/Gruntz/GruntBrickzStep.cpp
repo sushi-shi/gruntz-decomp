@@ -47,7 +47,7 @@ b32 CGrunt::UpdateBrickz() {
         return true;
     }
     m_defenderPx = m_tilePx;
-    CMapMgr* grid = g_gameReg->GetMapMgr();
+    CMapMgr* grid = g_pGruntzMgr->GetMapMgr();
     grid->SetClipRect(NULL);
 
     i32 tileX = GetCurLocation().x;

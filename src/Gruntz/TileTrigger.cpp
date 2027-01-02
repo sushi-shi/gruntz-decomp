@@ -109,7 +109,7 @@ RVA(0x0010d650, 0x16c)
 CWarpStonePad::CWarpStonePad(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
-    if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+    if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         Hide();
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
     }
@@ -319,7 +319,7 @@ void CCheckpointTrigger::BuildStateMap() {
 
 RVA(0x0010f6a0, 0x235)
 i32 CCheckpointTrigger::Unset() {
-    CPlay* play = static_cast<CPlay*>(g_gameReg->GetCurrentState());
+    CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
 
     for (i32 i = 0; i < m_switchCount; i++) {
         i32 key = m_switchKeys[i];
@@ -329,7 +329,7 @@ i32 CCheckpointTrigger::Unset() {
         CTileTriggerSwitchLogic* checkpointSwitch =
             play->GetTileTriggers()->GetTriggerSwitchFromID(key, TRIGID_CHECKPOINT_SWITCH);
         if (checkpointSwitch == NULL) {
-            g_gameReg->ReportError(
+            g_pGruntzMgr->ReportError(
                 IDX(TRIGERR_LOOKUP_MISS),
                 IDX(TRIGSITE_CHECKPOINTTRIGGER_KEY_MISS)
             );
@@ -346,7 +346,7 @@ i32 CCheckpointTrigger::Unset() {
     if (play->m_levelTimer != NULL) {
         i32 minutes = m_object->GetScore();
         i32 seconds = m_object->GetPoints();
-        if (g_gameReg->IsEasyMode()) {
+        if (g_pGruntzMgr->IsEasyMode()) {
             seconds += seconds;
             minutes += minutes;
             if (seconds > 59) {
@@ -358,19 +358,22 @@ i32 CCheckpointTrigger::Unset() {
     }
 
     PlaySound("GAME_FLAGRISE");
-    g_gameReg->DoCheckpointDialog();
+    g_pGruntzMgr->DoCheckpointDialog();
 
     CTileTriggerSwitchLogic* pickedSwitch = play->GetTileTriggers()->GetTriggerSwitchFromID(
-        m_switchKeys[g_gameReg->GetRandomNumber(0, m_switchCount - 1)],
+        m_switchKeys[g_pGruntzMgr->GetRandomNumber(0, m_switchCount - 1)],
         TRIGID_CHECKPOINT_SWITCH
     );
     if (pickedSwitch == NULL) {
-        g_gameReg->ReportError(IDX(TRIGERR_LOOKUP_MISS), IDX(TRIGSITE_CHECKPOINTTRIGGER_KEY_MISS));
+        g_pGruntzMgr->ReportError(
+            IDX(TRIGERR_LOOKUP_MISS),
+            IDX(TRIGSITE_CHECKPOINTTRIGGER_KEY_MISS)
+        );
         return 0;
     }
 
     i32 occupant =
-        g_gameReg->GetMapMgr()->OccupantAt(pickedSwitch->GetTileX(), pickedSwitch->GetTileY());
+        g_pGruntzMgr->GetMapMgr()->OccupantAt(pickedSwitch->GetTileX(), pickedSwitch->GetTileY());
     if (occupant == -1) {
         return 0;
     }
@@ -378,15 +381,15 @@ i32 CCheckpointTrigger::Unset() {
     identity.m_playerIndex = GruntIdentity::UnpackPlayerIndex(occupant);
     occupant = GruntIdentity::UnpackUnitIndex(occupant);
     identity.m_unitIndex = occupant;
-    CGrunt* grunt = FindGruntByIdentity(g_gameReg, identity);
+    CGrunt* grunt = FindGruntByIdentity(g_pGruntzMgr, identity);
     if (grunt == NULL) {
         return 0;
     }
 
     i32 y = grunt->GetSpriteObject()->m_screenY;
     i32 x = grunt->GetSpriteObject()->m_screenX;
-    if (PtInRect(g_gameReg->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), x, y)) {
-        g_gameReg->GetVoiceMgr()->PlayVoice(grunt, VOICE_CHECKPOINT_GOOD, -1, 0, -1, -1);
+    if (PtInRect(g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), x, y)) {
+        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(grunt, VOICE_CHECKPOINT_GOOD, -1, 0, -1, -1);
     }
     return 0;
 }

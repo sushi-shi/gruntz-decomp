@@ -51,12 +51,12 @@ b32 CSBI_GruntMachine::Init(
     if (m_leftFrame == NULL) {
         return false;
     }
-    CShadeTable* shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(
-        IDX(g_gameReg->GetPlayer(g_curPlayer).GetColor()),
+    CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
+        IDX(g_pGruntzMgr->GetPlayer(g_curPlayer).GetColor()),
         0
     );
     if (shadeTable == NULL) {
-        shadeTable = g_gameReg->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+        shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
     }
     m_machineFrames->SetAllShadeModes(SHADE_PAL_16);
     m_machineFrames->SetAllShadeTables(shadeTable);
@@ -83,7 +83,7 @@ b32 CSBI_GruntMachine::Draw() {
         m_leftFrame = m_machineFrames->GetAt(m_leftFrameIndex);
         m_rightFrame = m_machineFrames->GetAt(m_rightFrameIndex);
 
-        CVirtPage* target = g_gameReg->World()->GetPageMgr()->GetBackPage();
+        CVirtPage* target = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
 
         CImage* image = m_backgroundImage;
         if (image != NULL) {
@@ -132,7 +132,7 @@ b32 CSBI_GruntMachine::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload
     if (ar == NULL) {
         return false;
     }
-    CWap* world = g_gameReg->World();
+    CWap* world = g_pGruntzMgr->World();
     if (world == NULL) {
         return false;
     }

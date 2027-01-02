@@ -136,7 +136,7 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (timePerTile == 0) {
         timePerTile = g_ButeMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
     }
-    if (g_gameReg->IsEasyMode() && m_object->GetSmarts() != 1) {
+    if (g_pGruntzMgr->IsEasyMode() && m_object->GetSmarts() != 1) {
         timePerTile += 1000;
     }
     m_lifeTimer.Start(m_object->GetPoints());
@@ -183,18 +183,18 @@ i32 CRollingBall::Idle() {
         if (m_lifeTimer.Expired()) {
             anim->SetImageSetByName("LEVEL_ROLLINGBALL_EXPLOSION");
             SwitchAnimationByName("LEVEL_ROLLINGBALLEXPLOSION", 0);
-            g_gameReg->GetMapMgr()->ClearCellFlags(GetTileX(), GetTileY(), 0x10000000);
+            g_pGruntzMgr->GetMapMgr()->ClearCellFlags(GetTileX(), GetTileY(), 0x10000000);
             m_isEnding = true;
         }
     }
 
     if (m_fallLatch == false) {
-        if (::PtInRect(g_gameReg->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
-            g_gameReg->GetGruntMgr()->m_rollingballWanted = true;
+        if (::PtInRect(g_pGruntzMgr->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
+            g_pGruntzMgr->GetGruntMgr()->m_rollingballWanted = true;
         }
         i32 playerIndex;
         i32 unitIndex;
-        if (g_gameReg->GetGruntMgr()->FindGruntInArea(
+        if (g_pGruntzMgr->GetGruntMgr()->FindGruntInArea(
                 m_object->m_screenX,
                 m_object->m_screenY,
                 &m_object->m_hitRect,
@@ -202,24 +202,24 @@ i32 CRollingBall::Idle() {
                 &unitIndex,
                 NULL
             )) {
-            g_gameReg->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, -1);
+            g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, -1);
         }
     }
 
     if (IsObjectAt(m_object, m_target)) {
-        g_gameReg->GetGruntMgr()->StepOnTile(NULL, m_target);
-        g_gameReg->GetGruntMgr()->StepOffTile(NULL, m_target);
+        g_pGruntzMgr->GetGruntMgr()->StepOnTile(NULL, m_target);
+        g_pGruntzMgr->GetGruntMgr()->StepOffTile(NULL, m_target);
 
         i32 tileX = m_target.x >> TILE_SHIFT_PX;
         i32 tileY = m_target.y >> TILE_SHIFT_PX;
-        g_gameReg->GetMapMgr()->ClearCellFlags(tileX, tileY, 0x10000000);
-        i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
+        g_pGruntzMgr->GetMapMgr()->ClearCellFlags(tileX, tileY, 0x10000000);
+        i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
         if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
             CString imageSet;
             CString animation;
 
-            CWorldMgr* level = g_gameReg->World()->GetLevel();
+            CWorldMgr* level = g_pGruntzMgr->World()->GetLevel();
             i32 targetTileY = m_target.y >> TILE_SHIFT_PX;
             i32 targetTileX = m_target.x >> TILE_SHIFT_PX;
             CLAMP_TILE_TO_PLANE(targetTileX, targetTileY, level->m_mainPlane);
@@ -232,7 +232,7 @@ i32 CRollingBall::Idle() {
                 case TILEKIND_DEATHBRIDGE_UP:
                 case TILEKIND_TOGGLEDEATHBRIDGE_UP: {
 
-                    switch (g_gameReg->GetCurrentState()->GetLevelArea()) {
+                    switch (g_pGruntzMgr->GetCurrentState()->GetLevelArea()) {
                         case AREA_HIGH_ON_SWEETZ:
                         case AREA_HIGH_ROLLERZ:
                         case AREA_GRUNTZ_IN_SPACE:
@@ -249,9 +249,9 @@ i32 CRollingBall::Idle() {
                             animation = "LEVEL_ROLLINGBALLSINKDEATH";
                             i32 screenY = m_object->m_screenY;
                             i32 screenX = m_object->m_screenX;
-                            if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
+                            if (::PtInRect(g_pGruntzMgr->GetViewBounds(), screenX, screenY)) {
                                 CreateParticlez(
-                                    g_gameReg->World()->GetDynamicMgr(),
+                                    g_pGruntzMgr->World()->GetDynamicMgr(),
                                     screenX,
                                     screenY,
                                     "LEVEL_DEATHSPLASH",
@@ -272,7 +272,7 @@ i32 CRollingBall::Idle() {
                                   g_ButeMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000)
                               );
 
-                    i32 tileId = g_gameReg->GetMapMgr()->TileIdAt(GetTileX(), GetTileY());
+                    i32 tileId = g_pGruntzMgr->GetMapMgr()->TileIdAt(GetTileX(), GetTileY());
                     switch (static_cast<MovingDeathTileSetAId>(tileId)) {
                         case MOVING_DEATH_A_S_1:
                         case MOVING_DEATH_A_S_2:
@@ -318,7 +318,7 @@ i32 CRollingBall::Idle() {
                 }
 
                 case TILEKIND_REVEALED_POWERUP: {
-                    switch (g_gameReg->GetCurrentState()->GetLevelArea()) {
+                    switch (g_pGruntzMgr->GetCurrentState()->GetLevelArea()) {
                         case AREA_HIGH_ON_SWEETZ:
                         case AREA_HIGH_ROLLERZ:
                         case AREA_GRUNTZ_IN_SPACE:
@@ -342,9 +342,9 @@ i32 CRollingBall::Idle() {
                     SwitchAnimationByName("LEVEL_ROLLINGBALLSINKWATER", 0);
                     i32 screenY = m_object->m_screenY;
                     i32 screenX = m_object->m_screenX;
-                    if (::PtInRect(g_gameReg->GetViewBounds(), screenX, screenY)) {
+                    if (::PtInRect(g_pGruntzMgr->GetViewBounds(), screenX, screenY)) {
                         CreateParticlez(
-                            g_gameReg->World()->GetDynamicMgr(),
+                            g_pGruntzMgr->World()->GetDynamicMgr(),
                             screenX,
                             screenY,
                             "GAME_WATER",
@@ -366,7 +366,7 @@ i32 CRollingBall::Idle() {
 
         i32 oldDirection = m_object->m_direction;
         if ((cellFlags & IDX(CELL_FLAG_ARROW)) != 0) {
-            switch (g_gameReg->World()->GetLevel()->LookupTile(tileX, tileY)) {
+            switch (g_pGruntzMgr->World()->GetLevel()->LookupTile(tileX, tileY)) {
                 case TILEKIND_ARROW_UP_A:
                 case TILEKIND_ARROW_UP_B:
                     m_object->m_direction = IDX(CARDINAL_NORTH);
@@ -439,7 +439,7 @@ i32 CRollingBall::Idle() {
         m_posX += m_object->m_screenX;
         m_posY += m_object->m_screenY;
         m_overshoot = 0.0;
-        g_gameReg->GetMapMgr()
+        g_pGruntzMgr->GetMapMgr()
             ->SetCellFlags(m_target.x >> TILE_SHIFT_PX, m_target.y >> TILE_SHIFT_PX, 0x10000000);
     }
 
@@ -556,14 +556,14 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     } else {
         m_orbitAngle = 0;
     }
-    CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(m_object->GetPowerup());
+    CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(m_object->GetPowerup());
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     m_orbitCenterObject = NULL;
     CLEAR_HIT_RECT
     m_targetPlayerIndex = -1;
     m_targetUnitIndex = -1;
     m_isQuestz = false;
-    if (g_gameReg->GetGameMode() == GAMEMODE_QUESTZ) {
+    if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         m_isQuestz = true;
     }
 }
@@ -592,8 +592,8 @@ void CSpotLight::BuildStateMap() {
 // @early-stop
 RVA(0x000b1af0, 0x318)
 i32 CSpotLight::Idle() {
-    if (!g_gameReg->IsEasyMode()) {
-        CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
+    if (!g_pGruntzMgr->IsEasyMode()) {
+        CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->FindGruntInArea(
             m_object->m_screenX,
             m_object->m_screenY,
             &m_object->m_hitRect,
@@ -607,16 +607,16 @@ i32 CSpotLight::Idle() {
             m_object->SetScreenX(grunt->GetSpriteObject()->m_screenX);
             m_object->SetScreenY(grunt->GetSpriteObject()->m_screenY);
             if (m_object->GetScore() == SPOTLIGHT_OF_UFO) {
-                g_gameReg->GetGruntMgr()
+                g_pGruntzMgr->GetGruntMgr()
                     ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_MELT, -1);
-                i32 laser = g_gameReg->GetRandomNumber(1, 2);
+                i32 laser = g_pGruntzMgr->GetRandomNumber(1, 2);
                 CString name;
                 name.Format("LEVEL_UFOHAZARDLASER%d", laser);
-                g_gameReg->World()->GetSoundMgr()->PlaySound(name);
+                g_pGruntzMgr->World()->GetSoundMgr()->PlaySound(name);
                 return 0;
             } else {
                 grunt->SnapForward(1);
-                g_gameReg->GetGruntMgr()
+                g_pGruntzMgr->GetGruntMgr()
                     ->RemoveGrunt(m_targetPlayerIndex, m_targetUnitIndex, DEATH_KAROKE, -1);
                 return 0;
             }
@@ -664,7 +664,7 @@ i32 CSpotLight::Stop() {
         m_position.m_y += m_orbitCenter.m_y;
         m_orbitAngle += angleStep;
     }
-    if (g_gameReg->GetGruntMgr()->UnitAt(m_targetPlayerIndex, m_targetUnitIndex) == NULL) {
+    if (g_pGruntzMgr->GetGruntMgr()->UnitAt(m_targetPlayerIndex, m_targetUnitIndex) == NULL) {
         SET_ANIMATION_ACT("A");
     }
     return 0;
@@ -673,7 +673,7 @@ i32 CSpotLight::Stop() {
 RVA(0x000b2050, 0x295)
 b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
-    CGruntzMgr* reg = g_gameReg;
+    CGruntzMgr* reg = g_pGruntzMgr;
     CWap* world = reg->World();
     switch (mode) {
         case SERIAL_SAVE:
@@ -804,10 +804,10 @@ RVA(0x000b2ca0, 0x29c)
 i32 CKitchenSlime::Idle() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
 
-    if (!g_gameReg->IsEasyMode()) {
+    if (!g_pGruntzMgr->IsEasyMode()) {
         i32 playerIndex;
         i32 unitIndex;
-        CGrunt* grunt = g_gameReg->GetGruntMgr()->FindGruntInArea(
+        CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->FindGruntInArea(
             m_object->m_screenX,
             m_object->m_screenY,
             &m_object->m_hitRect,
@@ -816,7 +816,7 @@ i32 CKitchenSlime::Idle() {
             NULL
         );
         if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
-            g_gameReg->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_MELT, -1);
+            g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_MELT, -1);
         }
     }
 
@@ -920,7 +920,7 @@ b32 CKitchenSlime::SetNextDestination() {
 
         i32 tileX = tile.x >> TILE_SHIFT_PX;
         i32 tileY = tile.y >> TILE_SHIFT_PX;
-        i32 cellFlags = g_gameReg->GetMapMgr()->CellFlagsAt(tileX, tileY);
+        i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
         if (tile.y >= m_object->m_moveRect.top && tile.x <= m_object->m_moveRect.right
             && tile.y <= m_object->m_moveRect.bottom && tile.x >= m_object->m_moveRect.left
@@ -1100,7 +1100,7 @@ inline b32 CPathHazard::CheckGruntContact() {
     rect.bottom =
         object->GetFrameImage()->GetAnchorY() + object->m_screenY - HAZARD_CONTACT_INSET_PX;
 
-    CGruntzMgr* reg = g_gameReg;
+    CGruntzMgr* reg = g_pGruntzMgr;
     if (!reg->IsEasyMode()) {
         i32 playerIndex;
         i32 unitIndex;
@@ -1113,7 +1113,7 @@ inline b32 CPathHazard::CheckGruntContact() {
             &rect
         );
         if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
-            if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == 0) {
+            if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == 0) {
                 if (HandleCollision(playerIndex, unitIndex) == false) {
                     return false;
                 }
@@ -1133,7 +1133,7 @@ inline void CPathHazard::UpdateFlash() {
         } else {
             m_flashActive = false;
         }
-        CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(shade);
+        CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(shade);
         m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     }
 }
@@ -1212,7 +1212,7 @@ i32 CPathHazard::Pause() {
     if (m_waypointPauseTimer.Expired()) {
         // Retail bug: every hazard with a path gets here, not only the rain cloud. A UFO that has
         // waited at a point is drawn like a cloud from then on.
-        CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+        CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
         m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
         SetNextDestination();
         SET_ANIMATION_ACT("A");
@@ -1225,9 +1225,10 @@ RVA(0x000b4640, 0x104)
 b32 CRainCloud::HandleCollision(i32 playerIndex, i32 unitIndex) {
     m_flashActive = true;
     m_flashTimer.Start(g_ButeMgr.GetDword("Hazardz", "RainCloudFlashTime", 2000));
-    g_gameReg->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
+    g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_ELECTROCUTE, -1);
 
-    g_gameReg->PlaySoundInView("LEVEL_CLOUDHAZARDKILL", m_object->m_screenX, m_object->m_screenY);
+    g_pGruntzMgr
+        ->PlaySoundInView("LEVEL_CLOUDHAZARDKILL", m_object->m_screenX, m_object->m_screenY);
     return true;
 }
 
@@ -1264,7 +1265,7 @@ b32 CPathHazard::SetNextDestination() {
 
 RVA(0x000b49b0, 0xa8)
 CRainCloud::CRainCloud(CDynamic* obj) : CPathHazard(obj) {
-    CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+    CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
     m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     SwitchAnimationByName("LEVEL_RAINCLOUD", 0);
     SET_HIT_RECT(1)
@@ -1276,7 +1277,7 @@ CUFO::CUFO(CDynamic* obj) : CPathHazard(obj) {
     i32 screenY = m_object->m_screenY;
     SwitchAnimationByName("LEVEL_UFO", 0);
     for (i32 i = 0; i < UFO_SPOTLIGHT_COUNT; ++i) {
-        CSprite* light = g_gameReg->World()->GetDynamicMgr()->CreateSprite(
+        CSprite* light = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
             0,
             screenX,
             screenY,
@@ -1322,7 +1323,7 @@ b32 CRainCloud::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         return false;
     }
     if (mode == SERIAL_POSTLOAD) {
-        CShadeTable* fill = g_gameReg->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+        CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
         m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
     }
     return true;
