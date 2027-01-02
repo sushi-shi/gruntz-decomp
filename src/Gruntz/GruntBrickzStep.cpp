@@ -94,7 +94,7 @@ b32 CGrunt::UpdateBrickz() {
     }
 
     if (enemy == NULL || static_cast<u32>(GetDwell()) <= DWELL_REPATH_MS
-        || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+        || !IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)

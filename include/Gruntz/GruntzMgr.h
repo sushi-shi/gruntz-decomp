@@ -183,7 +183,7 @@ public:
 
     b32 ExistFecMoviez();
     void ReportWorldStatus(WorldInitReportTag tag);
-    b32 ToggleMonolithOverlay();
+    b32 DoMonolithLogoCheat();
     b32 DoDevHeadsCheat();
 
     b32 SetTreasureImage(CImageSet* devHeads, const char* treasureKey, i32 headIndex);

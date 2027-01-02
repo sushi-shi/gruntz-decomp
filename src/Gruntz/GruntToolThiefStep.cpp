@@ -103,7 +103,8 @@ b32 CGrunt::UpdateToolThief() {
         }
 
         m_defenderPx = m_tilePx;
-        if (enemy != NULL && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+        if (enemy != NULL
+            && IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
             if (m_inCombat == false && m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
                 && IsPtInToolAA(
                     enemy->GetSpriteObject()->m_screenX,

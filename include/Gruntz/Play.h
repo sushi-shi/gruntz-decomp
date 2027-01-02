@@ -327,7 +327,7 @@ protected:
     i32 LoadLevelAnis(i32 force);
 
 public:
-    b32 DrawLevelInfoText();
+    b32 DrawBanner();
 
     b32 InitProgressBar();
 
@@ -349,7 +349,7 @@ public:
     );
 
     b32 CloseLevelOverlay(i32 unused);
-    i32 ClearPlacedObjects();
+    i32 CheckAllWarpStones();
     b32 ResetCursor();
 
     b32 SetDefeatCountdown(b32 active, i32 durationMs);

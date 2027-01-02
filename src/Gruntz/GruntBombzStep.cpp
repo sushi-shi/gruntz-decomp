@@ -41,7 +41,7 @@ RVA(0x000ec670, 0x298)
 b32 CGrunt::UpdateBombz() {
     CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
     m_defenderPx = m_tilePx;
-    if (enemy != NULL && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+    if (enemy != NULL && IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         if (static_cast<u32>(GetDwell()) > 250) {
             CPoint targetTile = ScreenTile(enemy);
             if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {

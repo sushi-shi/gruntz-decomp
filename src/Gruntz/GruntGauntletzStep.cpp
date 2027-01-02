@@ -87,7 +87,7 @@ b32 CGrunt::UpdateGauntletz() {
                 break;
             }
             if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
-                if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+                if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                     CPoint targetTile = enemy->GetLocation();
                     ScreenTile(&targetTile);
                     if (MoveToTile(
@@ -133,7 +133,7 @@ b32 CGrunt::UpdateGauntletz() {
             CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
-                    || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
+                    || !IsEnemyInDefendRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
                     m_aiState = AISTATE_SEEK;
                 } else {
                     SetFinalDestination(
@@ -165,7 +165,8 @@ b32 CGrunt::UpdateGauntletz() {
                 break;
             }
             CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
-            if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
+            if (target != NULL
+                && IsEnemyInDefendRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                 && target->IsEntranceCommitted() != false) {
                 if (m_attackQueued != false || m_attackWindupActive != false
                     || m_stamina < STAMINA_FULL) {

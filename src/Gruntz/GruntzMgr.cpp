@@ -1078,7 +1078,7 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
             return true;
         case CHEAT_MONOLITH: {
             CPlay* play = FindPlayState();
-            if (play && ToggleMonolithOverlay()) {
+            if (play && DoMonolithLogoCheat()) {
                 World()->GetSoundMgr()->PlaySound("GAME_MONOLITH");
                 AddChatText("Monolith Rulez...");
                 if (IsMusicEnabled()) {
@@ -3590,7 +3590,7 @@ void CGruntzMgr::ReportWorldStatus(WorldInitReportTag tag) {
 }
 
 RVA(0x00090d10, 0x18e)
-b32 CGruntzMgr::ToggleMonolithOverlay() {
+b32 CGruntzMgr::DoMonolithLogoCheat() {
     if (m_curState == NULL) {
         return false;
     }

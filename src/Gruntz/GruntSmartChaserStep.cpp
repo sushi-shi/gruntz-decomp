@@ -138,7 +138,7 @@ b32 CGrunt::UpdateSmartChaser() {
                     i32 ownRank = WeaponPriority(m_activePickupType);
                     i32 enemyRank = WeaponPriority(enemy->GetActivePickupType());
                     if (ownRank <= enemyRank
-                        && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+                        && IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                         CPoint targetTile = enemy->GetLocation();
                         ScreenTile(&targetTile);
                         if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
@@ -180,7 +180,10 @@ b32 CGrunt::UpdateSmartChaser() {
                     i32 ownRank = WeaponPriority(m_activePickupType);
                     i32 targetRank = WeaponPriority(target->GetActivePickupType());
                     if (ownRank <= targetRank && target->IsEntranceCommitted() != false
-                        && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
+                        && IsEnemyInDefendRadius(
+                            target->GetPlayerIndex(),
+                            target->GetUnitIndex()
+                        )) {
                         RepathToward(target);
                         if (m_inCombat == false && m_stamina >= STAMINA_FULL
                             && IsPtInToolAA(
@@ -212,7 +215,7 @@ b32 CGrunt::UpdateSmartChaser() {
                 i32 ownRank = WeaponPriority(m_activePickupType);
                 i32 targetRank = WeaponPriority(target->GetActivePickupType());
                 if (ownRank <= targetRank
-                    && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
+                    && IsEnemyInDefendRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                     && target->IsEntranceCommitted() != false) {
                     if (m_attackQueued != false || m_attackWindupActive != false
                         || m_stamina < STAMINA_FULL) {

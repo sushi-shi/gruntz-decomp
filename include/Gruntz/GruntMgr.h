@@ -101,7 +101,7 @@ public:
 
     void RemoveAllGroups();
 
-    void ClearSelectedUnitIds();
+    void DeleteSelected();
 
     b32 RemoveGrunt(CGrunt* unit, i32 playerSelector, i32 deathType, i32 killerPlayerIndex);
 

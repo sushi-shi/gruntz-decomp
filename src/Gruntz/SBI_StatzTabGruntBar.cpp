@@ -91,7 +91,7 @@ b32 CSBI_StatzTabGruntBar::Init(
     m_healthIconIndex = SMALLICON_NONE;
     m_groupMarker = 0;
     m_selectionAnimationClock.Clear();
-    UpdateIcons();
+    SetImages();
     return true;
 }
 
@@ -112,7 +112,7 @@ void CSBI_StatzTabGruntBar::Term() {
 
 RVA(0x000ea4b0, 0x1c)
 b32 CSBI_StatzTabGruntBar::Update(unsigned long) {
-    if (UpdateIcons()) {
+    if (SetImages()) {
         RedrawItem();
     }
     return true;
@@ -198,7 +198,7 @@ b32 CSBI_StatzTabGruntBar::Draw() {
 }
 
 RVA(0x000ea6c0, 0x237)
-b32 CSBI_StatzTabGruntBar::UpdateIcons() {
+b32 CSBI_StatzTabGruntBar::SetImages() {
     b32 iconsChanged = false;
     i32 playerIndex = m_playerIndex;
     i32 unitIndex = m_unitIndex;

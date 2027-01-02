@@ -219,7 +219,12 @@ i32 CConMgr::FillComboBox(HWND hDlg, u32 ctrlId) {
 }
 
 RVA(0x00038150, 0x91)
-b32 CConMgr::SelectItem(HWND hDlg, i32 ctrlId, i32 cmdDelay, i32 resendDelay) {
+b32 CConMgr::UpdateComboBox(
+    HWND hDlg,
+    u32 ctrlId,
+    unsigned long cmdDelay,
+    unsigned long resendDelay
+) {
     HWND combo = GetDlgItem(hDlg, ctrlId);
     if (combo == NULL) {
         return false;
@@ -229,8 +234,8 @@ b32 CConMgr::SelectItem(HWND hDlg, i32 ctrlId, i32 cmdDelay, i32 resendDelay) {
     while (searching) {
         i32 data = ComboBox_GetItemData(combo, i);
         if (data != CB_ERR) {
-            i32 itemCmdDelay = LOWORD(data);
-            i32 itemResendDelay = HIWORD(data);
+            unsigned long itemCmdDelay = LOWORD(data);
+            unsigned long itemResendDelay = HIWORD(data);
             if (itemCmdDelay == cmdDelay && itemResendDelay == resendDelay) {
                 if (ComboBox_GetCurSel(combo) != i) {
                     ComboBox_SetCurSel(combo, i);

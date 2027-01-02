@@ -126,7 +126,7 @@ void CGruntMgr::Term() {
         delete menu;
         m_actionOptionsMenu = NULL;
     }
-    ClearSelectedUnitIds();
+    DeleteSelected();
     RemoveAllGroups();
 }
 
@@ -1511,7 +1511,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
     {
         CPlay* obj = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
         if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
-            i32 idx = obj->ClearPlacedObjects();
+            i32 idx = obj->CheckAllWarpStones();
             if (idx != -1) {
                 // Retail bug: this is the fourth player, where the loop above ended, and not the
                 // winner. The winner's warlord and gruntz celebrate only if the fourth player is
@@ -2757,7 +2757,7 @@ void CGruntMgr::EnqueueSelectedToolUse(
 }
 
 RVA(0x00078880, 0x3c)
-void CGruntMgr::ClearSelectedUnitIds() {
+void CGruntMgr::DeleteSelected() {
     RecycleCoordList(m_selectedUnitIds);
     m_selectedUnitIds.RemoveAll();
 }
@@ -3691,7 +3691,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
         ar->Read(&fragment, sizeof(fragment));
         m_collectedWarpStoneFragments.SetAtGrow(i, fragment);
     }
-    ClearSelectedUnitIds();
+    DeleteSelected();
 
     ar->Read(&count, sizeof(count));
     for (i = 0; i < count; i++) {

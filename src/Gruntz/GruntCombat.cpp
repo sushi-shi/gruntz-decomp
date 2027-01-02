@@ -715,7 +715,7 @@ b32 CGrunt::ThrowProjectile(i32 targetPxX, i32 targetPxY) {
         ArmCombatTimeout();
         m_neighborScanEnabled = true;
         SetAttackTargetPx(targetPxX, targetPxY);
-        StartRangedAttackAnimation();
+        SetProjectile();
         return true;
     }
     return false;

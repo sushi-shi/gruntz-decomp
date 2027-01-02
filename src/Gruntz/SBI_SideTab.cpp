@@ -71,7 +71,7 @@ b32 CSBI_SideTab::Init(
     }
     m_sampleMode = static_cast<StatusSampleMode>(sampleMode);
     m_iconIndex = SMALLICON_NONE;
-    m_hasSample = UpdateSampleIcon();
+    m_hasSample = SetItemImage();
     return true;
 }
 
@@ -83,12 +83,12 @@ void CSBI_SideTab::Term() {
 
 RVA(0x000e9820, 0x11)
 b32 CSBI_SideTab::Update(unsigned long) {
-    m_hasSample = UpdateSampleIcon();
+    m_hasSample = SetItemImage();
     return false;
 }
 
 RVA(0x000e9850, 0x111)
-b32 CSBI_SideTab::UpdateSampleIcon() {
+b32 CSBI_SideTab::SetItemImage() {
     if (m_sampleMode == STATUS_SAMPLE_NONE) {
         return false;
     }

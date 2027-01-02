@@ -81,7 +81,7 @@ b32 CGrunt::UpdateShovelz() {
         return true;
     }
 
-    if (enemy == NULL || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+    if (enemy == NULL || !IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         // Retail bug: with no enemy near the cry should be made ready again. Nothing here sets it,
         // so a digger that has seen no enemy at once never cries out.
         m_enemyDetectVoicePending = false;

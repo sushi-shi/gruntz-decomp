@@ -49,7 +49,7 @@ public:
         b32 onLeft
     );
 
-    b32 UpdateSampleIcon();
+    b32 SetItemImage();
 
     CImage* m_backgroundImage;
     CImage* m_iconImage;

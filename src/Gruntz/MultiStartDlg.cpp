@@ -185,7 +185,7 @@ b32 CMultiStartDlg::InitNetControls() {
     m_latencyList->Init(connectionType);
     HWND dialogHwnd = GetSafeHwnd();
     m_latencyList->FillComboBox(dialogHwnd, IDC_NETLIST);
-    m_latencyList->SelectItem(dialogHwnd, IDC_NETLIST, 0, 0);
+    m_latencyList->UpdateComboBox(dialogHwnd, IDC_NETLIST, 0, 0);
     g_multi->m_dynCmdDelay = true;
     return true;
 }
@@ -205,10 +205,10 @@ b32 CMultiStartDlg::UpdateNetControls() {
     }
     HWND dialogHwnd = GetSafeHwnd();
     if (g_multi->m_dynCmdDelay) {
-        m_latencyList->SelectItem(dialogHwnd, IDC_NETLIST, 0, 0);
+        m_latencyList->UpdateComboBox(dialogHwnd, IDC_NETLIST, 0, 0);
     } else {
         m_latencyList
-            ->SelectItem(dialogHwnd, IDC_NETLIST, g_multi->m_cmdDelay, g_multi->m_resendDelay);
+            ->UpdateComboBox(dialogHwnd, IDC_NETLIST, g_multi->m_cmdDelay, g_multi->m_resendDelay);
     }
     return true;
 }

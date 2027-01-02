@@ -110,7 +110,7 @@ public:
         i32 showSelectionGroup
     );
 
-    i32 UpdateIcons();
+    i32 SetImages();
     static b32
     UpdateIconImage(CImageSet* const& frames, i32 frameIndex, i32& previousIndex, CImage*& image) {
         if (previousIndex == frameIndex) {

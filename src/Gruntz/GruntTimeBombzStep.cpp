@@ -75,7 +75,7 @@ b32 CGrunt::UpdateTimeBombz() {
                     SetArrivalCell(ScreenTile(enemy));
                     m_aiState = AISTATE_ATTACK;
                 } else if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-                    if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+                    if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                         CPoint targetTile = ScreenTile(enemy);
                         if (!MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
                             m_passableMask |=

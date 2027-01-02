@@ -83,7 +83,7 @@ private:
 
 public:
     i32 FillComboBox(HWND hDlg, u32 ctrlId);
-    b32 SelectItem(HWND hDlg, i32 ctrlId, i32 cmdDelay, i32 resendDelay);
+    b32 UpdateComboBox(HWND hDlg, u32 ctrlId, unsigned long cmdDelay, unsigned long resendDelay);
     b32 GetSelItemData(HWND hDlg, i32 ctrlId, i32* cmdDelay, i32* resendDelay);
 
     CPtrList m_list;

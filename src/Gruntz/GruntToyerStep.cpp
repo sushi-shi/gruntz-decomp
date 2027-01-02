@@ -60,7 +60,7 @@ b32 CGrunt::UpdateToyThief() {
             enemy->GetSpriteObject()->m_screenY
         );
     } else if (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
-        if (GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+        if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
             CPoint targetTile = ScreenTile(enemy);
             MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0);
             ResetDwell();

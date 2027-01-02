@@ -981,7 +981,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
                 EndDialog(hDlg, 0);
                 return TRUE;
             }
-            FillSessionList(g_sessionListHwnd, g_netMgr);
+            CMulti::FillSessionList(g_sessionListHwnd, g_netMgr);
             if (selection != LB_ERR) {
                 ListBox_SetCurSel(g_sessionListHwnd, selection);
             } else {
@@ -1099,7 +1099,7 @@ b32 CMulti::StartSession() {
 RVA_COMPGEN(0x000b8960, 0x59, ??1CMultiStartDlg@@UAE@XZ)
 
 RVA(0x000b89e0, 0xc8)
-void FillSessionList(HWND hList, CNetMgr* manager) {
+void CMulti::FillSessionList(HWND hList, CNetMgr* manager) {
     char buf[256];
     if (!hList) {
         return;

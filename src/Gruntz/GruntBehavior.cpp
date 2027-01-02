@@ -475,7 +475,7 @@ void CGrunt::PreprocessState(char*) {
                                 UpdateSmartChaser();
                                 break;
                             case AI_HITANDRUNNER:
-                                StepHitAndRunnerBehavior();
+                                UpdateCheapChaser();
                                 break;
                             case AI_DEFENDER:
                                 UpdateDefender();
@@ -761,7 +761,7 @@ void CGrunt::Move() {
                 m_coordRetryCount = 0;
                 SetMoving();
             } else if (static_cast<u32>(m_coordRetryCount) <= 5) {
-                if (FindDetour()) {
+                if (FindAltPath()) {
                     CPoint reroutedDestinationTile = *GetTailCoord();
                     SetDestinationPx(
                         (reroutedDestinationTile.x << TILE_SHIFT_PX) + TILE_HALF_PX,
@@ -1340,7 +1340,7 @@ i32 CGrunt::SetAttack(i32 targetPlayerIndex, i32 targetUnitIndex) {
 }
 
 RVA(0x00061bc0, 0xb2)
-i32 CGrunt::StartRangedAttackAnimation() {
+i32 CGrunt::SetProjectile() {
     SET_ANIMATION_ACT("F");
 
     SetAni(AT(m_poseAttack, GRUNT_ATTACK2), false);
@@ -2781,7 +2781,7 @@ b32 CGrunt::AcquireItem() {
 }
 
 RVA(0x00067b00, 0x92)
-b32 CGrunt::GruntInRadius(i32 playerIndex, i32 unitIndex) {
+b32 CGrunt::IsEnemyInDefendRadius(i32 playerIndex, i32 unitIndex) {
     CGrunt* other = m_gruntMgr->UnitAt(playerIndex, unitIndex);
     if (other != NULL && other->IsEntranceCommitted() != false
         && other->GetPowerupType() != GRUNT_GHOST) {

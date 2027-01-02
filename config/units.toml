@@ -234,8 +234,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "grunthitandrunnerstep"
-source = "src/Gruntz/GruntHitAndRunnerStep.cpp"
+unit = "gruntcheapchaserstep"
+source = "src/Gruntz/GruntCheapChaserStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -829,12 +829,6 @@ pch = "gruntz"
 [[unit]]
 unit = "actionoptions"
 source = "src/Gruntz/ActionOptions.cpp"
-flags = "cpp-rtti"
-pch = "gruntz"
-
-[[unit]]
-unit = "inputdeviceconfig"
-source = "src/Gruntz/InputDeviceConfig.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

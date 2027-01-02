@@ -115,8 +115,8 @@ b32 CGrunt::UpdateObjectGuard() {
             CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
-                    || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
-                    || !GruntInRadius(m_arrivalCell.x, m_arrivalCell.y)) {
+                    || !IsEnemyInDefendRadius(target->GetPlayerIndex(), target->GetUnitIndex())
+                    || !IsEnemyInDefendRadius(m_arrivalCell.x, m_arrivalCell.y)) {
                     m_aiState = AISTATE_RETURN;
                 } else {
                     SetFinalDestination(target->m_tilePx, 0, GetBlockedMask(), 1, 0);
@@ -159,7 +159,7 @@ b32 CGrunt::UpdateObjectGuard() {
                     ATTACK_GRUNT(nearest);
                     m_aiState = AISTATE_ATTACK;
                 }
-                if (GruntInRadius(nearest->GetPlayerIndex(), nearest->GetUnitIndex())) {
+                if (IsEnemyInDefendRadius(nearest->GetPlayerIndex(), nearest->GetUnitIndex())) {
                     CPoint targetId(nearest->GetPlayerIndex(), nearest->GetUnitIndex());
                     m_arrivalCell = targetId;
                     m_aiState = AISTATE_CHASE;

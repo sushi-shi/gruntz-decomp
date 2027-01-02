@@ -605,7 +605,7 @@ public:
     void SetColor(i32 colorIndex);
     b32 DropTool();
 
-    b32 FindDetour();
+    b32 FindAltPath();
 
     CDirection* GetDirectionTo(CGrunt* other, bool preferDiagonal);
 
@@ -1067,9 +1067,9 @@ public:
 
     i32 SetAttack(i32 targetPlayerIndex, i32 targetUnitIndex);
 
-    i32 StartRangedAttackAnimation();
+    i32 SetProjectile();
 
-    b32 GruntInRadius(i32 playerIndex, i32 unitIndex);
+    b32 IsEnemyInDefendRadius(i32 playerIndex, i32 unitIndex);
 
     b32 UpdateToyThief();
 
@@ -1089,7 +1089,7 @@ public:
 
     b32 UpdateGauntletz();
     b32 UpdateToolThief();
-    b32 StepHitAndRunnerBehavior();
+    b32 UpdateCheapChaser();
     b32 UpdateBrickz();
     b32 UpdateGooberz();
     b32 UpdateShovelz();

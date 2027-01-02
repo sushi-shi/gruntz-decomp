@@ -996,7 +996,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
         return false;
     }
     DissolveFadeIn(80, 1000, 0, true);
-    DrawLevelInfoText();
+    DrawBanner();
     m_stateResources = stateResources;
     memset(loadedAssetGroups, 0, sizeof(loadedAssetGroups));
     InitProgressBar();
@@ -4690,7 +4690,7 @@ b32 CPlay::AddObjects() {
             object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         } else if (dispatch == InGameIcon) {
             if (object->GetSmarts() == IDX(PICKUP_MEGAPHONE)) {
-                m_statusBar->QueuePickupReward(object->GetPoints(), object->GetScore());
+                m_statusBar->AddResourceItem(object->GetPoints(), object->GetScore());
             }
         } else if (dispatch == GruntCreationPoint) {
             if (object->GetSmarts() == g_curPlayer) {
@@ -4845,7 +4845,7 @@ b32 CPlay::LoadTriggers() {
                 return false;
             }
             if (object->GetPowerup() == IDX(PICKUP_MEGAPHONE)) {
-                m_statusBar->QueuePickupReward(object->GetPoints(), object->GetScore());
+                m_statusBar->AddResourceItem(object->GetPoints(), object->GetScore());
             }
             object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         } else if (dispatch == CoveredPowerup) {
@@ -4877,7 +4877,7 @@ b32 CPlay::LoadTriggers() {
                 return false;
             }
             if (object->GetPowerup() == IDX(PICKUP_MEGAPHONE)) {
-                m_statusBar->QueuePickupReward(object->GetPoints(), object->GetScore());
+                m_statusBar->AddResourceItem(object->GetPoints(), object->GetScore());
             }
             object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
@@ -6175,7 +6175,7 @@ b32 CPlay::RandomizePlayerAssignments() {
 }
 
 RVA(0x000d95f0, 0x830)
-b32 CPlay::DrawLevelInfoText() {
+b32 CPlay::DrawBanner() {
     CString areaTitle;
     CString levelLabel;
     CString levelTitle;
@@ -6405,7 +6405,7 @@ b32 CPlay::DrawLevelInfoText() {
 }
 
 RVA(0x000da030, 0x169)
-i32 CPlay::ClearPlacedObjects() {
+i32 CPlay::CheckAllWarpStones() {
     for (i32 group = 0; group < PLAYER_SLOT_COUNT; group++) {
         i32 i = 0;
         b32 done = false;

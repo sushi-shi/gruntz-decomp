@@ -108,7 +108,7 @@ b32 CGrunt::UpdateGooberz() {
         m_enemyDetectVoicePending = false;
     }
 
-    if (enemy == NULL || !GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+    if (enemy == NULL || !IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)

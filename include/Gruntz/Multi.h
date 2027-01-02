@@ -113,6 +113,7 @@ public:
     b32 HostLobbySession();
     b32 JoinLobbySession();
     CSession* CreateSession();
+    static void FillSessionList(HWND hList, CNetMgr* manager);
     b32 OnJoinConfirm(HWND hDlg);
     void SaveDelaySettings();
     b32 UpdateLocalPlayer();
@@ -336,7 +337,6 @@ public:
 
 BOOL CALLBACK Multi_ServiceDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
 BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam);
-void FillSessionList(HWND hList, CNetMgr* manager);
 void Multi_UpdateSelection(HWND hDlg, HWND hList);
 
 extern i32 g_roundStartTimeMs;

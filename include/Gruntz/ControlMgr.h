@@ -21,7 +21,6 @@ GZ_ENUM_FLAGS_OPS(InputDirectionBits)
 
 class CDirectInputMgr;
 class CGameDevice;
-#include <Gruntz/InputDeviceGroup.h>
 class CJoystickDevice;
 class CKeyboardDevice;
 class CMouseDevice;
@@ -55,6 +54,7 @@ public:
     i32 SetDirectionBits(i32 flags);
 
     CString GetDeviceString(b32 uppercase);
+    static b32 FillInputListBox(HWND hDlg, u32 nID, i32 curSel);
 
     CGameDevice* m_primaryDevice;
     CKeyboardDevice* m_keyboard;

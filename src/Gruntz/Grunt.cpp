@@ -959,7 +959,7 @@ b32 CGrunt::SetCurrentDestination() {
                         CPoint* blocked = g_coordPool.Pop();
                         *blocked = CPoint(target.x >> TILE_SHIFT_PX, target.y >> TILE_SHIFT_PX);
                         AddHeadCoord(blocked);
-                        if (FindDetour() == false) {
+                        if (FindAltPath() == false) {
                             SetDirection(1000, direction);
                             StopGrunt(true, false);
                             return false;
@@ -3657,7 +3657,7 @@ void CGrunt::StopAllLoopingSounds() {
 }
 
 RVA(0x00057db0, 0x8f8)
-b32 CGrunt::FindDetour() {
+b32 CGrunt::FindAltPath() {
     CMapMgr* map = g_pGruntzMgr->GetMapMgr();
 
     CPtrList* route = GetCoordList();

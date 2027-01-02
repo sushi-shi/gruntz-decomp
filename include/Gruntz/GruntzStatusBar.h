@@ -235,7 +235,7 @@ public:
     b32 Restore();
     b32 SetSpritePos(i32 x, i32 y);
     b32 HitTestCollapsedSprite(i32 screenX, i32 screenY);
-    b32 QueuePickupReward(i32 pickup, i32 score);
+    b32 AddResourceItem(i32 pickup, i32 score);
     void ShredItem(i32 pickup);
 
     b32 GoLeft();

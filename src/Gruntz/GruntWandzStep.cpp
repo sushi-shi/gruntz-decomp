@@ -50,7 +50,7 @@ b32 CGrunt::UpdateWandz() {
         case AISTATE_SEEK: {
             CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (rand() % 100 == 0 && m_health > 26 && enemy != NULL && m_stamina >= STAMINA_FULL
-                && GruntInRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+                && IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                 m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, m_tilePx.x, m_tilePx.y);
                 break;
             }
@@ -80,7 +80,7 @@ b32 CGrunt::UpdateWandz() {
             CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest == NULL || nearest == target) {
                 if (target == NULL || target->IsEntranceCommitted() == false
-                    || !GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
+                    || !IsEnemyInDefendRadius(target->GetPlayerIndex(), target->GetUnitIndex())) {
                     m_aiState = AISTATE_SEEK;
                 } else {
                     RepathToward(target);
@@ -106,7 +106,8 @@ b32 CGrunt::UpdateWandz() {
                 break;
             }
             CGrunt* target = m_gruntMgr->UnitAt(m_arrivalCell.x, m_arrivalCell.y);
-            if (target != NULL && GruntInRadius(target->GetPlayerIndex(), target->GetUnitIndex())
+            if (target != NULL
+                && IsEnemyInDefendRadius(target->GetPlayerIndex(), target->GetUnitIndex())
                 && target->IsEntranceCommitted() != false) {
                 if (m_attackWindupActive != false || m_stamina < STAMINA_FULL) {
                     break;
