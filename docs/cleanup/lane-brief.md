@@ -83,14 +83,19 @@ F`; `gruntz verify bss-order --unit U` for name-order evidence). Settle:
 
 - **In-file changes: make them.** After each file run `gruntz match <unit>`
   (the unit stem is in `config/units.toml`). An edit that changes a function's
-  own code and lowers its score is wrong unless retail's bytes prove the new
-  form: revert it and note it. A function whose statements you did not change,
-  or changed only by renaming, that scores lower through compiler state is no
-  reason to revert: keep the change and record it as a state drop. Do not hunt
+  own code and lowers its score is wrong only when it changes what retail
+  has: its calls, expanded code, constants, referents or control flow. Revert
+  that one and note it. A lower score through the count of names, through
+  compiler state or through registers and scheduling alone is no reason to
+  revert: keep the change and record it as a state drop. Tell the two apart
+  with `gruntz walls keys <rva>` and `gruntz walls diff <rva>`. Do not hunt
   spellings and do not add declarations to steer codegen.
-- **Any function may be edited**, including one whose best score is 100 while
-  it currently compiles lower. Do not skip a function to protect a recorded
-  score.
+- **Name fully and accept the drop.** A right edit (a name, a named constant,
+  `b32`, an enum, a type, a member, a helper in its owner) goes in everywhere,
+  also in a function that is exact only by its told count, that sits below its
+  best, or whose best the new source hash resets. Do not skip a function, take
+  an edit back or leave the old text to protect a recorded score: record the
+  drop in your state-drops file and go on. The score is chased later.
 - **Your own classes are yours.** A change to a class your lane declares is in
   the lane even when other lanes call it, as long as nothing outside your files
   has to change to compile. An edit inside an inline body of a header that many

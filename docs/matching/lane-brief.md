@@ -140,6 +140,8 @@ workers own other units and may be editing them right now.
   that place is an accepted reading: apply it, say in one line of comment that
   its condition and words are ours, and give the row for
   `docs/todos/rule-exceptions.tsv`. Find the sign first; do not try places.
+  A removed `TRACE` does not keep its arguments alive: a value that only it
+  would read does not count as a reference.
 - **Between two members is a member.** A function that stands between two
   methods of one class in retail's order was most likely written as that
   class's member, also when it never uses `this`. A caller that loads `ecx`
