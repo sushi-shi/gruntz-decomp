@@ -2353,9 +2353,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             if (u->GetPowerupType() == PICKUP_GHOST) {
                 continue;
             }
-            CPoint c = u->GetCurLocation();
-            CPoint wpt(c.x, c.y);
-            if (!box.PtInRect(wpt)) {
+            if (!box.PtInRect(u->GetCurLocation())) {
                 continue;
             }
             i32 dx = abs(unit->GetCurLocation().x - u->GetCurLocation().x);
