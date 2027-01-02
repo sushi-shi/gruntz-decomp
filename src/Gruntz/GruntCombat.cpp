@@ -209,10 +209,6 @@ b32 CGrunt::HandleCombatContact(
     return true;
 }
 
-// @early-stop
-// Retail computes the row of the new tile in front of the map and leaves it on the stack at once;
-// ours computes it behind the map. Retail tests the health of the welder's target for zero
-// without a register for the number.
 RVA(0x000597a0, 0x13c0)
 b32 CGrunt::OnStruck(
     i32 attackKind,
@@ -224,422 +220,426 @@ b32 CGrunt::OnStruck(
     b32 fromProjectile,
     i32 attackerPowerupType
 ) {
-    if (m_powerupType == PICKUP_INVULNERABILITY && m_activePickupType != PICKUP_BOMB) {
-        return true;
-    }
-
-    if (attackerPowerupType == IDX(PICKUP_CONVERSION)) {
-        CGrunt* enemy = m_gruntMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
-        if (enemy != NULL
-            && m_gruntMgr->ConvertGrunt(
-                   m_playerIndex,
-                   m_unitIndex,
-                   srcPlayerIndex,
-                   IDX(enemy->GetColorIndex())
-               ) != false) {
-            i32 health = enemy->GetHealth() + 25;
-            enemy->SetHealth(min(health, HEALTH_FULL));
-
-            m_ownerLogicRecord->GetWorld()->GetSoundMgr()->PlaySound("GAME_CONVERSIONHIT");
-            return false;
-        }
-    }
-
-    i32 damage = AT(AT(s_toolDamage, m_activePickupType), attackKind);
-    if (g_pGruntzMgr->IsEasyMode() && m_playerIndex == g_curPlayer) {
-        i32 halfDamage = damage / 2;
-        // Retail bug: this adds the remainder to the half, so 25 becomes 14. It was meant to round
-        // the half to a multiple of five.
-        damage = halfDamage + halfDamage % 5;
-    }
-
-    if (attackerPowerupType == IDX(PICKUP_DEATHTOUCH)) {
-        damage = HEALTH_FULL;
-    } else if (m_powerupType == PICKUP_REACTIVEARMOR) {
-        damage = static_cast<i32>(static_cast<float>(damage) * DATA_COMPGEN(0x001e999c, 0.25f));
-        if (fromProjectile == false) {
+    if (m_powerupType != PICKUP_INVULNERABILITY || m_activePickupType == PICKUP_BOMB) {
+        if (attackerPowerupType == IDX(PICKUP_CONVERSION)) {
             CGrunt* enemy = m_gruntMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
-            if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
-                i32 enemyHealth = max(0, enemy->GetHealth() - damage * 3);
-                enemy->SetHealth(enemyHealth);
-                if (enemyHealth <= 0) {
-                    m_gruntMgr->RemoveGrunt(
-                        srcPlayerIndex,
-                        srcUnitIndex,
-                        DEATH_NORMAL,
-                        IDX(PLAYER_SLOT_NONE)
-                    );
+            if (enemy != NULL
+                && m_gruntMgr->ConvertGrunt(
+                       m_playerIndex,
+                       m_unitIndex,
+                       srcPlayerIndex,
+                       IDX(enemy->GetColorIndex())
+                   ) != false) {
+                i32 health = enemy->GetHealth() + 25;
+                enemy->SetHealth(min(health, HEALTH_FULL));
+
+                m_ownerLogicRecord->GetWorld()->GetSoundMgr()->PlaySound("GAME_CONVERSIONHIT");
+                return false;
+            }
+        }
+
+        i32 damage = AT(AT(s_toolDamage, m_activePickupType), attackKind);
+        if (g_pGruntzMgr->IsEasyMode() && m_playerIndex == g_curPlayer) {
+            i32 halfDamage = damage / 2;
+            // Retail bug: this adds the remainder to the half, so 25 becomes 14. It was meant to round
+            // the half to a multiple of five.
+            damage = halfDamage + halfDamage % 5;
+        }
+
+        if (attackerPowerupType == IDX(PICKUP_DEATHTOUCH)) {
+            damage = HEALTH_FULL;
+        } else if (m_powerupType == PICKUP_REACTIVEARMOR) {
+            damage = static_cast<i32>(static_cast<float>(damage) * DATA_COMPGEN(0x001e999c, 0.25f));
+            if (fromProjectile == false) {
+                CGrunt* enemy = m_gruntMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
+                if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
+                    i32 enemyHealth = max(0, enemy->GetHealth() - damage * 3);
+                    enemy->SetHealth(enemyHealth);
+                    if (enemyHealth <= 0) {
+                        m_gruntMgr->RemoveGrunt(
+                            srcPlayerIndex,
+                            srcUnitIndex,
+                            DEATH_NORMAL,
+                            IDX(PLAYER_SLOT_NONE)
+                        );
+                    }
                 }
             }
         }
-    }
 
-    i32 health = m_health - damage;
-    health = max(0, health);
-    m_health = health;
-    if (m_activePickupType == PICKUP_BOMB) {
-        m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, srcPlayerIndex);
-        return false;
-    }
-    if (health <= 0) {
-        m_entranceCommitted = false;
-        m_killerPlayerIndex = srcPlayerIndex;
-    }
+        i32 health = m_health - damage;
+        health = max(0, health);
+        m_health = health;
+        if (m_activePickupType == PICKUP_BOMB) {
+            m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, srcPlayerIndex);
+            return false;
+        }
+        if (health <= 0) {
+            m_entranceCommitted = false;
+            m_killerPlayerIndex = srcPlayerIndex;
+        }
 
-    if (::PtInRect(g_pGruntzMgr->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
-        CSound* cue;
-        if (attackerPowerupType == IDX(PICKUP_DEATHTOUCH)) {
-            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GAME_DEATHTOUCHHIT");
-        } else if (attackKind == IDX(PICKUP_NERFGUN) || attackKind == IDX(PICKUP_GLOVEZ)
-                   || attackKind == IDX(PICKUP_WINGZ)) {
-            if (m_activePickupType == PICKUP_GRAVITYBOOTZ) {
-                cue =
-                    g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_BLOCKBODY2");
-            } else {
-                cue =
-                    g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM2");
-            }
-        } else if (m_activePickupType == PICKUP_GUNHAT) {
-            if (attackKind == IDX(PICKUP_GAUNTLETZ) || attackKind == IDX(PICKUP_SHOVEL)
-                || attackKind == IDX(PICKUP_SPRING) || attackKind == IDX(PICKUP_CLUB)) {
-                cue =
-                    g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM4");
-            } else {
-                cue =
-                    g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_IMPACTMM3");
-            }
-        } else if (m_activePickupType == PICKUP_SHIELD) {
-            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GRUNTZ_NORMALGRUNT_BLOCKMETAL1");
-        } else if (m_activePickupType == PICKUP_SPRING) {
-            if (struckPose == IDX(GRUNT_STRUCK2)) {
-                cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                    "GRUNTZ_SPRINGGRUNT_SPRINGGRUNTS2S1"
-                );
-            } else {
-                cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                    "GRUNTZ_SPRINGGRUNT_SPRINGGRUNTS1S1"
-                );
-            }
-        } else if (m_activePickupType == PICKUP_TOOB && m_toobWaterMode != false) {
-            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GRUNTZ_TOOBGRUNT_TOOBZGRUNTUI1B");
-        } else {
-            switch (static_cast<PickupType>(attackKind)) {
-                case PICKUP_NONE:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM1"
-                        );
-                    }
-                    break;
-                case PICKUP_BOOMERANG:
+        if (::PtInRect(g_pGruntzMgr->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
+            CSound* cue;
+            if (attackerPowerupType == IDX(PICKUP_DEATHTOUCH)) {
+                cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GAME_DEATHTOUCHHIT");
+            } else if (attackKind == IDX(PICKUP_NERFGUN) || attackKind == IDX(PICKUP_GLOVEZ)
+                       || attackKind == IDX(PICKUP_WINGZ)) {
+                if (m_activePickupType == PICKUP_GRAVITYBOOTZ) {
                     cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTMM1"
+                        "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
                     );
-                    break;
-                case PICKUP_BRICK:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM4"
-                        );
-                    }
-                    break;
-                case PICKUP_CLUB:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM4"
-                        );
-                    }
-                    break;
-                case PICKUP_GAUNTLETZ:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM3"
-                        );
-                    }
-                    break;
-                case PICKUP_GOOBER:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTWM1"
-                        );
-                    }
-                    break;
-                case PICKUP_GRAVITYBOOTZ:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY1"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM1"
-                        );
-                    }
-                    break;
-                case PICKUP_GUNHAT:
-                    cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTWM2"
-                    );
-                    break;
-                case PICKUP_ROCK:
+                } else {
                     cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
                         "GRUNTZ_NORMALGRUNT_IMPACTMM2"
                     );
-                    break;
-                case PICKUP_SHIELD:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY1"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM4"
-                        );
-                    }
-                    break;
-                case PICKUP_SHOVEL:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKMETAL1"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM4"
-                        );
-                    }
-                    break;
-                case PICKUP_SPRING:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTWM3"
-                        );
-                    }
-                    break;
-                case PICKUP_SPY:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM1"
-                        );
-                    }
-                    break;
-                case PICKUP_SWORD:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM3"
-                        );
-                    }
-                    break;
-                case PICKUP_TOOB:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM1"
-                        );
-                    }
-                    break;
-                case PICKUP_WAND:
-                    if (struckPose == IDX(GRUNT_STRUCK1)) {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
-                        );
-                    } else {
-                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                            "GRUNTZ_NORMALGRUNT_IMPACTMM1"
-                        );
-                    }
-                    break;
-                case PICKUP_WARPSTONE:
+                }
+            } else if (m_activePickupType == PICKUP_GUNHAT) {
+                if (attackKind == IDX(PICKUP_GAUNTLETZ) || attackKind == IDX(PICKUP_SHOVEL)
+                    || attackKind == IDX(PICKUP_SPRING) || attackKind == IDX(PICKUP_CLUB)) {
                     cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTWM2"
+                        "GRUNTZ_NORMALGRUNT_IMPACTMM4"
                     );
-                    break;
-                case PICKUP_WELDER:
-                    cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
-                        "GRUNTZ_NORMALGRUNT_IMPACTWM2"
-                    );
-                    break;
-                default:
+                } else {
                     cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
                         "GRUNTZ_NORMALGRUNT_IMPACTMM3"
                     );
-                    break;
-            }
-        }
-        if (cue != NULL) {
-            cue->Play(g_soundVolumePercent, 0, 0, false);
-        }
-    }
-
-    if (!(attackKind == IDX(PICKUP_GLOVEZ) || attackKind == IDX(PICKUP_NERFGUN)
-          || attackKind == IDX(PICKUP_WINGZ))) {
-        if (attackKind != IDX(PICKUP_WELDER)) {
-            return true;
-        }
-        if (m_health > 0) {
-            return true;
-        }
-        m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_BURN, srcPlayerIndex);
-        return false;
-    }
-
-    if (m_activePickupType == PICKUP_GRAVITYBOOTZ) {
-        return true;
-    }
-
-    if (GetAnimationActName() == "O") {
-        return true;
-    }
-
-    i32 dy = srcPxY - m_object->m_screenY;
-    i32 dx = srcPxX - m_object->m_screenX;
-    CPoint newPos;
-    if (attackKind == IDX(PICKUP_WINGZ)) {
-        switch (static_cast<GruntDirection>(rand() % IDX(DIR_RING_COUNT) + IDX(DIR_NORTH))) {
-            case DIR_NORTHEAST:
-                SETDIR(SW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
-                break;
-            case DIR_EAST:
-                SETDIR(W, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y);
-                break;
-            case DIR_SOUTHEAST:
-                SETDIR(NW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
-                break;
-            case DIR_SOUTH:
-                SETDIR(N, m_tilePx.x, m_tilePx.y + TILE_SIZE_PX);
-                break;
-            case DIR_SOUTHWEST:
-                SETDIR(NE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
-                break;
-            case DIR_WEST:
-                SETDIR(E, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y);
-                break;
-            case DIR_NORTHWEST:
-                SETDIR(SE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
-                break;
-            default:
-                SETDIR(S, m_tilePx.x, m_tilePx.y - TILE_SIZE_PX);
-                break;
-        }
-    } else if (dx == 0) {
-        if (srcPxY > m_object->m_screenY) {
-            SETDIR(S, m_tilePx.x, m_tilePx.y - TILE_SIZE_PX);
-        } else if (srcPxY < m_object->m_screenY) {
-            SETDIR(N, m_tilePx.x, m_tilePx.y + TILE_SIZE_PX);
-        }
-    } else {
-        float slope = static_cast<float>(dy) / dx;
-        if (slope > DATA_COMPGEN(0x001e99a0, 2.0f) || slope < DATA_COMPGEN(0x001e99a4, -2.0f)) {
-            if (srcPxY > m_object->m_screenY) {
-                SETDIR(S, m_tilePx.x, m_tilePx.y - TILE_SIZE_PX);
-            } else {
-                SETDIR(N, m_tilePx.x, m_tilePx.y + TILE_SIZE_PX);
-            }
-        } else if (slope > DATA_COMPGEN(0x001e99a8, 0.5) || slope < DATA_COMPGEN(0x001e99b0, -0.5)) {
-            if (slope > 0.5) {
-                if (srcPxX > m_object->m_screenX) {
-                    SETDIR(SE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
-                } else {
-                    SETDIR(NW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
                 }
-            } else if (slope < -0.5) {
-                if (srcPxX > m_object->m_screenX) {
-                    SETDIR(NE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
+            } else if (m_activePickupType == PICKUP_SHIELD) {
+                cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                    "GRUNTZ_NORMALGRUNT_BLOCKMETAL1"
+                );
+            } else if (m_activePickupType == PICKUP_SPRING) {
+                if (struckPose == IDX(GRUNT_STRUCK2)) {
+                    cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                        "GRUNTZ_SPRINGGRUNT_SPRINGGRUNTS2S1"
+                    );
                 } else {
-                    SETDIR(SW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
+                    cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                        "GRUNTZ_SPRINGGRUNT_SPRINGGRUNTS1S1"
+                    );
+                }
+            } else if (m_activePickupType == PICKUP_TOOB && m_toobWaterMode != false) {
+                cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                    "GRUNTZ_TOOBGRUNT_TOOBZGRUNTUI1B"
+                );
+            } else {
+                switch (static_cast<PickupType>(attackKind)) {
+                    case PICKUP_NONE:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM1"
+                            );
+                        }
+                        break;
+                    case PICKUP_BOOMERANG:
+                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                            "GRUNTZ_NORMALGRUNT_IMPACTMM1"
+                        );
+                        break;
+                    case PICKUP_BRICK:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM4"
+                            );
+                        }
+                        break;
+                    case PICKUP_CLUB:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM4"
+                            );
+                        }
+                        break;
+                    case PICKUP_GAUNTLETZ:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM3"
+                            );
+                        }
+                        break;
+                    case PICKUP_GOOBER:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTWM1"
+                            );
+                        }
+                        break;
+                    case PICKUP_GRAVITYBOOTZ:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY1"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM1"
+                            );
+                        }
+                        break;
+                    case PICKUP_GUNHAT:
+                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                            "GRUNTZ_NORMALGRUNT_IMPACTWM2"
+                        );
+                        break;
+                    case PICKUP_ROCK:
+                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                            "GRUNTZ_NORMALGRUNT_IMPACTMM2"
+                        );
+                        break;
+                    case PICKUP_SHIELD:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY1"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM4"
+                            );
+                        }
+                        break;
+                    case PICKUP_SHOVEL:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKMETAL1"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM4"
+                            );
+                        }
+                        break;
+                    case PICKUP_SPRING:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTWM3"
+                            );
+                        }
+                        break;
+                    case PICKUP_SPY:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM1"
+                            );
+                        }
+                        break;
+                    case PICKUP_SWORD:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM3"
+                            );
+                        }
+                        break;
+                    case PICKUP_TOOB:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM1"
+                            );
+                        }
+                        break;
+                    case PICKUP_WAND:
+                        if (struckPose == IDX(GRUNT_STRUCK1)) {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_BLOCKBODY2"
+                            );
+                        } else {
+                            cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                                "GRUNTZ_NORMALGRUNT_IMPACTMM1"
+                            );
+                        }
+                        break;
+                    case PICKUP_WARPSTONE:
+                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                            "GRUNTZ_NORMALGRUNT_IMPACTWM2"
+                        );
+                        break;
+                    case PICKUP_WELDER:
+                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                            "GRUNTZ_NORMALGRUNT_IMPACTWM2"
+                        );
+                        break;
+                    default:
+                        cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound(
+                            "GRUNTZ_NORMALGRUNT_IMPACTMM3"
+                        );
+                        break;
                 }
             }
-        } else {
-            if (srcPxX > m_object->m_screenX) {
-                SETDIR(E, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y);
+            if (cue != NULL) {
+                cue->Play(g_soundVolumePercent, 0, 0, false);
+            }
+        }
+
+        if (attackKind == IDX(PICKUP_GLOVEZ) || attackKind == IDX(PICKUP_NERFGUN)
+            || attackKind == IDX(PICKUP_WINGZ)) {
+            if (m_activePickupType == PICKUP_GRAVITYBOOTZ) {
+                return true;
+            }
+
+            if (GetAnimationActName() == "O") {
+                return true;
+            }
+
+            i32 dy = srcPxY - m_object->m_screenY;
+            i32 dx = srcPxX - m_object->m_screenX;
+            CPoint newPos;
+            if (attackKind == IDX(PICKUP_WINGZ)) {
+                switch (
+                    static_cast<GruntDirection>(rand() % IDX(DIR_RING_COUNT) + IDX(DIR_NORTH))
+                ) {
+                    case DIR_NORTHEAST:
+                        SETDIR(SW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
+                        break;
+                    case DIR_EAST:
+                        SETDIR(W, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y);
+                        break;
+                    case DIR_SOUTHEAST:
+                        SETDIR(NW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
+                        break;
+                    case DIR_SOUTH:
+                        SETDIR(N, m_tilePx.x, m_tilePx.y + TILE_SIZE_PX);
+                        break;
+                    case DIR_SOUTHWEST:
+                        SETDIR(NE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
+                        break;
+                    case DIR_WEST:
+                        SETDIR(E, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y);
+                        break;
+                    case DIR_NORTHWEST:
+                        SETDIR(SE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
+                        break;
+                    default:
+                        SETDIR(S, m_tilePx.x, m_tilePx.y - TILE_SIZE_PX);
+                        break;
+                }
+            } else if (dx == 0) {
+                if (srcPxY > m_object->m_screenY) {
+                    SETDIR(S, m_tilePx.x, m_tilePx.y - TILE_SIZE_PX);
+                } else if (srcPxY < m_object->m_screenY) {
+                    SETDIR(N, m_tilePx.x, m_tilePx.y + TILE_SIZE_PX);
+                }
             } else {
-                SETDIR(W, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y);
+                float slope = static_cast<float>(dy) / dx;
+                if (slope
+                    > DATA_COMPGEN(0x001e99a0, 2.0f) || slope < DATA_COMPGEN(0x001e99a4, -2.0f)) {
+                    if (srcPxY > m_object->m_screenY) {
+                        SETDIR(S, m_tilePx.x, m_tilePx.y - TILE_SIZE_PX);
+                    } else {
+                        SETDIR(N, m_tilePx.x, m_tilePx.y + TILE_SIZE_PX);
+                    }
+                } else if (
+                    slope > DATA_COMPGEN(0x001e99a8, 0.5) || slope < DATA_COMPGEN(0x001e99b0, -0.5)) {
+                    if (slope > 0.5) {
+                        if (srcPxX > m_object->m_screenX) {
+                            SETDIR(SE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
+                        } else {
+                            SETDIR(NW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
+                        }
+                    } else if (slope < -0.5) {
+                        if (srcPxX > m_object->m_screenX) {
+                            SETDIR(NE, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y + TILE_SIZE_PX);
+                        } else {
+                            SETDIR(SW, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y - TILE_SIZE_PX);
+                        }
+                    }
+                } else {
+                    if (srcPxX > m_object->m_screenX) {
+                        SETDIR(E, m_tilePx.x - TILE_SIZE_PX, m_tilePx.y);
+                    } else {
+                        SETDIR(W, m_tilePx.x + TILE_SIZE_PX, m_tilePx.y);
+                    }
+                }
+            }
+
+            CPoint newTile(newPos.x >> TILE_SHIFT_PX, newPos.y >> TILE_SHIFT_PX);
+            // Nothing reads these flags. Retail still stores the map that this look-up asks.
+            i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(newTile.x, newTile.y);
+            CPoint tile(m_tilePx.x >> TILE_SHIFT_PX, m_tilePx.y >> TILE_SHIFT_PX);
+            if (g_pGruntzMgr->GetMapMgr()->CanStepBetween(
+                    tile.x,
+                    tile.y,
+                    newTile.x,
+                    newTile.y,
+                    m_blockedMask | IDX(CELL_FLAG_OCCUPIED),
+                    m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
+                )) {
+                if (m_betweenTiles == false) {
+                    m_gruntMgr->StepOffTile(this, m_tilePx);
+                }
+                i32 oldY = m_tilePx.y >> TILE_SHIFT_PX;
+                i32 oldX = m_tilePx.x >> TILE_SHIFT_PX;
+                g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
+                g_pGruntzMgr->GetMapMgr()->AcquireCellOccupancy(
+                    newPos.x >> TILE_SHIFT_PX,
+                    newPos.y >> TILE_SHIFT_PX,
+                    m_playerIndex,
+                    m_unitIndex
+                );
+
+                if (!CoordsEmpty()) {
+                    AddHeadCoord(g_coordPool.PopCopy(
+                        CPoint(m_tilePx.x >> TILE_SHIFT_PX, m_tilePx.y >> TILE_SHIFT_PX)
+                    ));
+                }
+
+                m_tilePx = newPos;
+                SET_ANIMATION_ACT("O");
+                double distanceX = static_cast<double>(m_tilePx.x) - m_object->m_screenX;
+                double distanceY = static_cast<double>(m_tilePx.y) - m_object->m_screenY;
+                double distance = sqrt(distanceX * distanceX + distanceY * distanceY);
+                m_moveSpeed =
+                    distance
+                    / static_cast<double>(g_ButeMgr.GetDword("Grunt", "KnockBackTimePerTile", 200));
+                m_movePosX = static_cast<double>(m_object->m_screenX);
+                m_movePosY = static_cast<double>(m_object->m_screenY);
+
+                if (!CoordsEmpty()) {
+                    DeletePathList();
+                }
+                m_betweenTiles = false;
+            }
+        } else if (attackKind == IDX(PICKUP_WELDER)) {
+            if (GetHealth() <= 0) {
+                m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_BURN, srcPlayerIndex);
+                return false;
             }
         }
     }
-
-    // Nothing reads these flags. Retail still stores the map that this look-up asks.
-    i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(
-        newPos.x >> TILE_SHIFT_PX,
-        newPos.y >> TILE_SHIFT_PX
-    );
-    if (!g_pGruntzMgr->GetMapMgr()->CanStepBetween(
-            m_tilePx.x >> TILE_SHIFT_PX,
-            m_tilePx.y >> TILE_SHIFT_PX,
-            newPos.x >> TILE_SHIFT_PX,
-            newPos.y >> TILE_SHIFT_PX,
-            m_blockedMask | IDX(CELL_FLAG_OCCUPIED),
-            m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
-        )) {
-        return true;
-    }
-
-    if (m_betweenTiles == false) {
-        m_gruntMgr->StepOffTile(this, m_tilePx);
-    }
-    i32 oldY = m_tilePx.y >> TILE_SHIFT_PX;
-    i32 oldX = m_tilePx.x >> TILE_SHIFT_PX;
-    g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
-    g_pGruntzMgr->GetMapMgr()->AcquireCellOccupancy(
-        newPos.x >> TILE_SHIFT_PX,
-        newPos.y >> TILE_SHIFT_PX,
-        m_playerIndex,
-        m_unitIndex
-    );
-
-    if (!CoordsEmpty()) {
-        AddHeadCoord(
-            g_coordPool.PopCopy(CPoint(m_tilePx.x >> TILE_SHIFT_PX, m_tilePx.y >> TILE_SHIFT_PX))
-        );
-    }
-
-    m_tilePx = newPos;
-    SET_ANIMATION_ACT("O");
-    double distanceX = static_cast<double>(m_tilePx.x) - m_object->m_screenX;
-    double distanceY = static_cast<double>(m_tilePx.y) - m_object->m_screenY;
-    double distance = sqrt(distanceX * distanceX + distanceY * distanceY);
-    m_moveSpeed =
-        distance / static_cast<double>(g_ButeMgr.GetDword("Grunt", "KnockBackTimePerTile", 200));
-    m_movePosX = static_cast<double>(m_object->m_screenX);
-    m_movePosY = static_cast<double>(m_object->m_screenY);
-
-    if (!CoordsEmpty()) {
-        DeletePathList();
-    }
-    m_betweenTiles = false;
 
     return true;
 }
