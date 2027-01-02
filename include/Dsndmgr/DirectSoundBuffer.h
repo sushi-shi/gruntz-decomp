@@ -12,7 +12,6 @@ struct IDirectSound;
 struct IDirectSoundBuffer;
 class CDirectSoundMgr;
 class CDirectSoundBuffer;
-struct RiffWaveHeader;
 
 struct SoundBufferNode : public CBaseListItem {
     SoundBufferNode* Next() {
@@ -53,7 +52,7 @@ public:
     i32 GetVolume();
     i32 GetVolumePercent();
     i32 GetPanPercent();
-    i32 RampVolumeTo(i32 targetVolumePct, i32 durationMs, b32 stopAndRewind);
+    i32 RampVolumeTo(i32 targetVolumePct, u32 durationMs, b32 stopAndRewind);
     i32 SetPan(i32 pan);
     i32 SetPanPercent(i32 panPct);
     i32 GetPan();

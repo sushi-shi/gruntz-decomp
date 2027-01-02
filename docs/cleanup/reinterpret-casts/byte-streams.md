@@ -6,11 +6,10 @@ into a buffer, a network packet, a system record with a variable tail. World
 files have [a page of their own](world-records.md), pixel rows
 [another](shade-pixels.md).
 
-## Waves: ten sites in `DSndMgr.cpp`
+## Waves: eight sites in `DSndMgr.cpp`
 
 | Function | Expression | Why |
 | --- | --- | --- |
-| `CDirectSoundMgr`, load and reload of a wave file | `reinterpret_cast<RiffWaveHeader*>(bytes)`, `...(data)` | the whole file was read into a `new u8[]` buffer; the callee parses the RIFF header |
 | the 16-bit to 8-bit copy of a sample | `reinterpret_cast<i16*>(sourceAudio)`, `reinterpret_cast<i16*>(sourceAudio + audioBytes1)` | the data chunk holds 16-bit samples, the two parts of a locked buffer are bytes |
 | `ParseWaveChunks` | `reinterpret_cast<DWORD*>(reinterpret_cast<u8*>(pdw) + ...)`, twice, two expressions each | tags and lengths are words, a RIFF length counts bytes |
 | `ParseWaveChunks` | `reinterpret_cast<WAVEFORMATEX*>(pdw)`, `reinterpret_cast<u8*>(pdw)` | the cursor stands on the chunk's own data |

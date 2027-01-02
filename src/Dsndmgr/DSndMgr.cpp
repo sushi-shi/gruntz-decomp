@@ -333,7 +333,7 @@ i32 CDirectSoundBuffer::GetVolumePercent() {
 }
 
 RVA(0x00135660, 0xe0)
-BOOL CDirectSoundBuffer::RampVolumeTo(i32 targetVolumePct, i32 durationMs, BOOL stopAndRewind) {
+BOOL CDirectSoundBuffer::RampVolumeTo(i32 targetVolumePct, u32 durationMs, BOOL stopAndRewind) {
     ASSERT(this != NULL);
     ASSERT(m_owner != NULL);
     if (!m_owner->IsInitialized()) {
@@ -1191,14 +1191,13 @@ SoundSample* CDirectSoundMgr::LoadSampleFile(char* path, u32 flags, u32 loadOpti
     if (fclose(file) != 0) {
         ASSERT(FALSE);
     }
-    // byte-forced: the whole file was read into the buffer.
-    SoundSample* sample = LoadSample(reinterpret_cast<RiffWaveHeader*>(bytes), flags, loadOptions);
+    SoundSample* sample = LoadSample(bytes, flags, loadOptions);
     delete[] bytes;
     return sample;
 }
 
 RVA(0x00136910, 0x119)
-SoundSample* CDirectSoundMgr::LoadSample(RiffWaveHeader* riff, u32 flags, u32 loadOptions) {
+SoundSample* CDirectSoundMgr::LoadSample(void* riff, u32 flags, u32 loadOptions) {
     ASSERT(this != NULL);
     ASSERT(riff != NULL);
     if (!IsInitialized()) {
@@ -1262,7 +1261,7 @@ SoundSample* CDirectSoundMgr::LoadSampleResource(const char* name, u32 flags, u3
     if (!hRes) {
         return NULL;
     }
-    RiffWaveHeader* data = static_cast<RiffWaveHeader*>(LockResource(hRes));
+    void* data = LockResource(hRes);
     ASSERT(data != NULL);
     if (!data) {
         return NULL;
@@ -1325,18 +1324,13 @@ BOOL CDirectSoundMgr::ReloadFile(CDirectSoundBuffer* buffer, char* path, u32 loa
     if (fclose(fp) != 0) {
         ASSERT(FALSE);
     }
-    // byte-forced: the whole file was read into the buffer.
-    BOOL result = ReloadRiff(buffer, reinterpret_cast<RiffWaveHeader*>(data), loadOptions);
+    BOOL result = ReloadRiff(buffer, data, loadOptions);
     delete[] data;
     return result;
 }
 
 RVA(0x00136bd0, 0x110)
-BOOL CDirectSoundMgr::ReloadRiff(
-    CDirectSoundBuffer* buffer,
-    RiffWaveHeader* riff,
-    u32 loadOptions
-) {
+BOOL CDirectSoundMgr::ReloadRiff(CDirectSoundBuffer* buffer, void* riff, u32 loadOptions) {
     ASSERT(this != NULL);
     ASSERT(riff != NULL);
     if (!IsInitialized()) {
@@ -1408,7 +1402,7 @@ BOOL CDirectSoundMgr::ReloadResource(
     if (!hRes) {
         return FALSE;
     }
-    RiffWaveHeader* data = static_cast<RiffWaveHeader*>(LockResource(hRes));
+    void* data = LockResource(hRes);
     ASSERT(data != NULL);
     if (!data) {
         return FALSE;
@@ -1444,7 +1438,7 @@ void CDirectSoundMgr::StopAllBuffers() {
 }
 
 RVA(0x00136e20, 0xa8)
-BOOL CDirectSoundMgr::TickVolumeRamps(i32 timestampMs) {
+BOOL CDirectSoundMgr::TickVolumeRamps(u32 timestampMs) {
     ASSERT(this != NULL);
     if (!IsInitialized()) {
         return FALSE;
@@ -1454,9 +1448,9 @@ BOOL CDirectSoundMgr::TickVolumeRamps(i32 timestampMs) {
         return FALSE;
     }
     if (timestampMs == SOUND_TIME_NOW) {
-        timestampMs = static_cast<i32>(timeGetTime());
+        timestampMs = timeGetTime();
     }
-    if (static_cast<u32>(timestampMs) <= static_cast<u32>(m_lastRampTickMs)) {
+    if (timestampMs <= m_lastRampTickMs) {
         return TRUE;
     }
     m_lastRampTickMs = timestampMs;

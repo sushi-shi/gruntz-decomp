@@ -308,9 +308,9 @@ void SoundStream::StopAllStreams() {
 }
 
 RVA(0x00137ac0, 0xa2)
-BOOL SoundStream::TickStreams(i32 timestampMs) {
+BOOL SoundStream::TickStreams(u32 timestampMs) {
     if (timestampMs == SOUND_TIME_NOW) {
-        timestampMs = static_cast<i32>(timeGetTime());
+        timestampMs = timeGetTime();
     }
     StreamVoice* voice = m_voices.GetFirst();
     while (voice) {

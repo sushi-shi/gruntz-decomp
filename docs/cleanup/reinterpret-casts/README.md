@@ -2,7 +2,7 @@
 
 This directory reviews every `reinterpret_cast` in `src/` and `include/`,
 including repaired and retained unsafe boundaries.
-**111 expressions remain**, each with a row in
+**110 expressions remain**, each with a row in
 [the inventory](#every-remaining-expression). They stand on typed seams of their
 own: an interface of Windows, DirectX or MFC, a byte stream of a file or a
 packet, the integer payload of a retail signature, or a surviving Monolith text.
@@ -83,8 +83,6 @@ contract and provenance. Source line numbers can move.
 | [src/DDrawMgr/FileImage.cpp:883](../../../src/DDrawMgr/FileImage.cpp#L883) | `reinterpret_cast<u8*>(dwords)` | [byte-streams](byte-streams.md) |
 | [src/Dsndmgr/DSndMgr.cpp:770](../../../src/Dsndmgr/DSndMgr.cpp#L770) | `reinterpret_cast<i16*>(sourceAudio)` | [byte-streams](byte-streams.md) |
 | [src/Dsndmgr/DSndMgr.cpp:779](../../../src/Dsndmgr/DSndMgr.cpp#L779) | `reinterpret_cast<i16*>(sourceAudio + audioBytes1)` | [byte-streams](byte-streams.md) |
-| [src/Dsndmgr/DSndMgr.cpp:1174](../../../src/Dsndmgr/DSndMgr.cpp#L1174) | `reinterpret_cast<RiffWaveHeader*>(bytes)` | [byte-streams](byte-streams.md) |
-| [src/Dsndmgr/DSndMgr.cpp:1306](../../../src/Dsndmgr/DSndMgr.cpp#L1306) | `reinterpret_cast<RiffWaveHeader*>(data)` | [byte-streams](byte-streams.md) |
 | [src/Dsndmgr/DSndMgr.cpp:1579](../../../src/Dsndmgr/DSndMgr.cpp#L1579) | `reinterpret_cast<DWORD*>(reinterpret_cast<u8*>(pdw) + dwLength - sizeof(dwType))` | [byte-streams](byte-streams.md) |
 | [src/Dsndmgr/DSndMgr.cpp:1579](../../../src/Dsndmgr/DSndMgr.cpp#L1579) | `reinterpret_cast<u8*>(pdw)` | [byte-streams](byte-streams.md) |
 | [src/Dsndmgr/DSndMgr.cpp:1593](../../../src/Dsndmgr/DSndMgr.cpp#L1593) | `reinterpret_cast<WAVEFORMATEX*>(pdw)` | [byte-streams](byte-streams.md) |

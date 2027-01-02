@@ -22,7 +22,7 @@
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001586e0, 0x34)
-b32 CSound::LoadFromWave(RiffWaveHeader* riff) {
+b32 CSound::LoadFromWave(void* riff) {
     CDirectSoundMgr* dev = GetWorld()->GetSoundStream();
     if (!dev) {
         return false;
@@ -47,9 +47,7 @@ b32 CSound::LoadFromSource(CRezItm* source) {
     if (blob == NULL) {
         return false;
     }
-    RecordBytes<RiffWaveHeader> riff;
-    riff.m_bytes = blob;
-    b32 loaded = LoadFromWave(riff.m_rec);
+    b32 loaded = LoadFromWave(blob);
     source->UnLoad();
     return loaded;
 }

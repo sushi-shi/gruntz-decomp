@@ -14,7 +14,6 @@
 #include <stddef.h>
 
 class CRezItm;
-struct RiffWaveHeader;
 
 // PlaySpatialized takes the view and the screen for what is not given.
 GZ_ENUM_CONST_BEGIN(SpatializeArgument)
@@ -35,7 +34,7 @@ public:
 
     CSound(i32 cueId, class CWap* owner);
 
-    i32 LoadFromWave(RiffWaveHeader* riff);
+    i32 LoadFromWave(void* riff);
     i32 LoadFromFile(char* path);
     i32 LoadFromSource(CRezItm* source);
 

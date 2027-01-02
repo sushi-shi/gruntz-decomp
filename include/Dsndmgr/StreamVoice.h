@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Dsndmgr/DirectSoundBuffer.h>
-#include <Dsndmgr/RiffWave.h>
 #include <Dsndmgr/StreamFeeder.h>
 #include <RezMgr/rezmgr.h>
 
