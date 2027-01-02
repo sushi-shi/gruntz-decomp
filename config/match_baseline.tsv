@@ -137,7 +137,7 @@ gamedevice	2	2
 gameinfo	9	9
 gamemgr	10	10
 gamewnd	17	17
-grunt	63	60
+grunt	63	59
 gruntbehavior	51	51
 gruntbombzstep	1	1
 gruntbrickzstep	1	0
@@ -1058,7 +1058,7 @@ compconai	?AddGruntz@CCompConAI@@QAEHXZ	100.0000	100.0000	9	n1:ac10f5958abc	0x25
 compconai	?AlertToIntruder@CCompConAI@@QAEHHHHH@Z	100.0000	100.0000	30	n1:37dff57d7ef2	0x30730	100.0000	
 compconai	?Align@CPlane@@QAE?AUtagPOINT@@HH@Z	100.0000	100.0000	6	n1:218515757e13	0x311e0	100.0000	
 compconai	?Archive@CCompConAI@@QAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	8	n1:9c0af424eb94	0x2bfc0	100.0000	
-compconai	?ClaimTilesAround@CCompConAI@@QAEXPAVCGrunt@@UtagPOINT@@H@Z	100.0000	100.0000	27	n1:fde000295b25	0x2d800	100.0000	
+compconai	?ClaimTilesAround@CCompConAI@@QAEXPAVCGrunt@@UtagPOINT@@H@Z	100.0000	100.0000	28	n1:d7bbfa419c86	0x2d800	100.0000	
 compconai	?Deactivate@CCompConAI@@QAEXXZ	100.0000	100.0000	4	n1:47fdd682373f	0x2ade0	100.0000	
 compconai	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z	100.0000	97.7232	21	n1:73b428a33e3b	0x2ab80	100.0000	
 compconai	?GetNextSprite@CDynamicMgr@@QAEPAVCSprite@@XZ	100.0000	100.0000	7	n1:2be96c10cb9a	0x31250	100.0000	
@@ -1080,11 +1080,11 @@ compconai	?RerouteIdleUnit@CCompConAI@@QAEXPAVCGrunt@@HHHHH@Z	100.0000	100.0000	
 compconai	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	97.3562	97.3562	63	n1:993158f4b1f5	0x2c690	97.3562	
 compconai	?ResolveTileClaim@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@H@Z	100.0000	100.0000	27	n1:f2c9864d37b9	0x2dfa0	100.0000	
 compconai	?ResurrectGrunt@CCompConAI@@QAEHHH@Z	100.0000	100.0000	29	n1:40270b7301c4	0x30990	100.0000	
-compconai	?RouteToLinkedSwitch@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@@Z	100.0000	100.0000	33	n1:5ef76ea473c7	0x30b20	100.0000	
+compconai	?RouteToLinkedSwitch@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@@Z	100.0000	100.0000	34	n1:c07b1a402b29	0x30b20	100.0000	
 compconai	?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	99.9685	99.9685	50	n1:41399ef37a15	0x2e3a0	99.9685	
 compconai	?RouteToNearbyPickup@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	29	n1:e56aaf1416b2	0x2c140	100.0000	
 compconai	?RouteUnitTo@CCompConAI@@QAEHPAVCGrunt@@HHHHH@Z	100.0000	100.0000	23	n1:d27e02fb16eb	0x300c0	100.0000	
-compconai	?RouteUnitToGoal@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@HH@Z	100.0000	100.0000	23	n1:53be4425ea17	0x302c0	100.0000	
+compconai	?RouteUnitToGoal@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@HH@Z	100.0000	100.0000	24	n1:1d14814fb723	0x302c0	100.0000	
 compconai	?Save@CCompConAI@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	8	n1:345852509359	0x2b420	100.0000	
 compconai	?SendTeammateToSwitch@CCompConAI@@QAEHPAVCGrunt@@HVCPoint@@@Z	100.0000	100.0000	45	n1:4645f3e141dc	0x2edb0	100.0000	
 compconai	?SetClipRect@CMapMgr@@QAEXPBUtagRECT@@@Z	100.0000	100.0000	5	n1:d8ec639ca827	0x2b340	100.0000	
@@ -2075,11 +2075,11 @@ grunt	?CreatePowerupSprite@CGrunt@@QAEHH@Z	100.0000	100.0000	13	n1:3c44cd54e7ba	
 grunt	?Deselect@CGrunt@@QAEXXZ	100.0000	100.0000	5	n1:6d80180911a2	0x4b240	100.0000	
 grunt	?DropTool@CGrunt@@QAEHXZ	100.0000	100.0000	11	n1:43f43ada477d	0x57aa0	100.0000	
 grunt	?FaceTowardTile@CGrunt@@QAEXHH@Z	100.0000	100.0000	3	n1:cc52deb36250	0x514e0	100.0000	
-grunt	?FindAltPath@CGrunt@@QAEHXZ	92.6816	92.6816	31	n1:551507fc0d25	0x57db0	92.6816	
+grunt	?FindAltPath@CGrunt@@QAEHXZ	92.6816	92.6816	32	n1:8d8c573cc0c8	0x57db0	92.6816	
 grunt	?GetDirectionTo@CGrunt@@QAEPAVCDirection@@PAV1@_N@Z	100.0000	100.0000	7	n1:a4b509c597a7	0x4a780	100.0000	
 grunt	?GetNextTile@CGrunt@@QAE?AUtagPOINT@@XZ	100.0000	100.0000	6	n1:3021a4fff9c5	0x56f80	100.0000	
 grunt	?GiveItem@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	60	n1:460ac99e2935	0x4dd50	100.0000	
-grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	100.0000	41	n1:9b25137fae9c	0x4d800	100.0000	
+grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	99.7193	41	n1:9b25137fae9c	0x4d800	100.0000	
 grunt	?Init@CMotionMgr@@QAEHNNNNNNNNNNN@Z	100.0000	100.0000	5	n1:1613a817044b	0x58bc0	100.0000	
 grunt	?IntersectsTileObjectAxes@CGrunt@@QAEHXZ	100.0000	100.0000	6	n1:23fa6d5779f8	0x4a9f0	100.0000	
 grunt	?IsPtInToolAA@CGrunt@@QAEHHH@Z	100.0000	100.0000	7	n1:1b67cf6ee8ca	0x51850	100.0000	
@@ -2100,7 +2100,7 @@ grunt	?SetBombDestination@CGrunt@@QAEHXZ	100.0000	100.0000	25	n1:6715fc10e17f	0x
 grunt	?SetColor@CGrunt@@QAEXH@Z	100.0000	100.0000	9	n1:a65fb5fb16ef	0x57800	100.0000	
 grunt	?SetCurrentDestination@CGrunt@@QAEHXZ	98.0011	98.0011	58	n1:8b9a460c7400	0x4c170	98.0011	
 grunt	?SetDirection@CGrunt@@QAEXHVCDirection@@@Z	100.0000	100.0000	19	n1:0259edd4439b	0x4ac10	100.0000	
-grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	99.9623	92.7609	50	n1:ee2cdf6ca00f	0x4b370	99.9623	
+grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	92.7585	92.7585	51	n1:46f130f899a7	0x4b370	99.9623	
 grunt	?SetGruntActionTarget@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	9	n1:93bda787a0d1	0x52ed0	100.0000	
 grunt	?SetImages@CGrunt@@QAEXHH@Z	100.0000	100.0000	13	n1:cfce7bb09624	0x48470	100.0000	
 grunt	?SetMaxStep@CMotionMgr@@QAEXN@Z	100.0000	100.0000	5	n1:5b4353508b0b	0x58ca0	100.0000	
