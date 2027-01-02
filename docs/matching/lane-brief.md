@@ -164,7 +164,8 @@ workers own other units and may be editing them right now.
   boundary where none is visible (a value stored although the next statement
   could use the register), 12 of the inline budget, an unwind state without an
   action when its argument builds a `CString`, a count kept up to date that
-  nothing reads. Where a residue is exactly one of these, a removed `TRACE` at
+  nothing reads, 4 temporaries and 1 more for each argument (`walls keys` says "temporaries only" and asks
+  for tens of them; [what else takes some](../vc5/names-in-front.md#where-a-key-decides-code)). Where a residue is exactly one of these, a removed `TRACE` at
   that place is an accepted reading: apply it, say in one line of comment that
   its condition and words are ours, and give the row for
   `docs/todos/rule-exceptions.tsv`. Find the sign first; do not try places.

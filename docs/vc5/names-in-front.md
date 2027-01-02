@@ -86,6 +86,41 @@ locals, loops or expressions further up in the same function does, and that is
 source work. The findings say for each function how many of its orders hang on a
 name and how many on temporaries alone.
 
+**How many temporaries a construct takes**, measured with eight copies of it in one function
+(the whole function is read before the first shared value is numbered, so code behind the place
+counts as well):
+
+| | temporaries | names |
+| --- | ---: | ---: |
+| a release `TRACE("x")`, and for each plain argument | 4, and 1 | 0 |
+| `if (a == b) TRACE("x")` | 5 | 0 |
+| a getter in place of the member, in a test | up to 1 | up to 1 |
+| `p = CPoint(a, b)` in place of two stores | 5 | 2.6 |
+| a local for a sum that is used once | -0.8 | 1 |
+| `map->CellFlagsAt(a, b)`, also when nothing reads it | 16 | 2 |
+
+The front end keeps a release `TRACE`: the back end reads `1 ? (void)0 : AfxTrace(...)`, gives out the
+numbers and drops it later. So a function in which only temporaries are missing, by tens and with no
+name, points to removed `TRACE`s or a look-up that nothing reads. The number says neither where nor how many.
+
+**Live ranges have numbers of their own, too.** The register allocator counts the values that want a
+register apart from all this (next number `0x494238`; made at `0x40ebb6`) and has its own list of
+freed ones (`0x493230`, freed at `0x40ecd2`), also last in, first out. Two values that are loaded again
+at one place are loaded in the order of these numbers. When the first value is split (`0x437e67`) the
+list holds, in the order in which they were put there:
+
+1. one number for each copy `a = b` that was joined into one value (`0x41c72e`), the last copy of the
+   function first;
+2. one for each address that went into the operands that use it (`0x41ca9b`);
+3. one for each constant that got no register (`0x4375fe`).
+
+The parts of split values take from the top. So two loads in the wrong order at a place where nothing else differs
+can mean one joined copy too few or too many, or the same copies in another order of the blocks. Two sources do this
+without an instruction of their own: a value that is read from memory twice, once into a local and once
+where it is tested (the shared read is copied into the local, and the copy is joined); and a part that
+stands behind both arms of an `if`, where ours has it in one arm with a `goto` from the other. A copy that the
+source writes, such as `i32 b = a;`, is gone before that and frees no number.
+
 The second way is the order of a walk. The names of a function hang in a scope of
 1,024 lists, by the ten low bits of their keys (insertion `0x4285e8`), and two
 things go over them list by list:

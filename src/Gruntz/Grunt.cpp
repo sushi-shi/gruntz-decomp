@@ -571,11 +571,8 @@ b32 CGrunt::MoveToTile(
     );
 }
 
-// @early-stop
-// The address of the first rock look-up takes its row as the index where retail takes it
-// as the base: two blocks of 32 temporaries are missing in front of it, and no count of
-// names gives them. The two reloads behind the loop that saves the rock's flags, the lower
-// bound and the offset of the row, stand in the other order.
+// The TRACEs at the refused exits are inferred from the number of temporaries that the compiler
+// counts here; their places, words and arguments are ours.
 RVA(0x0004b370, 0xb30)
 b32 CGrunt::SetFinalDestination(
     POINT targetPx,
@@ -598,8 +595,6 @@ b32 CGrunt::SetFinalDestination(
         m_arrivalTargetPx.x = targetPx.x;
         m_arrivalTargetPx.y = targetPx.y;
         i32 passableMask = extraPassableMask | GetPassableMask();
-        b32 startWalking;
-        i32 stepCount;
         if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
                 start,
                 goal,
@@ -611,53 +606,6 @@ b32 CGrunt::SetFinalDestination(
             != false) {
             if (!CoordsEmpty()) {
                 RecycleHeadCoord();
-            }
-        walk:
-            startWalking = true;
-            stepCount = CoordCount();
-            if (stepCount != 0) {
-                CPoint* step = GetHeadCoord();
-                i32 stepFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(step->x, step->y);
-                i32 startFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(start.x, start.y);
-                if (!(startFlags & IDX(CELL_FLAG_ARROW))
-                    && ((stepFlags & IDX(CELL_FLAG_OCCUPIED))
-                        || !IsCellPassable(stepFlags, blockedMask, passableMask))) {
-                    if (stepCount == 1 && m_betweenTiles == false) {
-                        StopGrunt(true, true);
-                        if (IsAtSavedScreenPos()) {
-                            FaceTowardTile(goal.x, goal.y);
-                        }
-                        return false;
-                    }
-                    if (m_aiType != AI_BATTLEZ_PATH) {
-                        CPtrList detour(10);
-                        if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
-                                start,
-                                goal,
-                                &detour,
-                                clearEndpointFlags,
-                                blockedMask | IDX(CELL_FLAG_OCCUPIED),
-                                passableMask
-                            ) != false
-                            && !detour.IsEmpty()) {
-                            if (detour.GetCount() <= stepCount + 3) {
-                                g_coordPool.Push(detour.RemoveHead());
-                                DeletePathList();
-                                AppendCoords(detour);
-                            } else {
-                                RecycleCoordList(detour);
-                            }
-                            detour.RemoveAll();
-                        }
-                    } else {
-                        startWalking = false;
-                    }
-                }
-            }
-            m_destinationPx.x = targetPx.x;
-            m_destinationPx.y = targetPx.y;
-            if (startWalking != false) {
-                SetMoving();
             }
         } else {
             b32 rerouted = false;
@@ -753,8 +701,9 @@ b32 CGrunt::SetFinalDestination(
             if (rerouted == false) {
                 if (m_aiType == AI_NONE) {
                     if (start == goal) {
+                        TRACE("already at the goal (%d, %d)\n", goal.x, goal.y);
                         StopGrunt(true, true);
-                        if (m_betweenTiles) {
+                        if (IsBetweenTiles()) {
                             m_arrivalAction = arrivalAction;
                             if (arrivalAction != ARRIVAL_ACTION_NONE) {
                                 return true;
@@ -831,8 +780,9 @@ b32 CGrunt::SetFinalDestination(
                         }
                     }
                     if (start == goal) {
+                        TRACE("no free line to (%d, %d)\n", goal.x, goal.y);
                         StopGrunt(true, true);
-                        if (m_betweenTiles) {
+                        if (IsBetweenTiles()) {
                             m_arrivalAction = arrivalAction;
                             if (arrivalAction != ARRIVAL_ACTION_NONE) {
                                 return true;
@@ -856,11 +806,12 @@ b32 CGrunt::SetFinalDestination(
                             RecycleHeadCoord();
                         }
                     } else {
+                        TRACE("no path to (%d, %d)\n", goal.x, goal.y);
                         StopGrunt(true, true);
                         if (IsAtSavedScreenPos()) {
                             FaceTowardTile(goal.x, goal.y);
                         }
-                        if (m_betweenTiles) {
+                        if (IsBetweenTiles()) {
                             m_arrivalAction = arrivalAction;
                             if (arrivalAction != ARRIVAL_ACTION_NONE) {
                                 return true;
@@ -869,11 +820,58 @@ b32 CGrunt::SetFinalDestination(
                         return false;
                     }
                 } else {
+                    TRACE("no path for the AI to (%d, %d)\n", goal.x, goal.y);
                     StopGrunt(true, true);
                     return false;
                 }
             }
-            goto walk;
+        }
+        b32 startWalking = true;
+        i32 stepCount = CoordCount();
+        if (stepCount != 0) {
+            CPoint* step = GetHeadCoord();
+            i32 stepFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(step->x, step->y);
+            i32 startFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(start.x, start.y);
+            if (!(startFlags & IDX(CELL_FLAG_ARROW))
+                && ((stepFlags & IDX(CELL_FLAG_OCCUPIED))
+                    || !IsCellPassable(stepFlags, blockedMask, passableMask))) {
+                if (stepCount == 1 && IsBetweenTiles() == false) {
+                    TRACE("the first step to (%d, %d) is taken\n", goal.x, goal.y);
+                    StopGrunt(true, true);
+                    if (IsAtSavedScreenPos()) {
+                        FaceTowardTile(goal.x, goal.y);
+                    }
+                    return false;
+                }
+                if (m_aiType != AI_BATTLEZ_PATH) {
+                    CPtrList detour(10);
+                    if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
+                            start,
+                            goal,
+                            &detour,
+                            clearEndpointFlags,
+                            blockedMask | IDX(CELL_FLAG_OCCUPIED),
+                            passableMask
+                        ) != false
+                        && !detour.IsEmpty()) {
+                        if (detour.GetCount() <= stepCount + 3) {
+                            g_coordPool.Push(detour.RemoveHead());
+                            DeletePathList();
+                            AppendCoords(detour);
+                        } else {
+                            RecycleCoordList(detour);
+                        }
+                        detour.RemoveAll();
+                    }
+                } else {
+                    startWalking = false;
+                }
+            }
+        }
+        m_destinationPx.x = targetPx.x;
+        m_destinationPx.y = targetPx.y;
+        if (startWalking != false) {
+            SetMoving();
         }
     }
     m_arrivalAction = arrivalAction;

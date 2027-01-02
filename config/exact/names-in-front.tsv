@@ -39,7 +39,8 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x144ee0	fileimage	-	-	-	-	-	0x144640	99.8775	?DecodePcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z
 0x179e70	fontrenderer	38552	38546 to 38552	-	-	-	0x179e70	94.4213	?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z
 0x17a460	fontrenderer	-	-	-	-	-	0x179e70	99.4530	?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z
-0x051c00	grunt	76155	76140 to 76170	-	-	-	0x051c00	88.3483	?SetRandomDestination@CGrunt@@QAEHXZ
+0x04b370	grunt	75111	75111	-	-	-	0x04b370	0.0000	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z
+0x04d800	grunt	-	-	-	-	-	0x04b370	99.7193	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z
 0x05d210	gruntbehavior	76135	76135	-	-	-	0x05d210	99.9988	?PreprocessState@CGrunt@@UAEXPAD@Z
 0x067b00	gruntbehavior	-	-	-	-	-	0x05d210	99.9592	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z
 0x0ed9f0	gruntcheapchaserstep	68720	68608 to 68863	-	-	-	0x0ed9f0	99.9375	?UpdateCheapChaser@CGrunt@@QAEHXZ
