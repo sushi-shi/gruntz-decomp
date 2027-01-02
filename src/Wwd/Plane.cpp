@@ -38,7 +38,7 @@
 #include <string.h>
 
 RVA(0x001615a0, 0x9a)
-CPlane::CPlane(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
+CPlane::CPlane(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags) {
 
     m_tileHandles = NULL;
     m_tileRowOffsets = NULL;

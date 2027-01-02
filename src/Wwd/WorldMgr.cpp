@@ -30,7 +30,7 @@
 #include <zlib.h>
 
 RVA(0x0015ccd0, 0x118)
-CWorldMgr::CWorldMgr(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
+CWorldMgr::CWorldMgr(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags) {
     m_viewportRect.left = COORD_UNSET;
     m_mainPlane = NULL;
     m_mainIndex = PLANE_INDEX_NONE;
@@ -125,10 +125,10 @@ b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
 
     m_header = *header;
 
-    Bytef* inflated = NULL;
+    u8* inflated = NULL;
     if (header->m_flags & IDX(WWD_FLAG_COMPRESS)) {
         u32 size = header->m_mainBlockLength + header->m_headerSize + 32;
-        Bytef* buffer = new Bytef[size + 32];
+        u8* buffer = new u8[size + 32];
         if (buffer == NULL) {
             return false;
         }
@@ -1279,7 +1279,7 @@ b32 CWorldMgr::ReadWwdHeaderName(const char* path, char* name) {
 }
 
 RVA(0x00160790, 0xd2)
-Bytef* CWorldMgr::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
+u8* CWorldMgr::InflateMainBlock(WwdHeader* src, u8* dest, u32 destLen) {
     if (src == NULL) {
         return NULL;
     }
@@ -1299,7 +1299,7 @@ Bytef* CWorldMgr::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
         return NULL;
     }
 
-    Bytef* result = dest;
+    u8* result = dest;
     memcpy(dest, src, src->m_headerSize);
     dest += src->m_headerSize;
     destLen -= src->m_headerSize;
@@ -1309,7 +1309,7 @@ Bytef* CWorldMgr::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
     }
 
     // Byte-forced view of packed WWD storage.
-    const Bytef* compressed = reinterpret_cast<const Bytef*>(src) + src->m_headerSize;
+    const u8* compressed = reinterpret_cast<const u8*>(src) + src->m_headerSize;
     uLongf outLen = destLen;
     if (uncompress(dest, &outLen, compressed, src->m_mainBlockLength) != Z_OK) {
         return NULL;
@@ -1320,7 +1320,7 @@ Bytef* CWorldMgr::InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00160870, 0x43)
-u32 CWorldMgr::DeflateMainBlock(const Bytef* src, u32 srcLen, Bytef* dest, u32 destLen) {
+u32 CWorldMgr::DeflateMainBlock(const u8* src, u32 srcLen, u8* dest, u32 destLen) {
     if (src == NULL) {
         return 0;
     }

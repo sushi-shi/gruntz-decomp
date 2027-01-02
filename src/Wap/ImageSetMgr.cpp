@@ -8,7 +8,6 @@
 #include <RezMgr/rezmgr.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
-#include <Wap32/WapObjInline.h>
 
 #include <ddraw.h>
 #include <new>

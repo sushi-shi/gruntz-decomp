@@ -22,7 +22,7 @@ struct CDDrawPaletteResource : public CWapObj {
 
     CDDrawPaletteResource() {}
 
-    CDDrawPaletteResource(i32 id, class CWap* owner) : CWapObj(owner, id, 0, CWapObj::NO_SEED) {
+    CDDrawPaletteResource(i32 id, class CWap* owner) : CWapObj(owner, id, 0) {
         m_palette = NULL;
     }
 

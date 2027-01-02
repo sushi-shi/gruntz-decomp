@@ -11,7 +11,6 @@
 #include <Wap/Sound.h>
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
-#include <Wap32/WapObjInline.h>
 #include <Wwd/WorldMgr.h>
 
 #include <dsound.h>

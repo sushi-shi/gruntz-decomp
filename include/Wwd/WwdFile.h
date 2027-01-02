@@ -13,8 +13,6 @@ GZ_ENUM_FORWARD_SPLIT(WwdPlaneFlags, u32);
 
 class CImageSet;
 
-typedef u8 Bytef;
-
 GZ_ENUM_CONST_BEGIN(WwdFormatConstants)
     WWD_PLANE_HEADER_SIZE = 0xa0
 GZ_ENUM_CONST_END(WwdFormatConstants)

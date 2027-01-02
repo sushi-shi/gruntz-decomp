@@ -13,7 +13,6 @@
 #include <Wap/ImageSetMgr.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
-#include <Wap32/WapObjInline.h>
 #include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicMgr.h>

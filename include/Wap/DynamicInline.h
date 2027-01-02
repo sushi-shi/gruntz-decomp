@@ -9,7 +9,6 @@
 #include <Wap/WwdGridIter.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
-#include <Wap32/WapObjInline.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/Logic.h>

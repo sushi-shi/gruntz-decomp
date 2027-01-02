@@ -26,7 +26,6 @@
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
-#include <Wap32/WapObjInline.h>
 #include <Wwd/Ani.h>
 #include <Wwd/AniFrameRecord.h>
 #include <Wwd/AniAdvanceCursor.h>

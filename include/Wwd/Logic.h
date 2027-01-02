@@ -36,7 +36,7 @@ public:
 
     CLogic(CWap* owner, i32 id, i32 logicFlags);
 
-    CLogic(CWap* owner, i32 id) : CWapObj(owner, id, 0, CWapObj::NO_SEED) {
+    CLogic(CWap* owner, i32 id) : CWapObj(owner, id, 0) {
         ResetLogicFields();
     }
 

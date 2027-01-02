@@ -289,11 +289,6 @@ public:
 
 i32 __stdcall DinEnumJoystickCallback(LPCDIDEVICEINSTANCEA instance, void* ref);
 
-union DinJoystickEnumFn {
-    LPDIENUMDEVICESCALLBACKA m_sdk;
-    i32(__stdcall* m_body)(LPCDIDEVICEINSTANCEA, void*);
-};
-
 inline CInputDevice::CInputDevice() {
     m_device = NULL;
     m_device2 = NULL;

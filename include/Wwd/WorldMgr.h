@@ -62,8 +62,8 @@ public:
 
     b32 IsValidWwd(const char* path, WwdHeader* header);
     b32 ReadWwdHeaderName(const char* path, char* name);
-    Bytef* InflateMainBlock(WwdHeader* src, Bytef* dest, u32 destLen);
-    u32 DeflateMainBlock(const Bytef* src, u32 srcLen, Bytef* dest, u32 destLen);
+    u8* InflateMainBlock(WwdHeader* src, u8* dest, u32 destLen);
+    u32 DeflateMainBlock(const u8* src, u32 srcLen, u8* dest, u32 destLen);
 
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
