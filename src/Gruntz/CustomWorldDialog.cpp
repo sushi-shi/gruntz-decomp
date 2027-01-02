@@ -196,7 +196,7 @@ b32 ReadDialog(HWND hDlg) {
     if (ListBox_GetText(hList, sel, levelName) == LB_ERR) {
         return false;
     }
-    if (!_getcwd(directory, 254)) {
+    if (!getcwd(directory, 254)) {
         return false;
     }
     g_customLevelPath = directory;
@@ -282,7 +282,7 @@ b32 DoInfoDialog(HWND hDlg) {
         return false;
     }
     g_infoLevelName = levelName;
-    if (!_getcwd(directory, 254)) {
+    if (!getcwd(directory, 254)) {
         return false;
     }
     g_customLevelPath = directory;
@@ -308,7 +308,7 @@ CString BuildCustomWwdPath(CString name) {
         return name;
     }
     char cwd[254];
-    if (_getcwd(cwd, 254) == NULL) {
+    if (getcwd(cwd, 254) == NULL) {
         return name;
     }
     CString orig = name;
