@@ -165,7 +165,7 @@ public:
     b32 InitBmp(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps);
     b32 InitPcx(CDirectDrawMgr* manager, void* data, i32 dataSize, i32 surfaceCaps);
 
-    void FlipVertical();
+    void Invert();
 
     i32 ScaleBlit(
         CDirectDrawSurface* src,

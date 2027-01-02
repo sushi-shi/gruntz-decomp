@@ -55,13 +55,13 @@ public:
     virtual b32 Create(char* path, b32 keyed);
     virtual b32 Reload(CRezItm* src, b32 keyed);
     virtual void RenderImage(CRenderState* info, CVirtPage* dst);
-    virtual void FlipVertical(void* unused);
+    virtual void Invert(i32 unused);
     RVA(0x000d5e00, 0x3)
-    virtual void FlipHorizontal(void*) {}
+    virtual void Mirror(i32) {}
     RVA(0x000d5e20, 0x1b)
-    virtual void FlipBoth(void* unused) {
-        FlipVertical(unused);
-        FlipHorizontal(unused);
+    virtual void Mirvert(i32 unused) {
+        Invert(unused);
+        Mirror(unused);
     }
 
     b32 BuildShadeBlitter(PidHeader* desc, u32 size);

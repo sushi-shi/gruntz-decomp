@@ -242,9 +242,9 @@ b32 CImage::SetOrigin(void* data, FileImageFormat format) {
 }
 
 RVA(0x00153370, 0xf)
-void CImage::FlipVertical(void*) {
+void CImage::Invert(i32) {
     if (m_surface != NULL) {
-        m_surface->FlipVertical();
+        m_surface->Invert();
     }
 }
 

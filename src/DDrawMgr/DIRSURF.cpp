@@ -491,7 +491,7 @@ i32 CDirectDrawSurface::SetDestColorKey(u32 key) {
 }
 
 RVA(0x0013ebb0, 0x126)
-void CDirectDrawSurface::FlipVertical() {
+void CDirectDrawSurface::Invert() {
     if (GetHeight() <= 1) {
         return;
     }
