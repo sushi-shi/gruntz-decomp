@@ -28,7 +28,7 @@ lanes, rename files or join units. Remove an item when it is done.
 
 - `CGruntzMgr::SetCheckpointPrompts(b32 enabled)`, inline in `GruntzMgr.h`
   beside `SetEasyMode`. `CCheckpointDlg::OnToggleCheckpointPrompts` written as
-  `g_gameReg->SetCheckpointPrompts(doNotAsk->GetCheck() == BST_UNCHECKED);` is
+  `g_pGruntzMgr->SetCheckpointPrompts(doNotAsk->GetCheck() == BST_UNCHECKED);` is
   exact through a setter; a direct store of the member gives another register
   order (71%). The function holds the manager in a local for now.
 

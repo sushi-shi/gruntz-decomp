@@ -72,9 +72,8 @@ Inferred: `g_nAttractScreens` (it fits a window that 2.4% of names fit),
   `g_n` (`g_nGCol`, `g_nScreenShakeXMax`), `g_s` (`g_sDebug4`), `g_ButeMgr` with a
   capital. Most of ours have none. Nothing was renamed for this alone.
 - **Global pointers to a game class** are `g_p` and the class without its `C` in
-  Monolith's surviving game code of 1997 and 1998 (the coordinator's finding;
-  `g_gameReg` goes to the lane `globals` as `g_pGruntzMgr`). `g_pApp`, `g_pDibMgr`
-  and `g_pInitLevel` have the form already. The others, none of them renamed here:
+  Monolith's surviving game code of 1997 and 1998 (the coordinator's finding).
+  `g_pGruntzMgr`, `g_pApp`, `g_pDibMgr` and `g_pInitLevel` have the form already. The others, none of them renamed here:
 
   | ours | class | the habit gives | `.bss` order |
   | :-- | :-- | :-- | :-- |
@@ -106,8 +105,8 @@ Inferred: `g_nAttractScreens` (it fits a window that 2.4% of names fit),
   three files and of `config/units.toml`.
 - **File names behind their class**: `SpriteRefTable.{h,cpp}` and `SpriteRef.cpp`
   hold the grunt palettes, `Brickz.h` holds `MapCell` and the inline members of
-  `CMapMgr`, `BrickzNeighborMacros.h` the neighbours of a cell, `GameRegMfcPtr.h`
-  the declaration of `g_gameReg`, `GruntCoordRecycleMacros.h` the path list.
+  `CMapMgr`, `BrickzNeighborMacros.h` the neighbours of a cell,
+  `GruntCoordRecycleMacros.h` the path list.
 
 ## Leftovers seen on the way
 

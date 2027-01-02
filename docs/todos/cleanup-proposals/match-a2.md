@@ -70,7 +70,7 @@ None of these turns at any count above.
   same against 960), and calls one `SetValue` that retail expands. Retail counts the two
   loops down from `span + 2` and `span`. Not applied.
 - `RessurectGruntzInRadius` 0x07be60 (91.97): the only place in the image with two loads
-  of `g_gameReg` in a row. The slot by expression in both arms (81.43) and a constructed
+  of `g_pGruntzMgr` in a row. The slot by expression in both arms (81.43) and a constructed
   centre between the loads (77.50) do not give it.
 - `AddGrunt` 0x06b6d0 (96.16): the manager is loaded in front of x, y and z at both
   `CreateSprite` calls. Wrappers on the manager and on the world, the field and a
@@ -91,5 +91,5 @@ None of these turns at any count above.
   count when `CPlay::ShowPathPreview` takes five parameters; their best scores stand.
 - `GruntNeighborhoodInline.h` is gone; `config/lithtech_lineage.tsv`,
   `config/reviews/names.tsv` and `constants.tsv` still name it.
-- A local `CGruntzMapMgr* grid = g_gameReg->GetMapMgr()` that is used twice is the
+- A local `CGruntzMapMgr* grid = g_pGruntzMgr->GetMapMgr()` that is used twice is the
   first thing to take out of a function with swapped registers.

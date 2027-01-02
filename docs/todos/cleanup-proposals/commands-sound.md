@@ -49,7 +49,7 @@ item when it is done.
 
 ## For the lane that restructures the random number
 
-- `CVoiceMgr::SelectVoiceVariant` writes out `RandRange(g_gameReg, 0, count - 1)`.
+- `CVoiceMgr::SelectVoiceVariant` writes out `RandRange(g_pGruntzMgr, 0, count - 1)`.
   The arm for an empty range expands the free function where the other arm calls
   the member, so the member itself has two forms there.
 - The chance of a voice is `GetRandomNumber() % 101 > percent` three times:

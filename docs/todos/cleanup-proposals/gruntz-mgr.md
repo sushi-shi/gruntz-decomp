@@ -76,7 +76,6 @@ thunk-order`). Remove an item when it is done.
 
 ## Names and leads
 
-- `g_gameReg` is the `CGruntzMgr`: `g_gruntzMgr`. 1431 uses.
 - `g_szMsg` for `g_msgScratch` is refuted: `NetMgr.h` declares an external one
   and this unit includes it. `g_fp` for `g_logFile` fits the narrow window
   (800 in 787 to 840), lead.

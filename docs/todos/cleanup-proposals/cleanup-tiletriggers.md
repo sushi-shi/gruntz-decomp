@@ -22,9 +22,9 @@ the percentage is the share of all names that would fit the slot by chance.
 
 ```cpp
 if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_GREENPYRAMID_UP) {
-    g_gameReg->SetTileHandle(m_tileX, m_tileY, IDX(PYRAMIDTILE_GREEN_UP));
+    g_pGruntzMgr->SetTileHandle(m_tileX, m_tileY, IDX(PYRAMIDTILE_GREEN_UP));
 } else {
-    g_gameReg->SetTileHandle(m_tileX, m_tileY, IDX(PYRAMIDTILE_GREEN_DOWN));
+    g_pGruntzMgr->SetTileHandle(m_tileX, m_tileY, IDX(PYRAMIDTILE_GREEN_DOWN));
 }
 ```
 
@@ -87,7 +87,7 @@ They replace `SetMainPlaneTile` (`MapCellInline.h`),
   `int GetRandomNumber()` (1.26%) and `int GetRandomNumber(int, int)` (0.25%),
   both inline in the class, the first with the generator and its static in its
   own body. `CCheckpointTrigger::Unset` shows it: with that the line
-  `m_switchKeys[g_gameReg->RandRange(0, m_switchCount - 1)]` compiles to
+  `m_switchKeys[g_pGruntzMgr->RandRange(0, m_switchCount - 1)]` compiles to
   retail's code, the first use expanded and the second called: measured
   98.25 and 99.89 in two forms of the rest of the function, 98.36 as it is.
   With a wrapper around the free `GetRandomNumber()` the first is called and

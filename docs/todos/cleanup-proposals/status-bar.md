@@ -3,7 +3,7 @@
 ## Sound cues
 
 - `HiCueFind`, `HiCueLookup` and `HiCueTimed` are one call. Written as
-  `g_gameReg->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1")` at all
+  `g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1")` at all
   23 sites, `CGruntzStatusBar::OnLButtonDown` keeps its 99.71: the compiler's
   inline budget alone makes the first 8 sites call `GetSound` and `Play`, the
   next 11 expand `GetSound` and call `Play`, and the last 4 expand everything,

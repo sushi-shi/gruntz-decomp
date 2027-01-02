@@ -45,7 +45,7 @@ that an unrelated name fits the slot. "Compiled" means tried in
   ```
 
   `CBootyState::GetRandomStartPoint` is then exact with a plain
-  `g_gameReg->GetRandomNumber(0, limit)` at every site. Its `% (SCREEN_W_PX + 1)`
+  `g_pGruntzMgr->GetRandomNumber(0, limit)` at every site. Its `% (SCREEN_W_PX + 1)`
   forms and the local `flip` are expansions of it: the first sites are expanded
   with `GetRandomNumber()` called inside, the last five are calls (two share
   one) because the inline budget is spent. The copy the object keeps is 99.44, all of it the name
@@ -71,7 +71,7 @@ that an unrelated name fits the slot. "Compiled" means tried in
   `Play` still costs less.
 - `PlayCueAtVolume` (`BootyStateActivate.h`) is a second `PlayCue` that takes the
   volume: `OnEnter` of both states and `UpdatePerfect` pass
-  `g_gameReg->GetSoundVolume()`. All three are exact with it. It belongs in
+  `g_pGruntzMgr->GetSoundVolume()`. All three are exact with it. It belongs in
   `CSoundMgr`.
 - **`Gruntz/Sound.h` belongs in the precompiled header** (`Gruntz/StdAfx.h`).
   With `Play` inline and the header read as text, our object writes it behind
