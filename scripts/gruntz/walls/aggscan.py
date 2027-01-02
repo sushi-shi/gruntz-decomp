@@ -330,7 +330,7 @@ CONTROL = {
         "last one; a signature slip here puts the row back in retail's column"),
     "?SelectGruntzInRect@CGruntMgr@@QAEXVCRect@@H@Z": (16, 2,
         "a rect by value at both of its call sites"),
-    "?Setup@CWwdGrid@@QAEHUtagRECT@@HH@Z": (16, 4,
+    "?Setup@CWwdGrid@@QAEHUtagRECT@@UtagSIZE@@@Z": (16, 4,
         "four sites, so the row also proves the sweep is not finding one hole "
         "and calling it a set"),
 }

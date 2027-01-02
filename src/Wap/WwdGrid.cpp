@@ -10,9 +10,8 @@
 #include <math.h>
 #include <string.h>
 
-// @early-stop
 RVA(0x001915c0, 0x15d)
-b32 CWwdGrid::Setup(RECT rect, i32 cellW, i32 cellH) {
+b32 CWwdGrid::Setup(RECT rect, SIZE cell) {
     m_count = 0;
     m_bounds = rect;
     if (rect.right < rect.left) {
@@ -27,8 +26,8 @@ b32 CWwdGrid::Setup(RECT rect, i32 cellW, i32 cellH) {
     }
     m_width = rect.right - rect.left;
     m_height = rect.bottom - rect.top;
-    m_cellWidthShift = static_cast<i32>(log(cellW) / log(2.0));
-    m_cellHeightShift = static_cast<i32>(log(cellH) / log(2.0));
+    m_cellWidthShift = static_cast<i32>(log(cell.cx) / log(2.0));
+    m_cellHeightShift = static_cast<i32>(log(cell.cy) / log(2.0));
     m_cellWidth = static_cast<i32>(pow(2.0, m_cellWidthShift));
     m_cellHeight = static_cast<i32>(pow(2.0, m_cellHeightShift));
     m_cols = m_width / m_cellWidth + 1;
@@ -47,19 +46,19 @@ RVA_COMPGEN(0x00191720, 0x50, ??_E?$CLTList@UWwdRegion@@@@QAEPAXI@Z)
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00191770, 0x8d)
 b32 CWwdGrid::Setup(RECT rect) {
-    i32 cellW;
+    SIZE
+    cell;
     if (rect.right > rect.left) {
-        cellW = (rect.right - rect.left) / 10;
+        cell.cx = (rect.right - rect.left) / 10;
     } else {
-        cellW = (rect.left - rect.right) / 10;
+        cell.cx = (rect.left - rect.right) / 10;
     }
-    i32 cellH;
     if (rect.bottom > rect.top) {
-        cellH = (rect.bottom - rect.top) / 10;
+        cell.cy = (rect.bottom - rect.top) / 10;
     } else {
-        cellH = (rect.top - rect.bottom) / 10;
+        cell.cy = (rect.top - rect.bottom) / 10;
     }
-    return Setup(rect, cellW, cellH);
+    return Setup(rect, cell);
 }
 
 RVA(0x00191800, 0x39)

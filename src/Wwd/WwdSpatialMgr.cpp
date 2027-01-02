@@ -37,11 +37,9 @@ b32 CWwdSpatialMgr::Init(
         m_largeRegionGrid = new CObjectActivationGrid;
         m_smallRegionGrid = new CObjectActivationGrid;
         if (m_defaultRegionGrid && m_largeRegionGrid && m_smallRegionGrid
-            && m_defaultRegionGrid
-                   ->Setup(*levelBounds, defaultGridCellSize->cx, defaultGridCellSize->cy)
-            && m_largeRegionGrid->Setup(*levelBounds, largeGridCellSize->cx, largeGridCellSize->cy)
-            && m_smallRegionGrid
-                   ->Setup(*levelBounds, smallGridCellSize->cx, smallGridCellSize->cy)) {
+            && m_defaultRegionGrid->Setup(*levelBounds, *defaultGridCellSize)
+            && m_largeRegionGrid->Setup(*levelBounds, *largeGridCellSize)
+            && m_smallRegionGrid->Setup(*levelBounds, *smallGridCellSize)) {
             SetDefaultRegionSize(*defaultRegionSize);
             SetLargeRegionSize(*largeRegionSize);
             SetSmallRegionSize(*smallRegionSize);

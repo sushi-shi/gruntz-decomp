@@ -17,7 +17,7 @@ public:
     }
     virtual void OnFound(WwdRegion* r) = 0;
 
-    b32 Setup(RECT rect, i32 cellW, i32 cellH);
+    b32 Setup(RECT rect, SIZE cell);
     b32 Setup(RECT rect);
 
     void FreeBuckets();
