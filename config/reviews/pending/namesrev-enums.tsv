@@ -1229,3 +1229,20 @@ names	enumerator:CELL_FLAG_OCCUPIED	keep	ours; a bit of MapCell::m_flags, set wh
 names	enumerator:CELL_FLAG_NO_DIAGONAL	keep	ours; a bit of MapCell::m_flags; FindPath's diagonalMask, no diagonal step goes past a cell that has it
 names	file:ToolCursorId.h	keep	new header of this lane, named after its enum
 names	file:WarpStonePiece.h	keep	was WarpStoneFragment.h; named after its enum
+names	enum:TeleporterKind	keep	domain of the Smarts field, two values from the help file; only its header changed
+names	enumerator:TeleporterKind::TELEPORTER_SECRET	keep	attribute key SecretColor; made by the secret trigger; only its header changed
+names	enum:CGrunt::CDirectionInfo::NameSlot	keep	names its domain; moved with its class
+names	enumerator:CGrunt::CDirectionInfo::NameSlot::NAME_ATTACK	keep	names its value at every use in the lane's files; moved with its class
+names	enumerator:CGrunt::CDirectionInfo::NameSlot::NAME_COUNT	keep	names its value at every use in the lane's files; moved with its class
+names	enumerator:CGrunt::CDirectionInfo::NameSlot::NAME_IDLE	keep	names its value at every use in the lane's files; moved with its class
+names	enumerator:CGrunt::CDirectionInfo::NameSlot::NAME_ITEM	keep	names its value at every use in the lane's files; moved with its class
+names	enumerator:CGrunt::CDirectionInfo::NameSlot::NAME_STRUCK	keep	names its value at every use in the lane's files; moved with its class
+names	enumerator:CGrunt::CDirectionInfo::NameSlot::NAME_WALK	keep	names its value at every use in the lane's files; moved with its class
+names	enum:InGameIconGlitter	keep	which glitter sprite the constructor puts on an icon; only its header changed
+names	enum:InGameTextVisibility	keep	domain of the Health field of an InGameText object; its place is InGameText.h, see the proposals; only its header changed
+names	enumerator:InGameIconGlitter::ICON_GLITTER_CURSE_GREEN	keep	GAME_GLITTERGREEN, the four curses; only its header changed
+names	enumerator:InGameIconGlitter::ICON_GLITTER_NONE	keep	no glitter; only its header changed
+names	enumerator:InGameIconGlitter::ICON_GLITTER_POWERUP_RED	keep	GAME_GLITTERRED, the seven timed powerups; only its header changed
+names	enumerator:InGameTextVisibility::INGAME_TEXT_ALWAYS	keep	the default of the field; no code tests it; only its header changed
+names	enumerator:InGameTextVisibility::INGAME_TEXT_EASY_ONLY	keep	the constructor deletes the text unless the quest is on easy; only its header changed
+names	enumerator:InGameTextVisibility::INGAME_TEXT_NORMAL_ONLY	keep	the constructor deletes the text when the quest is on easy; only its header changed
