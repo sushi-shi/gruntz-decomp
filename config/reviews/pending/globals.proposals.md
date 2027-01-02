@@ -11,7 +11,6 @@ fit as well. Windows are buckets, ends included.
 | `compconai` | `g_battlezWandUseChanceDenominator` | `g_nWandUseChance` | 985 | 424..1023, behind the point |
 | `compconai` | `g_battlezClaimSearchActive` | `g_bSearching`, `g_bClaimActive` | 270, 137 | 87..385 |
 | `gruntzmgr` | `g_areaPitDeath` | `g_nTileDeath` | 358 | 147..385 |
-| `gruntzmgr` | `g_attractStateCount` | `g_nAttractScreens` | 870 | 855..879 |
 | `gruntmgr` | `g_curPlayer` | `s_nCurPlayer` (`g_nCurPlayer` does not fit) | 149 | 87..385 |
 | `gruntzapp` | `g_errorText` | `s_szError` | 156 | 87..385 |
 | `multidialogs` | `g_dropInPlayerName` | `g_sDropIn` | 30 | 0..69 |

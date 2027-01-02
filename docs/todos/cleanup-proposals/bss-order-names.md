@@ -76,7 +76,6 @@ Windows for the globals still without a name, for a later search:
 | ours | window | note |
 | :-- | :-- | :-- |
 | `g_logFile` | 485..840 | 787..840 if the leads in front of it hold; no plain name with `Log` or `Debug` is there |
-| `g_attractStateCount` | 855..879 | it counts the `TITLE%d` screens; 700 names with `Title`, `Screen`, `Attract`, of which `g_nAttractScreens` (870) reads best |
 | `g_coordPool`, `g_cfgWord` | 879..996 | 977..993 if `g_nHazardDeath` and `g_rcGMove` hold |
 
 ## `VideoConfig.cpp`: the options as the dialog found them
