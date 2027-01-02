@@ -73,9 +73,7 @@
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/SpellId.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
@@ -102,6 +100,8 @@
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Object.h>

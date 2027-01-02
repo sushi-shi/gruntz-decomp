@@ -76,9 +76,9 @@
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SerialRefMacros.h>
-#include <Gruntz/Sound.h>
+#include <Wap/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
+#include <Wap/SoundState.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StatsMgr.h>

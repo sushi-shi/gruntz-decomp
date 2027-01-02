@@ -41,9 +41,7 @@
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/SpotLight.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/TileSnapMacros.h>
@@ -55,6 +53,8 @@
 #include <Lith/BDefs.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wap32/WapObj.h>

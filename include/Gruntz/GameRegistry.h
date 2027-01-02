@@ -2,8 +2,8 @@
 #define GRUNTZ_GRUNTZ_CGAMEREGISTRY_H
 
 #include <Gruntz/MapMgr.h>
-#include <Gruntz/Sound.h>
 #include <Ints.h>
+#include <Wap/Sound.h>
 #include <Wap/Wap.h>
 
 class CDynamicMgr;

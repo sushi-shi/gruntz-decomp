@@ -15,7 +15,6 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/ObList.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WorldMgr.h>
@@ -24,6 +23,7 @@
 #include <Wap/CallbackObject.h>
 #include <Wap/Dynamic.h>
 #include <Wap/DynamicInline.h>
+#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>

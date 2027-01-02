@@ -14,13 +14,13 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/State.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Wap32/GameApp.h>
 #include <Wap32/Wap32.h>
 #include <Wwd/PageMgr.h>

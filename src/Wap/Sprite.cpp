@@ -5,7 +5,6 @@
 #include <DDrawMgr/DDSurface.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/WorldMgr.h>
 #include <Ints.h>
@@ -14,6 +13,7 @@
 #include <Wap/AniMgr.h>
 #include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
+#include <Wap/Sound.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
 #include <Wwd/Ani.h>

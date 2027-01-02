@@ -56,9 +56,7 @@
 #include <Gruntz/SBI_Image.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StatsMgr.h>
@@ -86,6 +84,8 @@
 #include <Wap/Dynamic.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/EngStr.h>

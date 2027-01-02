@@ -4,12 +4,12 @@
 
 #include <Dsndmgr/SoundStream.h>
 #include <Dsndmgr/VolumeScale.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/WorldMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/WapObjInline.h>
 

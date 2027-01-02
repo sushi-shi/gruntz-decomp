@@ -9,10 +9,10 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SBI_ImageSet.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 
 #define PLAY_TAB_SOUND(tab, key)                                                                   \

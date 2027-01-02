@@ -43,9 +43,7 @@
 #include <Gruntz/PlayInline.h>
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/ScreenPos.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/Sparam.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
@@ -64,6 +62,8 @@
 #include <Utils/DebugTiming.h>
 #include <Utils/MapTyped.h>
 #include <Wap/ImageSetMgr.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
 #include <Wwd/PageMgr.h>

@@ -4,9 +4,9 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/Sound.h>
-#include <Gruntz/SoundState.h>
 #include <Ints.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Wwd/WwdAnimStepMode.h>
 
 class CSoundMgr;

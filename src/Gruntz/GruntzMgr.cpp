@@ -74,10 +74,10 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialObjectFactory.h>
-#include <Gruntz/Sound.h>
+#include <Wap/Sound.h>
 #include <Gruntz/SF.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
+#include <Wap/SoundState.h>
 #include <Gruntz/SpellId.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/StartUpPrompt.h>

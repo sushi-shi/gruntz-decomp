@@ -2,13 +2,14 @@
 
 #include <rva.h>
 
+#include <Wap/Sound.h>
+
 #include <Dsndmgr/VolumeScale.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/WorldMgr.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
+#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>

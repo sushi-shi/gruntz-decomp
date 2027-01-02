@@ -73,7 +73,7 @@ that an unrelated name fits the slot. "Compiled" means tried in
   volume: `OnEnter` of both states and `UpdatePerfect` pass
   `g_pGruntzMgr->GetSoundVolume()`. All three are exact with it. It belongs in
   `CSoundMgr`.
-- **`Gruntz/Sound.h` belongs in the precompiled header** (`Gruntz/StdAfx.h`).
+- **`Wap/Sound.h` belongs in the precompiled header** (`Gruntz/StdAfx.h`).
   With `Play` inline and the header read as text, our object writes it behind
   `UpdateWarp`; retail has it behind the last function of the unit, which VC5
   does for classes of the precompiled header.

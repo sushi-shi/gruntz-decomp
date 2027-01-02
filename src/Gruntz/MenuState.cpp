@@ -23,9 +23,7 @@
 #include <Gruntz/MainMenuBuilder.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/State.h>
 #include <Gruntz/StatsMgr.h>
@@ -40,6 +38,8 @@
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSetMgr.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
 #include <Wwd/PageMgr.h>

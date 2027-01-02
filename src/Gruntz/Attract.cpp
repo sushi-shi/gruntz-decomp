@@ -19,10 +19,10 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/SoundMgr.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/String.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>

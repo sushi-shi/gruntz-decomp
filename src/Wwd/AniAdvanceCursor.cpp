@@ -12,8 +12,8 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/Sound.h>
-#include <Gruntz/SoundState.h>
+#include <Wap/Sound.h>
+#include <Wap/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Wap/CImage.h>

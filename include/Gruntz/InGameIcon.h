@@ -11,9 +11,9 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
-#include <Gruntz/SoundState.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/UserLogic.h>
+#include <Wap/SoundState.h>
 
 class CSound;
 
