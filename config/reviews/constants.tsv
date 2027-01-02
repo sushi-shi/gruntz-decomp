@@ -3171,10 +3171,9 @@ value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@drawLeft/via:
 value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@drawTop/via:-[1]//[1]	value	value Draw::drawTop via -[1]//[1]	i32	2	1	src/Gruntz/MiniMap.cpp	1		0	4035666d82fa	arithmetic	inclusive edges, halves or one pixel
 value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@height/via:+[1]	value	value Draw::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	7a4e4b940ba1	arithmetic	inclusive edges, halves or one pixel
 value:c:MiniMap.cpp@S@CMiniMap@F@Draw#*$@S@CVirtPage#*$@S@tagRECT#@width/via:+[1]	value	value Draw::width via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	bb88da330a33	arithmetic	inclusive edges, halves or one pixel
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@bottomX	value	value DrawBorder::bottomX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	808d27ed2c6d	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@height/via:+[1]	value	value DrawBorder::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	1b0d3cb030b0	arithmetic	inclusive edges, halves or one pixel
-value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@topX	value	value DrawBorder::topX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	322714e9369f	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@width/via:+[1]	value	value DrawBorder::width via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	457eb2a852b6	arithmetic	inclusive edges, halves or one pixel
+value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@x	value	value DrawBorder::x	i32	0	2	src/Gruntz/MiniMap.cpp	1		0	566f7ce55aa6	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawBorder#*$@S@tagRECT#*$@S@CVirtPage#s#@y	value	value DrawBorder::y	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	14714740eaae	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawRect#*$@S@tagRECT#*c#s#@bottomX	value	value DrawRect::bottomX	i32	0	1	src/Gruntz/MiniMap.cpp	1		0	cdb313062ae4	auto:loop-counter	
 value:c:MiniMap.cpp@S@CMiniMap@F@DrawRect#*$@S@tagRECT#*c#s#@height/via:+[1]	value	value DrawRect::height via +[1]	i32	1	1	src/Gruntz/MiniMap.cpp	1		0	7e526c7e7917	arithmetic	renamed from value DrawBorderRaw::height via +[1]. inclusive edges, halves or one pixel

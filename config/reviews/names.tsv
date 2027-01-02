@@ -2774,7 +2774,7 @@ enumerator:GameModeId::GAMEMODE_NONE	enumerator	GameModeId::GAMEMODE_NONE	includ
 enumerator:GameModeId::GAMEMODE_QUESTZ	enumerator	GameModeId::GAMEMODE_QUESTZ	include/Gruntz/GameModeId.h	149	ours				f429b0ed586d	proven	the menu keys QUESTZ, MULTIPLAYER and BATTLEZ start the mode; "Questz Level", "Multiplayer Level" and "Battlez Level" are its titles
 file:GameRand.h	file	GameRand.h	include/Gruntz/GameRand.h	108	ours				d71ca430d443	keep	ours: the two GetRandom
 function:GetRandom	function	GetRandom	include/Gruntz/GameRand.h	68	lineage	blood2-getrandom-range		not judged: no retail address	f27476c90f26	auto:lineage	
-file:GameStateId.h	file	GameStateId.h	include/Gruntz/GameStateId.h	104	ours				2b7ef18a047b	keep	holds the enum of that name
+file:GameStateId.h	file	GameStateId.h	include/Gruntz/GameStateId.h	103	ours				2b7ef18a047b	keep	holds the enum of that name
 enum:GameStateId	enum	GameStateId	include/Gruntz/GameStateId.h	25	ours				95a036421ef5	keep	ours
 enumerator:GameStateId::GAMESTATE_ATTRACT	enumerator	GameStateId::GAMESTATE_ATTRACT	include/Gruntz/GameStateId.h	15	ours				d1c0ec30a22f	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
 enumerator:GameStateId::GAMESTATE_BASE	enumerator	GameStateId::GAMESTATE_BASE	include/Gruntz/GameStateId.h	1	ours				d1c0ec30a22f	keep	ours
@@ -4861,7 +4861,7 @@ enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1	enumerator	InputDeviceSel
 enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1_MOUSE	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD_JOYSTICK1_MOUSE	include/Gruntz/InputDeviceSel.h	1	ours				21faa84c5e12	keep	fits every use
 enumerator:InputDeviceSel::INPUTDEV_KEYBOARD_MOUSE	enumerator	InputDeviceSel::INPUTDEV_KEYBOARD_MOUSE	include/Gruntz/InputDeviceSel.h	1	ours				21faa84c5e12	keep	fits every use
 enumerator:InputDeviceSel::INPUTDEV_NONE	enumerator	InputDeviceSel::INPUTDEV_NONE	include/Gruntz/InputDeviceSel.h	4	ours				21faa84c5e12	keep	fits every use
-file:LevelArea.h	file	LevelArea.h	include/Gruntz/LevelArea.h	105	ours				b9bc4560b067	keep	holds the enum of that name and the area of a level
+file:LevelArea.h	file	LevelArea.h	include/Gruntz/LevelArea.h	104	ours				b9bc4560b067	keep	holds the enum of that name and the area of a level
 enum:LevelArea	enum	LevelArea	include/Gruntz/LevelArea.h	7	ours				854d7091e8a4	keep	ours; "area" is the menu's word (MENU_AREAS_AREA1TITLE)
 enumerator:LevelArea::AREA_GRUNTZICLEZ	enumerator	LevelArea::AREA_GRUNTZICLEZ	include/Gruntz/LevelArea.h	4	ours				2eff637ee345	proven	"Gruntziclez", the title the game shows for the area of this number
 enumerator:LevelArea::AREA_GRUNTZ_IN_SPACE	enumerator	LevelArea::AREA_GRUNTZ_IN_SPACE	include/Gruntz/LevelArea.h	10	ours				2eff637ee345	proven	"Gruntz in Space", the title the game shows for the area of this number
@@ -6850,7 +6850,7 @@ enumerator:STAMINA_HALF	enumerator	STAMINA_HALF	include/Gruntz/StaminaPct.h	1	ou
 file:StartUpPrompt.h	file	StartUpPrompt.h	include/Gruntz/StartUpPrompt.h	6	ours				78c9cb6fe95b	keep	its one function
 function:CD_VerifyGame	function	CD_VerifyGame	include/Gruntz/StartUpPrompt.h	1	ours			fits	f88e36200789	keep	inferred: jump table, 0.10% of names fit this slot by chance: beside CD_ExistGame, which it asks (was StartUpPrompt)
 global:g_spawnMode	global	g_spawnMode	include/Gruntz/StartUpPrompt.h	11	ours				75ebc8184ba9	keep	renamed from g_cdPromptResult. set by "Run in Spawn Mode?" (string 0x8021); the menu disables single player, hosting and the movies with it
-file:State.h	file	State.h	include/Gruntz/State.h	104	ours				bfea89f77edb	keep	after its class; the link order puts the unit where State stands
+file:State.h	file	State.h	include/Gruntz/State.h	103	ours				bfea89f77edb	keep	after its class; the link order puts the unit where State stands
 class:CState	class	CState	include/Gruntz/State.h	88	rtti	RTTI class CState		fits	5ed3afaf9107	auto:rtti	
 enumerator:CURSOR_SAVE_SIZE	enumerator	CURSOR_SAVE_SIZE	include/Gruntz/State.h	6	ours				ff8c91c5ef9d	keep	ours; side of the surfaces under the cursor
 field:CState::m_cursorBufferIndex	field	CState::m_cursorBufferIndex	include/Gruntz/State.h	10	ours				af2086da2056	keep	says what the member holds
@@ -8260,7 +8260,7 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
 typedef:b32	typedef	b32	include/Ints.h	4102	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	9657	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	9656	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u16	typedef	u16	include/Ints.h	559	ours				384d2ce2574b	keep	ours: integer type of a stated width
@@ -8868,7 +8868,7 @@ method:CSession::Term	method	CSession::Term	include/NetMgr/NetMgr.h	1	ours			not
 file:NetMgrReportError.h	file	NetMgrReportError.h	include/NetMgr/NetMgrReportError.h	2	ours				b04bc5920aea	keep	named for what it holds
 global:g_netErrorCode	global	g_netErrorCode	include/NetMgr/NetMgrReportError.h	7	ours				e5a0b70cbfc9	keep	ours; done; the code of the last error the network manager reported
 global:g_szNetErrorName	global	g_szNetErrorName	include/NetMgr/NetMgrReportError.h	43	ours				e5a0b70cbfc9	keep	ours; done; the constant's name of the last error the network manager reported
-file:Pix16.h	file	Pix16.h	include/Pix16.h	18	ours				a4aad1df807c	keep	ours: holds the 16-bit views of raw surface memory
+file:Pix16.h	file	Pix16.h	include/Pix16.h	17	ours				a4aad1df807c	keep	ours: holds the 16-bit views of raw surface memory
 class:RecordBytes	class	RecordBytes	include/Pix16.h	6	ours			not judged: no destructor or default constructor has a jump	11e30891699b	keep	ours: a file record and the bytes it lies in
 field:Pix16CPtr::m_bytes	field	Pix16CPtr::m_bytes	include/Pix16.h	1	ours				1302d61b02f5	keep	ours: the view the name gives
 field:Pix16CPtr::m_chars	field	Pix16CPtr::m_chars	include/Pix16.h	1	ours				1302d61b02f5	keep	ours: the view the name gives
