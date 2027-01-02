@@ -573,9 +573,10 @@ b32 CGrunt::MoveToTile(
 }
 
 // @early-stop
-// One address takes its row as the index where retail takes it as the base: the numbers
-// of its two temporaries have to be 51 to 82 higher, so some forty names are missing in
-// front of it. Two reloads behind it stand in the other order.
+// The address of the first rock look-up takes its row as the index where retail takes it
+// as the base: two blocks of 32 temporaries are missing in front of it, and no count of
+// names gives them. The two reloads behind the loop that saves the rock's flags, the lower
+// bound and the offset of the row, stand in the other order.
 RVA(0x0004b370, 0xb30)
 b32 CGrunt::SetFinalDestination(
     POINT targetPx,
@@ -593,11 +594,11 @@ b32 CGrunt::SetFinalDestination(
         CPoint goal(targetPx.x, targetPx.y);
         ScreenTile(&goal);
         if (blockedMask == BLOCKED_MASK_OWN) {
-            blockedMask = m_blockedMask;
+            blockedMask = GetBlockedMask();
         }
         m_arrivalTargetPx.x = targetPx.x;
         m_arrivalTargetPx.y = targetPx.y;
-        i32 passableMask = extraPassableMask | m_passableMask;
+        i32 passableMask = extraPassableMask | GetPassableMask();
         b32 startWalking;
         i32 stepCount;
         if (g_pGruntzMgr->GetMapMgr()->FindPathWithEndpointOverrides(
@@ -774,7 +775,7 @@ b32 CGrunt::SetFinalDestination(
                                 i32 cellFlags =
                                     g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
                                 if ((cellFlags & blockedMask) != 0
-                                    && (cellFlags & m_passableMask) == 0) {
+                                    && (cellFlags & GetPassableMask()) == 0) {
                                     blocked = true;
                                 } else {
                                     goal.x = tileX;
@@ -788,7 +789,7 @@ b32 CGrunt::SetFinalDestination(
                                 i32 cellFlags =
                                     g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
                                 if ((cellFlags & blockedMask) != 0
-                                    && (cellFlags & m_passableMask) == 0) {
+                                    && (cellFlags & GetPassableMask()) == 0) {
                                     blocked = true;
                                 } else {
                                     goal.x = tileX;
@@ -806,7 +807,7 @@ b32 CGrunt::SetFinalDestination(
                                 i32 cellFlags =
                                     g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
                                 if ((cellFlags & blockedMask) != 0
-                                    && (cellFlags & m_passableMask) == 0) {
+                                    && (cellFlags & GetPassableMask()) == 0) {
                                     blocked = true;
                                 } else {
                                     goal.y = tileY;
@@ -820,7 +821,7 @@ b32 CGrunt::SetFinalDestination(
                                 i32 cellFlags =
                                     g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
                                 if ((cellFlags & blockedMask) != 0
-                                    && (cellFlags & m_passableMask) == 0) {
+                                    && (cellFlags & GetPassableMask()) == 0) {
                                     blocked = true;
                                 } else {
                                     goal.y = tileY;
