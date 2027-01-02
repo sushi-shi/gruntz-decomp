@@ -150,11 +150,16 @@ workers own other units and may be editing them right now.
   pairs it.
 - `gruntz walls diff <rva> --try FILE --against-tree` shows which differing rows
   that trial fixes and adds, `--structure` only the rows that differ with
-  registers and stack slots masked; `diagnose`, `semdiff`, `register-trace` and
-  `stack-trace` take `--try` too. Never swap a trial into the tree to look at it.
+  registers and stack slots masked; `keys`, `diagnose`, `semdiff`, `eh`,
+  `register-trace` and `stack-trace` take `--try` too. Never swap a trial into the
+  tree to look at it.
+- `--count N` on all of these and on `gruntz match` shows the function with N names
+  more in front of the unit (0: the unit's own count, without the table's rows);
+  `--json` of the two traces takes trials and counts.
 - `gruntz walls keys <rva>` says for two operands in the wrong order whether the
-  count of names can turn them, or only other temporaries in front of the place,
-  and by how many numbers; and when no order of operands is to blame at all
+  count of names can turn them (and which: `names`, `made`, or both), or only
+  other temporaries in front of the place, and by how many numbers; and which
+  differences no order of operands by a hash explains
   ([the order of operands](../tooling/tooling-map.md#the-order-of-operands)). Run
   it first when `walls diff` shows only registers, order or base and index.
 - `gruntz build --moved` after a header edit lists what moved, split into

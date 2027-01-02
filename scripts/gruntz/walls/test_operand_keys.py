@@ -23,12 +23,16 @@ end
 """
 
 
+#: Names from 0x100 on are the function's own, from 0x1000 on made for it.
+NUMBERING = keys.Numbering(0x100, 0x1000)
+
+
 def operand(text: str, rank: int = 1) -> keys.Operand:
     """An operand of one leaf a number, hashed as the compiler does."""
-    value = 0x122 if text.startswith("[") else 0
-    for leaf in keys.leaves(text):
+    value, leaves = 0x122 if text.startswith("[") else 0, keys.leaves(text, NUMBERING)
+    for leaf in leaves:
         value ^= leaf.number & 0xFFFF ^ leaf.number >> 16
-    return keys.Operand(rank << 16 | value, text)
+    return keys.Operand(rank << 16 | value, text, leaves)
 
 
 class Trace(unittest.TestCase):
@@ -36,25 +40,34 @@ class Trace(unittest.TestCase):
         found = keys.parse(TRACE)
         self.assertEqual([(c.sorts, c.operation, c.line, len(c.operands)) for c in found],
                          [(True, 0x141, 4, 2), (True, 0x141, 9, 2), (False, 0x147, 9, 2)])
-        self.assertEqual(found[0].operands[1], keys.Operand(0x100F8, "t248"))
+        self.assertEqual(found[0].operands[1], keys.Operand(
+            0x100F8, "t248", (keys.Leaf("temporary", "t248", 248),)))
 
     def test_a_refused_hook_is_an_error(self):
         with self.assertRaises(ValueError):
             keys.parse("refused c2.exe differs at a hook site\n")
 
     def test_only_operands_of_one_rank_are_told_apart_by_the_hash(self):
-        found = keys.told_apart(keys.parse(TRACE) * 2)
+        again = keys.parse(TRACE.replace("t248", "t900:=t248"))      # the same keys
+        found = keys.told_apart(keys.parse(TRACE) + again)
         self.assertEqual([[o.text for o in order] for order in found], [["[$0 t249]", "t248"]])
 
 
 class Operands(unittest.TestCase):
     def test_leaves_are_the_numbers_in_the_hash(self):
-        found = keys.leaves("(141 [$0 t78:=(141 _grunt#117b4 $248)] t9)")
-        self.assertEqual(found, [keys.Leaf("name", "grunt", 0x117B4),
-                                 keys.Leaf("temporary", "t9", 9)])
+        found = keys.leaves("(141 [$0 t78:=(141 _grunt#117b4 $248)] t9)", NUMBERING)
+        self.assertEqual(found, (keys.Leaf("made", "grunt", 0x117B4),
+                                 keys.Leaf("temporary", "t9", 9)))
+
+    def test_whose_a_name_is_and_what_a_told_count_makes_of_its_key(self):
+        told = keys.Numbering(0x100, 0x1000, (1, 20, 300), (("?g_x@@3HA", 7),))
+        found = keys.leaves("(141 ?g_x@@3HA#90 _a#99 _b#100 _c#1000 ?#3ffffe)", told)
+        self.assertEqual([(leaf.kind, leaf.number) for leaf in found],
+                         [("front", 7), ("front", 0x9A), ("own", 0x114), ("made", 0x112C),
+                          ("fixed", 0x3FFFFE)])
 
     def test_a_number_that_stands_twice_is_out_of_the_hash(self):
-        self.assertEqual(keys.leaves("(143 t9 t9)"), [])
+        self.assertEqual(keys.leaves("(143 t9 t9)"), ())
 
     def test_the_spelling(self):
         for text, want in (
@@ -82,6 +95,7 @@ class Orders(unittest.TestCase):
     def test_a_name_or_temporaries_only(self):
         self.assertEqual(keys.decides((self.ONE, self.TWO)), "temporary")
         self.assertEqual(keys.decides((self.ONE, operand("_x#a3"))), "name")
+        self.assertEqual(keys.decides((self.ONE, operand("_x#3ffffe"))), "temporary")
 
     def test_the_numbers_of_temporaries_that_give_an_order(self):
         # UnregisterUnit: retail has t248 in front of [t249], and both have to
@@ -99,11 +113,36 @@ class Orders(unittest.TestCase):
         found = keys.shifts([(late, load)], [(load, late)])
         self.assertEqual({shift.broken for shift in found}, {1})
 
-    def test_the_count_of_names_that_gives_an_order(self):
-        one, other = operand("_a#10"), operand("[$0 _a#10]")
-        self.assertTrue(keys.holds((other, one)))
-        self.assertEqual(keys.counts_that_give([(one, other)])[0], 0x100 - 0x10)
-        self.assertEqual(keys.counts_that_give([(one, other), (other, one)]), [])
+    def test_more_names_of_each_kind(self):
+        from gruntz.names_in_front.compiler import Count
+        own = Count(100, 900)
+        self.assertEqual(keys.more(own, ("made",), 5), Count(100, 905))
+        self.assertEqual(keys.more(own, ("front", "own", "made"), 5), Count(105, 905, (), 5))
+        self.assertEqual(keys.more(Count(0, 900), ("own",), 5), Count(0, 900))
+
+    def test_the_best_of_each_way_with_the_run_around_it(self):
+        from types import SimpleNamespace
+
+        from gruntz.names_in_front.compiler import Count
+        from gruntz.walls.wholediff import Row
+        work = SimpleNamespace(own=Count(100, 900), counts={}, name="f")
+
+        def code(own):                  # `made` alone is right from 114 to 124
+            if own.names == 100 and 114 <= own.made - 900 <= 124:
+                return "right", 1
+            return ("turned", 9) if own.made - 900 > 500 else ("plain", 30)
+
+        def each(copies, do):
+            codes = [code(copy.own) for copy in copies]
+            rows = {"right": 1, "turned": 9, "plain": None}
+            return codes if do is keys._digests else [
+                rows[name] and [Row("R", None, None)] * rows[name] for name, _apart in codes]
+        found = {way.name: way for way in keys.counted_ways(work, each, 30)}
+        self.assertEqual(found["`made` alone"][1:4], (114, 124, 1))
+        self.assertEqual(found["`made` alone"].see, "--try '100:1019=f'")
+        self.assertEqual(found["`names` alone"].differ, 30)
+        self.assertEqual(found["`names` and `made`"].differ, 9)
+        self.assertEqual(found["in front of everything"].first, 501)
 
     def test_runs(self):
         self.assertEqual(keys.runs([-3, -2, 5, 7, 8]), "-3 to -2, 5, 7 to 8")

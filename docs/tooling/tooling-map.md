@@ -178,7 +178,17 @@ gruntz walls diff 0x0a3460 --try /tmp/A.cpp --try /tmp/B.cpp --summary
 gruntz walls diagnose 0x0a3460 --try /tmp/MiniMap.cpp --source
 gruntz walls semdiff 0x0a3460 --try include/Gruntz/MiniMap.h=/tmp/MiniMap.h
 gruntz walls register-trace minimap --root Update --colors --try /tmp/MiniMap.cpp
+gruntz walls diff 0x0862f0 --count 250 -C 0         # the tree with 250 names more in front
+gruntz walls stack-trace minimap --root Update --count 0 --count 40 --json
 ```
+
+`--count N` shows the function as it compiles with N names more in front of
+everything than the unit has, and without the table's rows
+([names in front](names-in-front.md)); with `--try` each trial so. Repeat either to
+compare. Without `--count` every tool reads the code of the build, or of the
+trial, with what the table tells the unit. With `--json` the two traces print one
+object for one trial, the tree's with its name as `trial`, and a list for
+several.
 
 Each trial is printed below a line `== FILE`. One that does not compile, or does
 not define the function, is reported and the next one shown; the exit code is
@@ -284,15 +294,26 @@ temporaries only in 1 of them: no count of names helps. Expressions or locals ar
     the numbers from t248 on (first used at GruntMgr.cpp:3328) have to be higher by 7 to 256; every other order that changes the code stays
 ```
 
-- `t248` is a temporary with its number, `[x]` a value in memory. `grunt #71604`
-  is a name with its key.
-- *A name decides*: the output says how many names more in front of everything
-  give retail's order. The source is right as far as this order says.
+- `t248` is a temporary with its number, `[x]` a value in memory. `grunt #71604
+  (its own)` is a name with its key and whose it is: the function's own, one of a
+  body expanded in it, or one declared in front.
+- *A name decides*: a count of names can give retail's order, and the source is
+  right as far as this order says. A function has
+  [two counts](names-in-front.md#the-table), `names` for its own names and `made`
+  for those of the expanded bodies. The function is compiled with up to 1,023
+  more of `made` alone, of `names` alone, of both, and of every name in front
+  too, and the output has the best of each way: the differences left, the run of
+  numbers, and the option that shows that code in the other tools. These are
+  measured, not worked out from the keys: the back end goes over the names of an
+  expanded body in the order of their keys, so a higher `made` also changes which
+  name gets which number.
 - *Temporaries only*: the numbers begin anew in each function, so the cause is
   in the function's own text, in front of the place. They are given out
   [in blocks of 32](../vc5/names-in-front.md#where-a-key-decides-code): 32 higher
   is one block more, for names or for temporaries; a number below that is so
   many temporaries more in the same block.
+- *Not decided by the hash* lists the rows left that no turned order changes, such
+  as the order of two operations that follows from a type.
 - *None of them brings the code nearer to retail's*: the differences are no
   order of operands by a hash, and neither the count nor the number of
   temporaries is to blame for them.
@@ -300,7 +321,8 @@ temporaries only in 1 of them: no count of names helps. Expressions or locals ar
 An order that is turned is a diagnostic, like a decision forced by
 `inline-reach`. `--all` lists every order that changes the code, `--json` has all
 of it. A function takes as many compiles of itself as it has such orders, in few
-runs of the back end: from half a minute to some minutes on a busy machine.
+runs of the back end: from half a minute to some minutes on a busy machine. The
+counts of names take another 500; `--quick` leaves them out.
 
 When calls, branches and operands agree but scratch registers differ, run
 `gruntz walls register-trace <unit> --root <name>`. The filter matches a
