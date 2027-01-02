@@ -4,7 +4,6 @@
 
 #include <Gruntz/TileTriggerSwitchLogic.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
 #include <Globals.h>
@@ -37,6 +36,7 @@
 #include <Wap/SoundState.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 

@@ -7,7 +7,6 @@
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
-#include <DDrawMgr/DynamicMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputMgrPtr.h>
 #include <Enums.h>
@@ -91,6 +90,7 @@
 #include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>

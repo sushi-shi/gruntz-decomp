@@ -3,13 +3,13 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/UserLogic.h>
 #include <Wap/Dynamic.h>
+#include <Wwd/DynamicMgr.h>
 
 class CParticlez : public CUserLogic, public CWapX {
 public:

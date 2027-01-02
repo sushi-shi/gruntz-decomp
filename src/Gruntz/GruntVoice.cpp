@@ -4,7 +4,6 @@
 
 #include <Gruntz/GruntVoice.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/StreamVoice.h>
 #include <Globals.h>
 #include <Gruntz/ActName.h>
@@ -33,6 +32,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>

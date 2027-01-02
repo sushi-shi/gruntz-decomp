@@ -3,12 +3,12 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/SetList.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
+#include <Wwd/DynamicMgr.h>
 
 class CGrunt;
 class CGruntVoice;

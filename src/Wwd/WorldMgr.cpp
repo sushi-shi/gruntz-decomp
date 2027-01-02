@@ -4,7 +4,7 @@
 
 #include <Wwd/WorldMgr.h>
 
-#include <DDrawMgr/DynamicMgr.h>
+#include <Wwd/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ImageSets.h>

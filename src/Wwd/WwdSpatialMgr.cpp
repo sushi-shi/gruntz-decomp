@@ -4,7 +4,6 @@
 
 #include <Wwd/WwdSpatialMgr.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <RectMacros.h>
 #include <SafeDelete.h>
 #include <Wap/CallbackObject.h>
@@ -12,6 +11,7 @@
 #include <Wap/WwdGrid.h>
 #include <Wap/WwdGridIter.h>
 #include <Wap32/Object.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/ObjectActivationGrid.h>
 #include <Wwd/WwdSpatialMgrInline.h>

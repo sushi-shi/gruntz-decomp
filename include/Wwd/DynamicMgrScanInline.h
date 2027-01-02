@@ -1,8 +1,8 @@
 #ifndef GRUNTZ_DYNAMICMGRSCANINLINE_H
 #define GRUNTZ_DYNAMICMGRSCANINLINE_H
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <Wap/Dynamic.h>
+#include <Wwd/DynamicMgr.h>
 
 RVA(0x00031250, 0x33)
 inline CSprite* CDynamicMgr::GetNextSprite() {

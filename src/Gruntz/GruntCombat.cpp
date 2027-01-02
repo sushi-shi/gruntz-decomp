@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
 #include <Globals.h>
@@ -67,6 +66,7 @@
 #include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>

@@ -4,7 +4,6 @@
 
 #include <Wap/Dynamic.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <DDrawMgr/LogicMgrFindInline.h>
@@ -20,6 +19,7 @@
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/LogicRecordEvent.h>
 

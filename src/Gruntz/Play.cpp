@@ -8,7 +8,7 @@
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
 #include <DDrawMgr/DirectDrawMgr.h>
-#include <DDrawMgr/DynamicMgr.h>
+#include <Wwd/DynamicMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputMgrPtr.h>
 #include <Dsndmgr/SoundStream.h>

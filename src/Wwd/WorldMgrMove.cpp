@@ -2,13 +2,13 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <RectMacros.h>
 #include <Wap/Wap.h>
 #include <Wap/WwdGrid.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/Object.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/MoveFlags.h>
 #include <Wwd/MoveMode.h>
 #include <Wwd/ObjectActivationGrid.h>

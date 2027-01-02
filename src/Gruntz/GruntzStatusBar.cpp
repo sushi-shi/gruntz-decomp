@@ -5,7 +5,6 @@
 #include <Gruntz/GruntzStatusBar.h>
 
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/StreamFeeder.h>
 #include <Enums.h>
@@ -73,6 +72,7 @@
 #include <Wap/WapFindInline.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WorldMgr.h>

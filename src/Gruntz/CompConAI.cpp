@@ -5,8 +5,6 @@
 #include <Gruntz/CompConAI.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DynamicMgr.h>
-#include <DDrawMgr/DynamicMgrScanInline.h>
 #include <Globals.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/BattlezDifficulty.h>
@@ -60,6 +58,8 @@
 #include <Lith/BDefs.h>
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/DynamicMgr.h>
+#include <Wwd/DynamicMgrScanInline.h>
 #include <Wwd/Plane.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>

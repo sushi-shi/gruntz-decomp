@@ -33,7 +33,7 @@
 #include <Wwd/VirtPage.h>
 #include <Wwd/WorldMgr.h>
 #include <Wap/Dynamic.h>
-#include <DDrawMgr/DynamicMgrScanInline.h>
+#include <Wwd/DynamicMgrScanInline.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/MovingLogic.h>

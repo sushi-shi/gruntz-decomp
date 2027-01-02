@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_PLAYINLINE_H
 #define GRUNTZ_GRUNTZ_PLAYINLINE_H
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
@@ -13,6 +12,7 @@
 #include <Gruntz/PlayerSlot.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Wap/Wap.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/WorldMgr.h>

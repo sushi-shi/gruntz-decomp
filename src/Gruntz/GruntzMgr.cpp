@@ -18,7 +18,7 @@
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <DDrawMgr/DirectDrawMgr.h>
-#include <DDrawMgr/DynamicMgr.h>
+#include <Wwd/DynamicMgr.h>
 #include <DDrawMgr/PixelShift.h>
 #include <DDrawMgr/ShadeTableCache.h>
 #include <Wap/WapFindInline.h>

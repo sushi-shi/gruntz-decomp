@@ -4,7 +4,6 @@
 
 #include <Gruntz/ObjectDropper.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActName.h>
@@ -44,6 +43,7 @@
 #include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>

@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Ints.h>
 #include <Wap/CImage.h>
@@ -13,6 +12,7 @@
 #include <Wap32/WapObj.h>
 #include <Wap32/WapObjInline.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderState.h>
 

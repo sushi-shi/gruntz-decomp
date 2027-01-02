@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_GRUNTVOICEINLINE_H
 #define GRUNTZ_GRUNTZ_GRUNTVOICEINLINE_H
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/GruntVoice.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SerialRefLookup.h>
@@ -11,6 +10,7 @@
 #include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
+#include <Wwd/DynamicMgr.h>
 
 inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {
     CDynamic* resolved = LookupSpriteObjectById(

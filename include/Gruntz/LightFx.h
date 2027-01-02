@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
@@ -11,6 +10,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 #include <Wap/Dynamic.h>
+#include <Wwd/DynamicMgr.h>
 
 class CLightFx : public CUserLogic, public CWapX {
 public:

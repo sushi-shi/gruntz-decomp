@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/CoordNode.h>
@@ -34,6 +33,7 @@
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/DynamicMgr.h>
 
 #include <stdlib.h>
 #include <string.h>

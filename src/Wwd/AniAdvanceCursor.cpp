@@ -6,7 +6,7 @@
 
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvance.h>
-#include <DDrawMgr/DynamicMgr.h>
+#include <Wwd/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Wap/AniMgr.h>

@@ -6,7 +6,6 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
@@ -66,6 +65,7 @@
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/ScreenGeometry.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/PageMgrInline.h>
 #include <Wwd/RenderStateInline.h>

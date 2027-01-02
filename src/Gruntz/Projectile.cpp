@@ -5,7 +5,6 @@
 #include <Gruntz/Projectile.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Globals.h>
 #include <Gruntz/ActName.h>
@@ -60,6 +59,7 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/MoveMode.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>

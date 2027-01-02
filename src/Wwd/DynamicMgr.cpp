@@ -2,9 +2,10 @@
 
 #include <rva.h>
 
+#include <Wwd/DynamicMgr.h>
+
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
-#include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <DDrawMgr/LogicMgrFindInline.h>

@@ -6,7 +6,7 @@
 
 #include <DDrawMgr/ddrawmgr.h>
 #include <Wwd/DDrawPaletteRegistry.h>
-#include <DDrawMgr/DynamicMgr.h>
+#include <Wwd/DynamicMgr.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>

@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
@@ -42,6 +41,7 @@
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 #include <ZTools/BitSet.h>

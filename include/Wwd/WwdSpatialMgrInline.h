@@ -1,10 +1,10 @@
 #ifndef GRUNTZ_WWD_WWDSPATIALMGRINLINE_H
 #define GRUNTZ_WWD_WWDSPATIALMGRINLINE_H
 
-#include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Wap/CallbackObject.h>
 #include <Wap/WwdGrid.h>
+#include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WwdSpatialMgr.h>
 
