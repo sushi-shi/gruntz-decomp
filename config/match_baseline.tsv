@@ -1164,7 +1164,7 @@ creditsstate	?OnRebuild@CCreditsState@@UAEHXZ	100.0000	100.0000	3	n1:6528b5b4a99
 creditsstate	?OnRestore@CCreditsState@@UAEHXZ	100.0000	100.0000	7	n1:203243709139	0x393b0	100.0000	
 creditsstate	?OnUpdate@CCreditsState@@UAEHXZ	100.0000	100.0000	28	n1:40f10779491b	0x391d0	100.0000	
 creditsstate	?Serialize@?$CArray@PAUPLAYLISTINFOSTRUCT@@PAU1@@@UAEXAAVCArchive@@@Z	100.0000	100.0000	1	cpp:n1:51182b0df4a4	0x39fa0	100.0000	
-creditsstate	?SetupTitle@CCreditsState@@QAEHXZ	99.9048	99.8254	14	n1:21bcf6959eb4	0x39a60	99.9048	
+creditsstate	?SetupTitle@CCreditsState@@QAEHXZ	99.9206	99.9206	15	n1:f6564ac074d7	0x39a60	99.9206	
 creditsstate	?Term@CCreditsState@@UAEXXZ	100.0000	100.0000	9	n1:e7e5c2efd11d	0x38f00	100.0000	
 creditsstate	?ToggleCheat@CCreditsState@@QAEXXZ	100.0000	100.0000	12	n1:a8f61d6dbeb6	0x39dc0	100.0000	
 creditsstate	?UpdateCredits@CCreditsState@@AAEHXZ	100.0000	100.0000	13	n1:99a2858235fb	0x396f0	100.0000	
