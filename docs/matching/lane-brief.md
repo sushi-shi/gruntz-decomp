@@ -81,7 +81,10 @@ workers own other units and may be editing them right now.
   compiles differently from `return CPoint(x, y)`.
 - **Parentheses in float expressions are kept as nodes.** They fix operand
   order and stop `a + b*C` from becoming `a - b*(-C)`. An extra `fxch`, or a
-  negated constant that is not in retail's pool, is the sign.
+  negated constant that is not in retail's pool, is the sign. The scheduler
+  counts them too, so they move loads and cut a long block elsewhere. A cast to
+  a float type has the node in C style, `(float)(a / b)`, and loses it as
+  `static_cast<float>(a / b)`; a cast to an integer never has it.
 - **An inline wrapper has its own budget**: the caller's, divided by the sites
   that remain. A missing wrapper or forwarder looks like a wrong cost of the
   inner body.
@@ -125,13 +128,26 @@ workers own other units and may be editing them right now.
   assignment or a use adds twice that to its value, a block the value only passes
   through takes it away once
   ([the rule](../tooling/tooling-map.md#register-priorities)). `gruntz walls
-  priorities` measures which value is short by how much (Tools).
+  priorities` measures which value is short by how much (Tools). Run it with
+  `--limit 2200`: its default leaves out most of a long function.
+- **A reference too few or too many** is often an argument: a limit given to an
+  inline function as a variable and not as a constant, a value read again and
+  not through a local, or the reverse.
+- **A store that nothing reads** is the rest of a test with two branches that
+  the compiler removed, such as a look-up with its bounds check.
+- **Two scalars that are always set together** may be one object (`CSize`,
+  `CPoint`): assigned whole, the second is loaded before the last use of the
+  first. The same holds for a point handed over by value.
+- **Locals in the reverse order of a call's arguments** were the arguments
+  themselves, read through getters: cl evaluates from the last to the first.
 - **The order of scratch-register requests gives the source's statement
   order**, even where the scheduler moved the stores.
 - **Operand order** of `+ * | &` comes from a sort key (depth, leaves, a hash
   of the leaves). With a name in the key the count decides; with only
   temporaries in it no count helps, and an expression or local earlier in the
-  function is missing or surplus.
+  function is missing or surplus. `--x[i]` and `++x[i]` take more temporaries
+  than `x[i] -= 1` and `x[i] += 1` and give the same code. That no count helps
+  is shown by `gruntz names-in-front UNIT`; `walls keys` stops at 1,023.
 - **A release `TRACE` leaves no instruction but leaves signs:** a block
   boundary where none is visible (a value stored although the next statement
   could use the register), 12 of the inline budget, an unwind state without an
