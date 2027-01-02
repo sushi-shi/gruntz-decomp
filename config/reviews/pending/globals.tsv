@@ -128,7 +128,7 @@ globals	0x002452d0	ok	the label of the dialog DEBUG_GRUNTTYPE behind g_nG; the e
 globals	0x002452d4	ok	the label of the dialog DEBUG_GRUNTTYPE behind g_nG; the eight stand in order; one definition, used by this file only, no declaration in a header
 globals	0x00245534	rename	candidate for the names lane, which owns .bss names with a row in the exact-link table: g_nAttractScreens fits (870 in 855..879); it counts the TITLE%d images. Ownership, type and linkage are right
 globals	0x00245568	ok	the label of the dialog DEBUG_GRUNTTYPE behind g_nG; the eight stand in order; one definition, used by this file only, no declaration in a header
-globals	0x0024556c	rename	g_gruntzMgr or g_pGruntzMgr: RTTI proves the class CGruntzMgr and the object is no registry, but no string holds the name and its zero-initialised slot tests none; 1,531 lines in 84 files, held for the coordinator
+globals	0x0024556c	rename	g_pGruntzMgr, inferred: RTTI proves the class CGruntzMgr and the object is no registry; Shogo and Blood II (1997, 1998) name all 12 global pointers to a class of the game g_p..., the 5 to a manager g_p and the class without its C. Its zero-initialised slot tests no name. Carried out by a script, as the lane's last piece
 globals	0x002455a4	ok	a switch that a cheat turns, named by the text it prints; zero initialiser, in definition order behind g_gruntzMgr; declared in GruntzMgr.h, read by Play.cpp
 globals	0x002455a8	ok	a switch that a cheat turns, named by the text it prints; zero initialiser, in definition order behind g_gruntzMgr; declared in GruntzMgr.h, read by Play.cpp
 globals	0x002455ac	ok	a switch that a cheat turns, named by the text it prints; zero initialiser, in definition order behind g_gruntzMgr; declared in GruntzMgr.h, read by Play.cpp
@@ -231,3 +231,38 @@ globals	GruntDirStatics.h:SE	ok	static of GruntDirStatics.h, one copy in each of
 globals	GruntDirStatics.h:SW	ok	static of GruntDirStatics.h, one copy in each of the 106 units that include it; the name puts all of them in order
 globals	MainMenuBuilder.h:s_rcVersion	ok	static CRect of MainMenuBuilder.h, one copy in each of the two units that include it, first in both blocks; inferred name, it fits both
 globals	Error.h:zMinErr::_quiet	ok	defined in minerr.cpp between ef and caller_ip, where Monolith's ButeMgrNoMFC.lib (No One Lives Forever) has it and retail has four unread bytes; zero initialiser, its bucket 0x2bb would stand behind caller_ip
+globals	0x0020fa70	ok	one definition in address order; name: see the names list; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x0020fa74	ok	one definition in address order; name: see the names list; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x0020fab8	ok	one definition in address order; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x00212fc0	ok	defined in front of its strings, in the unit that reads it; no header declares it any more, for only its own file uses it
+globals	0x002451a8	ok	bss order: the name AppWizard writes, window of 3.7% (was g_gruntzWinApp); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002452d8	ok	inferred: bss order, 0.004% of random names put these five in order: g_szMsg, g_ButeMgr, g_strAreaNames, g_nScreenShakeDelayMin and ...Max (was g_msgScratch); the external of that name in NetMgr.h was ours and is the file static s_szMsg now; no header declares it any more, for only its own file uses it
+globals	0x002454e8	ok	inferred: bss order, 0.004% of random names put these five in order: g_szMsg, g_ButeMgr, g_strAreaNames, g_nScreenShakeDelayMin and ...Max (was g_areaNames); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x00245514	ok	inferred: bss order, likely (was g_profileTextLine5); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x00245518	ok	inferred: bss order, likely (was g_profileTextLine6); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x0024551c	ok	inferred: bss order, likely (was g_profileTextLine7); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x00245520	ok	inferred: bss order, likely (was g_profileTextLine8); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x00245524	ok	inferred: bss order, likely (was g_profileTextLine1); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x00245528	ok	inferred: bss order, likely (was g_profileTextLine2); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x0024552c	ok	inferred: bss order, likely (was g_profileTextLine3); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x00245530	ok	inferred: bss order, likely (was g_profileTextLine4); its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x0024553c	ok	inferred, fits; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x00245550	ok	one definition, in GruntzMgr.cpp; sent in the version message and never read; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455b4	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455bc	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455c0	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455c8	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455cc	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455d0	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455d4	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455d8	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455dc	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455e0	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455e4	ok	one definition in address order, one declaration, external; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455e8	ok	zero initialiser restored: it stands in the definition-order tail, and the order fits; no header declares it any more, for only its own file uses it
+globals	0x002455f0	ok	defined in GruntzMgr.cpp now, among its zero-initialised globals in retail's address order; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x002455fc	ok	one definition, in GruntzMgr.cpp since the units lane; its declaration stands in GruntzMgr.h now, the header of its owner
+globals	0x00248ce8	ok	zero initializer: retail has the thirteen from 0x248ce0 to 0x248d14 behind every walked name, in definition order; its declaration stands in Multi.h now, the header of its owner
+globals	0x0024c3f0	ok	one definition, set and read through the five functions of this unit. The .bss order refutes the name: bucket 87 to 385; no header declares it any more, for only its own file uses it
+globals	0x0024e35c	ok	State.cpp: written by CPlay::LoadLevel, read by CState::RestoreGraphics; follows the variables of the former GameAssetNamespaces.cpp without a free fifth; its declaration stands in State.h now, the header of its owner
+globals	0x002bf424	ok	defined in minerr.cpp between ef and caller_ip, where Monolith's ButeMgrNoMFC.lib (No One Lives Forever) has it and retail has four unread bytes; zero initialiser, its bucket 0x2bb would stand behind caller_ip
