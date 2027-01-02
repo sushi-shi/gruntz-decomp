@@ -17,6 +17,7 @@ gruntz walls inline-solve 0x101580 --try build/scratch/Bar.cpp  # the function a
 gruntz walls inline-reach 0x11bee0                     # force retail's decisions, score
 gruntz walls inline-budget 0x102250                    # by how much each differing call misses, and the callee's cost by line
 gruntz walls inline-budget 0x102250 --cost             # the function's own cost by line
+gruntz walls inline-price CGrunt::DeletePathList       # which cost of a helper suits all its callers
 gruntz walls inline-solve --check gruntzstatusbar         # replay == trace, per root
 gruntz walls inline-solve --check-all
 ```
@@ -71,6 +72,27 @@ A body in the precompiled header is written when that is made and has no lines
 here. A private copy of `c1xx.dll` (`build/c1-shim/`, made from
 `scripts/gruntz/walls/c1shim/`) logs the operators; the traced compile has to make
 the same object.
+
+## The price of a helper
+
+A helper has one text and so one cost, and every function that expands it is a
+witness of that cost. `gruntz walls inline-price <helper>` replays all traced
+functions that expand or call it, once for each cost from 40 below today's to
+40 above it (`--from N --to N` for others), and names those that then have other
+calls than retail:
+
+```sh
+gruntz walls inline-price CGrunt::DeletePathList
+gruntz walls inline-price CGrunt::DeletePathList --from 90 --to 110 --units battlezattackstep,gruntgooberzstep
+gruntz walls inline-price CGrunt::DeletePathList --with GetSquaredTileDistance:68   # another helper cheaper too
+gruntz walls inline-price CGrunt::DeletePathList --try include/Gruntz/Grunt.h=FILE  # the callers as FILE has them
+```
+
+A range with "every one has retail's calls" is what the helper's text has to come
+to; `inline-budget <fn> --cost <helper> --try FILE` counts a text without a
+build. Compile only a text in that range. No such range means that this helper
+is not what those functions lack. It answers for calls and expansions, not for
+registers. cl does not charge a callee of 40 or less.
 
 ## The traced back end
 

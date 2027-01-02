@@ -39,6 +39,9 @@
     gruntz walls inline-budget <fn>
                                   by how much each call that one side expands
                                   misses, and a function's cost line by line
+    gruntz walls inline-price <helper>
+                                  which cost of a helper gives every function
+                                  that expands it retail's calls
     gruntz walls inline-reach <fn>
                                   force retail's inline decisions and score:
                                   is the wall inline-budget alone?
@@ -81,7 +84,7 @@
                                   review ledger row - screened before any A/B
 
 diagnose, diff, keys, priorities, semdiff, eh, register-trace, stack-trace,
-inline-trace, inline-budget and inline-solve take `--try [PLACE=]FILE`: the same answer for another source of
+inline-trace, inline-budget, inline-price and inline-solve take `--try [PLACE=]FILE`: the same answer for another source of
 the unit, or another header, with the tree and the build left as they are; and
 `--count N`: as it compiles with N names more in front.
 
@@ -105,6 +108,7 @@ _SUBS = {"inventory": "gruntz.walls.inventory",
          "inline-model": "gruntz.walls.inline_model",
          "inline-trace": "gruntz.walls.inline_trace",
          "inline-budget": "gruntz.walls.inline_cost",
+         "inline-price": "gruntz.walls.inline_price",
          "register-trace": "gruntz.walls.register_trace",
          "stack-trace": "gruntz.walls.stack_trace",
          "inline-solve": "gruntz.walls.inline_solve",

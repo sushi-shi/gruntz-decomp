@@ -137,6 +137,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls stack-trace <unit> --root <name>` | `gruntz.walls.stack_trace` | show which arguments and locals share storage in a verified VC5 build |
 | `gruntz walls inline-trace` | `gruntz.walls.inline_trace` | record a unit's inline decisions through the traced `c2.exe` ([inline solver](inline-solver.md)) |
 | `gruntz walls inline-budget <fn> [--cost [TEXT]]` | `gruntz.walls.inline_cost` | for each call that only one side expands: the budget there, by how much it misses, what would turn it, and the callee's cost line by line; `--cost`: that of the function or of others ([the budget](inline-solver.md#the-budget-that-a-call-misses)) |
+| `gruntz walls inline-price <helper>` | `gruntz.walls.inline_price` | replay every traced function that expands the helper with each cost of it: at which costs all have retail's calls ([the price of a helper](inline-solver.md#the-price-of-a-helper)) |
 | `gruntz walls inline-solve` | `gruntz.walls.inline_solve` | replay a traced root and search the edits that give retail's call set (`--what-if`, `--check`) |
 | `gruntz walls inline-reach` | `gruntz.walls.inline_reach` | force retail's inline decisions through the traced `c2.exe` and score: is a wall inline-budget alone? |
 | `gruntz walls aggregate-copies` | `gruntz.walls.aggregate_copies` | `rep movs` count sieve — source/CFG lead; rule out merged duplicate blocks before inferring an object |
@@ -168,7 +169,7 @@ and cannot establish the spelling or line numbers of the original source.
 ### Trials
 
 `diff`, `diagnose` (with `--asm` and `--source`), `semdiff`, `register-trace`,
-`stack-trace`, `keys`, `priorities`, `inline-trace`, `inline-budget` and `inline-solve` take the `--try` of
+`stack-trace`, `keys`, `priorities`, `inline-trace`, `inline-budget`, `inline-price` and `inline-solve` take the `--try` of
 [`gruntz match`](build-system.md#the-matching-loop-gruntz-match-unit): another
 source of the unit, or another header, compiled beside the tree. None of them
 needs the file to be put into the tree first, and nothing of the tree or the
