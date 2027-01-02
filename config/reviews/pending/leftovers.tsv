@@ -176,6 +176,4 @@ names	file:ZDVecCtDt.cpp	keep	ours: no surviving library holds this object of zT
 names	file:ZDVecRealloc.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
 names	file:ZVecCtDt.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
 names	file:__ip.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
-names	field:CGruntPaletteTable::m_spriteMgrHolder	rename:m_world	a CWap, as every other member that points to one is called
 names	method:CUserLogic::LoadGruntTuningConstants	keep	gone: declared, never defined or called
-names	global:g_msgCaption	keep	gone: declared, never defined or used
