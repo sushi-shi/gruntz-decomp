@@ -22,8 +22,6 @@ GZ_ENUM_FORWARD(GameModeId);
 
 GZ_ENUM_FORWARD(WorldInitReportTag);
 
-GZ_ENUM_FORWARD(MovieId);
-
 class CDialog;
 
 #include <Wwd/WorldMgr.h>
@@ -59,7 +57,6 @@ class CWap;
 
 struct IDirectPlayLobby;
 
-struct EngObj;
 class CFaderMgr;
 class CShadeTableCache;
 class CWorldMgr;

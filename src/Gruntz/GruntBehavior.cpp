@@ -85,8 +85,8 @@
 #include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
 #include <Wwd/Ani.h>
-#include <Wwd/AniFrameRecord.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/AniFrameRecord.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>

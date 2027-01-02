@@ -91,6 +91,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
+#include <Wap/ImageSet.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
@@ -99,9 +100,8 @@
 #include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
 #include <Wwd/Ani.h>
-#include <Wap/ImageSet.h>
-#include <Wwd/AniFrameRecord.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/AniFrameRecord.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicState.h>

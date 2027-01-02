@@ -27,8 +27,8 @@
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wwd/Ani.h>
-#include <Wwd/AniFrameRecord.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/AniFrameRecord.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>

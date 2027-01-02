@@ -9,7 +9,6 @@
 #include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/BattlezDifficulty.h>
-#include <Gruntz/BattlezIntervalMs.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/BrickTileId.h>
@@ -71,6 +70,8 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+
+static const i32 s_enemyDetectVoiceIntervalMs = 5000;
 
 DATA(0x0022b738)
 i32 g_nWandUseChance;
@@ -2417,7 +2418,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                     unit->SetEnemyDetectVoicePending(false);
                     unit->PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_blockedVoiceTiming.Clear();
-                    m_blockedVoiceTiming.Start(ENEMY_DETECT_VOICE_INTERVAL_MS);
+                    m_blockedVoiceTiming.Start(s_enemyDetectVoiceIntervalMs);
                 }
 
                 FinishRoute(m_mapMgr, unit);

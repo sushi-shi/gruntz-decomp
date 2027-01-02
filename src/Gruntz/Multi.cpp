@@ -953,7 +953,7 @@ BOOL CALLBACK Multi_JoinDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) {
         case WM_TIMER: {
             KillTimer(hDlg, MULTI_JOIN_TIMER);
             i32 selection = ListBox_GetCurSel(g_sessionListHwnd);
-            i32 hr = g_netMgr->EnumSessions(0, 0);
+            HRESULT hr = g_netMgr->EnumSessions(0, 0);
             if (hr == DPERR_USERCANCEL) {
                 EndDialog(hDlg, 0);
                 return TRUE;
@@ -1266,7 +1266,7 @@ b32 CMulti::CheckForSessionStart(CSession* session, CPlayer* localPlayer) {
 RVA(0x000b91f0, 0x31)
 b32 CMulti::SendDataToOthers(CNetMsg* packet, unsigned long flags) {
     packet->m_flags |= NET_PACKET_APPLICATION;
-    i32 hr = m_netMgr->BroadcastFrom(m_localPlayer, flags, packet, sizeof(*packet));
+    HRESULT hr = m_netMgr->BroadcastFrom(m_localPlayer, flags, packet, sizeof(*packet));
     return hr == DP_OK;
 }
 
@@ -1293,7 +1293,7 @@ b32 CMulti::SendDataToOthers(void* packet, unsigned long packetSize, unsigned lo
     if (packet == NULL) {
         return false;
     }
-    i32 hr = m_netMgr->BroadcastFrom(m_localPlayer, flags, packet, packetSize);
+    HRESULT hr = m_netMgr->BroadcastFrom(m_localPlayer, flags, packet, packetSize);
     return hr == DP_OK;
 }
 
@@ -1303,7 +1303,7 @@ b32 CMulti::SendDataToPlayer(CPlayer* recipient, CNetMsg* packet, unsigned long 
         return false;
     }
     packet->m_flags |= NET_PACKET_APPLICATION;
-    i32 hr = m_netMgr->Send(m_localPlayer, recipient, flags, packet, sizeof(*packet));
+    HRESULT hr = m_netMgr->Send(m_localPlayer, recipient, flags, packet, sizeof(*packet));
     return hr == DP_OK;
 }
 
@@ -1325,7 +1325,7 @@ b32 CMulti::SendToPlayer(unsigned long recipientId, unsigned long messageId, uns
     pkt.m_flags |= NET_PACKET_APPLICATION;
     pkt.m_messageId = static_cast<NetMsgId>(messageId);
     pkt.m_value = m_localPlayer->GetPlayerId();
-    i32 hr =
+    HRESULT hr =
         m_netMgr->SendById(m_localPlayer->GetPlayerId(), recipientId, flags, &pkt, sizeof(pkt));
     return hr == DP_OK;
 }
@@ -1362,7 +1362,7 @@ b32 CMulti::SendDataToPlayer(
     if (packet == NULL) {
         return false;
     }
-    i32 hr = m_netMgr->Send(m_localPlayer, recipient, flags, packet, packetSize);
+    HRESULT hr = m_netMgr->Send(m_localPlayer, recipient, flags, packet, packetSize);
     return hr == DP_OK;
 }
 
@@ -1377,7 +1377,7 @@ b32 CMulti::SendDataToPlayer(
     pkt.m_flags |= NET_PACKET_APPLICATION;
     pkt.m_messageId = static_cast<NetMsgId>(messageId);
     pkt.m_value = value;
-    i32 hr =
+    HRESULT hr =
         m_netMgr->SendById(m_localPlayer->GetPlayerId(), recipientId, flags, &pkt, sizeof(pkt));
     return hr == DP_OK;
 }
@@ -1392,7 +1392,7 @@ i32 CMulti::ReceiveMessages() {
         return 0;
     }
 
-    i32 status = DP_OK;
+    HRESULT status = DP_OK;
     DPID senderId = 0;
     DWORD messageSize = sizeof(g_receiveBuffer);
     i32 received = 0;

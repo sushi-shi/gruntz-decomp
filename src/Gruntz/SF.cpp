@@ -4,9 +4,9 @@
 
 #include <Gruntz/SF.h>
 
-#include <SFMAN100.H>
 #include <Gruntz/PathBuffer.h>
 
+#include <SFMAN100.H>
 #include <stdio.h>
 #include <string.h>
 

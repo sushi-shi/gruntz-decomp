@@ -52,12 +52,12 @@
 #include <Wap/AniMgr.h>
 #include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
+#include <Wap/ImageSet.h>
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
-#include <Wap/ImageSet.h>
-#include <Wwd/AniFrameRecord.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/AniFrameRecord.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>

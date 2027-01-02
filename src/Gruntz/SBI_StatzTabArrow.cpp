@@ -5,9 +5,9 @@
 #include <Enums.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/SBI_ImageSetAni.h>
+#include <Ints.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
-#include <Ints.h>
 
 GZ_ENUM_CONST_BEGIN(StatzTabArrowFrame)
     STATZ_ARROW_LEFT = 1,

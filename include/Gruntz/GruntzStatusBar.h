@@ -16,8 +16,6 @@
 #include <Gruntz/NextItemState.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/ResourceSlotRow.h>
-#include <Wap/CImage.h>
-#include <Wap/ImageSet.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatusBarDock.h>
@@ -28,6 +26,8 @@
 #include <Gruntz/TriggerGridDimensions.h>
 #include <Gruntz/WarpStonePiece.h>
 #include <Ints.h>
+#include <Wap/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Wap32/ScreenGeometry.h>
 
 class CDirectSoundBuffer;
