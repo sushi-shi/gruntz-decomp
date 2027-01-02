@@ -149,6 +149,11 @@ def find(args) -> int:
         print(f"  {b.key:<{width}}  {b.family:<8}  {b.linked}  {_describe(row)}")
         if row["s"] in tables.SECOND and row["nums"]:
             print(f"  {'':<{width}}  {shape.summary(_numbers(row))}")
+    count = len(Codes(ref, {fn.rva: fn.size}, [fn.rva]).insns(fn.rva))
+    if count < search.MIN_INSTRUCTIONS:
+        print(f"  {count} instructions: a function of fewer than {search.MIN_INSTRUCTIONS} is "
+              "only looked for by its exact bytes, never by shape or content, so a build "
+              "may hold another version of it that is not listed")
     return 1 if differs else 0
 
 

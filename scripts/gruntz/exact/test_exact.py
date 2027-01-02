@@ -373,7 +373,7 @@ class OneNameInSeveralObjects(unittest.TestCase):
             path = Path(folder) / "marks.tsv"
             table.write(marks.rows(seen, [BSS])[0], path)
             told = table.read(path)
-        self.assertEqual(marks.findings(seen, told, [BSS]), [])
+        self.assertEqual(marks.findings(seen, told, [BSS]), {})
         for unit, (ours, where) in units.items():
             line = var.arrange(ours, apply.told_variables(told, unit))
             self.assertEqual([v.name for v in line],
@@ -633,6 +633,20 @@ class Distance(unittest.TestCase):
         self.assertEqual(len(lines) - 2, sum(
             t.cause != "unmatched" for seg in link_segments.SEGMENTS
             for t in link_distance.things(comp, seg)))
+
+
+class Findings(unittest.TestCase):
+    FOUND = {"bss": [f"missing: b{n}" for n in range(5)], "order": ["missing: o0"]}
+
+    def test_the_rows_of_one_kind_hide_none_of_another(self):
+        lines = marks.listed(self.FOUND, 2)
+        self.assertEqual(lines, ["missing: b0", "missing: b1",
+                                 "... 3 more of bss (`--kinds bss --limit 0`)", "missing: o0"])
+        self.assertEqual(len(marks.listed(self.FOUND, 0)), 6)
+
+    def test_the_count_of_each_kind(self):
+        self.assertTrue(marks.counted(self.FOUND).startswith("5 bss, 1 order finding(s)"))
+        self.assertIn("none missing", marks.counted({}))
 
 
 if __name__ == "__main__":

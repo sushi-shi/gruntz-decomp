@@ -29,6 +29,7 @@ gruntz verify link-tier --segments --exact --things   # and what is left, thing 
 gruntz link --matched                           # the same image as if every function matched
 gruntz verify link-tier --segments --matched --things # what then still differs
 gruntz exact marks                              # every row right, needed, none missing? rc 1 if not
+gruntz exact marks --kinds order --limit 0      # every finding of one kind (40 of each otherwise)
 gruntz exact marks --source                     # what no row can say: work for the source
 gruntz link --exact --kinds thunk               # only these kinds of rows (thunk, bss, order, mention)
 ```

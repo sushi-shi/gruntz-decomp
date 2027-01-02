@@ -257,10 +257,16 @@ def rows(seen: World, kinds=table.KINDS) -> tuple[list[Mark], storage.Plan | Non
 
 # --- checking them ----------------------------------------------------------------
 
-def findings(seen: World, marks: list[Mark], kinds=table.KINDS) -> list[str]:
-    """Each row that is stale, wrong or not needed, and each that is missing."""
+def findings(seen: World, marks: list[Mark], kinds=table.KINDS) -> dict[str, list[str]]:
+    """{kind: each row that is stale, wrong or not needed, and each that is
+    missing}, of the kinds with a finding."""
+    found = {kind: _findings(seen, marks, kind) for kind in table.KINDS if kind in kinds}
+    return {kind: lines for kind, lines in found.items() if lines}
+
+
+def _findings(seen: World, marks: list[Mark], kind: str) -> list[str]:
     out = []
-    if THUNK in kinds:
+    if kind == THUNK:
         out += [f"no row can say it: {line}" for line in seen.alone]
         told = {m.name: m for m in marks if m.kind == THUNK}
         have = {slot.name for slot in seen.slots}
@@ -273,21 +279,37 @@ def findings(seen: World, marks: list[Mark], kinds=table.KINDS) -> list[str]:
                 f"behind {seen.slots[k - 1].name}" for k in wrong]
         out += [f"not needed: thunk {seen.slots[k].name}" for k in
                 thunks.needless(seen.slots, names, seen.buckets)]
-    wanted, _plan = rows(seen, [k for k in kinds if k != THUNK])
-    for kind in (BSS, ORDER, MENTION):
-        if kind not in kinds:
-            continue
-        old = {m.key: m for m in marks if m.kind == kind}
-        new = {m.key: m for m in wanted if m.kind == kind}
-        out += [f"not needed or stale: {_said(m)}" for key, m in old.items()
-                if key not in new]
-        out += [f"missing: {_said(m)}" for key, m in new.items()
-                if key not in old]
-        out += [f"wrong: {_said(m)}: now {_said(new[key])}"
-                for key, m in old.items()
-                if key in new and (m.last, m.behind, m.told) != (
-                    new[key].last, new[key].behind, new[key].told)]
+        return out
+    wanted, _plan = rows(seen, [kind])
+    old = {m.key: m for m in marks if m.kind == kind}
+    new = {m.key: m for m in wanted if m.kind == kind}
+    out += [f"not needed or stale: {_said(m)}" for key, m in old.items()
+            if key not in new]
+    out += [f"missing: {_said(m)}" for key, m in new.items()
+            if key not in old]
+    out += [f"wrong: {_said(m)}: now {_said(new[key])}"
+            for key, m in old.items()
+            if key in new and (m.last, m.behind, m.told) != (
+                new[key].last, new[key].behind, new[key].told)]
     return out
+
+
+def listed(found: dict[str, list[str]], limit: int) -> list[str]:
+    """Up to `limit` findings of each kind (0: all), and how many more it has."""
+    out = []
+    for kind, lines in found.items():
+        shown = lines[:limit] if limit else lines
+        out += shown
+        if len(shown) < len(lines):
+            out.append(f"... {len(lines) - len(shown)} more of {kind} "
+                       f"(`--kinds {kind} --limit 0`)")
+    return out
+
+
+def counted(found: dict[str, list[str]]) -> str:
+    return (", ".join(f"{len(lines)} {kind}" for kind, lines in found.items())
+            + " finding(s); `gruntz exact marks --write` makes the table again"
+            if found else "each one right and needed, none missing")
 
 
 def _said(mark: Mark) -> str:
@@ -372,6 +394,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="make config/exact/link-marks.tsv again")
     ap.add_argument("--kinds", metavar="K[,K]", default=",".join(table.KINDS),
                     help="only these kinds: thunk, bss, order, mention")
+    ap.add_argument("--limit", type=int, default=40, metavar="N",
+                    help="print at most N findings of each kind (0: all)")
     ap.add_argument("--source", action="store_true",
                     help="list what no row can say")
     ap.add_argument("--table", type=Path, default=table.TABLE,
@@ -409,11 +433,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[exact] {error}", file=sys.stderr)
         return 1
     told = [m for m in old if m.kind in kinds]
-    for line in found[:40]:
-        print(f"[exact] {line}")
-    if len(found) > 40:
-        print(f"[exact] ... {len(found) - 40} more")
-    print(f"[exact] {table.counted(told)} row(s): " + (
-        f"{len(found)} finding(s); `gruntz exact marks --write` makes the "
-        "table again" if found else "each one right and needed, none missing"))
+    print("\n".join(f"[exact] {line}" for line in listed(found, a.limit)
+                    + [f"{table.counted(told)} row(s): {counted(found)}"]))
     return 1 if found else 0
