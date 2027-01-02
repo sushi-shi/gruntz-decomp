@@ -3680,7 +3680,7 @@ operand(>):c:@S@CDynamic@F@GetDamage#1	operand(>)	operand(>) CDynamic::GetDamage
 return:c:@S@CProjectile@F@Idle#	return	return CProjectile::Idle()	i32	0	1	src/Gruntz/Projectile.cpp	1		0	cfcdf5fcf95c	keep	renamed from return CProjectile::AdvanceAnimationAndDeleteWhenComplete(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
 return:c:@S@CTimeBomb@F@Idle#	return	return CTimeBomb::Idle()	i32	0	2	src/Gruntz/Projectile.cpp	1		0	bb99c65adfa1	keep	renamed from return CTimeBomb::UpdateCountdown(). act callback: the result is always 0 and DispatchRegisteredAct does not read it
 value:c:@S@DoubleVector2@FI@m_x/via:/[1]	value	value DoubleVector2::m_x via /[1]	double	2	1	src/Gruntz/Projectile.cpp	1		0	30104eb2f054	pending	
-value:c:Projectile.cpp@S@CBoomerang@F@Init#I#I#I#I#I#I#I#@y/via:/[1]	value	value Init::y via /[1]	double	2	1	src/Gruntz/Projectile.cpp	1		0	b04d0c1f9fa1	pending	
+value:c:Projectile.cpp@S@CBoomerang@F@Init#I#I#I#I#I#I#I#@y/via:/[1]	value	value Init::y via /[1]	float	2	1	src/Gruntz/Projectile.cpp	1		0	b04d0c1f9fa1	pending	
 value:c:Projectile.cpp@S@CProjectile@F@Archive#*$@S@CArchiver#I#i#L#@hit	value	value Archive::hit	i32	0	1	src/Gruntz/Projectile.cpp	1		0	38f6f173b17c	auto:loop-counter	
 value:c:Projectile.cpp@S@CProjectile@F@Archive#*$@S@CArchiver#I#i#L#@i	value	value Archive::i	i32	0	2	src/Gruntz/Projectile.cpp	1		0	272acad36e6b	auto:loop-counter	
 value:c:Projectile.cpp@S@CProjectile@F@Init#I#I#I#I#I#I#I#@tileCount	value	value Init::tileCount	i32	1	1	src/Gruntz/Projectile.cpp	1		0	de7b3a383295	keep	new key; flight time of one tile time, or of the distance in tiles for wingz
