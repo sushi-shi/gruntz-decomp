@@ -890,9 +890,8 @@ b32 CGrunt::SetFinalDestination(
 }
 
 // @early-stop
-// The blocks stand as in retail. The row of the detour's first tile, the four
-// coordinates of the spring's step and the flags are kept in other registers, and two of
-// the equal exits are shared with each other's partner.
+// The blocks and the exits stand as in retail. The row of the detour's first tile, the
+// four coordinates of the spring's step and the flags are kept in other registers.
 RVA(0x0004c170, 0xbe7)
 b32 CGrunt::SetCurrentDestination() {
     CPoint destination = GetFinalDestination();

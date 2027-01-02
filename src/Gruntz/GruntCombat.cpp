@@ -248,6 +248,8 @@ b32 CGrunt::OnStruck(
     i32 damage = AT(AT(s_toolDamage, m_activePickupType), attackKind);
     if (g_pGruntzMgr->IsEasyMode() && m_playerIndex == g_curPlayer) {
         i32 halfDamage = damage / 2;
+        // Retail bug: this adds the remainder to the half, so 25 becomes 14. It was meant to round
+        // the half to a multiple of five.
         damage = halfDamage + halfDamage % 5;
     }
 

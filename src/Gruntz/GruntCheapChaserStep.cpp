@@ -178,6 +178,8 @@ b32 CGrunt::UpdateCheapChaser() {
                 b32 clearOfTarget = true;
                 i32 tileY = GetScreenTileY();
                 i32 tileX = GetScreenTileX();
+                // Retail bug: both offsets run from -2 to 1, so the grunt backs off further up and to
+                // the left than down and to the right. They should be even around its tile.
                 i32 retreatY = GetRandom(3) + tileY - 2;
                 i32 retreatX = GetRandom(3) + tileX - 2;
                 if (static_cast<u32>(m_arrivalCell.x) < PLAYER_SLOT_COUNT

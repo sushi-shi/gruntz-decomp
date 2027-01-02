@@ -1700,7 +1700,8 @@ b32 CGrunt::SegmentCrossesRect(RECT* rect, POINT* start, POINT* end) {
 }
 
 // @early-stop
-// The pose number and the constant 0 have each other's register.
+// The pose number and the constant 0 have each other's register: the block that draws the
+// roll refers to the pose once more in retail. The remainder is incremented in the pose.
 RVA(0x00062e10, 0x4a0)
 i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
     m_idleVariantActive = false;
