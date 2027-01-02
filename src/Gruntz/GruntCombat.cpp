@@ -47,7 +47,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SpellId.h>
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/TileCoordMacros.h>
@@ -63,6 +62,7 @@
 #include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Sound.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/Object.h>

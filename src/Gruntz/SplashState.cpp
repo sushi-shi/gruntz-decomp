@@ -17,10 +17,10 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/State.h>
 #include <Gruntz/View.h>
 #include <RezMgr/rezmgr.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/GameApp.h>
 #include <Wwd/PageMgr.h>

@@ -8,12 +8,12 @@
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SetList.h>
-#include <Gruntz/SoundMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSetMgr.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
 
 #include <stdio.h>

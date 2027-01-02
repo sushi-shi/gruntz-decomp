@@ -5,9 +5,9 @@
 #include <Wwd/AniFrameRecord.h>
 
 #include <Enums.h>
-#include <Gruntz/SoundMgr.h>
 #include <Ints.h>
 #include <Pix16.h>
+#include <Wap/SoundMgr.h>
 
 #include <string.h>
 

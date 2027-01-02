@@ -23,7 +23,6 @@
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/String.h>
 #include <Io/FileMem.h>
 #include <Io/SmackMgr.h>
@@ -32,6 +31,7 @@
 #include <RezMgr/RezTypeTag.h>
 #include <Wap/AniMgr.h>
 #include <Wap/ImageSetMgr.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
 #include <Wap32/ScreenGeometry.h>

@@ -12,13 +12,13 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/RandomAmbientSound.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/UserLogic.h>
 #include <Lith/BDefs.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Dynamic.h>
+#include <Wap/SoundMgr.h>
 #include <Wap32/CoordUnset.h>
 
 #include <math.h>

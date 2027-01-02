@@ -22,7 +22,6 @@
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/PreviewState.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/String.h>
 #include <Gruntz/WinMain.h>
@@ -33,6 +32,7 @@
 #include <Wap/AniMgr.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSetMgr.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
 #include <Wwd/PageMgr.h>

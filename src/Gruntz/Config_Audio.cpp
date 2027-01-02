@@ -11,13 +11,13 @@
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/Resolution.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/State.h>
 #include <NetMgr/NetMgr.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Sound.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap32/ScreenGeometry.h>
 

@@ -15,7 +15,6 @@
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Io/FileMem.h>
@@ -24,6 +23,7 @@
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Sound.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>

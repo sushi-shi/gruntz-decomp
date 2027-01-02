@@ -14,7 +14,7 @@
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundMgr.h>
+#include <Wap/SoundMgr.h>
 #include <Gruntz/WorldMgr.h>
 #include <SafeDelete.h>
 #include <Wap/Dynamic.h>

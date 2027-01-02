@@ -11,7 +11,7 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundMgr.h>
+#include <Wap/SoundMgr.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Wap/Wap.h>
 #include <Wwd/WwdObjectType.h>

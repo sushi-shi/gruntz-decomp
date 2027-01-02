@@ -65,7 +65,6 @@
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
@@ -88,6 +87,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Sound.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>

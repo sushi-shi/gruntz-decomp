@@ -37,7 +37,7 @@
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/MovingLogic.h>
-#include <Gruntz/SoundMgr.h>
+#include <Wap/SoundMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/SerialRecords.h>
 #include <Globals.h>

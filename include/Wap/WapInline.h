@@ -6,7 +6,6 @@
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/LogicMgr.h>
-#include <Gruntz/SoundMgr.h>
 #include <Ints.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
@@ -15,6 +14,7 @@
 #include <Wap/DynamicInline.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/WapObjInline.h>
 #include <Wwd/PageMgr.h>

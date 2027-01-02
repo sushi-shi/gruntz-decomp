@@ -5,10 +5,10 @@
 #include <Wap/Sound.h>
 
 #include <Dsndmgr/VolumeScale.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/WorldMgr.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>

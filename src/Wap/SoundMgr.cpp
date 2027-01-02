@@ -2,9 +2,10 @@
 
 #include <rva.h>
 
+#include <Wap/SoundMgr.h>
+
 #include <Dsndmgr/SoundStream.h>
 #include <Dsndmgr/VolumeScale.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/WorldMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>

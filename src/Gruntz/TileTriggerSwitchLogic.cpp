@@ -23,7 +23,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Particlez.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerTransition.h>
@@ -35,6 +34,7 @@
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Sound.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>

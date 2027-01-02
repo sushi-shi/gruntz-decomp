@@ -34,7 +34,6 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TileSecretTrigger.h>
 #include <Gruntz/TileTriggerSwitch.h>
@@ -49,6 +48,7 @@
 #include <Io/FileMem.h>
 #include <Wap/CImage.h>
 #include <Wap/Sound.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>

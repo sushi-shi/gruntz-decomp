@@ -4,10 +4,10 @@
 
 #include <Wap/AniMgr.h>
 
-#include <Gruntz/SoundMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
 #include <Wwd/Ani.h>
 

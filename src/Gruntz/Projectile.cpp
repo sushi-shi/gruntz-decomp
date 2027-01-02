@@ -41,7 +41,6 @@
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/State.h>
@@ -58,6 +57,7 @@
 #include <Utils/Square.h>
 #include <Wap/AniMgr.h>
 #include <Wap/Sound.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>

@@ -6,7 +6,7 @@
 #include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
-#include <Gruntz/SoundMgr.h>
+#include <Wap/SoundMgr.h>
 
 GZ_ENUM_CONST_BEGIN(AmbientSoundConstants)
     AMBIENT_FADE_MS = 1000,

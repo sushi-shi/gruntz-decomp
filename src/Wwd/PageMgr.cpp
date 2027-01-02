@@ -18,7 +18,6 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SoundMgr.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StateId.h>
 #include <Gruntz/WorldMgr.h>
@@ -32,6 +31,7 @@
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Sound.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>

@@ -8,13 +8,13 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/SoundMgr.h>
 #include <Menu/MenuPage.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
+#include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap/WapFindInline.h>
 #include <Wwd/PageMgr.h>
