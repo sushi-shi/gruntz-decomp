@@ -970,7 +970,8 @@ b32 CGrunt::SetCurrentDestination() {
                             CPoint* head = GetHeadCoord();
                             target.x = (head->x << TILE_SHIFT_PX) + TILE_HALF_PX;
                             target.y = (head->y << TILE_SHIFT_PX) + TILE_HALF_PX;
-                            current = ScreenTile(this);
+                            current.x = m_object->m_screenX >> TILE_SHIFT_PX;
+                            current.y = m_object->m_screenY >> TILE_SHIFT_PX;
                             direction = MovementDirection(current, *head);
                             if (g_pGruntzMgr->GetMapMgr()->CellFlagsAtUnchecked(head->x, head->y)
                                 & BRICKZ_CELL_OCCUPIED) {
