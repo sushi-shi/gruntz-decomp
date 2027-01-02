@@ -421,7 +421,7 @@ b32 g_spawnMode = false;
 DATA(0x002455f0)
 b32 g_isSecretLevel = false;
 DATA(0x002455f4)
-DebugDisplayFlags g_debugDisplayFlags = DEBUG_DISPLAY_NONE;
+GZ_ENUM_STORAGE(DebugDisplayFlags, u32) g_debugDisplayFlags = DEBUG_DISPLAY_NONE;
 DATA(0x002455f8)
 b32 g_explosionz = false;
 DATA(0x002455fc)
@@ -1385,7 +1385,6 @@ inline b32 CGruntzMgr::HandleCheat(GruntzCommandId command) {
     return true;
 }
 
-// @early-stop
 RVA(0x000862f0, 0x4369)
 b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
     switch (nID) {
@@ -1438,6 +1437,9 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
                             m_gameMode = GAMEMODE_BATTLEZ;
                         }
                     } else {
+                        // Retail bug: m_isBuiltInBattlezLevel is left as it was. After a built-in
+                        // Battlez level the custom file is looked for among the Battlez maps and
+                        // not found; it should be cleared as in the custom arm above.
                         m_gameMode = GAMEMODE_QUESTZ;
                         m_isCustomLevel = true;
                     }
@@ -1816,6 +1818,8 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             if (!IsPaused()) {
                 m_musicEnabled ^= 1;
                 b32 enabled = IsMusicEnabled();
+                // Retail bug: no state has this type, so the switch does nothing to the music of the
+                // credits while they run. It should ask for GAMESTATE_CREDITS, as OnActivateApp does.
                 if (IsPlayState() || m_curState->GetType() == GAMESTATE_CREDITS_OVER_CURRENT
                     || m_curState->GetType() == GAMESTATE_MENU) {
                     if (enabled) {

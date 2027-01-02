@@ -634,7 +634,7 @@ extern b32 g_gooPuddlez;
 extern b32 g_traitorMode;
 extern b32 g_explosionz;
 
-extern DebugDisplayFlags g_debugDisplayFlags;
+extern GZ_ENUM_STORAGE(DebugDisplayFlags, u32) g_debugDisplayFlags;
 
 CString Custom_GetWorldFile(HWND parent, CString* out);
 b32 __stdcall GetPortalPath(char* path);
