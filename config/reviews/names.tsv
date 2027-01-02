@@ -2856,7 +2856,7 @@ field:CGrunt::m_aiState	field	CGrunt::m_aiState	include/Gruntz/Grunt.h	81	ours		
 field:CGrunt::m_aiType	field	CGrunt::m_aiType	include/Gruntz/Grunt.h	38	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_animSetName	field	CGrunt::m_animSetName	include/Gruntz/Grunt.h	148	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_arrivalAction	field	CGrunt::m_arrivalAction	include/Gruntz/Grunt.h	21	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_arrivalCell	field	CGrunt::m_arrivalCell	include/Gruntz/Grunt.h	126	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_arrivalCell	field	CGrunt::m_arrivalCell	include/Gruntz/Grunt.h	124	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_arrivalRerollTiming	field	CGrunt::m_arrivalRerollTiming	include/Gruntz/Grunt.h	20	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_arrivalTargetPx	field	CGrunt::m_arrivalTargetPx	include/Gruntz/Grunt.h	18	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_attackPose	field	CGrunt::m_attackPose	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	renamed from CGrunt::m_struckPose. cross-file: StartTargetedAttackAnimation stores the drawn GruntAttackPose in it (retail stores the same register), StartRangedAttackAnimation stores GRUNT_ATTACK2
@@ -2882,7 +2882,7 @@ field:CGrunt::m_deathAnimStarted	field	CGrunt::m_deathAnimStarted	include/Gruntz
 field:CGrunt::m_deathFrameSetName	field	CGrunt::m_deathFrameSetName	include/Gruntz/Grunt.h	6	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_deathType	field	CGrunt::m_deathType	include/Gruntz/Grunt.h	14	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_defenderPickupType	field	CGrunt::m_defenderPickupType	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_defenderPx	field	CGrunt::m_defenderPx	include/Gruntz/Grunt.h	57	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_defenderPx	field	CGrunt::m_defenderPx	include/Gruntz/Grunt.h	56	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_defenderQueuePosition	field	CGrunt::m_defenderQueuePosition	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_defenderRadius	field	CGrunt::m_defenderRadius	include/Gruntz/Grunt.h	31	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_destinationPx	field	CGrunt::m_destinationPx	include/Gruntz/Grunt.h	19	ours				ec113c272ff9	keep	renamed from CGrunt::m_entrancePx. MoveTo stores the pixel the grunt walks to; equal to the current tile when it stands
@@ -3137,7 +3137,7 @@ method:CGrunt::Load	method	CGrunt::Load	include/Gruntz/Grunt.h	1	ours			fits	dfc
 method:CGrunt::LoseItem	method	CGrunt::LoseItem	include/Gruntz/Grunt.h	4	ours			fits	dfc02efd0d2e	proven	jump table: with `GiveItem` (was LoseMovementTool)
 method:CGrunt::MarkUnregisteredFromBoard	method	CGrunt::MarkUnregisteredFromBoard	include/Gruntz/Grunt.h	1	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::Move	method	CGrunt::Move	include/Gruntz/Grunt.h	0	ours			fits	dfc02efd0d2e	proven	jump table: 3 of 3 (was AdvanceMotion)
-method:CGrunt::MoveToTile	method	CGrunt::MoveToTile	include/Gruntz/Grunt.h	59	ours			out	dfc02efd0d2e	todo	retype: b32 result: every caller tests it as a boolean; the 11 files of this lane now do
+method:CGrunt::MoveToTile	method	CGrunt::MoveToTile	include/Gruntz/Grunt.h	58	ours			out	dfc02efd0d2e	todo	retype: b32 result: every caller tests it as a boolean; the 11 files of this lane now do
 method:CGrunt::Moving	method	CGrunt::Moving	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was UpdateWalkAnimation)
 method:CGrunt::MovingDeath	method	CGrunt::MovingDeath	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was UpdateMovingDeathAnimation)
 method:CGrunt::MovingStruck	method	CGrunt::MovingStruck	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 18 states of the state map fit by their plain names (was FinishKnockbackAnimation)
@@ -8264,9 +8264,9 @@ function:DrawTexturedPolygonClipped	function	DrawTexturedPolygonClipped	include/
 function:FillPolygon	function	FillPolygon	include/Image/RasterVtx.h	1	ours			not judged: library object	b7184d8200f0	keep	ours: draws a polygon in one colour
 struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no destructor or default constructor has a jump	3b16a4205eb7	keep	ours: a polygon corner with its texture position
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
-typedef:b32	typedef	b32	include/Ints.h	4104	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
+typedef:b32	typedef	b32	include/Ints.h	4102	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	9669	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	9658	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u16	typedef	u16	include/Ints.h	559	ours				384d2ce2574b	keep	ours: integer type of a stated width

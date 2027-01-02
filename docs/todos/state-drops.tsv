@@ -91,8 +91,8 @@ rva	unit	function	lost_max	cur	cause
 0x163370	plane	?DeactivateDistantObjects@CPlane@@QAEHXZ	100.0000	99.9286	compiler state: with its old statements alone it has the same 99.93; one local more in ActivateVisibleObjects, in front of it, makes it exact
 0x163780	plane	?Save@CPlane@@QAEHPAVCArchiver@@@Z	100.0000	99.9833	compiler state: with its old statements in the present file it has the same 99.98; old statements in the two functions in front make it exact and lower Load
 0x0267c0	compconai	?UpdateAllGruntz@CCompConAI@@QAEHXZ	97.6693	97.3437	inline budget: one Push too many called; the point has constructors now
-0x033520	battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	99.2800	98.7900	count: two helpers left BattlezGruntInline.h and the test of a grunt is CanIssueAiOrders; 99.28 with 64, 6150, 6155 or 6160 names in front, 99.99 with 256 or 288
-0x0358a0	battlezspystep	?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	95.0000	88.6212	inline budget 2 short inside the first RecycleCoords: the point has constructors now, which count as calls
+0x033520	battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	99.2901	the count; MoveToTile takes its tile as one CPoint; exact as the plain compiler counts, its told row is out of date
+0x0358a0	battlezspystep	?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	97.5330	the count; MoveToTile takes its tile as one CPoint; exact with 4 names more in front
 0x062110	gruntbehavior	?StartToyUseAnimation@CGrunt@@QAEHHH@Z	100.0000	98.2770	the count: header order in GruntzMgr.h
 0x06dae0	gruntmgr	?UseTool@CGruntMgr@@QAEHHHHH@Z	99.5341	97.9802	edited: the puddle is compared with the shifted target; exact with 1, 2, 3, 5, 6, 7 and 326 names in front, the text before it at none of 512 counts
 0x06e120	gruntmgr	?UseToy@CGruntMgr@@QAEHHHHH@Z	96.8207	94.9633	every call agrees; the point has constructors now, which moves the coordinate temporaries
@@ -155,8 +155,9 @@ rva	unit	function	lost_max	cur	cause
 0x0798d0	gruntmgr	?OpenActionOptionsMenu@CGruntMgr@@QAEHVCPoint@@HH@Z	100.0000	99.8507	source hash renewed by a name; the count: exact with 240 more in front
 0x082250	gruntzmapmgr	?IsDirectPath@CGruntzMapMgr@@QAEHHHHH@Z	100.0000	99.7500	the count: exact with 68846 names, one more than ours; the source is the same in every exact and every lower build
 0x0e2df0	spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	85.4642	the count: for the refresh lane; its own names (b32, true, false) left it at 96.4676, ToolCursorId.h in GruntMgr.h moved it; exact with 24 more in front
-0x0ecc90	gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	100.0000	99.9818	reset: RandomExtentPoint() and GetCurLocation() as members; the score did not move
-0x0f36a0	gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	100.0000	99.9800	reset: RandomExtentPoint() and GetScreenTile() as members; the score did not move
+0x0ecc90	gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	100.0000	99.9818	the count; MoveToTile takes its tile as one CPoint; exact with 10 names more in front
+0x0f36a0	gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	100.0000	99.9800	the count; MoveToTile takes its tile as one CPoint; exact with 167 names more in front
 0x102250	gruntzstatusbar	?AddSelectedTabItems@CGruntzStatusBar@@QAEHXZ	100.0000	99.9867	the count: exact with 2920 to 8191 more names in front; the key of g_pGruntzMgr decides, whose declaration moved to GruntzMgr.h
 0x17f660	faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	99.2727	97.6145	the count: exact with 138 to 175 more names in front
 0x1936e0	bitarray	?realloc@zBitSet@@AAEHI@Z	100.0000	90.8000	the count: ztools.h is one header and the set keeps its bits in _body; exact with 105 to 120 names more
+0x032060	battlezattackstep	?AdvanceToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	97.1727	not the count: the one getter GetEquippedToolType in ADD_BATTLEZ_TRAVERSAL_FLAGS (24a52a1eb); two registers exchanged; exact again with the local and ResolveEquippedToolType of before

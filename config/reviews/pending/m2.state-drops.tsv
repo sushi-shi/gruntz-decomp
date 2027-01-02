@@ -1,6 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x032060	battlezattackstep	?AdvanceToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	97.1727	not the count: the one getter GetEquippedToolType in ADD_BATTLEZ_TRAVERSAL_FLAGS (24a52a1eb); two registers exchanged; exact again with the local and ResolveEquippedToolType of before
-0x0358a0	battlezspystep	?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	97.5330	the count; MoveToTile takes its tile as one CPoint; exact with 4 names more in front
-0x033520	battlezdefenderstep	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	99.2901	the count; MoveToTile takes its tile as one CPoint; exact as the plain compiler counts, its told row is out of date
-0x0f36a0	gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	100.0000	99.9800	the count; MoveToTile takes its tile as one CPoint; exact with 167 names more in front
-0x0ecc90	gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	100.0000	99.9818	the count; MoveToTile takes its tile as one CPoint; exact with 10 names more in front
