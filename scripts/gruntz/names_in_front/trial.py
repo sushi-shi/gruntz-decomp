@@ -116,6 +116,24 @@ def compiled(front: Front, counts: dict, search: bool = False, ask: bool = False
     return data, output
 
 
+def own_counts(made) -> table.Counts:
+    """The counts that the functions of a unit have in a trial that
+    gruntz.graph.trial has just built, with nothing told."""
+    folder = made.work / "counts"
+    folder.mkdir()
+    front_ = Front(made.unit, folder, streams(made.unit, folder, made.source, made.flags, made.pch),
+                   {}, {}, {})
+    _data, output = compiled(front_, {}, search=True)
+    return logged(output)
+
+
+def with_more(made, more: int) -> table.Counts:
+    """What to tell each function of that trial so that it compiles as behind so
+    many names more in front of everything; nothing for none."""
+    return {name: Count(own.names and own.names + more, own.made + more, shift=more)
+            for name, own in own_counts(made).items()} if more else {}
+
+
 def logged(output: str) -> table.Counts:
     """The counts that a searching copy printed, each function's first. One
     without a name of its own has no `names` to tell."""

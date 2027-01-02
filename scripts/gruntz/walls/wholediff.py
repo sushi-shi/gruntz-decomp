@@ -489,7 +489,7 @@ def main(argv=None) -> int:
                          "with the tree (several trials are always compared so)")
     from gruntz.graph import trial
     trial.option(ap, "compare the function as a trial has it")
-    args = ap.parse_args(argv)
+    args = trial.parse(ap, argv)
     if args.against_tree and not args.tries:
         ap.error("--against-tree goes with --try")
     if not args.tries:

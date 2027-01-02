@@ -77,7 +77,8 @@
 
 diagnose, diff, keys, semdiff, eh, register-trace, stack-trace, inline-trace
 and inline-solve take `--try [PLACE=]FILE`: the same answer for another source of
-the unit, or another header, with the tree and the build left as they are.
+the unit, or another header, with the tree and the build left as they are; and
+`--count N`: as it compiles with N names more in front.
 
 The worklist is derived from the compare report every time. The review
 ledger records reviewer progress and invalidates each row when its source

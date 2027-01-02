@@ -864,7 +864,7 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true")
     from gruntz.graph import trial
     trial.option(ap, "solve the function as a trial has it")
-    args = ap.parse_args(argv)
+    args = trial.parse(ap, argv)
     if args.tries and (args.check or args.check_all or args.refresh):
         ap.error("--try goes with a function, and is never cached")
     if args.json and len(args.tries) > 1:

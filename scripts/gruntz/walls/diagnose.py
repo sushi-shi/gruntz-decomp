@@ -510,7 +510,7 @@ def main(argv=None) -> int:
                          "(with --asm, print the full pair)")
     from gruntz.graph import trial
     trial.option(ap, "diagnose the function as a trial has it")
-    a = ap.parse_args(argv)
+    a = trial.parse(ap, argv)
     return diagnose(a.token, a.asm, show_source=a.source, tries=a.tries)
 
 

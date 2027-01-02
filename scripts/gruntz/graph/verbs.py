@@ -527,13 +527,13 @@ def match_main(argv: list[str] | None = None) -> int:
                          "anyway. The exit code still reports the failure and "
                          "the summary is flagged as possibly stale - use it "
                          "when one broken edge would otherwise hide 310 units")
-    a = ap.parse_args(argv)
+    a = trial.parse(ap, argv)
 
     configure_if_needed()
     units = list(dict.fromkeys([*resolve_units(a.units), *a.more]))
     if a.tries:
         if not units:
-            ap.error("--try wants the unit")
+            ap.error("--try and --count want the unit")
         if len(units) > 1 and any(one.source for one in a.tries):
             ap.error("FILE is another source of ONE unit; write src/...=FILE, or name "
                      "one unit")

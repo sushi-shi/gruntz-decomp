@@ -490,7 +490,7 @@ def main(argv=None) -> int:
     from gruntz.graph import trial
     trial.option(ap, "trace a trial (without --root, the roots that decide "
                      "otherwise than the tree's)")
-    args = ap.parse_args(argv)
+    args = trial.parse(ap, argv)
     if args.order:
         if args.tries or args.json:
             ap.error("--order prints the tree's unit as text")

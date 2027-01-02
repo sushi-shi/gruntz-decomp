@@ -11,6 +11,9 @@ A trial (`--try`) replaces files of the tree, for this compile only:
     51421:53236=FUNCTION       the unit as it is, with other counts of names told
                                for one function (docs/tooling/names-in-front.md)
 
+With `--count N` each of them, or the tree as it is, is compiled as if N names
+more were declared in front of everything.
+
 Replaced headers lie in a folder that cl searches before include/. A header of
 the project's precompiled header gets an image of its own.
 
@@ -47,6 +50,11 @@ class Variant(NamedTuple):
     source: Path | None        # the unit's own source
     files: dict                # {path in the tree: the file in its place}
     told: dict = {}            # {function: the counts of names it is told}
+    more: int | None = None    # so many names more in front of everything, and
+                               # nothing that the table tells
+
+    def counted(self, more: int) -> "Variant":
+        return self._replace(more=more, given=f"{self.given}, {more} names more in front")
 
 
 #: The tree as it is, compiled again beside the build.
@@ -239,9 +247,14 @@ def tried(unit: str, one: Variant):
     source, headers = part_of(unit, one)
     if source is None and not headers and one.files and not one.told:
         raise ToolError(f"{unit} reads none of {', '.join(one.files)}")
+    place, told = SCRATCH / f"{unit}.{os.getpid()}", names_in_front.told(unit)
     try:
-        with built(unit, SCRATCH / f"{unit}.{os.getpid()}", source=source, files=headers,
-                   told={**names_in_front.told(unit), **one.told}, given=one.given) as made:
+        if one.more is not None:
+            from gruntz.names_in_front.trial import with_more
+            with built(unit, place, source=source, files=headers) as plain:
+                told = with_more(plain, one.more)
+        with built(unit, place, source=source, files=headers,
+                   told={**told, **one.told}, given=one.given) as made:
             try:
                 made = made._replace(names=trial_names.names(made, one.files))
             except trial_names.Unreadable as error:
@@ -273,10 +286,32 @@ HELP = ("compile FILE in place of the unit's source, or PLACE=FILE (such as "
 
 
 def option(parser, what: str) -> None:
-    """Give a verb its `--try`, as `args.tries`; `what` it does with a trial."""
+    """Give a verb its `--try` and `--count`; `what` it does with a trial. Its
+    arguments are then read with `parse`."""
     parser.add_argument("--try", dest="tries", metavar="[PLACE=]FILE[,...]",
                         type=_argument, action="append", default=[],
                         help=f"{what}: {HELP}")
+    parser.add_argument("--count", dest="counts", metavar="N", type=_count, action="append",
+                        default=[],
+                        help="the same with N names more in front of everything than the unit "
+                             "has, and without what config/exact/names-in-front.tsv tells it "
+                             "(0: only that). With --try, each trial so; repeat it for several")
+
+
+def _count(text: str) -> int:
+    import argparse
+    if not text.isdigit():
+        raise argparse.ArgumentTypeError(f"{text!r} is no number of names")
+    return int(text)
+
+
+def parse(parser, argv: list[str] | None):
+    """The arguments of a verb with `option`. Its trials are `args.tries`, each
+    at every given count; the tree is one when only counts are given."""
+    args = parser.parse_args(argv)
+    if args.counts:
+        args.tries = [one.counted(more) for one in args.tries or [TREE] for more in args.counts]
+    return args
 
 
 def missing(trials: list[Variant], verb: str) -> bool:
@@ -322,3 +357,23 @@ def show(unit: str, trials: list[Variant], verb: str, use, *, heading: bool = Tr
         except (OSError, ValueError, SystemExit) as error:
             raise ToolError(str(error)) from None
     return 1 if each(unit, trials, verb, shown)[1] else 0
+
+
+def as_json(unit: str, trials: list[Variant], verb: str, use) -> int:
+    """Print what `use(built)` returns, a dict, for each trial as JSON: one
+    object for one trial, `{"unit", "trial", ...}`, and a list for several."""
+    import json
+
+    from gruntz.tool import ToolError
+    if missing(trials, verb):
+        return 2
+
+    def taken(made):
+        try:
+            return dict(unit=unit, trial=made.given, **use(made))
+        except (OSError, ValueError, SystemExit) as error:
+            raise ToolError(str(error)) from None
+    found, failed = each(unit, trials, verb, taken)
+    answers = [answer for _number, _given, answer in found]
+    print(json.dumps(answers if len(trials) > 1 else answers[0] if answers else {}, indent=1))
+    return 1 if failed else 0

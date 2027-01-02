@@ -133,7 +133,7 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("token", help="hex rva, mangled name, or CClass::Member")
     trial.option(ap, "compare the tables of a trial")
-    args = ap.parse_args(argv)
+    args = trial.parse(ap, argv)
     binding, why = _locate(args.token)
     if binding is None:
         raise SystemExit(f"[eh] {why}")

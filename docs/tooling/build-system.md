@@ -118,7 +118,13 @@ gruntz match play --try include/Gruntz/Foo.h=/tmp/Foo.h     # another header
 gruntz match --units play,multi --try include/Gruntz/Foo.h=/tmp/Foo.h
 gruntz match play --try src/Gruntz/Play.cpp=/tmp/Play.cpp,include/Gruntz/Foo.h=/tmp/Foo.h
 gruntz match actionoptions --try '59519:0=?Refresh@CActionOptions@@QAEHXZ'   # other counts of names told for a function
+gruntz match play --count 40 --count 250                    # the tree with so many names more in front of everything
 ```
+
+`--count N` compiles the tree, or each `--try`, as if N names more than the unit
+has were declared in front of everything, and without what the table of
+[names in front](names-in-front.md) tells the unit; `--count 0` is that alone.
+Without it a trial is told the table's rows, as the build is.
 
 `--try` compiles the unit into a scratch object, with its flags, precompiled
 header and [told counts](names-in-front.md), and prints the scores beside the
@@ -148,9 +154,9 @@ name alone, and says so. A function without a label, or one that the trial no
 longer has, scores 0. What follows from a renamed class but has no label of its
 own (its vtable, its RTTI) still differs.
 
-The tools that say why a candidate differs take the same `--try` and pair the
-same way: [`gruntz walls diff`, `diagnose`, `semdiff`, `register-trace` and
-`stack-trace`](tooling-map.md#trials), [`inline-trace` and
+The tools that say why a candidate differs take the same `--try` and `--count`
+and pair the same way: [`gruntz walls diff`, `keys`, `diagnose`, `semdiff`, `eh`,
+`register-trace` and `stack-trace`](tooling-map.md#trials), [`inline-trace` and
 `inline-solve`](inline-solver.md).
 
 ## What a header edit moves

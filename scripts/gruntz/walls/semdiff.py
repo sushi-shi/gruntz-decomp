@@ -520,7 +520,7 @@ def main(argv=None) -> int:
                     help="print identical sections too")
     from gruntz.graph import trial
     trial.option(ap, "compare the function as a trial has it")
-    args = ap.parse_args(argv)
+    args = trial.parse(ap, argv)
     if args.tries:
         return try_pairs(args.token, args.tries, "semdiff", lambda b, made: adjudicate(
             b, *function_lines(b.unit, b.name, made.pair), args.top, args.all))

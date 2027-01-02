@@ -28,6 +28,7 @@ gruntz names-in-front --refresh                # after a change of headers: only
 gruntz names-in-front                          # is each row right, and needed? rc 1 if not
 gruntz names-in-front bitarray                 # what the counts do to each function below 100
 gruntz names-in-front bitarray --counts 24-40  # its score with so many names more
+gruntz walls diff RVA --count 40               # a function as it compiles with 40 names more
 gruntz names-in-front --state-drops [UNIT...]  # which lost scores a count brings back
 gruntz names-in-front --findings               # docs/todos/names-in-front-findings.md made again
 gruntz names-in-front --prove bitarray         # the told compiler against the plain one

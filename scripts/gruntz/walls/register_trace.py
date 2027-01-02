@@ -198,7 +198,7 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true")
     from gruntz.graph import trial
     trial.option(ap, "trace a trial")
-    args = ap.parse_args(argv)
+    args = trial.parse(ap, argv)
     colors = args.colors or args.blocks
 
     def wanted(roots: list[dict]) -> list[dict]:
@@ -208,7 +208,8 @@ def main(argv=None) -> int:
         return roots
     if args.tries:
         if args.json:
-            ap.error("--try prints text")
+            return trial.as_json(args.unit, args.tries, "register-trace",
+                                 lambda made: dict(roots=wanted(trace_trial(made, colors=colors))))
         return trial.show(args.unit, args.tries, "register-trace", lambda made: _print(
             wanted(trace_trial(made, colors=colors)), args.blocks))
     try:

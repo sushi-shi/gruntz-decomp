@@ -133,7 +133,7 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true", help="include slot interference sets")
     from gruntz.graph import trial
     trial.option(ap, "trace a trial")
-    args = ap.parse_args(argv)
+    args = trial.parse(ap, argv)
 
     def wanted(roots: list[dict]) -> list[dict]:
         roots = [r for r in roots if not args.root or args.root in r["symbol"]]
@@ -146,7 +146,8 @@ def main(argv=None) -> int:
             _print(root)
     if args.tries:
         if args.json:
-            ap.error("--try prints text")
+            return trial.as_json(args.unit, args.tries, "stack-trace",
+                                 lambda made: dict(roots=wanted(trace_trial(made))))
         return trial.show(args.unit, args.tries, "stack-trace", show)
     try:
         roots = wanted(trace_unit(args.unit))
