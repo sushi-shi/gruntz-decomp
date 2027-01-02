@@ -25,6 +25,7 @@
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdObjectType.h>
 
+#include <minmax.h>
 #include <stdlib.h>
 #include <string.h>
 #include <zlib.h>

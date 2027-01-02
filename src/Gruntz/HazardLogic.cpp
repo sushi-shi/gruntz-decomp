@@ -56,6 +56,7 @@
 #include <ZTools/ztools.h>
 
 #include <math.h>
+#include <minmax.h>
 #include <stddef.h>
 #include <string.h>
 

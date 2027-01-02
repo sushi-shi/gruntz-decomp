@@ -4,9 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <stdlib.h>
-#include <string.h>
-
 RVA(0x0016e100, 0x7f)
 i32 zBitSet::fixup(u32 nbits) {
     if (nbits > UPB) {

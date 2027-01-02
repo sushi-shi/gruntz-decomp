@@ -27,6 +27,7 @@
 #include <Wwd/WorldMgr.h>
 
 #include <ddraw.h>
+#include <minmax.h>
 
 RVA(0x000a32c0, 0x72)
 b32 CMiniMap::Init(CGruntzMgr* gameMgr, unsigned long refreshIntervalMs) {

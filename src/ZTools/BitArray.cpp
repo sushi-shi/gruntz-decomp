@@ -4,10 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <errno.h>
-#include <stdlib.h>
-#include <string.h>
-
 RVA(0x001936e0, 0xd3)
 i32 zBitSet::realloc(u32 nbits) {
     i32 ndwords = (nbits >> 5) + ((nbits & 31) != 0);

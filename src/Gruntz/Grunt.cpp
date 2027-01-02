@@ -113,6 +113,7 @@
 #include <ZTools/ztools.h>
 
 #include <math.h>
+#include <minmax.h>
 #include <new>
 #include <stdlib.h>
 #include <string.h>

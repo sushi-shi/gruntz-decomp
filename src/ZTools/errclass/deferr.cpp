@@ -4,8 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <stdlib.h>
-
 RVA(0x0016e220, 0x139)
 void zMinErr::catcher(const char* prefix, i32 e) {
     char numbuf[10];

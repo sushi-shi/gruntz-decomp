@@ -14,6 +14,8 @@
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdSpatialMgr.h>
 
+#include <minmax.h>
+
 RVA(0x00167130, 0x83)
 i32 CWorldMgr::ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) {
     i32 result = 0;

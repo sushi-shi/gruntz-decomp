@@ -4,9 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <stdlib.h>
-#include <string.h>
-
 RVA_DYNINIT(0x0016de10, 0x5, _zvec::ceh)
 RVA_DYNINIT(0x0016de20, 0x10, _zvec::ceh)
 DATA(0x002bf468)

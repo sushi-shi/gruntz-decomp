@@ -17,27 +17,22 @@ prove that a vendor never writes through a pointer.
 | `CNetMgr::CreateSession` | `const_cast<char*>(password)` | [DirectPlay password](directplay-password.md) |
 | `CNetMgr::CreatePlayer` | `const_cast<char*>(shortName)` | [DirectPlay short name](directplay-short-name.md) |
 | `CNetMgr::CreatePlayer` | `const_cast<char*>(longName)` | [DirectPlay long name](directplay-long-name.md) |
-| `zErrHandling::handle` | `const_cast<zErrHandling*>(this)` | [Error-handler identity](ztools-error-handle.md) |
-| `zErrHandling::handle_inl` | `const_cast<zErrHandling*>(this)` | [Inline error-handler identity](ztools-error-handle-inl.md) |
-| `zBitSet::body` | `const_cast<u32**>(&_body)` | [Mutable bitset accessor](ztools-bitset-body.md) |
 | `CGruntzChatBox::HandleTextInputKey` | CString input view to mutable broadcast input | [Game chat input](chat-input.md) |
 | `CMultiStartDlg::OnSend` | CString message view to mutable broadcast input | [Lobby chat message](chat-dialog.md) |
 | `CMenuSparkle::Archive` | `const_cast<i32*>(&s_minSparkleDelayMs)` | [Sparkle lower bound](menu-sparkle-low.md) |
 | `CMenuSparkle::Archive` | `const_cast<i32*>(&s_maxSparkleDelayMs)` | [Sparkle upper bound](menu-sparkle-high.md) |
 
 The repeated wrappers and paired fields are separate sites even when they
-share an explanation. There are ten expressions and ten corresponding pages.
+share an explanation. There are seven expressions and seven corresponding pages.
 
 ## How to read the evidence
 
 - **SDK declaration:** the actual type supplied by the toolchain. The DirectPlay
   records have mutable string fields; MFC's CString conversion gives a const
   view. Neither fact identifies an original Gruntz function signature.
-- **Related library source:** the surviving NOLF ZTools header contains the
-  const wrappers and mutable-returning const accessor. Its exact Git blob
-  matches the [lineage ledger](../../../config/lithtech_lineage.tsv). This is
-  stronger provenance than a similar unrelated GitHub example, but still needs
-  adaptation to the Gruntz owner and storage model.
+- **Related library source:** surviving Monolith text. Its own casts stay as they
+  are written there ([word-for-word files](../../../config/cleanliness/verbatim-sources.tsv))
+  and have no page here.
 - **Implementation evidence:** an inspected implementation, such as a pinned
   Wine revision, can show what that implementation does. It is not a universal
   guarantee about Microsoft's DirectPlay DLLs or all versions of a library.

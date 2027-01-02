@@ -21,13 +21,12 @@ import argparse
 import re
 
 from gruntz.core.paths import REPO
+from gruntz.verify.board import verbatim_sources
 from gruntz.verify.srcscan import blank_comments, source_files
 
 # Domains whose enumerators are spelled as in Monolith's own headers, which
-# outranks the style rule. ztools.h: error_mode, cleanup_behaviour and
-# marker_validity; ButeMgr.h: SymTypes.
-ORIGINAL_SPELLING = frozenset({"SymTypes", "cleanup_behaviour", "error_mode",
-                               "marker_validity"})
+# outranks the style rule. ButeMgr.h: SymTypes.
+ORIGINAL_SPELLING = frozenset({"SymTypes"})
 
 DECL = re.compile(r"\bGZ_ENUM_BEGIN\(\s*(\w+)\s*\)")
 DECL_SPLIT = re.compile(r"\bGZ_ENUM_BEGIN_SPLIT\(\s*(\w+)\s*,\s*(\w+)\s*\)")
@@ -109,10 +108,13 @@ def audit(only=None):
                              f"but stored as '{st}' here - two beliefs about "
                              f"retail's field width")
 
+    original = verbatim_sources()
     for f in files:
         if f.suffix != ".h":
             continue
         r = str(f.relative_to(REPO))
+        if r in original:
+            continue
         t = texts[f]
         for m in BARE_ENUM.finditer(t):
             if is_tag_type(m.group("body")):

@@ -4,8 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <string.h>
-
 RVA(0x001933b0, 0x28f)
 void* zPTree::insert(const char* s, void* d) {
     int* bp;

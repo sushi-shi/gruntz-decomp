@@ -24,6 +24,7 @@
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
+#include <minmax.h>
 #include <stddef.h>
 
 RVA_DYNINIT(0x000ebd00, 0x17, g_scrollStepTimer)

@@ -76,6 +76,7 @@
 
 #include <limits.h>
 #include <math.h>
+#include <minmax.h>
 #include <new>
 #include <stddef.h>
 #include <string.h>

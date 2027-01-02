@@ -15,6 +15,7 @@
 #include <Wwd/WorldMgr.h>
 
 #include <math.h>
+#include <minmax.h>
 #include <stddef.h>
 #include <strstrea.h>
 

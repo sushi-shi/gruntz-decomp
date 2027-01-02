@@ -16,6 +16,7 @@
 #include <RectMacros.h>
 #include <Utils/AsyncKeyState.h>
 
+#include <minmax.h>
 #include <string.h>
 
 static const i32 s_caretBlinkMs = 200;

@@ -4,8 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <string.h>
-
 RVA(0x0016db90, 0x206)
 void* zPTree::add(const char* s, void* d) {
     int newbranch;

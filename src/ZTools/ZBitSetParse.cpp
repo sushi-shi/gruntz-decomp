@@ -5,7 +5,6 @@
 #include <ZTools/ztools.h>
 
 #include <ctype.h>
-#include <string.h>
 
 #undef isspace
 #undef isdigit
@@ -47,7 +46,7 @@ zBitSet::zBitSet(const char* tokens, u32 minSize) : zErrHandling(&zBitSet::ceh) 
             v = v * 10 + (*p - '0');
             ++p;
         }
-        maxv = max(v, maxv);
+        maxv = v > maxv ? v : maxv;
         if (*p == 0) {
             break;
         }
@@ -68,7 +67,7 @@ zBitSet::zBitSet(const char* tokens, u32 minSize) : zErrHandling(&zBitSet::ceh) 
         }
     }
 
-    maxv = max(minSize, maxv);
+    maxv = minSize > maxv ? minSize : maxv;
     // Retail bug: maxv is the highest bit and not the number of bits, so a set whose highest one is
     // 32 or 64 gets one word too few and the last bit is written behind it.
     if (!fixup(maxv)) {

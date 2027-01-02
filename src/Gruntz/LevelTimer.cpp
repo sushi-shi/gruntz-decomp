@@ -30,6 +30,7 @@
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/PageMgr.h>
 
+#include <minmax.h>
 #include <string.h>
 
 // Frames of the image set GAME_TIMER: 0 is blank, 1 to 9 are the digits.

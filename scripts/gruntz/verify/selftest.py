@@ -299,13 +299,13 @@ class CompilerArtifactControls(unittest.TestCase):
         owner = REPO / 'include/ZTools/ztools.h'
         original = owner.read_text()
         read_text = Path.read_text
-        self.assertEqual(len(ca.PLACEMENT_RE.findall(original)), 4)
+        self.assertEqual(len(ca.PLACEMENT_RE.findall(original)), 12)
         for name, source, rejected in (
             ('complete family', original, False),
-            ('missing construction', original.replace('new (p, 0, 0) T', 'p', 1), True),
+            ('missing construction', original.replace('new(p, 0, 0) T', 'p', 1), True),
             ('extra construction', original + '\ntemplate<class T> void extra(T* p) '
              '{ new (p, 0, 0) T; }\n', True),
-            ('wrong element', original.replace('new (p, 0, 0) T', 'new (p, 0, 0) Item', 1), True),
+            ('wrong element', original.replace('new(p, 0, 0) T', 'new(p, 0, 0) Item', 1), True),
         ):
             with self.subTest(case=name):
                 def substituted(path, *args, **kwargs):
@@ -405,6 +405,15 @@ class EnumDomainControls(unittest.TestCase):
         fatal, _w, _d = self._audit({
             "A.h": "enum ENoSeed { NO_SEED };\n"})
         self.assertEqual(fatal, [])
+
+    def test_bare_enum_passes_in_a_listed_original_only(self):
+        from gruntz.verify import enum_domains
+        text = "enum Tool { TOOL_A = 1, TOOL_B = 2 };\n"
+        with mock.patch.object(enum_domains, "verbatim_sources",
+                               return_value={"A.h"}):
+            fatal, _w, _d = self._audit({"A.h": text, "B.h": text})
+        self.assertEqual(len(fatal), 1, fatal)
+        self.assertIn("B.h", fatal[0])
 
     def test_range_test_against_a_member_is_fatal(self):
         fatal, _w, _d = self._audit({

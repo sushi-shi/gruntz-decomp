@@ -126,6 +126,7 @@
 #include <Wwd/WwdFile.h>
 
 #include <ddraw.h>
+#include <minmax.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>

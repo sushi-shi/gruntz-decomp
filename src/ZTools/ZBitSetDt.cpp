@@ -4,8 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <stdlib.h>
-
 RVA(0x0016d2a0, 0x26)
 zBitSet::~zBitSet() {
     if (max > UPB) {

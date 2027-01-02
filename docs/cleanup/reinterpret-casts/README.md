@@ -23,9 +23,6 @@ declarations describe the original program.
   its `void*` or `CObject*` output reference, as retail's stores show; two integer
   IDs are keys of a pointer map.
 - [Byte streams](byte-streams.md): waves, images, palettes and command packets.
-- [ZTools callbacks](ztools-callbacks.md): teardown and traversal keep the
-  surviving library's two type-erasing function-pointer casts; the typed
-  adapters that replaced them changed retail's code and were withdrawn.
 - [Palette key](palette-key.md): an optional string is a `const char*` parameter,
   not an integer justified by a reconstruction-generated symbol.
 - [SoundFont](soundfont-callbacks.md): the requested vendor interface is 1.0;
@@ -68,10 +65,6 @@ contract and provenance. Source line numbers can move.
 | [include/Utils/MapTyped.h:37](../../../include/Utils/MapTyped.h#L37) | `reinterpret_cast<void*>(id)` | [typed-maps](typed-maps.md) |
 | [include/Utils/MapTyped.h:37](../../../include/Utils/MapTyped.h#L37) | `reinterpret_cast<void*&>(out)` | [typed-maps](typed-maps.md) |
 | [include/Wwd/DynamicMgrLookupInline.h:12](../../../include/Wwd/DynamicMgrLookupInline.h#L12) | `reinterpret_cast<void*>(o->GetObjectId())` | [typed-maps](typed-maps.md) |
-| [include/ZTools/ztools.h:325](../../../include/ZTools/ztools.h#L325) | `reinterpret_cast<dtorf_t>(dtf)` | [ztools-callbacks](ztools-callbacks.md) |
-| [include/ZTools/ztools.h:337](../../../include/ZTools/ztools.h#L337) | `reinterpret_cast<stvf_t>(vf)` | [ztools-callbacks](ztools-callbacks.md) |
-| [include/ZTools/ztools.h:413](../../../include/ZTools/ztools.h#L413) | `reinterpret_cast<char*>(ZVEC_NO_SCRATCH_ADDRESS)` | [ztools-identities](ztools-identities.md) |
-| [include/ZTools/ztools.h:390](../../../include/ZTools/ztools.h#L390) | `reinterpret_cast<u32*>(const_cast<u32**>(&_body))` | [Mutable bitset accessor](../const-casts/ztools-bitset-body.md) |
 | [src/DDrawMgr/DDRAWMGR.cpp:83](../../../src/DDrawMgr/DDRAWMGR.cpp#L83) | `reinterpret_cast<LPVOID*>(&m_device)` | [directdraw-sentinel](directdraw-sentinel.md) |
 | [src/DDrawMgr/DDRAWMGR.cpp:147](../../../src/DDrawMgr/DDRAWMGR.cpp#L147) | `reinterpret_cast<LPVOID>(factory)` | [directdraw-sentinel](directdraw-sentinel.md) |
 | [src/DDrawMgr/DDRAWMGR.cpp:747](../../../src/DDrawMgr/DDRAWMGR.cpp#L747) | `reinterpret_cast<DirectDrawFactoryFn>(context)` | [directdraw-sentinel](directdraw-sentinel.md) |

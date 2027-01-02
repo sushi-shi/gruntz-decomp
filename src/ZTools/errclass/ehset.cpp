@@ -4,8 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <string.h>
-
 RVA(0x0016e360, 0x11a)
 erf_t zErrHandler::set_ef(void* o, erf_t f) {
     i32 rv;

@@ -31,8 +31,8 @@ from gruntz.verify.srcscan import blank_comments, rel, source_files
 
 
 PLACEMENT_ALLOW = Counter({
-    # Constructor, subscript, and the two sourced extend bands.
-    ("include/ZTools/ztools.h", "T"): 4,
+    # The constructors, subscripts and extend functions of the original's four arrays.
+    ("include/ZTools/ztools.h", "T"): 12,
 })
 
 ALLOCATION_DEFINITION_ALLOW = Counter({
@@ -49,12 +49,16 @@ ZTOOLS_PLACEMENT_DEFINITION_RE = re.compile(
 )
 
 DTOR_CALL_ALLOW = Counter({
-    # The destructor of the array and the teardown of the symbol table.
-    ("include/ZTools/ztools.h", "T"): 2,
+    # The destructors of the original's four arrays and the teardown function of each
+    # of its thirteen typed containers.
+    ("include/ZTools/ztools.h", "T"): 17,
 })
 
-# Rule exceptions only; each entry has a row in docs/todos/rule-exceptions.tsv.
+# A call is a rule exception and has a row in docs/todos/rule-exceptions.tsv. The
+# two of ztools.h are no calls: the original's zSLink declares a pair of its own.
 ALLOCATION_CALL_ALLOW = Counter({
+    ("include/ZTools/ztools.h", "operator new("): 1,
+    ("include/ZTools/ztools.h", "operator delete("): 1,
 })
 
 LOW_LEVEL_ALLOW = Counter({

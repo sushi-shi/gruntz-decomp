@@ -4,8 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <string.h>
-
 RVA(0x0016d190, 0x101)
 void* zPTree::lookup(const char* s) {
     if (s == NULL) {

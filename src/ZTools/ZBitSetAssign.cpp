@@ -4,9 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <stdlib.h>
-#include <string.h>
-
 RVA(0x0016d2f0, 0xac)
 zBitSet& zBitSet::operator=(const zBitSet& that) {
     if (this != &that) {

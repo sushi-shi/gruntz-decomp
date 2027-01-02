@@ -4,9 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <stdlib.h>
-#include <string.h>
-
 RVA(0x0016da80, 0x10b)
 i32 _zdvec::realloc(i32 idx, i32 at) {
     char* p;

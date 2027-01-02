@@ -4,8 +4,6 @@
 
 #include <ZTools/ztools.h>
 
-#include <string.h>
-
 RVA(0x0016d850, 0x11e)
 
 void zErrHandler::handle(void* o, const char* s, i32 e) {

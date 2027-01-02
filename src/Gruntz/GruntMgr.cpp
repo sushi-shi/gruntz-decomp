@@ -94,6 +94,7 @@
 #include <Wwd/WwdFile.h>
 
 #include <limits.h>
+#include <minmax.h>
 #include <stddef.h>
 #include <stdlib.h>
 

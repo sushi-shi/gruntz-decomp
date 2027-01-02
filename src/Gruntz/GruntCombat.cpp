@@ -69,6 +69,7 @@
 #include <Wwd/WorldMgr.h>
 
 #include <math.h>
+#include <minmax.h>
 #include <stdlib.h>
 #include <string.h>
 
