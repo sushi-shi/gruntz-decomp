@@ -89,3 +89,6 @@ names	method:CMulti::SelectNetworkService	keep	ours: refuted as the original nam
 names	class:CNetService	keep	ours: the fit of CMulti::SelectNetworkService, its only clue, is refuted by the order inside the bucket
 names	method:CMulti::DoDropPlayer	keep	inferred: excludes CGruntzMgr::DoShadowGruntz: both stand in bucket 3053 and the linker met them in the other order, so one of the two is wrong
 names	method:CGruntzMgr::DoShadowGruntz	keep	inferred: excludes CMulti::DoDropPlayer: both stand in bucket 3053 and the linker met them in the other order, so one of the two is wrong
+names	method:CGruntzMgr::GetPortalPath	keep	ours: a member, for LaunchPortal calls it with this still in ECX and it stands between two members of the class; the name does not fit the slot, nor do 5,580 forms of Get, Find, Read and Is with Portal
+names	method:CCompConAI::AcceptAlwaysArg	todo	ours: a stub that returns 1 and that nothing calls; a member, for it stands between two members of the class and returns with ret 4; the name is unknown
+names	method:CCompConAI::AcceptAlwaysSixArgs	todo	ours: a stub that returns 1 and that nothing calls; a member, for it stands between two members of the class and returns with ret 24; the name is unknown

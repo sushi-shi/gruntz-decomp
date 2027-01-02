@@ -1,3 +1,4 @@
 rva	unit	function	lost_max	cur	cause
 0x0b5460	multi	?Init@CMulti@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	99.9652	the count: only the name of a call changed, ResetPlayerColorAvailability to CPlayerSlot::ResetColorAvail
-0x083450	gruntzmgr	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z	100.0000	99.7523	the count: exact only with a told count of names, and the headers in front have changed; of the function itself only the name and the const of a parameter
+0x083450	gruntzmgr	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z	100.0000	99.7523	the count: for the refresh lane. Its row in names-in-front.tsv still has the old name ?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z, and rows are found by name; 99.7523 is the score that row gives without a told count
+0x067b00	gruntbehavior	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z	100.0000	99.9592	the count: for the refresh lane. Its row in names-in-front.tsv still has the old name ?GruntInRadius@CGrunt@@QAEHHH@Z; the best score is held

@@ -92,10 +92,11 @@ among them: one pattern fits all four slots.
 | 0xb8cf0 `CMulti::OnJoinConfirm` | `JoinSessionFromDlg(HWND)` | 0.49 |
 | 0xeb740 `CSBI_WarlordHead::SetHeadShading` | `SetDrawMode(int, unsigned short*)` | our second parameter is a structure |
 
-`BattlezMapConfigAcceptAlwaysArg`, `BattlezMapConfigAcceptAlwaysSixArgs` and
-`GetPortalPath` are free `__stdcall` functions in our source and stand among members.
-`LaunchPortal` calls the last one with `this` still in ECX, so all three may be members.
-No name was found for them as such.
+Three functions that we had as free `__stdcall` ones are members now, without a name
+from the slot. `LaunchPortal` calls `GetPortalPath` with `this` still in ECX, and the two
+stubs 0x2c670 and 0x30b00 stand between members of `CCompConAI` and return with `ret 4`
+and `ret 24`. Of 5,580 forms of `Get`, `Find`, `Read` and the like with `Portal`, three fit
+where 2.8 are expected by chance.
 
 ## Searched without a result
 
