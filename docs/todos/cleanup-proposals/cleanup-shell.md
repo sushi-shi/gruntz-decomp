@@ -7,7 +7,7 @@ fits the slot.
 
 ## Files and ownership
 
-- `ActiveWait` is declared four times. `Utils/DebugTiming.h` owns it; drop the
+- `ActiveWait` is declared four times. `Wap32/DebugTiming.h` owns it; drop the
   copies in `NetMgr.h` and `Play.h` (the one in `WinMain.h` is gone).
 - `IDS_GAME_TITLE` (0x8003) and `IDS_RUN_IN_SPAWN_MODE` (0x8021), local to
   `StartUpPrompt.cpp`, join `ErrorStringId.h`, which then holds more than

@@ -65,7 +65,7 @@ that an unrelated name fits the slot.
   `GetDifficultyName`, which that unit defines, then leave `Play.h` for its
   header.
 - `Play.h` still declares `ActiveWait` by hand, because `Attract.cpp` takes it
-  from there: include `<Utils/DebugTiming.h>` in `Attract.cpp` and drop the
+  from there: include `<Wap32/DebugTiming.h>` in `Attract.cpp` and drop the
   line.
 - `ToolCursorId` belongs in a header of its own: `kPickupCursorIdBase`
   (`GruntMgr.cpp`) is its `CURSOR_TOOL_FIRST`.

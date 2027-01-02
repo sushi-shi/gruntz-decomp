@@ -56,13 +56,13 @@
 #include <RegMgr/RegMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
-#include <Utils/DebugTiming.h>
 #include <Utils/MapTyped.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
+#include <Wap32/DebugTiming.h>
 #include <Wap32/EngStr.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/PageMgr.h>

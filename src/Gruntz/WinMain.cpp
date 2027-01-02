@@ -12,7 +12,7 @@
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/Utils.h>
 #include <Utils/AsyncKeyState.h>
-#include <Utils/DebugTiming.h>
+#include <Wap32/DebugTiming.h>
 #include <Wap32/Wap32.h>
 
 #include <stdio.h>
