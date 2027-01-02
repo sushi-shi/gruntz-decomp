@@ -7,7 +7,7 @@ rva	unit	function	lost_max	cur	cause
 0x119b50	gruntvoice	??0CVoiceTrigger@@QAE@PAVCDynamic@@@Z	98.3167	92.5083	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x163300	plane	?ActivateVisibleObjects@CPlane@@QAEHXZ	100.0000	99.9286	compiler state: three locals went; with the old statements in the present file it has the same 99.93; names-in-front.md lists it as exact for half of the counts
 0x10ee20	tilelogicpump	??0CCheckpointTrigger@@QAE@PAVCDynamic@@@Z	99.9398	99.8675	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
-0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	99.1610	99.1045	compiler state: another count of enumerators in front; one to three header names more gave 99.16 again in the last test
+0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	91.2161	86.8616	not compiler state: the reach test gets the world position, as retail passes it; the old source passed viewport coordinates
 0x15a210	wwdobjmgr	?DrawObjectDebugGeometry@CDynamicMgr@@QAEXXZ	97.8145	95.5362	enumerators and object-type fields renamed to the level editor's labels; same instructions, load order or register choice differs
 0x094790	gruntzwnd	?OnMessage@CGruntzWnd@@UAEHIIJ@Z	98.1944	96.6667	MCI notify handler is a member call as retail's ecx use shows; remaining difference is the register holding this (mnemonics, displacements, immediates and referents all equal retail)
 0x143fc0	fileimage	?DecodeBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAUBmpFileImage@@I@Z	100.0000	99.8333	parameter type renamed to CDirectDrawMgr, the name retail's log string proves; same instructions as before the rename, which already scored 99.8333 on main as an unedited dip
@@ -20,7 +20,6 @@ rva	unit	function	lost_max	cur	cause
 0x078430	gruntmgr	?DeselectAllGruntz@CGruntMgr@@QAEXXZ	100.0000	99.3902	a cast of a CGrunt* to itself removed and a local renamed; it already compiled at 99.3902 before the lane; the row base is added to the unit index the other way round
 0x07cf40	gruntmgr	?CenterOnGruntz@CGruntMgr@@QAEHH@Z	100.0000	94.7345	b32 result, accessors and renamed locals; it already compiled at 94.7345 before the lane; same operand order in UnitAt
 0x0788d0	gruntmgr	?UpdateCameraTracking@CGruntMgr@@QAEHXZ	100.0000	99.1379	the score it had; exact with 72 names in front
-0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	91.2161	86.8616	not compiler state: the reach test gets the world position, as retail passes it; the old source passed viewport coordinates
 0x0e82a0	sbi_menuitem	?Draw@CSBI_MenuItem@@UAEHXZ	100.0000	92.0357	the count: header order in GruntzMgr.h
 0x0e7b00	sbi_imagesetani	?Draw@CSBI_ImageSetAni@@UAEHXZ	100.0000	99.8667	it compiled at 99.7333 before the lane; the draw call is now written as in the other five Render bodies with the same code as the old spelling; operand order of one addition
 0x0eb880	sbi_warlordhead	?Draw@CSBI_WarlordHead@@UAEHXZ	96.5811	96.4189	the count: header order in GruntzMgr.h
@@ -154,9 +153,9 @@ rva	unit	function	lost_max	cur	cause
 0x009330	actionoptions	?Refresh@CActionOptions@@QAEHXZ	100.0000	93.2432	the count: for the refresh lane; its own names (b32, true) left it at 100, ToolCursorId.h in GruntMgr.h moved it; exact with 228 more in front
 0x009650	actionoptions	?OnMouseMove@CActionOptions@@QAEHHH@Z	100.0000	94.0741	source hash renewed by a name; the count: exact with 185 more in front
 0x0798d0	gruntmgr	?OpenActionOptionsMenu@CGruntMgr@@QAEHHHHH@Z	100.0000	99.8507	source hash renewed by a name; the count: exact with 240 more in front
-0x082250	gruntzmapmgr	?IsDirectPath@CGruntzMapMgr@@QAEHHHHH@Z	100.0000	99.7500	source hash renewed by a name; the score did not move with the edit; one operand order is left and no count up to 1023 more turns it
+0x082250	gruntzmapmgr	?IsDirectPath@CGruntzMapMgr@@QAEHHHHH@Z	100.0000	99.7500	the count: exact with 68846 names, one more than ours; the source is the same in every exact and every lower build
 0x0e2df0	spriteref	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z	100.0000	85.4642	the count: for the refresh lane; its own names (b32, true, false) left it at 96.4676, ToolCursorId.h in GruntMgr.h moved it; exact with 24 more in front
 0x0ecc90	gruntbrickzstep	?UpdateBrickz@CGrunt@@QAEHXZ	100.0000	99.9818	source hash renewed by a name; the count: exact with 68810:70747
 0x0f36a0	gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	100.0000	99.9800	source hash renewed by a name; the count: exact with 321 more in front
-0x102250	gruntzstatusbar	?AddSelectedTabItems@CGruntzStatusBar@@QAEHXZ	100.0000	99.9867	source hash renewed by a name; the score did not move with the edit; one operand order is left and no count up to 1023 more turns it
+0x102250	gruntzstatusbar	?AddSelectedTabItems@CGruntzStatusBar@@QAEHXZ	100.0000	99.9867	the count: exact with 2920 to 8191 more names in front; the key of g_pGruntzMgr decides, whose declaration moved to GruntzMgr.h
 0x17f660	faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	99.2727	97.6145	the count: exact with 138 to 175 more names in front
