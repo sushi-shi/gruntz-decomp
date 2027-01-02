@@ -916,7 +916,7 @@ b32 CCompConAI::UpdateAllGruntz() {
         }
         m_mapMgr->SetClipRect(NULL);
         b32 hasWingz = false;
-        if (SAVED_OR_ACTIVE_TOOL(unit) == PICKUP_WINGZ) {
+        if (unit->GetEquippedToolType() == PICKUP_WINGZ) {
             hasWingz = true;
         }
         if (!routed) {
@@ -981,7 +981,8 @@ b32 CCompConAI::UpdateAllGruntz() {
                 if (!allowed) {
                     return true;
                 }
-                CPoint goal = *unit->GetTailCoord();
+                CPoint goal;
+                goal = *unit->GetTailCoord();
                 unit->SetDestinationPx(CPoint(
                     (goal.x << TILE_SHIFT_PX) + TILE_HALF_PX,
                     (goal.y << TILE_SHIFT_PX) + TILE_HALF_PX
@@ -998,7 +999,8 @@ b32 CCompConAI::UpdateAllGruntz() {
                 if (cell & IDX(CELL_FLAG_OCCUPIED)) {
                     continue;
                 }
-                CPoint goal = *unit->GetTailCoord();
+                CPoint goal;
+                goal = *unit->GetTailCoord();
                 unit->SetDestinationPx(CPoint(
                     (goal.x << TILE_SHIFT_PX) + TILE_HALF_PX,
                     (goal.y << TILE_SHIFT_PX) + TILE_HALF_PX
@@ -1859,7 +1861,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     PickupType type = g->GetEquippedToolType();
 
     if ((dest.m_flags & IDX(CELL_FLAG_SPIKEZ)) && g->GetAiState() == AISTATE_RETURN
-        && SAVED_OR_ACTIVE_TOOL(g) != PICKUP_GRAVITYBOOTZ) {
+        && g->GetEquippedToolType() != PICKUP_GRAVITYBOOTZ) {
         if (ownFlags & IDX(CELL_FLAG_BRICKZ)) {
             CRect scan(
                 g->GetCurLocation().x - 1,
@@ -1930,7 +1932,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         m_mapMgr->SetClipRect(NULL);
     }
 
-    if ((dest.m_flags & IDX(CELL_FLAG_SWITCH)) && g->GetBattlezTask() != BZTASK_SEEK_SWITCH) {
+    if ((dest.m_flags & IDX(CELL_FLAG_SWITCH)) && g->m_battlezTask != BZTASK_SEEK_SWITCH) {
         i32 keyHi = g->GetScreenTileX();
         CPoint tp = g->GetLocation();
         ScreenTile(&tp);
@@ -1946,14 +1948,14 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     }
 
     if ((maskFlags & IDX(CELL_FLAG_BRICK_PAD)) && type == PICKUP_BRICK
-        && g->GetBattlezTask() == BZTASK_CARRY_BRICK) {
+        && g->m_battlezTask == BZTASK_CARRY_BRICK) {
         UseToolAt(g, first);
         g->DeletePathList();
         return false;
     }
 
     if ((maskFlags & IDX(CELL_FLAG_BRICKZ)) && type == PICKUP_BRICK
-        && g->GetBattlezTask() == BZTASK_CARRY_BRICK) {
+        && g->m_battlezTask == BZTASK_CARRY_BRICK) {
         if (m_mapMgr->CellTypeAt(first.x, first.y) != TILEKIND_BRICKZ_3_HIGH) {
             UseToolAt(g, first);
             g->DeletePathList();
