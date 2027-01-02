@@ -26,7 +26,8 @@ inline void SetPoint(POINT* point, i32 x, i32 y) {
     point->y = y;
 }
 
-struct CWwdSpatialMgr {
+class CWwdSpatialMgr {
+public:
     CDynamicMgr* m_activeGroup;
     CWwdGrid* m_defaultRegionGrid;
     CWwdGrid* m_largeRegionGrid;

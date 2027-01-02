@@ -16,7 +16,7 @@
 
 typedef struct tagRECT LevelCoordRect;
 
-struct CWwdSpatialMgr;
+class CWwdSpatialMgr;
 
 class CWap;
 class CVirtPage;
