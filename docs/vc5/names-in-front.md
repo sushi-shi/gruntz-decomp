@@ -129,8 +129,12 @@ source and no count of names in front changes it.
 value lives (`0x41a985`): the values there that have a register, and the larger of the numbers of operands
 read and written that have none yet. At seven (six without `ebp`) every other value that lives there is cut
 at this instruction, and of the operands read that live on, the lightest. So a value that retail stores at once and reads
-again further on was cut where the count was full. If ours counts less there, retail had a value more,
-even when no instruction shows it.
+again further on may have been cut where the count was full, and retail then had a value more there than ours. First see
+which values have a register when its turn comes: a heavy value has its own before the count can fill. Then it
+was lighter in retail, or split from the start.
+
+The stored part goes to the home of its variable. In traced runs of one function the slot followed the variable that
+the source used, so a slot that retail shares with an earlier variable may say that the source used that one again.
 
 The second way is the order of a walk. The names of a function hang in a scope of
 1,024 lists, by the ten low bits of their keys (insertion `0x4285e8`), and two
