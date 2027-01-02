@@ -20,7 +20,7 @@
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <Wwd/DynamicMgr.h>
 #include <DDrawMgr/PixelShift.h>
-#include <DDrawMgr/ShadeTableCache.h>
+#include <ShadeTable/ShadeTableCache.h>
 #include <Wap/WapFindInline.h>
 #include <DinMgr2/InputMgrPtr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>

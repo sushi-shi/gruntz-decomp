@@ -4,8 +4,8 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/ShadeTableCache.h>
 #include <Ints.h>
+#include <ShadeTable/ShadeTableCache.h>
 #include <Wap/CImage.h>
 #include <Wap32/WapObj.h>
 

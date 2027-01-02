@@ -2,13 +2,14 @@
 
 #include <rva.h>
 
+#include <ShadeTable/ShadeTableCache.h>
+
 #include <DDrawMgr/ColorHsv.h>
 #include <DDrawMgr/ColorHsvMacros.h>
 #include <DDrawMgr/PaletteColorInline.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelFormatMacros.h>
 #include <DDrawMgr/PixelShift.h>
-#include <DDrawMgr/ShadeTableCache.h>
 #include <Enums.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>

@@ -2,8 +2,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/ShadeTableCache.h>
 #include <SafeDelete.h>
+#include <ShadeTable/ShadeTableCache.h>
 
 RVA(0x00150180, 0xd)
 CShadeTable::CShadeTable() {

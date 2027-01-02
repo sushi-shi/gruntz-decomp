@@ -3,11 +3,11 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/ShadeTableCache.h>
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/SpriteTeamColorVariant.h>
 #include <Ints.h>
+#include <ShadeTable/ShadeTableCache.h>
 
 class CGruntPalette {
 public:

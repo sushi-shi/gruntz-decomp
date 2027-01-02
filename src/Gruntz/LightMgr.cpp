@@ -4,10 +4,10 @@
 
 #include <Gruntz/LightMgr.h>
 
-#include <DDrawMgr/ShadeTableCache.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
+#include <ShadeTable/ShadeTableCache.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 

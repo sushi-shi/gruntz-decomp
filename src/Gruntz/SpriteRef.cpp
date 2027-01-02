@@ -3,13 +3,13 @@
 #include <rva.h>
 
 #include <DDrawMgr/PixelShift.h>
-#include <DDrawMgr/ShadeTableCache.h>
 #include <Globals.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Io/GameSave.h>
+#include <ShadeTable/ShadeTableCache.h>
 
 RVA(0x000e2df0, 0x3f0)
 i32 CGruntPalette::Build(CShadeTableCache* cache, CShadeTable* shade, ColorTint kind) {

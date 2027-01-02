@@ -3,8 +3,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/ShadeTableCache.h>
 #include <Ints.h>
+#include <ShadeTable/ShadeTableCache.h>
 
 class CDirectDrawSurface;
 class CDirectDrawMgr;

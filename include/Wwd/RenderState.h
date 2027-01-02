@@ -3,9 +3,9 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/ShadeTableCache.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Ints.h>
+#include <ShadeTable/ShadeTableCache.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 

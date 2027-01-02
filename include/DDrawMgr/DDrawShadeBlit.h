@@ -4,9 +4,9 @@
 #include <rva.h>
 
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/ShadeTableCache.h>
 #include <Enums.h>
 #include <Ints.h>
+#include <ShadeTable/ShadeTableCache.h>
 
 class CString;
 class CDirectDrawSurface;
