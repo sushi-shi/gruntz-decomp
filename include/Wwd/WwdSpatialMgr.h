@@ -4,9 +4,9 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/WwdGridIter.h>
 #include <Ints.h>
 #include <RectMacros.h>
+#include <Wap/WwdGridIter.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
 class CDynamicMgr;

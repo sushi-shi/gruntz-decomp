@@ -11,11 +11,11 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Gruntz/WwdGridIter.h>
 #include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
+#include <Wap/WwdGridIter.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WwdGameObjectFlags.h>
 #include <ZTools/BitSet.h>

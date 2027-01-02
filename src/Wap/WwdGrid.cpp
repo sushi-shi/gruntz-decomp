@@ -4,7 +4,7 @@
 
 #include <Wap/WwdGrid.h>
 
-#include <Gruntz/WwdGridIter.h>
+#include <Wap/WwdGridIter.h>
 #include <Wwd/ObjectActivationGrid.h>
 
 #include <math.h>

@@ -10,9 +10,9 @@
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/WwdGridIter.h>
 #include <Ints.h>
 #include <Wap/ImageSet.h>
+#include <Wap/WwdGridIter.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/RenderState.h>

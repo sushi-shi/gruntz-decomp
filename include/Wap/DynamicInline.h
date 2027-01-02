@@ -6,10 +6,10 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/WwdGridIter.h>
 #include <Ints.h>
 #include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
+#include <Wap/WwdGridIter.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wap32/WapObjInline.h>

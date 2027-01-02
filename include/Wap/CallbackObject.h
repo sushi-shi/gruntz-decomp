@@ -7,8 +7,8 @@
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/WwdGridIter.h>
 #include <Ints.h>
+#include <Wap/WwdGridIter.h>
 #include <Wap32/WapObj.h>
 
 class CWap;
