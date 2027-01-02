@@ -665,7 +665,7 @@ b32 CGrunt::SetFinalDestination(
             }
         } else {
             b32 rerouted = false;
-            CMapMgr* map = g_pGruntzMgr->GetMapMgr();
+            CGruntzMapMgr* map = g_pGruntzMgr->GetMapMgr();
             if (map->CellTypeAt(goal.x, goal.y) == TILEKIND_GIANT_ROCK) {
                 RockNeighborMask rocks =
                     (map->CellTypeAt(goal.x, goal.y + 1) == TILEKIND_GIANT_ROCK) ? ROCKADJ_BELOW
@@ -3659,7 +3659,7 @@ void CGrunt::StopAllLoopingSounds() {
 
 RVA(0x00057db0, 0x8f8)
 b32 CGrunt::FindAltPath() {
-    CMapMgr* map = g_pGruntzMgr->GetMapMgr();
+    CGruntzMapMgr* map = g_pGruntzMgr->GetMapMgr();
 
     CPtrList* route = GetCoordList();
     if (CoordsEmpty()) {

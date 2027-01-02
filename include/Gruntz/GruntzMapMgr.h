@@ -12,6 +12,7 @@
 #include <Ints.h>
 
 class CArchiver;
+class CGruntzMgr;
 
 class CGruntzMapMgr : public CMapMgr {
 public:
@@ -21,6 +22,36 @@ public:
     virtual b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) OVERRIDE;
 
     b32 Init(unsigned long width, unsigned long height);
+    b32 FindPathWithEndpointOverrides(
+        i32 startX,
+        i32 startY,
+        i32 goalX,
+        i32 goalY,
+        CPtrList* outPath,
+        b32 clearEndpointFlags,
+        i32 blockedMask,
+        i32 passableMask
+    );
+    b32 FindPathWithEndpointOverrides(
+        const CPoint& start,
+        const CPoint& goal,
+        CPtrList* outPath,
+        b32 clearEndpointFlags,
+        i32 blockedMask,
+        i32 passableMask
+    ) {
+        return FindPathWithEndpointOverrides(
+            start.x,
+            start.y,
+            goal.x,
+            goal.y,
+            outPath,
+            clearEndpointFlags,
+            blockedMask,
+            passableMask
+        );
+    }
+    b32 UpdateDiagonals(CGruntzMgr* unused);
     b32 IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1);
 
     inline i32 OccupantAt(u32 x, u32 y) const;

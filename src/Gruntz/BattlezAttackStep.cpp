@@ -11,8 +11,8 @@
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntPickupInline.h>
+#include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/MapMgr.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/UnsetCoord.h>
 #include <Wap32/TileGeometry.h>
@@ -25,6 +25,18 @@ i32 g_battlezRouteBlockedMask =
     BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE);
 DATA(0x0022b7ec)
 i32 g_battlezRoutePassableMask;
+
+inline CGrunt* CCompConAI::FindNearbyEnemy(CGrunt* unit) {
+    i32 width = m_mapMgr->GetWidth();
+    i32 height = m_mapMgr->GetHeight();
+    CPoint searchTile = unit->GetPos();
+    ScreenTile(&searchTile);
+    return FindClosestGrunt(
+        searchTile,
+        static_cast<i32>(static_cast<u32>(width) / 3),
+        static_cast<i32>(static_cast<u32>(height) / 3)
+    );
+}
 
 RVA(0x00031610, 0x501)
 b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {

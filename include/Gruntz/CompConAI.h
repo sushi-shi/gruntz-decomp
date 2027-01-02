@@ -18,6 +18,7 @@
 class CGruntMgr;
 class CTileTriggerSwitchLogic;
 class CTriggerMgr;
+class CGruntzMapMgr;
 class CGruntzMgr;
 class CPlay;
 
@@ -133,17 +134,7 @@ public:
     b32 UpdateAllGruntz();
     b32 RepathAroundBlockedTiles(CGrunt* unit);
     CGrunt* FindClosestGrunt(CPoint center, i32 halfW, i32 halfH);
-    CGrunt* FindNearbyEnemy(CGrunt* unit) {
-        i32 width = m_mapMgr->GetWidth();
-        i32 height = m_mapMgr->GetHeight();
-        CPoint searchTile = unit->GetPos();
-        ScreenTile(&searchTile);
-        return FindClosestGrunt(
-            searchTile,
-            static_cast<i32>(static_cast<u32>(width) / 3),
-            static_cast<i32>(static_cast<u32>(height) / 3)
-        );
-    }
+    inline CGrunt* FindNearbyEnemy(CGrunt* unit);
     i32 ChooseOpponent() const {
         i32 player = rand() % PLAYER_SLOT_COUNT;
         if (player == m_playerIndex) {
@@ -171,7 +162,7 @@ public:
     b32 m_active;
     CGruntzMgr* m_game;
     CGruntMgr* m_gruntMgr;
-    CMapMgr* m_mapMgr;
+    CGruntzMapMgr* m_mapMgr;
     CPlay* m_play;
     CTriggerMgr* m_tileTriggers;
 

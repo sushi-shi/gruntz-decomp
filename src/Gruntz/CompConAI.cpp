@@ -32,6 +32,7 @@
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntToolInline.h>
+#include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LogicTypeId.h>

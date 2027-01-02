@@ -239,7 +239,7 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
 }
 
 RVA(0x00081e10, 0x1a7)
-i32 CMapMgr::FindPathWithEndpointOverrides(
+i32 CGruntzMapMgr::FindPathWithEndpointOverrides(
     i32 startX,
     i32 startY,
     i32 goalX,
@@ -291,7 +291,7 @@ i32 CMapMgr::FindPathWithEndpointOverrides(
 }
 
 RVA(0x00082030, 0x1a1)
-i32 CMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
+i32 CGruntzMapMgr::UpdateDiagonals(CGruntzMgr* unused) {
     MapCell* cell = m_cellPool;
     if (m_dirty != false) {
         for (u32 r = 0; r < m_height; r++) {

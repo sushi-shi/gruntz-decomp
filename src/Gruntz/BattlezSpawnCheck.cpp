@@ -9,8 +9,8 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/MapCellFlags.h>
-#include <Gruntz/MapMgr.h>
 #include <Gruntz/UnsetCoord.h>
 
 static inline void CancelQueuedSpawn(CGrunt* unit) {

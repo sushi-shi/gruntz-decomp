@@ -13,6 +13,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementInline.h>
+#include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/ScanGridMacros.h>
 #include <Ints.h>

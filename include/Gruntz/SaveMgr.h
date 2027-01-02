@@ -10,6 +10,8 @@
 
 #include <string.h>
 
+class CGruntzMgr;
+
 GZ_ENUM_CONST_BEGIN(SaveSlotFlags)
     SAVESLOT_EMPTY = 0,
     SAVESLOT_PRESENT = 0x1,

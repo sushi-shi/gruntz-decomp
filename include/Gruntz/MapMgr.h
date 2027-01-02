@@ -55,7 +55,6 @@ public:
     u32 m_count;
 };
 
-class CGruntzMgr;
 class CMapMgr {
 public:
     CMapMgr();
@@ -97,36 +96,6 @@ public:
     inline b32 InSearchBounds(i32 x, i32 y) const;
     void ComputeCellFlags(i32 x, i32 y, i32 tileId);
     b32 Init(unsigned long width, unsigned long height, void (*callback)());
-    b32 FindPathWithEndpointOverrides(
-        i32 startX,
-        i32 startY,
-        i32 goalX,
-        i32 goalY,
-        CPtrList* outPath,
-        b32 clearEndpointFlags,
-        i32 blockedMask,
-        i32 passableMask
-    );
-    b32 FindPathWithEndpointOverrides(
-        const CPoint& start,
-        const CPoint& goal,
-        CPtrList* outPath,
-        b32 clearEndpointFlags,
-        i32 blockedMask,
-        i32 passableMask
-    ) {
-        return FindPathWithEndpointOverrides(
-            start.x,
-            start.y,
-            goal.x,
-            goal.y,
-            outPath,
-            clearEndpointFlags,
-            blockedMask,
-            passableMask
-        );
-    }
-    b32 UpdateDiagonals(CGruntzMgr* unused);
 
     i32 CellFlagsAt(i32 x, i32 y);
     i32& CellFlagsAtUnchecked(i32 x, i32 y);
