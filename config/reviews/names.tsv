@@ -3100,7 +3100,7 @@ method:CGrunt::GetDefenderQueuePosition	method	CGrunt::GetDefenderQueuePosition	
 method:CGrunt::GetDefenderRadius	method	CGrunt::GetDefenderRadius	include/Gruntz/Grunt.h	5	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetDirectionTo	method	CGrunt::GetDirectionTo	include/Gruntz/Grunt.h	0	ours			out	dfc02efd0d2e	keep	renamed from MotionEntity::GetDirectionTo. done: CGrunt::GetDirectionTo; +0x78 and +0x80 are m_motion.m_position, +0x140 m_previousScreenPosition, and the function is exact with them
 method:CGrunt::GetDwell	method	CGrunt::GetDwell	include/Gruntz/Grunt.h	41	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::GetEquippedToolType	method	CGrunt::GetEquippedToolType	include/Gruntz/Grunt.h	38	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::GetEquippedToolType	method	CGrunt::GetEquippedToolType	include/Gruntz/Grunt.h	39	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetFinalDestination	method	CGrunt::GetFinalDestination	include/Gruntz/Grunt.h	23	ours			fits	dfc02efd0d2e	keep	inferred: jump table, 0.07% of names fit this slot by chance, as CPoint GetFinalDestination(): the source has that signature
 method:CGrunt::GetHeadCoord	method	CGrunt::GetHeadCoord	include/Gruntz/Grunt.h	16	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetHealth	method	CGrunt::GetHealth	include/Gruntz/Grunt.h	8	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -3186,7 +3186,7 @@ method:CGrunt::ResetBlockedMask	method	CGrunt::ResetBlockedMask	include/Gruntz/G
 method:CGrunt::ResetDwell	method	CGrunt::ResetDwell	include/Gruntz/Grunt.h	61	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::ResetToSeek	method	CGrunt::ResetToSeek	include/Gruntz/Grunt.h	7	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::ResetToyMovement	method	CGrunt::ResetToyMovement	include/Gruntz/Grunt.h	9	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::ResolveEquippedToolType	method	CGrunt::ResolveEquippedToolType	include/Gruntz/Grunt.h	24	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::ResolveEquippedToolType	method	CGrunt::ResolveEquippedToolType	include/Gruntz/Grunt.h	23	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::RestartLoopingSounds	method	CGrunt::RestartLoopingSounds	include/Gruntz/Grunt.h	0	ours			fits	dfc02efd0d2e	keep	renamed from CGrunt::ReapplyLoopSoundParams. done: fits the jump table (0.69%); plays both looping sounds again
 method:CGrunt::Save	method	CGrunt::Save	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	keep	fits the jump table beside Load
 method:CGrunt::SegmentCrossesRect	method	CGrunt::SegmentCrossesRect	include/Gruntz/Grunt.h	4	ours			out	dfc02efd0d2e	keep	renamed from CGrunt::RectSegProbe. cross-file: tells whether a segment crosses a rectangle edge; retype to b32
@@ -3583,7 +3583,7 @@ method:CGruntMgr::Load	method	CGruntMgr::Load	include/Gruntz/GruntMgr.h	1	ours		
 method:CGruntMgr::LostWarpStone	method	CGruntMgr::LostWarpStone	include/Gruntz/GruntMgr.h	1	ours			fits	869366db64f9	keep	inferred: fits its narrow slot in the jump table (0.15%); a pair with FoundWarpStone, with the noun of the proven PlaceWarpStone; 31 pairs of verbs (was LoseLevelWarpStone)
 method:CGruntMgr::MakeExplosion	method	CGruntMgr::MakeExplosion	include/Gruntz/GruntMgr.h	4	ours			fits	869366db64f9	keep	inferred: fits its narrow slot in the jump table (0.10%); it creates the Explosion sprite, a proven logic name; 10 names tried (was SpawnExplosion)
 method:CGruntMgr::MoveSelectedGruntzToLocation	method	CGruntMgr::MoveSelectedGruntzToLocation	include/Gruntz/GruntMgr.h	1	ours			fits	869366db64f9	keep	inferred: jump table, 0.10% of names fit this slot by chance: orders the selected gruntz to a tile (was CGruntMgr::EnqueueSelectedMove)
-method:CGruntMgr::MoveUnitTo	method	CGruntMgr::MoveUnitTo	include/Gruntz/GruntMgr.h	5	ours			out	869366db64f9	keep	read the body and the callers; the name fits
+method:CGruntMgr::MoveUnitTo	method	CGruntMgr::MoveUnitTo	include/Gruntz/GruntMgr.h	6	ours			out	869366db64f9	keep	read the body and the callers; the name fits
 method:CGruntMgr::NearestOtherPlayerUnitDistSq	method	CGruntMgr::NearestOtherPlayerUnitDistSq	include/Gruntz/GruntMgr.h	2	ours			out	869366db64f9	keep	read the body and the callers; the name fits
 method:CGruntMgr::OnAction	method	CGruntMgr::OnAction	include/Gruntz/GruntMgr.h	8	ours			fits	869366db64f9	keep	inferred: fits its narrow slot in the jump table (0.12%); the action of the cursor: beside CheckActionOptions and DrawActionOptions, both proven; 3 names tried (was HandleTargetSelection)
 method:CGruntMgr::OnMouseMove	method	CGruntMgr::OnMouseMove	include/Gruntz/GruntMgr.h	3	ours			fits	869366db64f9	proven	jump table: the handler of the status bar (was UpdateTargetingCursor)
@@ -5843,7 +5843,7 @@ file:PathBuffer.h	file	PathBuffer.h	include/Gruntz/PathBuffer.h	3	ours				3c818d
 enumerator:GRUNTZ_PATH_BUFFER_MAX_CHARS	enumerator	GRUNTZ_PATH_BUFFER_MAX_CHARS	include/Gruntz/PathBuffer.h	4	ours				c77eded84238	keep	ours; fits every use
 enumerator:GRUNTZ_PATH_BUFFER_SIZE	enumerator	GRUNTZ_PATH_BUFFER_SIZE	include/Gruntz/PathBuffer.h	9	ours				c77eded84238	keep	ours; fits every use
 file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	109	ours				91cf8eeb7889	keep	holds the enum of that name
-enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	160	ours				6e310f54722a	keep	ours; "pickup" is the word of the keys GRUNTZ_PICKUPS_*; the number of the help's appendix B
+enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	157	ours				6e310f54722a	keep	ours; "pickup" is the word of the keys GRUNTZ_PICKUPS_*; the number of the help's appendix B
 enumerator:PickupType::PICKUP_A	enumerator	PickupType::PICKUP_A	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BABYWALKER	enumerator	PickupType::PICKUP_BABYWALKER	include/Gruntz/PickupType.h	16	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BARE_HANDS_ICON	enumerator	PickupType::PICKUP_BARE_HANDS_ICON	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	keep	ours; the icon of a grunt without a tool (PICKUP_NONE) in the action options
@@ -5956,7 +5956,7 @@ field:CPlay::m_darknessCurseTimer	field	CPlay::m_darknessCurseTimer	include/Grun
 field:CPlay::m_defeatCountdownActive	field	CPlay::m_defeatCountdownActive	include/Gruntz/Play.h	12	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_defeatCountdownTimer	field	CPlay::m_defeatCountdownTimer	include/Gruntz/Play.h	4	ours				a3de2154bde8	keep	renamed from CPlay::m_defeatCountdownTiming. done; a CTimer like the others
 field:CPlay::m_drewThisFrame	field	CPlay::m_drewThisFrame	include/Gruntz/Play.h	8	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
-field:CPlay::m_focusPlayerIndex	field	CPlay::m_focusPlayerIndex	include/Gruntz/Play.h	7	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
+field:CPlay::m_focusPlayerIndex	field	CPlay::m_focusPlayerIndex	include/Gruntz/Play.h	10	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_gruntPlacementActive	field	CPlay::m_gruntPlacementActive	include/Gruntz/Play.h	16	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_helpMessageActive	field	CPlay::m_helpMessageActive	include/Gruntz/Play.h	18	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
 field:CPlay::m_initialFramePending	field	CPlay::m_initialFramePending	include/Gruntz/Play.h	9	ours				a3de2154bde8	keep	fits every reader and writer in Play.cpp and Multi.cpp
@@ -8249,7 +8249,7 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
 typedef:b32	typedef	b32	include/Ints.h	3817	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	10071	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	10072	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u16	typedef	u16	include/Ints.h	559	ours				384d2ce2574b	keep	ours: integer type of a stated width
