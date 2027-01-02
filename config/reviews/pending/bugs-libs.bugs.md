@@ -37,8 +37,9 @@ What a player or a level maker can notice. Each statement is marked `Retail bug:
   restored is thrown away.
   `CDDrawShadeBlit::BlitCopyForward`, `src/ShadeBlit/DDrawShadeBlit.cpp`;
   `CDirectDrawSurface::RestoreSurface` and `ShadeRect`, `src/DDrawMgr/DIRSURF.cpp`
-- **With a menu brightness of 100 percent the background turns to random colors.** 100 percent asks
-  for the level behind the last one of the blending tables.
+- **With `BrightnessPercent` under `[Menu]` in the attribute file set to 100, the background of the
+  menu and the credits comes out in wrong colors.** 100 percent asks for the level behind the last one
+  of the blending tables. Without the entry the game takes 50.
   `CDirectDrawSurface::ShadeRect`, `src/DDrawMgr/DIRSURF.cpp`
 - **In 256 colors no screenshot is saved.** The bitmap writer wants a palette, and the only caller has
   none to give.
@@ -74,8 +75,8 @@ What a player or a level maker can notice. Each statement is marked `Retail bug:
 - **A voice file that was saved with extra information in front of the sound is not played.** Chunks
   that the reader does not know are not stepped over.
   `SoundStream::ParseWave`, `src/Dsndmgr/DSndMgSR.cpp`
-- **A voice file with another rate than the first one plays too fast or too slow.** All voices go
-  through a buffer that was made for the first.
+- **A voice file with another rate or sample size than the first one plays too fast, too slow or as
+  noise.** The game has two voice buffers, and each keeps the format of the first file it played.
   `StreamVoice::SetSource`, `src/Dsndmgr/DSndMgSR.cpp`
 - **A sound whose buffer another program has taken stays silent.** The answer of DirectSound is
   compared away before it is looked at, so the buffer is never restored.
@@ -83,8 +84,8 @@ What a player or a level maker can notice. Each statement is marked `Retail bug:
 - **A sound that fades can jump a little louder first.** The volume is read back in whole decibels, so
   95 percent counts as 100.
   `ConvertVolumeToPercent`, `src/Dsndmgr/DSndMgr.cpp`
-- **Music that was paused can start again after a screen fades.** The second pause is not counted, and
-  the first resume starts the music.
+- **Music that was paused can start again after a screen fades.** The fade pauses the music and resumes
+  it. A pause of music that stands still is not counted, so that one resume starts it.
   `CMidi::Pause`, `src/MidiMgr/Midi.cpp`
 
 ## Saved games, movies and the window

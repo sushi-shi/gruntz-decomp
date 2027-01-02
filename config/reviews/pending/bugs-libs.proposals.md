@@ -88,8 +88,11 @@ Taken from Monolith's own source, or named by the coordinator as such (`ButeMgr`
   in an attribute file runs over the members behind it.
 - `Set...` puts a new attribute into `m_auxTagTab` or `m_newTagTab`, and `Get...` and `Exist` look only
   into `m_tagTab`, so a new value cannot be read back.
-- `Save` leaves these two tables filled: a second save writes the same attributes again, and the file
-  then has duplicates.
+- `Save` leaves these two tables filled and does not move their contents to `m_tagTab`. A second save
+  finds the new attributes in the file, writes the value for "not found" over them (`INT_MIN` for a
+  number) and adds them once more.
+- `Parse` from a file leaks the stream when the file is missing, and `Parse` from a resource frees an
+  array with plain `delete`.
 - `Save` writes over the old file without cutting it off, so a shorter result keeps the old end.
 - `CSymTabItem::operator=` goes by its own type and not the other's, so setting an attribute to another
   type copies through the wrong pointer.
