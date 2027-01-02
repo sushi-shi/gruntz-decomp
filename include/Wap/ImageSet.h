@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDSurface.h>
+#include <Enums.h>
 #include <Ints.h>
 #include <ShadeTable/ShadeTableCache.h>
 #include <Wap/CImage.h>
@@ -18,6 +19,10 @@ class CImage;
 class CRezDir;
 class CRezItm;
 class CWap;
+
+GZ_ENUM_CONST_BEGIN(ImageReloadResult)
+    IMAGE_RELOAD_FAILED = -1
+GZ_ENUM_CONST_END(ImageReloadResult)
 
 class CImageSet : public CWapObj {
 public:
@@ -44,15 +49,15 @@ public:
     virtual i32 SetName(const char* key);
     virtual i32 LoadFramesFromDir(CRezDir* tab);
 
-    virtual CImage* CreateBlankFrame(i32 width, i32 height, i32 index, i32 keyed);
+    virtual CImage* CreateBlankFrame(i32 width, i32 height, i32 index, b32 keyed);
     virtual CImage*
     CreateDescriptorFrame(PidHeader* desc, FileImageFormat mode, i32 index, u32 size);
-    virtual CImage* LoadFrame(char* path, i32 index, i32 keyed);
+    virtual CImage* LoadFrame(char* path, i32 index, b32 keyed);
 
-    virtual CImage* InsertFrame(class CRezItm* rec, i32 n, i32 flag);
+    virtual CImage* InsertFrame(class CRezItm* rec, i32 n, b32 keyed);
     virtual i32 ReloadFramesFromDir(CRezDir* tab);
 
-    virtual i32 ReloadFrame(CRezItm* rec, i32 n, i32 flag);
+    virtual b32 ReloadFrame(CRezItm* rec, i32 n, b32 keyed);
 
     i32 SetAllShadeModes(ShadeMode mode);
     i32 SetAllShadeTables(CShadeTable* shadeTable);
@@ -60,7 +65,7 @@ public:
     ShadeMode GetFirstFrameShadeMode();
     i32 GetFirstFrameLightLevel();
     i32 GetMemoryUsage(i32 raw);
-    i32 FindFrame(CImage* frame, char* outName, i32* outIndex);
+    b32 FindFrame(CImage* frame, char* outName, i32* outIndex);
 
     const char* GetName() const {
         return m_name;

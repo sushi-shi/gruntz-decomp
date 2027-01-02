@@ -558,7 +558,8 @@ b32 CState::OnRestore() {
     if (imageResources == NULL) {
         return false;
     }
-    if (World()->GetImageRegistry()->ReloadImageSetsFromTree(imageResources, "GAME", "_") == -1) {
+    if (World()->GetImageRegistry()->ReloadImageSetsFromTree(imageResources, "GAME", "_")
+        == IMAGE_RELOAD_FAILED) {
         return false;
     }
     m_cursorSavedSurfaceValid[0] = false;

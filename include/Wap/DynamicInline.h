@@ -168,8 +168,8 @@ inline unsigned long CSprite::GetType() {
 
 inline CSprite::CSprite(CWap* owner, i32 id, i32 objectFlags)
     : CDynamic(owner, id, objectFlags), m_animationCursor(owner, id, objectFlags) {
-    m_unusedFrameIndex = -1;
-    m_frameIndex = -1;
+    m_unusedFrameIndex = SPRITE_FRAME_NONE;
+    m_frameIndex = SPRITE_FRAME_NONE;
     m_frameImage = NULL;
     m_imageSet = NULL;
     m_soundCue = NULL;
@@ -189,8 +189,8 @@ inline b32 CSprite::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
 
 RVA(0x0015b980, 0x96)
 inline void CSprite::Term() {
-    m_unusedFrameIndex = -1;
-    m_frameIndex = -1;
+    m_unusedFrameIndex = SPRITE_FRAME_NONE;
+    m_frameIndex = SPRITE_FRAME_NONE;
     m_frameImage = NULL;
     m_imageSet = NULL;
     CDynamic::Term();

@@ -258,9 +258,9 @@ b32 CDDrawShadeBlit::WritePidFile(CString path, PidWriteHeader header) {
 }
 
 // A saved file is transparent, for system memory and run-length coded. No decoder
-// reads 0x08 and 0x10.
-const i32 PID_SHADE_FILE_FLAGS =
-    IDX(PID_TRANSPARENCY) | IDX(PID_SYSTEM_MEMORY) | 0x08 | 0x10 | IDX(PID_RLECOMPRESSED);
+// reads PID_MIRROR and PID_INVERT.
+const i32 PID_SHADE_FILE_FLAGS = IDX(PID_TRANSPARENCY) | IDX(PID_SYSTEM_MEMORY) | IDX(PID_MIRROR)
+                                 | IDX(PID_INVERT) | IDX(PID_RLECOMPRESSED);
 
 // cl computes m_flags here and never stores it: the file gets an uninitialized word.
 // @dead-code

@@ -13,10 +13,18 @@ struct IDirectDrawPalette;
 
 void __cdecl DDrawLogLine(char* fmt, ...);
 
+GZ_ENUM_CONST_BEGIN(DisplayResolutionConstants)
+    RESOLUTION_NONE = -1
+GZ_ENUM_CONST_END(DisplayResolutionConstants)
+
 struct DisplayResolution {
     i32 m_width;
     i32 m_height;
 };
+
+GZ_ENUM_CONST_BEGIN(PaletteFadeTime)
+    PALETTE_FADE_NOT_TICKED = -1
+GZ_ENUM_CONST_END(PaletteFadeTime)
 
 struct CDDPalette {
 public:

@@ -147,7 +147,7 @@ b32 CDirectDrawSurface::Init(IDirectDrawSurface* surface) {
     m_fullRect.right = m_ddsd.dwWidth;
     m_fullRect.bottom = m_ddsd.dwHeight;
     m_imageBytes = m_ddsd.dwHeight * m_bytesPerRow;
-    m_flags |= 1;
+    m_flags |= SURFACE_FLAG_BORROWED;
     return true;
 }
 
@@ -232,13 +232,13 @@ void CDirectDrawSurface::Term() {
     }
     m_attachedSurfaces.RemoveAll();
     if (m_ddSurface != NULL) {
-        if ((m_flags & 1) == 0) {
+        if ((m_flags & SURFACE_FLAG_BORROWED) == 0) {
             m_ddSurface->Release();
         }
         m_ddSurface = NULL;
     }
     if (m_ddSurface1 != NULL) {
-        if ((m_flags & 1) == 0) {
+        if ((m_flags & SURFACE_FLAG_BORROWED) == 0) {
             m_ddSurface1->Release();
         }
         m_ddSurface1 = NULL;

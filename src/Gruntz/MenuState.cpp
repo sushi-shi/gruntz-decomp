@@ -280,7 +280,8 @@ b32 CMenuState::OnRestore() {
     if (imageResources == NULL) {
         return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imageResources, "MENU", "_") == -1) {
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imageResources, "MENU", "_")
+        == IMAGE_RELOAD_FAILED) {
         return false;
     }
     if (!OnRebuild()) {

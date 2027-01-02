@@ -32,6 +32,10 @@ class CAni;
 
 extern i32 g_wwdObjIdCounter;
 
+GZ_ENUM_CONST_BEGIN(SpriteFrameIndex)
+    SPRITE_FRAME_NONE = -1
+GZ_ENUM_CONST_END(SpriteFrameIndex)
+
 class CDynamic : public CRenderState {
 public:
     CDynamic(CWap* owner, i32 id, i32 objectFlags);

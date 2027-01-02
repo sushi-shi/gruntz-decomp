@@ -300,7 +300,7 @@ void CDDPalette::StartFadeToColor(i32 start, i32 count, u8 r, u8 g, u8 b, i32 du
     m_colorCount = count;
     m_durationMs = durationMs;
     m_startTimeMs = timeGetTime();
-    m_lastElapsedMs = -1;
+    m_lastElapsedMs = PALETTE_FADE_NOT_TICKED;
     m_targetPalette = NULL;
     m_fixedColor.peRed = r;
     m_fixedColor.peGreen = g;
@@ -331,7 +331,7 @@ void CDDPalette::StartFadeToPalette(i32 start, i32 count, PALETTEENTRY* target, 
     m_durationMs = durationMs;
     m_startTimeMs = timeGetTime();
     m_targetPalette = target;
-    m_lastElapsedMs = -1;
+    m_lastElapsedMs = PALETTE_FADE_NOT_TICKED;
     if (!m_sourcePalette) {
         m_sourcePalette = new PALETTEENTRY[PALETTE_ENTRY_COUNT];
     }

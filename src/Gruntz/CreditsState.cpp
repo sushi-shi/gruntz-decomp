@@ -415,7 +415,8 @@ b32 CCreditsState::UpdateMovie() {
         CPageMgr* buffers = m_world->GetPageMgr();
         CVirtPage* overlay = buffers->GetOverlayPage();
         CVirtPage* back = buffers->GetBackPage();
-        if (!m_smackMgr->PlayFrame(overlay->GetSurface()->GetDirectDrawSurface(), -1)) {
+        if (!m_smackMgr
+                 ->PlayFrame(overlay->GetSurface()->GetDirectDrawSurface(), MOVIE_LOOP_ENDLESS)) {
             m_smackMgr->CloseSmacker();
             finished = FinishState();
         }

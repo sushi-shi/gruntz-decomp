@@ -605,7 +605,7 @@ i32 CPlane::ReadObjectRecord(const PlaneObjectRecord* record) {
     }
 
     if (!imageSetName.IsEmpty()) {
-        if (frameIndex != -1) {
+        if (frameIndex != SPRITE_FRAME_NONE) {
             obj->SetImageFrameByName(imageSetName, frameIndex);
         } else {
             obj->SetImageSetByName(imageSetName);

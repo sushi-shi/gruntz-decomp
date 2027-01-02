@@ -3,6 +3,7 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDSurface.h>
+#include <Enums.h>
 #include <Ints.h>
 #include <Wap/Dynamic.h>
 #include <Wap/DynamicInline.h>
@@ -12,6 +13,11 @@
 
 #include <ddraw.h>
 #include <new>
+
+// A dot that moved less is updated with one rectangle over both places.
+GZ_ENUM_CONST_BEGIN(DotMergeDistance)
+    DOT_MERGE_MAX_PX = 0x20
+GZ_ENUM_CONST_END(DotMergeDistance)
 
 RVA(0x001660f0, 0xd1)
 void CDotObject::Render(CVirtPage* dst) {
@@ -53,7 +59,7 @@ void CDotObject::BltDirtyEx(CPage* dst, CVirtPage* src, CVirtPage* restoreSrc) {
     if (m_dirty.IsValid() && m_lastDirty.IsValid()) {
         i32 dx = abs(m_dirty.m_position.x - m_lastDirty.m_position.x) + 1;
         i32 dy = abs(m_dirty.m_position.y - m_lastDirty.m_position.y) + 1;
-        if (dx > 0x20 || dy > 0x20) {
+        if (dx > DOT_MERGE_MAX_PX || dy > DOT_MERGE_MAX_PX) {
             dst->BlitDirtyRect(src, m_dirty.m_position, m_dirty.m_size);
             dst->BlitDirtyRect(src, m_lastDirty.m_position, m_lastDirty.m_size);
         } else {
@@ -77,7 +83,7 @@ void CDotObject::BltDirtyRegions(CVirtPage* dst, CVirtPage* src, CVirtPage* rest
         const POINT& shadowPos = m_lastDirty.m_position;
         i32 dx = abs(m_dirty.m_position.x - m_lastDirty.m_position.x) + 1;
         i32 dy = abs(m_dirty.m_position.y - m_lastDirty.m_position.y) + 1;
-        if (dx > 0x20 || dy > 0x20) {
+        if (dx > DOT_MERGE_MAX_PX || dy > DOT_MERGE_MAX_PX) {
             dst->BlitDirtyRect(src, dirtyPos, m_dirty.m_size);
             dst->BlitDirtyRect(src, shadowPos, m_lastDirty.m_size);
         } else {

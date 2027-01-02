@@ -115,7 +115,7 @@ BOOL CDirectSoundMgrStream::Tick(u32 timestampMs) {
     if (!m_playing) {
         return TRUE;
     }
-    if (timestampMs == -1) {
+    if (timestampMs == SOUND_TIME_NOW) {
         timestampMs = timeGetTime();
     }
     if (timestampMs <= m_lastTickMs + STREAM_TICK_INTERVAL_MS) {
@@ -242,7 +242,7 @@ BOOL CDirectSoundMgrStream::PrimeBuffer(u32 timestampMs) {
     ASSERT(m_initialized);
     ASSERT(m_owner != NULL);
     ASSERT(m_buffer != NULL);
-    if (timestampMs == -1) {
+    if (timestampMs == SOUND_TIME_NOW) {
         m_lastTickMs = timeGetTime();
     } else {
         m_lastTickMs = timestampMs;

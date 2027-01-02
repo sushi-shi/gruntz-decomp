@@ -218,7 +218,7 @@ b32 CWap::SaveSnapshot(
 
     CFileArchiver archive;
 
-    if (!archive.SetName(path, 0, 0)) {
+    if (!archive.SetName(path, ARCHIVER_WRITE, 0)) {
         return false;
     }
     if (!archive.Open()) {
@@ -285,7 +285,7 @@ b32 CWap::LoadSnapshot(WorldSerializationCallback callback, const char* path, Lo
 
     CFileArchiver archive;
 
-    if (!archive.SetName(path, 1, 0)) {
+    if (!archive.SetName(path, ARCHIVER_READ, 0)) {
         return false;
     }
     if (!archive.Open()) {
@@ -369,7 +369,7 @@ b32 CWap::LoadSnapshotHeader(
         return false;
     }
     CFileArchiver archive;
-    if (!archive.SetName(path, 1, 0)) {
+    if (!archive.SetName(path, ARCHIVER_READ, 0)) {
         return false;
     }
     if (!archive.Open()) {

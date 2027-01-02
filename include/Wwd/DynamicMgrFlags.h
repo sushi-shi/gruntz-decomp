@@ -14,4 +14,8 @@ GZ_ENUM_FLAGS_BEGIN(DynamicMgrFlags, i32)
 GZ_ENUM_FLAGS_END(DynamicMgrFlags, i32)
 GZ_ENUM_FLAGS_OPS(DynamicMgrFlags)
 
+GZ_ENUM_CONST_BEGIN(DeserializeObjectsFlags)
+    DESERIALIZE_TRACE_NAMES = 0x1
+GZ_ENUM_CONST_END(DeserializeObjectsFlags)
+
 #endif // GRUNTZ_DDRAWMGR_DYNAMICMGRFLAGS_H

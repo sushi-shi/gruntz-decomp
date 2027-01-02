@@ -6,12 +6,17 @@
 #include <Enums.h>
 #include <Ints.h>
 
+GZ_ENUM_CONST_BEGIN(ArchiverMode)
+    ARCHIVER_WRITE = 0,
+    ARCHIVER_READ = 1
+GZ_ENUM_CONST_END(ArchiverMode)
+
 class CArchiver {
 public:
     RVA(0x00157850, 0x54)
     CArchiver() {
         m_option = 0;
-        m_mode = 0;
+        m_mode = ARCHIVER_WRITE;
         m_name.Empty();
     }
     virtual ~CArchiver() {
@@ -36,7 +41,7 @@ public:
     }
     RVA(0x00157950, 0xb)
     virtual i32 IsWriting() {
-        return m_mode == 0;
+        return m_mode == ARCHIVER_WRITE;
     }
     virtual i32 Open() = 0;
     virtual i32 Close() = 0;
@@ -79,7 +84,7 @@ public:
 RVA(0x00157a40, 0x10)
 inline void CArchiver::Reset() {
     m_option = 0;
-    m_mode = 0;
+    m_mode = ARCHIVER_WRITE;
     m_name.Empty();
 }
 
@@ -88,7 +93,7 @@ inline void CFileArchiver::Reset() {
     m_length = 0;
     m_offset = 0;
     m_option = 0;
-    m_mode = 0;
+    m_mode = ARCHIVER_WRITE;
     m_name.Empty();
 }
 

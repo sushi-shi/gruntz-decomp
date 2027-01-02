@@ -58,7 +58,7 @@ public:
 
     void TickVolumeRamps() {
         if (m_soundStream != NULL) {
-            m_soundStream->TickVolumeRamps(-1);
+            m_soundStream->TickVolumeRamps(SOUND_TIME_NOW);
         }
     }
 

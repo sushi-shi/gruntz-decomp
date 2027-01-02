@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Ints.h>
 #include <ShadeTable/ShadeTableCache.h>
@@ -13,28 +14,33 @@
 
 class CWap;
 
+GZ_ENUM_CONST_BEGIN(DirtyRectState)
+    DIRTY_RECT_INVALID = -1,
+    DIRTY_RECT_VALID = 0
+GZ_ENUM_CONST_END(DirtyRectState)
+
 struct WwdDirtyRect {
     RVA(0x0015b270, 0x11)
     WwdDirtyRect() {
         m_rect.left = COORD_UNSET;
-        m_armed = -1;
+        m_armed = DIRTY_RECT_INVALID;
     }
 
     RVA(0x0015b290, 0x10)
     ~WwdDirtyRect() {}
 
     b32 IsValid() const {
-        return m_armed != -1;
+        return m_armed != DIRTY_RECT_INVALID;
     }
     void Validate() {
-        m_armed = 0;
+        m_armed = DIRTY_RECT_VALID;
     }
     void Invalidate() {
-        m_armed = -1;
+        m_armed = DIRTY_RECT_INVALID;
     }
     void Reset() {
         m_rect.left = COORD_UNSET;
-        m_armed = -1;
+        m_armed = DIRTY_RECT_INVALID;
     }
     void Set(const RECT& rect, i32 width, i32 height) {
         m_position.x = rect.left;
@@ -42,7 +48,7 @@ struct WwdDirtyRect {
         m_size.cx = width;
         m_size.cy = height;
         m_rect = rect;
-        m_armed = 0;
+        m_armed = DIRTY_RECT_VALID;
     }
     CPoint m_position;
     RECT m_rect;

@@ -34,7 +34,7 @@ RVA(0x0015ccd0, 0x118)
 CWorldMgr::CWorldMgr(CWap* owner, i32 id, i32 flags) : CWapObj(owner, id, flags, CWapObj::NO_SEED) {
     m_viewportRect.left = COORD_UNSET;
     m_mainPlane = NULL;
-    m_mainIndex = -1;
+    m_mainIndex = PLANE_INDEX_NONE;
     m_maxStepX = 64;
     m_maxStepY = 64;
     m_checksum = 0;
@@ -111,7 +111,7 @@ void CWorldMgr::Term() {
     RELEASE_LEVEL_CHILDREN;
     m_viewportRect.left = COORD_UNSET;
     m_mainPlane = NULL;
-    m_mainIndex = -1;
+    m_mainIndex = PLANE_INDEX_NONE;
     memset(&m_header, 0, sizeof(m_header));
 }
 
@@ -223,7 +223,7 @@ RVA(0x0015d680, 0x71)
 void CWorldMgr::ReleaseChildren() {
     RELEASE_LEVEL_CHILDREN;
     m_mainPlane = NULL;
-    m_mainIndex = -1;
+    m_mainIndex = PLANE_INDEX_NONE;
 }
 
 RVA(0x0015d700, 0x81)
@@ -422,7 +422,7 @@ b32 CWorldMgr::MovePlane(i32 from, i32 to) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0015dc50, 0x33)
 void CWorldMgr::ResetMainPlane() {
-    m_mainIndex = -1;
+    m_mainIndex = PLANE_INDEX_NONE;
     m_mainPlane = NULL;
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
         static_cast<CPlane*>(m_planes[i])->ClearFlags(IDX(WWD_PLANE_FLAG_MAIN_PLANE));
@@ -534,7 +534,7 @@ i32 CWorldMgr::MoveToward(CDynamic* object, i32 destX, i32 destY, i32 moveFlags)
 
 RVA(0x0015dfb0, 0x180)
 i32 CWorldMgr::DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFlags) {
-    if (m_flags & 4) {
+    if (m_flags & IDX(WWD_FLAG_NO_GRAVITY)) {
         return ApplyMove(object, destX, destY, moveFlags);
     }
 

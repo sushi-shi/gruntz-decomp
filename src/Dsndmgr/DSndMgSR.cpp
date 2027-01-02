@@ -24,7 +24,7 @@ BOOL StreamVoiceFeeder::SeedWindow(CRezItm* source, u32 offset, u32 bytes) {
     m_windowStart = offset;
     m_sourceOffset = offset;
     m_windowEnd = offset + bytes;
-    PrimeBuffer(-1);
+    PrimeBuffer(SOUND_TIME_NOW);
     return TRUE;
 }
 
@@ -258,7 +258,7 @@ StreamVoice* SoundStream::OpenStream(
     StreamVoiceFeeder* feeder = &voice->m_feeder;
     feeder->ConfigureWindow(source, dataOffset, dataBytes);
 
-    if (!feeder->Init(this, &format, bufferBytes, refillThresholdBytes, voice, -1)) {
+    if (!feeder->Init(this, &format, bufferBytes, refillThresholdBytes, voice, SOUND_TIME_NOW)) {
         // Retail bug: where Init could not fill the buffer, it has already destroyed the voice, and
         // this destroys it a second time.
         DestroyVoice(voice);
@@ -309,7 +309,7 @@ void SoundStream::StopAllStreams() {
 
 RVA(0x00137ac0, 0xa2)
 BOOL SoundStream::TickStreams(i32 timestampMs) {
-    if (timestampMs == -1) {
+    if (timestampMs == SOUND_TIME_NOW) {
         timestampMs = static_cast<i32>(timeGetTime());
     }
     StreamVoice* voice = m_voices.GetFirst();
@@ -319,7 +319,7 @@ BOOL SoundStream::TickStreams(i32 timestampMs) {
         BOOL isPlaying = voice->m_feeder.m_buffer->IsPlaying();
         if (!isPlaying && voice->m_wasPlaying) {
             if (voice->m_reprimeWhenIdle) {
-                voice->m_feeder.PrimeBuffer(-1);
+                voice->m_feeder.PrimeBuffer(SOUND_TIME_NOW);
             }
             if (voice->m_destroyWhenIdle) {
                 DestroyVoice(voice);

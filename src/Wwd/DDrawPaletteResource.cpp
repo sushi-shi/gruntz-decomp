@@ -21,8 +21,8 @@ b32 CDDrawPaletteResource::LoadPaletteFromFile(char* path, i32 flag) {
     if (m_palette == NULL) {
         return false;
     }
-    if (flag & 0x1) {
-        m_flags |= 0x1;
+    if (flag & PALETTE_RESOURCE_IDENTITY) {
+        m_flags |= PALETTE_RESOURCE_IDENTITY;
         m_palette->MakeIdentity();
     }
     return true;
@@ -35,8 +35,8 @@ b32 CDDrawPaletteResource::CreatePaletteFromRgb(u8* data, i32 flag) {
     if (m_palette == NULL) {
         return false;
     }
-    if (flag & 0x1) {
-        m_flags |= 0x1;
+    if (flag & PALETTE_RESOURCE_IDENTITY) {
+        m_flags |= PALETTE_RESOURCE_IDENTITY;
         m_palette->MakeIdentity();
     }
     return true;
@@ -51,8 +51,8 @@ b32 CDDrawPaletteResource::CreatePaletteFromEntries(PALETTEENTRY* entries, i32 f
     if (m_palette == NULL) {
         return false;
     }
-    if (flag & 0x1) {
-        m_flags |= 0x1;
+    if (flag & PALETTE_RESOURCE_IDENTITY) {
+        m_flags |= PALETTE_RESOURCE_IDENTITY;
         m_palette->MakeIdentity();
     }
     return true;
@@ -68,8 +68,8 @@ b32 CDDrawPaletteResource::CreatePaletteFromTrailingData(void* data, i32 size, i
     if (m_palette == NULL) {
         return false;
     }
-    if (flag & 0x1) {
-        m_flags |= 0x1;
+    if (flag & PALETTE_RESOURCE_IDENTITY) {
+        m_flags |= PALETTE_RESOURCE_IDENTITY;
         m_palette->MakeIdentity();
     }
     return true;

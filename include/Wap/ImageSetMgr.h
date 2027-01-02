@@ -45,9 +45,9 @@ public:
         u32 size
     );
 
-    virtual CImage* InsertFrameForImageSet(CRezItm* rec, CImageSet* imageSet, i32 index, i32 mode);
+    virtual CImage* InsertFrameForImageSet(CRezItm* rec, CImageSet* imageSet, i32 index, b32 keyed);
 
-    virtual CImage* InsertFrameByKey(CRezItm* rec, const char* key, i32 index, i32 mode);
+    virtual CImage* InsertFrameByKey(CRezItm* rec, const char* key, i32 index, b32 keyed);
 
     virtual CImage* LoadFrameForImageSet(char* path, CImageSet* imageSet, i32 index, b32 keyed);
     virtual CImage* LoadFrameByKey(char* path, const char* key, i32 index, b32 keyed);

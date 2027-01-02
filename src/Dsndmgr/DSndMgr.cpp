@@ -354,7 +354,7 @@ BOOL CDirectSoundBuffer::RampVolumeTo(i32 targetVolumePct, i32 durationMs, BOOL 
         durationMs,
         this,
         stopAndRewind,
-        -1
+        SOUND_TIME_NOW
     );
     ASSERT(ramp != NULL);
     if (ramp == NULL) {
@@ -1453,7 +1453,7 @@ BOOL CDirectSoundMgr::TickVolumeRamps(i32 timestampMs) {
     if (ramp == NULL) {
         return FALSE;
     }
-    if (timestampMs == -1) {
+    if (timestampMs == SOUND_TIME_NOW) {
         timestampMs = static_cast<i32>(timeGetTime());
     }
     if (static_cast<u32>(timestampMs) <= static_cast<u32>(m_lastRampTickMs)) {
@@ -1539,7 +1539,7 @@ SoundVolumeRamp::SoundVolumeRamp(
     m_targetVolumePct = targetVolumePct;
     m_initialVolumePct = initialVolumePct;
     m_rampDurationMs = durationMs;
-    if (startTime == -1) {
+    if (startTime == SOUND_TIME_NOW) {
         m_rampStartTime = timeGetTime();
     } else {
         m_rampStartTime = startTime;

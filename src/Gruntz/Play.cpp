@@ -1437,7 +1437,7 @@ b32 CPlay::OnRestore() {
     if (!h) {
         return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(h, "", "_") == -1) {
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(h, "", "_") == IMAGE_RELOAD_FAILED) {
         return false;
     }
 
@@ -1445,7 +1445,8 @@ b32 CPlay::OnRestore() {
     if (!h) {
         return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(h, "LEVEL", "_") == -1) {
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(h, "LEVEL", "_")
+        == IMAGE_RELOAD_FAILED) {
         return false;
     }
 
@@ -1453,7 +1454,8 @@ b32 CPlay::OnRestore() {
     if (!h) {
         return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(h, "GRUNTZ", "_") == -1) {
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(h, "GRUNTZ", "_")
+        == IMAGE_RELOAD_FAILED) {
         return false;
     }
 

@@ -34,13 +34,13 @@ void CImageSet::Term() {
 }
 
 RVA(0x00151f00, 0xa4)
-CImage* CImageSet::InsertFrame(CRezItm* src, i32 n, i32 mode) {
+CImage* CImageSet::InsertFrame(CRezItm* src, i32 n, b32 keyed) {
     if (n < m_frames.GetSize() && static_cast<CImage*>(m_frames.GetAt(n)) != NULL) {
         return NULL;
     }
 
     CImage* worker = new CImage(n, Owner());
-    if (!worker->Resolve(src, mode)) {
+    if (!worker->Resolve(src, keyed)) {
         if (worker) {
             delete worker;
         }
@@ -51,7 +51,7 @@ CImage* CImageSet::InsertFrame(CRezItm* src, i32 n, i32 mode) {
 }
 
 RVA(0x00151fb0, 0xa4)
-CImage* CImageSet::LoadFrame(char* path, i32 index, i32 keyed) {
+CImage* CImageSet::LoadFrame(char* path, i32 index, b32 keyed) {
     if (index < m_frames.GetSize() && static_cast<CImage*>(m_frames.GetAt(index)) != NULL) {
         return NULL;
     }
@@ -90,7 +90,7 @@ CImageSet::CreateDescriptorFrame(PidHeader* desc, FileImageFormat mode, i32 inde
 }
 
 RVA(0x00152110, 0xa9)
-CImage* CImageSet::CreateBlankFrame(i32 width, i32 height, i32 index, i32 keyed) {
+CImage* CImageSet::CreateBlankFrame(i32 width, i32 height, i32 index, b32 keyed) {
     if (index < m_frames.GetSize() && static_cast<CImage*>(m_frames.GetAt(index)) != NULL) {
         return NULL;
     }
@@ -136,7 +136,7 @@ i32 CImageSet::LoadFramesFromDir(CRezDir* tab) {
                 p++;
             }
             i32 fi = atoi(p);
-            if (InsertFrame(val, fi, 1) != NULL) {
+            if (InsertFrame(val, fi, true) != NULL) {
                 count++;
             }
             val = tab->GetNextItem(val);
@@ -179,8 +179,8 @@ i32 CImageSet::ReloadFramesFromDir(CRezDir* tab) {
                     p++;
                 }
                 i32 fi = atoi(p);
-                if (0 == ReloadFrame(static_cast<CRezItm*>(val), fi, 1)) {
-                    return -1;
+                if (ReloadFrame(static_cast<CRezItm*>(val), fi, true) == false) {
+                    return IMAGE_RELOAD_FAILED;
                 }
                 matched++;
             }
@@ -188,16 +188,16 @@ i32 CImageSet::ReloadFramesFromDir(CRezDir* tab) {
         }
         sym = tab->GetNextType(sym);
     }
-    return (matched >= liveFrames) ? matched : -1;
+    return (matched >= liveFrames) ? matched : IMAGE_RELOAD_FAILED;
 }
 
 RVA(0x001523b0, 0x3b)
-i32 CImageSet::ReloadFrame(CRezItm* rec, i32 n, i32 flag) {
+b32 CImageSet::ReloadFrame(CRezItm* rec, i32 n, b32 keyed) {
     CImage* el = GetAt(n);
     if (el == NULL) {
-        return 0;
+        return false;
     }
-    return el->Reload(rec, flag) != false;
+    return el->Reload(rec, keyed) != false;
 }
 
 RVA(0x001523f0, 0x82)
@@ -298,7 +298,7 @@ i32 CImageSet::GetFirstFrameLightLevel() {
 }
 
 RVA(0x001525c0, 0x76)
-i32 CImageSet::FindFrame(CImage* frame, char* outName, i32* outIndex) {
+b32 CImageSet::FindFrame(CImage* frame, char* outName, i32* outIndex) {
     if (frame) {
         for (i32 i = 0; i < m_frames.GetSize(); i++) {
             CImage* cur = static_cast<CImage*>(m_frames.GetAt(i));
@@ -309,9 +309,9 @@ i32 CImageSet::FindFrame(CImage* frame, char* outName, i32* outIndex) {
                 if (outIndex) {
                     *outIndex = i;
                 }
-                return 1;
+                return true;
             }
         }
     }
-    return 0;
+    return false;
 }

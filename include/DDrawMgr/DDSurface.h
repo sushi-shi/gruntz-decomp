@@ -23,6 +23,10 @@ GZ_ENUM_FLAGS_BEGIN(PidFlags, u32)
 
     PID_SYSTEM_MEMORY = 0x04,
 
+    PID_MIRROR = 0x08,
+
+    PID_INVERT = 0x10,
+
     PID_RLECOMPRESSED = 0x20,
 
     PID_SRC_8BPP_SHADE = 0x40,
@@ -52,6 +56,11 @@ struct PidHeader {
 GZ_ENUM_CONST_BEGIN(SurfaceColorKey)
     COLORKEY_NONE = -1
 GZ_ENUM_CONST_END(SurfaceColorKey)
+
+// Another object owns the DirectDraw surfaces, so they are not released.
+GZ_ENUM_CONST_BEGIN(SurfaceFlag)
+    SURFACE_FLAG_BORROWED = 0x1
+GZ_ENUM_CONST_END(SurfaceFlag)
 
 GZ_ENUM_BEGIN(FileImageFormat)
     FMT_BMP = 1,

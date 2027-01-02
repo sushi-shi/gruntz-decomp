@@ -325,7 +325,7 @@ b32 CSmackMgr::Open(
 
 RVA(0x0017c790, 0x14a)
 MoviePlaybackResult CSmackMgr::Play(MoviePumpFlags pumpFlags, i32 count) {
-    if (!m_initialized || count < -1 || count == 0) {
+    if (!m_initialized || count < MOVIE_LOOP_ENDLESS || count == 0) {
         return MOVIE_RESULT_ERROR;
     }
     m_loopCount = 1;
@@ -362,7 +362,7 @@ MoviePlaybackResult CSmackMgr::Play(MoviePumpFlags pumpFlags, i32 count) {
             if (NextFrame()) {
                 continue;
             }
-            if (count != -1 && ++m_loopCount > count) {
+            if (count != MOVIE_LOOP_ENDLESS && ++m_loopCount > count) {
                 return MOVIE_RESULT_FINISHED;
             }
             SmackSoundOnOff(m_smackHandle, 0);
@@ -374,7 +374,7 @@ MoviePlaybackResult CSmackMgr::Play(MoviePumpFlags pumpFlags, i32 count) {
 
 RVA(0x0017c8e0, 0xca)
 b32 CSmackMgr::PlayFrame(IDirectDrawSurface* target, i32 loops) {
-    if (!target || !m_initialized || loops < -1 || loops == 0) {
+    if (!target || !m_initialized || loops < MOVIE_LOOP_ENDLESS || loops == 0) {
         return false;
     }
     b32 result = true;
@@ -386,7 +386,7 @@ b32 CSmackMgr::PlayFrame(IDirectDrawSurface* target, i32 loops) {
         m_primary = target;
         result = NextFrame();
         if (!result) {
-            if (loops == -1 || ++m_loopCount <= loops) {
+            if (loops == MOVIE_LOOP_ENDLESS || ++m_loopCount <= loops) {
                 SmackSoundOnOff(m_smackHandle, 0);
                 SmackGoto(m_smackHandle, 1);
                 SmackSoundOnOff(m_smackHandle, 1);
@@ -839,7 +839,7 @@ b32 CSmackMgr::ClearPlaylist() {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017d720, 0x188)
 MoviePlaybackResult CSmackMgr::PlayList(i32 loops) {
-    if (!m_initialized || loops < -1 || loops == 0) {
+    if (!m_initialized || loops < MOVIE_LOOP_ENDLESS || loops == 0) {
         return MOVIE_RESULT_ERROR;
     }
     i32 iter = 1;

@@ -11,6 +11,11 @@ GZ_ENUM_CONST_BEGIN(SoundTaskTag)
     SOUND_TASK_TAG_ALL = 0xffff
 GZ_ENUM_CONST_END(SoundTaskTag)
 
+// A time argument that stands for timeGetTime().
+GZ_ENUM_CONST_BEGIN(SoundTime)
+    SOUND_TIME_NOW = -1
+GZ_ENUM_CONST_END(SoundTime)
+
 class CDirectSoundBuffer;
 
 struct SoundTask : public CBaseListItem {

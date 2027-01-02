@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Enums.h>
 #include <Ints.h>
 #include <Wap32/WapObj.h>
 
@@ -11,6 +12,10 @@
 class CWap;
 
 struct CDDPalette; // The class key is ABI-significant in MSVC mangling.
+
+GZ_ENUM_CONST_BEGIN(PaletteResourceFlag)
+    PALETTE_RESOURCE_IDENTITY = 0x1
+GZ_ENUM_CONST_END(PaletteResourceFlag)
 
 struct CDDrawPaletteResource : public CWapObj {
     CDDPalette* m_palette;

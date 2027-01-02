@@ -29,6 +29,7 @@ class CDynamicMgr;
 class CWap;
 
 GZ_ENUM_CONST_BEGIN(LevelPlaneLayout)
+    PLANE_INDEX_NONE = -1,
     LEVEL_EXTENDED_PLANE_COUNT = 4
 GZ_ENUM_CONST_END(LevelPlaneLayout)
 

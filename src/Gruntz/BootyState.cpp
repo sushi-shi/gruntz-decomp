@@ -1489,14 +1489,16 @@ b32 CBootyState::OnRestore() {
     if (imagez == NULL) {
         return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "BOOTY", "_") == -1) {
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "BOOTY", "_")
+        == IMAGE_RELOAD_FAILED) {
         return false;
     }
     imagez = m_gruntResources->GetDirFromPath("IMAGEZ");
     if (imagez == NULL) {
         return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "GRUNTZ", "_") == -1) {
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "GRUNTZ", "_")
+        == IMAGE_RELOAD_FAILED) {
         return false;
     }
     if (m_sequencePhase != BOOTYSEQ_SECRET_BONUS) {
@@ -2452,21 +2454,24 @@ b32 CMultiBootyState::OnRestore() {
     if (imagez == NULL) {
         return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "BOOTY", "_") == -1) {
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "BOOTY", "_")
+        == IMAGE_RELOAD_FAILED) {
         return false;
     }
     imagez = m_gruntResources->GetDirFromPath("IMAGEZ");
     if (imagez == NULL) {
         return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "GRUNTZ", "_") == -1) {
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "GRUNTZ", "_")
+        == IMAGE_RELOAD_FAILED) {
         return false;
     }
     imagez = m_levelResources->GetDirFromPath("IMAGEZ");
     if (imagez == NULL) {
         return false;
     }
-    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "LEVEL", "_") == -1) {
+    if (m_world->GetImageRegistry()->ReloadImageSetsFromTree(imagez, "LEVEL", "_")
+        == IMAGE_RELOAD_FAILED) {
         return false;
     }
     if (!LoadScreen("multi", 0, 0, 0, 0, true)) {

@@ -62,7 +62,7 @@ b32 CSprite::SetSoundCueByName(const char* name) {
 RVA(0x00150660, 0x49)
 void CSprite::BltDirty(CVirtPage* dst, CVirtPage* src) {
     m_lastDirty = m_dirty;
-    if (m_dirty.m_armed != -1) {
+    if (m_dirty.m_armed != DIRTY_RECT_INVALID) {
         RECT* r = &m_dirty.m_rect;
         // Retail bug: m_rect holds the last column and row of the picture, but BltFast stops in
         // front of them, so these two stay on the screen.

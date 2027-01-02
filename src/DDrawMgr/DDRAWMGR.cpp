@@ -577,9 +577,9 @@ DisplayResolution
 CDirectDrawMgr::FindSmallestFittingResolution(u32 minWidth, u32 minHeight, ColorDepth colorDepth) {
     DisplayResolution resolution;
     i32 idx = FindFirstFittingResolutionIndex(minWidth, minHeight, colorDepth);
-    if (idx == -1) {
-        resolution.m_width = -1;
-        resolution.m_height = -1;
+    if (idx == RESOLUTION_NONE) {
+        resolution.m_width = RESOLUTION_NONE;
+        resolution.m_height = RESOLUTION_NONE;
         return resolution;
     }
     DDSURFACEDESC* mode = GetModeDesc(idx);
@@ -594,7 +594,7 @@ i32 CDirectDrawMgr::FindFirstFittingResolutionIndex(
     u32 minHeight,
     ColorDepth colorDepth
 ) {
-    i32 result = -1;
+    i32 result = RESOLUTION_NONE;
     for (i32 i = m_displayModes.GetUpperBound(); i >= 0; i--) {
         DDSURFACEDESC* mode = GetModeDesc(i);
         if (mode->dwWidth >= minWidth && mode->dwHeight >= minHeight
@@ -614,14 +614,14 @@ i32 CDirectDrawMgr::FindResolutionIndex(i32 width, i32 height, ColorDepth colorD
             return i;
         }
     }
-    return -1;
+    return RESOLUTION_NONE;
 }
 
 RVA(0x00143510, 0x71)
 DisplayResolution CDirectDrawMgr::FindNextResolution(i32 width, i32 height, ColorDepth colorDepth) {
     DisplayResolution resolution;
     i32 idx = FindResolutionIndex(width, height, colorDepth);
-    if (idx != -1 && idx < m_displayModes.GetSize()) {
+    if (idx != RESOLUTION_NONE && idx < m_displayModes.GetSize()) {
         for (idx++; idx < m_displayModes.GetSize(); idx++) {
             DDSURFACEDESC* mode = GetModeDesc(idx);
             if (mode->ddpfPixelFormat.dwRGBBitCount == IDX(colorDepth)) {
@@ -631,8 +631,8 @@ DisplayResolution CDirectDrawMgr::FindNextResolution(i32 width, i32 height, Colo
             }
         }
     }
-    resolution.m_width = -1;
-    resolution.m_height = -1;
+    resolution.m_width = RESOLUTION_NONE;
+    resolution.m_height = RESOLUTION_NONE;
     return resolution;
 }
 
@@ -641,7 +641,7 @@ DisplayResolution
 CDirectDrawMgr::FindPreviousResolution(i32 width, i32 height, ColorDepth colorDepth) {
     DisplayResolution resolution;
     i32 idx = FindResolutionIndex(width, height, colorDepth);
-    if (idx != -1 && idx < m_displayModes.GetSize()) {
+    if (idx != RESOLUTION_NONE && idx < m_displayModes.GetSize()) {
         for (idx--; idx >= 0; idx--) {
             DDSURFACEDESC* mode = GetModeDesc(idx);
             if (mode->ddpfPixelFormat.dwRGBBitCount == IDX(colorDepth)) {
@@ -651,8 +651,8 @@ CDirectDrawMgr::FindPreviousResolution(i32 width, i32 height, ColorDepth colorDe
             }
         }
     }
-    resolution.m_width = -1;
-    resolution.m_height = -1;
+    resolution.m_width = RESOLUTION_NONE;
+    resolution.m_height = RESOLUTION_NONE;
     return resolution;
 }
 

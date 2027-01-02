@@ -1013,7 +1013,7 @@ b32 CDynamicMgr::DeserializeObjects(CArchiver* ar, u32 count, u32 flags) {
         if (obj->GetLogicRecord() == NULL) {
             return false;
         }
-        if (flags & 1) {
+        if (flags & DESERIALIZE_TRACE_NAMES) {
             TRACE("%s\n", static_cast<LPCTSTR>(CString(obj->m_name)));
         }
         if (obj->Archive(ar, SERIAL_LOAD, flags, reinterpret_cast<long>(obj))

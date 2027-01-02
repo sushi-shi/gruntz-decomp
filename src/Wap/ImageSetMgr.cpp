@@ -42,7 +42,7 @@ void CImageSetMgr::Term() {
 }
 
 RVA(0x00154ae0, 0xfc)
-CImage* CImageSetMgr::InsertFrameByKey(CRezItm* rec, const char* key, i32 index, i32 mode) {
+CImage* CImageSetMgr::InsertFrameByKey(CRezItm* rec, const char* key, i32 index, b32 keyed) {
     CImageSet* imageSet = NULL;
     MapLookup(m_imageSetsByName, key, imageSet);
     if (imageSet == NULL) {
@@ -53,7 +53,7 @@ CImage* CImageSetMgr::InsertFrameByKey(CRezItm* rec, const char* key, i32 index,
         }
         m_imageSetsByName.SetAt(key, imageSet);
     }
-    return imageSet->InsertFrame(rec, index, mode);
+    return imageSet->InsertFrame(rec, index, keyed);
 }
 
 RVA(0x00154be0, 0xfc)
@@ -115,8 +115,8 @@ CImage* CImageSetMgr::LoadFrameForImageSet(char* path, CImageSet* imageSet, i32 
 
 RVA(0x00154f20, 0x1b)
 CImage*
-CImageSetMgr::InsertFrameForImageSet(CRezItm* rec, CImageSet* imageSet, i32 index, i32 mode) {
-    return imageSet->InsertFrame(rec, index, mode);
+CImageSetMgr::InsertFrameForImageSet(CRezItm* rec, CImageSet* imageSet, i32 index, b32 keyed) {
+    return imageSet->InsertFrame(rec, index, keyed);
 }
 
 RVA(0x00154f40, 0x20)
@@ -195,7 +195,7 @@ i32 CImageSetMgr::ReloadImageSetsFromTree(CRezDir* dir, const char* name, const 
         i32 reloaded = ReloadImageSetsFromTree(subDir, buf, separator);
         if (reloaded < 0) {
             delete[] buf;
-            return -1;
+            return IMAGE_RELOAD_FAILED;
         }
         count += reloaded;
         subDir = dir->GetNextSubDir(subDir);
@@ -204,9 +204,9 @@ i32 CImageSetMgr::ReloadImageSetsFromTree(CRezDir* dir, const char* name, const 
         CImageSet* imageSet = NULL;
         MapLookup(m_imageSetsByName, name, imageSet);
         if (imageSet != NULL) {
-            if (imageSet->ReloadFramesFromDir(dir) == -1) {
+            if (imageSet->ReloadFramesFromDir(dir) == IMAGE_RELOAD_FAILED) {
                 delete[] buf;
-                return -1;
+                return IMAGE_RELOAD_FAILED;
             }
             if (imageSet->m_frames.GetSize() > 0) {
                 ++count;
