@@ -350,7 +350,7 @@ CMenuSparkle::CMenuSparkle(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("MENU_SPARKLE");
     SwitchAnimationByName("MENU_FORWARD100", 0);
     SET_ANIMATION_ACT("A");
-    m_logicRecord->m_sparkleDelay = GetRandom(s_minSparkleDelayMs, s_maxSparkleDelayMs);
+    m_logicRecord->m_countdown = GetRandom(s_minSparkleDelayMs, s_maxSparkleDelayMs);
 }
 
 RVA_DYNINIT(0x000addc0, 0xa, CMenuSparkle::m_stateMap)
@@ -398,12 +398,12 @@ b32 CMenuSparkle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 RVA(0x000ae2a0, 0x8e)
 i32 CMenuSparkle::Wait() {
     u32 delta = g_frameDelta;
-    if (delta >= m_logicRecord->m_sparkleDelay) {
-        m_logicRecord->m_sparkleDelay = 0;
+    if (delta >= m_logicRecord->m_countdown) {
+        m_logicRecord->m_countdown = 0;
     } else {
-        m_logicRecord->m_sparkleDelay -= delta;
+        m_logicRecord->m_countdown -= delta;
     }
-    if (m_logicRecord->m_sparkleDelay == 0) {
+    if (m_logicRecord->m_countdown == 0) {
         m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     }
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
@@ -423,11 +423,11 @@ i32 CMenuSparkle::Wait() {
 RVA(0x000ae360, 0x6f)
 i32 GameIconFlashEffect(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
-    switch (static_cast<GameIconFlashState>(record->EventCode())) {
+    switch (static_cast<GameIconFlashState>(record->GetState())) {
         case GAME_ICON_FLASH_IDLE:
             obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
             static_cast<CSprite*>(obj)->SetAnimationByName("GAME_ICONFLASH", 0);
-            record->SetEventCode(IDX(GAME_ICON_FLASH_ACTIVE));
+            record->SetState(IDX(GAME_ICON_FLASH_ACTIVE));
             break;
         case GAME_ICON_FLASH_ACTIVE: {
             CAniAdvanceCursor* cursor = &static_cast<CSprite*>(obj)->GetAnimationCursor();

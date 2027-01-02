@@ -48,7 +48,7 @@ CImage* CImageSetMgr::InsertFrameByKey(CRezItm* rec, const char* key, i32 index,
     MapLookup(m_imageSetsByName, key, imageSet);
     if (imageSet == NULL) {
         imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
-        if (!imageSet->SetKey(key)) {
+        if (!imageSet->SetName(key)) {
             delete imageSet;
             return NULL;
         }
@@ -63,7 +63,7 @@ CImage* CImageSetMgr::LoadFrameByKey(char* path, const char* key, i32 index, b32
     MapLookup(m_imageSetsByName, key, imageSet);
     if (imageSet == NULL) {
         imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
-        if (!imageSet->SetKey(key)) {
+        if (!imageSet->SetName(key)) {
             delete imageSet;
             return NULL;
         }
@@ -84,7 +84,7 @@ CImage* CImageSetMgr::CreateDescriptorFrameByKey(
     MapLookup(m_imageSetsByName, key, imageSet);
     if (imageSet == NULL) {
         imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
-        if (!imageSet->SetKey(key)) {
+        if (!imageSet->SetName(key)) {
             delete imageSet;
             return NULL;
         }
@@ -100,7 +100,7 @@ CImageSetMgr::CreateBlankFrameByKey(i32 width, i32 height, const char* key, i32 
     MapLookup(m_imageSetsByName, key, imageSet);
     if (imageSet == NULL) {
         imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
-        if (!imageSet->SetKey(key)) {
+        if (!imageSet->SetName(key)) {
             delete imageSet;
             return NULL;
         }
@@ -165,13 +165,13 @@ i32 CImageSetMgr::LoadImageSetsFromTree(CRezDir* dir, const char* name, const ch
         MapLookup(m_imageSetsByName, name, imageSet);
         if (imageSet == NULL) {
             imageSet = new CImageSet(m_world, m_imageSetsByName.GetCount());
-            if (!imageSet->SetKey(name)) {
+            if (!imageSet->SetName(name)) {
                 delete imageSet;
                 return 0;
             }
             m_imageSetsByName.SetAt(name, imageSet);
         }
-        imageSet->BuildFramesFromArchive(dir);
+        imageSet->LoadFramesFromDir(dir);
         if (imageSet->m_frames.GetSize() == 0) {
             RemoveByKey(name);
         } else {
@@ -205,7 +205,7 @@ i32 CImageSetMgr::ReloadImageSetsFromTree(CRezDir* dir, const char* name, const 
         CImageSet* imageSet = NULL;
         MapLookup(m_imageSetsByName, name, imageSet);
         if (imageSet != NULL) {
-            if (imageSet->ReloadFramesFromArchive(dir) == -1) {
+            if (imageSet->ReloadFramesFromDir(dir) == -1) {
                 delete[] buf;
                 return -1;
             }

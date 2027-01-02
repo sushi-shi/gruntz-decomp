@@ -320,7 +320,7 @@ CPlane* CWorldMgr::ReadObjectPlane(
     const char* name
 ) {
     CPlane* plane = new CPlane(GetWorld(), m_planes.GetSize(), 0);
-    if (!plane->InitGeometry(
+    if (!plane->Init(
             tileColumns,
             tileRows,
             tileWidthPx,
@@ -467,7 +467,7 @@ RVA(0x0015dde0, 0x5c)
 CPlane* CWorldMgr::FindPlaneByName(const char* name) {
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
         CPlane* plane = GetPlane(i);
-        if (stricmp(name, plane->m_planeName) == 0) {
+        if (stricmp(name, plane->m_name) == 0) {
             return plane;
         }
     }
@@ -1428,9 +1428,9 @@ b32 CWorldMgr::ValidateAllPlanes(char* errorText) {
 }
 
 RVA(0x00160f40, 0x23)
-void CWorldMgr::ResolveColorKeys() {
+void CWorldMgr::ResolveFillColors() {
     for (i32 i = 0; i < m_planes.GetSize(); i++) {
-        static_cast<CPlane*>(m_planes[i])->ResolveColorKey();
+        static_cast<CPlane*>(m_planes[i])->ResolveFillColor();
     }
 }
 

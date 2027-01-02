@@ -129,7 +129,7 @@ b32 CMenuTree::DrawActivePage() {
 
 RVA(0x00182ce0, 0x36)
 b32 CMenuTree::PresentFrame() {
-    FlipFrontAndRestoreOverlay(m_world->GetPageMgr());
+    FlipPages(m_world->GetPageMgr());
     return true;
 }
 

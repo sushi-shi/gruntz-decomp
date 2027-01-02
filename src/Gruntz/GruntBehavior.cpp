@@ -251,16 +251,16 @@ void CGrunt::PreprocessState(char*) {
         if ((IsNotAnimationAct("A") && IsNotAnimationAct("K")) || m_entranceTiming.Expired()) {
             m_spawnProtectionActive = false;
             CSprite* sprite = m_object;
-            SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
+            SET_SHADE_OVERRIDE_MODE(sprite, SHADE_PAL_16);
             m_entranceTiming.Stop();
         } else if (m_flashTiming.Expired()) {
             CSprite* sprite = m_object;
             if (sprite->GetShadeMode() == SHADE_PAL_ALPHA_16) {
-                SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
+                SET_SHADE_OVERRIDE_MODE(sprite, SHADE_PAL_16);
             } else {
                 i32 fade = g_ButeMgr.GetInt("Grunt", "FadeTransparency", 192);
                 sprite = m_object;
-                SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
+                SET_SHADE_OVERRIDE_ALPHA(sprite, SHADE_PAL_ALPHA_16, fade);
             }
             i32 flash = g_ButeMgr.GetInt("Grunt", "SafeFlashTime", 50);
             if (g_ButeMgr.GetInt("Grunt", "AccelerateFlash", 0) == 1) {
@@ -600,7 +600,7 @@ void CGrunt::PreprocessState(char*) {
             );
             CSprite* sprite = m_object;
             ShadeMode mode = sprite->GetShadeMode();
-            SET_DRAW_FILL_SPLIT(m_object, sprite, mode, table);
+            SET_SHADE_OVERRIDE_SPLIT(m_object, sprite, mode, table);
         }
         i32 leftMs = static_cast<i32>(m_powerupTiming.Remaining());
         if (leftMs <= 3000) {
@@ -613,7 +613,7 @@ void CGrunt::PreprocessState(char*) {
                     * static_cast<double>(fadeMs) * 0.0003333333333333333
                 );
                 CSprite* sprite = m_object;
-                SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
+                SET_SHADE_OVERRIDE_ALPHA(sprite, SHADE_PAL_ALPHA_16, fade);
             } else {
                 CSprite* sprite = m_object;
                 if (!HAS(sprite->m_stateFlags, SPRITE_STATE_FLASH)) {
@@ -627,7 +627,7 @@ void CGrunt::PreprocessState(char*) {
                     case PICKUP_GHOST: {
                         CSprite* sprite = m_object;
                         m_powerupType = GRUNT_NORMAL;
-                        SET_DRAW_FILL_MODE(sprite, SHADE_PAL_16);
+                        SET_SHADE_OVERRIDE_MODE(sprite, SHADE_PAL_16);
                         break;
                     }
                     case PICKUP_INVULNERABILITY:
@@ -1204,7 +1204,7 @@ i32 CGrunt::Death() {
         UnregisterFromBoard(false);
         i32 decayTime = static_cast<i32>(g_ButeMgr.GetDword("Grunt", "DecayTime", 3000));
         if (m_object->GetShadeMode() == SHADE_PAL_ALPHA_16) {
-            u32 startTime = g_frameTime - m_object->m_fillFraction * decayTime / 256;
+            u32 startTime = g_frameTime - m_object->m_shadeAlpha * decayTime / 256;
             m_idleWindowTiming.m_interval = static_cast<u32>(decayTime);
             m_idleWindowTiming.m_start = startTime;
         } else {
@@ -1216,7 +1216,7 @@ i32 CGrunt::Death() {
             static_cast<double>(elapsed) * 256.0
             / static_cast<double>(g_ButeMgr.GetDword("Grunt", "DecayTime", 3000))
         );
-        SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
+        SET_SHADE_OVERRIDE_ALPHA(sprite, SHADE_PAL_ALPHA_16, fade);
         return 0;
     }
     UnregisterFromBoard(false);
@@ -1239,7 +1239,7 @@ i32 CGrunt::Decay() {
         static_cast<double>(elapsed) * 256.0
         / static_cast<double>(g_ButeMgr.GetDword("Grunt", "DecayTime", 3000))
     );
-    SET_DRAW_FILL_FRACTION(sprite, SHADE_PAL_ALPHA_16, fade);
+    SET_SHADE_OVERRIDE_ALPHA(sprite, SHADE_PAL_ALPHA_16, fade);
     return 0;
 }
 
@@ -2078,11 +2078,11 @@ i32 CGrunt::SetStruck(
         return 0;
     }
 
-    if (g_actNames[m_logicRecord->m_eventCode] == "F" && m_entranceCommitted != false) {
+    if (g_actNames[m_logicRecord->m_state] == "F" && m_entranceCommitted != false) {
         return 0;
     }
     m_busy = true;
-    if (g_actNames[m_logicRecord->m_eventCode] != "O") {
+    if (g_actNames[m_logicRecord->m_state] != "O") {
         SET_ANIMATION_ACT("H");
         CGrunt* attacker = m_gruntMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
         if (attacker != NULL) {

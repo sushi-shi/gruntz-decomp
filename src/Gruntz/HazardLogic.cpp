@@ -553,7 +553,7 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         m_orbitAngle = 0;
     }
     CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(m_object->GetPowerup());
-    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
+    m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, fill);
     m_orbitCenterObject = NULL;
     CLEAR_HIT_RECT
     m_targetPlayerIndex = -1;
@@ -719,7 +719,7 @@ b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         case SERIAL_POSTLOAD: {
             CSprite* o = m_object;
             CShadeTable* fill = reg->GetLightMgr()->GetShadeTable(o->GetPowerup());
-            o->SetDrawFillReversed(SHADE_DST_BY_SRC_16, fill);
+            o->SetShadeTableAndMode(SHADE_DST_BY_SRC_16, fill);
             break;
         }
     }
@@ -1130,7 +1130,7 @@ inline void CPathHazard::UpdateFlash() {
             m_flashActive = false;
         }
         CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(shade);
-        m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
+        m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, fill);
     }
 }
 
@@ -1209,7 +1209,7 @@ i32 CPathHazard::Stopped() {
         // Retail bug: every hazard with a path gets here, not only the rain cloud. A UFO that has
         // waited at a point is drawn like a cloud from then on.
         CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
-        m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
+        m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, fill);
         SetNextDestination();
         SET_ANIMATION_ACT("A");
         m_flashActive = false;
@@ -1262,7 +1262,7 @@ b32 CPathHazard::SetNextDestination() {
 RVA(0x000b49b0, 0xa8)
 CRainCloud::CRainCloud(CDynamic* obj) : CPathHazard(obj) {
     CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
-    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
+    m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, fill);
     SwitchAnimationByName("LEVEL_RAINCLOUD", 0);
     SET_HIT_RECT(1)
 }
@@ -1297,7 +1297,7 @@ CUFO::CUFO(CDynamic* obj) : CPathHazard(obj) {
         }
     }
     CSprite* o = m_object;
-    SET_DRAW_FILL_FRACTION(o, SHADE_ALPHA_16, UFO_ALPHA);
+    SET_SHADE_OVERRIDE_ALPHA(o, SHADE_ALPHA_16, UFO_ALPHA);
     CLEAR_HIT_RECT
 }
 
@@ -1308,7 +1308,7 @@ b32 CUFO::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     }
     if (mode == SERIAL_POSTLOAD) {
         CSprite* o = m_object;
-        SET_DRAW_FILL_FRACTION(o, SHADE_ALPHA_16, UFO_ALPHA);
+        SET_SHADE_OVERRIDE_ALPHA(o, SHADE_ALPHA_16, UFO_ALPHA);
     }
     return true;
 }
@@ -1320,7 +1320,7 @@ b32 CRainCloud::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     }
     if (mode == SERIAL_POSTLOAD) {
         CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
-        m_object->SetDrawFill(SHADE_DST_BY_SRC_16, fill);
+        m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, fill);
     }
     return true;
 }

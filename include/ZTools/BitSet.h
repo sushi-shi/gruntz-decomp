@@ -23,7 +23,7 @@ public:
 
     zBitSet& operator=(const zBitSet& that);
     zBitSet& operator+=(u32 idx) {
-        if (idx >= m_capacity) {
+        if (idx >= max) {
             return extend(idx);
         }
         body()[idx >> BITARRAY_WORD_SHIFT] |= 1u << (idx & BITARRAY_BIT_MASK);
@@ -32,7 +32,7 @@ public:
     zBitSet& operator+=(const zBitSet& that);
 
     i32 operator()(u32 idx) const {
-        if (idx >= m_capacity) {
+        if (idx >= max) {
             return 0;
         }
         return (body()[idx >> BITARRAY_WORD_SHIFT] & (1u << (idx & BITARRAY_BIT_MASK))) != 0;
@@ -40,16 +40,16 @@ public:
 
 private:
     u32* body() const {
-        return m_capacity > UPB ? m_words : const_cast<u32*>(&m_inline);
+        return max > UPB ? _body : const_cast<u32*>(&m_inline);
     }
     zBitSet& extend(u32 idx);
     i32 fixup(u32 nbits);
     i32 realloc(u32 nbits);
 
     static u32 defcap;
-    u32 m_capacity;
+    u32 max;
     union {
-        u32* m_words;
+        u32* _body;
         u32 m_inline;
     };
     static zErrHandler ceh;

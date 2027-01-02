@@ -357,7 +357,7 @@ i32 CPlay::LoadWorld(i32 unused) {
             return 0;
         }
     }
-    m_world->GetLevel()->ResolveColorKeys();
+    m_world->GetLevel()->ResolveFillColors();
     m_world->GetLevel()->AddFlags(4);
     g_backView = m_world->GetLevel()->FindPlaneByName("BACK");
     return 1;

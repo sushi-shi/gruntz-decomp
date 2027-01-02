@@ -403,7 +403,7 @@ b32 CInGameIcon::SetColor() {
     } else {
         return true;
     }
-    m_object->SetDrawFill(SHADE_PAL_16, palette);
+    m_object->SetShadeOverride(SHADE_PAL_16, palette);
     return true;
 }
 
@@ -490,7 +490,7 @@ i32 CInGameIcon::Idle() {
     } else if ((pickupType == PICKUP_WAND || pickupType == PICKUP_SCROLL)
                && m_object->GetFaceDirection() == IDX(SPELL_RANDOM)
                && m_colorCycleTimer.Expired()) {
-        m_object->SetDrawFill(
+        m_object->SetShadeOverride(
             SHADE_PAL_16,
             g_pGruntzMgr->GruntPalettes()
                 ->GetShadeTable(g_pGruntzMgr->GetRandomNumber(0, TINT_COUNT - 1), false)

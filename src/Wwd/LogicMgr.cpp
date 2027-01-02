@@ -11,37 +11,37 @@
 RVA(0x00165210, 0xa2)
 void CLogicMgr::Term() {
     CObject* value = NULL;
-    POSITION pos = m_templatesByName.GetStartPosition();
+    POSITION pos = m_logicsByName.GetStartPosition();
     CString key;
     while (pos != NULL) {
-        m_templatesByName.GetNextAssoc(pos, key, value);
+        m_logicsByName.GetNextAssoc(pos, key, value);
         if (value != NULL) {
             delete static_cast<CLogic*>(value);
         }
     }
-    m_templatesByName.RemoveAll();
+    m_logicsByName.RemoveAll();
 }
 
 RVA(0x001652c0, 0x92)
-CLogic* CLogicMgr::RegisterLogicType(LogicRecordDispatchFn dispatch, const char* key, i32 flags) {
-    CLogic* logic = new CLogic(GetWorld(), m_templatesByName.GetCount());
+CLogic* CLogicMgr::AddLogic(LogicDispatchFn dispatch, const char* key, i32 flags) {
+    CLogic* logic = new CLogic(GetWorld(), m_logicsByName.GetCount());
     if (!logic->Init(dispatch, flags)) {
         if (logic != NULL) {
             delete logic;
         }
         return NULL;
     }
-    m_templatesByName[key] = logic;
+    m_logicsByName[key] = logic;
     return logic;
 }
 
 RVA(0x00165360, 0xf1)
-CString CLogicMgr::FindLogicTypeKey(CLogic* logic) {
+CString CLogicMgr::FindLogicKey(CLogic* logic) {
     CObject* value = NULL;
-    POSITION pos = m_templatesByName.GetStartPosition();
+    POSITION pos = m_logicsByName.GetStartPosition();
     CString key;
     while (pos != NULL) {
-        m_templatesByName.GetNextAssoc(pos, key, value);
+        m_logicsByName.GetNextAssoc(pos, key, value);
         if (value != NULL && static_cast<CLogic*>(value)->GetDispatch() == logic->GetDispatch()) {
             return key;
         }

@@ -3471,7 +3471,7 @@ b32 CGruntMgr::SpawnToyBox(i32 x, i32 y, i32 playerIndex, PickupType toyType, i3
     POSITION pos = children->GetHeadPosition();
     while (pos != NULL) {
         CDynamic* obj = children->GetNextObject(pos);
-        LogicRecordDispatchFn dispatch = obj->GetLogicRecord()->GetDispatch();
+        LogicDispatchFn dispatch = obj->GetLogicRecord()->GetDispatch();
         if (dispatch == InGameIcon || dispatch == InGameText) {
             i32 ox = obj->m_screenX >> TILE_SHIFT_PX;
             i32 oy = obj->m_screenY >> TILE_SHIFT_PX;
@@ -3953,8 +3953,8 @@ b32 CGruntMgr::AffectGruntzInRadius(
         y - radiusTiles * TILE_SIZE_PX - GRUNT_BODY_HALF_PX,
         y + radiusTiles * TILE_SIZE_PX + GRUNT_BODY_HALF_PX
     );
-    i32 maxTileX = m_world->GetLevel()->m_mainPlane->GetTileColumns() - 2;
-    i32 maxTileY = m_world->GetLevel()->m_mainPlane->GetTileRows() - 2;
+    i32 maxTileX = m_world->GetLevel()->m_mainPlane->GetTilesWide() - 2;
+    i32 maxTileY = m_world->GetLevel()->m_mainPlane->GetTilesHigh() - 2;
 
     for (i32 playerIndex = 0; playerIndex < PLAYER_SLOT_COUNT; playerIndex++) {
         for (i32 unitIndex = 0; unitIndex < TM_UNITS_PER_PLAYER; unitIndex++) {

@@ -65,7 +65,7 @@ b32 CLogic::Save(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
-    ar->Write(&m_eventCode, sizeof(m_eventCode));
+    ar->Write(&m_state, sizeof(m_state));
     ar->Write(&m_timeDelay, sizeof(m_timeDelay));
     ar->Write(&m_frameDelay, sizeof(m_frameDelay));
     ar->Write(&m_userFlags, sizeof(m_userFlags));
@@ -116,7 +116,7 @@ b32 CLogic::Save(CArchiver* ar) {
     ar->Write(&m_userRect2, sizeof(m_userRect2));
     ar->Write(&m_scratchRect3, sizeof(m_scratchRect3));
     ar->Write(&m_scratchRect4, sizeof(m_scratchRect4));
-    ar->Write(&m_sparkleDelay, sizeof(m_sparkleDelay));
+    ar->Write(&m_countdown, sizeof(m_countdown));
     ar->Write(&m_scratchDelay1, sizeof(m_scratchDelay1));
     ar->Write(&m_scratchDelay2, sizeof(m_scratchDelay2));
     ar->Write(&m_scratchDelay3, sizeof(m_scratchDelay3));
@@ -143,7 +143,7 @@ b32 CLogic::Load(CArchiver* ar) {
     if (ar == NULL) {
         return false;
     }
-    ar->Read(&m_eventCode, sizeof(m_eventCode));
+    ar->Read(&m_state, sizeof(m_state));
     ar->Read(&m_timeDelay, sizeof(m_timeDelay));
     ar->Read(&m_frameDelay, sizeof(m_frameDelay));
     ar->Read(&m_userFlags, sizeof(m_userFlags));
@@ -194,7 +194,7 @@ b32 CLogic::Load(CArchiver* ar) {
     ar->Read(&m_userRect2, sizeof(m_userRect2));
     ar->Read(&m_scratchRect3, sizeof(m_scratchRect3));
     ar->Read(&m_scratchRect4, sizeof(m_scratchRect4));
-    ar->Read(&m_sparkleDelay, sizeof(m_sparkleDelay));
+    ar->Read(&m_countdown, sizeof(m_countdown));
     ar->Read(&m_scratchDelay1, sizeof(m_scratchDelay1));
     ar->Read(&m_scratchDelay2, sizeof(m_scratchDelay2));
     ar->Read(&m_scratchDelay3, sizeof(m_scratchDelay3));

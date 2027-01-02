@@ -126,7 +126,7 @@ i32 CWwdSpatialMgr::ActivateKeepActiveFromGrid(CWwdGrid* grid) {
         CDynamic* object = region->m_object;
         if (object->HasFlags(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE)
             || HAS(
-                static_cast<LogicRecordFlags>(object->GetLogicRecord()->m_flags),
+                static_cast<LogicFlags>(object->GetLogicRecord()->m_flags),
                 LOGIC_RECORD_FLAG_KEEP_ACTIVE
             )) {
             m_activeGroup->InsertSorted(object, true);
@@ -179,7 +179,7 @@ i32 CWwdSpatialMgr::DeactivateOutside(i32 centerX, i32 centerY) {
                 || centerY > m_levelBounds.bottom + OUTSIDE_LEVEL_MARGIN_Y) {
                 if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED)) {
                     CLogic* record = obj->GetLogicRecord();
-                    record->SetLogicEvent(ACT_OBJECT_REMOVED);
+                    record->SetLogicState(ACT_OBJECT_REMOVED);
                     record->Dispatch(obj);
                 }
                 m_activeGroup->UnregisterObjectAt(cur, obj);

@@ -103,7 +103,7 @@ CObjectDropper::CObjectDropper(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         m_dropScope = OBJECT_DROP_PLAYER_ZERO_ONLY;
     }
-    m_object->SetDrawFill(
+    m_object->SetShadeOverride(
         SHADE_DST_BY_SRC_16,
         g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK)
     );
@@ -242,7 +242,7 @@ b32 CObjectDropper::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Read(&m_dropScope, sizeof(m_dropScope));
             break;
         case SERIAL_POSTLOAD:
-            m_object->SetDrawFill(
+            m_object->SetShadeOverride(
                 SHADE_DST_BY_SRC_16,
                 g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK)
             );
@@ -385,7 +385,7 @@ CDroppedObjectShadow::CDroppedObjectShadow(CDynamic* obj) : CUserLogic(obj), CWa
     SetImageSetByName("LEVEL_OBJECTDROPPER_SHADOW");
     SwitchAnimationByName("LEVEL_DROPPEDOBJECTSHADOW", false);
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
-    m_object->SetDrawFill(
+    m_object->SetShadeOverride(
         SHADE_DST_BY_SRC_16,
         g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK)
     );
@@ -433,7 +433,7 @@ RVA(0x000c7b40, 0x76)
 b32 CDroppedObjectShadow::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     SERIALIZE_USER_LOGIC_AND_ANIMATION_STATE_OR_RETURN(ar, mode, typeId, object)
     if (mode == SERIAL_POSTLOAD) {
-        m_object->SetDrawFill(
+        m_object->SetShadeOverride(
             SHADE_DST_BY_SRC_16,
             g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK)
         );

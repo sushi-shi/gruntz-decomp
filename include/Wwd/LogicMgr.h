@@ -21,13 +21,13 @@ public:
     virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
-    virtual CLogic* RegisterLogicType(LogicRecordDispatchFn dispatch, const char* key, i32 flags);
+    virtual CLogic* AddLogic(LogicDispatchFn dispatch, const char* key, i32 flags);
 
     CLogic* GetLogic(const char* key);
 
-    CString FindLogicTypeKey(CLogic* record);
+    CString FindLogicKey(CLogic* record);
 
-    CMapStringToOb m_templatesByName;
+    CMapStringToOb m_logicsByName;
 };
 
 #endif // GRUNTZ_DDRAWMGR_LOGICMGR_H

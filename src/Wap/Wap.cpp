@@ -216,7 +216,7 @@ b32 CWap::SaveSnapshot(
     }
     SetSerializationCallback(callback);
 
-    CFileMem archive;
+    CFileArchiver archive;
 
     if (!archive.SetName(path, 0, 0)) {
         return false;
@@ -272,7 +272,7 @@ b32 CWap::SaveSnapshot(
         return false;
     }
 
-    archive.Ready();
+    archive.Close();
     return true;
 }
 
@@ -283,7 +283,7 @@ b32 CWap::LoadSnapshot(WorldSerializationCallback callback, const char* path, Lo
     }
     SetSerializationCallback(callback);
 
-    CFileMem archive;
+    CFileArchiver archive;
 
     if (!archive.SetName(path, 1, 0)) {
         return false;
@@ -331,7 +331,7 @@ b32 CWap::LoadSnapshot(WorldSerializationCallback callback, const char* path, Lo
         return false;
     }
 
-    archive.Ready();
+    archive.Close();
     GetLevel()->DeactivateObjects();
     return true;
 }
@@ -368,7 +368,7 @@ b32 CWap::LoadSnapshotHeader(
     if (path == NULL) {
         return false;
     }
-    CFileMem archive;
+    CFileArchiver archive;
     if (!archive.SetName(path, 1, 0)) {
         return false;
     }
@@ -382,7 +382,7 @@ b32 CWap::LoadSnapshotHeader(
     if (data != NULL && dataSize > 0) {
         archive.Read(data, dataSize);
     }
-    archive.Ready();
+    archive.Close();
     return true;
 }
 
@@ -398,5 +398,5 @@ RVA_COMPGEN(0x00157700, 0x1e, ??_GCLogicMgr@@UAEPAXI@Z)
 RVA_COMPGEN(0x001577c0, 0x1e, ??_GCAniMgr@@UAEPAXI@Z)
 RVA_COMPGEN(0x001578b0, 0x51, ??1CArchiver@@UAE@XZ)
 RVA_COMPGEN(0x00157960, 0x1e, ??_GCArchiver@@UAEPAXI@Z)
-RVA_COMPGEN(0x00157980, 0x74, ??1CFileMem@@UAE@XZ)
-RVA_COMPGEN(0x00157a20, 0x1e, ??_GCFileMem@@UAEPAXI@Z)
+RVA_COMPGEN(0x00157980, 0x74, ??1CFileArchiver@@UAE@XZ)
+RVA_COMPGEN(0x00157a20, 0x1e, ??_GCFileArchiver@@UAEPAXI@Z)

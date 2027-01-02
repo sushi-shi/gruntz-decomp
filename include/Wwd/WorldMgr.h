@@ -116,7 +116,7 @@ public:
     }
 
     void Draw(CVirtPage* target, CDynamicMgr* objects);
-    void ResolveColorKeys();
+    void ResolveFillColors();
     b32 ValidateAllPlanes(char* errorText);
 
     void SetSpatialDefaults();

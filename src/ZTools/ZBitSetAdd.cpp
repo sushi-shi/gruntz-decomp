@@ -17,12 +17,12 @@ zBitSet& zBitSet::extend(u32 idx) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00193680, 0x5e)
 zBitSet& zBitSet::operator+=(const zBitSet& that) {
-    if (that.m_capacity > m_capacity) {
-        if (!realloc(that.m_capacity)) {
+    if (that.max > max) {
+        if (!realloc(that.max)) {
             return *this;
         }
     }
-    i32 nwords = (that.m_capacity + 1) >> BITARRAY_WORD_SHIFT;
+    i32 nwords = (that.max + 1) >> BITARRAY_WORD_SHIFT;
     const u32* obuf = that.body();
     u32* tbuf = body();
     for (i32 i = 0; i < nwords; i++) {

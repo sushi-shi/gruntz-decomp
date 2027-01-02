@@ -241,8 +241,8 @@ b32 CTileTriggerLogic::Toggle() {
 
         case TILEKIND_REDPYRAMID_DOWN:
         case TILEKIND_REDPYRAMID_UP: {
-            for (i32 gx = 0; gx < world->GetLevel()->m_mainPlane->GetTileColumns(); gx++) {
-                for (i32 gy = 0; gy < world->GetLevel()->m_mainPlane->GetTileRows(); gy++) {
+            for (i32 gx = 0; gx < world->GetLevel()->m_mainPlane->GetTilesWide(); gx++) {
+                for (i32 gy = 0; gy < world->GetLevel()->m_mainPlane->GetTilesHigh(); gy++) {
                     b32 toggled = false;
                     if (world->GetLevel()->LookupTile(gx, gy) == TILEKIND_REDPYRAMID_UP) {
                         g_pGruntzMgr->ChangeTile(gx, gy, IDX(PYRAMIDTILE_RED_UP));

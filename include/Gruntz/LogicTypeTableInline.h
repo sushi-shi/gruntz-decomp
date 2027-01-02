@@ -11,21 +11,21 @@
 RVA(0x00008a40, 0xc8)
 inline void CUserLogic::BuildLogicTypeTable(CDynamic* obj) {
     if (!obj->GetWorld()->GetLogicMgr()->GetLogic("LogicHit")) {
-        obj->GetWorld()->GetLogicMgr()->RegisterLogicType(
+        obj->GetWorld()->GetLogicMgr()->AddLogic(
             LogicHit,
             "LogicHit",
             IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
         );
     }
     if (!obj->GetWorld()->GetLogicMgr()->GetLogic("LogicAttack")) {
-        obj->GetWorld()->GetLogicMgr()->RegisterLogicType(
+        obj->GetWorld()->GetLogicMgr()->AddLogic(
             LogicAttack,
             "LogicAttack",
             IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
         );
     }
     if (!obj->GetWorld()->GetLogicMgr()->GetLogic("LogicBump")) {
-        obj->GetWorld()->GetLogicMgr()->RegisterLogicType(
+        obj->GetWorld()->GetLogicMgr()->AddLogic(
             LogicBump,
             "LogicBump",
             IDX(LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)
@@ -44,7 +44,7 @@ inline void CUserLogic::PostprocessState(char*) {
     if (m_deferredCallback == NULL) {
         return;
     }
-    if (m_gatedCallback != NULL && m_logicRecord->EventCode() == m_gatedCallbackCode) {
+    if (m_gatedCallback != NULL && m_logicRecord->GetState() == m_gatedCallbackCode) {
         (this->*m_gatedCallback)();
         m_gatedCallback = NULL;
     }

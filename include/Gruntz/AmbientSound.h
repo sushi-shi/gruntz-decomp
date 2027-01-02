@@ -60,7 +60,7 @@ public:
         if (m_volumeScale > 0) {
             volume = (volume * m_volumeScale) / 100;
         }
-        volume = LTCLAMP(volume, 0, VOLUME_PCT_MAX);
+        volume = DCLAMP(volume, 0, VOLUME_PCT_MAX);
         if (rampMs == 0) {
             m_sound->SetVolumePercent(volume);
         } else {

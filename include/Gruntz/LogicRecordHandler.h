@@ -10,9 +10,9 @@
 
 #define LOGIC_RECORD_DISPATCH(LEAF)                                                                \
     CLogic* record = owner->GetLogicRecord();                                                      \
-    switch (record->LogicEvent()) {                                                                \
+    switch (record->GetLogicState()) {                                                             \
         case ACT_UNINITIALISED: {                                                                  \
-            record->SetLogicEvent(ACT_LIVE);                                                       \
+            record->SetLogicState(ACT_LIVE);                                                       \
             CUserLogic* sub = new LEAF(owner);                                                     \
             sub->Create();                                                                         \
             record->m_userLogic = sub;                                                             \

@@ -25,11 +25,11 @@ i32 LogicBump(CDynamic* obj) {
 
 RVA(0x0016e4f0, 0x19b)
 i32 DispatchLogicEvent(CUserLogic* ar) {
-    CString* entry = &g_actNames[ar->m_logicRecord->EventCode()];
+    CString* entry = &g_actNames[ar->m_logicRecord->GetState()];
     ar->PreprocessState(entry->GetBuffer(0));
-    ar->ProcessState(ar->m_logicRecord->EventCode());
+    ar->ProcessState(ar->m_logicRecord->GetState());
 
-    entry = &g_actNames[ar->m_logicRecord->EventCode()];
+    entry = &g_actNames[ar->m_logicRecord->GetState()];
     ar->PostprocessState(entry->GetBuffer(0));
     return 1;
 }

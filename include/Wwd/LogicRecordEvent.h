@@ -3,7 +3,7 @@
 
 #include <Enums.h>
 
-GZ_ENUM_BEGIN_SPLIT(LogicRecordEvent, u32)
+GZ_ENUM_BEGIN_SPLIT(LogicState, u32)
     ACT_UNINITIALISED = 0,
     ACT_LIVE = 0x3e8,
     ACT_NONE = 0x3e9,
@@ -14,6 +14,6 @@ GZ_ENUM_BEGIN_SPLIT(LogicRecordEvent, u32)
     ACT_AFTER_SAVE = 0x51,
     ACT_AFTER_LOAD = 0x52,
     ACT_AFTER_LOAD_REFERENCES = 0x53
-GZ_ENUM_END_SPLIT(LogicRecordEvent, u32)
+GZ_ENUM_END_SPLIT(LogicState, u32)
 
 #endif // GRUNTZ_WWD_LOGICRECORDEVENT_H

@@ -71,7 +71,7 @@ b32 CDynamic::Setup(i32 x, i32 y, i32 sortKey, CLogic* logicTemplate) {
     m_region.SetObject(this);
     m_region.m_position.x = m_screenX;
     m_region.m_position.y = m_screenY;
-    LogicRecordFlags logicFlags = static_cast<LogicRecordFlags>(GetLogicRecord()->m_flags);
+    LogicFlags logicFlags = static_cast<LogicFlags>(GetLogicRecord()->m_flags);
     if (HAS(logicFlags, LOGIC_RECORD_FLAG_LARGE_ACTIVE_REGION)) {
         AddFlags(IDX(WWD_GAME_OBJECT_FLAG_LARGE_ACTIVE_REGION));
     } else if (HAS(logicFlags, LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION)) {
@@ -157,7 +157,7 @@ b32 CDynamic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             if (!PrepareSave(ar)) {
                 return false;
             }
-            if (!NotifyForEventCode(ACT_PREPARE_SAVE)) {
+            if (!DispatchState(ACT_PREPARE_SAVE)) {
                 return false;
             }
             break;
@@ -165,7 +165,7 @@ b32 CDynamic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             if (!Serialize(ar)) {
                 return false;
             }
-            if (!NotifyForEventCode(ACT_AFTER_SAVE)) {
+            if (!DispatchState(ACT_AFTER_SAVE)) {
                 return false;
             }
             break;
@@ -173,7 +173,7 @@ b32 CDynamic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             if (!Deserialize(ar)) {
                 return false;
             }
-            if (!NotifyForEventCode(ACT_AFTER_LOAD)) {
+            if (!DispatchState(ACT_AFTER_LOAD)) {
                 return false;
             }
             break;
@@ -181,7 +181,7 @@ b32 CDynamic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             if (!ResolveCarrier(ar)) {
                 return false;
             }
-            if (!NotifyForEventCode(ACT_AFTER_LOAD_REFERENCES)) {
+            if (!DispatchState(ACT_AFTER_LOAD_REFERENCES)) {
                 return false;
             }
             break;
@@ -255,7 +255,7 @@ b32 CDynamic::Serialize(CArchiver* ar) {
     ar->Write(&m_flashCountdown, sizeof(m_flashCountdown));
     ar->Write(&m_flashInterval, sizeof(m_flashInterval));
     ar->Write(&m_shadeMode, sizeof(m_shadeMode));
-    ar->Write(&m_fillFraction, sizeof(m_fillFraction));
+    ar->Write(&m_shadeAlpha, sizeof(m_shadeAlpha));
     ar->Write(&m_hasShadeOverride, sizeof(m_hasShadeOverride));
     ar->Write(&m_clip.left, sizeof(m_clip));
     ar->Write(&m_id, sizeof(m_id));
@@ -264,19 +264,19 @@ b32 CDynamic::Serialize(CArchiver* ar) {
 
     memset(tmp, 0, sizeof(tmp));
     if (m_hitLogic != NULL) {
-        strcpy(tmp, GetWorld()->GetLogicMgr()->FindLogicTypeKey(m_hitLogic));
+        strcpy(tmp, GetWorld()->GetLogicMgr()->FindLogicKey(m_hitLogic));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
 
     memset(tmp, 0, sizeof(tmp));
     if (m_attackLogic != NULL) {
-        strcpy(tmp, GetWorld()->GetLogicMgr()->FindLogicTypeKey(m_attackLogic));
+        strcpy(tmp, GetWorld()->GetLogicMgr()->FindLogicKey(m_attackLogic));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
 
     memset(tmp, 0, sizeof(tmp));
     if (m_bumpLogic != NULL) {
-        strcpy(tmp, GetWorld()->GetLogicMgr()->FindLogicTypeKey(m_bumpLogic));
+        strcpy(tmp, GetWorld()->GetLogicMgr()->FindLogicKey(m_bumpLogic));
     }
     ar->Write(tmp, SERIAL_NAME_LEN);
     return true;
@@ -332,7 +332,7 @@ b32 CDynamic::Deserialize(CArchiver* ar) {
     ar->Read(&m_flashCountdown, sizeof(m_flashCountdown));
     ar->Read(&m_flashInterval, sizeof(m_flashInterval));
     ar->Read(&m_shadeMode, sizeof(m_shadeMode));
-    ar->Read(&m_fillFraction, sizeof(m_fillFraction));
+    ar->Read(&m_shadeAlpha, sizeof(m_shadeAlpha));
     ar->Read(&m_hasShadeOverride, sizeof(m_hasShadeOverride));
     ar->Read(&m_clip.left, sizeof(m_clip));
     ar->Read(&m_id, sizeof(m_id));
@@ -385,7 +385,7 @@ b32 CDynamic::WriteSnapshot(CArchiver* ar, u32 flags) {
     if (GetLogicRecord() == NULL) {
         return false;
     }
-    if (GetLogicRecord()->EventCode() == 0) {
+    if (GetLogicRecord()->GetState() == 0) {
         GetLogicRecord()->Dispatch(this);
     }
 
@@ -411,7 +411,7 @@ b32 CDynamic::WriteSnapshot(CArchiver* ar, u32 flags) {
     snapshot.m_serialTypeId = serialTypeId;
     snapshot.m_logicTypeId = logicTypeId;
 
-    strcpy(snapshot.m_logicTypeName, GetWorld()->GetLogicMgr()->FindLogicTypeKey(m_logicRecord));
+    strcpy(snapshot.m_logicTypeName, GetWorld()->GetLogicMgr()->FindLogicKey(m_logicRecord));
     ar->Write(&snapshot, sizeof(snapshot));
     return true;
 }
@@ -419,16 +419,16 @@ b32 CDynamic::WriteSnapshot(CArchiver* ar, u32 flags) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00151d20, 0x3a)
-b32 CDynamic::NotifyForEventCode(i32 eventCode) {
+b32 CDynamic::DispatchState(i32 eventCode) {
     CLogic* record = GetLogicRecord();
     if (record == NULL) {
         return false;
     }
-    i32 savedEventCode = record->EventCode();
-    record->SetEventCode(eventCode);
+    i32 savedEventCode = record->GetState();
+    record->SetState(eventCode);
     GetLogicRecord()->Dispatch(this);
-    if (GetLogicRecord()->EventCode() == eventCode) {
-        GetLogicRecord()->SetEventCode(savedEventCode);
+    if (GetLogicRecord()->GetState() == eventCode) {
+        GetLogicRecord()->SetState(savedEventCode);
     }
     return true;
 }
@@ -458,7 +458,7 @@ CLogic::~CLogic() {
 }
 
 RVA(0x00151e20, 0x46)
-b32 CLogic::Init(LogicRecordDispatchFn dispatch, i32 flags) {
+b32 CLogic::Init(LogicDispatchFn dispatch, i32 flags) {
     if (dispatch == NULL) {
         return false;
     }

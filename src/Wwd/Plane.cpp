@@ -77,20 +77,20 @@ b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect
     }
 
     m_flags = IDX(pd->m_flags);
-    m_movementXPercent = pd->m_xPercent;
-    m_movementYPercent = pd->m_yPercent;
+    m_xPercent = pd->m_xPercent;
+    m_yPercent = pd->m_yPercent;
     m_scrollCenterX = 0;
     m_scrollCenterY = 0;
     m_zCoord = -999999;
-    m_tileColumns = pd->m_tilesWide;
-    m_tileRows = pd->m_tilesHigh;
+    m_tilesWide = pd->m_tilesWide;
+    m_tilesHigh = pd->m_tilesHigh;
     m_tileWidthPx = pd->m_tilePixelWidth;
     m_tileHeightPx = pd->m_tilePixelHeight;
     m_zCoord = pd->m_zCoord;
     SET_RECT_COMPONENTS(m_viewportRect, bounds->left, bounds->top, bounds->right, bounds->bottom);
     SET_RECT_COMPONENTS(m_tileRect, 0, 0, m_tileWidthPx, m_tileHeightPx);
-    m_planePixelWidth = m_tileWidthPx * m_tileColumns;
-    m_planePixelHeight = m_tileHeightPx * m_tileRows;
+    m_planePixelWidth = m_tileWidthPx * m_tilesWide;
+    m_planePixelHeight = m_tileHeightPx * m_tilesHigh;
 
     if (m_flags & IDX(WWD_PLANE_FLAG_AUTO_TILE_SIZE)) {
         CImageSet* set = (m_imageSets.GetSize() > 0) ? ImageSetAt(0) : NULL;
@@ -101,29 +101,26 @@ b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect
         SetTileSize(pd->m_tilePixelWidth, pd->m_tilePixelHeight);
     }
 
-    strcpy(m_planeName, pd->m_name);
+    strcpy(m_name, pd->m_name);
     m_fillFx.dwFillColor = pd->m_fillColor;
     m_flags = IDX(pd->m_flags);
 
     SetViewportRect(bounds);
 
-    SetScrollScalePercent(
-        static_cast<float>(m_movementXPercent),
-        static_cast<float>(m_movementYPercent)
-    );
+    SetScrollScalePercent(static_cast<float>(m_xPercent), static_cast<float>(m_yPercent));
 
-    m_tileHandles = new unsigned long[m_tileRows * m_tileColumns];
+    m_tileHandles = new unsigned long[m_tilesHigh * m_tilesWide];
     // Byte-forced view of packed WWD storage.
     const unsigned long* cell =
         reinterpret_cast<const unsigned long*>(blockBase + pd->m_tilesOffset);
-    for (u32 t = 0; t < static_cast<u32>(m_tileRows * m_tileColumns); t++) {
+    for (u32 t = 0; t < static_cast<u32>(m_tilesHigh * m_tilesWide); t++) {
         m_tileHandles[t] = *cell;
         cell++;
     }
 
-    m_tileRowOffsets = new i32[m_tileRows];
-    for (i32 c = 0; c < m_tileRows; c++) {
-        m_tileRowOffsets[c] = c * m_tileColumns;
+    m_tileRowOffsets = new i32[m_tilesHigh];
+    for (i32 c = 0; c < m_tilesHigh; c++) {
+        m_tileRowOffsets[c] = c * m_tilesWide;
     }
 
     SetScrollPosition(pd->m_scrollX, pd->m_scrollY);
@@ -137,7 +134,7 @@ b32 CPlane::Read(const WwdPlaneHeader* pd, const char* blockBase, LevelCoordRect
 }
 
 RVA(0x001619f0, 0x1f7)
-b32 CPlane::InitGeometry(
+b32 CPlane::Init(
     i32 tileColumns,
     i32 tileRows,
     i32 tileWidthPx,
@@ -147,8 +144,8 @@ b32 CPlane::InitGeometry(
     LevelCoordRect* viewportRect,
     const char* planeName
 ) {
-    m_tileColumns = tileColumns;
-    m_tileRows = tileRows;
+    m_tilesWide = tileColumns;
+    m_tilesHigh = tileRows;
     m_tileWidthPx = tileWidthPx;
     m_tileHeightPx = tileHeightPx;
     SET_RECT_COMPONENTS(
@@ -158,8 +155,8 @@ b32 CPlane::InitGeometry(
         viewportRect->right,
         viewportRect->bottom
     );
-    m_movementXPercent = movementXPercent;
-    m_movementYPercent = movementYPercent;
+    m_xPercent = movementXPercent;
+    m_yPercent = movementYPercent;
     m_tileRect.left = 0;
     m_tileRect.top = 0;
     m_tileRect.bottom = tileHeightPx;
@@ -176,17 +173,14 @@ b32 CPlane::InitGeometry(
     // so a plane with tiles that are not square is drawn and searched wrong.
     TILE_SHIFT_INTO(m_shiftY, v, tileWidthPx);
     if (planeName != NULL) {
-        strcpy(m_planeName, planeName);
+        strcpy(m_name, planeName);
     }
     SetViewportRect(viewportRect);
-    SetScrollScalePercent(
-        static_cast<float>(m_movementXPercent),
-        static_cast<float>(m_movementYPercent)
-    );
-    m_tileHandles = new unsigned long[m_tileColumns * m_tileRows];
-    m_tileRowOffsets = new i32[m_tileRows];
-    for (i32 i = 0; i < m_tileRows; i++) {
-        m_tileRowOffsets[i] = i * m_tileColumns;
+    SetScrollScalePercent(static_cast<float>(m_xPercent), static_cast<float>(m_yPercent));
+    m_tileHandles = new unsigned long[m_tilesWide * m_tilesHigh];
+    m_tileRowOffsets = new i32[m_tilesHigh];
+    for (i32 i = 0; i < m_tilesHigh; i++) {
+        m_tileRowOffsets[i] = i * m_tilesWide;
     }
     SetScrollPosition(0, 0);
     return true;
@@ -194,7 +188,7 @@ b32 CPlane::InitGeometry(
 
 RVA(0x00161bf0, 0x5e)
 void CPlane::Term() {
-    Prune();
+    ClearObjects();
     CWwdSpatialMgr* g = m_spatialMgr;
     // Retail bug: m_spatialMgr keeps the deleted object, and the destructor clears and deletes it
     // once more.
@@ -305,11 +299,11 @@ void CPlane::SetTileSize(i32 tileWidthPx, i32 tileHeightPx) {
     m_tileWidthPx = tileWidthPx;
     m_tileHeightPx = tileHeightPx;
     SET_RECT_COMPONENTS(m_tileRect, 0, 0, tileWidthPx, tileHeightPx);
-    m_planePixelWidth = m_tileColumns * tileWidthPx;
-    m_planePixelHeight = m_tileRows * tileHeightPx;
+    m_planePixelWidth = m_tilesWide * tileWidthPx;
+    m_planePixelHeight = m_tilesHigh * tileHeightPx;
     i32 v;
     TILE_SHIFT_INTO(m_shiftX, v, tileWidthPx);
-    // Retail bug: as in InitGeometry, the shift of the rows is taken from the width of a tile and
+    // Retail bug: as in Init, the shift of the rows is taken from the width of a tile and
     // not from its height.
     TILE_SHIFT_INTO(m_shiftY, v, tileWidthPx);
 }
@@ -382,13 +376,13 @@ void CPlane::Draw(CVirtPage* ctx) {
     DRAW_CELL(m_tileHandles[rowBase + colL], x, y, &corner);
     x += leftW;
     col = colL + 1;
-    if (col >= m_tileColumns) {
+    if (col >= m_tilesWide) {
         col = 0;
     }
     for (i = nCols; i > 0; i--) {
         DRAW_CELL(m_tileHandles[rowBase + col], x, y, &topSrc);
         x += m_tileWidthPx;
-        if (++col >= m_tileColumns) {
+        if (++col >= m_tilesWide) {
             col = 0;
         }
     }
@@ -400,7 +394,7 @@ void CPlane::Draw(CVirtPage* ctx) {
 
     y += topH;
     row = rowT + 1;
-    if (row >= m_tileRows) {
+    if (row >= m_tilesHigh) {
         row = 0;
     }
     for (i32 r = nRows; r > 0; r--) {
@@ -409,19 +403,19 @@ void CPlane::Draw(CVirtPage* ctx) {
         DRAW_CELL(m_tileHandles[rowBase + colL], x, y, &leftSrc);
         x += leftW;
         col = colL + 1;
-        if (col >= m_tileColumns) {
+        if (col >= m_tilesWide) {
             col = 0;
         }
         for (i = nCols; i > 0; i--) {
             DRAW_CELL(m_tileHandles[rowBase + col], x, y, &m_tileRect);
             x += m_tileWidthPx;
-            if (++col >= m_tileColumns) {
+            if (++col >= m_tilesWide) {
                 col = 0;
             }
         }
         DRAW_CELL(m_tileHandles[rowBase + col], x, y, &rightSrc);
         y += m_tileHeightPx;
-        if (++row >= m_tileRows) {
+        if (++row >= m_tilesHigh) {
             row = 0;
         }
     }
@@ -440,13 +434,13 @@ void CPlane::Draw(CVirtPage* ctx) {
     DRAW_CELL(m_tileHandles[rowBase + colL], x, y, &corner);
     x += leftW;
     col = colL + 1;
-    if (col >= m_tileColumns) {
+    if (col >= m_tilesWide) {
         col = 0;
     }
     for (i = nCols; i > 0; i--) {
         DRAW_CELL(m_tileHandles[rowBase + col], x, y, &botSrc);
         x += m_tileWidthPx;
-        if (++col >= m_tileColumns) {
+        if (++col >= m_tilesWide) {
             col = 0;
         }
     }
@@ -459,7 +453,7 @@ void CPlane::Draw(CVirtPage* ctx) {
 #undef DRAW_CELL
 
 RVA(0x001628d0, 0x12)
-i32 CPlane::Prune() {
+i32 CPlane::ClearObjects() {
     if (m_spatialMgr == NULL) {
         return 0;
     }
@@ -788,8 +782,8 @@ b32 CPlane::ValidateTiles(char* errOut) {
 
     char msg[0x80];
     b32 result = true;
-    for (i32 row = 0; row < m_tileRows; row++) {
-        for (i32 col = 0; col < m_tileColumns; col++) {
+    for (i32 row = 0; row < m_tilesHigh; row++) {
+        for (i32 col = 0; col < m_tilesWide; col++) {
             i32 handle = GetValue(col, row);
             if (handle == s_tileInvisible || static_cast<u32>(handle) == WWD_TILE_FILLED) {
                 continue;
@@ -802,7 +796,7 @@ b32 CPlane::ValidateTiles(char* errOut) {
                     sprintf(
                         msg,
                         "Plane %s: Bad map image set value (%i) at %i,%i\n",
-                        m_planeName,
+                        m_name,
                         setIdx,
                         col,
                         row
@@ -818,7 +812,7 @@ b32 CPlane::ValidateTiles(char* errOut) {
                     sprintf(
                         msg,
                         "Plane %s: Bad map tile value (%i) at %i,%i\n",
-                        m_planeName,
+                        m_name,
                         handle & WWD_TILE_IMAGE_SET_INDEX_MASK,
                         col,
                         row
@@ -832,7 +826,7 @@ b32 CPlane::ValidateTiles(char* errOut) {
 }
 
 RVA(0x00163670, 0x95)
-void CPlane::ResolveColorKey() {
+void CPlane::ResolveFillColor() {
     ColorDepth format = GetWorld()->GetPageMgr()->GetFrontPage()->m_bpp;
     if (format == BPP_PALETTED_8) {
         return;
@@ -911,16 +905,16 @@ b32 CPlane::Save(CArchiver* s) {
     s->Write(&m_zCoord, sizeof(m_zCoord));
     s->Write(&m_scrollPixelX, sizeof(m_scrollPixelX));
     s->Write(&m_scrollPixelY, sizeof(m_scrollPixelY));
-    s->Write(&m_movementXPercent, sizeof(m_movementXPercent));
-    s->Write(&m_movementYPercent, sizeof(m_movementYPercent));
+    s->Write(&m_xPercent, sizeof(m_xPercent));
+    s->Write(&m_yPercent, sizeof(m_yPercent));
 
-    i32 gridSize = m_tileColumns * m_tileRows * sizeof(i32);
+    i32 gridSize = m_tilesWide * m_tilesHigh * sizeof(i32);
     s->Write(&gridSize, sizeof(gridSize));
     s->Write(m_tileHandles, gridSize);
 
     char buf[SERIAL_NAME_LEN];
     memset(buf, 0, sizeof(buf));
-    strcpy(buf, m_planeName);
+    strcpy(buf, m_name);
     s->Write(buf, SERIAL_NAME_LEN);
     return true;
 }
@@ -939,19 +933,19 @@ b32 CPlane::Load(CArchiver* s) {
     s->Read(&m_zCoord, sizeof(m_zCoord));
     s->Read(&m_scrollPixelX, sizeof(m_scrollPixelX));
     s->Read(&m_scrollPixelY, sizeof(m_scrollPixelY));
-    s->Read(&m_movementXPercent, sizeof(m_movementXPercent));
-    s->Read(&m_movementYPercent, sizeof(m_movementYPercent));
+    s->Read(&m_xPercent, sizeof(m_xPercent));
+    s->Read(&m_yPercent, sizeof(m_yPercent));
 
     i32 gridSize = 0;
     s->Read(&gridSize, sizeof(gridSize));
-    if (gridSize != static_cast<i32>(m_tileRows * m_tileColumns * sizeof(i32))) {
+    if (gridSize != static_cast<i32>(m_tilesHigh * m_tilesWide * sizeof(i32))) {
         return false;
     }
     s->Read(m_tileHandles, gridSize);
 
     char buf[SERIAL_NAME_LEN];
     s->Read(buf, SERIAL_NAME_LEN);
-    strcpy(m_planeName, buf);
+    strcpy(m_name, buf);
     return true;
 }
 

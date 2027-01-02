@@ -11,23 +11,22 @@
 RVA(0x0016d2f0, 0xac)
 zBitSet& zBitSet::operator=(const zBitSet& that) {
     if (this != &that) {
-        if (m_capacity != that.m_capacity) {
-            if (m_capacity > UPB) {
-                delete[] m_words;
+        if (max != that.max) {
+            if (max > UPB) {
+                delete[] _body;
             }
-            if (that.m_capacity > UPB) {
-                m_words = static_cast<u32*>(
-                    malloc((that.m_capacity >> BITARRAY_WORD_SHIFT) * sizeof(*m_words))
-                );
-                if (!m_words) {
+            if (that.max > UPB) {
+                _body =
+                    static_cast<u32*>(malloc((that.max >> BITARRAY_WORD_SHIFT) * sizeof(*_body)));
+                if (!_body) {
                     handle(_nomem, 0xc);
-                    m_capacity = UPB;
+                    max = UPB;
                     return *this;
                 }
             }
-            m_capacity = that.m_capacity;
+            max = that.max;
         }
-        memmove(body(), that.body(), m_capacity >> 3);
+        memmove(body(), that.body(), max >> 3);
     }
     return *this;
 }

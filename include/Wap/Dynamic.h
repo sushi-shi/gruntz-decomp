@@ -54,7 +54,7 @@ public:
     void NotifyAttack(CDynamic* target);
     i32 NotifyBump(CDynamic* other) {
         m_bumpSource = other;
-        LogicRecordDispatchFn dispatch = m_bumpLogic->GetDispatch();
+        LogicDispatchFn dispatch = m_bumpLogic->GetDispatch();
         return dispatch(this);
     }
 
@@ -177,7 +177,7 @@ public:
     void AddLogicHit(char* key);
     void AddLogicAttack(char* key);
     void AddLogicBump(char* key);
-    b32 NotifyForEventCode(i32 eventCode);
+    b32 DispatchState(i32 eventCode);
 
     const i32& GetSortKey() const {
         return m_sortKey;

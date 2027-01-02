@@ -24,7 +24,7 @@ inline i32 CWwdSpatialMgr::DeactivateIfOutside(
     if (HAS(flags, WWD_GAME_OBJECT_FLAG_DELETE_ON_DEACTIVATE)) {
         if (HAS(flags, WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED)) {
             CLogic* record = obj->GetLogicRecord();
-            record->SetLogicEvent(ACT_OBJECT_REMOVED);
+            record->SetLogicState(ACT_OBJECT_REMOVED);
             record->Dispatch(obj);
         }
         m_activeGroup->UnregisterObjectAt(pos, obj);
@@ -32,11 +32,11 @@ inline i32 CWwdSpatialMgr::DeactivateIfOutside(
     } else {
         if (HAS(flags, WWD_GAME_OBJECT_FLAG_DISPATCH_LEAVE_ACTIVE_REGION)) {
             CLogic* record = obj->GetLogicRecord();
-            i32 saved = record->EventCode();
-            record->SetLogicEvent(ACT_LEAVE_ACTIVE_REGION);
+            i32 saved = record->GetState();
+            record->SetLogicState(ACT_LEAVE_ACTIVE_REGION);
             record->Dispatch(obj);
-            if (record->LogicEvent() == ACT_LEAVE_ACTIVE_REGION) {
-                record->SetEventCode(saved);
+            if (record->GetLogicState() == ACT_LEAVE_ACTIVE_REGION) {
+                record->SetState(saved);
             }
         }
         m_activeGroup->DeactivateObjectAt(pos, region->m_object);

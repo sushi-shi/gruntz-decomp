@@ -21,7 +21,7 @@ GZ_ENUM_CONST_BEGIN(RasterLimits)
     RASTER_ROW_COUNT = 4096
 GZ_ENUM_CONST_END(RasterLimits)
 
-b32 RotateRasterize(
+b32 DrawTexturedPolygonClipped(
     ClipVtx* verts,
     i32 n,
     CDirectDrawSurface* dst,

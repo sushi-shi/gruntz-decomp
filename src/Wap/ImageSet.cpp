@@ -122,7 +122,7 @@ void CImageSet::AddFrameAt(CObject* elem, i32 index) {
 }
 
 RVA(0x001521f0, 0xbc)
-i32 CImageSet::BuildFramesFromArchive(CRezDir* tab) {
+i32 CImageSet::LoadFramesFromDir(CRezDir* tab) {
     i32 count = 0;
     CRezTyp* sym = tab->GetFirstType();
     while (sym != NULL) {
@@ -153,7 +153,7 @@ i32 CImageSet::BuildFramesFromArchive(CRezDir* tab) {
 }
 
 RVA(0x001522b0, 0xf7)
-i32 CImageSet::ReloadFramesFromArchive(CRezDir* tab) {
+i32 CImageSet::ReloadFramesFromDir(CRezDir* tab) {
 
     i32 matched = 0;
     i32 liveFrames = 0;

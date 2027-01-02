@@ -158,7 +158,7 @@ void ImageRotateBlit(
     mtx[3].m_u = static_cast<float>(sq[0]);
     mtx[3].m_v = static_cast<float>(sq[3]);
 
-    RotateRasterize(
+    DrawTexturedPolygonClipped(
         mtx,
         4,
         dst,
@@ -281,7 +281,7 @@ b32 ClipPolygonToRect(
 }
 
 RVA(0x00146550, 0x4ca)
-b32 RotateRasterize(
+b32 DrawTexturedPolygonClipped(
     ClipVtx* verts,
     i32 n,
     CDirectDrawSurface* dst,

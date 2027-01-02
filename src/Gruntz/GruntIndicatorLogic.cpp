@@ -349,7 +349,7 @@ b32 CGruntPowerupSprite::Init(CPoint identity, i32 powerupId) {
     m_gruntIdentity.m_unitIndex = identity.y;
     m_powerupId = powerupId;
     CShadeTable* shadeTable = g_pGruntzMgr->GetLightMgr()->GetShadeTable(powerupId);
-    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, shadeTable);
+    m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, shadeTable);
     m_wwdObject->Show();
     SET_ANIMATION_ACT("A");
     return true;
@@ -378,7 +378,7 @@ i32 CGruntPowerupSprite::Archive(CArchiver* ar, i32 mode, u32 typeId, long objec
             ar->Read(&m_gruntIdentity, sizeof(m_gruntIdentity));
             ar->Read(&m_powerupId, sizeof(m_powerupId));
             CShadeTable* shadeTable = g_pGruntzMgr->GetLightMgr()->GetShadeTable(m_powerupId);
-            m_object->SetDrawFillReversed(SHADE_DST_BY_SRC_16, shadeTable);
+            m_object->SetShadeTableAndMode(SHADE_DST_BY_SRC_16, shadeTable);
             break;
         }
     }

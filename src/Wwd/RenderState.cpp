@@ -19,7 +19,7 @@ b32 CRenderState::SetPosition(i32 x, i32 y) {
     m_flashCountdown = 0;
     m_screenY = y;
     m_flashInterval = DEFAULT_FLASH_INTERVAL_MS;
-    ResetDrawFill();
+    ClearShadeOverride();
     m_level = GetWorld()->GetLevel();
     return true;
 }
@@ -36,7 +36,7 @@ b32 CRenderState::Init(
     m_world = owner;
     m_id = id;
     m_flags = flags;
-    ResetDrawFill();
+    ClearShadeOverride();
     SetPosition(resolveX, resolveY);
     m_stateFlags = stateFlags;
     return true;

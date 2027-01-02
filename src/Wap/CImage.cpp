@@ -488,7 +488,7 @@ void CImage::BlitShade(CRenderState* info, CVirtPage* dst) {
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
         m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
-        m_shadeBlitter->m_light = info->m_fillFraction;
+        m_shadeBlitter->m_light = info->m_shadeAlpha;
     }
     m_shadeBlitter->Blit(&d, dst->GetSurface(), &s, false, false);
     info->m_dirty.Set(d, w, h);
@@ -509,7 +509,7 @@ void CImage::BlitShadeMirrorInvert(CRenderState* info, CVirtPage* dst) {
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
-        // Retail bug: m_light is not set from m_fillFraction as in BlitShade, so the picture is
+        // Retail bug: m_light is not set from m_shadeAlpha as in BlitShade, so the picture is
         // drawn with the light of whoever drew it last.
         m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
     }
@@ -529,7 +529,7 @@ void CImage::BlitShadeMirror(CRenderState* info, CVirtPage* dst) {
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
-        // Retail bug: m_light is not set from m_fillFraction as in BlitShade, so the picture is
+        // Retail bug: m_light is not set from m_shadeAlpha as in BlitShade, so the picture is
         // drawn with the light of whoever drew it last.
         m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
     }
@@ -549,7 +549,7 @@ void CImage::BlitShadeInvert(CRenderState* info, CVirtPage* dst) {
     s.right = s.left + w - 1;
     s.bottom = s.top + h - 1;
     if (info->m_hasShadeOverride) {
-        // Retail bug: m_light is not set from m_fillFraction as in BlitShade, so the picture is
+        // Retail bug: m_light is not set from m_shadeAlpha as in BlitShade, so the picture is
         // drawn with the light of whoever drew it last.
         m_shadeBlitter->Select(info->GetShadeMode(), info->m_shadeTable);
     }

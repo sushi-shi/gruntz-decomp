@@ -13,12 +13,12 @@ b32 CArchiver::SetName(const char* name, i32 mode, i32 option) {
 }
 
 RVA(0x00165e60, 0x82)
-b32 CFileMem::Open() {
+b32 CFileArchiver::Open() {
     if (m_name.IsEmpty()) {
         return false;
     }
 
-    if (WantRead()) {
+    if (IsReading()) {
         CFile* file = &m_file;
         if (!file->Open(m_name, CFile::modeRead, NULL)) {
             return false;
@@ -38,14 +38,14 @@ b32 CFileMem::Open() {
 }
 
 RVA(0x00165ef0, 0xf)
-b32 CFileMem::Ready() {
+b32 CFileArchiver::Close() {
     CFile* file = &m_file;
     file->Close();
     return true;
 }
 
 RVA(0x00165f00, 0x48)
-b32 CFileMem::Read(void* buf, i32 n) {
+b32 CFileArchiver::Read(void* buf, i32 n) {
     if (buf == NULL) {
         return false;
     }
@@ -61,7 +61,7 @@ b32 CFileMem::Read(void* buf, i32 n) {
 }
 
 RVA(0x00165f50, 0x45)
-b32 CFileMem::Write(const void* buf, i32 n) {
+b32 CFileArchiver::Write(const void* buf, i32 n) {
     if (buf == NULL) {
         return false;
     }

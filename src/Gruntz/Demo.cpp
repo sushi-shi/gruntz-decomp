@@ -77,7 +77,7 @@ b32 CDemo::LoadWorld(b32 reload) {
     if (m_world->GetLevel()->LoadFromSource(node) == 0) {
         return false;
     }
-    m_world->GetLevel()->ResolveColorKeys();
+    m_world->GetLevel()->ResolveFillColors();
     m_world->GetLevel()->AddFlags(4);
     return true;
 }
@@ -103,7 +103,7 @@ b32 CDemo::OnUpdate() {
 RVA(0x0003c300, 0x183)
 i32 DemoMover(CDynamic* owner) {
     CLogic* record = owner->GetLogicRecord();
-    switch (static_cast<DemoMoverState>(record->EventCode())) {
+    switch (static_cast<DemoMoverState>(record->GetState())) {
         case DEMO_MOVER_SCROLL_TO_TARGET: {
             i32 cameraX = record->GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelX();
             i32 cameraY = record->GetWorld()->GetLevel()->m_mainPlane->GetScrollPixelY();
@@ -132,7 +132,7 @@ i32 DemoMover(CDynamic* owner) {
             }
 
             if (record->m_scrollTargetX == cameraX && record->m_scrollTargetY == cameraY) {
-                record->SetEventCode(IDX(DEMO_MOVER_CHOOSE_TARGET));
+                record->SetState(IDX(DEMO_MOVER_CHOOSE_TARGET));
             }
             return 1;
         }
@@ -141,7 +141,7 @@ i32 DemoMover(CDynamic* owner) {
                 GetRandom(record->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelWidth());
             record->m_scrollTargetY =
                 GetRandom(record->GetWorld()->GetLevel()->m_mainPlane->GetPlanePixelHeight());
-            record->SetEventCode(IDX(DEMO_MOVER_SCROLL_TO_TARGET));
+            record->SetState(IDX(DEMO_MOVER_SCROLL_TO_TARGET));
             break;
         }
     }

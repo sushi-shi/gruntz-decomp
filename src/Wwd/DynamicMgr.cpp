@@ -55,7 +55,7 @@ void CDynamicMgr::DestroyChildren() {
     if (level != NULL) {
         CPlane* plane = level->m_mainPlane;
         if (plane != NULL) {
-            plane->Prune();
+            plane->ClearObjects();
         }
     }
     POSITION pos = m_list.GetHeadPosition();
@@ -293,7 +293,7 @@ void CDynamicMgr::UpdateObjects(b32 advanceClock) {
         CDynamic* obj = static_cast<CDynamic*>(s_killQueue.GetAt(i));
         if (obj->HasFlags(WWD_GAME_OBJECT_FLAG_DISPATCH_OBJECT_REMOVED)) {
             CLogic* record = obj->GetLogicRecord();
-            record->SetLogicEvent(ACT_OBJECT_REMOVED);
+            record->SetLogicState(ACT_OBJECT_REMOVED);
             record->Dispatch(obj);
         }
         RemoveAndDelete(obj);

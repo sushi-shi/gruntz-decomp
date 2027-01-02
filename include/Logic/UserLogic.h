@@ -151,7 +151,7 @@ public:
     void BuildLogicTypeTable(CDynamic* obj);
 
     const CString& GetAnimationActName() const {
-        return ::GetAnimationActName(m_logicRecord->EventCode());
+        return ::GetAnimationActName(m_logicRecord->GetState());
     }
 
     bool IsAnimationAct(const char* name) const {
@@ -186,8 +186,8 @@ public:
 typedef i32 (CUserLogic::*CActHandler)();
 
 #define SET_ANIMATION_ACT(key)                                                                     \
-    m_previousAnimationActId = m_logicRecord->m_eventCode;                                         \
-    m_logicRecord->m_eventCode = ActFindId(key)
+    m_previousAnimationActId = m_logicRecord->m_state;                                             \
+    m_logicRecord->m_state = ActFindId(key)
 
 #define SET_IMAGE_FRAME_BY_NAME(name, frame) m_wwdObject->SetImageFrameByName(name, frame)
 

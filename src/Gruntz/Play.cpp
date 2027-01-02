@@ -1155,7 +1155,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     m_mgr->GetMapMgr()->Term();
 
     CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
-    if (!m_mgr->GetMapMgr()->Init(mainPlane->GetTileColumns(), mainPlane->GetTileRows())) {
+    if (!m_mgr->GetMapMgr()->Init(mainPlane->GetTilesWide(), mainPlane->GetTilesHigh())) {
         return false;
     }
     if (!m_mgr->GetMapMgr()->UpdateDiagonals(m_mgr)) {
@@ -4136,7 +4136,7 @@ b32 CPlay::AddGruntz() {
             continue;
         }
         CLogic* logicRecord = object->GetLogicRecord();
-        LogicRecordDispatchFn dispatch = logicRecord->GetDispatch();
+        LogicDispatchFn dispatch = logicRecord->GetDispatch();
         if (dispatch == GruntStartingPoint) {
             DECLARE_TILE_CENTER(object, x, y)
             i32 unitIndex = m_mgr->GetGruntMgr()->AddGrunt(
@@ -4200,7 +4200,7 @@ b32 CPlay::AddObjects() {
             continue;
         }
 
-        LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
+        LogicDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
 
         if (dispatch == TileTriggerSwitch) {
             CWorldMgr* level = m_world->GetLevel();
@@ -4820,7 +4820,7 @@ b32 CPlay::LoadTriggers() {
         if (object->m_clip.left == COORD_UNSET) {
             object->m_clip.left = 0;
         }
-        LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
+        LogicDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
         if (dispatch == GiantRock) {
             replacementTiles[0] = object->m_moveRect.left;
             replacementTiles[1] = object->m_moveRect.top;
@@ -5207,7 +5207,7 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
     while (pos != NULL) {
         CDynamic* object = m_world->GetDynamicMgr()->GetNextObject(pos);
         if (object) {
-            LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
+            LogicDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
             if (dispatch == GruntStartingPoint) {
                 i32 gruntType = object->GetPowerup();
                 if (gruntType != IDX(GRUNT_NORMAL)) {
@@ -6069,7 +6069,7 @@ b32 CPlay::DrawDarknessView() {
     POSITION pos = objects->GetHeadPosition();
     while (pos != NULL) {
         CDynamic* object = world->GetDynamicMgr()->GetNextObject(pos);
-        LogicRecordDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
+        LogicDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
         if (dispatch == Grunt || dispatch == InGameIcon || dispatch == GruntPuddle
             || dispatch == GruntToySprite || dispatch == GruntStaminaSprite
             || dispatch == GruntToyTimeSprite || dispatch == GruntWingzTimeSprite
@@ -6136,7 +6136,7 @@ b32 CPlay::RandomizePlayerAssignments() {
         if (object == NULL) {
             continue;
         }
-        LogicRecordDispatchFn dispatch = object->GetLogicRecord()->m_dispatch;
+        LogicDispatchFn dispatch = object->GetLogicRecord()->m_dispatch;
         // Retail bug: the gruntz that stand on the map and the warp stone pads name a player, too,
         // and are left out. After the shuffle they belong to another player than the fortress
         // beside them.

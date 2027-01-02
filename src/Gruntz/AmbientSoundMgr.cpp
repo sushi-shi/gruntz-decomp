@@ -453,7 +453,7 @@ RVA(0x0000c840, 0x13d)
 i32 AmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
-    if (record->m_eventCode == AMBIENT_SOUND_UNPLACED) {
+    if (record->m_state == AMBIENT_SOUND_UNPLACED) {
         obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
         obj->Hide();
         if (record->GetDispatch() == GlobalAmbientSound) {
@@ -493,7 +493,7 @@ i32 AmbientSound(CDynamic* obj) {
             }
         }
         obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-        record->SetEventCode(AMBIENT_SOUND_PLACED);
+        record->SetState(AMBIENT_SOUND_PLACED);
     }
     return 1;
 }
@@ -516,7 +516,7 @@ RVA(0x0000ca00, 0xf0)
 i32 SpotAmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
-    switch (record->m_eventCode) {
+    switch (record->m_state) {
         case AMBIENT_SOUND_UNPLACED: {
             obj->Hide();
             obj->AddFlags(
@@ -543,7 +543,7 @@ i32 SpotAmbientSound(CDynamic* obj) {
                     }
                 }
             }
-            record->SetEventCode(AMBIENT_SOUND_PLACED);
+            record->SetState(AMBIENT_SOUND_PLACED);
             break;
         }
         case ACT_LEAVE_ACTIVE_REGION: {
@@ -551,7 +551,7 @@ i32 SpotAmbientSound(CDynamic* obj) {
             if (sound != NULL) {
                 g_pGruntzMgr->m_ambientSoundMgr->Remove(sound);
                 record->m_positionedSound = NULL;
-                record->SetEventCode(AMBIENT_SOUND_UNPLACED);
+                record->SetState(AMBIENT_SOUND_UNPLACED);
             }
             break;
         }

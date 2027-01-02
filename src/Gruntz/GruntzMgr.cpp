@@ -3623,8 +3623,8 @@ b32 CGruntzMgr::DoMonolithLogoCheat() {
         newPlane->AddFlags(IDX(WWD_PLANE_FLAG_X_WRAPPING | WWD_PLANE_FLAG_Y_WRAPPING));
         newPlane->m_zCoord = 1000001;
         b32 covered = true;
-        for (i32 i = 0; i < newPlane->GetTileRows(); i++) {
-            for (i32 j = 0; j < newPlane->GetTileColumns(); j++) {
+        for (i32 i = 0; i < newPlane->GetTilesHigh(); i++) {
+            for (i32 j = 0; j < newPlane->GetTilesWide(); j++) {
                 i32 tile = covered ? frameIndex : s_tileInvisible;
                 covered ^= 1;
                 newPlane->SetValue(j, i, tile);

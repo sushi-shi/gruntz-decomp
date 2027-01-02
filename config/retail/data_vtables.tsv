@@ -163,7 +163,7 @@ rva	size	name	kind	note
 0x1ef7c8	0x4	??_7CRezFileSingleFileList@@6B@	primary	surviving-lineage
 0x1ef7d0	0x20	??_7CRezFileSingleFile@@6B@	primary	surviving-lineage
 0x1ef7f0	0x24	??_7CDirectDrawSurface@@6B@	primary	
-0x1efa58	0x30	??_7CFileImageSurface@@6B@	primary	
+0x1efa58	0x30	??_7CDDrawOffscreenSurface@@6B@	primary	
 0x1efa88	0x2c	??_7CDDrawOverlaySurface@@6B@	primary	
 0x1efab8	0x2c	??_7CDDrawPrimarySurface@@6B@	primary	
 0x1efae8	0x28	??_7CDDrawZBufferSurface@@6B@	primary	
@@ -182,7 +182,7 @@ rva	size	name	kind	note
 0x1efd88	0x38	??_7CTransientDrawList@@6B@	primary	
 0x1efdc0	0x44	??_7CDynamicMgr@@6B@	primary	
 0x1efe08	0x28	??_7CPageMgr@@6B@	primary	
-0x1efe30	0x34	??_7CFileMem@@6B@	primary	
+0x1efe30	0x34	??_7CFileArchiver@@6B@	primary	
 0x1efe68	0x34	??_7CArchiver@@6B@	primary	
 0x1efea0	0x30	??_7CTransientPixel@@6B@	primary	transient pixel
 0x1efed0	0x38	??_7CTransientImage@@6B@	primary	transient image

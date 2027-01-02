@@ -20,7 +20,7 @@ inline void ApplyGruntPalette(CGrunt* grunt, i32 colorIndex, b32 usingToy) {
     CShadeTable* table = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, usingToy);
     CSprite* sprite = grunt->GetSpriteObject();
     ShadeMode mode = sprite->GetShadeMode();
-    SET_DRAW_FILL_SPLIT(grunt->GetSpriteObject(), sprite, mode, table);
+    SET_SHADE_OVERRIDE_SPLIT(grunt->GetSpriteObject(), sprite, mode, table);
 }
 
 #define RESTORE_PREVIOUS_APPEARANCE()                                                              \

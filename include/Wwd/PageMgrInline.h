@@ -7,7 +7,7 @@
 
 #include <stddef.h>
 
-inline void FlipFrontAndRestoreOverlay(CPageMgr* pages) {
+inline void FlipPages(CPageMgr* pages) {
     pages->GetFrontPage()->GetSurface()->Flip(NULL);
     CopyPage(pages->GetBackPage(), pages->GetOverlayPage());
 }

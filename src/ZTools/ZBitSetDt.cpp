@@ -8,8 +8,8 @@
 
 RVA(0x0016d2a0, 0x26)
 zBitSet::~zBitSet() {
-    if (m_capacity > UPB) {
-        free(m_words);
+    if (max > UPB) {
+        free(_body);
     }
 }
 

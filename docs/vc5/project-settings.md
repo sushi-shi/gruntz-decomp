@@ -134,7 +134,7 @@ and both with the one setting no other project has. Their files stand in
 | | span | units | contents |
 | :-- | :-- | :-- | :-- |
 | `Wap` | 0x1504d0 to 0x1588f0 | `sprite`, `dynamic`, `imageset`, `animgr`, `cimage`, `imagesetmgr`, `wap`, `soundmgr`, `sound`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetMgr`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
-| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `worldmgr`, `plane`, `transientdrawlist`, `virtpage`, `frontpage`, `renderstate`, `logic`, `logicmgr`, `ani`, `ddrawpaletteregistry`, `filemem`, `transientpixel`, `transientimage`, `dotobject`, `containerobject`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `worldmgrmove`, `wwdspatialmgr`, `aniframerecord`, `ddrawpaletteresource` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CWorldMgr`; `CPlane`; the draw list, the pages, `CRenderState`, `CLogic`, `CLogicMgr`, `CAni`, the palettes, `CFileMem`, the transient items; `CDotObject`, `CContainerObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord`, `CDDrawPaletteResource` |
+| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `worldmgr`, `plane`, `transientdrawlist`, `virtpage`, `frontpage`, `renderstate`, `logic`, `logicmgr`, `ani`, `ddrawpaletteregistry`, `filemem`, `transientpixel`, `transientimage`, `dotobject`, `containerobject`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `worldmgrmove`, `wwdspatialmgr`, `aniframerecord`, `ddrawpaletteresource` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CWorldMgr`; `CPlane`; the draw list, the pages, `CRenderState`, `CLogic`, `CLogicMgr`, `CAni`, the palettes, `CFileArchiver`, the transient items; `CDotObject`, `CContainerObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord`, `CDDrawPaletteResource` |
 
 The boundary is behind `CSound`: only `CSoundMgr` asks for it, so it
 comes last in its library, and retail has the pages behind it. `wwdgrid` arrives
@@ -189,7 +189,7 @@ One per project, a plain function of the same file that `/Ob2` would expand:
 
 `/Gy` is proven where a body that cl puts in a section of its own stands between
 plain functions: the deleting destructors of `CDirectSoundBuffer` and
-`SoundSample` (Dsndmgr), of `CBaseRezFile` (RezMgr), `CFileImageSurface`
+`SoundSample` (Dsndmgr), of `CBaseRezFile` (RezMgr), `CDDrawOffscreenSurface`
 (DDrawMgr), `CObjectActivationGrid` (world framework), `zErrHandling` (zTools),
 `CFaderMesh` (faders), the members of `CBaseHash::CHashBin` (lith), the
 template members in ButeMgr. Dsndmgr and DDrawMgr also have the linker's `0xCC`

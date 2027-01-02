@@ -48,11 +48,11 @@ public:
         return m_scrollPixelY;
     }
 
-    i32 GetTileColumns() const {
-        return m_tileColumns;
+    i32 GetTilesWide() const {
+        return m_tilesWide;
     }
-    i32 GetTileRows() const {
-        return m_tileRows;
+    i32 GetTilesHigh() const {
+        return m_tilesHigh;
     }
 
     CPlane(CWap* owner, i32 id, i32 flags);
@@ -72,7 +72,7 @@ public:
         return CLASSID_LEVEL_PLANE;
     }
 
-    virtual i32 InitGeometry(
+    virtual i32 Init(
         i32 tileColumns,
         i32 tileRows,
         i32 tileWidthPx,
@@ -117,14 +117,14 @@ public:
     void SetTileSizeFromImage(CImage* image);
     void SetTileSizeFromImageSet(CImageSet* set);
     void Draw(CVirtPage* ctx);
-    i32 Prune();
+    i32 ClearObjects();
     i32 ActivateVisibleObjects();
     i32 DeactivateDistantObjects();
     i32 ActivateKeepActiveObjects();
     i32 ActivateAllObjects();
     void UpdateActiveRegionSizes();
     i32 ValidateTiles(char* errOut);
-    void ResolveColorKey();
+    void ResolveFillColor();
 
     i32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
     i32 CanSave(CArchiver* s);
@@ -159,8 +159,8 @@ public:
     float m_scrollScaleY;
     unsigned long* m_tileHandles;
     i32* m_tileRowOffsets;
-    i32 m_tileColumns;
-    i32 m_tileRows;
+    i32 m_tilesWide;
+    i32 m_tilesHigh;
     i32 m_planePixelWidth;
     i32 m_planePixelHeight;
     i32 m_tileWidthPx;
@@ -179,12 +179,12 @@ public:
     i32 m_scrollPixelY;
     i32 m_shiftX;
     i32 m_shiftY;
-    i32 m_movementXPercent;
-    i32 m_movementYPercent;
+    i32 m_xPercent;
+    i32 m_yPercent;
     CObArray m_imageSets;
 
     CWwdSpatialMgr* m_spatialMgr;
-    char m_planeName[0xf4 - 0xb4];
+    char m_name[0xf4 - 0xb4];
 
     DDBLTFX m_fillFx;
 };
@@ -237,8 +237,8 @@ inline void CPlane::WorldToLocal(LONG* px, LONG* py) {
     }
 
 #define CLAMP_TILE_TO_PLANE(tileX, tileY, plane)                                                   \
-    CLAMP_TO_EXTENT(tileX, (plane)->GetTileColumns())                                              \
-    CLAMP_TO_EXTENT(tileY, (plane)->GetTileRows())
+    CLAMP_TO_EXTENT(tileX, (plane)->GetTilesWide())                                                \
+    CLAMP_TO_EXTENT(tileY, (plane)->GetTilesHigh())
 
 #define CLAMP_PIXEL_TO_PLANE(pixelX, pixelY, plane)                                                \
     CLAMP_TO_EXTENT(pixelX, (plane)->GetPlanePixelWidth())                                         \

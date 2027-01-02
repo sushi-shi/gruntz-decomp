@@ -1406,7 +1406,7 @@ b32 CGrunt::Init(
     if (shade == NULL) {
         shade = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
     }
-    m_object->SetDrawFill(SHADE_PAL_16, shade);
+    m_object->SetShadeOverride(SHADE_PAL_16, shade);
     if (entranceMode != GRUNT_ENTRANCE_NONE) {
         SetEnter(entranceMode);
     } else {
@@ -1905,7 +1905,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_powerupType = GRUNT_GHOST;
             i32 t = g_ButeMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 224);
             CSprite* object = m_object;
-            SET_DRAW_FILL_FRACTION(object, SHADE_PAL_ALPHA_16, t);
+            SET_SHADE_OVERRIDE_ALPHA(object, SHADE_PAL_ALPHA_16, t);
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "GhostTime", 20000);
             }
@@ -3205,12 +3205,12 @@ b32 CGrunt::Load(CArchiver* ar) {
     b32 usingToy = m_activePickupType >= PICKUP_TOYZ_FIRST;
     CShadeTable* table = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(m_colorIndex), usingToy);
     CSprite* object = m_object;
-    object->SetDrawFill(SHADE_PAL_16, table);
+    object->SetShadeOverride(SHADE_PAL_16, table);
 
     if (m_powerupType == GRUNT_GHOST) {
         CSprite* ghost = m_object;
         i32 alpha = g_ButeMgr.GetInt("Powerupz", "GruntGhostTransparencyOn", 224);
-        SET_DRAW_FILL_FRACTION(ghost, SHADE_PAL_ALPHA_16, alpha);
+        SET_SHADE_OVERRIDE_ALPHA(ghost, SHADE_PAL_ALPHA_16, alpha);
     }
     return true;
 }
@@ -3520,7 +3520,7 @@ void CGrunt::SetColor(i32 colorIndex) {
     CSprite* object = m_object;
     // Retail bug: this also makes a ghost solid while its powerup still runs. Load puts the
     // transparency back after the same call; here it is forgotten.
-    object->SetDrawFill(SHADE_PAL_16, table);
+    object->SetShadeOverride(SHADE_PAL_16, table);
 }
 
 RVA(0x00057890, 0x19c)

@@ -18,7 +18,7 @@ class CAmbientPosSound;
 
 class CDynamic;
 
-typedef i32(__cdecl* LogicRecordDispatchFn)(CDynamic* obj);
+typedef i32(__cdecl* LogicDispatchFn)(CDynamic* obj);
 
 class CWap;
 
@@ -30,7 +30,7 @@ public:
     virtual void Term() OVERRIDE;
     virtual unsigned long GetType() OVERRIDE;
 
-    virtual i32 Init(LogicRecordDispatchFn dispatch, i32 flags);
+    virtual i32 Init(LogicDispatchFn dispatch, i32 flags);
 
     CLogic() {}
 
@@ -45,7 +45,7 @@ public:
         m_payload = NULL;
         m_userLogic = NULL;
         m_target = NULL;
-        m_eventCode = 0;
+        m_state = 0;
         m_targetId = 0;
         m_payloadSize = 0;
     }
@@ -68,7 +68,7 @@ public:
         return m_userRect2;
     }
 
-    LogicRecordDispatchFn GetDispatch() const {
+    LogicDispatchFn GetDispatch() const {
         return m_dispatch;
     }
 
@@ -76,7 +76,7 @@ public:
         return m_dispatch(object);
     }
 
-    LogicRecordDispatchFn m_dispatch;
+    LogicDispatchFn m_dispatch;
     u8* m_payload;
     CUserLogic* m_userLogic;
 
@@ -91,19 +91,19 @@ public:
         m_speed = speed;
     }
 
-    i32 EventCode() const {
-        return m_eventCode;
+    i32 GetState() const {
+        return m_state;
     }
-    void SetEventCode(i32 id) {
-        m_eventCode = id;
+    void SetState(i32 id) {
+        m_state = id;
     }
-    GZ_ENUM_RETURN(LogicRecordEvent, u32) LogicEvent() const {
-        return static_cast<LogicRecordEvent>(m_eventCode);
+    GZ_ENUM_RETURN(LogicState, u32) GetLogicState() const {
+        return static_cast<LogicState>(m_state);
     }
-    void SetLogicEvent(LogicRecordEvent act) {
-        m_eventCode = IDX(act);
+    void SetLogicState(LogicState act) {
+        m_state = IDX(act);
     }
-    i32 m_eventCode;
+    i32 m_state;
 
     u32 m_timeDelay;
     i32 m_frameDelay;
@@ -158,7 +158,7 @@ public:
     RECT m_userRect2;
     RECT m_scratchRect3;
     RECT m_scratchRect4;
-    i32 m_sparkleDelay;
+    i32 m_countdown;
     i32 m_scratchDelay1;
     i32 m_scratchDelay2;
     i32 m_scratchDelay3;

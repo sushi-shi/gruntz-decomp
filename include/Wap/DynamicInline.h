@@ -41,7 +41,7 @@ inline CLogic::CLogic(CWap* owner, i32 id, i32 logicFlags) : CWapObj(owner, id, 
     m_payload = NULL;
     m_userLogic = NULL;
     m_target = NULL;
-    m_eventCode = 0;
+    m_state = 0;
     m_targetId = 0;
     m_payloadSize = 0;
 }
@@ -122,7 +122,7 @@ inline void CDynamic::NotifyHit(CDynamic* p) {
     if (HasFlags(WWD_GAME_OBJECT_FLAG_AUTO_HIT_DAMAGE)) {
         SetHealth(GetHealth() - p->GetDamage());
         if (GetHealth() <= 0) {
-            GetLogicRecord()->SetLogicEvent(ACT_HEALTH_DEPLETED);
+            GetLogicRecord()->SetLogicState(ACT_HEALTH_DEPLETED);
         }
     } else {
         CLogic* hitLogic = m_hitLogic;

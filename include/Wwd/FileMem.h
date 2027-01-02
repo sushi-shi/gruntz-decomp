@@ -15,11 +15,11 @@ public:
         m_name.Empty();
     }
     virtual ~CArchiver() {
-        Close();
+        Term();
     }
     virtual i32 SetName(const char* name, i32 mode, i32 option);
     RVA(0x00157910, 0x5)
-    virtual void Close() {
+    virtual void Term() {
         Reset();
     }
 
@@ -31,15 +31,15 @@ public:
     virtual i32 GetLength() = 0;
     virtual i32 GetOffset() = 0;
     RVA(0x00157940, 0x4)
-    virtual i32 WantRead() {
+    virtual i32 IsReading() {
         return m_mode;
     }
     RVA(0x00157950, 0xb)
-    virtual i32 WantCreate() {
+    virtual i32 IsWriting() {
         return m_mode == 0;
     }
     virtual i32 Open() = 0;
-    virtual i32 Ready() = 0;
+    virtual i32 Close() = 0;
     virtual i32 Read(void* buf, i32 n) = 0;
     virtual i32 Write(const void* buf, i32 n) = 0;
 
@@ -48,15 +48,15 @@ public:
     CString m_name;
 };
 
-class CFileMem : public CArchiver {
+class CFileArchiver : public CArchiver {
 public:
-    CFileMem() {
+    CFileArchiver() {
         Reset();
     }
-    virtual ~CFileMem() OVERRIDE {
-        Close();
+    virtual ~CFileArchiver() OVERRIDE {
+        Term();
     }
-    virtual void Close() OVERRIDE;
+    virtual void Term() OVERRIDE;
     virtual void Reset() OVERRIDE;
     RVA(0x00157a00, 0x4)
     virtual i32 GetLength() OVERRIDE {
@@ -67,7 +67,7 @@ public:
         return m_offset;
     }
     virtual i32 Open() OVERRIDE;
-    virtual i32 Ready() OVERRIDE;
+    virtual i32 Close() OVERRIDE;
     virtual i32 Read(void* buf, i32 n) OVERRIDE;
     virtual i32 Write(const void* buf, i32 n) OVERRIDE;
 
@@ -84,7 +84,7 @@ inline void CArchiver::Reset() {
 }
 
 RVA(0x00157a50, 0x16)
-inline void CFileMem::Reset() {
+inline void CFileArchiver::Reset() {
     m_length = 0;
     m_offset = 0;
     m_option = 0;
@@ -93,7 +93,7 @@ inline void CFileMem::Reset() {
 }
 
 RVA(0x00157a70, 0x5)
-inline void CFileMem::Close() {
+inline void CFileArchiver::Term() {
     Reset();
 }
 

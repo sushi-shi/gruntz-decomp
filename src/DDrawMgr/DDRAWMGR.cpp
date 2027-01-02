@@ -215,8 +215,8 @@ CDirectDrawSurface* CDirectDrawMgr::LoadSurfaceFromPid(
     i32 ctrl,
     i32 trans
 ) {
-    CFileImageSurface* item = new CFileImageSurface;
-    if (!item->ResolveEx(this, hdr, type, size, ctrl, trans)) {
+    CDDrawOffscreenSurface* item = new CDDrawOffscreenSurface;
+    if (!item->Init(this, hdr, type, size, ctrl, trans)) {
         delete item;
         return NULL;
     }
@@ -224,15 +224,15 @@ CDirectDrawSurface* CDirectDrawMgr::LoadSurfaceFromPid(
     return item;
 }
 
-RVA_COMPGEN(0x00142340, 0x1e, ??_GCFileImageSurface@@UAEPAXI@Z)
+RVA_COMPGEN(0x00142340, 0x1e, ??_GCDDrawOffscreenSurface@@UAEPAXI@Z)
 
-RVA_COMPGEN(0x00142360, 0x53, ??1CFileImageSurface@@UAE@XZ)
+RVA_COMPGEN(0x00142360, 0x53, ??1CDDrawOffscreenSurface@@UAE@XZ)
 
 RVA(0x001423c0, 0xd2)
 CDirectDrawSurface*
 CDirectDrawMgr::CreateKeyedSurface(i32 width, i32 height, ColorDepth bitDepth, i32 caps, i32 key) {
-    CFileImageSurface* item = new CFileImageSurface;
-    if (!item->LoadKeyed(this, width, height, bitDepth, caps, key)) {
+    CDDrawOffscreenSurface* item = new CDDrawOffscreenSurface;
+    if (!item->Init(this, width, height, bitDepth, caps, key)) {
         delete item;
         return NULL;
     }
@@ -244,7 +244,7 @@ CDirectDrawMgr::CreateKeyedSurface(i32 width, i32 height, ColorDepth bitDepth, i
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001424a0, 0xbe)
 CDirectDrawSurface* CDirectDrawMgr::CreateFileSurfaceFromDesc(const DDSURFACEDESC* desc) {
-    CFileImageSurface* item = new CFileImageSurface;
+    CDirectDrawSurface* item = new CDDrawOffscreenSurface;
     if (!item->Init(this, desc)) {
         delete item;
         return NULL;
@@ -255,8 +255,8 @@ CDirectDrawSurface* CDirectDrawMgr::CreateFileSurfaceFromDesc(const DDSURFACEDES
 
 RVA(0x00142560, 0xc8)
 CDirectDrawSurface* CDirectDrawMgr::LoadFileSurface(char* path, i32 caps, i32 colorKey) {
-    CFileImageSurface* item = new CFileImageSurface;
-    if (!item->LoadByExt(this, path, caps, colorKey)) {
+    CDDrawOffscreenSurface* item = new CDDrawOffscreenSurface;
+    if (!item->Init(this, path, caps, colorKey)) {
         delete item;
         return NULL;
     }
@@ -929,7 +929,7 @@ DDSurfacePoolKind CDDrawOverlaySurface::GetPoolKind() {
 }
 
 RVA(0x00143cc0, 0x6)
-DDSurfacePoolKind CFileImageSurface::GetPoolKind() {
+DDSurfacePoolKind CDDrawOffscreenSurface::GetPoolKind() {
     return POOLKIND_FILEIMAGE;
 }
 

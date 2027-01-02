@@ -634,7 +634,7 @@ b32 CBootyState::InitRunningGruntz() {
 
         m_runningGruntSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_" + direction + "_WALK");
         m_runningGruntSprites[i]->SetAnimationByName("GAME_GRUNTSPRINT", false);
-        m_runningGruntSprites[i]->SetDrawFill(SHADE_PAL_16, shadeTable);
+        m_runningGruntSprites[i]->SetShadeOverride(SHADE_PAL_16, shadeTable);
 
         i32 x, y;
         GetRandomStartPoint(i + 1, &x, &y);
@@ -790,7 +790,7 @@ b32 CBootyState::InitScores() {
     m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)]->SetImageSetByName("GAME_WORMHOLE");
     m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)]->SetAnimationByName("GAME_TELEPORTER", false);
     m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)]->Hide();
-    m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)]->SetDrawFill(SHADE_DST_BY_SRC_16, secretShadeTable);
+    m_scoreIcons[IDX(BOOTYSTAT_SECRETZ)]->SetShadeOverride(SHADE_DST_BY_SRC_16, secretShadeTable);
 
     m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_EXITED)] = CreateSimpleAnimationSprite(0);
     if (m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_EXITED)] == NULL) {
@@ -798,7 +798,7 @@ b32 CBootyState::InitScores() {
     }
     m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_EXITED)]->SetImageSetByName("GRUNTZ_EXITZ");
     m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_EXITED)]->SetAnimationByName("GAME_GRUNTFLEX", false);
-    m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_EXITED)]->SetDrawFill(SHADE_PAL_16, shadeTable);
+    m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_EXITED)]->SetShadeOverride(SHADE_PAL_16, shadeTable);
     m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_EXITED)]->Hide();
 
     m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_LOST)] = CreateSimpleAnimationSprite(0);
@@ -807,7 +807,7 @@ b32 CBootyState::InitScores() {
     }
     m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_LOST)]->SetImageSetByName("GRUNTZ_NORMALGRUNT_DEATH");
     m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_LOST)]->SetAnimationByName("GAME_GRUNTTWITCH", false);
-    m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_LOST)]->SetDrawFill(SHADE_PAL_16, shadeTable);
+    m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_LOST)]->SetShadeOverride(SHADE_PAL_16, shadeTable);
     m_scoreIcons[IDX(BOOTYSTAT_GRUNTZ_LOST)]->Hide();
 
     m_scoreIcons[IDX(BOOTYSTAT_TOOLZ)] = CreateSimpleAnimationSprite(0);
@@ -816,7 +816,7 @@ b32 CBootyState::InitScores() {
     }
     m_scoreIcons[IDX(BOOTYSTAT_TOOLZ)]->SetImageSetByName("GAME_INGAMEICONZ_TOOLZ_GAUNTLETZ");
     m_scoreIcons[IDX(BOOTYSTAT_TOOLZ)]->SetAnimationByName("GAME_CYCLE100", false);
-    m_scoreIcons[IDX(BOOTYSTAT_TOOLZ)]->SetDrawFill(SHADE_PAL_16, shadeTable);
+    m_scoreIcons[IDX(BOOTYSTAT_TOOLZ)]->SetShadeOverride(SHADE_PAL_16, shadeTable);
     m_scoreIcons[IDX(BOOTYSTAT_TOOLZ)]->Hide();
 
     m_scoreIcons[IDX(BOOTYSTAT_TOYZ)] = CreateSimpleAnimationSprite(0);
@@ -825,7 +825,7 @@ b32 CBootyState::InitScores() {
     }
     m_scoreIcons[IDX(BOOTYSTAT_TOYZ)]->SetImageSetByName("GAME_INGAMEICONZ_TOYZ_BEACHBALLZ");
     m_scoreIcons[IDX(BOOTYSTAT_TOYZ)]->SetAnimationByName("GAME_CYCLE100", false);
-    m_scoreIcons[IDX(BOOTYSTAT_TOYZ)]->SetDrawFill(SHADE_PAL_16, shadeTable);
+    m_scoreIcons[IDX(BOOTYSTAT_TOYZ)]->SetShadeOverride(SHADE_PAL_16, shadeTable);
     m_scoreIcons[IDX(BOOTYSTAT_TOYZ)]->Hide();
 
     m_scoreIcons[IDX(BOOTYSTAT_POWERUPZ)] = CreateSimpleAnimationSprite(0);
@@ -834,7 +834,7 @@ b32 CBootyState::InitScores() {
     }
     m_scoreIcons[IDX(BOOTYSTAT_POWERUPZ)]->SetImageSetByName("GAME_INGAMEICONZ_POWERUPZ_ROIDZ");
     m_scoreIcons[IDX(BOOTYSTAT_POWERUPZ)]->SetAnimationByName("GAME_CYCLE100", false);
-    m_scoreIcons[IDX(BOOTYSTAT_POWERUPZ)]->SetDrawFill(SHADE_PAL_16, shadeTable);
+    m_scoreIcons[IDX(BOOTYSTAT_POWERUPZ)]->SetShadeOverride(SHADE_PAL_16, shadeTable);
     m_scoreIcons[IDX(BOOTYSTAT_POWERUPZ)]->Hide();
 
     m_scoreIcons[IDX(BOOTYSTAT_COINZ)] = CreateSimpleAnimationSprite(0);
@@ -843,7 +843,7 @@ b32 CBootyState::InitScores() {
     }
     m_scoreIcons[IDX(BOOTYSTAT_COINZ)]->SetImageSetByName("GAME_INGAMEICONZ_POWERUPZ_COIN");
     m_scoreIcons[IDX(BOOTYSTAT_COINZ)]->SetAnimationByName("GAME_CYCLE100", false);
-    m_scoreIcons[IDX(BOOTYSTAT_COINZ)]->SetDrawFill(SHADE_PAL_16, shadeTable);
+    m_scoreIcons[IDX(BOOTYSTAT_COINZ)]->SetShadeOverride(SHADE_PAL_16, shadeTable);
     m_scoreIcons[IDX(BOOTYSTAT_COINZ)]->Hide();
 
     for (i32 i = 0; i < IDX(BOOTYSTAT_COUNT); i++) {
@@ -853,7 +853,7 @@ b32 CBootyState::InitScores() {
         }
         m_bombSprites[i]->SetImageSetByName("GRUNTZ_BOMBGRUNT_WEST_ITEM");
         m_bombSprites[i]->SetAnimationByName("GAME_GRUNTBOMBSPRINT", false);
-        m_bombSprites[i]->SetDrawFill(SHADE_PAL_16, shadeTable);
+        m_bombSprites[i]->SetShadeOverride(SHADE_PAL_16, shadeTable);
         m_bombSprites[i]->SetScreenX(SCREEN_W_PX + 70);
         m_bombSprites[i]->SetScreenY((s_scoreValueRects[i].top + s_scoreValueRects[i].bottom) / 2);
         m_bombSprites[i]->Hide();
@@ -871,7 +871,7 @@ b32 CBootyState::InitScores() {
         }
         m_goKartSprites[i]->SetImageSetByName("GRUNTZ_GOKARTGRUNT_EAST");
         m_goKartSprites[i]->SetAnimationByName("GAME_CYCLE100", false);
-        m_goKartSprites[i]->SetDrawFill(SHADE_PAL_16, toyShadeTable);
+        m_goKartSprites[i]->SetShadeOverride(SHADE_PAL_16, toyShadeTable);
         m_goKartSprites[i]->SetScreenX(-70);
         m_goKartSprites[i]->SetScreenY(
             (s_scoreValueRects[i].top + s_scoreValueRects[i].bottom) / 2
@@ -1114,7 +1114,7 @@ b32 CBootyState::InitWarp() {
         m_letterGruntSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_NORTH_WALK");
         m_letterGruntSprites[i]->SetAnimationByName("GRUNTZ_NORMALGRUNT_WALK", false);
         m_letterGruntSprites[i]->Hide();
-        m_letterGruntSprites[i]->SetDrawFill(SHADE_PAL_16, shadeTable);
+        m_letterGruntSprites[i]->SetShadeOverride(SHADE_PAL_16, shadeTable);
 
         m_letterIcons[i] = CreateSimpleAnimationSprite(1);
         if (m_letterIcons[i] == NULL) {
@@ -1231,7 +1231,7 @@ b32 CBootyState::UpdateWarp() {
                     "GRUNTZ_PICKUPS_" + letter,
                     false
                 );
-                m_letterGruntSprites[m_warpLetterIndex]->SetDrawFill(SHADE_PAL_16, shadeTable);
+                m_letterGruntSprites[m_warpLetterIndex]->SetShadeOverride(SHADE_PAL_16, shadeTable);
                 m_letterIcons[m_warpLetterIndex]->Hide();
                 g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
                     NULL,
@@ -1250,7 +1250,7 @@ b32 CBootyState::UpdateWarp() {
                     "GRUNTZ_NORMALGRUNT_IDLE4",
                     false
                 );
-                m_letterGruntSprites[m_warpLetterIndex]->SetDrawFill(SHADE_PAL_16, shadeTable);
+                m_letterGruntSprites[m_warpLetterIndex]->SetShadeOverride(SHADE_PAL_16, shadeTable);
                 m_letterIcons[m_warpLetterIndex]->Hide();
                 m_warpLetterIndex++;
                 g_pGruntzMgr->GetVoiceMgr()->PlayVoice(NULL, VOICE_BOOTY_SOUNDZ, 0, 1, -1, -1);
@@ -1468,7 +1468,7 @@ b32 CBootyState::OnUpdate() {
 
     m_world->GetDynamicMgr()->UpdateObjects(true);
     m_world->GetDynamicMgr()->RenderChildren(m_world->GetPageMgr()->GetBackPage());
-    FlipFrontAndRestoreOverlay(m_world->GetPageMgr());
+    FlipPages(m_world->GetPageMgr());
     m_world->GetSoundMgr()->TickVolumeRamps();
     return true;
 }
@@ -1791,7 +1791,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         }
         m_puddleSprites[i]->SetImageSetByName("GRUNTZ_GRUNTPUDDLE");
         m_puddleSprites[i]->SetAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2", false);
-        m_puddleSprites[i]->SetDrawFill(SHADE_PAL_16, playerShadeTable);
+        m_puddleSprites[i]->SetShadeOverride(SHADE_PAL_16, playerShadeTable);
         m_puddleSprites[i]->Hide();
 
         if (i == GetWinningPlayerIndex()) {
@@ -1801,7 +1801,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
             }
             m_gruntSprites[i]->SetImageSetByName("GRUNTZ_EXITZ");
             m_gruntSprites[i]->SetAnimationByName("GAME_GRUNTFLEX", false);
-            m_gruntSprites[i]->SetDrawFill(SHADE_PAL_16, playerShadeTable);
+            m_gruntSprites[i]->SetShadeOverride(SHADE_PAL_16, playerShadeTable);
             m_gruntSprites[i]->Hide();
         } else {
             key.Format("GRUNTZ_NORMALGRUNT_IDLE%d", g_pGruntzMgr->GetRandomNumber(0, 1) ? 1 : 4);
@@ -1811,7 +1811,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
             }
             m_gruntSprites[i]->SetImageSetByName("GRUNTZ_NORMALGRUNT_SOUTH_IDLE");
             m_gruntSprites[i]->SetAnimationByName(key, false);
-            m_gruntSprites[i]->SetDrawFill(SHADE_PAL_16, playerShadeTable);
+            m_gruntSprites[i]->SetShadeOverride(SHADE_PAL_16, playerShadeTable);
             m_gruntSprites[i]->Hide();
         }
 
@@ -1822,7 +1822,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         }
         m_toolIcons[i]->SetImageSetByName(key);
         m_toolIcons[i]->SetAnimationByName("GAME_CYCLE100", false);
-        m_toolIcons[i]->SetDrawFill(SHADE_PAL_16, playerShadeTable);
+        m_toolIcons[i]->SetShadeOverride(SHADE_PAL_16, playerShadeTable);
         m_toolIcons[i]->Hide();
 
         CShadeTable* whiteShadeTable =
@@ -1837,7 +1837,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         }
         m_toyIcons[i]->SetImageSetByName(key);
         m_toyIcons[i]->SetAnimationByName("GAME_CYCLE100", false);
-        m_toyIcons[i]->SetDrawFill(SHADE_PAL_16, whiteShadeTable);
+        m_toyIcons[i]->SetShadeOverride(SHADE_PAL_16, whiteShadeTable);
         m_toyIcons[i]->Hide();
 
         BuildPickupIconKey(&key, g_pGruntzMgr->GetStatsMgr()->GetMostCollectedTimedPowerup(i));
@@ -1847,7 +1847,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         }
         m_timedPowerupIcons[i]->SetImageSetByName(key);
         m_timedPowerupIcons[i]->SetAnimationByName("GAME_CYCLE100", false);
-        m_timedPowerupIcons[i]->SetDrawFill(SHADE_PAL_16, whiteShadeTable);
+        m_timedPowerupIcons[i]->SetShadeOverride(SHADE_PAL_16, whiteShadeTable);
         m_timedPowerupIcons[i]->Hide();
 
         BuildPickupIconKey(&key, g_pGruntzMgr->GetStatsMgr()->GetMostCollectedCurse(i));
@@ -1857,7 +1857,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         }
         m_curseIcons[i]->SetImageSetByName(key);
         m_curseIcons[i]->SetAnimationByName("GAME_CYCLE100", false);
-        m_curseIcons[i]->SetDrawFill(SHADE_PAL_16, whiteShadeTable);
+        m_curseIcons[i]->SetShadeOverride(SHADE_PAL_16, whiteShadeTable);
         m_curseIcons[i]->Hide();
 
         m_puddleSprites[i]->SetScreenX(s_puddlePos[i].x);
@@ -1901,7 +1901,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         }
         m_tabSprites[i]->SetImageSetByName(tabKey);
         m_tabSprites[i]->SetAnimationByName("GAME_CYCLE100", false);
-        m_tabSprites[i]->SetDrawFill(SHADE_PAL_16, playerShadeTable);
+        m_tabSprites[i]->SetShadeOverride(SHADE_PAL_16, playerShadeTable);
         m_tabSprites[i]->Hide();
 
         m_flagSprites[i] =
@@ -1913,7 +1913,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
         }
         m_flagSprites[i]->SetImageSetByName(flagKey);
         m_flagSprites[i]->SetAnimationByName("GAME_CYCLE100", false);
-        m_flagSprites[i]->SetDrawFill(SHADE_PAL_16, playerShadeTable);
+        m_flagSprites[i]->SetShadeOverride(SHADE_PAL_16, playerShadeTable);
         m_flagSprites[i]->Hide();
 
         m_tabSprites[i]->SetScreenX(s_tabPos[i].x);
@@ -1935,7 +1935,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
     }
     m_winnerFortSprite->SetImageSetByName("LEVEL_FORT");
     m_winnerFortSprite->SetAnimationByName("GAME_CYCLE100", false);
-    m_winnerFortSprite->SetDrawFill(SHADE_PAL_16, winnerShadeTable);
+    m_winnerFortSprite->SetShadeOverride(SHADE_PAL_16, winnerShadeTable);
     m_winnerFortSprite->Hide();
     m_winnerFortSprite->SetScreenX(100);
     m_winnerFortSprite->SetScreenY(100);
@@ -1957,7 +1957,7 @@ b32 CMultiBootyState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previous
     }
     m_winnerWarlordSprite->SetImageSetByName(joyKey);
     m_winnerWarlordSprite->SetAnimationByName(bootyKey, false);
-    m_winnerWarlordSprite->SetDrawFill(SHADE_PAL_16, winnerShadeTable);
+    m_winnerWarlordSprite->SetShadeOverride(SHADE_PAL_16, winnerShadeTable);
     m_winnerWarlordSprite->Hide();
     m_winnerWarlordSprite->SetScreenX(100);
     m_winnerWarlordSprite->SetScreenY(100);
@@ -2433,7 +2433,7 @@ b32 CMultiBootyState::OnUpdate() {
     }
     DrawTextToBackSurface(m_world, &text, &rect, IDX(FONTSEL_SMALL), true, 255, 255, 0, true);
 
-    FlipFrontAndRestoreOverlay(m_world->GetPageMgr());
+    FlipPages(m_world->GetPageMgr());
     m_world->GetSoundMgr()->TickVolumeRamps();
     return true;
 }

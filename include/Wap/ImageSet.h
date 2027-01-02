@@ -41,8 +41,8 @@ public:
         return CLASSID_IMAGE_SET;
     }
 
-    virtual i32 SetKey(const char* key);
-    virtual i32 BuildFramesFromArchive(CRezDir* tab);
+    virtual i32 SetName(const char* key);
+    virtual i32 LoadFramesFromDir(CRezDir* tab);
 
     virtual CImage* CreateBlankFrame(i32 width, i32 height, i32 index, i32 keyed);
     virtual CImage*
@@ -50,7 +50,7 @@ public:
     virtual CImage* LoadFrame(char* path, i32 index, i32 keyed);
 
     virtual CImage* InsertFrame(class CRezItm* rec, i32 n, i32 flag);
-    virtual i32 ReloadFramesFromArchive(CRezDir* tab);
+    virtual i32 ReloadFramesFromDir(CRezDir* tab);
 
     virtual i32 ReloadFrame(CRezItm* rec, i32 n, i32 flag);
 
@@ -102,7 +102,7 @@ inline CImageSet::~CImageSet() {
 }
 
 RVA(0x00155810, 0x23)
-inline i32 CImageSet::SetKey(const char* src) {
+inline i32 CImageSet::SetName(const char* src) {
     strncpy(m_name, src, 0x3f);
     m_name[0x3f] = 0;
     return 1;

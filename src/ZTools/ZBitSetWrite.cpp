@@ -12,7 +12,7 @@ ostream& operator<<(ostream& accum, const zBitSet& bits) {
         long saved = accum.flags();
         accum << '[';
         b32 first = true;
-        for (u32 i = 0; i < bits.m_capacity; i++) {
+        for (u32 i = 0; i < bits.max; i++) {
             if (bits(i)) {
                 if (!first) {
                     accum << ' ';

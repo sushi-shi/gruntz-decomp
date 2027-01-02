@@ -82,12 +82,12 @@ public:
         m_stateFlags &= ~SPRITE_STATE_FLASH;
     }
 
-    inline void SetDrawFillReversed(ShadeMode mode, CShadeTable* table);
-    inline void SetDrawFill(ShadeMode mode, CShadeTable* table);
+    inline void SetShadeTableAndMode(ShadeMode mode, CShadeTable* table);
+    inline void SetShadeOverride(ShadeMode mode, CShadeTable* table);
     ShadeMode GetShadeMode() const {
         return m_shadeMode;
     }
-    inline void ResetDrawFill();
+    inline void ClearShadeOverride();
     virtual void Term() OVERRIDE;
 
     virtual i32 SetPosition(i32 x, i32 y);
@@ -131,7 +131,7 @@ public:
     i32 m_flashInterval;
     CShadeTable* m_shadeTable;
     ShadeMode m_shadeMode;
-    i32 m_fillFraction;
+    i32 m_shadeAlpha;
     b32 m_hasShadeOverride;
     i32 m_screenX;
 
@@ -140,19 +140,19 @@ public:
     RECT m_clip;
 };
 
-#define SET_DRAW_FILL_SPLIT(activeNode, node, mode, table)                                         \
+#define SET_SHADE_OVERRIDE_SPLIT(activeNode, node, mode, table)                                    \
     activeNode->m_hasShadeOverride = true;                                                         \
     node->m_shadeMode = mode;                                                                      \
     node->m_shadeTable = table
 
-#define SET_DRAW_FILL_MODE(node, mode)                                                             \
+#define SET_SHADE_OVERRIDE_MODE(node, mode)                                                        \
     (node)->m_hasShadeOverride = true;                                                             \
     (node)->m_shadeMode = (mode)
 
-#define SET_DRAW_FILL_FRACTION(node, mode, fraction)                                               \
+#define SET_SHADE_OVERRIDE_ALPHA(node, mode, alpha)                                                \
     node->m_hasShadeOverride = true;                                                               \
     node->m_shadeMode = mode;                                                                      \
-    node->m_fillFraction = fraction
+    node->m_shadeAlpha = alpha
 
 RVA(0x00154a50, 0x23)
 inline CRenderState::~CRenderState() {

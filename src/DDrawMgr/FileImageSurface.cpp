@@ -10,7 +10,7 @@
 #include <string.h>
 
 RVA(0x00148840, 0x47)
-b32 CFileImageSurface::LoadKeyed(
+b32 CDDrawOffscreenSurface::Init(
     CDirectDrawMgr* manager,
     i32 width,
     i32 height,
@@ -34,7 +34,7 @@ b32 CFileImageSurface::LoadKeyed(
 }
 
 RVA(0x00148890, 0xad)
-b32 CFileImageSurface::ResolveEx(
+b32 CDDrawOffscreenSurface::Init(
     CDirectDrawMgr* manager,
     void* data,
     FileImageFormat format,
@@ -78,7 +78,7 @@ b32 CFileImageSurface::ResolveEx(
 }
 
 RVA(0x00148940, 0x102)
-b32 CFileImageSurface::LoadByExt(
+b32 CDDrawOffscreenSurface::Init(
     CDirectDrawMgr* manager,
     char* sFile,
     i32 surfaceCaps,

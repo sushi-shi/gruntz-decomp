@@ -201,7 +201,7 @@ CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj) : CUserLogic(obj), CWapX
     }
     CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(idx, 0);
 
-    m_object->SetDrawFill(SHADE_PAL_16, sel);
+    m_object->SetShadeOverride(SHADE_PAL_16, sel);
     CENTER_OBJECT_ON_TILE(m_object);
     SET_ANIMATION_ACT("A");
 }
@@ -224,7 +224,7 @@ b32 CGruntCreationPoint::Archive(CArchiver* ar, i32 mode, u32 typeId, long objec
         if (sel == NULL) {
             sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
         }
-        m_object->SetDrawFill(SHADE_PAL_16, sel);
+        m_object->SetShadeOverride(SHADE_PAL_16, sel);
     }
     return true;
 }
@@ -421,7 +421,7 @@ i32 CExitTrigger::Idle() {
                         IDX(g_pGruntzMgr->GetPlayer(hitPlayerIndex).GetColor()),
                         0
                     );
-                    cur->SetDrawFill(SHADE_PAL_16, tbl);
+                    cur->SetShadeOverride(SHADE_PAL_16, tbl);
                     if (hitPlayerIndex == g_curPlayer) {
                         CPoint* mark = g_coordPool.Pop();
                         mark->x = (cur->m_screenX & ~TILE_MASK_PX) + TILE_HALF_PX;
@@ -437,7 +437,7 @@ i32 CExitTrigger::Idle() {
                         IDX(g_pGruntzMgr->GetPlayer(hitPlayerIndex).GetColor()),
                         0
                     );
-                    cur->SetDrawFill(SHADE_PAL_16, tbl);
+                    cur->SetShadeOverride(SHADE_PAL_16, tbl);
                 }
             }
             if (owningPlayer == g_curPlayer) {
@@ -473,7 +473,7 @@ i32 CExitTrigger::Idle() {
             POSITION pos = grp->GetHeadPosition();
             while (pos != NULL) {
                 CDynamic* cur = grp->GetNextObject(pos);
-                LogicRecordDispatchFn dispatch = cur->GetLogicRecord()->GetDispatch();
+                LogicDispatchFn dispatch = cur->GetLogicRecord()->GetDispatch();
                 if (dispatch == GruntCreationPoint || dispatch == FortressFlag) {
                     if (cur->GetSmarts() == m_object->GetSmarts()) {
                         i32 x = cur->m_screenX;
@@ -518,7 +518,7 @@ CWormhole::CWormhole(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     } else {
         color = g_pGruntzMgr->GetLightMgr()->GetShadeTable(kind);
     }
-    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, color);
+    m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, color);
 }
 
 RVA(0x0003fed0, 0xa9)
@@ -533,7 +533,7 @@ b32 CWormhole::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         } else {
             color = g_pGruntzMgr->GetLightMgr()->GetShadeTable(kind);
         }
-        m_object->SetDrawFill(SHADE_DST_BY_SRC_16, color);
+        m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, color);
     }
     return true;
 }
@@ -638,7 +638,7 @@ b32 CGruntPuddle::Init(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i3
     m_playerIndex = playerIndex;
     m_colorIndex = colorIndex;
     CShadeTable* shade = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, 0);
-    m_object->SetDrawFill(SHADE_PAL_16, shade);
+    m_object->SetShadeOverride(SHADE_PAL_16, shade);
     m_wwdObject->Show();
     SET_ANIMATION_ACT("B");
     if (animatePlacement == false) {
@@ -711,7 +711,7 @@ b32 CGruntPuddle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             if (sel == NULL) {
                 sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
             }
-            m_object->SetDrawFill(SHADE_PAL_16, sel);
+            m_object->SetShadeOverride(SHADE_PAL_16, sel);
             break;
         }
     }
@@ -749,7 +749,7 @@ void CTeleporter::SetColor() {
     }
 
     CShadeTable* color = g_pGruntzMgr->GetLightMgr()->GetShadeTable(m_object->GetHealth());
-    m_object->SetDrawFill(SHADE_DST_BY_SRC_16, color);
+    m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, color);
 }
 
 RVA(0x000412c0, 0x63)
@@ -1057,7 +1057,7 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (sel == NULL) {
         sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
     }
-    m_object->SetDrawFill(SHADE_PAL_16, sel);
+    m_object->SetShadeOverride(SHADE_PAL_16, sel);
 
     switch (warlord) {
         case IDX(WARLORDZ_KING) + 1:
@@ -1203,7 +1203,7 @@ b32 CWarlord::Archive(CArchiver* ar, i32 mode, u32 typeId, long obj) {
             if (sel == NULL) {
                 sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
             }
-            m_object->SetDrawFill(SHADE_PAL_16, sel);
+            m_object->SetShadeOverride(SHADE_PAL_16, sel);
             break;
         }
     }
@@ -1559,7 +1559,7 @@ CFortressFlag::CFortressFlag(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_NO_HIT_ALWAYS_ACTIVE);
     i32 idx = IDX(g_pGruntzMgr->m_players[GetOwnObject()->m_smarts].m_color);
     CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(idx, 0);
-    m_object->SetDrawFill(SHADE_PAL_16, sel);
+    m_object->SetShadeOverride(SHADE_PAL_16, sel);
 }
 
 RVA_DYNINIT(0x00045fe0, 0xa, CFortressFlag::m_stateMap)
@@ -1593,7 +1593,7 @@ b32 CFortressFlag::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
     if (mode == SERIAL_POSTLOAD) {
         i32 idx = IDX(g_pGruntzMgr->GetPlayer(m_object->GetSmarts()).GetColor());
         CShadeTable* sel = g_pGruntzMgr->GruntPalettes()->GetShadeTable(idx, 0);
-        m_object->SetDrawFill(SHADE_PAL_16, sel);
+        m_object->SetShadeOverride(SHADE_PAL_16, sel);
     }
     return true;
 }

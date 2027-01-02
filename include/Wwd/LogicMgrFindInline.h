@@ -9,7 +9,7 @@ RVA(0x0009cab0, 0x23)
 inline CLogic* CLogicMgr::GetLogic(const char* key) {
     CObject* found = NULL;
     ASSERT(key != NULL);
-    m_templatesByName.Lookup(key, found);
+    m_logicsByName.Lookup(key, found);
     return static_cast<CLogic*>(found);
 }
 
