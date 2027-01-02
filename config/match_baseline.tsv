@@ -215,7 +215,7 @@ objectdropper	20	20
 pagemgr	34	34
 pixeltileimageset	9	9
 plane	34	32
-play	106	102
+play	106	101
 playassetload	17	17
 player	1	1
 playerslot	17	17
@@ -3653,7 +3653,7 @@ play	?InitProgressBar@CPlay@@QAEHXZ	100.0000	100.0000	11	n1:16a487fd0e7b	0xd7440
 play	?IsValid@CImage@@UAEHXZ	100.0000	100.0000	2	n1:71370ae6ed81	0xd5dc0	100.0000	
 play	?Load@CPlay@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	36	n1:7d416f2fa6b2	0xd8060	100.0000	
 play	?LoadRequiredCharacterAssets@CPlay@@QAEHPAVCMulti@@PAH@Z	100.0000	100.0000	26	n1:5c1f7fe01f92	0xd65d0	100.0000	
-play	?LoadScrollSpeedOptions@CPlay@@QAEHXZ	98.7500	98.6250	18	n1:e5da1c7e8817	0xd12b0	98.7500	
+play	?LoadScrollSpeedOptions@CPlay@@QAEHXZ	99.8750	99.8750	19	n1:8d55c5c5f4ac	0xd12b0	99.8750	
 play	?LoadTriggers@CPlay@@QAEHXZ	100.0000	100.0000	54	n1:cf15de22bc3b	0xd53d0	100.0000	
 play	?Mirror@CImage@@UAEXH@Z	100.0000	100.0000	3	n1:7c0e28353b10	0xd5e00	100.0000	
 play	?Mirvert@CImage@@UAEXH@Z	100.0000	100.0000	3	n1:8d55790dcf2c	0xd5e20	100.0000	
@@ -3679,7 +3679,7 @@ play	?Pause@CPlay@@UAEHXZ	100.0000	100.0000	10	n1:f0fd95b06f65	0xcee90	100.0000
 play	?ProcessGruntzCommand@CPlay@@QAEHEEEGGEE@Z	97.7130	97.7130	57	n1:5c12f2668bae	0xd1b60	97.7130	
 play	?ProfileDeltaFrame@CPlay@@QAEHXZ	100.0000	100.0000	16	n1:78551105a7a7	0xca0a0	100.0000	
 play	?ProfileInputFrame@CPlay@@QAEHXZ	100.0000	100.0000	27	n1:6c296a74a58e	0xc9e40	100.0000	
-play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	100.0000	15	n1:6231aa79aff7	0xd9290	100.0000	
+play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	15	n1:6231aa79aff7	0xd9290	100.0000	
 play	?RemoveInputMessages@CPlay@@QAEHXZ	100.0000	100.0000	5	n1:880b910bde38	0xd9160	100.0000	
 play	?ResetCursor@CPlay@@QAEHXZ	100.0000	100.0000	12	n1:70ae69177b14	0xda2d0	100.0000	
 play	?ResetRightClickState@CPlay@@QAEXXZ	100.0000	100.0000	1	n1:7bb9cf808c1c	0xcee50	100.0000	
