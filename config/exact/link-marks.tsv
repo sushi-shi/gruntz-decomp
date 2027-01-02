@@ -78,7 +78,7 @@ thunk	grunt	0x04b320	?MoveToTile@CGrunt@@QAEHHHHHHH@Z	-	-	$at$IMB5e53L	the origi
 thunk	grunt	0x050a50	?SetToobWaterMode@CGrunt@@QAEHH@Z	-	-	$at$bVNxR5a9	the original name
 thunk	grunt	0x0511b0	?TurnToFace@CGrunt@@QAEXHH@Z	-	-	$at$bq4N4q0j	the original name of this one or of the one that fits beside it
 thunk	grunt	0x0514e0	?FaceTowardTile@CGrunt@@QAEXHH@Z	-	-	$at$lE0q5x9Z	the original name
-thunk	grunt	0x052ed0	?SetGruntActionTarget@CGrunt@@QAEHHHHH@Z	-	-	$at$6GGbVz6D	the original name
+thunk	grunt	0x052ed0	?SetGruntActionTarget@CGrunt@@QAEHVCPoint@@HH@Z	-	-	$at$6GGbVz6D	the original name
 thunk	grunt	0x058ca0	?SetMaxStep@CMotionMgr@@QAEXN@Z	-	-	$at$7BXWFwhe	the original name
 thunk	gruntcombat	0x059230	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	-	-	$at$hWwcgC2F	the original name
 thunk	gruntcombat	0x05b6f0	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	-	-	$at$Ui8GCb5O	the original name
