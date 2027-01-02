@@ -42,7 +42,6 @@ rva	unit	function	lost_max	cur
 0x041aa0	fortresslogic	?Update@CTeleporter@@QAEHXZ	100.0000	99.6154
 0x04dd50	grunt	?GiveItem@CGrunt@@QAEHHHHH@Z	95.3411	93.9891
 0x04d800	grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	96.4877	96.4386
-0x04b370	grunt	?MoveTo@CGrunt@@QAEHHHHHHH@Z	32.5807	0.0000
 0x04c170	grunt	?SetCurrentDestination@CGrunt@@QAEHXZ	74.0606	73.7003
 0x051c00	grunt	?StepToyMovement@CGrunt@@QAEHXZ	80.3144	73.2935
 0x052fb0	grunt	?Teleport@CGrunt@@QAEHHHHH@Z	95.9827	93.1946
