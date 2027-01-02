@@ -113,6 +113,7 @@ list holds, in the order in which they were put there:
    function first;
 2. one for each address that went into the operands that use it (`0x41ca9b`);
 3. one for each constant that got no register (`0x4375fe`).
+4. one for each copy that is used once, in the very next instruction, and folded into it (`0x41a6f8`).
 
 The parts of split values take from the top. So two loads in the wrong order at a place where nothing else differs
 can mean one joined copy too few or too many, or the same copies in another order of the blocks. Two sources do this
@@ -120,6 +121,16 @@ without an instruction of their own: a value that is read from memory twice, onc
 where it is tested (the shared read is copied into the local, and the copy is joined); and a part that
 stands behind both arms of an `if`, where ours has it in one arm with a `goto` from the other. A copy that the
 source writes, such as `i32 b = a;`, is gone before that and frees no number.
+
+The list starts empty for every function, so a wrong order of this kind is a fact of the function's own
+source and no count of names in front changes it.
+
+**Where a value is cut.** When a value gets its register, the allocator counts at each instruction where that
+value lives (`0x41a985`): the values there that have a register, and the larger of the numbers of operands
+read and written that have none yet. At seven (six without `ebp`) every other value that lives there is cut
+at this instruction, and of the operands read that live on, the lightest. So a value that retail stores at once and reads
+again further on was cut where the count was full. If ours counts less there, retail had a value more,
+even when no instruction shows it.
 
 The second way is the order of a walk. The names of a function hang in a scope of
 1,024 lists, by the ten low bits of their keys (insertion `0x4285e8`), and two
