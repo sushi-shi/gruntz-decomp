@@ -4,11 +4,11 @@
 
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/MenuItemState.h>
 #include <Gruntz/MenuPage.h>
 #include <Gruntz/MenuTree.h>
 #include <Gruntz/Sprite.h>
 #include <Image/CImage.h>
+#include <Menu/MenuItemState.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>

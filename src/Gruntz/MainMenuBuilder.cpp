@@ -9,12 +9,12 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
-#include <Gruntz/MenuItemState.h>
 #include <Gruntz/MenuPage.h>
 #include <Gruntz/MenuTree.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/StartUpPrompt.h>
+#include <Menu/MenuItemState.h>
 
 RVA_DYNINIT(0x000a1190, 0x29, s_rcVersion)
 

@@ -5,8 +5,8 @@
 
 #include <Enums.h>
 #include <Gruntz/CoordNode.h>
-#include <Gruntz/MenuItemState.h>
 #include <Ints.h>
+#include <Menu/MenuItemState.h>
 #include <Wap32/CoordUnset.h>
 
 GZ_ENUM_FLAGS_BEGIN(MenuItemFlags, i32)
