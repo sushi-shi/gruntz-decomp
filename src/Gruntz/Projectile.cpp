@@ -406,7 +406,6 @@ CBoomerang::CBoomerang(CDynamic* owner) : CProjectile(owner) {
     SetObjectFlags(WWD_GAME_OBJECT_FLAGS_CULL_SOUND_ALWAYS_ACTIVE);
 }
 
-// @early-stop
 RVA(0x000e0690, 0x1a9)
 b32 CBoomerang::Init(
     i32 weaponType,
@@ -433,10 +432,11 @@ b32 CBoomerang::Init(
     double angularRate = 3.1415927 / ((timePerTile / TILE_SIZE_PX) * m_flightDist);
     m_launchX = m_object->m_screenX;
     m_launchY = m_object->m_screenY;
-    double y = (static_cast<double>(m_targetPxY) + m_object->m_screenY) / 2;
+    float y = (static_cast<double>(m_targetPxY) + m_object->m_screenY) / 2;
     m_orbitCenter.m_x = (static_cast<double>(m_targetPxX) + m_object->m_screenX) / 2;
     m_orbitCenter.m_y = y;
-    m_orbitRadius.Init(m_orbitCenter.m_x - m_launchX, m_orbitCenter.m_y - m_launchY);
+    m_orbitRadius.m_x = m_orbitCenter.m_x - m_launchX;
+    m_orbitRadius.m_y = m_orbitCenter.m_y - m_launchY;
     m_orbitAngle = 0.0;
     m_speed = angularRate;
     CGrunt* sourceGrunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(sourcePlayerIndex, sourceUnitIndex);
