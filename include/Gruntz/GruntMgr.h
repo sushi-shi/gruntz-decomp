@@ -294,7 +294,7 @@ public:
         b32 showCursor
     );
 
-    b32 OpenActionOptionsMenu(i32 selectedWorldX, i32 selectedWorldY, i32 pointerX, i32 pointerY);
+    b32 OpenActionOptionsMenu(CPoint selectedWorld, i32 pointerX, i32 pointerY);
 
     void FoundWarpStone(i32 worldX, i32 worldY);
 

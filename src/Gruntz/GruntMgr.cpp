@@ -3032,7 +3032,6 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
     return true;
 }
 
-// @early-stop
 RVA(0x00079520, 0x2e3)
 b32 CGruntMgr::OnAction(
     i32 targetX,
@@ -3062,9 +3061,8 @@ b32 CGruntMgr::OnAction(
                 m_targetingCursorId = IDX(CURSOR_POINTER);
                 (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
                     ->SetCursor(IDX(CURSOR_POINTER), false);
-                CDynamic* sprite = hit->GetSpriteObject();
 
-                OpenActionOptionsMenu(sprite->m_screenX, sprite->m_screenY, pointerX, pointerY);
+                OpenActionOptionsMenu(hit->GetPos(), pointerX, pointerY);
                 return true;
             }
             targetKind = TARGET_SELECTION_GRUNT;
@@ -3095,17 +3093,19 @@ b32 CGruntMgr::OnAction(
         case TARGET_SELECTION_GRUNT:
             if (hit != NULL) {
                 i32 hitPlayerIndex = hit->GetPlayerIndex();
-                if (hitPlayerIndex == g_curPlayer && g_traitorMode == false) {
-                    if (selectedGrunt != hit) {
-                        break;
-                    }
-                    PickupType v = ACTIVE_OR_SAVED_TOOL(hit);
-                    if (v != PICKUP_SPY) {
-                        PickupType pickupType = ACTIVE_OR_SAVED_TOOL(hit);
-                        if (pickupType != PICKUP_WAND) {
-                            break;
-                        }
-                    }
+                if (hitPlayerIndex == g_curPlayer && g_traitorMode == false
+                    && (selectedGrunt != hit
+                        || (ACTIVE_OR_SAVED_TOOL(hit) != PICKUP_SPY
+                            && ACTIVE_OR_SAVED_TOOL(hit) != PICKUP_WAND))) {
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        selectedGrunt,
+                        VOICE_ACKNOWLEDGE_BADCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
+                    return false;
                 }
                 this->EnqueueSelectedToolUse(true, hitPlayerIndex, hit->GetUnitIndex(), true);
             } else {
@@ -3129,7 +3129,15 @@ b32 CGruntMgr::OnAction(
             if (hit != NULL) {
                 if (hit->GetPlayerIndex() == g_curPlayer && g_traitorMode == false
                     && (selectedGrunt != hit || hit->GetCarriedToyType() != PICKUP_SCROLL)) {
-                    break;
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        selectedGrunt,
+                        VOICE_ACKNOWLEDGE_BADCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
+                    return false;
                 }
                 g_pGruntzMgr->GetCommandMgr()->UseToyOnGrunt(
                     selectedGrunt->GetPlayerIndex(),
@@ -3162,25 +3170,10 @@ b32 CGruntMgr::OnAction(
         default:
             return true;
     }
-
-    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
-        selectedGrunt,
-        VOICE_ACKNOWLEDGE_BADCOMMAND,
-        VOICE_ANY_VARIANT,
-        false,
-        VOICE_DEFAULT_PRIORITY,
-        VOICE_DEFAULT_PERCENT
-    );
-    return false;
 }
 
 RVA(0x000798d0, 0x1b6)
-b32 CGruntMgr::OpenActionOptionsMenu(
-    i32 selectedWorldX,
-    i32 selectedWorldY,
-    i32 pointerX,
-    i32 pointerY
-) {
+b32 CGruntMgr::OpenActionOptionsMenu(CPoint selectedWorld, i32 pointerX, i32 pointerY) {
     if (m_actionOptionsMenu == NULL) {
         m_actionOptionsMenu = new CActionOptions;
         if (m_actionOptionsMenu->Init() == false) {
@@ -3207,8 +3200,8 @@ b32 CGruntMgr::OpenActionOptionsMenu(
     if (m_actionOptionsMenu->Init(
             ACTIONOPTION_HIDDEN,
             ACTIONOPTION_HIDDEN,
-            selectedWorldX,
-            selectedWorldY,
+            selectedWorld.x,
+            selectedWorld.y,
             selectedGrunt->GetPlayerIndex(),
             selectedGrunt->GetUnitIndex()
         )
