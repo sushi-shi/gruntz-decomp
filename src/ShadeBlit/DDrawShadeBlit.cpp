@@ -60,7 +60,6 @@ void CDDrawShadeBlit::Teardown() {
     }
 }
 
-// @early-stop
 RVA(0x00148d40, 0x202)
 b32 CDDrawShadeBlit::BuildRle(
     u8* pixels,
@@ -78,19 +77,18 @@ b32 CDDrawShadeBlit::BuildRle(
     if (stride == -1) {
         stride = width;
     }
-    m_width = width;
-    m_height = height;
+    m_size = CSize(width, height);
 
     CByteArray ba;
     ba.SetSize(0, 1000);
 
     i32 row = 0;
-    while (row < m_height) {
+    while (row < m_size.cy) {
         i32 i = 0;
         i32 runStart = 0;
-        while (i < m_width) {
+        while (i < m_size.cx) {
             if (src[i] != keyVal) {
-                while (i < m_width && i - runStart < SHADE_RLE_MAX_RUN && src[i] != keyVal) {
+                while (i < m_size.cx && i - runStart < SHADE_RLE_MAX_RUN && src[i] != keyVal) {
                     i++;
                 }
                 ba.Add(static_cast<u8>(i - runStart));
@@ -99,7 +97,7 @@ b32 CDDrawShadeBlit::BuildRle(
                 }
                 runStart = i;
             } else {
-                while (i < m_width && i - runStart < SHADE_RLE_MAX_RUN && src[i] == keyVal) {
+                while (i < m_size.cx && i - runStart < SHADE_RLE_MAX_RUN && src[i] == keyVal) {
                     i++;
                 }
                 ba.Add(static_cast<u8>((i - runStart) | SHADE_RLE_TRANSPARENT_FLAG));
@@ -211,8 +209,8 @@ b32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u
 
     i32 width = src->m_width;
     i32 height = src->m_height;
-    m_height = height;
-    m_width = width;
+    m_size.cy = height;
+    m_size.cx = width;
     if (m_rleData != NULL) {
         delete[] m_rleData;
     }
@@ -278,8 +276,8 @@ b32 CDDrawShadeBlit::SavePid(CString path, i32 offsetX, i32 offsetY) {
     if (m_palette != NULL) {
         header.m_flags = PID_SHADE_FILE_FLAGS | IDX(PID_EMBEDDED_PALETTE);
     }
-    header.m_width = m_width;
-    header.m_height = m_height;
+    header.m_width = m_size.cx;
+    header.m_height = m_size.cy;
     header.m_offsetX = offsetX;
     header.m_offsetY = offsetY;
     header.m_user1 = 0;
@@ -311,17 +309,17 @@ b32 CDDrawShadeBlit::Decompress(u8* dest) {
     i32 x = 0;
     i32 y = 0;
     i32 pos = 0;
-    while (y < m_height) {
+    while (y < m_size.cy) {
         if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
-            memset(dest + y * m_width + x, fill, m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG);
+            memset(dest + y * m_size.cx + x, fill, m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG);
             x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
             pos++;
         } else {
-            memcpy(dest + y * m_width + x, m_rleData + pos + 1, m_rleData[pos]);
+            memcpy(dest + y * m_size.cx + x, m_rleData + pos + 1, m_rleData[pos]);
             x += m_rleData[pos];
             pos += m_rleData[pos] + 1;
         }
-        if (x >= m_width) {
+        if (x >= m_size.cx) {
             y++;
             x = 0;
         }
@@ -345,7 +343,7 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
     i32 row = 0;
     i32 pos = 0;
     i32 x = 0;
-    while (row < m_height) {
+    while (row < m_size.cy) {
         if (src[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
             m_rleLen++;
             x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
@@ -357,8 +355,8 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
             pos += m_rleData[pos] + 1;
         }
         // Retail bug: a row ends at the last pixel, not behind it, so a run that stops one pixel short
-        // of the edge counts as the end of the row. The blits compare with m_width.
-        if (x >= m_width - 1) {
+        // of the edge counts as the end of the row. The blits compare with m_size.cx.
+        if (x >= m_size.cx - 1) {
             row++;
             x = 0;
         }
@@ -369,7 +367,7 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
     i32 outPos = 0;
     x = 0;
     row = 0;
-    while (row < m_height) {
+    while (row < m_size.cy) {
         if (src[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
             out[outPos++] = src[pos];
             x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
@@ -385,8 +383,8 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
             pos += m_rleData[pos] + 1;
         }
         // Retail bug: a row ends at the last pixel, not behind it, so a run that stops one pixel short
-        // of the edge counts as the end of the row. The blits compare with m_width.
-        if (x >= m_width - 1) {
+        // of the edge counts as the end of the row. The blits compare with m_size.cx.
+        if (x >= m_size.cx - 1) {
             row++;
             x = 0;
         }
@@ -400,15 +398,15 @@ RVA(0x00149780, 0x69)
 b32 CDDrawShadeBlit::BlitAt(CDirectDrawSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip) {
     RECT clip;
     RECT dst;
-    SET_RECT_COMPONENTS(clip, 0, 0, m_width - 1, m_height - 1);
-    SET_RECT_COMPONENTS(dst, x, y, x + m_width - 1, y + m_height - 1);
+    SET_RECT_COMPONENTS(clip, 0, 0, m_size.cx - 1, m_size.cy - 1);
+    SET_RECT_COMPONENTS(dst, x, y, x + m_size.cx - 1, y + m_size.cy - 1);
     return Blit(&dst, dstSurf, &clip, mirror, flip);
 }
 
 RVA(0x001497f0, 0x154)
 b32 CDDrawShadeBlit::Blit(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 mirror, b32 flip) {
-    if (clip->left < 0 || clip->right > m_width - 1 || clip->top < 0
-        || clip->bottom > m_height - 1) {
+    if (clip->left < 0 || clip->right > m_size.cx - 1 || clip->top < 0
+        || clip->bottom > m_size.cy - 1) {
         return false;
     }
 
@@ -482,7 +480,7 @@ void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT*
                 x += m_rleData[pos];
                 pos += m_rleData[pos] * m_srcBpp + 1;
             }
-            if (x >= m_width) {
+            if (x >= m_size.cx) {
                 row++;
                 x = 0;
             }
@@ -499,7 +497,7 @@ void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT*
     }
 
     x = 0;
-    if (clip->left == 0 && clip->right == m_width - 1) {
+    if (clip->left == 0 && clip->right == m_size.cx - 1) {
 
         while (row <= clip->bottom) {
             if (pos >= m_rleLen) {
@@ -513,7 +511,7 @@ void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT*
                 x += m_rleData[pos];
                 pos += m_rleData[pos] * m_srcBpp + 1;
             }
-            if (x >= m_width) {
+            if (x >= m_size.cx) {
                 row++;
                 base += rowInc;
                 x = 0;
@@ -550,7 +548,7 @@ void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT*
             }
             // Retail bug: this branch does not look at clip->right, so a picture that is clipped on
             // both sides is drawn past the right one.
-            if (x < m_width) {
+            if (x < m_size.cx) {
                 if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
                     x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                     pos++;
@@ -569,7 +567,7 @@ void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT*
                 x = 0;
             }
         }
-    } else if (clip->right != m_width - 1) {
+    } else if (clip->right != m_size.cx - 1) {
 
         while (row <= clip->bottom) {
             if (pos >= m_rleLen) {
@@ -595,7 +593,7 @@ void CDDrawShadeBlit::BlitCopyForward(RECT* dst, CDirectDrawSurface* surf, RECT*
                     pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             }
-            if (x >= m_width) {
+            if (x >= m_size.cx) {
                 row++;
                 base += rowInc;
                 x = 0;
@@ -641,7 +639,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT
                 x += m_rleData[pos];
                 pos += m_rleData[pos] * m_srcBpp + 1;
             }
-            if (x >= m_width) {
+            if (x >= m_size.cx) {
                 row++;
                 x = 0;
             }
@@ -657,11 +655,11 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT
         rowInc = pitch;
     }
 
-    if (clip->left == 0 && clip->right == m_width - 1) {
+    if (clip->left == 0 && clip->right == m_size.cx - 1) {
         // Retail bug: x is the column behind the picture and the first pixel goes there. Every
         // mirrored picture stands one pixel too far right and writes a column outside dst; the rows
-        // have to begin at m_width - 1.
-        x = m_width;
+        // have to begin at m_size.cx - 1.
+        x = m_size.cx;
 
         while (row <= clip->bottom) {
             if (pos >= m_rleLen) {
@@ -682,11 +680,11 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT
             if (x <= 0) {
                 row++;
                 base += rowInc;
-                x = m_width;
+                x = m_size.cx;
             }
         }
     } else if (clip->left != 0) {
-        x = m_width;
+        x = m_size.cx;
 
         while (row <= clip->bottom) {
             if (pos >= m_rleLen) {
@@ -719,11 +717,11 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT
             if (x <= 0) {
                 row++;
                 base += rowInc;
-                x = m_width;
+                x = m_size.cx;
             }
         }
-    } else if (clip->right != m_width - 1) {
-        x = m_width;
+    } else if (clip->right != m_size.cx - 1) {
+        x = m_size.cx;
 
         // Retail bug: the last row of a picture clipped on this side is left out; bottom is inclusive
         // and the other branches draw it.
@@ -765,7 +763,7 @@ void CDDrawShadeBlit::BlitCopyMirrored(RECT* dst, CDirectDrawSurface* surf, RECT
             } else {
                 row++;
                 base += rowInc;
-                x = m_width;
+                x = m_size.cx;
             }
         }
     }
@@ -802,7 +800,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
                 x += m_rleData[pos];
                 pos += m_rleData[pos] * m_srcBpp + 1;
             }
-            if (x >= m_width) {
+            if (x >= m_size.cx) {
                 row++;
                 x = 0;
             }
@@ -819,7 +817,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
     }
 
     x = 0;
-    if (clip->left == 0 && clip->right == m_width - 1) {
+    if (clip->left == 0 && clip->right == m_size.cx - 1) {
 
         while (row <= clip->bottom) {
             if (pos >= m_rleLen) {
@@ -839,7 +837,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
                 x += m_rleData[pos];
                 pos += m_rleData[pos] * m_srcBpp + 1;
             }
-            if (x >= m_width) {
+            if (x >= m_size.cx) {
                 row++;
                 base += rowInc;
                 x = 0;
@@ -876,7 +874,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
                     )
                 }
             }
-            if (x < m_width) {
+            if (x < m_size.cx) {
                 if (m_rleData[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
                     x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
                     pos++;
@@ -897,7 +895,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
                 x = 0;
             }
         }
-    } else if (clip->right != m_width - 1) {
+    } else if (clip->right != m_size.cx - 1) {
 
         while (row <= clip->bottom) {
             if (pos >= m_rleLen) {
@@ -929,7 +927,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
                     pos += m_rleData[pos] * m_srcBpp + 1;
                 }
             }
-            if (x >= m_width) {
+            if (x >= m_size.cx) {
                 row++;
                 base += rowInc;
                 x = 0;
@@ -963,7 +961,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                 x += m_rleData[pos];
                 pos += m_rleData[pos] * m_srcBpp + 1;
             }
-            if (x >= m_width) {
+            if (x >= m_size.cx) {
                 row++;
                 x = 0;
             }
@@ -979,8 +977,8 @@ void CDDrawShadeBlit::BlitShadedMirrored(
         rowInc = pitch;
     }
 
-    if (clip->left == 0 && clip->right == m_width - 1) {
-        x = m_width;
+    if (clip->left == 0 && clip->right == m_size.cx - 1) {
+        x = m_size.cx;
 
         while (row <= clip->bottom) {
             if (pos >= m_rleLen) {
@@ -1003,11 +1001,11 @@ void CDDrawShadeBlit::BlitShadedMirrored(
             if (x <= 0) {
                 row++;
                 base += rowInc;
-                x = m_width;
+                x = m_size.cx;
             }
         }
     } else if (clip->left != 0) {
-        x = m_width;
+        x = m_size.cx;
 
         while (row <= clip->bottom) {
             if (pos >= m_rleLen) {
@@ -1042,11 +1040,11 @@ void CDDrawShadeBlit::BlitShadedMirrored(
             if (x <= 0) {
                 row++;
                 base += rowInc;
-                x = m_width;
+                x = m_size.cx;
             }
         }
-    } else if (clip->right != m_width - 1) {
-        x = m_width;
+    } else if (clip->right != m_size.cx - 1) {
+        x = m_size.cx;
 
         // Retail bug: the last row of a picture clipped on this side is left out; bottom is inclusive
         // and the other branches draw it.
@@ -1095,7 +1093,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
             } else {
                 row++;
                 base += rowInc;
-                x = m_width;
+                x = m_size.cx;
             }
         }
     }

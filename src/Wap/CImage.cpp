@@ -169,9 +169,9 @@ b32 CImage::BuildShadeBlitter(PidHeader* desc, u32 size) {
         return false;
     }
 
-    i32 width = m_shadeBlitter->m_width;
+    i32 width = m_shadeBlitter->m_size.cx;
     m_width = width;
-    i32 height = m_shadeBlitter->m_height;
+    i32 height = m_shadeBlitter->m_size.cy;
     m_height = height;
     m_bltFastFlags = DDBLTFAST_WAIT | DDBLTFAST_SRCCOLORKEY;
     m_anchorX = width >> 1;

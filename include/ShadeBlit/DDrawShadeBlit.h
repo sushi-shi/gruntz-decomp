@@ -80,8 +80,7 @@ public:
     inline void ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 rowDelta);
 
     b32 m_doubleScanlines;
-    i32 m_width;
-    i32 m_height;
+    CSize m_size;
     u8* m_rleData;
     u32 m_rleLen;
     ShadeMode m_shadeMode;
