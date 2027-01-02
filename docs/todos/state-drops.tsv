@@ -160,4 +160,3 @@ rva	unit	function	lost_max	cur	cause
 0x102250	gruntzstatusbar	?AddSelectedTabItems@CGruntzStatusBar@@QAEHXZ	100.0000	99.9867	the count: exact with 2920 to 8191 more names in front; the key of g_pGruntzMgr decides, whose declaration moved to GruntzMgr.h
 0x17f660	faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	99.2727	97.6145	the count: exact with 138 to 175 more names in front
 0x1936e0	bitarray	?realloc@zBitSet@@AAEHI@Z	100.0000	90.8000	the count: ztools.h is one header and the set keeps its bits in _body; exact with 105 to 120 names more
-0x032060	battlezattackstep	?AdvanceToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	97.1727	not the count: the one getter GetEquippedToolType in ADD_BATTLEZ_TRAVERSAL_FLAGS (24a52a1eb); two registers exchanged; exact again with the local and ResolveEquippedToolType of before
