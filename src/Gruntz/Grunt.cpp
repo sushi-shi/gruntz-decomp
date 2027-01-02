@@ -3693,7 +3693,7 @@ b32 CGrunt::FindAltPath() {
                 || *step == target) {
 
                 CPtrList detour(10);
-                i32 found = map->FindPathWithEndpointOverrides(
+                b32 found = map->FindPathWithEndpointOverrides(
                     start,
                     *step,
                     &detour,
@@ -3701,7 +3701,7 @@ b32 CGrunt::FindAltPath() {
                     m_blockedMask | IDX(CELL_FLAG_OCCUPIED),
                     m_passableMask
                 );
-                if (found != 0) {
+                if (found != false) {
                     if (!detour.IsEmpty()) {
 
                         while (position) {
@@ -3763,7 +3763,7 @@ b32 CGrunt::FindAltPath() {
                     continue;
                 }
                 CPtrList detour(10);
-                i32 found = map->FindPathWithEndpointOverrides(
+                b32 found = map->FindPathWithEndpointOverrides(
                     start.x,
                     start.y,
                     tileX,
@@ -3773,7 +3773,7 @@ b32 CGrunt::FindAltPath() {
                     m_blockedMask | IDX(CELL_FLAG_OCCUPIED | CELL_FLAG_OBJECT | CELL_FLAG_DEATH),
                     m_passableMask
                 );
-                if (found != 0) {
+                if (found != false) {
 
                     if (!detour.IsEmpty()) {
                         RECYCLE_HEAD_COORD(detour)
