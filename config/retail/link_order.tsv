@@ -97,7 +97,7 @@
 77	spriteref	0x000e2df0	0x000e3305	cmdline	Gruntz	2	thunk(2)
 78	savegamedialogs	0x000e35f0	0x000e4879	cmdline	Gruntz	10	thunk(10),xcu:983
 79	savemgr	0x000e4b60	0x000e579e	cmdline	Gruntz	23	thunk(23),xcu:994
-80	aniplayer	0x000e5ad0	0x000e5d17	cmdline	Gruntz	4	thunk(4),xcu:1005
+80	sbi_flashingimageset	0x000e5ad0	0x000e5d17	cmdline	Gruntz	4	thunk(4),xcu:1005
 81	sbi_wellgoo	0x000e6020	0x000e68a7	cmdline	Gruntz	4	thunk(4),xcu:1016
 82	sbi_image	0x000e6c80	0x000e6fbc	cmdline	Gruntz	5	thunk(5),xcu:1027
 83	sbi_imageset	0x000e72f0	0x000e7642	cmdline	Gruntz	6	thunk(6),xcu:1038

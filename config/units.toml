@@ -323,8 +323,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "aniplayer"
-source = "src/Gruntz/AniPlayer.cpp"
+unit = "sbi_flashingimageset"
+source = "src/Gruntz/SBI_FlashingImageSet.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

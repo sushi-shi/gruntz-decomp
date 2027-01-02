@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/AniPlayer.h>
+#include <Gruntz/SBI_FlashingImageSet.h>
 
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
@@ -21,32 +21,43 @@
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5ad0, 0x84)
-i32 CAniPlayer::Start(
+b32 CSBI_FlashingImageSet::Init(
     CGruntzStatusBar* owner,
-    CWap* host,
+    CWap* world,
     i32 cmd,
     i32 tab,
     CRect rc,
     const char* key,
     i32 frameStart,
     i32 frameEnd,
-    i32 intervalMs,
-    i32 loop,
-    i32 step
+    i32 frameDelayMs,
+    b32 looping,
+    i32 frameStep
 ) {
-    if (CSBI_ImageSetAni::
-            Init(owner, host, cmd, tab, rc, key, frameStart, frameEnd, intervalMs, loop, step)
+    if (CSBI_ImageSetAni::Init(
+            owner,
+            world,
+            cmd,
+            tab,
+            rc,
+            key,
+            frameStart,
+            frameEnd,
+            frameDelayMs,
+            looping,
+            frameStep
+        )
         == SBICMD_NONE) {
-        return 0;
+        return false;
     }
     m_toggleTimer.Start(m_frameDelayMs);
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5b90, 0x51)
-i32 CAniPlayer::TickToggle(i32 unused) {
+b32 CSBI_FlashingImageSet::Update(unsigned long) {
     if (m_toggleTimer.Expired()) {
         if (m_frameIndex == m_frameStart) {
             m_frameIndex = m_frameEnd;
@@ -55,13 +66,13 @@ i32 CAniPlayer::TickToggle(i32 unused) {
         }
         m_toggleTimer.Start(m_frameDelayMs);
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5c10, 0x54)
-i32 CAniPlayer::RenderCel() {
+b32 CSBI_FlashingImageSet::Draw() {
     CImage* cel = m_frameSet->GetAt(m_frameIndex);
     SetFrame(cel);
     if (cel != NULL) {
@@ -73,20 +84,20 @@ i32 CAniPlayer::RenderCel() {
             0
         );
     }
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e5c90, 0x87)
-i32 CAniPlayer::Serialize(CArchiver* arc, SerialMode mode, LogicTypeId typeId, i32 payload) {
-    if (arc == NULL) {
-        return 0;
+b32 CSBI_FlashingImageSet::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
+    if (ar == NULL) {
+        return false;
     }
 
-    if (CSBI_ImageSetAni::Archive(static_cast<CArchiver*>(arc), mode, typeId, payload) == 0) {
-        return 0;
+    if (!CSBI_ImageSetAni::Archive(ar, mode, typeId, payload)) {
+        return false;
     }
-    SerializeClockPair(arc, mode, &m_toggleTimer);
-    return 1;
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_toggleTimer);
+    return true;
 }
