@@ -1482,8 +1482,8 @@ class AllocSizeControls(unittest.TestCase):
 
 class LinkTierControls(unittest.TestCase):
     def test_linked_image_only_admits_literal_100_percent_objects(self):
-        """The 99.995 navigation threshold rounds a tiny object-local residue
-        to EXACT, but the link audit must not relabel it as a link defect."""
+        """A tiny object-local residue scores just below 100; the link audit
+        must not relabel it as a link defect."""
         from gruntz.verify import link_tier as lt
         pct = {
             ("play", "?DrawDebugStatsFull@CPlay@@QAEXXZ"): 99.99791,

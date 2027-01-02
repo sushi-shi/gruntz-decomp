@@ -199,8 +199,7 @@ class _RetailCalls:
 
 
 def _byte_exact_symbols(pct: dict[tuple[str, str], float]) -> set[str]:
-    """Symbols whose object score is literally 100%, not merely displayed
-    as exact by the 99.995% navigation threshold.
+    """Symbols whose object score is 100%.
 
     The linked-image audit isolates link-assigned placement and referents. A
     below-100 object body already contains an object-local byte difference, so

@@ -25,7 +25,7 @@ REPORTS = (BUILD / "objdiff/compare-new/report.json",
            BUILD / "objdiff/report.json")
 
 EH_BAND_PREFIXES = ("__ehreg$", "__ehunwind$")
-EXACT = 99.995
+EXACT = 100.0  # the criterion of objdiff's matched_functions
 
 
 def fn_fuzzy(fn: dict) -> float:

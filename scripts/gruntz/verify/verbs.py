@@ -458,11 +458,6 @@ def _reconcile(overall, mods, started_fzw, started_code, eng, cur,
         print(f"      -1 attributed: {k[0]}/{k[1]} (banked exact at "
               f"0x{v['addr']:x}; its body is no longer emitted/scored - the "
               f"known full-tier finding; MAX preserved as state=absent)")
-    for (u, fn), pct in sorted(cur.items()):
-        if bl.EXACT <= pct < 100.0:
-            print(f"      -1 attributed: {u}/{fn} scores {percent(pct, 4)} - within "
-                  f"the {bl.EXACT} EXACT slop the old pipeline counted, but "
-                  f"below objdiff's ==100 matched_functions criterion")
     print(f"  unit re-homes:     {n_moved} bodies scored under a new unit "
           f"(rva-keyed join: same body, attribution only - COMDAT re-homing)")
     if "engine_fn" in old:
