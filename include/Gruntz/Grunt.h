@@ -230,18 +230,11 @@ public:
     }
     inline void PlayVoiceInView(i32 tag);
     inline void PlayGruntVoiceInView(i32 cue);
-    PickupType ResolveEquippedToolType(PickupType activePickupType) const {
-        PickupType pickup = activePickupType;
-        if (activePickupType > PICKUP_TOOLZ_LAST) {
-            pickup = m_savedToolType;
-        }
-        return pickup;
-    }
     PickupType GetEquippedToolType() const {
-        if (m_activePickupType > PICKUP_TOOLZ_LAST) {
-            return m_savedToolType;
+        if (m_activePickupType <= PICKUP_TOOLZ_LAST) {
+            return m_activePickupType;
         }
-        return m_activePickupType;
+        return m_savedToolType;
     }
     inline void CancelToolAnimationEffects();
     inline void UnregisterFromBoard(b32 exitedLevel);

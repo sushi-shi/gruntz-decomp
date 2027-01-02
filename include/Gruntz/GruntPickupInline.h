@@ -17,12 +17,11 @@
 
 #define ADD_BATTLEZ_TRAVERSAL_FLAGS(grunt, flags)                                                  \
     {                                                                                              \
-        PickupType prim = (grunt)->GetActivePickupType();                                          \
-        if (ACTIVE_OR_SAVED_TOOL_OF((grunt), prim) == PICKUP_TOOB) {                               \
+        if ((grunt)->GetEquippedToolType() == PICKUP_TOOB) {                                       \
             (flags) |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;                                               \
-        } else if ((grunt)->ResolveEquippedToolType(prim) == PICKUP_SPRING) {                      \
+        } else if ((grunt)->GetEquippedToolType() == PICKUP_SPRING) {                              \
             (flags) |= BATTLEZ_ROUTE_SPRING_TRAVERSAL;                                             \
-        } else if ((grunt)->ResolveEquippedToolType(prim) == PICKUP_WINGZ) {                       \
+        } else if ((grunt)->GetEquippedToolType() == PICKUP_WINGZ) {                               \
             (flags) |= BATTLEZ_ROUTE_WINGZ_TRAVERSAL;                                              \
         }                                                                                          \
     }

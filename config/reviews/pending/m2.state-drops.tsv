@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x0c0590	multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	100.0000	98.5950	the count: its text calls GetEquippedToolType instead of ResolveEquippedToolType(carried), and its told count is from the old text

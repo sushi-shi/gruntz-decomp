@@ -967,16 +967,14 @@ b32 CCompConAI::UpdateAllGruntz() {
                 && !(cell & IDX(CELL_FLAG_OCCUPIED)) && !(cell & IDX(CELL_FLAG_HOLE))) {
                 b32 allowed = true;
                 if (cell & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
-                    PickupType tool = unit->GetActivePickupType();
-                    if (unit->ResolveEquippedToolType(tool) != PICKUP_TOOB
-                        && unit->ResolveEquippedToolType(tool) != PICKUP_WINGZ) {
+                    if (unit->GetEquippedToolType() != PICKUP_TOOB
+                        && unit->GetEquippedToolType() != PICKUP_WINGZ) {
                         allowed = false;
                     }
                 }
                 if (cell & IDX(CELL_FLAG_TOGGLE_BRIDGE)) {
-                    PickupType tool = unit->GetActivePickupType();
-                    if (unit->ResolveEquippedToolType(tool) != PICKUP_TOOB
-                        && unit->ResolveEquippedToolType(tool) != PICKUP_WINGZ) {
+                    if (unit->GetEquippedToolType() != PICKUP_TOOB
+                        && unit->GetEquippedToolType() != PICKUP_WINGZ) {
                         allowed = false;
                     }
                 }
@@ -1150,9 +1148,8 @@ b32 CCompConAI::ValidateUnitPath(CGrunt* unit) {
     }
     if (pathHeadFlags & IDX(CELL_FLAG_PYRAMID_OR_BRIDGE)) {
         if (pathHeadFlags & IDX(CELL_FLAG_WATER)) {
-            PickupType er = unit->GetActivePickupType();
-            if (unit->ResolveEquippedToolType(er) == PICKUP_WINGZ
-                || unit->ResolveEquippedToolType(er) == PICKUP_TOOB) {
+            if (unit->GetEquippedToolType() == PICKUP_WINGZ
+                || unit->GetEquippedToolType() == PICKUP_TOOB) {
                 return true;
             }
         }
@@ -1268,26 +1265,25 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
         }
         CPtrList list(10);
         i32 flags = 0;
-        PickupType er = unit->GetActivePickupType();
-        if (unit->ResolveEquippedToolType(er) == PICKUP_TOOB) {
+        if (unit->GetEquippedToolType() == PICKUP_TOOB) {
             flags = BATTLEZ_ROUTE_TOOB_TRAVERSAL;
         }
-        if (unit->ResolveEquippedToolType(er) == PICKUP_WINGZ) {
+        if (unit->GetEquippedToolType() == PICKUP_WINGZ) {
             flags = BATTLEZ_ROUTE_WINGZ_TRAVERSAL;
         }
-        if (unit->ResolveEquippedToolType(er) == PICKUP_SPRING) {
+        if (unit->GetEquippedToolType() == PICKUP_SPRING) {
             flags = BATTLEZ_ROUTE_SPRING_TRAVERSAL;
         }
-        b32 found = m_mapMgr->FindPathWithEndpointOverrides(
-            center,
-            *coord,
-            &list,
-            true,
-            BATTLEZ_BLOCKED_TERRAIN
-                | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_OCCUPIED),
-            flags
-        );
-        if (found == false || list.IsEmpty()) {
+        if (m_mapMgr->FindPathWithEndpointOverrides(
+                center,
+                *coord,
+                &list,
+                true,
+                BATTLEZ_BLOCKED_TERRAIN
+                    | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_OCCUPIED),
+                flags
+            ) == false
+            || list.IsEmpty()) {
             iter++;
             continue;
         }
@@ -1297,8 +1293,7 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
             continue;
         }
         while (node != NULL) {
-            CPoint* rest = static_cast<CPoint*>(coordList->GetNext(node));
-            list.AddTail(g_coordPool.PopCopy(*rest));
+            list.AddTail(g_coordPool.PopCopy(*static_cast<CPoint*>(coordList->GetNext(node))));
         }
 
         unit->DeletePathList();
@@ -1313,10 +1308,12 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
 
         m_mapMgr->SetClipRect(NULL);
         CPoint destination = *unit->GetTailCoord();
-        unit->SetDestinationPx(
-            (destination.x << TILE_SHIFT_PX) + TILE_HALF_PX,
-            (destination.y << TILE_SHIFT_PX) + TILE_HALF_PX
-        );
+        SET_TILE_CENTER_PIXEL_PAIR(
+            unit->m_destinationPx.x,
+            unit->m_destinationPx.y,
+            destination.x,
+            destination.y
+        )
 
         return true;
     }
@@ -1988,14 +1985,13 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     }
 
     if (maskFlags & IDX(CELL_FLAG_BREAKABLE)) {
-        PickupType er = g->GetActivePickupType();
-        if (g->ResolveEquippedToolType(er) == PICKUP_BOMB
-            || g->ResolveEquippedToolType(er) == PICKUP_TIMEBOMB) {
-            if (g->ResolveEquippedToolType(er) == PICKUP_BOMB) {
+        if (g->GetEquippedToolType() == PICKUP_BOMB
+            || g->GetEquippedToolType() == PICKUP_TIMEBOMB) {
+            if (g->GetEquippedToolType() == PICKUP_BOMB) {
                 UseToolAt(g, first);
                 return true;
             }
-            if (g->ResolveEquippedToolType(er) == PICKUP_TIMEBOMB) {
+            if (g->GetEquippedToolType() == PICKUP_TIMEBOMB) {
                 for (i32 row = first.y - 1; row < first.y + 2; row++) {
                     for (i32 col = first.x - 1; col < first.x + 2; col++) {
                         if (m_mapMgr->IsValidTile(CPoint(col, row))) {
@@ -2087,9 +2083,8 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
     }
 
     if (maskFlags & IDX(CELL_FLAG_HOLE)) {
-        PickupType er2 = g->GetActivePickupType();
-        if (g->ResolveEquippedToolType(er2) != PICKUP_WINGZ) {
-            if (g->ResolveEquippedToolType(er2) == PICKUP_SHOVEL) {
+        if (g->GetEquippedToolType() != PICKUP_WINGZ) {
+            if (g->GetEquippedToolType() == PICKUP_SHOVEL) {
                 UseToolAt(g, first);
                 return false;
             }
@@ -2505,11 +2500,10 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, CPoint tile
                 i32 flags = BATTLEZ_ROUTE_BREAKABLE_BRICKZ;
                 // Retail bug: the way is searched for cand, but the tool of the grunt that asks
                 // for help decides what it may cross. It should be the tool of cand.
-                PickupType entranceReason = unit->GetActivePickupType();
-                if (unit->ResolveEquippedToolType(entranceReason) == PICKUP_WINGZ) {
+                if (unit->GetEquippedToolType() == PICKUP_WINGZ) {
                     flags = BATTLEZ_ROUTE_BREAKABLE_BRICKZ_WINGZ;
                 }
-                if (unit->ResolveEquippedToolType(entranceReason) == PICKUP_TOOB) {
+                if (unit->GetEquippedToolType() == PICKUP_TOOB) {
                     flags |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;
                 }
                 CPtrList list(10);
@@ -3083,11 +3077,10 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, CPoint tile) {
     CPtrList list(10);
 
     i32 flags = BATTLEZ_ROUTE_BREAKABLE_HOLEZ;
-    PickupType er = unit->GetActivePickupType();
-    if (unit->ResolveEquippedToolType(er) == PICKUP_WINGZ) {
+    if (unit->GetEquippedToolType() == PICKUP_WINGZ) {
         flags = BATTLEZ_ROUTE_BREAKABLE_WINGZ;
     }
-    if (unit->ResolveEquippedToolType(er) == PICKUP_TOOB) {
+    if (unit->GetEquippedToolType() == PICKUP_TOOB) {
         flags |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;
     }
     CPoint start = unit->GetScreenTile();

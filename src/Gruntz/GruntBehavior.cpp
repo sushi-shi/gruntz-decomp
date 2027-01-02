@@ -398,7 +398,7 @@ void CGrunt::PreprocessState(char*) {
 
         if (flags & IDX(CELL_FLAG_SPIKEZ)) {
             PickupType tool = m_activePickupType;
-            if (ResolveEquippedToolType(tool) != PICKUP_GRAVITYBOOTZ) {
+            if (GetEquippedToolType() != PICKUP_GRAVITYBOOTZ) {
                 if (tool == PICKUP_SPRING || tool == PICKUP_TOOB) {
                     LoseItem();
                 }

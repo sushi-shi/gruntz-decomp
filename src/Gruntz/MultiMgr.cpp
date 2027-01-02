@@ -680,7 +680,7 @@ unsigned long CMultiMgr::CalcSyncCRC() {
                 sum += grunt->TilePx().x;
                 sum += grunt->TilePx().y;
                 PickupType carried = grunt->GetActivePickupType();
-                PickupType effective = grunt->ResolveEquippedToolType(carried);
+                PickupType effective = grunt->GetEquippedToolType();
                 sum += IDX(effective);
                 sum += IDX(grunt->GetCarriedToyType());
                 sum += grunt->m_daFlag;
