@@ -86,7 +86,7 @@ ddrawoverlaysurface	2	2
 ddrawpaletteregistry	12	12
 ddrawpaletteresource	6	6
 ddrawprimarysurface	3	3
-ddrawshadeblit	22	18
+ddrawshadeblit	22	19
 ddrawzbuffersurface	2	2
 debugtiming	2	2
 deferr	1	1
@@ -107,7 +107,7 @@ dsnderr	2	2
 dsndmgr	84	84
 dsndmgsr	23	23
 dynamic	20	20
-dynamicmgr	98	97
+dynamicmgr	98	98
 edit_attribs	4	4
 edit_rects	1	1
 effectlogic	10	10
@@ -288,7 +288,7 @@ voicemgr	20	20
 wap	84	84
 winapicdrom	5	5
 winmain	1	1
-worldmgr	101	99
+worldmgr	101	100
 worldmgrmove	11	11
 wwdgrid	13	12
 wwdspatialmgr	19	19
@@ -1289,17 +1289,17 @@ ddrawshadeblit	?Blit@CDDrawShadeBlit@@QAEHPAUtagRECT@@PAVCDirectDrawSurface@@0HH
 ddrawshadeblit	?BlitAt@CDDrawShadeBlit@@QAEHPAVCDirectDrawSurface@@HHHH@Z	100.0000	100.0000	3	n1:c762e02a6995	0x149780	100.0000	
 ddrawshadeblit	?BlitCopyForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	100.0000	100.0000	10	n1:6a7678bc2394	0x149950	100.0000	
 ddrawshadeblit	?BlitCopyMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	100.0000	100.0000	10	n1:763d00adc869	0x149d00	100.0000	
-ddrawshadeblit	?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	97.7244	97.7244	13	n1:9199bd30e729	0x14a200	97.7244	
+ddrawshadeblit	?BlitShadedForward@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	98.0765	98.0765	13	n1:9199bd30e729	0x14a200	98.0765	
 ddrawshadeblit	?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	97.6336	97.6336	16	n1:d190addf9bcd	0x14b770	97.6336	
 ddrawshadeblit	?Build@CDDrawShadeBlit@@QAEHPAUPidHeader@@HE@Z	100.0000	100.0000	6	n1:0a86c6e18b6c	0x1490d0	100.0000	
 ddrawshadeblit	?BuildFromSurface@CDDrawShadeBlit@@QAEHPAVCDirectDrawSurface@@HPAUtagPALETTEENTRY@@@Z	100.0000	100.0000	10	n1:9a8f1c96f714	0x148f50	100.0000	
 ddrawshadeblit	?BuildRle@CDDrawShadeBlit@@QAEHPAEHHHHPAUtagPALETTEENTRY@@@Z	98.5786	98.5786	10	n1:a5fd79d3946f	0x148d40	98.5786	
 ddrawshadeblit	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z	100.0000	100.0000	10	n1:06d229b3c318	0x14c9f0	100.0000	
-ddrawshadeblit	?ConvertRowDoubleForward@CDDrawShadeBlit@@QAEXPAE0HH@Z	100.0000	100.0000	10	n1:249a0f6ce766	0x14d5e0	100.0000	
-ddrawshadeblit	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z	100.0000	100.0000	8	n1:d66f09423d90	0x14d950	100.0000	
+ddrawshadeblit	?ConvertRowDoubleForward@CDDrawShadeBlit@@QAEXPAE0HH@Z	100.0000	100.0000	11	n1:a1175778b0a9	0x14d5e0	100.0000	
+ddrawshadeblit	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z	100.0000	100.0000	9	n1:b1c8cc7236ab	0x14d950	100.0000	
 ddrawshadeblit	?ConvertRowMirrored@CDDrawShadeBlit@@QAEXPAE0H@Z	100.0000	100.0000	13	n1:f1c7ecfecb6d	0x14cfc0	100.0000	
 ddrawshadeblit	?Decompress@CDDrawShadeBlit@@QAEHPAE@Z	100.0000	100.0000	6	n1:62e5416cfd15	0x1494b0	100.0000	
-ddrawshadeblit	?EncodeRle16@CDDrawShadeBlit@@QAEPAEPBE@Z	97.8231	97.8231	7	n1:2b966d7fce55	0x1495d0	97.8231	
+ddrawshadeblit	?EncodeRle16@CDDrawShadeBlit@@QAEPAEPBE@Z	100.0000	100.0000	8	n1:e53e566183ba	0x1495d0	100.0000	
 ddrawshadeblit	?LoadFromFile@CDDrawShadeBlit@@QAEHVCString@@W4ColorDepth@@@Z	100.0000	100.0000	5	n1:b05d2eddb19e	0x148fc0	100.0000	
 ddrawshadeblit	?SavePid@CDDrawShadeBlit@@QAEHVCString@@HH@Z	100.0000	100.0000	7	n1:dc784ea180b6	0x1493b0	100.0000	
 ddrawshadeblit	?Select@CDDrawShadeBlit@@QAEXW4ShadeMode@@PAUCShadeTable@@@Z	100.0000	100.0000	2	n1:afb9a6f12ad9	0x14dd90	100.0000	
@@ -1742,7 +1742,7 @@ dynamicmgr	?IsValid@CContainerObject@@UAEHXZ	100.0000	100.0000	4	n1:2afe3dc8564e
 dynamicmgr	?IsValid@CDeferredObject@@UAEHXZ	100.0000	100.0000	7	n1:e68063d2453f	0x15ba40	100.0000	
 dynamicmgr	?IsValid@CDotObject@@UAEHXZ	100.0000	100.0000	7	n1:e68063d2453f	0x15c000	100.0000	
 dynamicmgr	?IsValid@CDynamic@@UAEHXZ	100.0000	100.0000	6	n1:f3cf30536788	0x15b370	100.0000	
-dynamicmgr	?LoadObjects@CDynamicMgr@@QAEHPAVCArchiver@@II@Z	99.9484	99.9484	16	n1:b04c985ffd35	0x15ad30	99.9484	
+dynamicmgr	?LoadObjects@CDynamicMgr@@QAEHPAVCArchiver@@II@Z	100.0000	100.0000	17	n1:878f0b624104	0x15ad30	100.0000	
 dynamicmgr	?NotifyHit@CDynamic@@QAEXPAV1@@Z	100.0000	100.0000	8	n1:27a8c875a821	0x15b650	100.0000	
 dynamicmgr	?PruneList@CDynamicMgr@@QAEXXZ	100.0000	100.0000	6	n1:3adfde4f1e62	0x15aa90	100.0000	
 dynamicmgr	?PruneOrphans@CDynamicMgr@@QAEHXZ	100.0000	100.0000	7	n1:37feb71ab68d	0x15b1d0	100.0000	
@@ -4649,7 +4649,7 @@ worldmgr	?LoadFileWithViewport@CWorldMgr@@UAEHPBDPAUtagRECT@@@Z	100.0000	100.000
 worldmgr	?LoadFromFile@CWorldMgr@@UAEHPBD@Z	100.0000	100.0000	4	n1:4df3a9dbd015	0x15d500	100.0000	
 worldmgr	?LoadFromSource@CWorldMgr@@UAEHPAVCRezItm@@@Z	100.0000	100.0000	6	n1:65620667384b	0x15d630	100.0000	
 worldmgr	?LoadSourceWithViewport@CWorldMgr@@UAEHPAVCRezItm@@PAUtagRECT@@@Z	100.0000	100.0000	5	n1:db66240b481a	0x15ceb0	100.0000	
-worldmgr	?LoadWwd@CWorldMgr@@UAEHPAUWwdHeader@@@Z	99.7357	99.7357	18	n1:7a2328019f29	0x15d280	99.7357	
+worldmgr	?LoadWwd@CWorldMgr@@UAEHPAUWwdHeader@@@Z	100.0000	100.0000	19	n1:a274a0991285	0x15d280	100.0000	
 worldmgr	?LoadWwdWithViewport@CWorldMgr@@UAEHPAUWwdHeader@@PAUtagRECT@@@Z	100.0000	100.0000	3	n1:db66240b481a	0x15cf70	100.0000	
 worldmgr	?MoveClimbing@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	5	n1:9e437395de55	0x15e5b0	100.0000	
 worldmgr	?MoveFalling@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z	100.0000	100.0000	9	n1:26df6b580e33	0x15e2f0	100.0000	
