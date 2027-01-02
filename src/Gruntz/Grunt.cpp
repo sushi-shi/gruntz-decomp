@@ -3661,6 +3661,9 @@ void CGrunt::StopAllLoopingSounds() {
     STOP_GRUNT_LOOP_SOUNDS;
 }
 
+// @early-stop
+// Retail adds dx and the target's x on every pass of the inner loop, ours counts the column up
+// beside dx. cl adds them where dx has as many uses in the loop as the column; ours has one less.
 RVA(0x00057db0, 0x8f8)
 b32 CGrunt::FindAltPath() {
     CGruntzMapMgr* map = g_pGruntzMgr->GetMapMgr();
