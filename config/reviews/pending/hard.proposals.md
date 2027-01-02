@@ -1,16 +1,17 @@
 # Lane `hard`: the three functions furthest from exact
 
-No function is exact and no source changed. What this lane leaves is the reading of
-each function's retail code, the compiler rules behind it, and two instruments. Scores
-are as before: `ShadeBlt` 86.34 (98.67 at its told count), `CBoomerang::Init` 90.28,
-`ResolveArrival` 97.36.
+No function is exact. One source changed: `CBoomerang::Init` has the centre of its orbit
+as `CSpotLight`'s constructor has it (90.28 to 91.76, 17 instructions apart to 11). What
+this lane leaves beside that is the reading of each function's retail code, the compiler
+rules behind it, and two instruments. `ShadeBlt` 86.34 (98.67 at its told count) and
+`ResolveArrival` 97.36 are as before.
 
 ## The instruments
 
 Both are hooks in a copy of the repository's back-end shim
 (`scripts/gruntz/walls/c2shim/c2trace.c`): breakpoints at fixed addresses of `c2.exe`,
-each logging from the registers and resuming. They lived in the lane's scratch; the
-addresses and what each reads are all that is needed to make them again.
+each logging from the registers and resuming. The shim and its scripts are in the archive of
+evidence, `notes/hard-lab/`; the addresses and what each reads are below.
 
 **The x87 register allocator** (`FUN_0045f4b7`; `walls register-trace` does not show it:
 doubles are not in the groups it prints).
@@ -33,7 +34,7 @@ record in `eax` (`+0x1c` the number); `0x402650` the same for a temporary; `0x40
 draws a block of 32 numbers, and the return address says for what (`0x401d10`
 temporaries, `0x401de4` shared expressions); `0x403930` gives temporaries back.
 
-## `CBoomerang::Init` 0x0e0690 (90.28)
+## `CBoomerang::Init` 0x0e0690 (90.28 to 91.76)
 
 ### What retail evaluates
 
@@ -75,48 +76,69 @@ between two `fxch` is missing, so `rate` has no store and load in the middle.
 - A store through `DoubleVector2::Init` goes through a pointer variable and keeps loads
   from being moved over it; `SetX`/direct assignments do not.
 
+### What is applied
+
+    double y = (double(m_targetPxY) + screenY) / 2;
+    m_orbitCenter.m_x = (double(m_targetPxX) + screenX) / 2;
+    m_orbitCenter.m_y = y;
+    m_orbitRadius.Init(m_orbitCenter.m_x - m_launchX, m_orbitCenter.m_y - m_launchY);
+
+The x stored directly and the y through a local is what the exact constructor of
+`CSpotLight` does with the same two members. Every load, every `fxch` and every sum up to
+the store of the centre's y is retail's now, but for the order of `m_launchX` and
+`m_launchY`. 11 instructions apart with registers masked (17 before), 91.76.
+
+### More rules, measured on the way
+
+- **A local with one use stays a variable when a store through a pointer stands between
+  its definition and its use** (the compiler cannot move the expression over a store that
+  may change what it reads). `DoubleVector2::Init` and any member of `DoubleVector2` store
+  through a pointer; an inline of `CBoomerang` and a direct assignment store through
+  `this` and do not. Without one, `angularRate` is a plain value on the stack.
+- **Of the variables stored in one stretch with a non-empty expression stack only the one
+  stored first can get a register**: each later one finds its store in the way.
+- **The scheduler pulls leaves forward**: the loads of integers for later statements, a
+  constant that a later statement loads (`fld` of 3.1415927 became the first instruction
+  when the division stood last), the division itself (it is started as soon as its
+  operand is ready, also when its statement is the last one), and the load of a variable
+  (to right behind its store).
+- **The head of the function is retail's only in forms where the radius goes through
+  `Init(a, b)`**; with setters, direct assignments or an inline of `CBoomerang` for the
+  radius, `m_targetPxX` is loaded in front of the division.
+
 ### Where the trials stand
 
-| form | `T` | `rate` | the zero of the angle | apart |
+| form | `T` | `rate` | radius | apart |
 | :-- | :-- | :-- | :-- | --: |
-| tree: `m_orbitCenter.Init(x, y)`, `m_orbitRadius.Init(..)` | `fst`, one use | register | retail's place | 17 |
-| `double y` local, x direct, radius through `Init` | register | `fst` | retail's place | 11 |
-| the same, radius through `SetX`/`SetY` | **retail's** | copied (`fld st(3)`, `fstp st(0)`) | behind the store of `m_speed` | 16 |
-| centre through a `CBoomerang` inline `(x, y)`, radius direct | register | a plain value, as retail shows it | moved up into the sums | 16 |
+| `m_orbitCenter.Init(x, y)`, `m_orbitRadius.Init(..)` (before) | `fst`, one use | register | dead store of its y | 17 |
+| applied: `double y`, x direct, radius through `Init` | register | dead `fst` | dead store of its y | 11 |
+| the same, radius through `SetX`/`SetY` | **retail's** | copied (`fld st(3)`, `fstp st(0)`) | retail's order | 16 |
+| the same, radius through an inline of `CBoomerang` `(x, y)` | register | a plain value | retail's order | 15 |
+| centre through an inline of `CBoomerang` `(x, y)` (also `const double&`), radius `Init` | register | dead `fst` | dead store of its y | 16 |
+| `double period = (tpt / 32) * m_flightDist;` ... `m_speed = 3.1415927 / period;` last | **retail's** | `period` in memory | dead store of its y | 14 |
+| `m_orbitRadius = m_orbitCenter - DoubleVector2(m_launchX, m_launchY)` | | | temporaries on the frame | 42 |
 
-- The third row has retail's memory slot: `y` fails because the store of `angularRate`
-  stands in front of its last use. Then the load of `angularRate` has been moved up behind
-  its store, its pop goes to the end, the two are apart and the copy is stored early.
-- The fourth has `rate` as retail shows it and `y` on the stack: no other group is stored,
-  so nothing makes `y` fail.
-- **Only the two rows with `DoubleVector2::Init` for the radius have the zero of the angle
-  where retail has it**, behind the two stores of the radius and in front of the store of
-  `m_speed`. A store through a pointer variable keeps the integer stores behind it; the
-  setters and the direct assignments are stores through `this` and do not. The head of the
-  second row (every load and every `fxch` up to the store of `T`) is retail's but for the
-  order of `m_launchX` and `m_launchY`.
+The fourth row is retail's code without the three instructions of `T` (117 against 123),
+with the zero of the angle moved up and `m_targetPxX` loaded early.
 
 ### What is left, exactly
 
-Retail has all of these at once, and no trial has:
+Retail has at once: the centre's y in memory with two reads; the rate on the stack with
+neither a copy nor a dead store; the radius's y on the stack with no dead store; and the
+head of the `Init(a, b)` forms. In the rules above these exclude one another:
 
-1. the radius stored through one pointer variable (the angle stays behind it), **x
-   evaluated in front of y**, and no second parameter that is stored to the stack. `Init(a,
-   b)` evaluates y first and stores `b`; two setters and two assignments go through `this`;
-2. the centre's y in memory with two uses, which needs a store into another group in front
-   of its last use. The x of the centre cannot be that group: with one use it is
-   substituted. `angularRate` can, when an inline member call stands between its
-   definition and `m_speed`;
-3. `rate` without a copy: its load beside its pop. In every trial with `angularRate` as a
-   group stored early, the scheduler moved the load up behind the store. Its rules were not
-   read (the pass that orders the tuples is not the one at `0x46333c`, which only places
-   the `fxch`).
+- the y goes to memory only when another variable is stored before its last use, inside
+  the stretch. That variable has to be the rate (the radius's y is stored later, the time
+  per tile is stored with an empty stack);
+- the rate as a variable is tried after the y (4 against 5), so its pop goes to the end of
+  the block while its load has been pulled up to its store: a copy;
+- with the rate a plain value nothing is stored in front of the y.
 
-So the next form to write is a radius set by one inline of `DoubleVector2` that takes what
-it subtracts in a way that is substituted (not two `double` by value), and the trace then
-says where the store and the load of `angularRate` fall.
-
-Not a source: a block boundary (five values are on the stack there), a call in the range.
+So one rule is still read wrongly or one form is missing. The two places to look:
+`FUN_0045f8cc` (what a use weighs: a last use with bit `0x10` of `+0x11` set is counted
+only when `FUN_0045fe00` says so, and a variable that is not a local, a parameter or a
+temporary weighs 6 and 4 where these weigh 3 and 1), and the scheduler, which was not
+found (it is neither `0x46333c` nor `0x42f060`).
 
 ## `CDirectDrawSurface::ShadeBlt` 0x13f020 (86.34; 98.67 told)
 
@@ -206,6 +228,21 @@ one place, for the next reader:
 - The first differing instructions (0x1ad to 0x246, the rectangle of the scan) are the
   same statements with the scratch registers turned by one: a consequence.
 
+- `gruntz walls priorities 0x2c690 --limit 750`, `1000` and `1700` all end in "the told
+  c2.exe made no object (rc=5)": one of the forced weights between the 512th and the 750th
+  crashes the back end, and the command gives up instead of leaving that one out. So what
+  lies behind the first 512 is not known for this function.
+
+## For the tools
+
+- `walls priorities --limit` above 512 on `ResolveArrival`: see above; a crash of one forced
+  compile should drop that compile.
+- `walls register-trace` and `walls priorities` know nothing of the x87 stack; the
+  breakpoints of the first section would make a `walls fp-trace`.
+- `walls keys` turns one order at a time; in `ShadeBlt` three turn together.
+- A trial file (`--try FILE`) is a whole copy of the unit and goes stale at every rebase
+  that renames an include; a trial of one function's body would not.
+
 ## State drops
 
-None: no source changed.
+None: the one function that changed rose.
