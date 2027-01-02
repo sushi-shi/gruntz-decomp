@@ -2,9 +2,10 @@
 
 #include <rva.h>
 
+#include <FaderMgr/Fader.h>
+
 #include <DDrawMgr/DirectDrawMgr.h>
-#include <Gruntz/Fader.h>
-#include <Gruntz/FaderMode.h>
+#include <FaderMgr/FaderMode.h>
 #include <Gruntz/FaderShapeInit.h>
 #include <Wap32/ScreenGeometry.h>
 

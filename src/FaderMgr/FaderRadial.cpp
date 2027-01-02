@@ -3,7 +3,7 @@
 #include <rva.h>
 
 #include <DDrawMgr/DirectDrawMgr.h>
-#include <Gruntz/Fader.h>
+#include <FaderMgr/Fader.h>
 #include <Gruntz/FaderSubtypes.h>
 #include <Lith/BDefs.h>
 

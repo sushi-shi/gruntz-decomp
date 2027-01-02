@@ -2,11 +2,11 @@
 
 #include <rva.h>
 
+#include <FaderMgr/FaderType.h>
 #include <Gruntz/FaderInitType.h>
 #include <Gruntz/FaderMgr.h>
 #include <Gruntz/FaderShapeInit.h>
 #include <Gruntz/FaderSubtypes.h>
-#include <Gruntz/FaderType.h>
 
 #include <string.h>
 

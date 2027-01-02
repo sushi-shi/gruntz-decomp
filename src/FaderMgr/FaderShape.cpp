@@ -4,9 +4,9 @@
 
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/PixelShift.h>
-#include <Gruntz/Fader.h>
+#include <FaderMgr/Fader.h>
+#include <FaderMgr/FaderMode.h>
 #include <Gruntz/FaderBufferInline.h>
-#include <Gruntz/FaderMode.h>
 #include <Gruntz/FaderShapeInit.h>
 #include <Gruntz/FaderSubtypes.h>
 

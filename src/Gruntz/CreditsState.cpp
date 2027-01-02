@@ -9,10 +9,10 @@
 #include <DinMgr2/DirectInputMgr.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
+#include <FaderMgr/Fader.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/ErrorStringId.h>
-#include <Gruntz/Fader.h>
 #include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>

@@ -8,12 +8,12 @@
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
+#include <FaderMgr/Fader.h>
+#include <FaderMgr/FaderType.h>
 #include <Gruntz/Attract.h>
-#include <Gruntz/Fader.h>
 #include <Gruntz/FaderInit.h>
 #include <Gruntz/FaderMgr.h>
 #include <Gruntz/FaderSettings.h>
-#include <Gruntz/FaderType.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>

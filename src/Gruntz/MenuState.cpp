@@ -10,9 +10,9 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
+#include <FaderMgr/Fader.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/BankMgr.h>
-#include <Gruntz/Fader.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>

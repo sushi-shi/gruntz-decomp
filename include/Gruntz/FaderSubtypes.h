@@ -5,7 +5,7 @@
 
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
-#include <Gruntz/Fader.h>
+#include <FaderMgr/Fader.h>
 #include <Gruntz/FaderInit.h>
 #include <Ints.h>
 

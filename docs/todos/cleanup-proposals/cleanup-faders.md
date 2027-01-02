@@ -16,7 +16,7 @@ Changes that need files outside the lane, or that no review list holds.
   shape fader, as in Gruntz (link order 249 and 250), and only `FaderSine.cpp`
   calls them. Move it to `src/DDrawMgr`, with its two declarations in a
   `ScatterSamples.h` instead of `Fader.h`.
-- `MenuState.cpp` and `CreditsState.cpp` include `Gruntz/Fader.h` and name
+- `MenuState.cpp` and `CreditsState.cpp` include `FaderMgr/Fader.h` and name
   nothing that it declares.
 
 ## `include/DDrawMgr/DDSurface.h`
