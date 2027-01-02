@@ -142,7 +142,7 @@ gruntbehavior	51	51
 gruntbombzstep	1	1
 gruntbrickzstep	1	0
 gruntcheapchaserstep	1	1
-gruntcombat	6	5
+gruntcombat	6	6
 gruntdefenderstep	1	0
 gruntdumbchaserstep	1	1
 gruntgauntletzstep	1	1
@@ -2181,7 +2181,7 @@ gruntcheapchaserstep	?UpdateCheapChaser@CGrunt@@QAEHXZ	100.0000	100.0000	79	n1:2
 gruntcombat	?AttackGrunt@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	27	n1:a235809e5a2b	0x5b050	100.0000	
 gruntcombat	?GetSound@CSoundMgr@@QAEPAVCSound@@PBD@Z	100.0000	100.0000	5	n1:4a7ed9903306	0x5b7e0	100.0000	
 gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	100.0000	100.0000	31	n1:03973915dc0a	0x59230	100.0000	
-gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	98.8603	98.8603	74	n1:c581c6ddaaf5	0x597a0	98.8603	
+gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	100.0000	100.0000	75	n1:57301031de64	0x597a0	100.0000	
 gruntcombat	?ThrowProjectile@CGrunt@@QAEHHH@Z	100.0000	100.0000	16	n1:656b0155ded6	0x5b570	100.0000	
 gruntcombat	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	100.0000	100.0000	18	n1:d24a31f9b192	0x5b6f0	100.0000	
 gruntdefenderstep	?UpdateDefender@CGrunt@@QAEHXZ	99.9973	99.9973	55	n1:e11051a3ac70	0xee800	100.0000	

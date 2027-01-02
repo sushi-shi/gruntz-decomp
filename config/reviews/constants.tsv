@@ -2361,7 +2361,7 @@ operand(<=):c:@S@CGruntzMgr@F@GetRandomNumber#I#I#	operand(<=)	operand(<=) CGrun
 operand(<=):c:GruntBehavior.cpp@S@CGrunt@F@Moving#@elapsed	operand(<=)	operand(<=) Moving::elapsed	u32	10000	1	src/Gruntz/GruntBehavior.cpp	1		0	ffdde359596c	keep	milliseconds, or the default of the named attribute key
 operand(<=):c:GruntBehavior.cpp@S@CGrunt@F@PreprocessState#*C#@health	operand(<=)	operand(<=) PreprocessState::health	i32	0	1	src/Gruntz/GruntBehavior.cpp	1		0	ccbaa6622b43	auto:sign-test	
 operand(<=):c:GruntBehavior.cpp@S@CGrunt@F@PreprocessState#*C#@leftMs	operand(<=)	operand(<=) PreprocessState::leftMs	i32	3000	1	src/Gruntz/GruntBehavior.cpp	1		0	12e21b561533	keep	renamed from operand(<=) StepBehavior::leftMs. milliseconds, or the default of the named attribute key
-operand(>):c:@S@CGrunt@FI@m_health	operand(>)	operand(>) CGrunt::m_health	i32	0,26	3	src/Gruntz/GruntBehavior.cpp	3		0	ff5b0d83d0f0	keep	percent; 0 is empty
+operand(>):c:@S@CGrunt@FI@m_health	operand(>)	operand(>) CGrunt::m_health	i32	0,26	2	src/Gruntz/GruntBehavior.cpp	2		0	ff5b0d83d0f0	keep	percent; 0 is empty
 operand(>):c:@S@CGrunt@FI@m_toyTime	operand(>)	operand(>) CGrunt::m_toyTime	i32	0	1	src/Gruntz/GruntBehavior.cpp	1		0	d44eb5a608e2	auto:sign-test	
 operand(>):c:@S@CGruntzMgr@F@GetRandomNumber#I#I#	operand(>)	operand(>) CGruntzMgr::GetRandomNumber(i32, i32)	i32	25	1	src/Gruntz/GruntBehavior.cpp	1		0	870288bb2b33	keep	a random roll against a chance, in percent or of 30 seconds
 operand(>):c:GruntBehavior.cpp@S@CGrunt@F@FinishToobMoveAnimation#@advanced	operand(>)	operand(>) FinishToobMoveAnimation::advanced	i32	0	1	src/Gruntz/GruntBehavior.cpp	1		0	2144b7d84311	auto:sign-test	
@@ -2443,6 +2443,7 @@ value:c:GruntCheapChaserStep.cpp@S@CGrunt@F@UpdateCheapChaser#@retreatX/via:-[1]
 value:c:GruntCheapChaserStep.cpp@S@CGrunt@F@UpdateCheapChaser#@retreatY/via:-[1]	value	value UpdateCheapChaser::retreatY via -[1]	i32	2	1	src/Gruntz/GruntCheapChaserStep.cpp	1		0	88893f2fe9fa	arithmetic	renamed from value StepHitAndRunnerBehavior::retreatY via -[1]. renamed from value:c:GruntWanderStep.cpp@S@CGrunt@F@StepHitAndRunnerBehavior#@retreatY/via:-[1]. GetRandom(3) - 2: one of the tiles from -2 to +1
 value:c:GruntCheapChaserStep.cpp@S@CGrunt@F@UpdateCheapChaser#@routeLength	value	value UpdateCheapChaser::routeLength	i32	0	1	src/Gruntz/GruntCheapChaserStep.cpp	1		0	95c5420e6900	auto:zero-count-compare	
 initializer:c:GruntCombat.cpp@s_toolDamage	initializer	initializer s_toolDamage	u8[23][23]	0,5,10,15,20,25,30,40,50,100	529	src/Gruntz/GruntCombat.cpp	1		0	e9e206f25ce0	keep	damage table, percent of health
+operand(<=):c:@S@CGrunt@F@GetHealth#1	operand(<=)	operand(<=) CGrunt::GetHealth()	i32	0	1	src/Gruntz/GruntCombat.cpp	1		0	ef2d5d727d82	auto:sign-test	
 operand(<=):c:GruntCombat.cpp@S@CGrunt@F@OnStruck#I#I#I#I#I#I#I#I#@enemyHealth	operand(<=)	operand(<=) OnStruck::enemyHealth	i32	0	1	src/Gruntz/GruntCombat.cpp	1		0	b1c47e62c6ae	auto:sign-test	
 operand(<=):c:GruntCombat.cpp@S@CGrunt@F@OnStruck#I#I#I#I#I#I#I#I#@health	operand(<=)	operand(<=) OnStruck::health	i32	0	1	src/Gruntz/GruntCombat.cpp	1		0	42a3dd5f26de	auto:sign-test	
 operand(>):c:GruntCombat.cpp@S@CGrunt@F@OnStruck#I#I#I#I#I#I#I#I#@health	operand(>)	operand(>) OnStruck::health	i32	0	1	src/Gruntz/GruntCombat.cpp	1		0	9996fb064ddc	auto:sign-test	
