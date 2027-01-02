@@ -865,14 +865,14 @@ b32 CDynamicMgr::WriteObjectSnapshots(CArchiver* ar, u32 flags) {
     return true;
 }
 
-// @early-stop
 RVA(0x0015ad30, 0x2ec)
 b32 CDynamicMgr::LoadObjects(CArchiver* ar, u32 count, u32 flags) {
-    i32 savedCounter = 0;
-    CUserLogic* userLogic = NULL;
     if (ar == NULL) {
         return false;
     }
+    // Not recovered text: retail keeps the flag of a temporary CString of a removed TRACE in front of
+    // the loop. The words are ours.
+    TRACE("%s\n", static_cast<LPCTSTR>(CString("loading the objects")));
     for (u32 i = 0; i < count; i++) {
         WwdSnapshot desc;
         ar->Read(&desc, sizeof(desc));
@@ -882,7 +882,7 @@ b32 CDynamicMgr::LoadObjects(CArchiver* ar, u32 count, u32 flags) {
             return false;
         }
 
-        savedCounter = g_wwdObjIdCounter;
+        i32 savedCounter = g_wwdObjIdCounter;
         g_wwdObjIdCounter = desc.m_objectId;
 
         switch (desc.m_classId) {
@@ -918,6 +918,8 @@ b32 CDynamicMgr::LoadObjects(CArchiver* ar, u32 count, u32 flags) {
                         static_cast<LogicTypeId>(desc.m_serialTypeId),
                         static_cast<void*>(&sprite)
                     )) {
+                    // Retail bug: this and the next two ways out leave g_wwdObjIdCounter at the id of
+                    // the object that failed. It should get its saved value back first.
                     return false;
                 }
                 if (sprite == NULL) {
@@ -938,6 +940,8 @@ b32 CDynamicMgr::LoadObjects(CArchiver* ar, u32 count, u32 flags) {
                 object = sprite;
                 break;
             }
+            // Retail bug: a dot object has no case, though WriteSnapshot saves one like the others, so
+            // a game with one in it cannot be loaded.
             default:
                 break;
         }
@@ -950,7 +954,7 @@ b32 CDynamicMgr::LoadObjects(CArchiver* ar, u32 count, u32 flags) {
             return false;
         }
         if (desc.m_logicTypeId != LOGIC_UNSET) {
-            userLogic = NULL;
+            CUserLogic* userLogic = NULL;
             if (!GetWorld()->DispatchSerializationCallback(
                     ar,
                     SERIAL_CREATE,
