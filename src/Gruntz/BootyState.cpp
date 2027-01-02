@@ -134,7 +134,7 @@ const POINT s_warpStonePos[16] = {
 };
 
 DATA(0x001e9068)
-const i32 s_warpLetterX[WARPLETTER_COUNT] = {420, 475, 530, 585};
+const i32 g_warpLetterX[WARPLETTER_COUNT] = {420, 475, 530, 585};
 DATA(0x001e9078)
 const POINT s_cursePos[PLAYER_SLOT_COUNT] = {{190, 437}, {306, 437}, {422, 437}, {538, 437}};
 DATA(0x001e9098)
@@ -1126,7 +1126,7 @@ b32 CBootyState::InitWarp() {
         s_imageSetName.Format("%sSECRET%c", prefix, s_warpLetters[i]);
         m_letterIcons[i]->SetImageSetByName(s_imageSetName);
         m_letterIcons[i]->SetAnimationByName("GAME_CYCLE100", false);
-        m_letterIcons[i]->SetScreenX(s_warpLetterX[i] + 250);
+        m_letterIcons[i]->SetScreenX(g_warpLetterX[i] + 250);
         m_letterIcons[i]->SetScreenY(WARPLETTER_Y);
     }
     return true;
@@ -1151,7 +1151,7 @@ b32 CBootyState::UpdateWarp() {
                 if (i
                     <= (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() - 1) % QUESTLEVEL_PER_AREA) {
                     m_letterIcons[i]->Hide();
-                    m_letterGruntSprites[i]->SetScreenX(s_warpLetterX[i]);
+                    m_letterGruntSprites[i]->SetScreenX(g_warpLetterX[i]);
                     m_letterGruntSprites[i]->SetScreenY(WARPLETTER_Y);
                     m_letterGruntSprites[i]->Show();
                     if (!g_pGruntzMgr->GetStatsMgr()->GotWarpLetter(i)) {
@@ -1171,7 +1171,7 @@ b32 CBootyState::UpdateWarp() {
                         );
                     }
                 } else {
-                    m_letterIcons[i]->SetScreenX(s_warpLetterX[i]);
+                    m_letterIcons[i]->SetScreenX(g_warpLetterX[i]);
                     m_letterIcons[i]->SetScreenY(WARPLETTER_Y);
                     m_letterIcons[i]->Show();
                     m_letterGruntSprites[i]->Hide();
@@ -1182,14 +1182,14 @@ b32 CBootyState::UpdateWarp() {
         return true;
     }
 
-    if (m_letterIcons[0]->GetScreenX() != s_warpLetterX[0]) {
+    if (m_letterIcons[0]->GetScreenX() != g_warpLetterX[0]) {
         for (i32 i = 0; i < WARPLETTER_COUNT; i++) {
             m_letterIcons[i]->SetScreenX(m_letterIcons[i]->GetScreenX() - 10);
         }
     }
     if (m_warpLetterIndex == 0 && m_letterGruntSprites[0]->IsHidden()) {
         m_letterGruntSprites[0]->Show();
-        m_letterGruntSprites[0]->SetScreenX(s_warpLetterX[0]);
+        m_letterGruntSprites[0]->SetScreenX(g_warpLetterX[0]);
         m_letterGruntSprites[0]->SetScreenY(WARPLETTER_START_Y);
     }
 
@@ -1265,7 +1265,7 @@ b32 CBootyState::UpdateWarp() {
                 if (m_warpLetterIndex < WARPLETTER_COUNT) {
                     m_letterGruntSprites[m_warpLetterIndex]->Show();
                     m_letterGruntSprites[m_warpLetterIndex]->SetScreenX(
-                        s_warpLetterX[m_warpLetterIndex]
+                        g_warpLetterX[m_warpLetterIndex]
                     );
                     m_letterGruntSprites[m_warpLetterIndex]->SetScreenY(WARPLETTER_START_Y);
                     m_missingLetterSoundStarted = false;
@@ -1284,7 +1284,7 @@ b32 CBootyState::UpdateWarp() {
             if (m_warpLetterIndex < WARPLETTER_COUNT) {
                 m_letterGruntSprites[m_warpLetterIndex]->Show();
                 m_letterGruntSprites[m_warpLetterIndex]->SetScreenX(
-                    s_warpLetterX[m_warpLetterIndex]
+                    g_warpLetterX[m_warpLetterIndex]
                 );
                 m_letterGruntSprites[m_warpLetterIndex]->SetScreenY(WARPLETTER_START_Y);
                 m_letterPickupStarted = false;
@@ -1648,7 +1648,7 @@ b32 CBootyState::HandleContinueInput() {
             if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_AREA_LAST)) {
                 for (i = 0; i < WARPLETTER_COUNT; i++) {
                     m_letterIcons[i]->Hide();
-                    m_letterGruntSprites[i]->SetScreenX(s_warpLetterX[i]);
+                    m_letterGruntSprites[i]->SetScreenX(g_warpLetterX[i]);
                     m_letterGruntSprites[i]->SetScreenY(WARPLETTER_Y);
                     m_letterGruntSprites[i]->Show();
                     if (!g_pGruntzMgr->GetStatsMgr()->GotWarpLetter(i)) {

@@ -34,7 +34,7 @@ GZ_ENUM_FORWARD_SPLIT(PickupType, i8);
 
 class CSprite;
 
-extern const i32 s_warpLetterX[WARPLETTER_COUNT];
+extern const i32 g_warpLetterX[WARPLETTER_COUNT];
 
 class CBootyState : public CState {
 public:

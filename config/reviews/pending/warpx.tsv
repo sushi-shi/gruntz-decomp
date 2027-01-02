@@ -1,0 +1,3 @@
+list	key	verdict	note
+globals	0x001e9068	ok	shared table of the warp letters: UpdateWarp loads the first x as retail does only when the table has external linkage; declared in BootyState.h, defined in BootyState.cpp
+names	global:g_warpLetterX	keep	renamed from s_warpLetterX. the x of each letter of WARP on the booty screen; external, so g_ like the other shared tables
