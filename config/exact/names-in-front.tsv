@@ -8,7 +8,6 @@
 # all names of both, own, made and in front, count by as much more as it is above ours
 # without  the function's score without the row. docs/tooling/names-in-front.md
 rva	unit	names	names_fit	made	made_fit	headers	together	without	function
-0x0e5c10	sbi_flashingimageset	68703	68702 to 68705	-	-	-	0x0e5c10	77.1515	?Draw@CSBI_FlashingImageSet@@UAEHXZ
 0x031610	battlezattackstep	68164	68159 to 68166	-	-	-	0x031610	99.9949	?PursueNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z
 0x033520	battlezdefenderstep	64953	64945 to 64988	-	-	-	0x033520	98.7969	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z
 0x1704c0	butemgr	37629	37628 to 37883	-	-	-	0x1704c0	99.6644	?ScanTok@CButeMgr@@AAE_NXZ
@@ -34,14 +33,23 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x15aaf0	dynamicmgr	48614	48600 to 48615	-	-	-	0x15aaf0	99.8518	?ComputeChecksum@CDynamicMgr@@QAEHXZ
 0x180640	faderlight	43038	43032 to 43043	-	-	-	0x180640	98.3118	?RenderFrame@CFaderLight@@UAEXI@Z
 0x181b00	fadershape	42156	42152 to 42159	-	-	-	0x181b00	99.7546	?RenderFrame@CFaderShape@@UAEXI@Z
-0x144640	fileimage	38504	38500 to 38504	-	-	-	0x144640	99.9431	?SaveBmp16@CDirectDrawSurface@@QAEHPADPAVCFileImagePal@@H@Z
+0x144640	fileimage	38504	38500 to 38504	-	-	-	0x144640	99.9431	?SaveBmp16@CDirectDrawSurface@@QAEHPADPAUCDDPalette@@H@Z
 0x144ee0	fileimage	-	-	-	-	-	0x144640	99.8775	?DecodePcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z
 0x179e70	fontrenderer	38564	38562 to 38566	-	-	-	0x179e70	91.6921	?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z
 0x17a460	fontrenderer	-	-	-	-	-	0x179e70	99.4530	?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z
 0x041aa0	fortresslogic	70105	69888 to 70147	-	-	-	0x041aa0	98.9103	?Idle@CTeleporter@@QAEHXZ
-0x067b00	gruntbehavior	71190	71178 to 71191	-	-	-	0x067b00	99.9592	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z
-0x067bd0	gruntbehavior	-	-	-	-	-	0x067b00	99.1475	?SetEnter@CGrunt@@QAEHH@Z
+0x04d800	grunt	71301	71299 to 71306	-	-	-	0x04d800	99.7193	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z
+0x051c00	grunt	-	-	-	-	-	0x04d800	88.3483	?SetRandomDestination@CGrunt@@QAEHXZ
+0x05d210	gruntbehavior	70341	70341	-	-	-	0x05d210	99.9871	?PreprocessState@CGrunt@@UAEXPAD@Z
+0x05f310	gruntbehavior	-	-	-	-	-	0x05d210	97.6767	?Move@CGrunt@@UAEXXZ
+0x062110	gruntbehavior	-	-	-	-	-	0x05d210	98.2770	?SetUsingToy@CGrunt@@QAEHHH@Z
+0x067b00	gruntbehavior	-	-	-	-	-	0x05d210	99.9592	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z
+0x0ecc90	gruntbrickzstep	68719	68718 to 68722	-	-	-	0x0ecc90	99.9818	?UpdateBrickz@CGrunt@@QAEHXZ
+0x0ed9f0	gruntcheapchaserstep	68720	68608 to 68863	-	-	-	0x0ed9f0	99.9375	?UpdateCheapChaser@CGrunt@@QAEHXZ
 0x059230	gruntcombat	69031	68859 to 69114	-	-	-	0x059230	97.5470	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z
+0x0ef6b0	gruntdumbchaserstep	68719	68608 to 68863	-	-	-	0x0ef6b0	99.9097	?UpdateDumbChaser@CGrunt@@QAEHXZ
+0x0f0130	gruntgauntletzstep	68720	68608 to 68863	-	-	-	0x0f0130	99.1091	?UpdateGauntletz@CGrunt@@QAEHXZ
+0x0f0e20	gruntgooberzstep	68406	68406	-	-	-	0x0f0e20	99.9835	?UpdateGooberz@CGrunt@@QAEHXZ
 0x07e9f0	gruntindicatorlogic	68303	68099 to 68334	-	-	-	0x07e9f0	81.8182	?Idle@CGruntSelectedSprite@@QAEHXZ
 0x080410	gruntindicatorlogic	-	-	-	-	-	0x07e9f0	89.8214	?Idle@CGruntPowerupSprite@@QAEHXZ
 0x06c130	gruntmgr	71071	71053 to 71078	-	-	-	0x06c130	97.9412	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z
@@ -53,6 +61,9 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x07cf40	gruntmgr	-	-	-	-	-	0x06c130	94.7345	?CenterOnGruntz@CGruntMgr@@QAEHH@Z
 0x07d450	gruntmgr	-	-	-	-	-	0x06c130	91.3976	?ToggleToolTargeting@CGruntMgr@@QAEHXZ
 0x07d5c0	gruntmgr	-	-	-	-	-	0x06c130	99.7297	?ToggleToyTargeting@CGruntMgr@@QAEHXZ
+0x0f2b20	gruntscrollzstep	68715	68608 to 68863	-	-	-	0x0f2b20	99.9185	?UpdateScrollz@CGrunt@@QAEHXZ
+0x0f42f0	gruntsmartchaserstep	68719	68672 to 68735	-	-	-	0x0f42f0	99.6252	?UpdateSmartChaser@CGrunt@@QAEHXZ
+0x0f8240	gruntwandzstep	68715	68608 to 68863	-	-	-	0x0f8240	99.9052	?UpdateWandz@CGrunt@@QAEHXZ
 0x083450	gruntzmgr	72354	72354	-	-	-	0x083450	99.7523	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z
 0x0862f0	gruntzmgr	73621	73621	-	-	-	0x0862f0	99.9585	?OnCommand@CGruntzMgr@@UAEHGIJ@Z
 0x0b1ee0	hazardlogic	68169	68169	-	-	-	0x0b1ee0	92.7191	?Stop@CSpotLight@@QAEHXZ
@@ -80,6 +91,7 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x0dfd00	projectile	68764	68736 to 68767	-	-	-	0x0dfd00	99.9957	?Move@CProjectile@@UAEXXZ
 0x0e5410	savemgr	67283	67060 to 67302	-	-	-	0x0e5410	83.7083	?Encode@CSaveMgr@@QAEHPAX@Z
 0x0e5460	savemgr	-	-	-	-	-	0x0e5410	83.7600	?Decode@CSaveMgr@@QAEHPAX@Z
+0x0e5c10	sbi_flashingimageset	68703	68702 to 68705	-	-	-	0x0e5c10	77.1515	?Draw@CSBI_FlashingImageSet@@UAEHXZ
 0x0e7440	sbi_imageset	66784	66781 to 66784	-	-	-	0x0e7440	87.8421	?Draw@CSBI_ImageSet@@UAEHXZ
 0x0e7b00	sbi_imagesetani	67584	67581 to 67584	-	-	-	0x0e7b00	99.7333	?Draw@CSBI_ImageSetAni@@UAEHXZ
 0x0e82a0	sbi_menuitem	67886	67881 to 67887	-	-	-	0x0e82a0	74.0714	?Draw@CSBI_MenuItem@@UAEHXZ
