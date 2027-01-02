@@ -237,8 +237,6 @@ static inline void ClipGruntSearch(const RECT* bounds) {
         sprite = NULL;                                                                             \
     }
 
-// @early-stop
-// The reach of the tool is added from another register.
 RVA(0x0005d210, 0x1554)
 void CGrunt::PreprocessState(char*) {
     if (m_selectionClickResetTimer.Expired()) {
@@ -444,6 +442,8 @@ void CGrunt::PreprocessState(char*) {
                     i32 row = GetCurLocation().y;
                     i32 col = GetCurLocation().x;
                     CPoint wander;
+                    // Retail bug: both offsets run from -3 to 2, so the grunt drifts up and to the left.
+                    // They should be even around its tile.
                     wander.y = GetRandom(5) + row - 3;
                     wander.x = GetRandom(5) + col - 3;
                     MoveToTile(wander, 0, m_blockedMask, false, 0);
@@ -451,16 +451,17 @@ void CGrunt::PreprocessState(char*) {
                 }
             } else {
                 {
-                    i32 col = m_defenderPx.x >> TILE_SHIFT_PX;
-                    i32 row = m_defenderPx.y >> TILE_SHIFT_PX;
                     i32 reach = m_defenderRadius + m_toolAA.right;
+                    POINT post;
+                    post.x = m_defenderPx.x >> TILE_SHIFT_PX;
+                    post.y = m_defenderPx.y >> TILE_SHIFT_PX;
                     RECT bounds;
                     SET_RECT_COMPONENTS(
                         bounds,
-                        col - reach,
-                        row - reach,
-                        col + reach + 1,
-                        row + reach + 1
+                        post.x - reach,
+                        post.y - reach,
+                        post.x + reach + 1,
+                        post.y + reach + 1
                     );
                     ClipGruntSearch(&bounds);
                 }
@@ -587,6 +588,8 @@ void CGrunt::PreprocessState(char*) {
             m_powerupTiming.Start(g_ButeMgr.GetDword("Powerupz", "ConversionTime", 500));
             return;
         }
+        // Retail bug: nothing ever starts this timer, so it is always expired and the grunt
+        // changes its colour in every frame.
         if (m_powerupType == GRUNT_INVULNERABLE && m_shimmerTiming.Expired()) {
             i32 tint = GetRandom(IDX(TINT_CYAN));
             if (tint == IDX(m_colorIndex)) {

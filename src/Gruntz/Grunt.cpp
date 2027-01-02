@@ -586,7 +586,8 @@ b32 CGrunt::SetFinalDestination(
     i32 extraPassableMask
 ) {
     m_pendingTrigger = false;
-    if (GetAnimationActName() != "D" || m_destinationPx != targetPx) {
+    if (GetAnimationActName() != "D" || targetPx.x != m_destinationPx.x
+        || targetPx.y != m_destinationPx.y) {
         DeletePathList();
 
         CPoint start = ScreenTile(TilePx());
