@@ -101,17 +101,6 @@ inline void CAniAdvanceCursor::RestartAtSecond() {
     }
 }
 
-inline void CAniAdvanceCursor::StartTiming() {
-    u32 duration = m_currentRecord->m_duration;
-    m_recordDurationRemaining = duration;
-    m_useElapsedTime = !HAS(m_currentRecord->m_flags, ANI_RECORD_FLAG_FRAME_COUNT);
-
-    if (m_durationScale != 1.0f) {
-        m_recordDurationRemaining = static_cast<i32>((duration * m_durationScale));
-    }
-}
-
-// @early-stop
 RVA(0x0015c360, 0x59c)
 i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
     if (m_animation == NULL) {
@@ -119,7 +108,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
     }
 
     if (m_recordDurationRemaining > 0) {
-        if (m_useElapsedTime != false) {
+        if (m_useElapsedTime) {
             if (elapsedMs >= m_recordDurationRemaining) {
                 m_recordDurationRemaining = 0;
                 m_currentEventCode = m_pendingEventCode;
@@ -135,9 +124,8 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
         m_currentEventCode = m_pendingEventCode;
     }
 
-    if (m_finished == false) {
-        CAniFrameRecord* stepRecord = m_currentRecord;
-        switch (stepRecord->m_stepMode) {
+    if (!m_finished) {
+        switch (m_currentRecord->m_stepMode) {
             case WWDSTEP_NEXT:
                 m_sprite->NextFrame();
                 break;
@@ -145,7 +133,7 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 m_sprite->PrevFrame();
                 break;
             case WWDSTEP_SET:
-                m_sprite->SetFrame(stepRecord->GetFrameParameter());
+                m_sprite->SetFrame(m_currentRecord->GetFrameParameter());
                 break;
             case WWDSTEP_FIRST:
                 m_sprite->ClampToFirstFrame();
@@ -154,10 +142,10 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
                 m_sprite->ClampToLastFrame();
                 break;
             case WWDSTEP_FORWARD_BY:
-                m_sprite->AdvanceFrame(stepRecord->GetFrameParameter());
+                m_sprite->AdvanceFrame(m_currentRecord->GetFrameParameter());
                 break;
             case WWDSTEP_BACK_BY:
-                m_sprite->RewindFrame(stepRecord->GetFrameParameter());
+                m_sprite->RewindFrame(m_currentRecord->GetFrameParameter());
                 break;
         }
 
@@ -204,12 +192,20 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             }
         }
 
-        StartTiming();
-        CAniFrameRecord* timingRecord = m_currentRecord;
-        i32 loopModeWord = IDX(timingRecord->m_loopMode);
-        switch (static_cast<WwdAnimLoopMode>(loopModeWord & 0xffff)) {
+        u32 duration = m_currentRecord->m_duration;
+        m_recordDurationRemaining = duration;
+        m_useElapsedTime = !HAS(m_currentRecord->m_flags, ANI_RECORD_FLAG_FRAME_COUNT);
+        if (m_durationScale != 1.0f) {
+            m_recordDurationRemaining = static_cast<i32>((duration * m_durationScale));
+        }
+        switch (static_cast<WwdAnimLoopMode>(IDX(m_currentRecord->m_loopMode) & 0xffff)) {
             case WWDLOOP_FINISH:
                 m_finished = true;
+                break;
+            case WWDLOOP_NEXT:
+                if (m_currentRecord->m_loopMode != WWDLOOP_FINISH) {
+                    AdvanceToNextRecord();
+                }
                 break;
             case WWDLOOP_RESET_ANIMATION:
                 RestartAnimation(false);
@@ -217,71 +213,52 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
             case WWDLOOP_RESTART_AT_SECOND:
                 RestartAtSecond();
                 break;
-            case WWDLOOP_AT_PARAM: {
-                if (m_sprite->GetFrameIndex() == m_currentRecord->GetFrameParameter()) {
-                    if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
-                        AdvanceToNextRecord();
-                    }
-                }
-                break;
-            }
-            case WWDLOOP_AT_FIRST: {
-                CSprite* loopSprite = m_sprite;
-                if (loopSprite->GetImageSet()->GetMinIndex() == loopSprite->GetFrameIndex()) {
-                    if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
-                        AdvanceToNextRecord();
-                    }
-                }
-                break;
-            }
-            case WWDLOOP_AT_LAST: {
-                CSprite* loopSprite = m_sprite;
-                if (loopSprite->GetFrameIndex() == loopSprite->GetImageSet()->GetMaxIndex()) {
-                    if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
-                        AdvanceToNextRecord();
-                    }
-                }
-                break;
-            }
-            case WWDLOOP_AFTER_FIRST: {
-                CSprite* loopSprite = m_sprite;
-                if (loopSprite->GetFrameIndex() == loopSprite->GetImageSet()->GetMinIndex() + 1) {
-                    if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
-                        AdvanceToNextRecord();
-                    }
-                }
-                break;
-            }
-            case WWDLOOP_NEXT:
-                if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
+            case WWDLOOP_AT_PARAM:
+                if (m_sprite->GetFrameIndex() == m_currentRecord->GetFrameParameter()
+                    && m_currentRecord->m_loopMode != WWDLOOP_FINISH) {
                     AdvanceToNextRecord();
                 }
                 break;
-            case WWDLOOP_BEFORE_LAST: {
-                CSprite* loopSprite = m_sprite;
-                if (loopSprite->GetFrameIndex() == loopSprite->GetImageSet()->GetMaxIndex() - 1) {
-                    if (timingRecord->m_loopMode != WWDLOOP_FINISH) {
-                        AdvanceToNextRecord();
-                    }
+            case WWDLOOP_AT_FIRST:
+                if (m_sprite->GetFrameIndex() == m_sprite->GetImageSet()->GetMinIndex()
+                    && m_currentRecord->m_loopMode != WWDLOOP_FINISH) {
+                    AdvanceToNextRecord();
                 }
                 break;
-            }
+            case WWDLOOP_AT_LAST:
+                if (m_sprite->GetFrameIndex() == m_sprite->GetImageSet()->GetMaxIndex()
+                    && m_currentRecord->m_loopMode != WWDLOOP_FINISH) {
+                    AdvanceToNextRecord();
+                }
+                break;
+            case WWDLOOP_AFTER_FIRST:
+                if (m_sprite->GetFrameIndex() == m_sprite->GetImageSet()->GetMinIndex() + 1
+                    && m_currentRecord->m_loopMode != WWDLOOP_FINISH) {
+                    AdvanceToNextRecord();
+                }
+                break;
+            case WWDLOOP_BEFORE_LAST:
+                if (m_sprite->GetFrameIndex() == m_sprite->GetImageSet()->GetMaxIndex() - 1
+                    && m_currentRecord->m_loopMode != WWDLOOP_FINISH) {
+                    AdvanceToNextRecord();
+                }
+                break;
         }
-    }
 
-    if (m_consumeEvents != false) {
-        i32 eventCode;
-        if (m_recordDurationRemaining > 0) {
-            eventCode = m_currentEventCode;
-            m_currentEventCode = IDX(ANIM_EVENT_NONE);
-        } else {
-            eventCode = m_pendingEventCode;
-            m_pendingEventCode = IDX(ANIM_EVENT_NONE);
+        if (m_consumeEvents) {
+            i32 eventCode;
+            if (m_recordDurationRemaining > 0) {
+                eventCode = m_currentEventCode;
+                m_currentEventCode = IDX(ANIM_EVENT_NONE);
+            } else {
+                eventCode = m_pendingEventCode;
+                m_pendingEventCode = IDX(ANIM_EVENT_NONE);
+            }
+            return eventCode;
         }
-        return eventCode;
-    }
-    if (m_recordDurationRemaining > 0) {
-        return m_currentEventCode;
+        if (m_recordDurationRemaining > 0) {
+            return m_currentEventCode;
+        }
     }
     return m_pendingEventCode;
 }

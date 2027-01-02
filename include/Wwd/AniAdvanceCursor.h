@@ -63,7 +63,6 @@ public:
         }
     }
     inline void RestartAtSecond();
-    inline void StartTiming();
 
     CSprite* m_sprite;
     CAni* m_animation;
