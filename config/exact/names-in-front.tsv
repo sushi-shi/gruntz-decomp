@@ -22,7 +22,6 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x154270	cimage	-	-	-	-	-	0x153470	99.8325	?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x1544d0	cimage	-	-	-	-	-	0x153470	99.8277	?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x154750	cimage	44733	44726 to 44733	-	-	-	0x154750	99.9426	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
-0x02ab80	compconai	69816	69816	-	-	-	0x02ab80	97.7232	?FindNearestEnemyInBox@CCompConAI@@QAEPAVCGrunt@@UCoord@@HH@Z
 0x14c9f0	ddrawshadeblit	40198	40198	-	-	-	0x14c9f0	93.0490	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z
 0x14d950	ddrawshadeblit	42787	42787 to 42789	-	-	-	0x14d950	97.5884	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z
 0x175b80	dib	30143	30137 to 30144	-	-	-	0x175b80	99.7312	?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z
