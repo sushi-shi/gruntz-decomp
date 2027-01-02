@@ -215,7 +215,7 @@ objectdropper	20	20
 pagemgr	34	34
 pixeltileimageset	9	9
 plane	34	32
-play	106	104
+play	106	105
 playassetload	17	17
 player	1	1
 playerslot	17	17
@@ -3660,7 +3660,7 @@ play	?Mirvert@CImage@@UAEXH@Z	100.0000	100.0000	3	n1:8d55790dcf2c	0xd5e20	100.00
 play	?OnChar@CPlay@@UAEHHJ@Z	100.0000	100.0000	20	n1:471517a61db0	0xcbaf0	100.0000	
 play	?OnEnter@CPlay@@UAEHH@Z	100.0000	100.0000	18	n1:b07da50aa375	0xc8a10	100.0000	
 play	?OnExit@CPlay@@UAEHH@Z	100.0000	100.0000	20	n1:3602bf2ea730	0xc8b80	100.0000	
-play	?OnKeyDown@CPlay@@UAEHHJ@Z	99.2712	99.2712	81	n1:a970a129f619	0xcbcc0	99.2712	
+play	?OnKeyDown@CPlay@@UAEHHJ@Z	100.0000	100.0000	82	n1:14799467217f	0xcbcc0	100.0000	
 play	?OnKeyUp@CPlay@@UAEHHJ@Z	100.0000	100.0000	4	n1:6a735e07928e	0xcda70	100.0000	
 play	?OnLButtonDblClick@CPlay@@UAEHGHH@Z	100.0000	100.0000	45	n1:e844dc5eb53d	0xce660	100.0000	
 play	?OnLButtonDown@CPlay@@UAEHGHH@Z	100.0000	100.0000	65	n1:f714ec47fdeb	0xcdb10	100.0000	
