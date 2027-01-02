@@ -69,6 +69,7 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x0a67d0	minimap	-	-	-	-	-	0x0a3460	99.9659	?SetTileSet5Colors@CMiniMap@@AAEHXZ
 0x0a7260	minimap	-	-	-	-	-	0x0a3460	99.9337	?SetTileSet6Colors@CMiniMap@@AAEHXZ
 0x0a7d50	minimap	-	-	-	-	-	0x0a3460	99.9690	?SetTileSet7Colors@CMiniMap@@AAEHXZ
+0x0c0590	multimgr	70426	70426	-	-	-	0x0c0590	99.9324	?CalcSyncCRC@CMultiMgr@@QAEKXZ
 0x162010	plane	48937	48937 to 48940	-	-	-	0x162010	97.9513	?Draw@CPlane@@QAEXPAVCVirtPage@@@Z
 0x163370	plane	-	-	-	-	-	0x162010	99.9286	?DeactivateDistantObjects@CPlane@@QAEHXZ
 0x163780	plane	-	-	-	-	-	0x162010	99.9833	?Save@CPlane@@QAEHPAVCArchiver@@@Z
