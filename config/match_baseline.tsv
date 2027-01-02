@@ -162,7 +162,7 @@ gruntvoice	15	15
 gruntwandzstep	1	0
 gruntzapp	16	16
 gruntzmapmgr	6	6
-gruntzmgr	223	222
+gruntzmgr	223	223
 gruntzstatusbar	125	121
 gruntzwnd	32	32
 hazardlogic	40	40
@@ -203,12 +203,12 @@ minimap	24	20
 mousedevice	4	4
 movinglogic	5	5
 movinglogicserial	2	2
-multi	111	110
+multi	111	111
 multidialogs	20	20
 multihelpdlg	5	5
-multimgr	31	29
+multimgr	31	30
 multiplayer	18	18
-multistartdlg	64	62
+multistartdlg	64	64
 netmgr	46	46
 netmgrreporterror	2	2
 netservice	5	5
@@ -216,7 +216,7 @@ objectdropper	20	20
 pagemgr	34	34
 pixeltileimageset	9	9
 plane	34	32
-play	106	101
+play	106	103
 playassetload	17	17
 player	1	1
 playerslot	17	17
@@ -2240,7 +2240,7 @@ gruntzmgr	?OnActivateApp@CGruntzMgr@@QAEXHK@Z	100.0000	100.0000	10	n1:78ee8fa19f
 gruntzmgr	?OnChar@CGruntzMgr@@QAEHHJ@Z	100.0000	100.0000	4	n1:20403efa273c	0x8d9d0	100.0000	
 gruntzmgr	?OnChar@CState@@UAEHHJ@Z	100.0000	100.0000	3	n1:193e0d62695a	0x8c550	100.0000	
 gruntzmgr	?OnCommand@CGameMgr@@UAEHGIJ@Z	100.0000	100.0000	4	n1:6bca5b00ada8	0x85580	100.0000	
-gruntzmgr	?OnCommand@CGruntzMgr@@UAEHGIJ@Z	99.9246	99.9208	62	n1:d69e67e8571f	0x862f0	99.9246	
+gruntzmgr	?OnCommand@CGruntzMgr@@UAEHGIJ@Z	100.0000	100.0000	62	n1:d69e67e8571f	0x862f0	100.0000	
 gruntzmgr	?OnEnter@CState@@UAEHH@Z	100.0000	100.0000	3	n1:12c5a1eca674	0x8c510	100.0000	
 gruntzmgr	?OnExit@CState@@UAEHH@Z	100.0000	100.0000	5	n1:12c5a1eca674	0x8c530	100.0000	
 gruntzmgr	?OnKeyDown@CGruntzMgr@@QAEHHJ@Z	100.0000	100.0000	4	n1:20403efa273c	0x8da00	100.0000	
@@ -3028,7 +3028,7 @@ multi	?OnExit@CMulti@@UAEHH@Z	100.0000	100.0000	19	n1:26b71ae47fc8	0xb63f0	100.0
 multi	?OnJoinConfirm@CMulti@@QAEHPAUHWND__@@@Z	100.0000	100.0000	15	n1:619e49fa32c6	0xb8cf0	100.0000	
 multi	?OnNextLevel@CMulti@@UAEHXZ	100.0000	100.0000	1	n1:9564ecb959e7	0xb6560	100.0000	
 multi	?OnPause@CMulti@@QAEHXZ	100.0000	100.0000	6	n1:571ceadea24b	0xbad00	100.0000	
-multi	?OnUpdate@CMulti@@UAEHXZ	99.3865	99.3865	21	n1:e59e3d5a3640	0xb6890	99.3865	
+multi	?OnUpdate@CMulti@@UAEHXZ	100.0000	100.0000	22	n1:62a917847228	0xb6890	100.0000	
 multi	?OpenGruntzLog@CMulti@@QAEXXZ	100.0000	100.0000	2	n1:eb3c3a976d7d	0xbd450	100.0000	
 multi	?OpenLogFile@CMulti@@QAEXPAD@Z	100.0000	100.0000	5	n1:65437eed00a4	0xbd3e0	100.0000	
 multi	?ProcessMessage@CMulti@@QAEHKPAXK@Z	100.0000	100.0000	33	n1:16af62c3edac	0xb9750	100.0000	
@@ -3104,7 +3104,7 @@ multihelpdlg	?GetMessageMap@CMultiHelpDlg@@MBEPBUAFX_MSGMAP@@XZ	100.0000	100.000
 multimgr	?AddPlayer@CMultiMgr@@QAEPAVCMultiPlayer@@HH@Z	100.0000	100.0000	8	n1:a32cf0dc07ff	0xbfff0	100.0000	
 multimgr	?AdvanceFrame@CMultiMgr@@QAEHXZ	100.0000	100.0000	5	n1:25b2395572c8	0xc01d0	100.0000	
 multimgr	?AllocateNetFrame@@YAPAUNetFrame@@H@Z	100.0000	100.0000	4	n1:0d64220a6063	0xbf530	100.0000	
-multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	99.9189	98.5541	30	n1:fe4b182b09fb	0xc0590	99.9189	
+multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	100.0000	100.0000	31	n1:1a25568ddc08	0xc0590	100.0000	
 multimgr	?CheckDroppedPlayers@CMultiMgr@@QAEXXZ	100.0000	100.0000	7	n1:0dde1ac04326	0xc00f0	100.0000	
 multimgr	?CheckSyncCRC@CMultiMgr@@QAEHXZ	100.0000	100.0000	11	n1:ff558432e151	0xc04f0	100.0000	
 multimgr	?Clear@CMultiPlayer@@QAEXXZ	100.0000	100.0000	4	n1:405efcb929ff	0xbf120	100.0000	
@@ -3211,9 +3211,9 @@ multistartdlg	?SetName@CMultiStartDlg@@QAEXHPBD@Z	100.0000	100.0000	4	n1:abc82c8
 multistartdlg	?SetType@CMultiStartDlg@@QAEXHH@Z	100.0000	100.0000	5	n1:2ebe4561135a	0xc28c0	100.0000	
 multistartdlg	?UpdateButtonColours@CMultiStartDlg@@QAEHXZ	100.0000	100.0000	9	n1:e2ba37439357	0xc2e20	100.0000	
 multistartdlg	?UpdateGameSettings@CMultiStartDlg@@QAEHXZ	100.0000	100.0000	7	n1:6264c9bed5d3	0xc4120	100.0000	
-multistartdlg	?UpdateMapControls@CMultiStartDlg@@QAEHXZ	99.8622	99.8622	16	n1:572363c2bc95	0xc1aa0	99.8622	
+multistartdlg	?UpdateMapControls@CMultiStartDlg@@QAEHXZ	100.0000	100.0000	17	n1:d31de95fe2f7	0xc1aa0	100.0000	
 multistartdlg	?UpdateNetControls@CMultiStartDlg@@QAEHXZ	100.0000	100.0000	11	n1:0486a034f6fb	0xc1fd0	100.0000	
-multistartdlg	?UpdatePlayers@CMultiStartDlg@@QAEHH@Z	100.0000	99.9865	22	n1:e0359b486dc7	0xc4230	100.0000	
+multistartdlg	?UpdatePlayers@CMultiStartDlg@@QAEHH@Z	100.0000	100.0000	22	n1:e0359b486dc7	0xc4230	100.0000	
 netmgr	??1CNetService@@UAE@XZ	100.0000	100.0000	3	n1:20c6e2b63abe	0x179340	100.0000	
 netmgr	??1CPlayer@@UAE@XZ	100.0000	100.0000	4	n1:460dc1accf83	0x179420	100.0000	
 netmgr	??1CSession@@UAE@XZ	100.0000	100.0000	3	n1:fdb80098aa78	0x1793b0	100.0000	
@@ -3423,7 +3423,7 @@ play	?OnExit@CPlay@@UAEHH@Z	100.0000	100.0000	19	n1:b47a0515b692	0xc8b80	100.000
 play	?OnKeyDown@CPlay@@UAEHHJ@Z	99.1299	99.1299	77	n1:7e33076865c6	0xcbcc0	99.1299	
 play	?OnKeyUp@CPlay@@UAEHHJ@Z	100.0000	100.0000	4	n1:6a735e07928e	0xcda70	100.0000	
 play	?OnLButtonDblClick@CPlay@@UAEHGHH@Z	100.0000	100.0000	44	n1:6120c5afc105	0xce660	100.0000	
-play	?OnLButtonDown@CPlay@@UAEHGHH@Z	100.0000	99.4845	61	n1:a8cafda1c0b2	0xcdb10	100.0000	
+play	?OnLButtonDown@CPlay@@UAEHGHH@Z	100.0000	100.0000	61	n1:a8cafda1c0b2	0xcdb10	100.0000	
 play	?OnLButtonUp@CPlay@@UAEHGHH@Z	100.0000	100.0000	17	n1:b0d289458de3	0xce530	100.0000	
 play	?OnNextLevel@CPlay@@UAEHXZ	100.0000	100.0000	16	n1:d48df5a140c2	0xcfbd0	100.0000	
 play	?OnRButtonDblClick@CPlay@@UAEHGHH@Z	100.0000	100.0000	4	n1:29837cfeeedd	0xceab0	100.0000	
@@ -3436,10 +3436,10 @@ play	?OnStatusBarMove@CPlay@@QAEHHH@Z	100.0000	100.0000	13	n1:067e1f70712a	0xd5b
 play	?OnUpdate@CPlay@@UAEHXZ	100.0000	100.0000	62	n1:7530c6933860	0xc8cf0	100.0000	
 play	?OpenLevelOverlay@CPlay@@QAEHH@Z	100.0000	100.0000	14	n1:b8a2c6c6a184	0xd6440	100.0000	
 play	?Pause@CPlay@@UAEHXZ	100.0000	100.0000	10	n1:f0fd95b06f65	0xcee90	100.0000	
-play	?ProcessGruntzCommand@CPlay@@QAEHEEEGGEE@Z	96.9515	96.9515	52	n1:892a4ee3e5e4	0xd1b60	96.9515	
+play	?ProcessGruntzCommand@CPlay@@QAEHEEEGGEE@Z	97.2751	97.2751	53	n1:5e6d69cb9785	0xd1b60	97.2751	
 play	?ProfileDeltaFrame@CPlay@@QAEHXZ	100.0000	100.0000	15	n1:50a116608212	0xca0a0	100.0000	
 play	?ProfileInputFrame@CPlay@@QAEHXZ	100.0000	100.0000	26	n1:f347350b3439	0xc9e40	100.0000	
-play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	14	n1:358481368298	0xd9290	100.0000	
+play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	100.0000	14	n1:358481368298	0xd9290	100.0000	
 play	?RemoveInputMessages@CPlay@@QAEHXZ	100.0000	100.0000	5	n1:880b910bde38	0xd9160	100.0000	
 play	?ResetCursor@CPlay@@QAEHXZ	100.0000	100.0000	10	n1:02e16edd64d7	0xda2d0	100.0000	
 play	?ResetRightClickState@CPlay@@QAEXXZ	100.0000	100.0000	1	n1:7bb9cf808c1c	0xcee50	100.0000	

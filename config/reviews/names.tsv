@@ -1427,7 +1427,7 @@ macro:GZ_ENUM_FORWARD_SPLIT	macro	GZ_ENUM_FORWARD_SPLIT	include/Enums.h	1	ours		
 macro:GZ_ENUM_PARAM	macro	GZ_ENUM_PARAM	include/Enums.h	36	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_RETURN	macro	GZ_ENUM_RETURN	include/Enums.h	2	ours				b6a495f506f5	pending	
 macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506f5	pending	
-macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	32	ours				b6a495f506f5	pending	
+macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	34	ours				b6a495f506f5	pending	
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	pending	
 macro:HAS	macro	HAS	include/Enums.h	104	ours				b6a495f506f5	pending	
 macro:IDX	macro	IDX	include/Enums.h	2076	ours				b6a495f506f5	pending	
@@ -2479,7 +2479,7 @@ enumerator:DEBUG_DISPLAY_SUPPRESS	enumerator	DEBUG_DISPLAY_SUPPRESS	include/Grun
 enumerator:DEBUG_DISPLAY_TIMING	enumerator	DEBUG_DISPLAY_TIMING	include/Gruntz/DebugDisplayFlags.h	3	ours				395bdc95987b	keep	the text the play state draws for the flag, or the cheat message that toggles it
 enumerator:DEBUG_DISPLAY_TIMING_ALTERNATE	enumerator	DEBUG_DISPLAY_TIMING_ALTERNATE	include/Gruntz/DebugDisplayFlags.h	2	ours				395bdc95987b	keep	the text the play state draws for the flag, or the cheat message that toggles it
 enumerator:DEBUG_DISPLAY_WORLD_POSITION	enumerator	DEBUG_DISPLAY_WORLD_POSITION	include/Gruntz/DebugDisplayFlags.h	4	ours				395bdc95987b	keep	the text the play state draws for the flag, or the cheat message that toggles it
-typedef:DebugDisplayFlags	typedef	DebugDisplayFlags	include/Gruntz/DebugDisplayFlags.h	2	ours				f0af36b087c8	keep	fits its members
+typedef:DebugDisplayFlags	typedef	DebugDisplayFlags	include/Gruntz/DebugDisplayFlags.h	0	ours				f0af36b087c8	keep	fits its members
 file:Demo.h	file	Demo.h	include/Gruntz/Demo.h	2	ours				0ae08b481bf0	keep	declares CDemo
 class:CDemo	class	CDemo	include/Gruntz/Demo.h	8	rtti	RTTI class CDemo		fits	90200517a015	auto:rtti	
 field:CDemo::m_demoCountdownMs	field	CDemo::m_demoCountdownMs	include/Gruntz/Demo.h	3	ours				8843668664c9	keep	20 minutes in ms, counted down by Render
@@ -9210,11 +9210,11 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	257	ours				147c9098506d	pending	
 typedef:b32	typedef	b32	include/Ints.h	3741	ours				384d2ce2574b	pending	
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	pending	
-typedef:i32	typedef	i32	include/Ints.h	10040	ours				384d2ce2574b	pending	
+typedef:i32	typedef	i32	include/Ints.h	10038	ours				384d2ce2574b	pending	
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	pending	
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	pending	
 typedef:u16	typedef	u16	include/Ints.h	561	ours				384d2ce2574b	pending	
-typedef:u32	typedef	u32	include/Ints.h	1290	ours				384d2ce2574b	pending	
+typedef:u32	typedef	u32	include/Ints.h	1293	ours				384d2ce2574b	pending	
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	pending	
 typedef:u8	typedef	u8	include/Ints.h	876	ours				384d2ce2574b	pending	
 file:FecMgr.h	file	FecMgr.h	include/Io/FecMgr.h	4	ours				a64768808808	keep	renamed from FecCrypt.h. done: FecMgr.h, beside SmackMgr.h

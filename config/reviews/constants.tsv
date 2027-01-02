@@ -3634,7 +3634,7 @@ value:c:Multi.cpp@S@CMulti@F@HostLobbySession#@resendDelay/via:UNARY_OPERATOR	va
 value:c:Multi.cpp@S@CMulti@F@HostSession#@cmdDelay/via:UNARY_OPERATOR	value	value HostSession::cmdDelay via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	5b1034da109b	keep	renamed from value DetectConnectionConfig::cd via UNARY_OPERATOR. delays of each kind of connection in frames and ms; -1: not in the registry
 value:c:Multi.cpp@S@CMulti@F@HostSession#@resendDelay/via:UNARY_OPERATOR	value	value HostSession::resendDelay via UNARY_OPERATOR	i32	-1	1	src/Gruntz/Multi.cpp	1		0	ec8f706e5cb9	keep	renamed from value DetectConnectionConfig::rs via UNARY_OPERATOR. delays of each kind of connection in frames and ms; -1: not in the registry
 value:c:Multi.cpp@S@CMulti@F@Init#*$@S@CGruntzMgr#I#I#@i	value	value Init::i	i32	0	1	src/Gruntz/Multi.cpp	1		0	6853a28992fb	auto:loop-counter	
-value:c:Multi.cpp@S@CMulti@F@OnUpdate#@scheduleTick/via:+[1]/*[1]	value	value OnUpdate::scheduleTick via +[1]/*[1]	i32	2	1	src/Gruntz/Multi.cpp	1		0	1b45b59e885e	arithmetic	ticks, message numbers and lengths
+value:c:Multi.cpp@S@CMulti@F@OnUpdate#@scheduleSlot/via:%[0]/+[1]/*[1]	value	value OnUpdate::scheduleSlot via %[0]/+[1]/*[1]	i32	2	1	src/Gruntz/Multi.cpp	1		0	624d5ff51771	pending	
 value:c:Multi.cpp@S@CMulti@F@ProcessMessage#l#*v#l#@senderId	value	value ProcessMessage::senderId	unsigned long	0	1	src/Gruntz/Multi.cpp	1		0	a2c6d7474083	keep	0: reset or empty
 value:c:Multi.cpp@S@CMulti@F@ReceiveMessages#@received	value	value ReceiveMessages::received	i32	0	1	src/Gruntz/Multi.cpp	1		0	c6415452db7c	auto:local-zero-init	
 value:c:Multi.cpp@S@CMulti@F@ReceiveMessages#@senderId	value	value ReceiveMessages::senderId	DPID	0	1	src/Gruntz/Multi.cpp	1		0	50152145df62	auto:local-zero-init	
@@ -3688,7 +3688,7 @@ value:c:MultiMgr.cpp@S@CMultiMgr@F@AdvanceFrame#@nextGameFrame/via:+[1]	value	va
 value:c:MultiMgr.cpp@S@CMultiMgr@F@AdvanceFrame#@nextNetFrame/via:+[1]	value	value AdvanceFrame::nextNetFrame via +[1]	i32	1	1	src/Gruntz/MultiMgr.cpp	1		0	c44347c2d8e4	arithmetic	renamed from value AdvanceFrame::nextSeq via +[1]. ticks, message numbers and lengths
 value:c:MultiMgr.cpp@S@CMultiMgr@F@CalcSyncCRC#@g	value	value CalcSyncCRC::g	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	ed83ee8f2e77	auto:loop-counter	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@CalcSyncCRC#@player	value	value CalcSyncCRC::player	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	9b6418ce4d43	auto:loop-counter	
-value:c:MultiMgr.cpp@S@CMultiMgr@F@CalcSyncCRC#@sum	value	value CalcSyncCRC::sum	i32	0	1	src/Gruntz/MultiMgr.cpp	1		0	cb50401dd5dd	auto:local-zero-init	
+value:c:MultiMgr.cpp@S@CMultiMgr@F@CalcSyncCRC#@sum	value	value CalcSyncCRC::sum	u32	0	1	src/Gruntz/MultiMgr.cpp	1		0	cb50401dd5dd	auto:local-zero-init	
 value:c:MultiMgr.cpp@S@CMultiMgr@F@CheckDroppedPlayers#@activeCount	value	value CheckDroppedPlayers::activeCount	i32	0	2	src/Gruntz/MultiMgr.cpp	1		0	270c08ff347f	keep	renamed from value CheckDroppedPlayers::withoutFlag. 0: reset or empty
 value:c:MultiMgr.cpp@S@CMultiMgr@F@CheckDroppedPlayers#@drainingCount	value	value CheckDroppedPlayers::drainingCount	i32	0	2	src/Gruntz/MultiMgr.cpp	1		0	db0c71ac5061	keep	renamed from value CheckDroppedPlayers::withFlag. 0: reset or empty
 value:c:MultiMgr.cpp@S@CMultiMgr@F@CheckDroppedPlayers#@i	value	value CheckDroppedPlayers::i	i32	0	3	src/Gruntz/MultiMgr.cpp	1		0	586435a8feff	auto:loop-counter	
