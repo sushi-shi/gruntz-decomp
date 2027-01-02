@@ -118,6 +118,7 @@ gruntz match play --try include/Gruntz/Foo.h=/tmp/Foo.h     # another header
 gruntz match --units play,multi --try include/Gruntz/Foo.h=/tmp/Foo.h
 gruntz match play --try src/Gruntz/Play.cpp=/tmp/Play.cpp,include/Gruntz/Foo.h=/tmp/Foo.h
 gruntz match actionoptions --try '59519:0=?Refresh@CActionOptions@@QAEHXZ'   # other counts of names told for a function
+gruntz match play --try ../other-worktree                   # every file of it that is not the tree's
 gruntz match play --count 40 --count 250                    # the tree with so many names more in front of everything
 ```
 
@@ -214,8 +215,14 @@ are keyed on content upstream, so a stamp only moves when something real did.
 A target object whose bytes did not change keeps its time stamp, so a new delink
 normalizes again only the units it changed.
 
+The delink also follows what it takes from the base objects, which
+`gruntz.delink.shapes` digests into `build/gen/base_shapes.tsv`: their strings,
+constants, vtables and type records, and the references of each function that
+reads a floating-point constant, by which the constant is found in retail. An edit
+that changes none of these stops there.
+
 `gruntz match` delinks when the target objects do not carry the labels of
-`bindings.tsv`. It asks the last delink that **finished**
+`bindings.tsv`, or when these constants of a named unit changed. It asks the last delink that **finished**
 (`build/objdiff/.target.labels`), so after a failed one the next run delinks
 again instead of scoring against the old labels. A failed delink ends the run
 with exit 1 and no scores. The usual cause is a renamed global that
@@ -505,6 +512,23 @@ board --update`, `gruntz verify bank`). And every gate ships with its **negative
 control**: `gruntz verify selftest` feeds each one a known violation and asserts
 it FAILS, then asserts clean input passes. A gate nobody has seen fail is a
 green light, not a check.
+
+**When to run the controls.** `gruntz build verify` does not run them. Run
+`gruntz verify selftest -k <gate>` for a gate that you change, and all of them,
+side by side, before a change below `scripts/gruntz/` is landed and after a pass
+that renames over the whole tree:
+
+```sh
+gruntz verify selftest -j 12              # every control, a class of them a process
+gruntz verify selftest -j 12 --packages   # and every test_*.py of the toolchain
+```
+
+It prints only what failed, and the slowest parts.
+
+`gruntz build verify` ends with a warning when functions of the table of
+[told counts](names-in-front.md) are not exact any more. It is no gate: the check
+that compiles each row, `gruntz names-in-front`, takes half a minute on an idle
+machine and three minutes beside other lanes. The warning says what to run.
 
 ## Semantic navigation — `gruntz sema`
 

@@ -5444,7 +5444,8 @@ class ThunkOrderControls(unittest.TestCase):
         from gruntz.verify import thunk_order
         with mock.patch.object(thunk_order, "survey",
                                lambda _bounds: thunk_order.Survey(table, list(unjudged))), \
-                mock.patch.object(thunk_order, "prove", lambda: proof), \
+                mock.patch.object(thunk_order, "own_link", lambda: None), \
+                mock.patch.object(thunk_order, "prove", lambda own: proof), \
                 contextlib.redirect_stdout(io.StringIO()), \
                 contextlib.redirect_stderr(io.StringIO()):
             return thunk_order.main(["--gate"])
@@ -5566,6 +5567,77 @@ class ReviewListControls(unittest.TestCase):
             {"CGrunt": "auto:rtti", "Plain": "pending", "CMystery": "pending"})
 
 
+def parts(patterns: list[str], packages: bool) -> list[str]:
+    """What one process runs each: a class of controls, as unittest names it,
+    and with `packages` a test module."""
+    from gruntz.core.paths import REPO
+    loader = unittest.TestLoader()
+    if patterns:
+        loader.testNamePatterns = [f"*{pattern}*" for pattern in patterns]
+    names = [f"gruntz.verify.selftest.{name}" for name, kind in globals().items()
+             if isinstance(kind, type) and issubclass(kind, unittest.TestCase)
+             and loader.getTestCaseNames(kind)]
+    scripts = REPO / "scripts"
+    return names + [".".join(path.relative_to(scripts).with_suffix("").parts)
+                    for path in sorted(scripts.rglob("test_*.py")) if packages]
+
+
+def _part(task: tuple[str, list[str]]) -> tuple[str, int, float, str]:
+    """(the part, how many tests ran, seconds, what it printed when one failed).
+    Controls run in this process, which keeps what it has read for the next class
+    of them; a test module gets a process of its own."""
+    import io
+    import re
+    import subprocess
+    import time
+    name, patterns = task
+    began = time.monotonic()
+    if name.startswith("gruntz.verify.selftest."):
+        loader = unittest.TestLoader()
+        if patterns:
+            loader.testNamePatterns = [f"*{pattern}*" for pattern in patterns]
+        kind = getattr(sys.modules["gruntz.verify.selftest"], name.rpartition(".")[2])
+        said = io.StringIO()
+        result = unittest.TextTestRunner(stream=said, buffer=True).run(
+            loader.loadTestsFromTestCase(kind))
+        return (name, result.testsRun, time.monotonic() - began,
+                "" if result.wasSuccessful() else said.getvalue())
+    done = subprocess.run([sys.executable, "-m", "unittest", name], text=True,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    ran = re.search(r"^Ran (\d+) test", done.stdout, re.M)
+    return (name, int(ran[1]) if ran else 0, time.monotonic() - began,
+            done.stdout if done.returncode or not ran else "")
+
+
+def side_by_side(jobs: int, patterns: list[str], packages: bool) -> int:
+    """Run the parts in so many processes."""
+    import time
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    import importlib
+    # under `python -m` this file is __main__, and a worker needs its real name
+    part = importlib.import_module("gruntz.verify.selftest")._part
+    began, failed, ran, slow = time.monotonic(), [], 0, []
+    with ProcessPoolExecutor(jobs) as pool:
+        waiting = {pool.submit(part, (name, patterns)): name
+                   for name in parts(patterns, packages)}
+        for done in as_completed(waiting):
+            try:
+                name, count, seconds, said = done.result()
+            except Exception as error:             # the process itself broke
+                name, count, seconds, said = waiting[done], 0, 0.0, repr(error)
+            ran += count
+            slow.append((seconds, name))
+            if said:
+                failed.append(name)
+                print(f"FAILED {name}\n{said}", flush=True)
+    print(f"[selftest] {ran} test(s) in {len(slow)} part(s), {jobs} at a time, "
+          f"{time.monotonic() - began:.0f}s (the longest: " + ", ".join(
+              f"{name.rpartition('.')[2]} {seconds:.0f}s" for seconds, name in
+              sorted(slow, reverse=True)[:3]) + "); " + (
+              f"{len(failed)} failed: {' '.join(failed)}" if failed else "all passed"))
+    return 1 if failed or not ran else 0
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(
@@ -5576,7 +5648,14 @@ def main(argv=None) -> int:
     ap.add_argument("-k", dest="patterns", action="append", default=[],
                     help="run only controls whose name contains this "
                          "substring (repeatable; comma-separated also works)")
+    ap.add_argument("-j", "--jobs", type=int, default=1, metavar="N",
+                    help="run the controls in N processes, a class of them each; the "
+                         "failures are printed together at the end")
+    ap.add_argument("--packages", action="store_true",
+                    help="with -j: also every test_*.py of the toolchain")
     a = ap.parse_args(list(argv or []))
+    if a.packages and a.jobs < 2:
+        ap.error("--packages goes with -j")
     # A control plants wrong answers; none may reach the store every worktree
     # reads its results from.
     os.environ["GRUNTZ_STORE"] = "off"
@@ -5584,6 +5663,8 @@ def main(argv=None) -> int:
     loader = unittest.TestLoader()
     wanted = [p.strip() for spec in a.patterns for p in spec.split(",")
               if p.strip()]
+    if a.jobs > 1:
+        return side_by_side(a.jobs, wanted, a.packages)
     if wanted:
         loader.testNamePatterns = [f"*{p}*" for p in wanted]
     suite = loader.loadTestsFromModule(sys.modules[__name__])

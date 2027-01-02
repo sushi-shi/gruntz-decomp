@@ -150,6 +150,8 @@ def build_main(argv: list[str] | None = None) -> int:
     if a.force_delink:
         (REPO / graph.DELINK_STAMP).unlink(missing_ok=True)
     rc = ninja(a.targets, jobs=a.jobs, verbose=a.verbose)
+    if "verify" in a.targets:
+        print_stale_rows()
     if not rc and not a.targets:
         print_told_summary()
         from gruntz.verify import moved
@@ -158,6 +160,27 @@ def build_main(argv: list[str] | None = None) -> int:
         from gruntz.verify.verbs import cmd_status
         return cmd_status(["--moved"])
     return rc
+
+
+def print_stale_rows() -> None:
+    """The last words of `gruntz build verify`: rows of the table of told counts
+    that do not make their function exact any more. No gate: the check that
+    compiles them (`gruntz names-in-front`) takes half a minute of an idle machine."""
+    from gruntz import names_in_front
+    from gruntz.names_in_front import table
+    from gruntz.verify import scores
+    if not names_in_front.TABLE.is_file() or not (REPO / graph.REPORT_JSON).exists():
+        return
+    now = scores.functions(scores.load(REPO / graph.REPORT_JSON))
+    stale: dict[str, int] = {}
+    for row in table.read(names_in_front.TABLE):
+        if now.get((row.unit, row.function), 0.0) < table.EXACT:
+            stale[row.unit] = stale.get(row.unit, 0) + 1
+    if stale:
+        print(f"\n[names-in-front] WARNING, not a gate: {sum(stale.values())} function(s) with a "
+              "told count are not exact: " + ", ".join(
+                  f"{unit} {count}" for unit, count in sorted(stale.items()))
+              + ". `gruntz names-in-front --refresh` finds their counts again")
 
 
 def print_told_summary() -> None:

@@ -25,7 +25,7 @@ The loop is one directed graph, emitted into `build/build.ninja` and run by
 | `gruntz names-in-front [--write] [--state-drops] [UNIT...]` | `gruntz.names_in_front` | the counts of names the compiler is told for a function: `--write` tries the counts and makes `config/exact/names-in-front.tsv` (resumable; `--units-from FILE`), bare checks every row, with units shows what the counts do to each function below 100, `--state-drops` says which lost scores of `docs/todos/` a count brings back, `--findings` writes `docs/todos/names-in-front-findings.md`, `--prove UNIT...` compares the told compiler with the plain one ([names in front](names-in-front.md)) |
 | `gruntz link` | `gruntz.graph.link` | PHASE 2, opt-in: base objs (+ `.res`) → `GRUNTZ.candidate.EXE` + `.map`, on retail's link line ([candidate linking](../vc5/linker-flags.md)) |
 | `gruntz link --exact [--kinds K]` | `gruntz.graph.link`, `gruntz.exact.apply` | the same link of copies of the objects, told the table `config/exact/link-marks.tsv`, to `GRUNTZ.exact.EXE` ([the exact link](exact-link.md)) |
-| `gruntz exact marks [--write] [--source]` | `gruntz.exact.marks` | that table: check that every row is right, needed and none missing (rc 1), make it again, or list what no row can say (things retail has in another object, lengths, unread storage) |
+| `gruntz exact marks [--write] [--source] [--kinds K] [--limit N]` | `gruntz.exact.marks` | that table: check that every row is right, needed and none missing (rc 1; a count for each kind, and up to 40 findings of each), make it again, or list what no row can say (things retail has in another object, lengths, unread storage) |
 | `python3 -m gruntz.graph.archives` | `gruntz.graph.archives` | replay the linker's library search for `config/link_archives.tsv` without a linker: the units that leave retail's arrival order, the predicted import tables; `--rename UNIT:OLD:NEW` asks what another reference would change |
 | `gruntz labels` | `gruntz.retail_labels.source` | `src/` label macros → per-unit claim fragments + the tree-wide completeness sweep |
 | `gruntz model` | `gruntz.model` | THE join: claims × censuses × providers → `build/gen/bindings.tsv` + violations |
@@ -66,7 +66,7 @@ all read).
 | `gruntz verify merge-lists` | `gruntz.verify.merge_lists` | row merge of the conflicted review lists and `docs/todos` tables |
 | `gruntz verify apply-verdicts [--check] FILE` | `gruntz.verify.pending` | a lane's `config/reviews/pending/<lane>.tsv` into the review lists; `--check` reads it against the lists' vocabulary and writes nothing |
 | `gruntz verify fingerprints` | `gruntz.verify.fingerprints` | refresh the per-function source-fingerprint cache ([what counts as an edit](../matching/match-status.md#what-counts-as-an-edit)); `--migrate [--dry-run]` writes the ledgers' hashes by today's rule |
-| `gruntz verify selftest` | `gruntz.verify.selftest` | the NEGATIVE controls: feed every gate a known violation, assert it fails |
+| `gruntz verify selftest [-k GATE] [-j N [--packages]]` | `gruntz.verify.selftest` | the NEGATIVE controls: feed every gate a known violation, assert it fails; `-j` runs them side by side, `--packages` the tests of the packages too ([when](build-system.md#gates-gruntz-verify-check---tier)) |
 | `gruntz verify compiler-artifacts` | `gruntz.verify.compiler_artifacts` | reject explicit allocation/deallocation calls, forced-emission helpers, and unreviewed raw-storage or low-level lifetime seams; `--base-only` prints derived unpaired COFF definitions |
 | `gruntz verify constants` | `gruntz.verify.constants` | AST literal census with a lexical coverage backstop for macros, inactive code and unused headers; writes site and destination-group reports. `--gate` checks proven pointer/bool/enum replacements, not completion of the semantic review. See [constant review](../cleanup/constant-review.md). |
 | `gruntz verify constants --ledger` | `gruntz.verify.constants_ledger` | the bare-number review list `config/reviews/constants.tsv`: one row per destination group with its values, existing candidate names and a verdict; trivial groups are pre-classified `auto:<reason>`. `--extend-ledger` rewrites it, `--gate` fails when it is out of step, `--todo [--unit U \| --file F]` and `--stats` read it. |
@@ -172,7 +172,9 @@ and cannot establish the spelling or line numbers of the original source.
 [`gruntz match`](build-system.md#the-matching-loop-gruntz-match-unit): another
 source of the unit, or another header, compiled beside the tree. None of them
 needs the file to be put into the tree first, and nothing of the tree or the
-build changes.
+build changes. `--try FOLDER` takes every file below FOLDER's `include/` and `src/`
+that is not the tree's, such as another worktree or a copy with several changed
+headers.
 
 ```sh
 gruntz walls diff 0x0a3460 --try /tmp/MiniMap.cpp --against-tree -C 2
@@ -423,7 +425,8 @@ when `walls diff` shows a structure that is the same and only registers.
 Run `gruntz walls stack-trace compconai --root ClaimTilesAround`
 when the frame size or a group of stack offsets differs. The command records
 the members of each VC5 stack slot before assignment, then reads each value's
-offset after assignment. It rejects a compile that changes the build object.
+offset after assignment. It rejects a compile that makes another object than the
+untraced one.
 The offsets use the compiler's frame origin. Account for the saved registers,
 stack reservation and pushes at a given instruction before comparing an ESP
 displacement.

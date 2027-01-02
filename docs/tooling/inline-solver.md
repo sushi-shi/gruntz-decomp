@@ -97,8 +97,9 @@ Each hook re-executes the instructions it displaced. The shim refuses to load
 if the bytes at any hook address differ from the pinned `c2.exe`. Every trace
 must also pass an identity check: the traced compile has to reproduce the
 unit's build object byte for byte (TimeDateStamp and the per-compile
-number in anonymous-namespace names masked) or the trace is
-refused. Rebuild the unit first if it is stale. Traces are cached in
+number in anonymous-namespace names masked), or, where the tree is newer than
+the build, what an untraced compile of the tree makes; otherwise the trace is
+refused. Traces are cached in
 `build/inline-trace/<unit>.json`, keyed by the build object, the unit source and the newest header.
 
 ## The replay rule
