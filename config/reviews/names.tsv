@@ -1458,14 +1458,12 @@ field:CActionOptions::m_highChipz	field	CActionOptions::m_highChipz	include/Grun
 field:CActionOptions::m_loaded	field	CActionOptions::m_loaded	include/Gruntz/ActionOptions.h	7	ours				1bbca7ff9ddc	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:CActionOptions::m_menuBarImage	field	CActionOptions::m_menuBarImage	include/Gruntz/ActionOptions.h	6	ours				1bbca7ff9ddc	keep	renamed from CActionOptions::m_frame. inferred: the image GAME_ACTIONOPTIONZMENUBAR that Init loads into it; no frame number
 field:CActionOptions::m_normChipz	field	CActionOptions::m_normChipz	include/Gruntz/ActionOptions.h	5	ours				1bbca7ff9ddc	keep	renamed from CActionOptions::m_normChipSprite. inferred: the image set GAME_INGAMEICONZ_NORMCHIPZ that Init loads into it
-field:CActionOptions::m_playerIndex	field	CActionOptions::m_playerIndex	include/Gruntz/ActionOptions.h	4	ours				1bbca7ff9ddc	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:CActionOptions::m_screenX	field	CActionOptions::m_screenX	include/Gruntz/ActionOptions.h	8	ours				1bbca7ff9ddc	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:CActionOptions::m_screenY	field	CActionOptions::m_screenY	include/Gruntz/ActionOptions.h	8	ours				1bbca7ff9ddc	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
-field:CActionOptions::m_unitIndex	field	CActionOptions::m_unitIndex	include/Gruntz/ActionOptions.h	4	ours				1bbca7ff9ddc	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
+field:CActionOptions::m_unitId	field	CActionOptions::m_unitId	include/Gruntz/ActionOptions.h	7	ours				1bbca7ff9ddc	keep	ours; the player and the unit of the grunt as one point: CGruntMgr::DeselectGrunt copies it whole, and the selected units are kept so
 method:CActionOptions::Draw	method	CActionOptions::Draw	include/Gruntz/ActionOptions.h	1	ours			fits	532aa5ac9d4e	proven	jump table: common to the managers (was Render)
 method:CActionOptions::GetAction	method	CActionOptions::GetAction	include/Gruntz/ActionOptions.h	1	ours			fits	532aa5ac9d4e	keep	inferred: jump table: `CGruntMgr::OnAction` (was HitTestButtons)
-method:CActionOptions::GetPlayerIndex	method	CActionOptions::GetPlayerIndex	include/Gruntz/ActionOptions.h	1	ours			not judged: no retail address	532aa5ac9d4e	keep	ours; the name fits the declaration and the uses sampled; not every use read
-method:CActionOptions::GetUnitIndex	method	CActionOptions::GetUnitIndex	include/Gruntz/ActionOptions.h	1	ours			not judged: no retail address	532aa5ac9d4e	keep	ours; the name fits the declaration and the uses sampled; not every use read
+method:CActionOptions::GetUnitId	method	CActionOptions::GetUnitId	include/Gruntz/ActionOptions.h	1	ours			not judged: no retail address	532aa5ac9d4e	keep	ours; gives m_unitId by value, as retail's copy in CGruntMgr::DeselectGrunt shows
 method:CActionOptions::Init	method	CActionOptions::Init	include/Gruntz/ActionOptions.h	2	ours			out (1 of 2)	532aa5ac9d4e	proven	jump table: common to the managers (was LoadAssets)
 method:CActionOptions::IsActive	method	CActionOptions::IsActive	include/Gruntz/ActionOptions.h	5	ours			not judged: no retail address	532aa5ac9d4e	keep	ours; the name fits the declaration and the uses sampled; not every use read
 method:CActionOptions::Load	method	CActionOptions::Load	include/Gruntz/ActionOptions.h	1	ours			fits	532aa5ac9d4e	proven	jump table: the family Load, fits its slot (was Deserialize)
@@ -3123,7 +3121,7 @@ method:CGrunt::GetNextCoord	method	CGrunt::GetNextCoord	include/Gruntz/Grunt.h	1
 method:CGrunt::GetNextTile	method	CGrunt::GetNextTile	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	keep	inferred: jump table, 0.05% of names fit this slot by chance, as POINT GetNextTile(): the source has that signature
 method:CGrunt::GetPassableMask	method	CGrunt::GetPassableMask	include/Gruntz/Grunt.h	1	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetPlayerIndex	method	CGrunt::GetPlayerIndex	include/Gruntz/Grunt.h	132	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::GetPos	method	CGrunt::GetPos	include/Gruntz/Grunt.h	3	ours			fits	dfc02efd0d2e	keep	inferred: jump table, 0.10% of names fit this slot by chance, as CPoint GetPos(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
+method:CGrunt::GetPos	method	CGrunt::GetPos	include/Gruntz/Grunt.h	4	ours			fits	dfc02efd0d2e	keep	inferred: jump table, 0.10% of names fit this slot by chance, as CPoint GetPos(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
 method:CGrunt::GetPowerupType	method	CGrunt::GetPowerupType	include/Gruntz/Grunt.h	21	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetRouteBlockedMask	method	CGrunt::GetRouteBlockedMask	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetRoutePassableMask	method	CGrunt::GetRoutePassableMask	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -4161,7 +4159,7 @@ global:g_gruntDestruction	global	g_gruntDestruction	include/Gruntz/GruntzMgr.h	8
 global:g_isSecretLevel	global	g_isSecretLevel	include/Gruntz/GruntzMgr.h	5	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_levelBias100. outside the lane. A boolean: 100 (SECRET_LEVEL_OFFSET) is added to the level number while it is set
 global:g_nAttractScreens	global	g_nAttractScreens	include/Gruntz/GruntzMgr.h	5	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_attractStateCount. inferred: .bss order, 2.4% of names fit this window by chance, best reading of those that do (bss-order-names.md); counts the TITLE%d screens; the n of its neighbours g_nG.. and g_nScreenShake..
 global:g_nHazardDeath	global	g_nHazardDeath	include/Gruntz/GruntzMgr.h	8	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_areaHazardDeath)
-global:g_pGruntzMgr	global	g_pGruntzMgr	include/Gruntz/GruntzMgr.h	1692	ours				2f16c3ab7bcd	keep	renamed from g_gameReg. inferred: RTTI proves the class CGruntzMgr and the object is no registry, as the old name said; the spelling is Monolith's habit: Shogo and Blood II (1997, 1998) have 12 global pointers to a class of the game, all named g_p..., and the 5 to a manager are g_p and the class without its C. No string holds the name, and its zero-initialised place in .bss tests none
+global:g_pGruntzMgr	global	g_pGruntzMgr	include/Gruntz/GruntzMgr.h	1693	ours				2f16c3ab7bcd	keep	renamed from g_gameReg. inferred: RTTI proves the class CGruntzMgr and the object is no registry, as the old name said; the spelling is Monolith's habit: Shogo and Blood II (1997, 1998) have 12 global pointers to a class of the game, all named g_p..., and the 5 to a manager are g_p and the class without its C. No string holds the name, and its zero-initialised place in .bss tests none
 global:g_rezSync	global	g_rezSync	include/Gruntz/GruntzMgr.h	4	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) renamed from g_localVersion. cross-file (GruntzMgr.cpp defines and reads it): the attribute General/RezSync is read into it; nothing of it is local
 global:g_sDebug1	global	g_sDebug1	include/Gruntz/GruntzMgr.h	7	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine1)
 global:g_sDebug2	global	g_sDebug2	include/Gruntz/GruntzMgr.h	4	ours				2f16c3ab7bcd	pending	reopened (was keep; changed: owner) inferred: bss order, likely (was g_profileTextLine2)
@@ -4251,7 +4249,7 @@ method:CGruntzMgr::GetStatsMgr	method	CGruntzMgr::GetStatsMgr	include/Gruntz/Gru
 method:CGruntzMgr::GetTitleNumber	method	CGruntzMgr::GetTitleNumber	include/Gruntz/GruntzMgr.h	7	ours			not judged: no retail address	ea12605d6fc3	pending	
 method:CGruntzMgr::GetViewBounds	method	CGruntzMgr::GetViewBounds	include/Gruntz/GruntzMgr.h	39	ours			not judged: no retail address	ea12605d6fc3	keep	names the member it reads or writes
 method:CGruntzMgr::GetViewRect	method	CGruntzMgr::GetViewRect	include/Gruntz/GruntzMgr.h	2	ours			fits	ea12605d6fc3	proven	jump table, narrow slot 0.17%: returns the rectangle by value, as two lanes measured; 9 tried
-method:CGruntzMgr::GetVoiceMgr	method	CGruntzMgr::GetVoiceMgr	include/Gruntz/GruntzMgr.h	74	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::VoiceMgr. proposal: as GetMapMgr and GetCheatMgr
+method:CGruntzMgr::GetVoiceMgr	method	CGruntzMgr::GetVoiceMgr	include/Gruntz/GruntzMgr.h	75	ours			not judged: no retail address	ea12605d6fc3	keep	renamed from CGruntzMgr::VoiceMgr. proposal: as GetMapMgr and GetCheatMgr
 method:CGruntzMgr::GetVoiceVolume	method	CGruntzMgr::GetVoiceVolume	include/Gruntz/GruntzMgr.h	14	ours			not judged: no retail address	ea12605d6fc3	keep	names the member it reads or writes
 method:CGruntzMgr::GruntPalettes	method	CGruntzMgr::GruntPalettes	include/Gruntz/GruntzMgr.h	50	ours			not judged: no retail address	ea12605d6fc3	keep	the class name is ours
 method:CGruntzMgr::HandleCheat	method	CGruntzMgr::HandleCheat	include/Gruntz/GruntzMgr.h	1	ours			not judged: no retail address	ea12605d6fc3	keep	inferred: the cheats behind the switch of OnCommand
@@ -5873,7 +5871,7 @@ file:PathBuffer.h	file	PathBuffer.h	include/Gruntz/PathBuffer.h	3	ours				3c818d
 enumerator:GRUNTZ_PATH_BUFFER_MAX_CHARS	enumerator	GRUNTZ_PATH_BUFFER_MAX_CHARS	include/Gruntz/PathBuffer.h	4	ours				c77eded84238	keep	ours; fits every use
 enumerator:GRUNTZ_PATH_BUFFER_SIZE	enumerator	GRUNTZ_PATH_BUFFER_SIZE	include/Gruntz/PathBuffer.h	9	ours				c77eded84238	keep	ours; fits every use
 file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	109	ours				91cf8eeb7889	keep	holds the enum of that name
-enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	157	ours				6e310f54722a	keep	ours; "pickup" is the word of the keys GRUNTZ_PICKUPS_*; the number of the help's appendix B
+enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	155	ours				6e310f54722a	keep	ours; "pickup" is the word of the keys GRUNTZ_PICKUPS_*; the number of the help's appendix B
 enumerator:PickupType::PICKUP_A	enumerator	PickupType::PICKUP_A	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BABYWALKER	enumerator	PickupType::PICKUP_BABYWALKER	include/Gruntz/PickupType.h	16	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BARE_HANDS_ICON	enumerator	PickupType::PICKUP_BARE_HANDS_ICON	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	keep	ours; the icon of a grunt without a tool (PICKUP_NONE) in the action options
@@ -7934,7 +7932,7 @@ enumerator:GRUNT_VOICE_TOYBREAK	enumerator	GRUNT_VOICE_TOYBREAK	include/Gruntz/V
 enumerator:GRUNT_VOICE_TOYWALK	enumerator	GRUNT_VOICE_TOYWALK	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
 enumerator:GRUNT_VOICE_WALK	enumerator	GRUNT_VOICE_WALK	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the same key in [GruntPriority] and [GruntPercent]
 enumerator:VOICE_ACKNOWLEDGE_ATTACKCOMMAND	enumerator	VOICE_ACKNOWLEDGE_ATTACKCOMMAND	include/Gruntz/VoiceGroupId.h	4	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
-enumerator:VOICE_ACKNOWLEDGE_BADCOMMAND	enumerator	VOICE_ACKNOWLEDGE_BADCOMMAND	include/Gruntz/VoiceGroupId.h	11	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
+enumerator:VOICE_ACKNOWLEDGE_BADCOMMAND	enumerator	VOICE_ACKNOWLEDGE_BADCOMMAND	include/Gruntz/VoiceGroupId.h	12	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_ACKNOWLEDGE_GOODCOMMAND	enumerator	VOICE_ACKNOWLEDGE_GOODCOMMAND	include/Gruntz/VoiceGroupId.h	5	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_ACKNOWLEDGE_SELECTGRUNT1	enumerator	VOICE_ACKNOWLEDGE_SELECTGRUNT1	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
 enumerator:VOICE_ACKNOWLEDGE_SELECTGRUNT2	enumerator	VOICE_ACKNOWLEDGE_SELECTGRUNT2	include/Gruntz/VoiceGroupId.h	1	ours				9a23c1189d3c	proven	GAME/DEMOBUTEZ.TXT (attributes file of the demo): comment of the SG section with this number
@@ -8144,9 +8142,9 @@ enumerator:VOICES_WARPSTONE	enumerator	VOICES_WARPSTONE	include/Gruntz/VoiceMgr.
 enumerator:VOICES_WELDER	enumerator	VOICES_WELDER	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
 enumerator:VOICES_WINGZ	enumerator	VOICES_WINGZ	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
 enumerator:VOICES_YOYO	enumerator	VOICES_YOYO	include/Gruntz/VoiceMgr.h	1	ours				5f704a9b80ca	keep	the first voice group of this kind of grunt; read against the switch of ResolveGruntVoiceGroup
-enumerator:VOICE_ANY_VARIANT	enumerator	VOICE_ANY_VARIANT	include/Gruntz/VoiceMgr.h	45	ours				5f704a9b80ca	keep	SelectVoiceVariant picks at random
-enumerator:VOICE_DEFAULT_PERCENT	enumerator	VOICE_DEFAULT_PERCENT	include/Gruntz/VoiceMgr.h	52	ours				5f704a9b80ca	keep	the attributes file gives the chance (Per, GruntPercent)
-enumerator:VOICE_DEFAULT_PRIORITY	enumerator	VOICE_DEFAULT_PRIORITY	include/Gruntz/VoiceMgr.h	52	ours				5f704a9b80ca	keep	the attributes file gives the priority (Pri, GruntPriority)
+enumerator:VOICE_ANY_VARIANT	enumerator	VOICE_ANY_VARIANT	include/Gruntz/VoiceMgr.h	46	ours				5f704a9b80ca	keep	SelectVoiceVariant picks at random
+enumerator:VOICE_DEFAULT_PERCENT	enumerator	VOICE_DEFAULT_PERCENT	include/Gruntz/VoiceMgr.h	53	ours				5f704a9b80ca	keep	the attributes file gives the chance (Per, GruntPercent)
+enumerator:VOICE_DEFAULT_PRIORITY	enumerator	VOICE_DEFAULT_PRIORITY	include/Gruntz/VoiceMgr.h	53	ours				5f704a9b80ca	keep	the attributes file gives the priority (Pri, GruntPriority)
 enumerator:VOICE_GROUPS_PER_GRUNT	enumerator	VOICE_GROUPS_PER_GRUNT	include/Gruntz/VoiceMgr.h	36	ours				5f704a9b80ca	keep	sections SG<n> come in twenties, one for each kind of grunt
 enumerator:VOICE_GROUP_COUNT	enumerator	VOICE_GROUP_COUNT	include/Gruntz/VoiceMgr.h	2	ours				5f704a9b80ca	keep	the sections SG1 to SG1199 are read
 enumerator:VOICE_SLOT_COUNT	enumerator	VOICE_SLOT_COUNT	include/Gruntz/VoiceMgr.h	9	ours				5f704a9b80ca	keep	two voices at once: sprites and streams
@@ -8169,7 +8167,7 @@ method:CVoiceMgr::IsAnyVoicePlaying	method	CVoiceMgr::IsAnyVoicePlaying	include/
 method:CVoiceMgr::IsVoiceEnabled	method	CVoiceMgr::IsVoiceEnabled	include/Gruntz/VoiceMgr.h	3	ours			out	47b56df189ce	keep	ours; asks the game the same question; out of the jump table, 2100 names tried
 method:CVoiceMgr::IsVoicePlaying	method	CVoiceMgr::IsVoicePlaying	include/Gruntz/VoiceMgr.h	0	ours			fits	47b56df189ce	proven	jump table: with `IsAnyVoicePlaying` (was IsVoiceSlotPlaying)
 method:CVoiceMgr::PlayGruntVoice	method	CVoiceMgr::PlayGruntVoice	include/Gruntz/VoiceMgr.h	1	ours			fits	47b56df189ce	keep	inferred: jump table: likely (was PlayGruntVoiceCue)
-method:CVoiceMgr::PlayVoice	method	CVoiceMgr::PlayVoice	include/Gruntz/VoiceMgr.h	38	ours			out	47b56df189ce	keep	ours; out of the jump table, 11000 names tried
+method:CVoiceMgr::PlayVoice	method	CVoiceMgr::PlayVoice	include/Gruntz/VoiceMgr.h	39	ours			out	47b56df189ce	keep	ours; out of the jump table, 11000 names tried
 method:CVoiceMgr::PlayWarlordVoice	method	CVoiceMgr::PlayWarlordVoice	include/Gruntz/VoiceMgr.h	8	ours			fits	47b56df189ce	keep	inferred: int (unsigned long, int, int, int, int) fits the jump table (0.69%); the pair of PlayGruntVoice, and every caller is a warlord
 method:CVoiceMgr::Reset	method	CVoiceMgr::Reset	include/Gruntz/VoiceMgr.h	0	ours			fits	47b56df189ce	proven	jump table: common to the managers (was ResetVoiceSelections)
 method:CVoiceMgr::ResolveGruntVoiceGroup	method	CVoiceMgr::ResolveGruntVoiceGroup	include/Gruntz/VoiceMgr.h	1	ours			out	47b56df189ce	keep	ours; out of the jump table, 20000 names tried
@@ -8300,7 +8298,7 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
 typedef:b32	typedef	b32	include/Ints.h	4093	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	9796	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	9788	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u16	typedef	u16	include/Ints.h	559	ours				384d2ce2574b	keep	ours: integer type of a stated width
@@ -8488,7 +8486,7 @@ method:CUserLogic::GetScore	method	CUserLogic::GetScore	include/Logic/UserLogic.
 method:CUserLogic::GetScreenPos	method	CUserLogic::GetScreenPos	include/Logic/UserLogic.h	3	ours			not judged: no retail address	8cd747b7efcb	keep	renamed from CUserLogic::GetPos. inferred: jump table, 0.10% of names fit this slot by chance, as CPoint GetPos(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
 method:CUserLogic::GetScreenTile	method	CUserLogic::GetScreenTile	include/Logic/UserLogic.h	1	ours			not judged: no retail address	8cd747b7efcb	keep	renamed from CUserLogic::GetCurLocation. inferred: jump table, 0.05% of names fit this slot by chance, as CPoint GetCurLocation(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
 method:CUserLogic::GetSmarts	method	CUserLogic::GetSmarts	include/Logic/UserLogic.h	10	ours			not judged: no retail address	8cd747b7efcb	keep	returns the object's m_smarts, the level editors' Smarts
-method:CUserLogic::GetSpriteObject	method	CUserLogic::GetSpriteObject	include/Logic/UserLogic.h	180	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
+method:CUserLogic::GetSpriteObject	method	CUserLogic::GetSpriteObject	include/Logic/UserLogic.h	179	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
 method:CUserLogic::GetTileX	method	CUserLogic::GetTileX	include/Logic/UserLogic.h	4	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
 method:CUserLogic::GetTileY	method	CUserLogic::GetTileY	include/Logic/UserLogic.h	3	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
 method:CUserLogic::GetUserClassType	method	CUserLogic::GetUserClassType	include/Logic/UserLogic.h	1	ours			fits	8cd747b7efcb	proven	jump table: 70 of 70 (was GetTypeTag)
@@ -9649,7 +9647,7 @@ file:Dynamic.h	file	Dynamic.h	include/Wap/Dynamic.h	142	ours				0537bc8e5366	kee
 class:CContainerObject	class	CContainerObject	include/Wap/Dynamic.h	22	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdGameObject. done: the class with the child list, CLASSID_WWD_CONTAINER_OBJECT, made by CreateContainerObject. The list's objects are typed CDynamic now, which the jump table proves for every game function that takes one. Ours: no RTTI, no string
 class:CDeferredObject	class	CDeferredObject	include/Wap/Dynamic.h	16	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDeferredObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
 class:CDotObject	class	CDotObject	include/Wap/Dynamic.h	18	ours			not judged: no destructor or default constructor has a jump	9023534b056f	keep	renamed from CWwdDotObject. done: with CDynamic and CSprite proven the prefix is not the engine's; ours
-class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	665	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
+class:CDynamic	class	CDynamic	include/Wap/Dynamic.h	664	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: the logic constructors (68 of 68) and dispatchers (74 of 74) take a class CDynamic*
 class:CSprite	class	CSprite	include/Wap/Dynamic.h	203	ours			not judged: no destructor or default constructor has a jump	9023534b056f	proven	jump table: SetAni(CAni*, int), the result of GetNextSprite
 enumerator:SPRITE_FRAME_NONE	enumerator	SPRITE_FRAME_NONE	include/Wap/Dynamic.h	5	ours				76fcf3f6a37e	pending	
 field:CContainerObject::m_children	field	CContainerObject::m_children	include/Wap/Dynamic.h	16	ours				e8943393f9e5	keep	renamed from CWwdGameObject::m_children. our name; fits its readers and writers in this lane; uses in other lanes not re-read
@@ -10797,8 +10795,8 @@ field:CRenderState::m_hasShadeOverride	field	CRenderState::m_hasShadeOverride	in
 field:CRenderState::m_imageOffsetX	field	CRenderState::m_imageOffsetX	include/Wwd/RenderState.h	14	ours				4cc8cf505202	keep	ours: added to the position when the image is drawn
 field:CRenderState::m_imageOffsetY	field	CRenderState::m_imageOffsetY	include/Wwd/RenderState.h	14	ours				4cc8cf505202	keep	ours: added to the position when the image is drawn
 field:CRenderState::m_level	field	CRenderState::m_level	include/Wwd/RenderState.h	11	ours				4cc8cf505202	keep	ours: the CWorldMgr whose planes give the screen position
-field:CRenderState::m_screenX	field	CRenderState::m_screenX	include/Wwd/RenderState.h	330	ours				4cc8cf505202	keep	ours: read with its accessors; the position of the object
-field:CRenderState::m_screenY	field	CRenderState::m_screenY	include/Wwd/RenderState.h	343	ours				4cc8cf505202	keep	ours: read with its accessors; the position of the object
+field:CRenderState::m_screenX	field	CRenderState::m_screenX	include/Wwd/RenderState.h	329	ours				4cc8cf505202	keep	ours: read with its accessors; the position of the object
+field:CRenderState::m_screenY	field	CRenderState::m_screenY	include/Wwd/RenderState.h	342	ours				4cc8cf505202	keep	ours: read with its accessors; the position of the object
 field:CRenderState::m_shadeAlpha	field	CRenderState::m_shadeAlpha	include/Wwd/RenderState.h	14	ours				4cc8cf505202	keep	ours: the blend level of the alpha shade modes, which CImage hands to the blitter (was m_fillFraction)
 field:CRenderState::m_shadeMode	field	CRenderState::m_shadeMode	include/Wwd/RenderState.h	21	ours				4cc8cf505202	keep	ours: the ShadeMode that overrides the image's
 field:CRenderState::m_shadeTable	field	CRenderState::m_shadeTable	include/Wwd/RenderState.h	9	ours				4cc8cf505202	keep	ours: the CShadeTable that overrides the image's

@@ -1,3 +1,0 @@
-list	key	verdict	note
-names	field:CActionOptions::m_unitId	keep	ours; the player and the unit of the grunt as one point: CGruntMgr::DeselectGrunt copies it whole, and the selected units are kept so
-names	method:CActionOptions::GetUnitId	keep	ours; gives m_unitId by value, as retail's copy in CGruntMgr::DeselectGrunt shows
