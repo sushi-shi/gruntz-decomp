@@ -115,7 +115,6 @@ void CWorldMgr::Term() {
     memset(&m_header, 0, sizeof(m_header));
 }
 
-// @early-stop
 RVA(0x0015d280, 0x279)
 b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
     ReleaseChildren();
@@ -150,10 +149,10 @@ b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
 
     // Byte-forced view of packed WWD storage.
     char* block = reinterpret_cast<char*>(hdr);
-    const WwdPlaneHeader* planeHeader =
+    const WwdPlaneHeader* planes =
         reinterpret_cast<const WwdPlaneHeader*>(block + header->m_planesOffset);
-    for (u32 i = 0; i < header->m_numPlanes; i++, planeHeader++) {
-        if (ReadPlane(planeHeader, block, &m_viewportRect) == NULL) {
+    for (u32 i = 0; i < header->m_numPlanes; i++) {
+        if (ReadPlane(&planes[i], block, &m_viewportRect) == NULL) {
             goto fail;
         }
     }
@@ -167,6 +166,8 @@ b32 CWorldMgr::LoadWwd(WwdHeader* hdr) {
         }
     }
 
+    // Retail bug: a level in which no plane has the main flag leaves m_mainPlane NULL, and this goes
+    // through it. The load should fail then.
     SetScrollPosition(header->m_startX, header->m_startY);
 
     if (inflated != NULL) {
