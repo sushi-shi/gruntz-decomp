@@ -198,6 +198,12 @@ workers own other units and may be editing them right now.
   later block as the `else` of an earlier guard, differ from early returns. Two
   such nestings can be needed together, each alone scoring worse. The demo shows
   which exits share a return.
+- **A literal 0 and a literal 1 that both have a register only in ours** are one
+  question, the shape of the returns. `OnStruck` needed three things at once: all of it
+  under its first guard, the step in the arm that succeeds, one `return true` at the end.
+- **The row is loaded before the column is multiplied** only where the row pointer is
+  a local of its own and a block ends between it and the test. In one statement cl
+  always multiplies first. An `if (...) TRACE(...)` ends a block, a bare `TRACE` does not.
 - **A named `float` or `double` result can turn two independent instructions**: cl
   schedules once more before it gives out registers, but only when a floating
   local is still a variable in the back end. Look for `sched pre=1` in the dump
