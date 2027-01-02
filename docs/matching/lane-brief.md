@@ -104,6 +104,8 @@ workers own other units and may be editing them right now.
   front of a call. The routing code takes a tile as one `CPoint` (inline
   by-value overloads of `MoveToTile`, `IsValidTile`, `RouteUnitTo`); where the
   two halves lie in the places of used-up parameters they were two scalars.
+  A caller that is exact with two pushed numbers refutes the point. Where our
+  name fits its slot, so does `gruntz verify thunk-order --candidates`.
 - **A value compared and then kept** was written twice, as the expression,
   not once into a local.
 - **A score of 99.99 with no differing instruction** is a branch to another
@@ -115,11 +117,21 @@ workers own other units and may be editing them right now.
   it has chosen the registers, so each arm counts; written once, the order of
   everything in front changes. `break` to a shared `return` against a `return`
   in each arm decides whether arms of different cases merge.
+- **A scratch register off by a request that nothing in retail makes** can be the
+  copy of a tail: the first copy takes its requests and is then joined with the
+  second. Write the tail at the `break` or shared `return` in front of the shift.
+  `walls keys` and `walls priorities` cannot show it, neither adds a block.
+- **A `return` in every arm of retail can be one `return` of the source.** cl
+  copies a block of at most 20 bytes in place of a jump to it. Where a constant
+  has a register that retail does not give it, try `break` to the one return in
+  all arms together.
 - **A value that survives calls with no call in its range** means a case
   without `break`: the fall-through keeps it alive.
 - **Early returns against nesting** decide whether a constant gets a register.
 - **A getter mixed with the member** ends the common use of the two reads; a
-  getter in a test stops a store from being lifted out of both branches.
+  getter in a test stops a store from being lifted out of both branches. In the
+  first test of a function a getter loads its value (`mov eax,[esi+n]`,
+  `cmp eax,k`), where the member is compared in memory.
 - **`x = a; if (a == M) x = b;` is not `x = a == M ? b : a`.**
 - **The pool tells literals from named constants:** literals lie in the order
   of their first use behind the named ones.
