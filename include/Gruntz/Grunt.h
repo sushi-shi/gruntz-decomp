@@ -20,7 +20,6 @@
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
-#include <Gruntz/MovingLogic.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
@@ -32,6 +31,7 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
+#include <Logic/MovingLogic.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>
 

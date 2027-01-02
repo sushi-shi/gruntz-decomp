@@ -5,10 +5,10 @@
 
 #include <Gruntz/ActReg.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/MovingLogic.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
+#include <Logic/MovingLogic.h>
 
 class CDirectSoundBuffer;
 

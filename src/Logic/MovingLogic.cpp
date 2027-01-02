@@ -2,10 +2,11 @@
 
 #include <rva.h>
 
+#include <Logic/MovingLogic.h>
+
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MotionMacros.h>
 #include <Gruntz/MotionMgr.h>
-#include <Gruntz/MovingLogic.h>
 #include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/SerialArchive.h>
 #include <Wap/Wap.h>

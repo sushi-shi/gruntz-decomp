@@ -36,7 +36,7 @@
 #include <Wwd/DynamicMgrScanInline.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/LogicTypeTableInline.h>
-#include <Gruntz/MovingLogic.h>
+#include <Logic/MovingLogic.h>
 #include <Wap/SoundMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/SerialRecords.h>

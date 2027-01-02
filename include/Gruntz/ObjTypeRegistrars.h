@@ -30,7 +30,6 @@
 #include <Gruntz/KitchenSlime.h>
 #include <Gruntz/LightFx.h>
 #include <Gruntz/MenuSparkle.h>
-#include <Gruntz/MovingLogic.h>
 #include <Gruntz/ObjectDropper.h>
 #include <Gruntz/Particlez.h>
 #include <Gruntz/PathHazard.h>
@@ -54,5 +53,6 @@
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WarpStonePad.h>
 #include <Gruntz/Wormhole.h>
+#include <Logic/MovingLogic.h>
 
 #endif
