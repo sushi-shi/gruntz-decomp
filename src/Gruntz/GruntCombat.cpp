@@ -39,7 +39,6 @@
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MotionMgr.h>
-#include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/ScanGridMacros.h>
@@ -54,6 +53,7 @@
 #include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
+#include <Motion/MovingLogicSerial.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>

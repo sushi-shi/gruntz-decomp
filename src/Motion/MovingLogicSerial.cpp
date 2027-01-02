@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/MovingLogicSerial.h>
+#include <Motion/MovingLogicSerial.h>
 
 #include <iostream.h>
 

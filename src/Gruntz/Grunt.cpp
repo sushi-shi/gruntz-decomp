@@ -57,7 +57,6 @@
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/MotionMgr.h>
-#include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
@@ -87,6 +86,7 @@
 #include <Gruntz/WapSerializationInline.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
+#include <Motion/MovingLogicSerial.h>
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>

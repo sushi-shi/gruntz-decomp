@@ -7,8 +7,8 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MotionMacros.h>
 #include <Gruntz/MotionMgr.h>
-#include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/SerialArchive.h>
+#include <Motion/MovingLogicSerial.h>
 #include <Wap/Wap.h>
 #include <Wwd/FileMem.h>
 #include <Wwd/MoveFlags.h>

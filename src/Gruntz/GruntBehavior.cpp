@@ -47,7 +47,6 @@
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/MovingDeathTileId.h>
-#include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/Projectile.h>
@@ -69,6 +68,7 @@
 #include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
+#include <Motion/MovingLogicSerial.h>
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
