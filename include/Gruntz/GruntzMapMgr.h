@@ -82,13 +82,13 @@ inline i32 CGruntzMapMgr::OccupantAt(u32 x, u32 y) const {
 }
 
 inline void CGruntzMapMgr::ReleaseCellOccupancy(i32 tileX, i32 tileY) {
-    CellFlagsAtUnchecked(tileX, tileY) &= BRICKZ_CELL_UNOCCUPIED_MASK;
+    CellFlagsAtUnchecked(tileX, tileY) &= ~IDX(CELL_FLAG_OCCUPIED);
     m_rows[tileY][tileX].m_occupantId = -1;
 }
 
 inline void
 CGruntzMapMgr::AcquireCellOccupancy(i32 tileX, i32 tileY, i32 playerIndex, i32 unitIndex) {
-    CellFlagsAtUnchecked(tileX, tileY) |= BRICKZ_CELL_OCCUPIED;
+    CellFlagsAtUnchecked(tileX, tileY) |= IDX(CELL_FLAG_OCCUPIED);
     m_rows[tileY][tileX].m_occupantId = (playerIndex << GRUNT_IDENTITY_PLAYER_SHIFT) | unitIndex;
 }
 

@@ -275,7 +275,7 @@ CTileTriggerLogic* CTriggerMgr::AddTrigger(
         m_idleLogics.AddTail(obj);
     }
     if (logicType == TRIGID_TILE_TRIGGER
-        && (tileType == TILEKIND_PYRAMID_LATCH_A || tileType == TILEKIND_PYRAMID_LATCH_B)) {
+        && (tileType == TILEKIND_REDPYRAMID_UP || tileType == TILEKIND_REDPYRAMID_DOWN)) {
         m_pyramidLatchTrigger = obj;
     }
     return obj;
@@ -831,7 +831,7 @@ void* CTriggerMgr::DeserializeLogic(
 
             CWorldMgr* level = g_pGruntzMgr->World()->GetLevel();
             TileCollisionKind tileKind = level->LookupTile(obj->GetTileX(), obj->GetTileY());
-            if (tileKind == TILEKIND_PYRAMID_LATCH_A || tileKind == TILEKIND_PYRAMID_LATCH_B) {
+            if (tileKind == TILEKIND_REDPYRAMID_UP || tileKind == TILEKIND_REDPYRAMID_DOWN) {
                 this->m_pyramidLatchTrigger = obj;
             }
             return obj;

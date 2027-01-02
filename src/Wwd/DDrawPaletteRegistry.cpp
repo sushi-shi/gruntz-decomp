@@ -88,7 +88,7 @@ CDDrawPaletteRegistry::LoadPaletteFromFile(char* path, const char* key, i32 flag
 RVA(0x00165a90, 0xf4)
 CDDrawPaletteResource*
 CDDrawPaletteRegistry::LoadPaletteFromTrailingData(CRezItm* src, const char* key, i32 flags) {
-    if (src->GetType() != IMGTAG_XCP) {
+    if (src->GetType() != REZ_TAG_PCX) {
         return NULL;
     }
     u8* data = src->Load();

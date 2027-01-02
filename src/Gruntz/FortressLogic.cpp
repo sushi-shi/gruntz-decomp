@@ -182,7 +182,7 @@ i32 CGruntStartingPoint::Idle() {
 RVA(0x0003e520, 0x1fd)
 CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
-    m_object->SetSortKey(SORTKEY_GRUNT_CREATION);
+    m_object->SetSortKey(SORTKEY_GRUNT_CREATION_POINT);
     SwitchAnimationByName("GAME_CYCLE100", 0);
 
     // Retail bug: for a player who does not take part nothing sets this, and it is used all the
@@ -438,7 +438,7 @@ i32 CExitTrigger::Idle() {
                 }
             }
             if (owningPlayer == g_curPlayer) {
-                g_pGruntzMgr->GetGruntMgr()->BeginLevelFinish(FINISH_REASON_BATTLEZ_DEFEAT);
+                g_pGruntzMgr->GetGruntMgr()->BeginLevelFinish(FINISH_REASON_FORTRESS_OVERTAKEN);
             } else {
                 CPlayerSlot* board = &g_pGruntzMgr->GetPlayer(owningPlayer);
                 if (board != NULL && board->IsHumanControlled() == false) {
@@ -654,7 +654,7 @@ i32 CGruntPuddle::Idle() {
         CMapMgr* grid = reg->GetMapMgr();
         i32 tx = m_tile.x;
         i32 flags = grid->CellFlagsAt(tx, ty);
-        if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
+        if ((flags & BLOCKED_MASK_TERRAIN) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             CGruntMgr* manager = g_pGruntzMgr->GetGruntMgr();
             POSITION pos = manager->GetPuddleHeadPosition();
@@ -1075,7 +1075,7 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
             m_deathVoice = VOICE_DEATHZVIKING;
             break;
         default:
-            g_pGruntzMgr->ReportError(IDX(IDS_DEFAULT_ERROR), 1001);
+            g_pGruntzMgr->ReportError(IDX(IDS_CONTINUE_GAME), 1001);
             return;
     }
 

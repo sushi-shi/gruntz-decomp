@@ -10,10 +10,6 @@
 #include <Gruntz/GruntMgr.h>
 #include <Ints.h>
 
-enum {
-    kPickupCursorIdBase = 0xc8
-};
-
 GZ_ENUM_CONST_BEGIN(GruntHitExtents)
     GRUNT_PICK_HALF_PX = 15,
     GRUNT_BODY_HALF_PX = 7

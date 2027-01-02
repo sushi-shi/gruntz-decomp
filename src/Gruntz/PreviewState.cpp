@@ -158,7 +158,7 @@ void CPreviewState::ShowNextPreviewScreen() {
     sprintf(resourceKey, "PREVIEW%i", m_nextPreviewIndex++);
     m_currentPreviewName = resourceKey;
     sprintf(resourceKey, "\\SCREENZ\\%s", static_cast<const char*>(m_currentPreviewName));
-    StateResources()->GetRezFromPath(resourceKey, IMGTAG_XCP);
+    StateResources()->GetRezFromPath(resourceKey, REZ_TAG_PCX);
     b32 failed = false;
     if (!LoadScreen(m_currentPreviewName, 0, 0, 0, 0, true)) {
         failed = true;

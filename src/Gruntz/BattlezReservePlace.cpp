@@ -62,7 +62,7 @@ b32 CCompConAI::UpdateShovelzGrunt(CGrunt* unit) {
         unit->m_arrivalCell.x,
         unit->m_arrivalCell.y,
         0,
-        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
         0,
         0
     );

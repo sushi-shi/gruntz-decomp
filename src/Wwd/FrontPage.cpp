@@ -49,15 +49,15 @@ b32 CFrontPage::Init(i32 w, i32 h, ColorDepth bpp) {
                 case DDRAWERR_DISPLAY_MODE:
                     GetWorld()->SetInitError(WORLDERR_DDRAW_DISPLAY_MODE);
                     break;
-                case DDRAWERR_COLOR_MASKS:
-                    GetWorld()->SetInitError(WORLDERR_DDRAW_COLOR_MASKS);
+                case DDRAWERR_RGB_FORMAT:
+                    GetWorld()->SetInitError(WORLDERR_DDRAW_RGB_FORMAT);
                     break;
                 default:
-                    GetWorld()->SetInitError(WORLDERR_CREATE_DEVICE);
+                    GetWorld()->SetInitError(WORLDERR_DIRECTDRAW);
                     break;
             }
         } else {
-            GetWorld()->SetInitError(WORLDERR_CREATE_DEVICE);
+            GetWorld()->SetInitError(WORLDERR_DIRECTDRAW);
         }
         return false;
     }
@@ -70,7 +70,7 @@ b32 CFrontPage::Init(i32 w, i32 h, ColorDepth bpp) {
     if (m_surface != NULL && m_surface->IsValid()) {
         return true;
     }
-    GetWorld()->SetInitError(WORLDERR_CREATE_PALETTE_SURFACE);
+    GetWorld()->SetInitError(WORLDERR_PRIMARY_SURFACE);
     return false;
 }
 

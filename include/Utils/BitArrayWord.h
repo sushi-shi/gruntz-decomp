@@ -4,9 +4,7 @@
 #include <Enums.h>
 
 GZ_ENUM_CONST_BEGIN(BitArrayWord)
-    UPB = 32,
-    BITARRAY_WORD_SHIFT = 5,
-    BITARRAY_BIT_MASK = 0x1f
+    UPB = 32
 GZ_ENUM_CONST_END(BitArrayWord)
 
 #endif // UTILS_BITARRAYWORD_H

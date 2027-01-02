@@ -506,110 +506,110 @@ i32 CPlay::LoadGrunt(
 ) {
     CString resourceGroup("NORMALGRUNT");
     switch (gruntType) {
-        case GRUNT_BOMB:
+        case PICKUP_BOMB:
             resourceGroup = "BOMBGRUNT";
             break;
-        case GRUNT_BOOMERANG:
+        case PICKUP_BOOMERANG:
             resourceGroup = "BOOMERANGGRUNT";
             break;
-        case GRUNT_BRICK:
+        case PICKUP_BRICK:
             resourceGroup = "BRICKGRUNT";
             break;
-        case GRUNT_CLUB:
+        case PICKUP_CLUB:
             resourceGroup = "CLUBGRUNT";
             break;
-        case GRUNT_GAUNTLETZ:
+        case PICKUP_GAUNTLETZ:
             resourceGroup = "GAUNTLETZGRUNT";
             break;
-        case GRUNT_GLOVEZ:
+        case PICKUP_GLOVEZ:
             resourceGroup = "GLOVEZGRUNT";
             break;
-        case GRUNT_GOOBER:
+        case PICKUP_GOOBER:
             resourceGroup = "GOOBERGRUNT";
             break;
-        case GRUNT_GRAVITYBOOTZ:
+        case PICKUP_GRAVITYBOOTZ:
             resourceGroup = "GRAVITYBOOTZGRUNT";
             break;
-        case GRUNT_GUNHAT:
+        case PICKUP_GUNHAT:
             resourceGroup = "GUNHATGRUNT";
             break;
-        case GRUNT_NERFGUN:
+        case PICKUP_NERFGUN:
             resourceGroup = "NERFGUNGRUNT";
             break;
-        case GRUNT_ROCK:
+        case PICKUP_ROCK:
             resourceGroup = "ROCKGRUNT";
             break;
-        case GRUNT_SHIELD:
+        case PICKUP_SHIELD:
             resourceGroup = "SHIELDGRUNT";
             break;
-        case GRUNT_SHOVEL:
+        case PICKUP_SHOVEL:
             resourceGroup = "SHOVELGRUNT";
             break;
-        case GRUNT_SPRING:
+        case PICKUP_SPRING:
             resourceGroup = "SPRINGGRUNT";
             break;
-        case GRUNT_SPY:
+        case PICKUP_SPY:
             resourceGroup = "SPYGRUNT";
             break;
-        case GRUNT_SWORD:
+        case PICKUP_SWORD:
             resourceGroup = "SWORDGRUNT";
             break;
-        case GRUNT_TIMEBOMB:
+        case PICKUP_TIMEBOMB:
             resourceGroup = "TIMEBOMBGRUNT";
             break;
-        case GRUNT_TOOB:
+        case PICKUP_TOOB:
             resourceGroup = "TOOBGRUNT";
             if (LoadGrunt(resourceGroup, loadAssets, showLoadingText, multiplayerSession) == 0) {
                 return 0;
             }
             resourceGroup = "TOOBWATERGRUNT";
             return LoadGrunt(resourceGroup, loadAssets, showLoadingText, multiplayerSession);
-        case GRUNT_WAND:
+        case PICKUP_WAND:
             resourceGroup = "WANDGRUNT";
             break;
-        case GRUNT_WARPSTONE:
+        case PICKUP_WARPSTONE:
             resourceGroup = "WARPSTONEGRUNT";
             break;
-        case GRUNT_WELDER:
+        case PICKUP_WELDER:
             resourceGroup = "WELDERGRUNT";
             break;
-        case GRUNT_WINGZ:
+        case PICKUP_WINGZ:
             resourceGroup = "WINGZGRUNT";
             break;
-        case GRUNT_BABYWALKER:
+        case PICKUP_BABYWALKER:
             resourceGroup = "BABYWALKERGRUNT";
             break;
-        case GRUNT_BEACHBALL:
+        case PICKUP_BEACHBALL:
             resourceGroup = "BEACHBALLGRUNT";
             break;
-        case GRUNT_BIGWHEEL:
+        case PICKUP_BIGWHEEL:
             resourceGroup = "BIGWHEELGRUNT";
             break;
-        case GRUNT_GOKART:
+        case PICKUP_GOKART:
             resourceGroup = "GOKARTGRUNT";
             break;
-        case GRUNT_JACKINTHEBOX:
+        case PICKUP_JACKINTHEBOX:
             resourceGroup = "JACKINTHEBOXGRUNT";
             break;
-        case GRUNT_JUMPROPE:
+        case PICKUP_JUMPROPE:
             resourceGroup = "JUMPROPEGRUNT";
             break;
-        case GRUNT_POGOSTICK:
+        case PICKUP_POGOSTICK:
             resourceGroup = "POGOSTICKGRUNT";
             break;
-        case GRUNT_SCROLL:
+        case PICKUP_SCROLL:
             resourceGroup = "SCROLLGRUNT";
             break;
-        case GRUNT_SQUEAKTOY:
+        case PICKUP_SQUEAKTOY:
             resourceGroup = "SQUEAKTOYGRUNT";
             break;
-        case GRUNT_YOYO:
+        case PICKUP_YOYO:
             resourceGroup = "YOYOGRUNT";
             break;
-        case GRUNT_HAREKRISHNA:
+        case PICKUP_CONVERSION:
             resourceGroup = "HAREKRISHNAGRUNT";
             break;
-        case GRUNT_REAPER:
+        case PICKUP_DEATHTOUCH:
             resourceGroup = "REAPERGRUNT";
             break;
     }
@@ -725,15 +725,15 @@ i32 CPlay::LoadGruntz(CMulti* multiplayerSession) {
 
 RVA(0x000dd340, 0x189)
 i32 CPlay::UnloadGruntz(CMulti* multiplayerSession) {
-    for (i32 id = IDX(GRUNT_BOOMERANG); id <= IDX(GRUNT_YOYO); id++) {
+    for (i32 id = IDX(PICKUP_BOOMERANG); id <= IDX(PICKUP_TOYZ_LAST); id++) {
         if (!LoadGrunt(static_cast<PickupType>(id), 0, 0, NULL)) {
             return 0;
         }
     }
-    if (!LoadGrunt(GRUNT_HAREKRISHNA, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(PICKUP_CONVERSION, 0, 0, multiplayerSession)) {
         return 0;
     }
-    if (!LoadGrunt(GRUNT_REAPER, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(PICKUP_DEATHTOUCH, 0, 0, multiplayerSession)) {
         return 0;
     }
     CString s("WARLORDZ_NAPOLEAN");

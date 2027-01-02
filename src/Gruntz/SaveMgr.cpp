@@ -300,8 +300,8 @@ b32 CSaveMgr::DeleteSlot(SaveSlot* slot) {
 RVA(0x000e5620, 0x27)
 void CSaveMgr::UpdateLastLevel(i32 level) {
     if ((level < QUESTLEVEL_CAMPAIGN_END
-         && (level > m_progress.m_maxLevel || m_progress.m_maxLevel > QUESTLEVEL_LAST))
-        || (m_progress.m_maxLevel > QUESTLEVEL_LAST && level > m_progress.m_maxLevel)) {
+         && (level > m_progress.m_maxLevel || m_progress.m_maxLevel > QUESTLEVEL_AREA_LAST))
+        || (m_progress.m_maxLevel > QUESTLEVEL_AREA_LAST && level > m_progress.m_maxLevel)) {
         m_progress.m_maxLevel = level;
     }
 }

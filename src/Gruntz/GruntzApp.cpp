@@ -79,7 +79,7 @@ void CGruntzApp::ShowError() {
     i32 id = m_errorCode;
     i32 detailVal = m_errorDetail;
     if (id == 0) {
-        id = IDX(IDS_DEFAULT_ERROR);
+        id = IDX(IDS_CONTINUE_GAME);
     }
 
     char detail[32];
@@ -89,7 +89,7 @@ void CGruntzApp::ShowError() {
     }
 
     if (LoadStringA(m_hInstance, id, g_errorText, 250) <= 0
-        && LoadStringA(m_hInstance, IDX(IDS_DEFAULT_ERROR), g_errorText, 250) <= 0) {
+        && LoadStringA(m_hInstance, IDX(IDS_CONTINUE_GAME), g_errorText, 250) <= 0) {
         strcpy(g_errorText, "Unable to continue game.");
     }
 

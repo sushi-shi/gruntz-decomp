@@ -30,7 +30,7 @@ GZ_ENUM_CONST_BEGIN(ShadeLightLevel)
 GZ_ENUM_CONST_END(ShadeLightLevel)
 
 // The eight words CDib::InitPid reads: m_user1 holds the key index under
-// PID_FILL_IS_WORD, and no decoder gives m_user2 a meaning.
+// PID_KEYINDEX, and no decoder gives m_user2 a meaning.
 struct PidWriteHeader {
     i32 m_id;
     i32 m_flags;

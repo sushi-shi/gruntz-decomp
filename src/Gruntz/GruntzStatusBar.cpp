@@ -447,7 +447,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                         0
                     );
                     return true;
-                case SBICMD_BOOTY_STATE:
+                case SBICMD_HELP:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     PostMessageA(
                         g_pGruntzMgr->GetGameWindow()->GetHwnd(),
@@ -472,7 +472,7 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                     }
                     (static_cast<CPlay*>(g_pGruntzMgr->m_curState))->OpenLevelOverlay(true);
                     return true;
-                case SBICMD_GAME_TAB:
+                case SBICMD_GAME_TAB_MENU:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     SetGameTabContent(GAME_TAB_MENU, false);
                     return true;
@@ -519,44 +519,44 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 break;
             }
             switch (command) {
-                case SBICMD_CURSOR_TARGET_FIRST + 0x0:
-                case SBICMD_CURSOR_TARGET_FIRST + 0x1:
-                case SBICMD_CURSOR_TARGET_FIRST + 0x2:
-                case SBICMD_CURSOR_TARGET_FIRST + 0x3:
-                case SBICMD_CURSOR_TARGET_FIRST + 0x4:
-                case SBICMD_CURSOR_TARGET_FIRST + 0x5:
-                case SBICMD_CURSOR_TARGET_FIRST + 0x6:
-                case SBICMD_CURSOR_TARGET_FIRST + 0x7:
-                case SBICMD_CURSOR_TARGET_FIRST + 0x8:
-                case SBICMD_CURSOR_TARGET_FIRST + 0x9:
-                case SBICMD_CURSOR_TARGET_FIRST + 0xa:
-                case SBICMD_CURSOR_TARGET_FIRST + 0xb:
-                case SBICMD_CURSOR_TARGET_FIRST + 0xc:
-                case SBICMD_CURSOR_TARGET_FIRST + 0xd:
-                case SBICMD_CURSOR_TARGET_FIRST + 0xe:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x0:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x1:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x2:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x3:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x4:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x5:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x6:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x7:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x8:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0x9:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0xa:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0xb:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0xc:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0xd:
+                case SBICMD_STATZ_GRUNT_BAR_FIRST + 0xe:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     SelectUnitAndCenterCamera(
-                        IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST),
+                        IDX(command) - IDX(SBICMD_STATZ_GRUNT_BAR_FIRST),
                         false
                     );
                     return true;
-                case SBICMD_STAT_TOGGLE_FIRST + 0x0:
-                case SBICMD_STAT_TOGGLE_FIRST + 0x1:
-                case SBICMD_STAT_TOGGLE_FIRST + 0x2:
-                case SBICMD_STAT_TOGGLE_FIRST + 0x3:
-                case SBICMD_STAT_TOGGLE_FIRST + 0x4:
-                case SBICMD_STAT_TOGGLE_FIRST + 0x5:
-                case SBICMD_STAT_TOGGLE_FIRST + 0x6:
-                case SBICMD_STAT_TOGGLE_FIRST + 0x7:
-                case SBICMD_STAT_TOGGLE_FIRST + 0x8:
-                case SBICMD_STAT_TOGGLE_FIRST + 0x9:
-                case SBICMD_STAT_TOGGLE_FIRST + 0xa:
-                case SBICMD_STAT_TOGGLE_FIRST + 0xb:
-                case SBICMD_STAT_TOGGLE_FIRST + 0xc:
-                case SBICMD_STAT_TOGGLE_FIRST + 0xd:
-                case SBICMD_STAT_TOGGLE_FIRST + 0xe:
+                case SBICMD_STATZ_ARROW_FIRST + 0x0:
+                case SBICMD_STATZ_ARROW_FIRST + 0x1:
+                case SBICMD_STATZ_ARROW_FIRST + 0x2:
+                case SBICMD_STATZ_ARROW_FIRST + 0x3:
+                case SBICMD_STATZ_ARROW_FIRST + 0x4:
+                case SBICMD_STATZ_ARROW_FIRST + 0x5:
+                case SBICMD_STATZ_ARROW_FIRST + 0x6:
+                case SBICMD_STATZ_ARROW_FIRST + 0x7:
+                case SBICMD_STATZ_ARROW_FIRST + 0x8:
+                case SBICMD_STATZ_ARROW_FIRST + 0x9:
+                case SBICMD_STATZ_ARROW_FIRST + 0xa:
+                case SBICMD_STATZ_ARROW_FIRST + 0xb:
+                case SBICMD_STATZ_ARROW_FIRST + 0xc:
+                case SBICMD_STATZ_ARROW_FIRST + 0xd:
+                case SBICMD_STATZ_ARROW_FIRST + 0xe:
                     g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-                    ToggleSideTab(IDX(command) - IDX(SBICMD_STAT_TOGGLE_FIRST));
+                    ToggleSideTab(IDX(command) - IDX(SBICMD_STATZ_ARROW_FIRST));
                     return true;
                 default:
                     return false;
@@ -586,10 +586,10 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
             if (g_pGruntzMgr->GetGruntMgr()->IsPlayerControlEnabled() == false) {
                 break;
             }
-            if (command < SBICMD_GRUNT_SLOT_FIRST || command > SBICMD_GRUNT_SLOT_LAST) {
+            if (command < SBICMD_GRUNT_OVEN_FIRST || command > SBICMD_GRUNT_OVEN_LAST) {
                 return false;
             }
-            GrabGrunt(IDX(command) - IDX(SBICMD_GRUNT_SLOT_FIRST));
+            GrabGrunt(IDX(command) - IDX(SBICMD_GRUNT_OVEN_FIRST));
             return true;
 
         case TAB_RESOURCE:
@@ -600,23 +600,23 @@ b32 CGruntzStatusBar::OnLButtonDown(u16 keyFlags, i32 screenX, i32 screenY) {
                 break;
             }
             switch (command) {
-                case SBICMD_TOOL_RESOURCE_TOP:
-                case SBICMD_TOOL_RESOURCE_UPPER_MIDDLE:
-                case SBICMD_TOOL_RESOURCE_LOWER_MIDDLE:
-                case SBICMD_TOOL_RESOURCE_BOTTOM:
-                    GrabToolChip(IDX(command) - IDX(SBICMD_TOOL_RESOURCE_FIRST));
+                case SBICMD_TOOL_CHIP_TOP:
+                case SBICMD_TOOL_CHIP_UPPER_MIDDLE:
+                case SBICMD_TOOL_CHIP_LOWER_MIDDLE:
+                case SBICMD_TOOL_CHIP_BOTTOM:
+                    GrabToolChip(IDX(command) - IDX(SBICMD_TOOL_CHIP_FIRST));
                     return true;
-                case SBICMD_TOY_RESOURCE_TOP:
-                case SBICMD_TOY_RESOURCE_UPPER_MIDDLE:
-                case SBICMD_TOY_RESOURCE_LOWER_MIDDLE:
-                case SBICMD_TOY_RESOURCE_BOTTOM:
-                    GrabToyChip(IDX(command) - IDX(SBICMD_TOY_RESOURCE_FIRST));
+                case SBICMD_TOY_CHIP_TOP:
+                case SBICMD_TOY_CHIP_UPPER_MIDDLE:
+                case SBICMD_TOY_CHIP_LOWER_MIDDLE:
+                case SBICMD_TOY_CHIP_BOTTOM:
+                    GrabToyChip(IDX(command) - IDX(SBICMD_TOY_CHIP_FIRST));
                     return true;
-                case SBICMD_BRICK_RESOURCE_TOP:
-                case SBICMD_BRICK_RESOURCE_UPPER_MIDDLE:
-                case SBICMD_BRICK_RESOURCE_LOWER_MIDDLE:
-                case SBICMD_BRICK_RESOURCE_BOTTOM:
-                    GrabBrickChip(IDX(command) - IDX(SBICMD_BRICK_RESOURCE_FIRST));
+                case SBICMD_BRICK_CHIP_TOP:
+                case SBICMD_BRICK_CHIP_UPPER_MIDDLE:
+                case SBICMD_BRICK_CHIP_LOWER_MIDDLE:
+                case SBICMD_BRICK_CHIP_BOTTOM:
+                    GrabBrickChip(IDX(command) - IDX(SBICMD_BRICK_CHIP_FIRST));
                     return true;
             }
             break;
@@ -701,9 +701,10 @@ b32 CGruntzStatusBar::OnLButtonDblClick(u16 keyFlags, i32 screenX, i32 screenY) 
         case TAB_STATZ:
             if (m_gameplayControlsDisabled == false
                 && g_pGruntzMgr->GetGruntMgr()->IsPlayerControlEnabled() != false
-                && command >= SBICMD_CURSOR_TARGET_FIRST && command <= SBICMD_CURSOR_TARGET_LAST) {
+                && command >= SBICMD_STATZ_GRUNT_BAR_FIRST
+                && command <= SBICMD_STATZ_GRUNT_BAR_LAST) {
                 g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-                SelectUnitAndCenterCamera(IDX(command) - IDX(SBICMD_CURSOR_TARGET_FIRST), true);
+                SelectUnitAndCenterCamera(IDX(command) - IDX(SBICMD_STATZ_GRUNT_BAR_FIRST), true);
                 return true;
             }
             break;
@@ -1244,7 +1245,7 @@ b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
             m_gameHelpButton->ClearMatchingState(itemState);
             m_gameQuitButton->ClearMatchingState(itemState);
             break;
-        case SBICMD_BOOTY_STATE:
+        case SBICMD_HELP:
             if (m_layoutLocked) {
                 return true;
             }
@@ -1266,7 +1267,7 @@ b32 CGruntzStatusBar::SetMenuItemState(i32 cmd, i32 state) {
             m_gameHelpButton->ClearMatchingState(itemState);
             m_gameQuitButton->SetState(itemState, true);
             break;
-        case SBICMD_GAME_TAB:
+        case SBICMD_GAME_TAB_MENU:
             if (m_layoutLocked) {
                 return true;
             }
@@ -1481,7 +1482,7 @@ b32 CGruntzStatusBar::AddGameTabItems() {
                 helpButton,
                 CSBI_MenuItem,
                 world,
-                SBICMD_BOOTY_STATE,
+                SBICMD_HELP,
                 TAB_GAME,
                 CRect(barLeft, barTop + 0x175, barLeft + 0x9f, barTop + 0x18c),
                 "GAME_STATUSBAR_TABZ_GAMETAB_HELP",
@@ -1620,7 +1621,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                     ovenImage,
                     CSBI_ImageSet,
                     world,
-                    IDX(SBICMD_GRUNT_SLOT_FIRST) + i,
+                    IDX(SBICMD_GRUNT_OVEN_FIRST) + i,
                     TAB_GRUNTZ,
                     CRect(
                         barLeft + 0xe,
@@ -1662,7 +1663,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 imageItem,
                 CSBI_Image,
                 world,
-                SBICMD_GRUNT_OVENS_TEXT,
+                SBICMD_GRUNT_OVENZ_TEXT,
                 TAB_GRUNTZ,
                 CRect(barLeft + 0x1e, barTop + 0xc4, barLeft + 0x3d, barTop + 0xcd),
                 "GAME_STATUSBAR_TABZ_GRUNTZTAB_OVENZTEXT",
@@ -1763,7 +1764,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 imageSetItem,
                 CSBI_ImageSet,
                 world,
-                SBICMD_RESOURCE_BELT_TOOLS,
+                SBICMD_RESOURCE_BELT_TOOLZ,
                 TAB_RESOURCE,
                 CRect(barLeft + 0x19, barTop + 0x11c, barLeft + 0x3c, barTop + 0x130),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_BELT",
@@ -1776,7 +1777,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 imageSetItem,
                 CSBI_ImageSet,
                 world,
-                SBICMD_RESOURCE_BELT_TOYS,
+                SBICMD_RESOURCE_BELT_TOYZ,
                 TAB_RESOURCE,
                 CRect(barLeft + 0x40, barTop + 0x11c, barLeft + 0x63, barTop + 0x130),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_BELT",
@@ -1789,7 +1790,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 imageSetItem,
                 CSBI_ImageSet,
                 world,
-                SBICMD_RESOURCE_BELT_BRICKS,
+                SBICMD_RESOURCE_BELT_BRICKZ,
                 TAB_RESOURCE,
                 CRect(barLeft + 0x68, barTop + 0x11c, barLeft + 0x8b, barTop + 0x130),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_BELT",
@@ -1803,7 +1804,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 imageSetItem,
                 CSBI_ImageSet,
                 world,
-                SBICMD_RESOURCE_CURRENT_ITEM,
+                SBICMD_RESOURCE_NEXT_ITEM,
                 TAB_RESOURCE,
                 CRect(
                     m_nextItemRect.left + barLeft,
@@ -1825,7 +1826,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                     toolIcon,
                     CSBI_ImageSet,
                     world,
-                    IDX(SBICMD_TOOL_RESOURCE_FIRST) + i,
+                    IDX(SBICMD_TOOL_CHIP_FIRST) + i,
                     TAB_RESOURCE,
                     CRect(
                         barLeft + 0x1d,
@@ -1844,7 +1845,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                     toyIcon,
                     CSBI_ImageSet,
                     world,
-                    IDX(SBICMD_TOY_RESOURCE_FIRST) + i,
+                    IDX(SBICMD_TOY_CHIP_FIRST) + i,
                     TAB_RESOURCE,
                     CRect(
                         barLeft + 0x45,
@@ -1863,7 +1864,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                     brickIcon,
                     CSBI_ImageSet,
                     world,
-                    IDX(SBICMD_BRICK_RESOURCE_FIRST) + i,
+                    IDX(SBICMD_BRICK_CHIP_FIRST) + i,
                     TAB_RESOURCE,
                     CRect(
                         barLeft + 0x6d,
@@ -1883,7 +1884,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
             if (!gruntMachine->Init(
                     this,
                     world,
-                    SBICMD_RESOURCE_MACHINE_BACKGROUND,
+                    SBICMD_RESOURCE_MACHINE,
                     TAB_RESOURCE,
                     CRect(barLeft, barTop + 0xc8, barLeft + 0x9f, barTop + 0xfa),
                     "GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE",
@@ -1900,7 +1901,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 imageItem,
                 CSBI_Image,
                 world,
-                SBICMD_RESOURCE_MACHINE_FOREGROUND,
+                SBICMD_RESOURCE_FRAMEWORK,
                 TAB_RESOURCE,
                 CRect(barLeft, barTop + 0x135, barLeft + 0x9f, barTop + 0x1df),
                 "GAME_STATUSBAR_TABZ_RESOURCETAB_FRAMEWORK",
@@ -1914,7 +1915,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
             if (!shredderAnimation->Init(
                     this,
                     world,
-                    SBICMD_CONVEYOR_TOP,
+                    SBICMD_RESOURCE_TOP_SHREDDER,
                     TAB_RESOURCE,
                     CRect(barLeft, barTop + 0x1bf, barLeft + 0x9f, barTop + 0x1cc),
                     "GAME_STATUSBAR_TABZ_RESOURCETAB_TOPSHREDDER",
@@ -1953,7 +1954,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
             if (!shredderAnimation->Init(
                     this,
                     world,
-                    SBICMD_CONVEYOR_BOTTOM,
+                    SBICMD_RESOURCE_BOTTOM_SHREDDER,
                     TAB_RESOURCE,
                     CRect(barLeft, barTop + 0x1c7, barLeft + 0x9f, barTop + 0x1df),
                     "GAME_STATUSBAR_TABZ_RESOURCETAB_BOTTOMSHREDDER",
@@ -2062,7 +2063,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 if (!gruntBar->Init(
                         this,
                         world,
-                        IDX(SBICMD_CURSOR_TARGET_FIRST) + i,
+                        IDX(SBICMD_STATZ_GRUNT_BAR_FIRST) + i,
                         TAB_MULTIPLAYER,
                         CRect(
                             barLeft + 0x17,
@@ -2111,7 +2112,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 if (!sampleArrow->Init(
                         this,
                         world,
-                        IDX(SBICMD_STAT_TOGGLE_FIRST) + i,
+                        IDX(SBICMD_STATZ_ARROW_FIRST) + i,
                         TAB_STATZ,
                         CRect(
                             barLeft + arrowLeftOffset,
@@ -2140,7 +2141,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 if (!gruntBar->Init(
                         this,
                         world,
-                        IDX(SBICMD_CURSOR_TARGET_FIRST) + i,
+                        IDX(SBICMD_STATZ_GRUNT_BAR_FIRST) + i,
                         TAB_STATZ,
                         CRect(
                             barLeft + 0x28,
@@ -2188,12 +2189,12 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 0
             );
             AddTabItem(TAB_GAME, imageItem);
-            if (g_pGruntzMgr->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FIRST)) {
+            if (g_pGruntzMgr->GetGruntMgr()->HasWarpStone(WARPSTONE_PIECE_FIRST)) {
                 NEW_STATUS_BAR_ITEM(
                     imageItem,
                     CSBI_ImageSet,
                     world,
-                    SBICMD_WARPSTONE_FRAGMENT1,
+                    SBICMD_WARPSTONE_PIECE1,
                     TAB_GAME,
                     CRect(barLeft + 0x17, barTop + 0xe, barLeft + 0x52, barTop + 0x44),
                     "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
@@ -2202,12 +2203,12 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 );
                 AddTabItem(TAB_GAME, imageItem);
             }
-            if (g_pGruntzMgr->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_SECOND)) {
+            if (g_pGruntzMgr->GetGruntMgr()->HasWarpStone(WARPSTONE_PIECE_SECOND)) {
                 NEW_STATUS_BAR_ITEM(
                     imageItem,
                     CSBI_ImageSet,
                     world,
-                    SBICMD_WARPSTONE_FRAGMENT2,
+                    SBICMD_WARPSTONE_PIECE2,
                     TAB_GAME,
                     CRect(barLeft + 0x4c, barTop + 0xf, barLeft + 0x87, barTop + 0x3e),
                     "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
@@ -2216,12 +2217,12 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 );
                 AddTabItem(TAB_GAME, imageItem);
             }
-            if (g_pGruntzMgr->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_THIRD)) {
+            if (g_pGruntzMgr->GetGruntMgr()->HasWarpStone(WARPSTONE_PIECE_THIRD)) {
                 NEW_STATUS_BAR_ITEM(
                     imageItem,
                     CSBI_ImageSet,
                     world,
-                    SBICMD_WARPSTONE_FRAGMENT3,
+                    SBICMD_WARPSTONE_PIECE3,
                     TAB_GAME,
                     CRect(barLeft + 0x1b, barTop + 0x3b, barLeft + 0x52, barTop + 0x71),
                     "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
@@ -2230,12 +2231,12 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 );
                 AddTabItem(TAB_GAME, imageItem);
             }
-            if (g_pGruntzMgr->GetGruntMgr()->HasWarpStone(WARPSTONE_FRAGMENT_FOURTH)) {
+            if (g_pGruntzMgr->GetGruntMgr()->HasWarpStone(WARPSTONE_PIECE_FOURTH)) {
                 NEW_STATUS_BAR_ITEM(
                     imageItem,
                     CSBI_ImageSet,
                     world,
-                    SBICMD_WARPSTONE_FRAGMENT4,
+                    SBICMD_WARPSTONE_PIECE4,
                     TAB_GAME,
                     CRect(barLeft + 0x4a, barTop + 0x35, barLeft + 0x89, barTop + 0x74),
                     "GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE",
@@ -3147,7 +3148,7 @@ b32 CGruntzStatusBar::ShredChip(i32 screenX, i32 screenY, i32 pickup) {
         return false;
     }
     SbiCommandId command = conveyorItem->GetCommandId();
-    if (command != SBICMD_CONVEYOR_TOP && command != SBICMD_CONVEYOR_BOTTOM) {
+    if (command != SBICMD_RESOURCE_TOP_SHREDDER && command != SBICMD_RESOURCE_BOTTOM_SHREDDER) {
         return false;
     }
 
@@ -3705,16 +3706,16 @@ b32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 frag
         return false;
     }
 
-    m_fragment = static_cast<WarpStoneFragment>(fragment);
+    m_fragment = static_cast<WarpStonePiece>(fragment);
     CPoint targetOffset;
     switch (fragment) {
-        case WARPSTONE_FRAGMENT_SECOND:
+        case WARPSTONE_PIECE_SECOND:
             targetOffset = CPoint(0x69, 0x26);
             break;
-        case WARPSTONE_FRAGMENT_THIRD:
+        case WARPSTONE_PIECE_THIRD:
             targetOffset = CPoint(0x65, 0x50);
             break;
-        case WARPSTONE_FRAGMENT_FOURTH:
+        case WARPSTONE_PIECE_FOURTH:
             targetOffset = CPoint(0x69, 0x54);
             break;
         default:
@@ -3794,7 +3795,7 @@ b32 CFlyingWarpStone::Update(unsigned long dt) {
     i32 currentY = static_cast<i32>(m_currentY);
     i32 currentX = static_cast<i32>(m_currentX);
     if (currentX == m_targetX && currentY == m_targetY) {
-        WarpStoneFragment fragment = m_fragment;
+        WarpStonePiece fragment = m_fragment;
         g_pGruntzMgr->GetGruntMgr()->AddWarpStoneFragment(fragment);
         m_owner->SetLayoutLocked(false);
         if (m_owner->GetPos() != STATUSBAR_HIDDEN && m_owner->GetActiveTab() == TAB_GAME) {

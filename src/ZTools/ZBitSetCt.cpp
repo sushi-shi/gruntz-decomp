@@ -34,7 +34,7 @@ zBitSet::zBitSet(u32 idx, u32 sizehint) : zErrHandling(&zBitSet::ceh) {
     if (!fixup(n)) {
         handle(_nomem, 0xc);
     } else {
-        u32* slot = body() + (idx >> BITARRAY_WORD_SHIFT);
-        *slot |= 1u << (idx & BITARRAY_BIT_MASK);
+        u32* slot = body() + (idx >> 5);
+        *slot |= 1u << (idx & 31);
     }
 }

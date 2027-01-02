@@ -937,7 +937,7 @@ bool CButeMgr::Statement() {
             intValue = atoi(m_szTokenString);
             if (!m_bSaving) {
                 if (!bDuplicate) {
-                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(INT_TYPE, intValue));
+                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(IntType, intValue));
                 }
             } else {
                 intValue = GetInt(m_sTagName, m_sAttribute);
@@ -951,7 +951,7 @@ bool CButeMgr::Statement() {
             dwordValue = strtoul(m_szTokenString, endptr, 10);
             if (!m_bSaving) {
                 if (!bDuplicate) {
-                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(DWORD_TYPE, dwordValue));
+                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(DwordType, dwordValue));
                 }
             } else {
                 dwordValue = GetDword(m_sTagName, m_sAttribute);
@@ -965,7 +965,7 @@ bool CButeMgr::Statement() {
             floatValue = static_cast<float>(atof(m_szTokenString));
             if (!m_bSaving) {
                 if (!bDuplicate) {
-                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(FLOAT_TYPE, floatValue));
+                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(FloatType, floatValue));
                 }
             } else {
                 floatValue = GetFloat(m_sTagName, m_sAttribute);
@@ -976,7 +976,7 @@ bool CButeMgr::Statement() {
             floatValue = static_cast<float>(atof(m_szTokenString));
             if (!m_bSaving) {
                 if (!bDuplicate) {
-                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(FLOAT_TYPE, floatValue));
+                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(FloatType, floatValue));
                 }
             } else {
                 floatValue = GetFloat(m_sTagName, m_sAttribute);
@@ -987,7 +987,7 @@ bool CButeMgr::Statement() {
             doubleValue = atof(m_szTokenString);
             if (!m_bSaving) {
                 if (!bDuplicate) {
-                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(DOUBLE_TYPE, doubleValue));
+                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(DoubleType, doubleValue));
                 }
             } else {
                 doubleValue = GetDouble(m_sTagName, m_sAttribute);
@@ -1000,7 +1000,7 @@ bool CButeMgr::Statement() {
                 if (!bDuplicate) {
                     m_pCurrTabOfItems->add(
                         m_sAttribute,
-                        new CSymTabItem(RECT_TYPE, CRect(left, top, right, bottom))
+                        new CSymTabItem(RectType, CRect(left, top, right, bottom))
                     );
                 }
             } else {
@@ -1013,7 +1013,7 @@ bool CButeMgr::Statement() {
             sscanf(m_szTokenString, "(%d, %d)", &x, &y);
             if (!m_bSaving) {
                 if (!bDuplicate) {
-                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(POINT_TYPE, CPoint(x, y)));
+                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(PointType, CPoint(x, y)));
                 }
             } else {
                 CPoint pt = GetPoint(m_sTagName, m_sAttribute);
@@ -1026,7 +1026,7 @@ bool CButeMgr::Statement() {
                 if (!bDuplicate) {
                     m_pCurrTabOfItems->add(
                         m_sAttribute,
-                        new CSymTabItem(VECTOR_TYPE, CAVector(i, j, k))
+                        new CSymTabItem(VectorType, CAVector(i, j, k))
                     );
                 }
             } else {
@@ -1038,10 +1038,7 @@ bool CButeMgr::Statement() {
             sscanf(m_szTokenString, "[%lf, %lf]", &i, &j);
             if (!m_bSaving) {
                 if (!bDuplicate) {
-                    m_pCurrTabOfItems->add(
-                        m_sAttribute,
-                        new CSymTabItem(RANGE_TYPE, CARange(i, j))
-                    );
+                    m_pCurrTabOfItems->add(m_sAttribute, new CSymTabItem(RangeType, CARange(i, j)));
                 }
             } else {
                 CARange range = GetRange(m_sTagName, m_sAttribute);
@@ -1053,7 +1050,7 @@ bool CButeMgr::Statement() {
                 if (!bDuplicate) {
                     m_pCurrTabOfItems->add(
                         m_sAttribute,
-                        new CSymTabItem(STRING_TYPE, CString(m_szTokenString))
+                        new CSymTabItem(StringType, CString(m_szTokenString))
                     );
                 }
             } else {
@@ -1121,33 +1118,33 @@ void CButeMgr::AuxTabItemsSave(const char* sz, CSymTabItem* pItem, void* p) {
     *pSaveData << "\r\n" << sz << " = ";
 
     switch (pItem->SymType) {
-        case INT_TYPE:
+        case IntType:
             *pSaveData << *pItem->data.i;
             break;
-        case DWORD_TYPE:
+        case DwordType:
             *pSaveData << "(DWORD)" << *pItem->data.dw;
             break;
-        case FLOAT_TYPE:
+        case FloatType:
             *pSaveData << "(FLOAT)" << *pItem->data.f;
             break;
-        case DOUBLE_TYPE:
+        case DoubleType:
             *pSaveData << *pItem->data.d;
             break;
-        case STRING_TYPE:
+        case StringType:
             *pSaveData << '"' << *pItem->data.s << '"';
             break;
-        case RECT_TYPE:
+        case RectType:
             *pSaveData << '(' << pItem->data.r->left << ", " << pItem->data.r->top << ", "
                        << pItem->data.r->right << ", " << pItem->data.r->bottom << ')';
             break;
-        case POINT_TYPE:
+        case PointType:
             *pSaveData << "(" << pItem->data.point->x << ", " << pItem->data.point->y << ")";
             break;
-        case VECTOR_TYPE:
+        case VectorType:
             *pSaveData << "<" << pItem->data.v->Geti() << ", " << pItem->data.v->Getj() << ", "
                        << pItem->data.v->Getk() << ">";
             break;
-        case RANGE_TYPE:
+        case RangeType:
             *pSaveData << "[" << pItem->data.range->GetMin() << ", " << pItem->data.range->GetMax()
                        << "]";
             break;
@@ -1299,7 +1296,7 @@ int CButeMgr::GetInt(const char* szTagName, const char* szAttName, int defVal) {
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == INT_TYPE) {
+            if (pItem->SymType == IntType) {
                 return *(pItem->data.i);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1314,7 +1311,7 @@ int CButeMgr::GetInt(const char* szTagName, const char* szAttName) {
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == INT_TYPE) {
+            if (pItem->SymType == IntType) {
                 return *(pItem->data.i);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1333,28 +1330,28 @@ void CButeMgr::SetInt(const char* szTagName, const char* szAttName, int val) {
     if (pTabOfItems = m_tagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(INT_TYPE, val);
+            *pItem = CSymTabItem(IntType, val);
         } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
             CSymTabItem* pItem;
             if (pItem = pTabOfItems->lookup(szAttName)) {
-                *pItem = CSymTabItem(INT_TYPE, val);
+                *pItem = CSymTabItem(IntType, val);
             } else {
-                pTabOfItems->add(szAttName, new CSymTabItem(INT_TYPE, val));
+                pTabOfItems->add(szAttName, new CSymTabItem(IntType, val));
             }
         } else {
             TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
-            pToi->insert(szAttName, new CSymTabItem(INT_TYPE, val));
+            pToi->insert(szAttName, new CSymTabItem(IntType, val));
         }
     } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(INT_TYPE, val);
+            *pItem = CSymTabItem(IntType, val);
         } else {
-            pTabOfItems->add(szAttName, new CSymTabItem(INT_TYPE, val));
+            pTabOfItems->add(szAttName, new CSymTabItem(IntType, val));
         }
     } else {
         TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
-        pToi->insert(szAttName, new CSymTabItem(INT_TYPE, val));
+        pToi->insert(szAttName, new CSymTabItem(IntType, val));
     }
 }
 
@@ -1369,7 +1366,7 @@ DWORD CButeMgr::GetDword(const char* szTagName, const char* szAttName, DWORD def
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
             switch (pItem->SymType) {
-                case DWORD_TYPE:
+                case DwordType:
                     return *(pItem->data.dw);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1385,7 +1382,7 @@ DWORD CButeMgr::GetDword(const char* szTagName, const char* szAttName) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
             switch (pItem->SymType) {
-                case DWORD_TYPE:
+                case DwordType:
                     return *(pItem->data.dw);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1404,28 +1401,28 @@ void CButeMgr::SetDword(const char* szTagName, const char* szAttName, DWORD val)
     if (pTabOfItems = m_tagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(DWORD_TYPE, val);
+            *pItem = CSymTabItem(DwordType, val);
         } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
             CSymTabItem* pItem;
             if (pItem = pTabOfItems->lookup(szAttName)) {
-                *pItem = CSymTabItem(DWORD_TYPE, val);
+                *pItem = CSymTabItem(DwordType, val);
             } else {
-                pTabOfItems->add(szAttName, new CSymTabItem(DWORD_TYPE, val));
+                pTabOfItems->add(szAttName, new CSymTabItem(DwordType, val));
             }
         } else {
             TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
-            pToi->insert(szAttName, new CSymTabItem(DWORD_TYPE, val));
+            pToi->insert(szAttName, new CSymTabItem(DwordType, val));
         }
     } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(DWORD_TYPE, val);
+            *pItem = CSymTabItem(DwordType, val);
         } else {
-            pTabOfItems->add(szAttName, new CSymTabItem(DWORD_TYPE, val));
+            pTabOfItems->add(szAttName, new CSymTabItem(DwordType, val));
         }
     } else {
         TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
-        pToi->insert(szAttName, new CSymTabItem(DWORD_TYPE, val));
+        pToi->insert(szAttName, new CSymTabItem(DwordType, val));
     }
 }
 
@@ -1440,9 +1437,9 @@ float CButeMgr::GetFloat(const char* szTagName, const char* szAttName, float def
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
             switch (pItem->SymType) {
-                case INT_TYPE:
+                case IntType:
                     return static_cast<float>(*(pItem->data.i));
-                case FLOAT_TYPE:
+                case FloatType:
                     return *(pItem->data.f);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1458,9 +1455,9 @@ float CButeMgr::GetFloat(const char* szTagName, const char* szAttName) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
             switch (pItem->SymType) {
-                case INT_TYPE:
+                case IntType:
                     return static_cast<float>(*(pItem->data.i));
-                case FLOAT_TYPE:
+                case FloatType:
                     return *(pItem->data.f);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1479,28 +1476,28 @@ void CButeMgr::SetFloat(const char* szTagName, const char* szAttName, float val)
     if (pTabOfItems = m_tagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(FLOAT_TYPE, val);
+            *pItem = CSymTabItem(FloatType, val);
         } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
             CSymTabItem* pItem;
             if (pItem = pTabOfItems->lookup(szAttName)) {
-                *pItem = CSymTabItem(FLOAT_TYPE, val);
+                *pItem = CSymTabItem(FloatType, val);
             } else {
-                pTabOfItems->add(szAttName, new CSymTabItem(FLOAT_TYPE, val));
+                pTabOfItems->add(szAttName, new CSymTabItem(FloatType, val));
             }
         } else {
             TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
-            pToi->insert(szAttName, new CSymTabItem(FLOAT_TYPE, val));
+            pToi->insert(szAttName, new CSymTabItem(FloatType, val));
         }
     } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(FLOAT_TYPE, val);
+            *pItem = CSymTabItem(FloatType, val);
         } else {
-            pTabOfItems->add(szAttName, new CSymTabItem(FLOAT_TYPE, val));
+            pTabOfItems->add(szAttName, new CSymTabItem(FloatType, val));
         }
     } else {
         TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
-        pToi->insert(szAttName, new CSymTabItem(FLOAT_TYPE, val));
+        pToi->insert(szAttName, new CSymTabItem(FloatType, val));
     }
 }
 
@@ -1515,9 +1512,9 @@ double CButeMgr::GetDouble(const char* szTagName, const char* szAttName, double 
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
             switch (pItem->SymType) {
-                case INT_TYPE:
+                case IntType:
                     return static_cast<double>(*(pItem->data.i));
-                case DOUBLE_TYPE:
+                case DoubleType:
                     return *(pItem->data.d);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1533,9 +1530,9 @@ double CButeMgr::GetDouble(const char* szTagName, const char* szAttName) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
             switch (pItem->SymType) {
-                case INT_TYPE:
+                case IntType:
                     return static_cast<double>(*(pItem->data.i));
-                case DOUBLE_TYPE:
+                case DoubleType:
                     return *(pItem->data.d);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1554,28 +1551,28 @@ void CButeMgr::SetDouble(const char* szTagName, const char* szAttName, double va
     if (pTabOfItems = m_tagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(DOUBLE_TYPE, val);
+            *pItem = CSymTabItem(DoubleType, val);
         } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
             CSymTabItem* pItem;
             if (pItem = pTabOfItems->lookup(szAttName)) {
-                *pItem = CSymTabItem(DOUBLE_TYPE, val);
+                *pItem = CSymTabItem(DoubleType, val);
             } else {
-                pTabOfItems->add(szAttName, new CSymTabItem(DOUBLE_TYPE, val));
+                pTabOfItems->add(szAttName, new CSymTabItem(DoubleType, val));
             }
         } else {
             TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
-            pToi->insert(szAttName, new CSymTabItem(DOUBLE_TYPE, val));
+            pToi->insert(szAttName, new CSymTabItem(DoubleType, val));
         }
     } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(DOUBLE_TYPE, val);
+            *pItem = CSymTabItem(DoubleType, val);
         } else {
-            pTabOfItems->add(szAttName, new CSymTabItem(DOUBLE_TYPE, val));
+            pTabOfItems->add(szAttName, new CSymTabItem(DoubleType, val));
         }
     } else {
         TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
-        pToi->insert(szAttName, new CSymTabItem(DOUBLE_TYPE, val));
+        pToi->insert(szAttName, new CSymTabItem(DoubleType, val));
     }
 }
 
@@ -1587,7 +1584,7 @@ CString& CButeMgr::GetString(const char* szTagName, const char* szAttName, CStri
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == STRING_TYPE) {
+            if (pItem->SymType == StringType) {
                 return *(pItem->data.s);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1606,7 +1603,7 @@ CString& CButeMgr::GetString(const char* szTagName, const char* szAttName) {
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == STRING_TYPE) {
+            if (pItem->SymType == StringType) {
                 return *(pItem->data.s);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1625,28 +1622,28 @@ void CButeMgr::SetString(const char* szTagName, const char* szAttName, const CSt
     if (pTabOfItems = m_tagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(STRING_TYPE, val);
+            *pItem = CSymTabItem(StringType, val);
         } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
             CSymTabItem* pItem;
             if (pItem = pTabOfItems->lookup(szAttName)) {
-                *pItem = CSymTabItem(STRING_TYPE, val);
+                *pItem = CSymTabItem(StringType, val);
             } else {
-                pTabOfItems->add(szAttName, new CSymTabItem(STRING_TYPE, val));
+                pTabOfItems->add(szAttName, new CSymTabItem(StringType, val));
             }
         } else {
             TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
-            pToi->insert(szAttName, new CSymTabItem(STRING_TYPE, val));
+            pToi->insert(szAttName, new CSymTabItem(StringType, val));
         }
     } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(STRING_TYPE, val);
+            *pItem = CSymTabItem(StringType, val);
         } else {
-            pTabOfItems->add(szAttName, new CSymTabItem(STRING_TYPE, val));
+            pTabOfItems->add(szAttName, new CSymTabItem(StringType, val));
         }
     } else {
         TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
-        pToi->insert(szAttName, new CSymTabItem(STRING_TYPE, val));
+        pToi->insert(szAttName, new CSymTabItem(StringType, val));
     }
 }
 
@@ -1661,7 +1658,7 @@ CRect& CButeMgr::GetRect(const char* szTagName, const char* szAttName, CRect& de
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == RECT_TYPE) {
+            if (pItem->SymType == RectType) {
                 return *(pItem->data.r);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1680,7 +1677,7 @@ CRect& CButeMgr::GetRect(const char* szTagName, const char* szAttName) {
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == RECT_TYPE) {
+            if (pItem->SymType == RectType) {
                 return *(pItem->data.r);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1699,28 +1696,28 @@ void CButeMgr::SetRect(const char* szTagName, const char* szAttName, const CRect
     if (pTabOfItems = m_tagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(RECT_TYPE, val);
+            *pItem = CSymTabItem(RectType, val);
         } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
             CSymTabItem* pItem;
             if (pItem = pTabOfItems->lookup(szAttName)) {
-                *pItem = CSymTabItem(RECT_TYPE, val);
+                *pItem = CSymTabItem(RectType, val);
             } else {
-                pTabOfItems->add(szAttName, new CSymTabItem(RECT_TYPE, val));
+                pTabOfItems->add(szAttName, new CSymTabItem(RectType, val));
             }
         } else {
             TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
-            pToi->insert(szAttName, new CSymTabItem(RECT_TYPE, val));
+            pToi->insert(szAttName, new CSymTabItem(RectType, val));
         }
     } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(RECT_TYPE, val);
+            *pItem = CSymTabItem(RectType, val);
         } else {
-            pTabOfItems->add(szAttName, new CSymTabItem(RECT_TYPE, val));
+            pTabOfItems->add(szAttName, new CSymTabItem(RectType, val));
         }
     } else {
         TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
-        pToi->insert(szAttName, new CSymTabItem(RECT_TYPE, val));
+        pToi->insert(szAttName, new CSymTabItem(RectType, val));
     }
 }
 
@@ -1734,7 +1731,7 @@ CPoint& CButeMgr::GetPoint(const char* szTagName, const char* szAttName, CPoint&
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == POINT_TYPE) {
+            if (pItem->SymType == PointType) {
                 return *(pItem->data.point);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1753,7 +1750,7 @@ CPoint& CButeMgr::GetPoint(const char* szTagName, const char* szAttName) {
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == POINT_TYPE) {
+            if (pItem->SymType == PointType) {
                 return *(pItem->data.point);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1772,28 +1769,28 @@ void CButeMgr::SetPoint(const char* szTagName, const char* szAttName, const CPoi
     if (pTabOfItems = m_tagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(POINT_TYPE, val);
+            *pItem = CSymTabItem(PointType, val);
         } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
             CSymTabItem* pItem;
             if (pItem = pTabOfItems->lookup(szAttName)) {
-                *pItem = CSymTabItem(POINT_TYPE, val);
+                *pItem = CSymTabItem(PointType, val);
             } else {
-                pTabOfItems->add(szAttName, new CSymTabItem(POINT_TYPE, val));
+                pTabOfItems->add(szAttName, new CSymTabItem(PointType, val));
             }
         } else {
             TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
-            pToi->insert(szAttName, new CSymTabItem(POINT_TYPE, val));
+            pToi->insert(szAttName, new CSymTabItem(PointType, val));
         }
     } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(POINT_TYPE, val);
+            *pItem = CSymTabItem(PointType, val);
         } else {
-            pTabOfItems->add(szAttName, new CSymTabItem(POINT_TYPE, val));
+            pTabOfItems->add(szAttName, new CSymTabItem(PointType, val));
         }
     } else {
         TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
-        pToi->insert(szAttName, new CSymTabItem(POINT_TYPE, val));
+        pToi->insert(szAttName, new CSymTabItem(PointType, val));
     }
 }
 
@@ -1807,7 +1804,7 @@ CAVector& CButeMgr::GetVector(const char* szTagName, const char* szAttName, CAVe
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == VECTOR_TYPE) {
+            if (pItem->SymType == VectorType) {
                 return *(pItem->data.v);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1826,7 +1823,7 @@ CAVector& CButeMgr::GetVector(const char* szTagName, const char* szAttName) {
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == VECTOR_TYPE) {
+            if (pItem->SymType == VectorType) {
                 return *(pItem->data.v);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1845,28 +1842,28 @@ void CButeMgr::SetVector(const char* szTagName, const char* szAttName, const CAV
     if (pTabOfItems = m_tagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(VECTOR_TYPE, val);
+            *pItem = CSymTabItem(VectorType, val);
         } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
             CSymTabItem* pItem;
             if (pItem = pTabOfItems->lookup(szAttName)) {
-                *pItem = CSymTabItem(VECTOR_TYPE, val);
+                *pItem = CSymTabItem(VectorType, val);
             } else {
-                pTabOfItems->add(szAttName, new CSymTabItem(VECTOR_TYPE, val));
+                pTabOfItems->add(szAttName, new CSymTabItem(VectorType, val));
             }
         } else {
             TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
-            pToi->insert(szAttName, new CSymTabItem(VECTOR_TYPE, val));
+            pToi->insert(szAttName, new CSymTabItem(VectorType, val));
         }
     } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(VECTOR_TYPE, val);
+            *pItem = CSymTabItem(VectorType, val);
         } else {
-            pTabOfItems->add(szAttName, new CSymTabItem(VECTOR_TYPE, val));
+            pTabOfItems->add(szAttName, new CSymTabItem(VectorType, val));
         }
     } else {
         TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
-        pToi->insert(szAttName, new CSymTabItem(VECTOR_TYPE, val));
+        pToi->insert(szAttName, new CSymTabItem(VectorType, val));
     }
 }
 
@@ -1880,7 +1877,7 @@ CARange& CButeMgr::GetRange(const char* szTagName, const char* szAttName, CARang
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == RANGE_TYPE) {
+            if (pItem->SymType == RangeType) {
                 return *(pItem->data.range);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1899,7 +1896,7 @@ CARange& CButeMgr::GetRange(const char* szTagName, const char* szAttName) {
     if (pTabOfItems) {
         CSymTabItem* pItem = pTabOfItems->lookup(szAttName);
         if (pItem) {
-            if (pItem->SymType == RANGE_TYPE) {
+            if (pItem->SymType == RangeType) {
                 return *(pItem->data.range);
             }
             DisplayMessage("ButeMgr:  Type mismatch - [%s]:%s", szTagName, szAttName);
@@ -1918,28 +1915,28 @@ void CButeMgr::SetRange(const char* szTagName, const char* szAttName, const CARa
     if (pTabOfItems = m_tagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(RANGE_TYPE, val);
+            *pItem = CSymTabItem(RangeType, val);
         } else if (pTabOfItems = m_auxTagTab.lookup(szTagName)) {
             CSymTabItem* pItem;
             if (pItem = pTabOfItems->lookup(szAttName)) {
-                *pItem = CSymTabItem(RANGE_TYPE, val);
+                *pItem = CSymTabItem(RangeType, val);
             } else {
-                pTabOfItems->add(szAttName, new CSymTabItem(RANGE_TYPE, val));
+                pTabOfItems->add(szAttName, new CSymTabItem(RangeType, val));
             }
         } else {
             TableOfItems* pToi = m_auxTagTab.add(szTagName, new TableOfItems);
-            pToi->insert(szAttName, new CSymTabItem(RANGE_TYPE, val));
+            pToi->insert(szAttName, new CSymTabItem(RangeType, val));
         }
     } else if (pTabOfItems = m_newTagTab.lookup(szTagName)) {
         CSymTabItem* pItem;
         if (pItem = pTabOfItems->lookup(szAttName)) {
-            *pItem = CSymTabItem(RANGE_TYPE, val);
+            *pItem = CSymTabItem(RangeType, val);
         } else {
-            pTabOfItems->add(szAttName, new CSymTabItem(RANGE_TYPE, val));
+            pTabOfItems->add(szAttName, new CSymTabItem(RangeType, val));
         }
     } else {
         TableOfItems* pToi = m_newTagTab.add(szTagName, new TableOfItems);
-        pToi->insert(szAttName, new CSymTabItem(RANGE_TYPE, val));
+        pToi->insert(szAttName, new CSymTabItem(RangeType, val));
     }
 }
 

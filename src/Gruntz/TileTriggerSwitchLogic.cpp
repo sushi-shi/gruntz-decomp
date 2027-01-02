@@ -122,45 +122,45 @@ b32 CTileTriggerLogic::HasLinkKey(i32 key) {
 RVA(0x00110860, 0x2e6)
 void CTileTriggerLogic::PlaySoundA(i32 type) {
     switch (type) {
-        case TILEKIND_ARROW_UP_B:
-        case TILEKIND_ARROW_DOWN_B:
-        case TILEKIND_ARROW_LEFT_B:
-        case TILEKIND_ARROW_RIGHT_B:
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_UP:
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_DOWN:
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_LEFT:
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_RIGHT:
             return;
-        case TILEKIND_CHECKPOINTPYRAMID_DOWN:
         case TILEKIND_CHECKPOINTPYRAMID_UP:
-        case TILEKIND_WHITEPYRAMID_DOWN:
+        case TILEKIND_CHECKPOINTPYRAMID_DOWN:
         case TILEKIND_WHITEPYRAMID_UP:
-        case TILEKIND_ORANGEPYRAMID_DOWN:
+        case TILEKIND_WHITEPYRAMID_DOWN:
         case TILEKIND_ORANGEPYRAMID_UP:
-        case TILEKIND_BLACKPYRAMID_DOWN:
+        case TILEKIND_ORANGEPYRAMID_DOWN:
         case TILEKIND_BLACKPYRAMID_UP:
-        case TILEKIND_GREENPYRAMID_DOWN:
+        case TILEKIND_BLACKPYRAMID_DOWN:
         case TILEKIND_GREENPYRAMID_UP:
-        case TILEKIND_REDPYRAMID_DOWN:
+        case TILEKIND_GREENPYRAMID_DOWN:
         case TILEKIND_REDPYRAMID_UP:
-        case TILEKIND_PURPLEPYRAMID_DOWN:
-        case TILEKIND_PURPLEPYRAMID_UP: {
+        case TILEKIND_REDPYRAMID_DOWN:
+        case TILEKIND_PURPLEPYRAMID_UP:
+        case TILEKIND_PURPLEPYRAMID_DOWN: {
             g_pGruntzMgr->PlaySoundAtTile("GAME_PYRAMIDMOVE", m_tileX, m_tileY);
             return;
         }
-        case TILEKIND_WATERBRIDGE_DOWN:
-        case TILEKIND_WATERBRIDGE_UP: {
+        case TILEKIND_WATERBRIDGE_UP:
+        case TILEKIND_WATERBRIDGE_DOWN: {
             g_pGruntzMgr->PlaySoundAtTile("LEVEL_WATERBRIDGEMOVE", m_tileX, m_tileY);
             return;
         }
-        case TILEKIND_TOGGLEWATERBRIDGE_DOWN:
-        case TILEKIND_TOGGLEWATERBRIDGE_UP: {
+        case TILEKIND_TOGGLEWATERBRIDGE_UP:
+        case TILEKIND_TOGGLEWATERBRIDGE_DOWN: {
             g_pGruntzMgr->PlaySoundAtTile("LEVEL_WATERBRIDGEMOVE", m_tileX, m_tileY);
             return;
         }
-        case TILEKIND_DEATHBRIDGE_DOWN:
-        case TILEKIND_DEATHBRIDGE_UP: {
+        case TILEKIND_DEATHBRIDGE_UP:
+        case TILEKIND_DEATHBRIDGE_DOWN: {
             g_pGruntzMgr->PlaySoundAtTile("LEVEL_DEATHBRIDGEMOVE", m_tileX, m_tileY);
             return;
         }
-        case TILEKIND_TOGGLEDEATHBRIDGE_DOWN:
-        case TILEKIND_TOGGLEDEATHBRIDGE_UP: {
+        case TILEKIND_TOGGLEDEATHBRIDGE_UP:
+        case TILEKIND_TOGGLEDEATHBRIDGE_DOWN: {
             g_pGruntzMgr->PlaySoundAtTile("LEVEL_DEATHBRIDGEMOVE", m_tileX, m_tileY);
             return;
         }
@@ -184,8 +184,8 @@ b32 CTileTriggerLogic::Toggle() {
             (m_tileX << TILE_SHIFT_PX) + TILE_HALF_PX,
             (m_tileY << TILE_SHIFT_PX) + TILE_HALF_PX
         );
-        if (PtInRect(g_pGruntzMgr->GetViewBounds(), pt) && kind != TILEKIND_REDPYRAMID_UP
-            && kind != TILEKIND_REDPYRAMID_DOWN) {
+        if (PtInRect(g_pGruntzMgr->GetViewBounds(), pt) && kind != TILEKIND_REDPYRAMID_DOWN
+            && kind != TILEKIND_REDPYRAMID_UP) {
             CDynamic* object = world->GetDynamicMgr()->CreateSprite(
                 0,
                 pt.x,
@@ -206,49 +206,49 @@ b32 CTileTriggerLogic::Toggle() {
     CString anim;
 
     switch (kind) {
-        case TILEKIND_ARROW_UP_B: {
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_UP: {
             if (trans != NULL) {
                 trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 trans = NULL;
             }
-            g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ARROWTILE_TOGGLE_DOWN));
+            g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ARROWTILE_TWO_DIRECTIONAL_DOWN));
             break;
         }
-        case TILEKIND_ARROW_DOWN_B: {
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_DOWN: {
             if (trans != NULL) {
                 trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 trans = NULL;
             }
-            g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ARROWTILE_TOGGLE_UP));
+            g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ARROWTILE_TWO_DIRECTIONAL_UP));
             break;
         }
-        case TILEKIND_ARROW_LEFT_B: {
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_LEFT: {
             if (trans != NULL) {
                 trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 trans = NULL;
             }
-            g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ARROWTILE_TOGGLE_RIGHT));
+            g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ARROWTILE_TWO_DIRECTIONAL_RIGHT));
             break;
         }
-        case TILEKIND_ARROW_RIGHT_B: {
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_RIGHT: {
             if (trans != NULL) {
                 trans->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 trans = NULL;
             }
-            g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ARROWTILE_TOGGLE_LEFT));
+            g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ARROWTILE_TWO_DIRECTIONAL_LEFT));
             break;
         }
 
-        case TILEKIND_REDPYRAMID_DOWN:
-        case TILEKIND_REDPYRAMID_UP: {
+        case TILEKIND_REDPYRAMID_UP:
+        case TILEKIND_REDPYRAMID_DOWN: {
             for (i32 gx = 0; gx < world->GetLevel()->m_mainPlane->GetTilesWide(); gx++) {
                 for (i32 gy = 0; gy < world->GetLevel()->m_mainPlane->GetTilesHigh(); gy++) {
                     b32 toggled = false;
-                    if (world->GetLevel()->LookupTile(gx, gy) == TILEKIND_REDPYRAMID_UP) {
+                    if (world->GetLevel()->LookupTile(gx, gy) == TILEKIND_REDPYRAMID_DOWN) {
                         g_pGruntzMgr->ChangeTile(gx, gy, IDX(PYRAMIDTILE_RED_UP));
                         anim = "GAME_PYRAMIDUP";
                         toggled = true;
-                    } else if (world->GetLevel()->LookupTile(gx, gy) == TILEKIND_REDPYRAMID_DOWN) {
+                    } else if (world->GetLevel()->LookupTile(gx, gy) == TILEKIND_REDPYRAMID_UP) {
                         g_pGruntzMgr->ChangeTile(gx, gy, IDX(PYRAMIDTILE_RED_DOWN));
                         anim = "GAME_PYRAMIDDOWN";
                         toggled = true;
@@ -293,120 +293,121 @@ b32 CTileTriggerLogic::Toggle() {
         default:
             return false;
 
-        case TILEKIND_GREENPYRAMID_DOWN:
-        case TILEKIND_GREENPYRAMID_UP: {
+        case TILEKIND_GREENPYRAMID_UP:
+        case TILEKIND_GREENPYRAMID_DOWN: {
             imageSet = "GAME_GREENPYRAMIDZ";
-            if (kind == TILEKIND_GREENPYRAMID_UP) {
+            if (kind == TILEKIND_GREENPYRAMID_DOWN) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_GREENPYRAMID_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_GREENPYRAMID_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_GREEN_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_GREEN_DOWN));
             }
             break;
         }
-        case TILEKIND_PURPLEPYRAMID_DOWN:
-        case TILEKIND_PURPLEPYRAMID_UP: {
+        case TILEKIND_PURPLEPYRAMID_UP:
+        case TILEKIND_PURPLEPYRAMID_DOWN: {
             imageSet = "GAME_PURPLEPYRAMIDZ";
-            if (kind == TILEKIND_PURPLEPYRAMID_UP) {
+            if (kind == TILEKIND_PURPLEPYRAMID_DOWN) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_PURPLEPYRAMID_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_PURPLEPYRAMID_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_PURPLE_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_PURPLE_DOWN));
             }
             break;
         }
-        case TILEKIND_ORANGEPYRAMID_DOWN:
-        case TILEKIND_ORANGEPYRAMID_UP: {
+        case TILEKIND_ORANGEPYRAMID_UP:
+        case TILEKIND_ORANGEPYRAMID_DOWN: {
             imageSet = "GAME_ORANGEPYRAMIDZ";
-            if (kind == TILEKIND_ORANGEPYRAMID_UP) {
+            if (kind == TILEKIND_ORANGEPYRAMID_DOWN) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_ORANGEPYRAMID_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_ORANGEPYRAMID_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_ORANGE_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_ORANGE_DOWN));
             }
             break;
         }
-        case TILEKIND_BLACKPYRAMID_DOWN:
-        case TILEKIND_BLACKPYRAMID_UP: {
+        case TILEKIND_BLACKPYRAMID_UP:
+        case TILEKIND_BLACKPYRAMID_DOWN: {
             imageSet = "GAME_BLACKPYRAMIDZ";
-            if (kind == TILEKIND_BLACKPYRAMID_UP) {
+            if (kind == TILEKIND_BLACKPYRAMID_DOWN) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_BLACKPYRAMID_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_BLACKPYRAMID_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_BLACK_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_BLACK_DOWN));
             }
             break;
         }
-        case TILEKIND_WHITEPYRAMID_DOWN:
-        case TILEKIND_WHITEPYRAMID_UP: {
+        case TILEKIND_WHITEPYRAMID_UP:
+        case TILEKIND_WHITEPYRAMID_DOWN: {
             imageSet = "GAME_WHITEPYRAMIDZ";
-            if (kind == TILEKIND_WHITEPYRAMID_UP) {
+            if (kind == TILEKIND_WHITEPYRAMID_DOWN) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_WHITEPYRAMID_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_WHITEPYRAMID_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_WHITE_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_WHITE_DOWN));
             }
             break;
         }
-        case TILEKIND_CHECKPOINTPYRAMID_DOWN:
-        case TILEKIND_CHECKPOINTPYRAMID_UP: {
+        case TILEKIND_CHECKPOINTPYRAMID_UP:
+        case TILEKIND_CHECKPOINTPYRAMID_DOWN: {
             imageSet = "GAME_CHECKPOINTPYRAMIDZ";
-            if (kind == TILEKIND_CHECKPOINTPYRAMID_UP) {
+            if (kind == TILEKIND_CHECKPOINTPYRAMID_DOWN) {
                 anim = "GAME_PYRAMIDUP";
             } else {
                 anim = "GAME_PYRAMIDDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_CHECKPOINTPYRAMID_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY)
+                == TILEKIND_CHECKPOINTPYRAMID_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_CHECKPOINT_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(PYRAMIDTILE_CHECKPOINT_DOWN));
             }
             break;
         }
-        case TILEKIND_WATERBRIDGE_DOWN:
-        case TILEKIND_WATERBRIDGE_UP: {
+        case TILEKIND_WATERBRIDGE_UP:
+        case TILEKIND_WATERBRIDGE_DOWN: {
             imageSet = "LEVEL_WATERBRIDGE";
-            if (kind == TILEKIND_WATERBRIDGE_UP) {
+            if (kind == TILEKIND_WATERBRIDGE_DOWN) {
                 anim = "LEVEL_BRIDGEUP";
             } else {
                 anim = "LEVEL_BRIDGEDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_WATERBRIDGE_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_WATERBRIDGE_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(BRIDGETILE_WATER_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(BRIDGETILE_WATER_DOWN));
             }
             break;
         }
-        case TILEKIND_DEATHBRIDGE_DOWN:
-        case TILEKIND_DEATHBRIDGE_UP: {
+        case TILEKIND_DEATHBRIDGE_UP:
+        case TILEKIND_DEATHBRIDGE_DOWN: {
             imageSet = "LEVEL_DEATHBRIDGE";
-            if (kind == TILEKIND_DEATHBRIDGE_UP) {
+            if (kind == TILEKIND_DEATHBRIDGE_DOWN) {
                 anim = "LEVEL_BRIDGEUP";
             } else {
                 anim = "LEVEL_BRIDGEDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_DEATHBRIDGE_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_DEATHBRIDGE_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(BRIDGETILE_DEATH_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(BRIDGETILE_DEATH_DOWN));
@@ -414,30 +415,32 @@ b32 CTileTriggerLogic::Toggle() {
             break;
         }
 
-        case TILEKIND_TOGGLEWATERBRIDGE_DOWN:
-        case TILEKIND_TOGGLEWATERBRIDGE_UP: {
+        case TILEKIND_TOGGLEWATERBRIDGE_UP:
+        case TILEKIND_TOGGLEWATERBRIDGE_DOWN: {
             imageSet = "LEVEL_TOGGLEWATERBRIDGE";
-            if (kind == TILEKIND_TOGGLEWATERBRIDGE_UP) {
+            if (kind == TILEKIND_TOGGLEWATERBRIDGE_DOWN) {
                 anim = "LEVEL_BRIDGEUP";
             } else {
                 anim = "LEVEL_BRIDGEDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_TOGGLEWATERBRIDGE_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY)
+                == TILEKIND_TOGGLEWATERBRIDGE_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(BRIDGETILE_TOGGLE_WATER_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(BRIDGETILE_TOGGLE_WATER_DOWN));
             }
             break;
         }
-        case TILEKIND_TOGGLEDEATHBRIDGE_DOWN:
-        case TILEKIND_TOGGLEDEATHBRIDGE_UP: {
+        case TILEKIND_TOGGLEDEATHBRIDGE_UP:
+        case TILEKIND_TOGGLEDEATHBRIDGE_DOWN: {
             imageSet = "LEVEL_TOGGLEDEATHBRIDGE";
-            if (kind == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
+            if (kind == TILEKIND_TOGGLEDEATHBRIDGE_DOWN) {
                 anim = "LEVEL_BRIDGEUP";
             } else {
                 anim = "LEVEL_BRIDGEDOWN";
             }
-            if (world->GetLevel()->LookupTile(m_tileX, m_tileY) == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
+            if (world->GetLevel()->LookupTile(m_tileX, m_tileY)
+                == TILEKIND_TOGGLEDEATHBRIDGE_DOWN) {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(BRIDGETILE_TOGGLE_DEATH_UP));
             } else {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(BRIDGETILE_TOGGLE_DEATH_DOWN));
@@ -594,7 +597,7 @@ b32 CGiantRockLogic::Destroy() {
             0,
             x,
             y,
-            SORTKEY_INGAME_INFO,
+            SORTKEY_INGAME_ICON,
             "InGameText",
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
         );
@@ -614,17 +617,17 @@ b32 CCoveredPowerupLogic::Destroy(i32 tileKind) {
         g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, m_replacementTile);
     } else {
         switch (tileKind) {
-            case TILEKIND_COVERED_POWERUP: {
+            case TILEKIND_MOUND: {
                 CPlane* plane = g_pGruntzMgr->World()->GetLevel()->m_mainPlane;
                 i32 tile = plane->GetValue(m_tileX, m_tileY) + 1;
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, tile);
                 break;
             }
-            case TILEKIND_GAUNTLET_ROCK_B: {
+            case TILEKIND_ROCK_B: {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ROCKTILE_B_BROKEN));
                 break;
             }
-            case TILEKIND_GAUNTLET_ROCK_A: {
+            case TILEKIND_ROCK_A: {
                 g_pGruntzMgr->ChangeTile(m_tileX, m_tileY, IDX(ROCKTILE_A_BROKEN));
                 break;
             }
@@ -640,7 +643,7 @@ b32 CCoveredPowerupLogic::Destroy(i32 tileKind) {
             0,
             px,
             py,
-            SORTKEY_INGAME_INFO,
+            SORTKEY_INGAME_ICON,
             "InGameText",
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
         );
@@ -689,7 +692,7 @@ RVA(0x001128b0, 0x88)
 b32 CTileSecretTriggerLogic::Toggle() {
     i32 oldTile = m_replacementTile;
     if (oldTile == 0) {
-        g_pGruntzMgr->ReportError(IDX(IDS_DEFAULT_ERROR), IDX(TRIGSITE_SECRET_NO_TILE));
+        g_pGruntzMgr->ReportError(IDX(IDS_CONTINUE_GAME), IDX(TRIGSITE_SECRET_NO_TILE));
         return false;
     }
     CPlane* plane = g_pGruntzMgr->World()->GetLevel()->m_mainPlane;
@@ -902,24 +905,24 @@ b32 CBrickzLogic::Destroy(CGrunt* grunt) {
     switch (m_brickTile) {
         case BRICKTILE_RED_1:
             brokenBrick = BRICKTILE_RED_1;
-            newTile = BRICKTILE_CLEARED;
+            newTile = BRICKTILE_PAD;
             break;
         case BRICKTILE_BLUE_1:
             brokenBrick = BRICKTILE_BLUE_1;
-            newTile = BRICKTILE_CLEARED;
+            newTile = BRICKTILE_PAD;
             break;
         case BRICKTILE_GOLD_1:
             brokenBrick = BRICKTILE_GOLD_1;
             if (grunt != NULL) {
                 break;
             }
-            newTile = BRICKTILE_CLEARED;
+            newTile = BRICKTILE_PAD;
             break;
         case BRICKTILE_BLACK_1:
             brokenBrick = BRICKTILE_BLACK_1;
             // fall through
         case BRICKTILE_BROWN_1:
-            newTile = BRICKTILE_CLEARED;
+            newTile = BRICKTILE_PAD;
             break;
         case BRICKTILE_RED_2_TOP:
             brokenBrick = BRICKTILE_RED_1;
@@ -1067,7 +1070,7 @@ b32 CBrickzLogic::Destroy(CGrunt* grunt) {
     if (newTile != m_brickTile) {
         SetTile(newTile);
     }
-    return newTile == BRICKTILE_CLEARED;
+    return newTile == BRICKTILE_PAD;
 }
 
 RVA(0x00113420, 0x358)

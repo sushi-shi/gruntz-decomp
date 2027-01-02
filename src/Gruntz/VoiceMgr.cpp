@@ -389,10 +389,10 @@ i32 CVoiceMgr::ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId) {
     if (grunt == NULL) {
         return 0;
     }
-    if (grunt->GetPowerupType() == GRUNT_DEATHTOUCH) {
+    if (grunt->GetPowerupType() == PICKUP_DEATHTOUCH) {
         return VOICES_REAPER + cueId;
     }
-    if (grunt->GetPowerupType() == GRUNT_CONVERSION) {
+    if (grunt->GetPowerupType() == PICKUP_CONVERSION) {
         return VOICES_HAREKRISHNA + cueId;
     }
     switch (static_cast<u32>(IDX(grunt->GetActivePickupType()))) {

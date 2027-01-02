@@ -94,7 +94,7 @@ CStaticHazard::CStaticHazard(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         i32 durationMs = entry->GetDurationMs();
         m_activeWindow = g_ButeMgr.GetInt("Hazardz", "AniPad", 100) + durationMs;
     } else {
-        g_pGruntzMgr->ReportError(IDX(IDS_DEFAULT_ERROR), 0x461);
+        g_pGruntzMgr->ReportError(IDX(IDS_CONTINUE_GAME), 0x461);
     }
     if (m_object->GetDamage() == 0) {
         m_idleWindow = m_activeWindow;

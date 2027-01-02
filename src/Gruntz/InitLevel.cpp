@@ -152,16 +152,16 @@ b32 CInitLevel::Init(i32 index) {
         case QUESTLEVEL_AREA8_STAGE4:
             result = InitLevel32();
             break;
-        case QUESTLEVEL_RESERVED_33:
+        case QUESTLEVEL_AREA9_STAGE1:
             result = InitLevel33();
             break;
-        case QUESTLEVEL_RESERVED_34:
+        case QUESTLEVEL_AREA9_STAGE2:
             result = InitLevel34();
             break;
-        case QUESTLEVEL_RESERVED_35:
+        case QUESTLEVEL_AREA9_STAGE3:
             result = InitLevel35();
             break;
-        case QUESTLEVEL_RESERVED_36:
+        case QUESTLEVEL_AREA9_STAGE4:
             result = InitLevel36();
             break;
         case QUESTLEVEL_TRAINING_STAGE1:

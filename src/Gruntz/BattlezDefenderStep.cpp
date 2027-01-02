@@ -44,8 +44,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
             defender->DeletePathList();
 
             i32 blockedMask =
-                BATTLEZ_BLOCKED_TERRAIN
-                | IDX(CELL_FLAG_SWITCH | CELL_FLAG_REVEALED_POWERUP | CELL_FLAG_SPIKES);
+                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_HOLE | CELL_FLAG_SPIKEZ);
             i32 manhattanDistance =
                 abs(target->GetCurLocation().x - defender->GetCurLocation().x)
                 + abs(target->GetCurLocation().y - defender->GetCurLocation().y);
@@ -56,7 +55,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                     defender->GetCurLocation().x + 5,
                     defender->GetCurLocation().y + 5
                 );
-                blockedMask |= BRICKZ_CELL_OCCUPIED;
+                blockedMask |= IDX(CELL_FLAG_OCCUPIED);
                 m_mapMgr->SetClipRect(&searchBounds);
             }
             {
@@ -108,9 +107,8 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                     defender->DeletePathList();
                 } else {
                     defender->DeletePathList();
-                    i32 blockedMask =
-                        BATTLEZ_BLOCKED_TERRAIN
-                        | IDX(CELL_FLAG_SWITCH | CELL_FLAG_REVEALED_POWERUP | CELL_FLAG_SPIKES);
+                    i32 blockedMask = BATTLEZ_BLOCKED_TERRAIN
+                                      | IDX(CELL_FLAG_SWITCH | CELL_FLAG_HOLE | CELL_FLAG_SPIKEZ);
                     i32 manhattanDistance =
                         abs(target->GetCurLocation().x - defender->GetCurLocation().x)
                         + abs(target->GetCurLocation().y - defender->GetCurLocation().y);
@@ -121,7 +119,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                             defender->GetCurLocation().x + 5,
                             defender->GetCurLocation().y + 5
                         );
-                        blockedMask |= BRICKZ_CELL_OCCUPIED;
+                        blockedMask |= IDX(CELL_FLAG_OCCUPIED);
                         m_mapMgr->SetClipRect(&searchBounds);
                     }
                     {

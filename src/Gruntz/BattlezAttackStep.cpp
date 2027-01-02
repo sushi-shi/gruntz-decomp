@@ -52,7 +52,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                 if (unit->MoveToTile(
                         targetTile.x,
                         targetTile.y,
-                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                         0,
                         1,
                         0
@@ -98,7 +98,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                 tile.x,
                 tile.y,
                 0,
-                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                 0,
                 0
             )) {
@@ -135,7 +135,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                     tile.x,
                     tile.y,
                     0,
-                    BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+                    BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                     0,
                     0
                 )) {
@@ -173,7 +173,7 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
         m_mapMgr->SetClipRect(NULL);
         if (static_cast<u32>(unit->GetDwell()) > DWELL_REPATH_MS && unit->CoordsEmpty()) {
             i32 flags = unit->GetRouteBlockedMask();
-            unit->SetRoutePassableMask(BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER);
+            unit->SetRoutePassableMask(BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED_BRICKZ);
             CPoint tile = ScreenTile(target);
             unit->MoveToTile(tile.x, tile.y, 0, flags, 0, unit->GetRoutePassableMask());
             unit->ResetDwell();
@@ -246,7 +246,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                 } else {
                     unit->SetAiState(AISTATE_BATTLEZ_FINAL_ROUTE);
                     unit->SetRouteBlockedMask(g_battlezRouteBlockedMask);
-                    unit->SetRoutePassableMask(BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED);
+                    unit->SetRoutePassableMask(BATTLEZ_ROUTE_HOLEZ_SWITCHED);
                 }
                 return true;
             }
@@ -266,7 +266,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                 if (SquaredDistance(dx, dy) <= 16) {
                     unit->SetAiState(AISTATE_BATTLEZ_FINAL_ROUTE);
                     unit->SetRouteBlockedMask(g_battlezRouteBlockedMask);
-                    unit->SetRoutePassableMask(BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED);
+                    unit->SetRoutePassableMask(BATTLEZ_ROUTE_HOLEZ_SWITCHED);
                     break;
                 }
                 i32 blockedMask = unit->GetRouteBlockedMask();
@@ -283,17 +283,17 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     == 0) {
                     i32 previousMask = unit->GetRoutePassableMask();
                     if (previousMask == g_battlezRoutePassableMask) {
-                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_WINGZ_SHOVEL);
-                    } else if (previousMask == BATTLEZ_ROUTE_WINGZ_SHOVEL) {
-                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED);
-                    } else if (previousMask == BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED) {
-                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_OTHER_TOOLS);
-                    } else if (previousMask == BATTLEZ_ROUTE_OTHER_TOOLS) {
-                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_OTHER_TOOLS_EXPANDED);
-                    } else if (previousMask == BATTLEZ_ROUTE_OTHER_TOOLS_EXPANDED) {
-                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_ALL_TOOLS_EXPANDED);
-                    } else if (previousMask == BATTLEZ_ROUTE_ALL_TOOLS_EXPANDED) {
-                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER);
+                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_HOLEZ);
+                    } else if (previousMask == BATTLEZ_ROUTE_HOLEZ) {
+                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_HOLEZ_SWITCHED);
+                    } else if (previousMask == BATTLEZ_ROUTE_HOLEZ_SWITCHED) {
+                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_BREAKABLE);
+                    } else if (previousMask == BATTLEZ_ROUTE_BREAKABLE) {
+                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_BREAKABLE_SWITCHED);
+                    } else if (previousMask == BATTLEZ_ROUTE_BREAKABLE_SWITCHED) {
+                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED);
+                    } else if (previousMask == BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED) {
+                        unit->SetRoutePassableMask(BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED_BRICKZ);
                     }
                     unit->ResetDwell();
                     break;
@@ -315,7 +315,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     goto routeSuccess;
                 }
                 unit->ResetDwell();
-                unit->SetRoutePassableMask(BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER);
+                unit->SetRoutePassableMask(BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED_BRICKZ);
                 break;
             }
         }
@@ -347,6 +347,6 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
     unit->DeletePathList();
     unit->SetAiState(AISTATE_BATTLEZ_FINAL_ROUTE);
     unit->SetRouteBlockedMask(g_battlezRouteBlockedMask);
-    unit->SetRoutePassableMask(BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED);
+    unit->SetRoutePassableMask(BATTLEZ_ROUTE_HOLEZ_SWITCHED);
     return true;
 }

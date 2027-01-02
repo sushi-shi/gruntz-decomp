@@ -333,9 +333,9 @@ void CProjectile::Move() {
             m_targetPxX >> TILE_SHIFT_PX,
             m_targetPxY >> TILE_SHIFT_PX
         );
-        if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD)) == 0) {
+        if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_WATER_EDGE)) == 0) {
             if ((cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
-                if ((cellFlags & IDX(CELL_FLAG_REVEALED_POWERUP)) != 0) {
+                if ((cellFlags & IDX(CELL_FLAG_HOLE)) != 0) {
                     falls = true;
                 } else {
                     switch (g_pGruntzMgr->GetCurrentState()->GetLevelArea()) {
@@ -727,7 +727,7 @@ i32 CTimeBomb::Idle() {
         m_object->m_screenX >> TILE_SHIFT_PX,
         m_object->m_screenY >> TILE_SHIFT_PX
     );
-    if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
+    if ((cellFlags & BLOCKED_MASK_TERRAIN) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         g_pGruntzMgr->GetMapMgr()->ClearCellFlags(
             m_object->m_screenX >> TILE_SHIFT_PX,

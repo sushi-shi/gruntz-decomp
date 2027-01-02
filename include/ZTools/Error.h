@@ -78,10 +78,10 @@ class zErrHandler {
 
 public:
     GZ_ENUM_BEGIN(error_mode)
-        LOGGING = 1,
-        FCALL = 2,
-        QUICKEST = 4,
-        EXCEPTION = 8
+        logging = 1,
+        fcall = 2,
+        quickest = 4,
+        exception = 8
     GZ_ENUM_END(error_mode)
 
     zErrHandler(const char*);
@@ -94,15 +94,15 @@ public:
 protected:
     void log() {
         prevmode = mode;
-        mode = LOGGING;
+        mode = logging;
     }
     void callfunc() {
         prevmode = mode;
-        mode = FCALL;
+        mode = fcall;
     }
     void fast() {
         prevmode = mode;
-        mode = QUICKEST;
+        mode = quickest;
     }
     void prevstate() {
         mode = prevmode;

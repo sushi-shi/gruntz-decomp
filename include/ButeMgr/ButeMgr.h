@@ -20,15 +20,15 @@
 class CButeMgr {
 public:
     GZ_ENUM_BEGIN(SymTypes)
-        INT_TYPE = 0,
-        DWORD_TYPE = 1,
-        DOUBLE_TYPE = 2,
-        FLOAT_TYPE = 3,
-        STRING_TYPE = 4,
-        RECT_TYPE = 5,
-        POINT_TYPE = 6,
-        VECTOR_TYPE = 7,
-        RANGE_TYPE = 8
+        IntType,
+        DwordType,
+        DoubleType,
+        FloatType,
+        StringType,
+        RectType,
+        PointType,
+        VectorType,
+        RangeType
     GZ_ENUM_END(SymTypes)
 
     class CSymTabItem {
@@ -75,31 +75,31 @@ public:
         RVA(0x00172040, 0x120)
         const CSymTabItem& operator=(const CSymTabItem& sti) {
             switch (SymType) {
-                case INT_TYPE:
+                case IntType:
                     *data.i = *sti.data.i;
                     break;
-                case DWORD_TYPE:
+                case DwordType:
                     *data.dw = *sti.data.dw;
                     break;
-                case DOUBLE_TYPE:
+                case DoubleType:
                     *data.d = *sti.data.d;
                     break;
-                case FLOAT_TYPE:
+                case FloatType:
                     *data.f = *sti.data.f;
                     break;
-                case STRING_TYPE:
+                case StringType:
                     *data.s = *sti.data.s;
                     break;
-                case RECT_TYPE:
+                case RectType:
                     *data.r = *sti.data.r;
                     break;
-                case POINT_TYPE:
+                case PointType:
                     *data.point = *sti.data.point;
                     break;
-                case VECTOR_TYPE:
+                case VectorType:
                     *data.v = *sti.data.v;
                     break;
-                case RANGE_TYPE:
+                case RangeType:
                     *data.range = *sti.data.range;
                     break;
             }
@@ -108,31 +108,31 @@ public:
 
         ~CSymTabItem() {
             switch (SymType) {
-                case INT_TYPE:
+                case IntType:
                     delete data.i;
                     break;
-                case DWORD_TYPE:
+                case DwordType:
                     delete data.dw;
                     break;
-                case DOUBLE_TYPE:
+                case DoubleType:
                     delete data.d;
                     break;
-                case FLOAT_TYPE:
+                case FloatType:
                     delete data.f;
                     break;
-                case STRING_TYPE:
+                case StringType:
                     delete data.s;
                     break;
-                case RECT_TYPE:
+                case RectType:
                     delete data.r;
                     break;
-                case POINT_TYPE:
+                case PointType:
                     delete data.point;
                     break;
-                case VECTOR_TYPE:
+                case VectorType:
                     delete data.v;
                     break;
-                case RANGE_TYPE:
+                case RangeType:
                     delete data.range;
                     break;
             }

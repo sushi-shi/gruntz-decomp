@@ -163,7 +163,7 @@ b32 CState::LoadScreen(
 
     char resourcePath[64];
     sprintf(resourcePath, "\\SCREENZ\\%s", titleName);
-    CRezItm* imageResource = StateResources()->GetRezFromPath(resourcePath, IMGTAG_XCP);
+    CRezItm* imageResource = StateResources()->GetRezFromPath(resourcePath, REZ_TAG_PCX);
     if (imageResource == NULL) {
         return false;
     }
@@ -491,7 +491,7 @@ b32 CState::LoadPreviewImage(char* imageName, b32 present, i32 unused3, i32 unus
     }
     char resourcePath[64];
     sprintf(resourcePath, "\\SCREENZ\\%s", imageName);
-    CRezItm* imageResource = StateResources()->GetRezFromPath(resourcePath, IMGTAG_XCP);
+    CRezItm* imageResource = StateResources()->GetRezFromPath(resourcePath, REZ_TAG_PCX);
     if (imageResource == NULL) {
         return false;
     }

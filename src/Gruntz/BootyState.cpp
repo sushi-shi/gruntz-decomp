@@ -1099,7 +1099,7 @@ b32 CBootyState::InitWarp() {
     if (g_pGruntzMgr->GetStatsMgr()->IsCustomLevel()) {
         return true;
     }
-    if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
+    if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_AREA_LAST)) {
         return true;
     }
     CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_ORANGE), false);
@@ -1142,7 +1142,7 @@ b32 CBootyState::UpdateWarp() {
     if (g_pGruntzMgr->GetStatsMgr()->IsCustomLevel()) {
         return true;
     }
-    if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
+    if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_AREA_LAST)) {
         return true;
     }
     if (m_warpLetterIndex >= WARPLETTER_COUNT) {
@@ -1150,7 +1150,7 @@ b32 CBootyState::UpdateWarp() {
     }
 
     if (m_skipAnimations) {
-        if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)) {
+        if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_AREA_LAST)) {
             for (i32 i = 0; i < WARPLETTER_COUNT; i++) {
                 if (i
                     <= (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() - 1) % QUESTLEVEL_PER_AREA) {
@@ -1420,7 +1420,7 @@ b32 CBootyState::OnUpdate() {
             if (!m_completionHintHandled && !g_pGruntzMgr->GetStatsMgr()->IsCustomLevel()) {
                 CString text;
                 RECT rect;
-                if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
+                if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_AREA_LAST)) {
                     if (g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()) {
                         text = "You have completed training! Now, grab the pebble from my hand.";
                     } else {
@@ -1579,7 +1579,7 @@ void CBootyState::UpdateText() {
     if (!g_pGruntzMgr->GetStatsMgr()->IsCustomLevel() && m_completionHintVisible) {
         CString text;
         RECT rect;
-        if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_LAST)) {
+        if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() > IDX(QUESTLEVEL_AREA_LAST)) {
             if (g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()) {
                 text = "You have completed training! Now, grab the pebble from my hand.";
             } else {
@@ -1640,7 +1640,7 @@ b32 CBootyState::HandleContinueInput() {
         if (!m_showAreaSummary && g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()) {
             m_showAreaSummary = true;
             g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GRUNTZ_WANDGRUNT_WANDZGRUNTI3A");
-            if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)) {
+            if (g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_AREA_LAST)) {
                 for (i = 0; i < WARPLETTER_COUNT; i++) {
                     m_letterIcons[i]->Hide();
                     m_letterGruntSprites[i]->SetScreenX(s_warpLetterX[i]);
@@ -1683,7 +1683,7 @@ b32 CBootyState::HandleContinueInput() {
             return true;
         }
         if (m_showAreaSummary && g_pGruntzMgr->GetStatsMgr()->IsCurrentAreaComplete()
-            && g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_LAST)
+            && g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() < IDX(QUESTLEVEL_AREA_LAST)
             && m_sequencePhase == BOOTYSEQ_FINISHED
             && g_pGruntzMgr->GetStatsMgr()->GotAllWarpLetters()) {
             if (!ShowSecretz()) {

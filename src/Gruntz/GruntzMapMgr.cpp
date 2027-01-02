@@ -70,10 +70,10 @@ i32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
 
             if (g_pGruntzMgr->IsEasyMode()) {
                 BridgeTileId bridgeTile = static_cast<BridgeTileId>(tileId);
-                if (bridgeTile == BRIDGETILE_WATER_UP_ALT) {
+                if (bridgeTile == BRIDGETILE_CRUMBLE_WATER) {
                     grid->SetValue(tileX, tileY, IDX(BRIDGETILE_WATER_UP));
                     tileId = IDX(BRIDGETILE_WATER_UP);
-                } else if (bridgeTile == BRIDGETILE_DEATH_UP_ALT) {
+                } else if (bridgeTile == BRIDGETILE_CRUMBLE_DEATH) {
                     grid->SetValue(tileX, tileY, IDX(BRIDGETILE_DEATH_UP));
                     tileId = IDX(BRIDGETILE_DEATH_UP);
                 }
@@ -253,18 +253,18 @@ i32 CGruntzMapMgr::FindPathWithEndpointOverrides(
         || static_cast<u32>(goalX) >= GetWidth() || static_cast<u32>(goalY) >= GetHeight()) {
         return 0;
     }
-    b32 goalWasOccupied = (CellFlagsAtUnchecked(goalX, goalY) & BRICKZ_CELL_OCCUPIED) != 0;
+    b32 goalWasOccupied = (CellFlagsAtUnchecked(goalX, goalY) & IDX(CELL_FLAG_OCCUPIED)) != 0;
     i32 savedStartOccupantId = m_rows[startY][startX].m_occupantId;
     i32 savedGoalOccupantId = m_rows[goalY][goalX].m_occupantId;
     i32 savedStartFlags = CellFlagsAtUnchecked(startX, startY);
     i32 savedGoalFlags = CellFlagsAtUnchecked(goalX, goalY);
     if (goalWasOccupied != 0) {
-        CellFlagsAtUnchecked(goalX, goalY) &= BRICKZ_CELL_UNOCCUPIED_MASK;
+        CellFlagsAtUnchecked(goalX, goalY) &= ~IDX(CELL_FLAG_OCCUPIED);
     }
 
     m_rows[startY][startX].m_occupantId = -1;
     m_rows[goalY][goalX].m_occupantId = -1;
-    m_edgeMask = blockedMask & BRICKZ_CELL_OCCUPIED;
+    m_edgeMask = blockedMask & IDX(CELL_FLAG_OCCUPIED);
     if (clearEndpointFlags != 0) {
         CellFlagsAtUnchecked(startX, startY) = 0;
         CellFlagsAtUnchecked(goalX, goalY) = 0;
@@ -274,7 +274,7 @@ i32 CGruntzMapMgr::FindPathWithEndpointOverrides(
         CPoint(goalX, goalY),
         outPath,
         blockedMask,
-        BRICKZ_CELL_ROUTE_MASKB,
+        IDX(CELL_FLAG_NO_DIAGONAL),
         passableMask
     );
     m_edgeMask = 0;
@@ -285,7 +285,7 @@ i32 CGruntzMapMgr::FindPathWithEndpointOverrides(
         CellFlagsAtUnchecked(goalX, goalY) = savedGoalFlags;
     }
     if (goalWasOccupied != 0) {
-        CellFlagsAtUnchecked(goalX, goalY) |= BRICKZ_CELL_OCCUPIED;
+        CellFlagsAtUnchecked(goalX, goalY) |= IDX(CELL_FLAG_OCCUPIED);
     }
     return blockedMask;
 }

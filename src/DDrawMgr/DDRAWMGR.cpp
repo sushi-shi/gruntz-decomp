@@ -918,7 +918,7 @@ CDirectDrawMgr::SetDisplayMode(i32 width, i32 height, ColorDepth bpp, i32 refres
     }
     if (!ComputeColorMasks()) {
         hr = DDERR_GENERIC;
-        SetInitError(DDRAWERR_COLOR_MASKS);
+        SetInitError(DDRAWERR_RGB_FORMAT);
     }
     return hr;
 }

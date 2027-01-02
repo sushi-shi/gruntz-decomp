@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDSurface.h>
-#include <Gruntz/StateId.h>
 #include <Ints.h>
 #include <Wap32/WapObj.h>
 

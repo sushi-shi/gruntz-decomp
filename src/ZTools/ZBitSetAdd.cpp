@@ -8,7 +8,7 @@
 RVA(0x00193640, 0x40)
 zBitSet& zBitSet::extend(u32 idx) {
     if (realloc(idx + 1)) {
-        body()[idx >> BITARRAY_WORD_SHIFT] |= 1u << (idx & BITARRAY_BIT_MASK);
+        body()[idx >> 5] |= 1u << (idx & 31);
     }
     return *this;
 }
@@ -22,7 +22,7 @@ zBitSet& zBitSet::operator+=(const zBitSet& that) {
             return *this;
         }
     }
-    i32 nwords = (that.max + 1) >> BITARRAY_WORD_SHIFT;
+    i32 nwords = (that.max + 1) >> 5;
     const u32* obuf = that.body();
     u32* tbuf = body();
     for (i32 i = 0; i < nwords; i++) {

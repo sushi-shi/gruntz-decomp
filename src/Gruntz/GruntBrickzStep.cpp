@@ -136,9 +136,9 @@ b32 CGrunt::UpdateBrickz() {
             for (i32 row = search.top; row < search.bottom; row++) {
                 MapCell* cell = &grid->m_rows[row][search.left];
                 for (i32 col = search.left; col < search.right; col++) {
-                    if ((cell->m_flags & IDX(CELL_FLAG_HIDDEN_POWERUP)) != 0
-                        || cell->m_tileKind == TILEKIND_GAUNTLET_BRICK_A
-                        || cell->m_tileKind == TILEKIND_GAUNTLET_BRICK_B) {
+                    if ((cell->m_flags & IDX(CELL_FLAG_BRICK_PAD)) != 0
+                        || cell->m_tileKind == TILEKIND_BRICKZ_1_HIGH
+                        || cell->m_tileKind == TILEKIND_BRICKZ_2_HIGH) {
                         i32 distance = abs(row - tileY) + abs(col - tileX);
                         if (distance < best) {
                             best = distance;
@@ -172,9 +172,8 @@ b32 CGrunt::UpdateBrickz() {
     i32 col = step->x;
     i32 row = step->y;
     MapCell& cell = grid->CellAtUnchecked(step->x, step->y);
-    if ((cell.m_flags & IDX(CELL_FLAG_HIDDEN_POWERUP)) != 0
-        || cell.m_tileKind == TILEKIND_GAUNTLET_BRICK_A
-        || cell.m_tileKind == TILEKIND_GAUNTLET_BRICK_B) {
+    if ((cell.m_flags & IDX(CELL_FLAG_BRICK_PAD)) != 0 || cell.m_tileKind == TILEKIND_BRICKZ_1_HIGH
+        || cell.m_tileKind == TILEKIND_BRICKZ_2_HIGH) {
         m_gruntMgr->UseTool(m_playerIndex, m_unitIndex, TileCenterPixel(col), TileCenterPixel(row));
         StopGrunt(1, 1);
         ResetDwell();

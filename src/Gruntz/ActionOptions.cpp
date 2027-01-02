@@ -257,12 +257,12 @@ i32 CActionOptions::GetAction(i32 mx, i32 my) {
     i32 xlo = x0 - 0x18;
     if (mx < x0 && mx >= xlo && my < yhi && my >= ylo
         && m_buttonState[0] != ACTIONOPTION_DISABLED) {
-        return ACTIONOPTION_HIT_PRIMARY;
+        return ACTIONOPTION_HIT_TOOL;
     }
 
     if (mx < x0 + 0x18 && mx >= x0 && my < yhi && my >= ylo
         && m_buttonState[1] != ACTIONOPTION_DISABLED) {
-        return ACTIONOPTION_HIT_SECONDARY;
+        return ACTIONOPTION_HIT_TOY;
     }
     return ACTIONOPTION_HIT_NONE;
 }

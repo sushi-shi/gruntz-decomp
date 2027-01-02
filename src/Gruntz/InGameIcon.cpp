@@ -35,7 +35,7 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/WapSerializationInline.h>
-#include <Gruntz/WarpStoneFragment.h>
+#include <Gruntz/WarpStonePiece.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
 #include <Wap/Sound.h>
@@ -80,7 +80,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     CPoint pos = ScreenPos(m_object);
     m_object->m_screenX = (pos.x & ~TILE_MASK_PX) + TILE_HALF_PX;
     GetOwnObject()->m_screenY = (pos.y & ~TILE_MASK_PX) + TILE_HALF_PX;
-    m_object->SetSortKey(SORTKEY_INGAME_INFO);
+    m_object->SetSortKey(SORTKEY_INGAME_ICON);
 
     SET_ANIMATION_ACT("A");
     SwitchAnimationByName("GAME_CYCLE100", false);
@@ -156,25 +156,25 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ1") == 0) {
             m_object->m_smarts = IDX(PICKUP_WARPSTONE);
-            m_object->m_health = IDX(WARPSTONE_FRAGMENT_FIRST);
+            m_object->m_health = IDX(WARPSTONE_PIECE_FIRST);
             static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
                 ->SetWarpStonePosition(0, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ2") == 0) {
             m_object->m_smarts = IDX(PICKUP_WARPSTONE);
-            m_object->m_health = IDX(WARPSTONE_FRAGMENT_SECOND);
+            m_object->m_health = IDX(WARPSTONE_PIECE_SECOND);
             static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
                 ->SetWarpStonePosition(1, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ3") == 0) {
             m_object->m_smarts = IDX(PICKUP_WARPSTONE);
-            m_object->m_health = IDX(WARPSTONE_FRAGMENT_THIRD);
+            m_object->m_health = IDX(WARPSTONE_PIECE_THIRD);
             static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
                 ->SetWarpStonePosition(2, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
         } else if (name.Compare("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ4") == 0) {
             m_object->m_smarts = IDX(PICKUP_WARPSTONE);
-            m_object->m_health = IDX(WARPSTONE_FRAGMENT_FOURTH);
+            m_object->m_health = IDX(WARPSTONE_PIECE_FOURTH);
             static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
                 ->SetWarpStonePosition(3, m_object->m_screenX, m_object->m_screenY);
             SetPickupSoundCue("GAME_TREASURE");
@@ -326,7 +326,7 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
             0,
             ScreenPos(m_object).x,
             ScreenPos(m_object).y,
-            SORTKEY_INGAME_INFO_FX,
+            SORTKEY_INGAME_ICON_FX,
             "SimpleAnimation",
             WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
         );
@@ -448,7 +448,7 @@ void CToyPeek::BuildStateMap() {
 RVA(0x00098140, 0x18e)
 CToyPeek::CToyPeek(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     GetOwnObject()->m_screenY = ScreenPos(m_object).y - TOY_PEEK_RISE_PX;
-    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_SPRITE);
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", m_object->GetSmarts());
     m_countdownTiming.Start(TOY_PEEK_DURATION_MS);
     SET_ANIMATION_ACT("A");
@@ -482,7 +482,7 @@ i32 CInGameIcon::Idle() {
         CPoint tile;
         GetScreenTile(&tile);
         i32 cellFlags = tileGrid->CellFlagsAt(tile.x, tile.y);
-        if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
+        if ((cellFlags & BLOCKED_MASK_TERRAIN) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
             g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(tile.x, tile.y, 0);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
         }
@@ -666,7 +666,7 @@ CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     }
 
     CENTER_OBJECT_ON_TILE(m_object);
-    m_object->SetSortKey(SORTKEY_INGAME_INFO);
+    m_object->SetSortKey(SORTKEY_INGAME_ICON);
     m_lastReaderPlayerIndex = -1;
     m_lastReaderUnitIndex = -1;
 }

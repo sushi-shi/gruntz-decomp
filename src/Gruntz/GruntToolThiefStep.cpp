@@ -139,7 +139,7 @@ b32 CGrunt::UpdateToolThief() {
                         && ACTIVE_OR_SAVED_TOOL_OF(candidate, active) != PICKUP_WARPSTONE
                         && ACTIVE_OR_SAVED_TOOL_OF(candidate, active) != PICKUP_BOMB) {
                         b32 seekable = true;
-                        if (candidate->GetPowerupType() == GRUNT_GHOST) {
+                        if (candidate->GetPowerupType() == PICKUP_GHOST) {
                             seekable = false;
                         }
                         if (ACTIVE_OR_SAVED_TOOL_OF(candidate, active) == PICKUP_WARPSTONE) {

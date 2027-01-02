@@ -5,15 +5,15 @@
 #include <Gruntz/Grunt.h>
 
 #define ACTIVE_OR_SAVED_TOOL(grunt)                                                                \
-    ((grunt->GetActivePickupType() <= PICKUP_EQUIPPABLE_LAST) ? grunt->GetActivePickupType()       \
-                                                              : grunt->GetSavedToolType())
+    ((grunt->GetActivePickupType() <= PICKUP_TOOLZ_LAST) ? grunt->GetActivePickupType()            \
+                                                         : grunt->GetSavedToolType())
 
 #define SAVED_OR_ACTIVE_TOOL(grunt)                                                                \
-    ((grunt->GetActivePickupType() > PICKUP_EQUIPPABLE_LAST) ? grunt->GetSavedToolType()           \
-                                                             : grunt->GetActivePickupType())
+    ((grunt->GetActivePickupType() > PICKUP_TOOLZ_LAST) ? grunt->GetSavedToolType()                \
+                                                        : grunt->GetActivePickupType())
 
 #define ACTIVE_OR_SAVED_TOOL_OF(grunt, activePickupType)                                           \
-    ((activePickupType <= PICKUP_EQUIPPABLE_LAST) ? activePickupType : grunt->GetSavedToolType())
+    ((activePickupType <= PICKUP_TOOLZ_LAST) ? activePickupType : grunt->GetSavedToolType())
 
 #define ADD_BATTLEZ_TRAVERSAL_FLAGS(grunt, flags)                                                  \
     {                                                                                              \

@@ -13,8 +13,4 @@ GZ_ENUM_BEGIN_SPLIT(PcxBitsPerPlane, u8)
     PCX_BITS_PER_PLANE_8 = 8
 GZ_ENUM_END_SPLIT(PcxBitsPerPlane, u8)
 
-GZ_ENUM_CONST_BEGIN(PcxFormatConstants)
-    PCX_HEADER_SIZE = 0x80
-GZ_ENUM_CONST_END(PcxFormatConstants)
-
 #endif // IMAGE_PCXFORMAT_H

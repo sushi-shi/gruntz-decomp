@@ -95,7 +95,7 @@ RVA_DYNINIT(0x00059200, 0x1a, None)
 
 // Percent of health lost: [defender's tool][attacker's tool].
 DATA(0x001e9788)
-static const u8 s_toolDamage[IDX(PICKUP_EQUIPPABLE_END)][IDX(PICKUP_EQUIPPABLE_END)] = {
+static const u8 s_toolDamage[IDX(PICKUP_TOOLZ_END)][IDX(PICKUP_TOOLZ_END)] = {
     {5, 100, 30, 20, 40, 25, 5, 10, 15, 50, 5, 40, 5, 30, 25, 20, 50, 100, 10, 0, 100, 100, 10},
     {100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100,
      100, 100, 100, 100, 100, 100, 100, 0,   100, 100, 100},
@@ -143,7 +143,7 @@ b32 CGrunt::HandleCombatContact(
                 m_arrivalCell.x = otherPlayerIndex;
                 m_arrivalCell.y = otherUnitIndex;
                 break;
-            case AI_HITANDRUNNER:
+            case AI_CHEAPCHASER:
                 m_arrivalCell.x = otherPlayerIndex;
                 m_arrivalCell.y = otherUnitIndex;
                 m_aiState = AISTATE_ATTACK;
@@ -224,11 +224,11 @@ b32 CGrunt::OnStruck(
     b32 fromProjectile,
     i32 attackerPowerupType
 ) {
-    if (GetPowerupType() == GRUNT_INVULNERABLE && GetActivePickupType() != PICKUP_BOMB) {
+    if (GetPowerupType() == PICKUP_INVULNERABILITY && GetActivePickupType() != PICKUP_BOMB) {
         return true;
     }
 
-    if (attackerPowerupType == IDX(GRUNT_CONVERSION)) {
+    if (attackerPowerupType == IDX(PICKUP_CONVERSION)) {
         CGrunt* enemy = m_gruntMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
         if (enemy != NULL
             && m_gruntMgr->ConvertGrunt(
@@ -253,9 +253,9 @@ b32 CGrunt::OnStruck(
         damage = halfDamage + halfDamage % 5;
     }
 
-    if (attackerPowerupType == IDX(GRUNT_DEATHTOUCH)) {
+    if (attackerPowerupType == IDX(PICKUP_DEATHTOUCH)) {
         damage = HEALTH_FULL;
-    } else if (m_powerupType == GRUNT_REACTIVEARMOR) {
+    } else if (m_powerupType == PICKUP_REACTIVEARMOR) {
         damage = static_cast<i32>(static_cast<float>(damage) * DATA_COMPGEN(0x001e999c, 0.25f));
         if (fromProjectile == false) {
             CGrunt* enemy = m_gruntMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
@@ -283,7 +283,7 @@ b32 CGrunt::OnStruck(
 
     if (::PtInRect(g_pGruntzMgr->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
         CSound* cue;
-        if (attackerPowerupType == IDX(GRUNT_DEATHTOUCH)) {
+        if (attackerPowerupType == IDX(PICKUP_DEATHTOUCH)) {
             cue = g_pGruntzMgr->World()->GetSoundMgr()->GetSound("GAME_DEATHTOUCHHIT");
         } else if (attackKind == IDX(PICKUP_NERFGUN) || attackKind == IDX(PICKUP_GLOVEZ)
                    || attackKind == IDX(PICKUP_WINGZ)) {
@@ -591,7 +591,7 @@ b32 CGrunt::OnStruck(
             m_tilePx.y >> TILE_SHIFT_PX,
             newPos.x >> TILE_SHIFT_PX,
             newPos.y >> TILE_SHIFT_PX,
-            m_blockedMask | BRICKZ_CELL_OCCUPIED,
+            m_blockedMask | IDX(CELL_FLAG_OCCUPIED),
             m_passableMask | PASSABLE_FLAGS_INVOLUNTARY
         )) {
         return true;

@@ -297,12 +297,12 @@ i32 CDroppedObject::Dropping() {
         i32 x = m_object->m_screenX;
         i32 cellFlags =
             g_pGruntzMgr->GetMapMgr()->CellFlagsAt(x >> TILE_SHIFT_PX, m_landY >> TILE_SHIFT_PX);
-        if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD)) == 0) {
+        if ((cellFlags & IDX(CELL_FLAG_WATER | CELL_FLAG_WATER_EDGE)) == 0) {
             if ((cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
                 // Retail bug: this is never true, since the death flag is set here, too.
                 // CProjectile asks for the one flag with &. An object that lands in a hole makes a
                 // splash and does not vanish in it.
-                if (cellFlags == IDX(CELL_FLAG_REVEALED_POWERUP)) {
+                if (cellFlags == IDX(CELL_FLAG_HOLE)) {
                     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                 } else {
                     switch (g_pGruntzMgr->GetCurrentState()->GetLevelArea()) {

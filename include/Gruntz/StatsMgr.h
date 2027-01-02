@@ -12,9 +12,10 @@
 #include <Ints.h>
 
 GZ_ENUM_CONST_BEGIN(PickupStatCounts)
-    STATS_TOOL_COUNT = IDX(PICKUP_EQUIPPABLE_LAST) - IDX(PICKUP_EQUIPPABLE_FIRST) + 1,
+    STATS_TOOL_COUNT = IDX(PICKUP_TOOLZ_LAST) - IDX(PICKUP_TOOLZ_FIRST) + 1,
     STATS_TOY_COUNT = IDX(PICKUP_TOYZ_LAST) - IDX(PICKUP_TOYZ_FIRST) + 1,
-    STATS_TIMED_POWERUP_COUNT = IDX(PICKUP_TIMEDPOWERUP_LAST) - IDX(PICKUP_TIMEDPOWERUP_FIRST) + 1,
+    STATS_TIMED_POWERUP_COUNT =
+        IDX(PICKUP_TIMED_POWERUPZ_LAST) - IDX(PICKUP_TIMED_POWERUPZ_FIRST) + 1,
     STATS_CURSE_COUNT = IDX(PICKUP_CURSEZ_LAST) - IDX(PICKUP_CURSEZ_FIRST) + 1
 GZ_ENUM_CONST_END(PickupStatCounts)
 
@@ -79,13 +80,13 @@ public:
         ++m_secretsFound;
     }
     void RecordToolPickup(i32 playerIndex, PickupType type) {
-        m_toolPickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_EQUIPPABLE_FIRST)]++;
+        m_toolPickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_TOOLZ_FIRST)]++;
     }
     void RecordToyPickup(i32 playerIndex, PickupType type) {
         m_toyPickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_TOYZ_FIRST)]++;
     }
     void RecordTimedPowerupPickup(i32 playerIndex, PickupType type) {
-        m_timedPowerupPickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_TIMEDPOWERUP_FIRST)]++;
+        m_timedPowerupPickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_TIMED_POWERUPZ_FIRST)]++;
     }
     void RecordCursePickup(i32 playerIndex, PickupType type) {
         m_cursePickupsByPlayer[playerIndex][IDX(type) - IDX(PICKUP_CURSEZ_FIRST)]++;
@@ -134,7 +135,7 @@ public:
                 bestIndex = i;
             }
         }
-        return static_cast<PickupType>(bestIndex + IDX(PICKUP_EQUIPPABLE_FIRST));
+        return static_cast<PickupType>(bestIndex + IDX(PICKUP_TOOLZ_FIRST));
     }
 
     PickupType GetMostCollectedToy(i32 playerIndex) const {
@@ -158,7 +159,7 @@ public:
                 bestIndex = i;
             }
         }
-        return static_cast<PickupType>(bestIndex + IDX(PICKUP_TIMEDPOWERUP_FIRST));
+        return static_cast<PickupType>(bestIndex + IDX(PICKUP_TIMED_POWERUPZ_FIRST));
     }
 
     PickupType GetMostCollectedCurse(i32 playerIndex) const {

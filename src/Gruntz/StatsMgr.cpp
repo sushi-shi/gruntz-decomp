@@ -80,7 +80,7 @@ void CStatsMgr::Reset() {
 RVA(0x000fcad0, 0x53)
 void CStatsMgr::SetLevel(i32 levelNumber) {
     m_levelNumber = levelNumber;
-    if (levelNumber > IDX(QUESTLEVEL_LAST)) {
+    if (levelNumber > IDX(QUESTLEVEL_AREA_LAST)) {
         m_currentAreaComplete = false;
         return;
     }

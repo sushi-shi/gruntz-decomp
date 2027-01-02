@@ -21,7 +21,7 @@
 #include <Gruntz/TargetSelectionKind.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/TriggerGridDimensions.h>
-#include <Gruntz/WarpStoneFragment.h>
+#include <Gruntz/WarpStonePiece.h>
 #include <Ints.h>
 #include <Wwd/AnimationEventCode.h>
 
@@ -108,7 +108,7 @@ public:
     b32 DrawActionOptions();
 
     b32 HasWarpStone(i32 fragment);
-    void AddWarpStoneFragment(WarpStoneFragment fragment) {
+    void AddWarpStoneFragment(WarpStonePiece fragment) {
         m_collectedWarpStoneFragments.Add(static_cast<u8>(IDX(fragment)));
     }
 

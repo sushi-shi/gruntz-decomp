@@ -23,9 +23,9 @@ b32 CVirtPage::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_flags = flags;
     if (!CPage::Init(w, h, bpp)) {
         if (m_id == IDX(DDRAW_PAGE_BACK)) {
-            GetWorld()->SetInitError(WORLDERR_FRONT_DIMENSIONS);
+            GetWorld()->SetInitError(WORLDERR_WORK_PAGE_INIT);
         } else {
-            GetWorld()->SetInitError(WORLDERR_BACK_DIMENSIONS);
+            GetWorld()->SetInitError(WORLDERR_BACKGROUND_PAGE_INIT);
         }
         return false;
     }
@@ -36,7 +36,7 @@ b32 CVirtPage::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
             DDSCAPS_BACKBUFFER
         );
         if (m_surface == NULL) {
-            GetWorld()->SetInitError(WORLDERR_FRONT_SURFACE_COPY);
+            GetWorld()->SetInitError(WORLDERR_WORK_PAGE_SURFACE);
             return false;
         }
     }
@@ -48,7 +48,7 @@ b32 CVirtPage::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
             m_surface = GetWorld()->GetDirectDrawMgr()->CreateKeyedSurface(w, h, BPP_UNSET, 0, -1);
         }
         if (m_surface == NULL) {
-            GetWorld()->SetInitError(WORLDERR_BACK_SURFACE_CREATE);
+            GetWorld()->SetInitError(WORLDERR_BACKGROUND_PAGE_SURFACE);
             return false;
         }
     }

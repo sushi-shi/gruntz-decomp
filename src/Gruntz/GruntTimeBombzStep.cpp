@@ -76,12 +76,10 @@ b32 CGrunt::UpdateTimeBombz() {
                     if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                         CPoint targetTile = ScreenTile(enemy);
                         if (!MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), 1, 0)) {
-                            m_passableMask |=
-                                IDX(CELL_FLAG_GAUNTLET_BRICK) | IDX(CELL_FLAG_BREAKABLE);
+                            m_passableMask |= IDX(CELL_FLAG_BRICKZ) | IDX(CELL_FLAG_BREAKABLE);
                             CPoint retryTile = ScreenTile(enemy);
                             MoveToTile(retryTile.x, retryTile.y, 0, GetBlockedMask(), 1, 0);
-                            m_passableMask &=
-                                ~(IDX(CELL_FLAG_GAUNTLET_BRICK) | IDX(CELL_FLAG_BREAKABLE));
+                            m_passableMask &= ~(IDX(CELL_FLAG_BRICKZ) | IDX(CELL_FLAG_BREAKABLE));
                         }
                         ResetDwell();
                         if (m_enemyDetectVoicePending != false) {
@@ -133,7 +131,7 @@ b32 CGrunt::UpdateTimeBombz() {
                     CMapMgr* grid = g_pGruntzMgr->GetMapMgr();
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(col, row)) {
                         i32 flags = grid->CellFlagsAt(col, row);
-                        if ((flags & BRICKZ_BLOCKED_MASK) == 0) {
+                        if ((flags & BLOCKED_MASK_TERRAIN) == 0) {
                             if (MoveToTile(col, row, 0, GetBlockedMask(), 1, 0)) {
                                 m_aiState = AISTATE_COOLDOWN;
                                 ResetDwell();

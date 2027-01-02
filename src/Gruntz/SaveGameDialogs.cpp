@@ -517,7 +517,7 @@ b32 Save_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame) {
 }
 
 static inline b32 IsTrainingLevel(i32 level) {
-    return level > IDX(QUESTLEVEL_LAST) && level < IDX(QUESTLEVEL_TRAINING_END);
+    return level > IDX(QUESTLEVEL_AREA_LAST) && level < IDX(QUESTLEVEL_TRAINING_END);
 }
 
 RVA(0x000e44e0, 0x2b2)
@@ -534,7 +534,7 @@ void Info_InitDialog(HWND hDlg, CSaveMgr* saveGame, SaveSlot* slot) {
         wsprintfA(
             title,
             "Questz: Stage %d of %s",
-            IsTrainingLevel(level) ? level - IDX(QUESTLEVEL_LAST)
+            IsTrainingLevel(level) ? level - IDX(QUESTLEVEL_AREA_LAST)
                                    : (level - 1) % QUESTLEVEL_PER_AREA + 1,
             IsTrainingLevel(level)
                 ? static_cast<const char*>(CString("Training"))

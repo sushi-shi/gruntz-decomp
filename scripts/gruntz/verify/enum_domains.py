@@ -9,7 +9,8 @@ Ported invariants (https://github.com/sushi-shi/gruntz-decomp/blob/b27b05deb249e
   4. EXPLICIT ENUMERATOR VALUES (warning only).
   5. RANGE TESTS NAME A BOUNDARY, NOT A MEMBER (fatal; the fix is a RENAME at
      the compared value - the compare FORM is load-bearing).
-  6. Enumerators are SCREAMING_SNAKE (fatal).
+  6. Enumerators are SCREAMING_SNAKE (fatal), except those of ORIGINAL_SPELLING,
+     which surviving Monolith source spells otherwise.
 
     python3 -m gruntz.verify.enum_domains [--gate] [-v]
 """
@@ -21,6 +22,12 @@ import re
 
 from gruntz.core.paths import REPO
 from gruntz.verify.srcscan import blank_comments, source_files
+
+# Domains whose enumerators are spelled as in Monolith's own headers, which
+# outranks the style rule. ztools.h: error_mode, cleanup_behaviour and
+# marker_validity; ButeMgr.h: SymTypes.
+ORIGINAL_SPELLING = frozenset({"SymTypes", "cleanup_behaviour", "error_mode",
+                               "marker_validity"})
 
 DECL = re.compile(r"\bGZ_ENUM_BEGIN\(\s*(\w+)\s*\)")
 DECL_SPLIT = re.compile(r"\bGZ_ENUM_BEGIN_SPLIT\(\s*(\w+)\s*,\s*(\w+)\s*\)")
@@ -131,6 +138,8 @@ def audit(only=None):
                     warn.append(f"{r}: {name}::{em.group(1)} has no explicit "
                                 f"value")
         for dom, _kind, _st, body in domain_blocks(t):
+            if dom in ORIGINAL_SPELLING:
+                continue
             for em in re.finditer(r"^[ \t]*([A-Za-z_]\w*)[ \t]*=", body, re.M):
                 name = em.group(1)
                 if not re.fullmatch(r"[A-Z][A-Z0-9_]*", name):

@@ -20,7 +20,7 @@ RVA_DYNINIT(0x0016e6a0, 0x26, g_actIds)
 RVA_DYNINIT(0x0016e6d0, 0xe, g_actIds)
 RVA_DYNINIT(0x0016e6e0, 0x3e, g_actIds)
 DATA(0x002bf620)
-zSymTab<i32> g_actIds(zPtrColl::PASSIVE);
+zSymTab<i32> g_actIds(zPtrColl::passive);
 
 RVA_DYNINIT(0x0016e720, 0xa, g_actNames)
 RVA_DYNINIT(0x0016e730, 0x51, g_actNames)

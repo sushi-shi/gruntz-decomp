@@ -97,10 +97,10 @@ b32 __cdecl GameSerializationCallback(
     }
 
     switch (mode) {
-        case SERIAL_SNAPSHOT_BEGIN:
+        case SERIAL_BEGIN_SAVE:
             archive->Write(g_saveGameInfo, sizeof(g_saveGameInfo));
             break;
-        case SERIAL_RESTORE_BEGIN:
+        case SERIAL_BEGIN_LOAD:
             archive->Read(g_saveGameInfo, sizeof(g_saveGameInfo));
             break;
         case SERIAL_CREATE: {

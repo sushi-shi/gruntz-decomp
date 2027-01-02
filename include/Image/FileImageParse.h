@@ -6,16 +6,16 @@
 #define BEGIN_FILE_IMAGE_PARSE(source, format, bytes)                                              \
     FileImageFormat format;                                                                        \
     switch (static_cast<u32>(source->GetType())) {                                                 \
-        case IMGTAG_PMB:                                                                           \
+        case REZ_TAG_BMP:                                                                          \
             format = FMT_BMP;                                                                      \
             break;                                                                                 \
-        case IMGTAG_XCP:                                                                           \
+        case REZ_TAG_PCX:                                                                          \
             format = FMT_PCX;                                                                      \
             break;                                                                                 \
-        case IMGTAG_DIR:                                                                           \
+        case REZ_TAG_RID:                                                                          \
             format = FMT_RID;                                                                      \
             break;                                                                                 \
-        case IMGTAG_DIP:                                                                           \
+        case REZ_TAG_PID:                                                                          \
             format = FMT_PID;                                                                      \
             break;                                                                                 \
         default:                                                                                   \

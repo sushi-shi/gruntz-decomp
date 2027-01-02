@@ -16,8 +16,7 @@ zBitSet& zBitSet::operator=(const zBitSet& that) {
                 delete[] _body;
             }
             if (that.max > UPB) {
-                _body =
-                    static_cast<u32*>(malloc((that.max >> BITARRAY_WORD_SHIFT) * sizeof(*_body)));
+                _body = static_cast<u32*>(malloc((that.max >> 5) * sizeof(*_body)));
                 if (!_body) {
                     handle(_nomem, 0xc);
                     max = UPB;

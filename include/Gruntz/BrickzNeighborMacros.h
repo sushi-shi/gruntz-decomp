@@ -36,7 +36,7 @@
     }
 
 #define CELL_NEIGHBORS_OPEN(first, second)                                                         \
-    ((first) && (second) && !((first)->m_flags & BRICKZ_BLOCKED_MASK)                              \
-     && !((second)->m_flags & BRICKZ_BLOCKED_MASK))
+    ((first) && (second) && !((first)->m_flags & BLOCKED_MASK_TERRAIN)                             \
+     && !((second)->m_flags & BLOCKED_MASK_TERRAIN))
 
 #endif // GRUNTZ_GRUNTZ_BRICKZNEIGHBORMACROS_H

@@ -182,7 +182,7 @@ b32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u
         m_dstBpp = PIXEL8_BYTES_PER_PIXEL;
     }
 
-    if (HAS(src->m_flags, PID_FILL_IS_WORD)) {
+    if (HAS(src->m_flags, PID_KEYINDEX)) {
         m_colorKey = static_cast<u8>(src->m_user1);
     } else {
         m_colorKey = -1;
@@ -262,7 +262,7 @@ b32 CDDrawShadeBlit::WritePidFile(CString path, PidWriteHeader header) {
 // A saved file is transparent, for system memory and run-length coded. No decoder
 // reads 0x08 and 0x10.
 const i32 PID_SHADE_FILE_FLAGS =
-    IDX(PID_TRANSPARENCY) | IDX(PID_SYSTEM_MEMORY) | 0x08 | 0x10 | IDX(PID_GRAMMAR_SKIPRUN);
+    IDX(PID_TRANSPARENCY) | IDX(PID_SYSTEM_MEMORY) | 0x08 | 0x10 | IDX(PID_RLECOMPRESSED);
 
 // cl computes m_flags here and never stores it: the file gets an uninitialized word.
 // @dead-code
@@ -286,7 +286,7 @@ b32 CDDrawShadeBlit::SavePid(CString path, i32 offsetX, i32 offsetY) {
     header.m_user2 = 0;
     if (m_colorKey != -1) {
         header.m_user1 = static_cast<u8>(m_colorKey);
-        header.m_flags |= IDX(PID_FILL_IS_WORD);
+        header.m_flags |= IDX(PID_KEYINDEX);
     }
     if (m_palette != NULL) {
         header.m_flags |= IDX(PID_EMBEDDED_PALETTE);

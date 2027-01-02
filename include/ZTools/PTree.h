@@ -15,24 +15,24 @@ typedef void (*dtorf_t)(void*);     // explicit destructor function pointer
 class zPtrColl {
 public:
     GZ_ENUM_BEGIN(cleanup_behaviour)
-        PASSIVE = 0,
-        NONE = 1,
-        ACTIVE = 2
+        passive = 0,
+        none = 1,
+        active = 2
     GZ_ENUM_END(cleanup_behaviour)
 
     GZ_ENUM_BEGIN(marker_validity)
-        SUSPECT = 4
+        suspect = 4
     GZ_ENUM_END(marker_validity)
 
     size_t count() const {
         return _count;
     }
     int valid() const {
-        return !(flags & IDX(SUSPECT));
+        return !(flags & IDX(suspect));
     }
     // any attached markers ok?
     void noclean() {
-        flags |= IDX(NONE);
+        flags |= IDX(none);
     } // suppress destruction
 
     // In collections of pointers it will sometimes be necessary to test
@@ -40,17 +40,17 @@ public:
     static int same(void* a, void* b);
 
     int purge() const {
-        return flags & IDX(ACTIVE);
+        return flags & IDX(active);
     }
     int leave() const {
-        return flags & IDX(NONE);
+        return flags & IDX(none);
     }
 
     void makevalid() {
-        flags &= ~IDX(SUSPECT);
+        flags &= ~IDX(suspect);
     }
     void invalidate() {
-        flags |= IDX(SUSPECT);
+        flags |= IDX(suspect);
     }
 
     void incc() {
@@ -117,7 +117,7 @@ public:
     }
 
 protected:
-    zPTree(dtorf_t, cleanup_behaviour = zPtrColl::ACTIVE);
+    zPTree(dtorf_t, cleanup_behaviour = zPtrColl::active);
     virtual ~zPTree() OVERRIDE {
         cleanup();
     }
@@ -144,7 +144,7 @@ private:
 template<class T> class zSymTab : public zPTree {
 public:
     // PROVEN: ztools.h erases the typed destructor to dtorf_t at this seam.
-    zSymTab(cleanup_behaviour cb = zPtrColl::ACTIVE) : zPTree(reinterpret_cast<dtorf_t>(dtf), cb) {}
+    zSymTab(cleanup_behaviour cb = zPtrColl::active) : zPTree(reinterpret_cast<dtorf_t>(dtf), cb) {}
     T* insert(const char* s, T* a) {
         return static_cast<T*>(zPTree::insert(s, a));
     }

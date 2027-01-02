@@ -26,7 +26,7 @@
 #include <Gruntz/StatusSampleMode.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/TriggerGridDimensions.h>
-#include <Gruntz/WarpStoneFragment.h>
+#include <Gruntz/WarpStonePiece.h>
 #include <Ints.h>
 #include <MakeRect.h>
 

@@ -13,7 +13,6 @@
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/StateId.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
@@ -54,16 +53,16 @@ b32 CPageMgr::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_overlayPage = new CVirtPage(m_world, IDX(DDRAW_PAGE_OVERLAY), 0);
 
     if (!m_frontPage->Init(w, h, bpp)) {
-        GetWorld()->SetInitError(WORLDERR_FRONT_SURFACE);
+        GetWorld()->SetInitError(WORLDERR_VIEW_PAGE);
         return false;
     }
     if (!m_backPage->Init(w, h, bpp, 0)) {
-        GetWorld()->SetInitError(WORLDERR_BACK_SURFACE);
+        GetWorld()->SetInitError(WORLDERR_WORK_PAGE);
         return false;
     }
     if (!HAS(flags, WAP_SKIP_OVERLAY)) {
         if (!m_overlayPage->Init(w, h, bpp, 0)) {
-            GetWorld()->SetInitError(WORLDERR_OVERLAY_SURFACE);
+            GetWorld()->SetInitError(WORLDERR_BACKGROUND_PAGE);
             return false;
         }
     }

@@ -70,6 +70,7 @@
 #include <Gruntz/TileTriggerErrorMacros.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
+#include <Gruntz/ToolCursorId.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Lith/BDefs.h>
@@ -165,7 +166,7 @@ i32 CGruntMgr::AddGrunt(
         if ((attr & IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW)) != 0) {
             goto fail;
         }
-        if ((attr & IDX(CELL_FLAG_SPIKES)) != 0) {
+        if ((attr & IDX(CELL_FLAG_SPIKEZ)) != 0) {
             goto fail;
         }
 
@@ -208,7 +209,7 @@ i32 CGruntMgr::AddGrunt(
                 case IDX(AI_SMARTCHASER):
                     colorIndex = IDX(TINT_DKGREEN);
                     break;
-                case IDX(AI_HITANDRUNNER):
+                case IDX(AI_CHEAPCHASER):
                     colorIndex = IDX(TINT_YELLOW);
                     break;
                 case IDX(AI_DEFENDER):
@@ -250,7 +251,7 @@ i32 CGruntMgr::AddGrunt(
                     colorIndex = IDX(TINT_DKRED);
                     toolType = IDX(PICKUP_TIMEBOMB);
                     break;
-                case IDX(AI_MAGICWANDGRUNT):
+                case IDX(AI_WANDGRUNT):
                     colorIndex = IDX(TINT_DKYELLOW);
                     toolType = IDX(PICKUP_WAND);
                     break;
@@ -600,9 +601,9 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
             }
             return true;
 
-        case TILEKIND_SWITCH_A:
-        case TILEKIND_SWITCH_B:
-        case TILEKIND_SWITCH_C:
+        case TILEKIND_TOGGLE_SWITCH:
+        case TILEKIND_HOLD_SWITCH:
+        case TILEKIND_ONCE_ONLY_SWITCH:
             sw = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_ANY
@@ -725,8 +726,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
             }
             return true;
 
-        case TILEKIND_ARROW_UP_A:
-        case TILEKIND_ARROW_UP_B:
+        case TILEKIND_ARROW_UP:
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_UP:
             if (g == NULL || g->IsDeathAnimationStarted() != false) {
                 return true;
             }
@@ -740,8 +741,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
             );
             return true;
 
-        case TILEKIND_ARROW_RIGHT_A:
-        case TILEKIND_ARROW_RIGHT_B:
+        case TILEKIND_ARROW_RIGHT:
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_RIGHT:
             if (g == NULL || g->IsDeathAnimationStarted() != false) {
                 return true;
             }
@@ -755,8 +756,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
             );
             return true;
 
-        case TILEKIND_ARROW_DOWN_A:
-        case TILEKIND_ARROW_DOWN_B:
+        case TILEKIND_ARROW_DOWN:
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_DOWN:
             if (g == NULL || g->IsDeathAnimationStarted() != false) {
                 return true;
             }
@@ -770,8 +771,8 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
             );
             return true;
 
-        case TILEKIND_ARROW_LEFT_A:
-        case TILEKIND_ARROW_LEFT_B:
+        case TILEKIND_ARROW_LEFT:
+        case TILEKIND_TWO_DIRECTIONAL_ARROW_LEFT:
             if (g == NULL || g->IsDeathAnimationStarted() != false) {
                 return true;
             }
@@ -785,7 +786,7 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
             );
             return true;
 
-        case TILEKIND_ARROW_CURRENT:
+        case TILEKIND_ARROW_ANY_DIRECTION:
             if (g != NULL && g->IsDeathAnimationStarted() == false) {
                 g->SetBusy(true);
                 switch (g->m_facing.m_direction) {
@@ -940,7 +941,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, CPoint px) {
     CWorldMgr* view = m_world->GetLevel();
     TileCollisionKind kind = view->GetTileAttribute(px.x, px.y);
     switch (kind) {
-        case TILEKIND_TIME_SWITCH_UP: {
+        case TILEKIND_TIME_SWITCH_DOWN: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_TIME_SWITCH
@@ -958,7 +959,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, CPoint px) {
             obj->SetUp();
             return true;
         }
-        case TILEKIND_SWITCH_A_UP: {
+        case TILEKIND_TOGGLE_SWITCH_DOWN: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_ANY
@@ -976,7 +977,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, CPoint px) {
             obj->SetUp();
             return true;
         }
-        case TILEKIND_SWITCH_B_UP: {
+        case TILEKIND_HOLD_SWITCH_DOWN: {
             CTileTriggerSwitchLogic* obj = play->GetTileTriggers()->GetTriggerSwitchFromID(
                 CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
                 TRIGID_ANY
@@ -1020,7 +1021,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, CPoint px) {
             }
             return true;
         }
-        case TILEKIND_MULTI_SWITCH_UP: {
+        case TILEKIND_MULTI_SWITCH_DOWN: {
             CTileMultiTriggerSwitchLogic* obj = static_cast<CTileMultiTriggerSwitchLogic*>(
                 play->GetTileTriggers()->GetTriggerSwitchFromID(
                     CellKey(px.x >> TILE_SHIFT_PX, px.y >> TILE_SHIFT_PX),
@@ -1067,7 +1068,7 @@ b32 CGruntMgr::StepOffTile(CGrunt* g, CPoint px) {
             obj->SetUp();
             return true;
         }
-        case TILEKIND_CHECKPOINT_UP: {
+        case TILEKIND_CHECKPOINT_DOWN: {
 
             if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
                 return false;
@@ -1188,17 +1189,15 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 
         switch (kind) {
             case PICKUP_GAUNTLETZ:
-                if (collision == TILEKIND_GAUNTLET_ROCK_A || collision == TILEKIND_GAUNTLET_ROCK_B
-                    || collision == TILEKIND_GIANT_ROCK || collision == TILEKIND_GAUNTLET_BRICK_A
-                    || collision == TILEKIND_GAUNTLET_BRICK_B
-                    || collision == TILEKIND_GAUNTLET_BRICK_C) {
+                if (collision == TILEKIND_ROCK_A || collision == TILEKIND_ROCK_B
+                    || collision == TILEKIND_GIANT_ROCK || collision == TILEKIND_BRICKZ_1_HIGH
+                    || collision == TILEKIND_BRICKZ_2_HIGH || collision == TILEKIND_BRICKZ_3_HIGH) {
                     grunt->SetUsingItem(argTileX, argTileY);
                     return UNIT_ACTION_DONE;
                 }
                 return UNIT_ACTION_REFUSED;
             case PICKUP_SHOVEL:
-                if (collision == TILEKIND_COVERED_POWERUP
-                    || collision == TILEKIND_REVEALED_POWERUP) {
+                if (collision == TILEKIND_MOUND || collision == TILEKIND_HOLE) {
                     grunt->SetUsingItem(argTileX, argTileY);
                     return UNIT_ACTION_DONE;
                 }
@@ -1221,8 +1220,8 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                 grunt->SetUsingItem(cellTileX, cellTileY);
                 return UNIT_ACTION_DONE;
             case PICKUP_BRICK:
-                if (collision == TILEKIND_HIDDEN_POWERUP || collision == TILEKIND_GAUNTLET_BRICK_A
-                    || collision == TILEKIND_GAUNTLET_BRICK_B) {
+                if (collision == TILEKIND_BRICK_PAD || collision == TILEKIND_BRICKZ_1_HIGH
+                    || collision == TILEKIND_BRICKZ_2_HIGH) {
                     grunt->SetUsingItem(argTileX, argTileY);
                     return UNIT_ACTION_DONE;
                 }
@@ -1243,7 +1242,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
                     return UNIT_ACTION_REFUSED;
                 }
                 i32 flags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(argTileX, argTileY);
-                if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
+                if ((flags & (BLOCKED_MASK_TERRAIN | IDX(CELL_FLAG_OBJECT))) != 0
                     || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
                     return UNIT_ACTION_REFUSED;
                 }
@@ -1306,7 +1305,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     if (hit == NULL) {
         CGruntzMapMgr* grid = g_pGruntzMgr->GetMapMgr();
         i32 flags = grid->CellFlagsAt(worldX >> TILE_SHIFT_PX, worldY >> TILE_SHIFT_PX);
-        if ((flags & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) != 0
+        if ((flags & (BLOCKED_MASK_TERRAIN | IDX(CELL_FLAG_OBJECT))) != 0
             || (flags & IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW)) != 0) {
             return UNIT_ACTION_REFUSED;
         }
@@ -1519,7 +1518,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                 for (i = 0; i < 4; i++) {
                     if (i != idx) {
                         if (g_curPlayer == i) {
-                            BeginLevelFinish(FINISH_REASON_BATTLEZ_DEFEAT);
+                            BeginLevelFinish(FINISH_REASON_FORTRESS_OVERTAKEN);
                         }
                         CPlayerSlot* slot = &g_pGruntzMgr->GetPlayer(i);
                         if (slot && slot->HasJoinedRound() && !slot->HasDropped()
@@ -1539,7 +1538,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                     } else {
                         if (g_curPlayer == i) {
                             g_pGruntzMgr->GetGruntMgr()->BeginLevelFinish(
-                                FINISH_REASON_BATTLEZ_VICTORY
+                                FINISH_REASON_ALL_FORTRESSES_OVERTAKEN
                             );
                         }
                         if (lastSlot && lastSlot->HasJoinedRound() && !lastSlot->HasDropped()
@@ -1581,7 +1580,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
             if (obj->IsLevelTimeExpired() != false) {
                 BeginLevelFinish(FINISH_REASON_TIME_EXPIRED);
             } else {
-                BeginLevelFinish(FINISH_REASON_NO_GRUNTZ_REMAIN);
+                BeginLevelFinish(FINISH_REASON_LOST_ALL_GRUNTZ);
             }
             return 0;
         }
@@ -1605,7 +1604,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                 return 0;
             }
         }
-        BeginLevelFinish(FINISH_REASON_BATTLEZ_VICTORY);
+        BeginLevelFinish(FINISH_REASON_ALL_FORTRESSES_OVERTAKEN);
     }
 done:
     return 0;
@@ -1643,7 +1642,7 @@ done:
                 xSide.x >> TILE_SHIFT_PX,                                                          \
                 xSide.y >> TILE_SHIFT_PX                                                           \
             );                                                                                     \
-            if ((sideY & BRICKZ_CELL_ROUTE_MASKB) && (sideX & BRICKZ_CELL_ROUTE_MASKB)) {          \
+            if ((sideY & IDX(CELL_FLAG_NO_DIAGONAL)) && (sideX & IDX(CELL_FLAG_NO_DIAGONAL))) {    \
                 return direction;                                                                  \
             }                                                                                      \
         }                                                                                          \
@@ -1667,7 +1666,7 @@ CDirection CGruntMgr::FindDetourStep(
     if (grunt->GetFinalDestination() == CPoint(goalX, goalY)) {
         return None;
     }
-    i32 blockedMask = grunt->m_blockedMask | BRICKZ_CELL_OCCUPIED;
+    i32 blockedMask = grunt->m_blockedMask | IDX(CELL_FLAG_OCCUPIED);
     i32 lastX = grunt->m_tilePx.x;
     i32 lastY = grunt->m_tilePx.y;
     i32 passableMask = grunt->m_passableMask;
@@ -2013,14 +2012,14 @@ i32 CGruntMgr::GruntUsingItem(
                 return 1;
             }
 
-            if (cellType == TILEKIND_COVERED_POWERUP) {
+            if (cellType == TILEKIND_MOUND) {
                 CCoveredPowerupLogic* found =
                     static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->GetTriggerFromID(
                         CellKey(tileX, tileY),
                         TRIGID_COVERED_POWERUP
                     ));
                 if (found != NULL) {
-                    found->Destroy(TILEKIND_COVERED_POWERUP);
+                    found->Destroy(TILEKIND_MOUND);
                     state->GetTileTriggers()->RemoveTrigger(found);
                     return 1;
                 }
@@ -2028,7 +2027,7 @@ i32 CGruntMgr::GruntUsingItem(
                 g_pGruntzMgr->ChangeTile(tileX, tileY, uncovered);
                 return 1;
             }
-            if (cellType == TILEKIND_REVEALED_POWERUP) {
+            if (cellType == TILEKIND_HOLE) {
                 i32 recovered = m_world->GetLevel()->GetMainPlane()->GetValue(tileX, tileY) - 1;
                 g_pGruntzMgr->ChangeTile(tileX, tileY, recovered);
                 return 1;
@@ -2043,14 +2042,14 @@ i32 CGruntMgr::GruntUsingItem(
                 CPoint pt(px, py);
                 if (PtInRect(g_pGruntzMgr->GetViewBounds(), pt)) {
                     switch (cellType) {
-                        case TILEKIND_GAUNTLET_ROCK_A:
-                        case TILEKIND_GAUNTLET_ROCK_B:
+                        case TILEKIND_ROCK_A:
+                        case TILEKIND_ROCK_B:
                         case TILEKIND_GIANT_ROCK:
                             m_world->GetSoundMgr()->PlaySound("LEVEL_GAUNTLETROCK1");
                             return 1;
-                        case TILEKIND_GAUNTLET_BRICK_A:
-                        case TILEKIND_GAUNTLET_BRICK_B:
-                        case TILEKIND_GAUNTLET_BRICK_C:
+                        case TILEKIND_BRICKZ_1_HIGH:
+                        case TILEKIND_BRICKZ_2_HIGH:
+                        case TILEKIND_BRICKZ_3_HIGH:
                             m_world->GetSoundMgr()->PlaySound("GAME_GAUNTLETBRICK1");
                             return 1;
                     }
@@ -2062,7 +2061,7 @@ i32 CGruntMgr::GruntUsingItem(
                 return 1;
             }
 
-            if (cellType == TILEKIND_GAUNTLET_ROCK_A || cellType == TILEKIND_GAUNTLET_ROCK_B) {
+            if (cellType == TILEKIND_ROCK_A || cellType == TILEKIND_ROCK_B) {
                 CCoveredPowerupLogic* found =
                     static_cast<CCoveredPowerupLogic*>(state->GetTileTriggers()->GetTriggerFromID(
                         CellKey(tileX, tileY),
@@ -2071,7 +2070,7 @@ i32 CGruntMgr::GruntUsingItem(
                 if (found != NULL) {
                     found->Destroy(cellType);
                     state->GetTileTriggers()->RemoveTrigger(found);
-                } else if (cellType == TILEKIND_GAUNTLET_ROCK_A) {
+                } else if (cellType == TILEKIND_ROCK_A) {
                     g_pGruntzMgr->ChangeTile(tileX, tileY, 0x5a);
                 } else {
                     g_pGruntzMgr->ChangeTile(tileX, tileY, 0x5b);
@@ -2091,9 +2090,8 @@ i32 CGruntMgr::GruntUsingItem(
                 rock->Destroy();
                 state->GetTileTriggers()->RemoveTrigger(rock);
                 return 1;
-            } else if (cellType == TILEKIND_GAUNTLET_BRICK_A
-                       || cellType == TILEKIND_GAUNTLET_BRICK_B
-                       || cellType == TILEKIND_GAUNTLET_BRICK_C) {
+            } else if (cellType == TILEKIND_BRICKZ_1_HIGH || cellType == TILEKIND_BRICKZ_2_HIGH
+                       || cellType == TILEKIND_BRICKZ_3_HIGH) {
                 CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
                 if (event->Destroy(unit) != 0) {
                     state->GetTileTriggers()->RemoveBrickz(event);
@@ -2212,7 +2210,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         0,
                                         x * TILE_SIZE_PX + TILE_HALF_PX,
                                         y * TILE_SIZE_PX + TILE_HALF_PX,
-                                        SORTKEY_GRUNT_HUD,
+                                        SORTKEY_GRUNT_SPRITE,
                                         "ToyPeek",
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                                     );
@@ -2269,7 +2267,7 @@ i32 CGruntMgr::GruntUsingItem(
                                         0,
                                         x * TILE_SIZE_PX + TILE_HALF_PX,
                                         y * TILE_SIZE_PX + TILE_HALF_PX,
-                                        SORTKEY_GRUNT_HUD,
+                                        SORTKEY_GRUNT_SPRITE,
                                         "ToyPeek",
                                         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
                                     );
@@ -2292,7 +2290,7 @@ i32 CGruntMgr::GruntUsingItem(
                             m_world->GetDynamicMgr(),
                             x * TILE_SIZE_PX + TILE_HALF_PX,
                             y * TILE_SIZE_PX + TILE_HALF_PX,
-                            SORTKEY_GRUNT_HUD,
+                            SORTKEY_GRUNT_SPRITE,
                             "GAME_LIGHTING_HIDDENITEM",
                             "GAME_HIDDENITEM",
                             2,
@@ -2406,7 +2404,7 @@ i32 CGruntMgr::GruntUsingItem(
             if (cue != ANIM_EVENT_TOOL_APPLIES) {
                 return 1;
             }
-            if (cellType == TILEKIND_HIDDEN_POWERUP) {
+            if (cellType == TILEKIND_BRICK_PAD) {
                 BrickTileId brickTile;
                 switch (unit->GetBrickPickupType()) {
                     case PICKUP_REDBRICK:
@@ -2436,7 +2434,7 @@ i32 CGruntMgr::GruntUsingItem(
                 unit->m_pendingTrigger = true;
                 return 1;
             }
-            if (cellType == TILEKIND_GAUNTLET_BRICK_A || cellType == TILEKIND_GAUNTLET_BRICK_B) {
+            if (cellType == TILEKIND_BRICKZ_1_HIGH || cellType == TILEKIND_BRICKZ_2_HIGH) {
                 CBrickzLogic* event = state->GetTileTriggers()->FindBrickStackAt(tileX, tileY);
                 if (event
                         ->AddBrick(unit->GetBrickPickupType(), static_cast<PlayerSlot>(playerIndex))
@@ -2445,7 +2443,7 @@ i32 CGruntMgr::GruntUsingItem(
                 }
                 unit->SetBrickPickupType(PICKUP_BROWNBRICK);
                 unit->SetPendingPickupType(PICKUP_INVALID);
-                if (cellType == TILEKIND_GAUNTLET_BRICK_A) {
+                if (cellType == TILEKIND_BRICKZ_1_HIGH) {
                     unit->m_pendingTriggerPx = CPoint(px, py);
                     unit->m_pendingTrigger = true;
                 }
@@ -2496,7 +2494,7 @@ CGrunt* CGruntMgr::GetClosestEnemyGrunt(CGrunt* w) {
             do {
                 CGrunt* cell = *colPtr;
                 if (cell && cell->IsEntranceCommitted() != false
-                    && cell->GetPowerupType() != GRUNT_GHOST) {
+                    && cell->GetPowerupType() != PICKUP_GHOST) {
                     i32 dx = (cell->GetSpriteObject()->m_screenX >> TILE_SHIFT_PX) - tileX;
                     i32 dy = (cell->GetSpriteObject()->m_screenY >> TILE_SHIFT_PX) - tileY;
                     i32 dist = SquaredDistance(dx, dy);
@@ -2833,17 +2831,17 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
     TileCollisionKind collision = m_world->GetLevel()->LookupTile(tx, ty);
 
     i32 targetingCursorId = m_targetingCursorId;
-    if (targetingCursorId >= kPickupCursorIdBase + IDX(PICKUP_TOYZ_FIRST)) {
+    if (targetingCursorId >= IDX(CURSOR_TOOL_FIRST) + IDX(PICKUP_TOYZ_FIRST)) {
         PickupType toyType = grunt->GetCarriedToyType();
         if (targetsGrunt != false) {
-            play->SetCursor(IDX(toyType) + kPickupCursorIdBase, true);
+            play->SetCursor(IDX(toyType) + IDX(CURSOR_TOOL_FIRST), true);
         } else {
             CGruntzMapMgr* grid = g_pGruntzMgr->GetMapMgr();
             i32 flags = grid->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
-            if ((flags & BRICKZ_BLOCKED_MASK) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
+            if ((flags & BLOCKED_MASK_TERRAIN) != 0 || (flags & IDX(CELL_FLAG_DEATH)) != 0) {
                 play->SetCursor(targetingCursorId, false);
             } else {
-                play->SetCursor(IDX(toyType) + kPickupCursorIdBase, true);
+                play->SetCursor(IDX(toyType) + IDX(CURSOR_TOOL_FIRST), true);
             }
         }
         return true;
@@ -2853,10 +2851,10 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
 
     if (targetsGrunt != false) {
         if (targetingCursorId != 0) {
-            if (toolType != GRUNT_ROCK && toolType != GRUNT_WELDER && toolType != GRUNT_BOOMERANG
-                && toolType != GRUNT_GUNHAT && toolType != GRUNT_NERFGUN
-                && toolType != GRUNT_WINGZ) {
-                play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+            if (toolType != PICKUP_ROCK && toolType != PICKUP_WELDER && toolType != PICKUP_BOOMERANG
+                && toolType != PICKUP_GUNHAT && toolType != PICKUP_NERFGUN
+                && toolType != PICKUP_WINGZ) {
+                play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
             } else {
                 LONG sourceX = grunt->GetSpriteObject()->m_screenX;
                 LONG sourceY = grunt->GetSpriteObject()->m_screenY;
@@ -2867,7 +2865,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 u16 color;
                 if (grunt->IsPtInToolAA(x, y)) {
                     color = PackRgb16(0xff, 0, 0);
-                    play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                    play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                 } else {
                     color = PackRgb16(0x20, 0x20, 0x20);
                     play->SetCursor(m_targetingCursorId, false);
@@ -2882,19 +2880,17 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
     } else {
         switch (toolType) {
             case PICKUP_GAUNTLETZ:
-                if (collision == TILEKIND_GAUNTLET_ROCK_A || collision == TILEKIND_GAUNTLET_ROCK_B
-                    || collision == TILEKIND_GIANT_ROCK || collision == TILEKIND_GAUNTLET_BRICK_A
-                    || collision == TILEKIND_GAUNTLET_BRICK_B
-                    || collision == TILEKIND_GAUNTLET_BRICK_C) {
-                    play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                if (collision == TILEKIND_ROCK_A || collision == TILEKIND_ROCK_B
+                    || collision == TILEKIND_GIANT_ROCK || collision == TILEKIND_BRICKZ_1_HIGH
+                    || collision == TILEKIND_BRICKZ_2_HIGH || collision == TILEKIND_BRICKZ_3_HIGH) {
+                    play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                     return true;
                 }
                 break;
 
             case PICKUP_SHOVEL:
-                if (collision == TILEKIND_COVERED_POWERUP
-                    || collision == TILEKIND_REVEALED_POWERUP) {
-                    play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                if (collision == TILEKIND_MOUND || collision == TILEKIND_HOLE) {
+                    play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                     return true;
                 }
                 break;
@@ -2905,23 +2901,23 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                     CGruntPuddle* cand = GetNextPuddle(pos);
                     if (cand->GetTileX() == tx && cand->GetTileY() == ty
                         && cand->IsPending() == false) {
-                        play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                        play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                         return true;
                     }
                 }
                 break;
             }
             case PICKUP_BRICK:
-                if (collision == TILEKIND_HIDDEN_POWERUP || collision == TILEKIND_GAUNTLET_BRICK_A
-                    || collision == TILEKIND_GAUNTLET_BRICK_B) {
-                    play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                if (collision == TILEKIND_BRICK_PAD || collision == TILEKIND_BRICKZ_1_HIGH
+                    || collision == TILEKIND_BRICKZ_2_HIGH) {
+                    play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                     return true;
                 }
                 break;
 
             case PICKUP_BOMB:
                 if (targetingCursorId != 0) {
-                    play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                    play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                 } else {
                     play->SetCursor(0, false);
                 }
@@ -2930,7 +2926,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
             case PICKUP_WARPSTONE:
                 if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
                     if (targetingCursorId != 0) {
-                        play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                        play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                     } else {
                         play->SetCursor(0, false);
                     }
@@ -2939,7 +2935,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 break;
             case PICKUP_SPRING:
                 if (targetingCursorId != 0) {
-                    play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                    play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                 } else {
                     play->SetCursor(0, false);
                 }
@@ -2947,12 +2943,11 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
 
             case PICKUP_SPY: {
                 CGruntzMapMgr* grid = g_pGruntzMgr->GetMapMgr();
-                if (targetingCursorId != 0 || collision == TILEKIND_GAUNTLET_ROCK_A
-                    || collision == TILEKIND_GAUNTLET_ROCK_B || collision == TILEKIND_GIANT_ROCK
-                    || collision == TILEKIND_GAUNTLET_BRICK_A
-                    || collision == TILEKIND_GAUNTLET_BRICK_B
-                    || collision == TILEKIND_GAUNTLET_BRICK_C) {
-                    play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                if (targetingCursorId != 0 || collision == TILEKIND_ROCK_A
+                    || collision == TILEKIND_ROCK_B || collision == TILEKIND_GIANT_ROCK
+                    || collision == TILEKIND_BRICKZ_1_HIGH || collision == TILEKIND_BRICKZ_2_HIGH
+                    || collision == TILEKIND_BRICKZ_3_HIGH) {
+                    play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                     return true;
                 }
                 i32 occupantId = grid->ObjectIdAt(tx, ty);
@@ -2963,7 +2958,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                         CInGameIcon* icon =
                             static_cast<CInGameIcon*>(occupant->GetLogicRecord()->UserLogic());
                         if (icon != NULL && icon->GetSmarts() == IDX(PICKUP_TOYBOX)) {
-                            play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                            play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                             return true;
                         }
                     }
@@ -2987,7 +2982,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                     u16 color;
                     if (grunt->IsPtInToolAA(x, y)) {
                         color = PackRgb16(0xff, 0, 0);
-                        play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                        play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                     } else {
                         color = PackRgb16(0x20, 0x20, 0x20);
                         play->SetCursor(m_targetingCursorId, false);
@@ -3003,8 +2998,8 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 }
                 CGruntzMapMgr* grid = g_pGruntzMgr->GetMapMgr();
                 i32 flags = grid->CellFlagsAt(x >> TILE_SHIFT_PX, y >> TILE_SHIFT_PX);
-                if ((flags & BRICKZ_BLOCKED_MASK) == 0 && (flags & IDX(CELL_FLAG_DEATH)) == 0) {
-                    play->SetCursor(IDX(toolType) + kPickupCursorIdBase, true);
+                if ((flags & BLOCKED_MASK_TERRAIN) == 0 && (flags & IDX(CELL_FLAG_DEATH)) == 0) {
+                    play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                     return true;
                 }
                 break;
@@ -3228,7 +3223,7 @@ void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
     CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
     CString name;
     name.Format("Level%i", play->GetLevelIndex());
-    WarpStoneFragment fragment = static_cast<WarpStoneFragment>(
+    WarpStonePiece fragment = static_cast<WarpStonePiece>(
         g_ButeMgr.GetInt("WarpStone", static_cast<const char*>(name))
     );
     if (worldX >= g_pGruntzMgr->GetViewBounds()->right
@@ -3289,7 +3284,7 @@ void CGruntMgr::LostWarpStone() {
             warlord->SetDeath();
         }
     }
-    this->BeginLevelFinish(FINISH_REASON_WARPSTONE_RESET);
+    this->BeginLevelFinish(FINISH_REASON_LOST_WARPSTONE);
 }
 
 RVA(0x00079ea0, 0xc2)
@@ -3301,7 +3296,7 @@ b32 CGruntMgr::PlaceWarpStone(i32 x, i32 y, i32 anchorIndex) {
     i32 tx = x >> TILE_SHIFT_PX;
     i32 ty = y >> TILE_SHIFT_PX;
     i32 tile = grid->CellFlagsAt(tx, ty);
-    if ((tile & (BRICKZ_BLOCKED_MASK | IDX(CELL_FLAG_OBJECT))) == 0
+    if ((tile & (BLOCKED_MASK_TERRAIN | IDX(CELL_FLAG_OBJECT))) == 0
         && (tile & IDX(CELL_FLAG_DEATH)) == 0) {
         this->AddInGameIcon(
             PICKUP_WARPSTONE,
@@ -3352,7 +3347,7 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
                     warlord->SetJoy();
                 }
             }
-            this->BeginLevelFinish(FINISH_REASON_WARPSTONE_EXIT);
+            this->BeginLevelFinish(FINISH_REASON_WARPSTONE_PIECE_RECOVERED);
         }
     } else {
         if (grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
@@ -3383,7 +3378,7 @@ b32 CGruntMgr::AddGruntPuddle(
     );
     if (sprite == NULL) {
 
-        g_pGruntzMgr->ReportError(IDX(IDS_DEFAULT_ERROR), 0x400);
+        g_pGruntzMgr->ReportError(IDX(IDS_CONTINUE_GAME), 0x400);
         return false;
     }
     sprite->GetLogicRecord()->Dispatch(sprite);
@@ -3403,7 +3398,7 @@ b32 CGruntMgr::AddGruntPuddle(CDynamic* sprite, b32 animatePlacement) {
     if (puddle->Init(sprite->GetSmarts(), sprite->GetScore(), animatePlacement, gaugePoints)
         == false) {
         puddle->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-        g_pGruntzMgr->ReportError(IDX(IDS_DEFAULT_ERROR), 0x401);
+        g_pGruntzMgr->ReportError(IDX(IDS_CONTINUE_GAME), 0x401);
         return false;
     }
     POSITION pos = GetPuddleHeadPosition();
@@ -3468,12 +3463,12 @@ b32 CGruntMgr::SpawnToyBox(i32 x, i32 y, i32 playerIndex, PickupType toyType, i3
         0,
         x,
         y,
-        SORTKEY_INGAME_INFO,
+        SORTKEY_INGAME_ICON,
         "InGameIcon",
         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
     );
     if (!spr) {
-        g_pGruntzMgr->ReportError(IDX(IDS_DEFAULT_ERROR), 0x402);
+        g_pGruntzMgr->ReportError(IDX(IDS_CONTINUE_GAME), 0x402);
         return false;
     }
     spr->SetImageSetByName("GAME_TOYBOX");
@@ -3774,7 +3769,7 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
     CGrunt* grunt = SoleSelectedGrunt();
     CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
     ActionOptionHit kind = static_cast<ActionOptionHit>(menu->GetAction(x, y));
-    if (kind == ACTIONOPTION_HIT_PRIMARY) {
+    if (kind == ACTIONOPTION_HIT_TOOL) {
         PickupType alt = grunt->GetEquippedToolType();
         if (alt == PICKUP_WAND) {
             g_pGruntzMgr->GetGruntMgr()->OnAction(
@@ -3787,11 +3782,11 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
                 true
             );
         } else {
-            i32 v = IDX(alt) + kPickupCursorIdBase;
+            i32 v = IDX(alt) + IDX(CURSOR_TOOL_FIRST);
             m_targetingCursorId = v;
             play->SetCursor(v, false);
         }
-    } else if (kind == ACTIONOPTION_HIT_SECONDARY) {
+    } else if (kind == ACTIONOPTION_HIT_TOY) {
 
         PickupType alt = grunt->GetCarriedToyType();
         if (alt == PICKUP_SCROLL) {
@@ -3799,7 +3794,7 @@ b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
             g_pGruntzMgr->GetGruntMgr()
                 ->OnAction(o->m_screenX, o->m_screenY, 0, 0, false, TARGET_SELECTION_TOY, true);
         } else if (alt != PICKUP_NONE) {
-            i32 v = IDX(alt) + kPickupCursorIdBase;
+            i32 v = IDX(alt) + IDX(CURSOR_TOOL_FIRST);
             m_targetingCursorId = v;
             play->SetCursor(v, false);
         }
@@ -3854,7 +3849,7 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
             }
             TileCollisionKind type = m_world->GetLevel()->LookupTile(tx, ty);
 
-            if (type != TILEKIND_GAUNTLET_ROCK_A && type != TILEKIND_GAUNTLET_ROCK_B) {
+            if (type != TILEKIND_ROCK_A && type != TILEKIND_ROCK_B) {
                 if (type == TILEKIND_GIANT_ROCK) {
                     CGiantRockLogic* gr = play->GetTileTriggers()->GetGiantRock(tx, ty);
                     if (gr == NULL) {
@@ -3871,8 +3866,8 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
                     play->GetTileTriggers()->RemoveTrigger(gr);
                     continue;
                 }
-                if (type != TILEKIND_GAUNTLET_BRICK_A && type != TILEKIND_GAUNTLET_BRICK_B
-                    && type != TILEKIND_GAUNTLET_BRICK_C) {
+                if (type != TILEKIND_BRICKZ_1_HIGH && type != TILEKIND_BRICKZ_2_HIGH
+                    && type != TILEKIND_BRICKZ_3_HIGH) {
                     continue;
                 }
                 CBrickzLogic* o = play->GetTileTriggers()->FindBrickStackAt(tx, ty);
@@ -3889,7 +3884,7 @@ b32 CGruntMgr::ExplodeBomb(i32 centerX, i32 centerY, i32 radiusTiles, i32 killer
                 lo->Destroy(type);
                 play->GetTileTriggers()->RemoveTrigger(lo);
             } else {
-                if (type == TILEKIND_GAUNTLET_ROCK_A) {
+                if (type == TILEKIND_ROCK_A) {
                     g_pGruntzMgr->ChangeTile(tx, ty, 0x5a);
                 } else {
                     g_pGruntzMgr->ChangeTile(tx, ty, 0x5b);
@@ -3960,18 +3955,18 @@ b32 CGruntMgr::AffectGruntzInRadius(
             if (area.left <= gruntRight && area.right >= gruntLeft && area.top <= gruntBottom
                 && area.bottom >= gruntTop) {
                 switch (effect) {
-                    case GRUNT_AREA_EFFECT_DROP:
-                        if (grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
-                            RemoveGrunt(playerIndex, unitIndex, DEATH_DROP, killerPlayerIndex);
+                    case GRUNT_AREA_EFFECT_REMOVE:
+                        if (grunt->GetPowerupType() != PICKUP_INVULNERABILITY) {
+                            RemoveGrunt(playerIndex, unitIndex, DEATH_REMOVE, killerPlayerIndex);
                         }
                         break;
                     case GRUNT_AREA_EFFECT_EXPLODE:
-                        if (grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
+                        if (grunt->GetPowerupType() != PICKUP_INVULNERABILITY) {
                             RemoveGrunt(playerIndex, unitIndex, DEATH_EXPLODE, killerPlayerIndex);
                         }
                         break;
                     case GRUNT_AREA_EFFECT_SQUASH:
-                        if (grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
+                        if (grunt->GetPowerupType() != PICKUP_INVULNERABILITY) {
                             RemoveGrunt(playerIndex, unitIndex, DEATH_SQUASH, killerPlayerIndex);
                         }
                         break;
@@ -4201,7 +4196,7 @@ b32 CGruntMgr::ConvertGrunt(
     DECLARE_TILE_CENTER(sourceObject, spawnX, spawnY)
     PickupType toolType = SAVED_OR_ACTIVE_TOOL(sourceGrunt);
     PickupType carriedToyType = sourceGrunt->GetCarriedToyType();
-    this->RemoveGrunt(srcPlayerIndex, srcUnitIndex, DEATH_DROP, dstPlayerIndex);
+    this->RemoveGrunt(srcPlayerIndex, srcUnitIndex, DEATH_REMOVE, dstPlayerIndex);
     CDynamicMgr* spriteGroup = m_world->GetDynamicMgr();
     CSprite* sprite =
         spriteGroup
@@ -4266,7 +4261,7 @@ b32 CGruntMgr::DoRandomColors(i32 skipPlayerIndex, b32 enable) {
 RVA(0x0007c3d0, 0x1d0)
 void CGruntMgr::BeginLevelFinish(FinishLevelReason reason) {
     switch (reason) {
-        case FINISH_REASON_WARPSTONE_EXIT:
+        case FINISH_REASON_WARPSTONE_PIECE_RECOVERED:
             if (m_finishState != FINISH_STATE_DEFEAT) {
                 StartFinishDelay(
                     m_world->GetSoundMgr()
@@ -4279,11 +4274,11 @@ void CGruntMgr::BeginLevelFinish(FinishLevelReason reason) {
                 m_finishState = FINISH_STATE_VICTORY;
             }
             break;
-        case FINISH_REASON_WARPSTONE_RESET:
+        case FINISH_REASON_LOST_WARPSTONE:
             m_finishState = FINISH_STATE_DEFEAT;
             StartFinishDelay(3000);
             break;
-        case FINISH_REASON_BATTLEZ_VICTORY:
+        case FINISH_REASON_ALL_FORTRESSES_OVERTAKEN:
             m_finishState = FINISH_STATE_VICTORY;
             StartFinishDelay(3000);
             break;
@@ -4291,7 +4286,7 @@ void CGruntMgr::BeginLevelFinish(FinishLevelReason reason) {
             m_finishState = FINISH_STATE_DEFEAT;
             StartFinishDelay(3000);
             break;
-        case FINISH_REASON_NO_GRUNTZ_REMAIN:
+        case FINISH_REASON_LOST_ALL_GRUNTZ:
             if (m_finishState == FINISH_STATE_ACTIVE) {
                 m_finishState = FINISH_STATE_DEFEAT;
                 if (m_localWarlord != NULL) {
@@ -4300,7 +4295,7 @@ void CGruntMgr::BeginLevelFinish(FinishLevelReason reason) {
             }
             StartFinishDelay(3000);
             break;
-        case FINISH_REASON_BATTLEZ_DEFEAT:
+        case FINISH_REASON_FORTRESS_OVERTAKEN:
             m_finishState = FINISH_STATE_DEFEAT;
             StartFinishDelay(3000);
             break;
@@ -4506,7 +4501,7 @@ b32 CGruntMgr::AddInGameIcon(
         0,
         x,
         y,
-        SORTKEY_INGAME_INFO,
+        SORTKEY_INGAME_ICON,
         "InGameIcon",
         WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE
     );
@@ -4787,9 +4782,9 @@ b32 CGruntMgr::ToggleToolTargeting() {
                     true
                 );
             } else {
-                m_targetingCursorId = IDX(v) + kPickupCursorIdBase;
+                m_targetingCursorId = IDX(v) + IDX(CURSOR_TOOL_FIRST);
                 (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
-                    ->SetCursor(IDX(v) + kPickupCursorIdBase, false);
+                    ->SetCursor(IDX(v) + IDX(CURSOR_TOOL_FIRST), false);
             }
             ActionOptionsOff();
         }
@@ -4816,9 +4811,9 @@ b32 CGruntMgr::ToggleToyTargeting() {
                 g_pGruntzMgr->GetGruntMgr()
                     ->OnAction(o->m_screenX, o->m_screenY, 0, 0, false, TARGET_SELECTION_TOY, true);
             } else if (kind != PICKUP_NONE) {
-                m_targetingCursorId = IDX(kind) + kPickupCursorIdBase;
+                m_targetingCursorId = IDX(kind) + IDX(CURSOR_TOOL_FIRST);
                 (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
-                    ->SetCursor(IDX(kind) + kPickupCursorIdBase, false);
+                    ->SetCursor(IDX(kind) + IDX(CURSOR_TOOL_FIRST), false);
             }
             ActionOptionsOff();
         }

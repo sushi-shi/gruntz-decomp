@@ -45,12 +45,12 @@ b32 CCompConAI::RerouteSwitchSeeker(CGrunt* grunt) {
             CPoint tile = grunt->GetCurLocation();
             if ((col != tile.x || row != tile.y) && m_mapMgr->IsValidTile(col, row)) {
                 i32 flags = m_mapMgr->CellFlagsAt(col, row);
-                if ((flags & BRICKZ_BLOCKED_MASK) == 0 && (flags & IDX(CELL_FLAG_DEATH)) == 0) {
+                if ((flags & BLOCKED_MASK_TERRAIN) == 0 && (flags & IDX(CELL_FLAG_DEATH)) == 0) {
                     grunt->MoveToTile(
                         col,
                         row,
                         0,
-                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+                        BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                         0,
                         0
                     );

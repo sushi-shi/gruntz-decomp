@@ -55,7 +55,7 @@ b32 CGrunt::UpdateSmartChaser() {
         for (i32 candidateUnit = 0; candidateUnit < TM_UNITS_PER_PLAYER; candidateUnit++) {
             CGrunt* candidate = g_pGruntzMgr->GetGruntMgr()->UnitAt(candidatePlayer, candidateUnit);
             if (candidate != NULL && candidate->IsEntranceCommitted() != false
-                && candidate->GetPowerupType() != GRUNT_GHOST) {
+                && candidate->GetPowerupType() != PICKUP_GHOST) {
                 i32 ownRank = WeaponPriority(m_activePickupType);
                 i32 candidateRank = WeaponPriority(candidate->GetActivePickupType());
                 if (ownRank <= candidateRank) {

@@ -26,7 +26,7 @@ public:
         if (idx >= max) {
             return extend(idx);
         }
-        body()[idx >> BITARRAY_WORD_SHIFT] |= 1u << (idx & BITARRAY_BIT_MASK);
+        body()[idx >> 5] |= 1u << (idx & 31);
         return *this;
     }
     zBitSet& operator+=(const zBitSet& that);
@@ -35,7 +35,7 @@ public:
         if (idx >= max) {
             return 0;
         }
-        return (body()[idx >> BITARRAY_WORD_SHIFT] & (1u << (idx & BITARRAY_BIT_MASK))) != 0;
+        return (body()[idx >> 5] & (1u << (idx & 31))) != 0;
     }
 
 private:

@@ -134,7 +134,7 @@ CGruntHealthSprite::CGruntHealthSprite(CDynamic* obj) : CUserLogic(obj), CWapX(o
     SetImageFrameByName("GAME_GRUNTHEALTHSPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
     m_displayedValue = HEALTH_FULL;
-    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_SPRITE);
     m_yOffset = -25;
 }
 
@@ -212,7 +212,7 @@ CGruntToySprite::CGruntToySprite(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageFrameByName("GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ", 0);
     SET_ANIMATION_ACT("A");
     Hide();
-    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_SPRITE);
     m_toyType = PICKUP_NONE;
 }
 
@@ -277,7 +277,7 @@ RVA(0x0007fae0, 0xa0)
 CGruntStaminaSprite::CGruntStaminaSprite(CDynamic* obj) : CGruntHealthSprite(obj) {
     SetImageFrameByName("GAME_GRUNTSTAMINASPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
-    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_SPRITE);
     m_displayedValue = HEALTH_FULL;
     m_yOffset = -32;
 }
@@ -291,7 +291,7 @@ RVA(0x0007fbd0, 0xa0)
 CGruntToyTimeSprite::CGruntToyTimeSprite(CDynamic* obj) : CGruntHealthSprite(obj) {
     SetImageFrameByName("GAME_GRUNTTOYTIMESPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
-    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_SPRITE);
     m_displayedValue = 0;
     m_yOffset = -32;
 }
@@ -305,7 +305,7 @@ RVA(0x0007fcc0, 0xa0)
 CGruntWingzTimeSprite::CGruntWingzTimeSprite(CDynamic* obj) : CGruntHealthSprite(obj) {
     SetImageFrameByName("GAME_GRUNTWINGZTIMESPRITE", METER_FRAME_FULL);
     SET_ANIMATION_ACT("A");
-    m_object->SetSortKey(SORTKEY_GRUNT_HUD);
+    m_object->SetSortKey(SORTKEY_GRUNT_SPRITE);
     m_displayedValue = 0;
     m_yOffset = -38;
 }

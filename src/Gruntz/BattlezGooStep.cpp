@@ -78,7 +78,7 @@ b32 CCompConAI::UpdateGooberGrunt(CGrunt* unit) {
                 unit,
                 goal.x,
                 goal.y,
-                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+                BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                 0,
                 0
             );

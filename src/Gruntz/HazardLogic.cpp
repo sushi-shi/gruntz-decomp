@@ -27,6 +27,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HazardConstants.h>
 #include <Gruntz/LevelArea.h>
+#include <Gruntz/LightFxColor.h>
 #include <Gruntz/LightMgr.h>
 #include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
@@ -209,7 +210,7 @@ i32 CRollingBall::Idle() {
         g_pGruntzMgr->GetMapMgr()->ClearCellFlags(tileX, tileY, 0x10000000);
         i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(tileX, tileY);
 
-        if ((cellFlags & BRICKZ_BLOCKED_MASK) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
+        if ((cellFlags & BLOCKED_MASK_TERRAIN) != 0 || (cellFlags & IDX(CELL_FLAG_DEATH)) != 0) {
             CString imageSet;
             CString animation;
 
@@ -223,8 +224,8 @@ i32 CRollingBall::Idle() {
 
             switch (collision) {
                 case TILEKIND_DEATH:
-                case TILEKIND_DEATHBRIDGE_UP:
-                case TILEKIND_TOGGLEDEATHBRIDGE_UP: {
+                case TILEKIND_DEATHBRIDGE_DOWN:
+                case TILEKIND_TOGGLEDEATHBRIDGE_DOWN: {
 
                     switch (g_pGruntzMgr->GetCurrentState()->GetLevelArea()) {
                         case AREA_HIGH_ON_SWEETZ:
@@ -311,7 +312,7 @@ i32 CRollingBall::Idle() {
                     break;
                 }
 
-                case TILEKIND_REVEALED_POWERUP: {
+                case TILEKIND_HOLE: {
                     switch (g_pGruntzMgr->GetCurrentState()->GetLevelArea()) {
                         case AREA_HIGH_ON_SWEETZ:
                         case AREA_HIGH_ROLLERZ:
@@ -329,9 +330,9 @@ i32 CRollingBall::Idle() {
                 }
 
                 case TILEKIND_WATER:
-                case TILEKIND_SINK_HAZARD:
-                case TILEKIND_WATERBRIDGE_UP:
-                case TILEKIND_TOGGLEWATERBRIDGE_UP: {
+                case TILEKIND_WATER_EDGE:
+                case TILEKIND_WATERBRIDGE_DOWN:
+                case TILEKIND_TOGGLEWATERBRIDGE_DOWN: {
                     SetImageSetByName("LEVEL_ROLLINGBALL_SINK");
                     SwitchAnimationByName("LEVEL_ROLLINGBALLSINKWATER", 0);
                     i32 screenY = m_object->m_screenY;
@@ -361,20 +362,20 @@ i32 CRollingBall::Idle() {
         i32 oldDirection = m_object->m_direction;
         if ((cellFlags & IDX(CELL_FLAG_ARROW)) != 0) {
             switch (g_pGruntzMgr->World()->GetLevel()->LookupTile(tileX, tileY)) {
-                case TILEKIND_ARROW_UP_A:
-                case TILEKIND_ARROW_UP_B:
+                case TILEKIND_ARROW_UP:
+                case TILEKIND_TWO_DIRECTIONAL_ARROW_UP:
                     m_object->m_direction = IDX(CARDINAL_NORTH);
                     break;
-                case TILEKIND_ARROW_RIGHT_A:
-                case TILEKIND_ARROW_RIGHT_B:
+                case TILEKIND_ARROW_RIGHT:
+                case TILEKIND_TWO_DIRECTIONAL_ARROW_RIGHT:
                     m_object->m_direction = IDX(CARDINAL_EAST);
                     break;
-                case TILEKIND_ARROW_DOWN_A:
-                case TILEKIND_ARROW_DOWN_B:
+                case TILEKIND_ARROW_DOWN:
+                case TILEKIND_TWO_DIRECTIONAL_ARROW_DOWN:
                     m_object->m_direction = IDX(CARDINAL_SOUTH);
                     break;
-                case TILEKIND_ARROW_LEFT_A:
-                case TILEKIND_ARROW_LEFT_B:
+                case TILEKIND_ARROW_LEFT:
+                case TILEKIND_TWO_DIRECTIONAL_ARROW_LEFT:
                     m_object->m_direction = IDX(CARDINAL_WEST);
                     break;
             }
@@ -595,7 +596,7 @@ i32 CSpotLight::Idle() {
             &m_targetUnitIndex,
             NULL
         );
-        if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE
+        if (grunt != NULL && grunt->GetPowerupType() != PICKUP_INVULNERABILITY
             && (m_isQuestz == false || m_targetPlayerIndex == 0)) {
             SET_ANIMATION_ACT("B");
             m_object->SetScreenX(grunt->GetSpriteObject()->m_screenX);
@@ -808,7 +809,7 @@ i32 CKitchenSlime::Idle() {
             &unitIndex,
             NULL
         );
-        if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
+        if (grunt != NULL && grunt->GetPowerupType() != PICKUP_INVULNERABILITY) {
             g_pGruntzMgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_MELT, -1);
         }
     }
@@ -917,7 +918,7 @@ b32 CKitchenSlime::SetNextDestination() {
 
         if (tile.y >= m_object->m_moveRect.top && tile.x <= m_object->m_moveRect.right
             && tile.y <= m_object->m_moveRect.bottom && tile.x >= m_object->m_moveRect.left
-            && !(cellFlags & BRICKZ_BLOCKED_MASK) && !(cellFlags & IDX(CELL_FLAG_DEATH))) {
+            && !(cellFlags & BLOCKED_MASK_TERRAIN) && !(cellFlags & IDX(CELL_FLAG_DEATH))) {
             found = true;
         } else {
             if (++turns > IDX(CARDINAL_COUNT)) {
@@ -1105,7 +1106,7 @@ inline b32 CPathHazard::CheckGruntContact() {
             &unitIndex,
             &rect
         );
-        if (grunt != NULL && grunt->GetPowerupType() != GRUNT_INVULNERABLE) {
+        if (grunt != NULL && grunt->GetPowerupType() != PICKUP_INVULNERABILITY) {
             if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ || playerIndex == 0) {
                 if (HandleCollision(playerIndex, unitIndex) == false) {
                     return false;
@@ -1118,10 +1119,10 @@ inline b32 CPathHazard::CheckGruntContact() {
 
 inline void CPathHazard::UpdateFlash() {
     if (m_flashActive != false) {
-        i32 shade = RAINCLOUD_SHADE_NORMAL;
+        i32 shade = LMCT_BLACK;
         if (!m_flashTimer.Expired()) {
             if (static_cast<u32>(g_period200CountdownMs) >= FRAME_CLOCK_PERIOD_200_MS / 2) {
-                shade = RAINCLOUD_SHADE_FLASH;
+                shade = LMCT_LIGHT;
             }
         } else {
             m_flashActive = false;
@@ -1205,7 +1206,7 @@ i32 CPathHazard::Stopped() {
     if (m_waypointPauseTimer.Expired()) {
         // Retail bug: every hazard with a path gets here, not only the rain cloud. A UFO that has
         // waited at a point is drawn like a cloud from then on.
-        CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+        CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK);
         m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, fill);
         SetNextDestination();
         SET_ANIMATION_ACT("A");
@@ -1258,7 +1259,7 @@ b32 CPathHazard::SetNextDestination() {
 
 RVA(0x000b49b0, 0xa8)
 CRainCloud::CRainCloud(CDynamic* obj) : CPathHazard(obj) {
-    CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+    CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK);
     m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, fill);
     SwitchAnimationByName("LEVEL_RAINCLOUD", 0);
     SET_HIT_RECT(1)
@@ -1316,7 +1317,7 @@ b32 CRainCloud::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
         return false;
     }
     if (mode == SERIAL_POSTLOAD) {
-        CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(RAINCLOUD_SHADE_NORMAL);
+        CShadeTable* fill = g_pGruntzMgr->GetLightMgr()->GetShadeTable(LMCT_BLACK);
         m_object->SetShadeOverride(SHADE_DST_BY_SRC_16, fill);
     }
     return true;

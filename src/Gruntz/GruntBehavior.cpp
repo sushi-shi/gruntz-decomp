@@ -326,7 +326,7 @@ void CGrunt::PreprocessState(char*) {
         if (hasWingz != false) {
             if (flags
                 & IDX(
-                    CELL_FLAG_DEATH | CELL_FLAG_WATER | CELL_FLAG_SPIKES | CELL_FLAG_SINK_HAZARD
+                    CELL_FLAG_DEATH | CELL_FLAG_WATER | CELL_FLAG_SPIKEZ | CELL_FLAG_WATER_EDGE
                 )) {
                 if (m_wingzEnabled == false) {
                     SetWingz(true);
@@ -349,7 +349,7 @@ void CGrunt::PreprocessState(char*) {
         }
 
         if (((flags & IDX(CELL_FLAG_DEATH)) && m_wingzEnabled == false)
-            || (m_blockedMask & flags & BRICKZ_CELL_OCCUPIED)
+            || (m_blockedMask & flags & IDX(CELL_FLAG_OCCUPIED))
             || ((m_blockedMask & flags) && !(flags & m_passableMask))) {
             i32 hazardTileX = m_tilePx.x >> TILE_SHIFT_PX;
             i32 hazardTileY = m_tilePx.y >> TILE_SHIFT_PX;
@@ -359,15 +359,15 @@ void CGrunt::PreprocessState(char*) {
             b32 lethal = true;
             GruntDeathType hazard;
             switch (tileKind) {
-                case TILEKIND_REVEALED_POWERUP:
+                case TILEKIND_HOLE:
                     hazard = DEATH_HOLE;
                     break;
                 case TILEKIND_WATER:
-                case TILEKIND_WATERBRIDGE_UP:
-                case TILEKIND_TOGGLEWATERBRIDGE_UP:
+                case TILEKIND_WATERBRIDGE_DOWN:
+                case TILEKIND_TOGGLEWATERBRIDGE_DOWN:
                     hazard = DEATH_SINK;
                     break;
-                case TILEKIND_SPIKES:
+                case TILEKIND_SPIKEZ:
                     lethal = false;
                     break;
                 default: {
@@ -377,15 +377,15 @@ void CGrunt::PreprocessState(char*) {
                     } else {
                         hazard = DEATH_EXPLODE;
                         if ((flags & IDX(CELL_FLAG_ARROW)) != 0
-                            || (flags & BRICKZ_BLOCKED_MASK) == 0) {
+                            || (flags & BLOCKED_MASK_TERRAIN) == 0) {
                             lethal = false;
                         }
                     }
                     break;
                 }
                 case TILEKIND_DEATH:
-                case TILEKIND_DEATHBRIDGE_UP:
-                case TILEKIND_TOGGLEDEATHBRIDGE_UP:
+                case TILEKIND_DEATHBRIDGE_DOWN:
+                case TILEKIND_TOGGLEDEATHBRIDGE_DOWN:
                     hazard = g_areaPitDeath;
                     break;
             }
@@ -395,13 +395,13 @@ void CGrunt::PreprocessState(char*) {
             }
         }
 
-        if (flags & IDX(CELL_FLAG_SPIKES)) {
+        if (flags & IDX(CELL_FLAG_SPIKEZ)) {
             PickupType tool = m_activePickupType;
             if (ResolveEquippedToolType(tool) != PICKUP_GRAVITYBOOTZ) {
                 if (tool == PICKUP_SPRING || tool == PICKUP_TOOB) {
                     LoseItem();
                 }
-                if (m_wingzEnabled == false && m_powerupType != GRUNT_INVULNERABLE
+                if (m_wingzEnabled == false && m_powerupType != PICKUP_INVULNERABILITY
                     && (m_activePickupType != PICKUP_BOMB || IsNotAnimationAct("M"))
                     && m_entranceTiming.Expired()) {
                     i32 health;
@@ -434,7 +434,7 @@ void CGrunt::PreprocessState(char*) {
     if (m_busy == false && m_entranceCommitted != false) {
         if (IsGruntAtSavedScreenPos(this)) {
             if (m_health <= 5 && m_health > 0
-                && (m_aiType == AI_SMARTCHASER || m_aiType == AI_HITANDRUNNER)) {
+                && (m_aiType == AI_SMARTCHASER || m_aiType == AI_CHEAPCHASER)) {
                 if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
                     i32 row = GetCurLocation().y;
                     i32 col = GetCurLocation().x;
@@ -471,7 +471,7 @@ void CGrunt::PreprocessState(char*) {
                             case AI_SMARTCHASER:
                                 UpdateSmartChaser();
                                 break;
-                            case AI_HITANDRUNNER:
+                            case AI_CHEAPCHASER:
                                 UpdateCheapChaser();
                                 break;
                             case AI_DEFENDER:
@@ -507,7 +507,7 @@ void CGrunt::PreprocessState(char*) {
                             case AI_TOYER:
                                 UpdateToyThief();
                                 break;
-                            case AI_MAGICWANDGRUNT:
+                            case AI_WANDGRUNT:
                                 UpdateWandz();
                                 break;
                             case AI_SCROLLGRUNT:
@@ -569,8 +569,8 @@ void CGrunt::PreprocessState(char*) {
         }
     }
 
-    if (m_powerupType != GRUNT_NORMAL) {
-        if (m_powerupType == GRUNT_CONVERSION) {
+    if (m_powerupType != PICKUP_NONE) {
+        if (m_powerupType == PICKUP_CONVERSION) {
 
             if (!m_powerupTiming.Expired()) {
                 return;
@@ -587,7 +587,7 @@ void CGrunt::PreprocessState(char*) {
         }
         // Retail bug: nothing ever starts this timer, so it is always expired and the grunt
         // changes its colour in every frame.
-        if (m_powerupType == GRUNT_INVULNERABLE && m_shimmerTiming.Expired()) {
+        if (m_powerupType == PICKUP_INVULNERABILITY && m_shimmerTiming.Expired()) {
             i32 tint = GetRandom(IDX(TINT_CYAN));
             if (tint == IDX(m_colorIndex)) {
                 tint = IDX(TINT_WHITE);
@@ -602,7 +602,7 @@ void CGrunt::PreprocessState(char*) {
         }
         i32 leftMs = static_cast<i32>(m_powerupTiming.Remaining());
         if (leftMs <= 3000) {
-            if (m_powerupType == GRUNT_GHOST) {
+            if (m_powerupType == PICKUP_GHOST) {
                 u32 fadeMs = m_powerupTiming.Remaining();
                 i32 fade = static_cast<i32>(
                     static_cast<double>(
@@ -624,22 +624,22 @@ void CGrunt::PreprocessState(char*) {
                 switch (m_powerupType) {
                     case PICKUP_GHOST: {
                         CSprite* sprite = m_object;
-                        m_powerupType = GRUNT_NORMAL;
+                        m_powerupType = PICKUP_NONE;
                         SET_SHADE_OVERRIDE_MODE(sprite, SHADE_PAL_16);
                         break;
                     }
                     case PICKUP_INVULNERABILITY:
-                        m_powerupType = GRUNT_NORMAL;
+                        m_powerupType = PICKUP_NONE;
                         break;
                     case PICKUP_SUPERSPEED:
                     case PICKUP_ROIDZ:
                     case PICKUP_REACTIVEARMOR: {
-                        m_powerupType = GRUNT_NORMAL;
+                        m_powerupType = PICKUP_NONE;
                         HIDE_AND_CLEAR_GRUNT_SPRITE(m_powerupSprite)
                         break;
                     }
                     case PICKUP_DEATHTOUCH: {
-                        m_powerupType = GRUNT_NORMAL;
+                        m_powerupType = PICKUP_NONE;
                         HIDE_AND_CLEAR_GRUNT_SPRITE(m_powerupSprite)
                         PickupType savedTool = m_savedToolType;
                         m_activePickupType = PICKUP_INVALID;
@@ -693,7 +693,7 @@ void CGrunt::PostprocessState(char* name) {
         }
     }
     if (m_powerupLoopSound != NULL) {
-        if (m_powerupType == GRUNT_NORMAL) {
+        if (m_powerupType == PICKUP_NONE) {
             StopLoopingPowerupSound();
         } else {
             // Retail bug: the loop stops when the grunt leaves the view and nothing starts it
@@ -749,7 +749,7 @@ void CGrunt::Move() {
             CPoint nextPathTile = *GetHeadCoord();
             i32 nextCellFlags =
                 g_pGruntzMgr->GetMapMgr()->CellFlagsAtUnchecked(nextPathTile.x, nextPathTile.y);
-            if (!(nextCellFlags & BRICKZ_CELL_OCCUPIED)
+            if (!(nextCellFlags & IDX(CELL_FLAG_OCCUPIED))
                 && CAN_ENTER_CELL(nextCellFlags, m_blockedMask, m_passableMask)) {
                 CPoint destinationTile = *GetTailCoord();
                 SetDestinationPx(
@@ -770,7 +770,7 @@ void CGrunt::Move() {
                         CPoint reroutedNextTile(reroutedHead->x, reroutedHead->y);
                         if (!(g_pGruntzMgr->GetMapMgr()
                                   ->CellFlagsAtUnchecked(reroutedNextTile.x, reroutedNextTile.y)
-                              & BRICKZ_CELL_OCCUPIED)) {
+                              & IDX(CELL_FLAG_OCCUPIED))) {
                             m_coordRetryCount = 0;
                             SetMoving();
                         }
@@ -997,7 +997,7 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
             m_gruntMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             break;
 
-        case DEATH_DROP:
+        case DEATH_REMOVE:
             m_gruntMgr->UnregisterUnit(GetPlayerIndex(), GetUnitIndex(), false);
             SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             break;
@@ -1056,7 +1056,8 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
             i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
             TileCollisionKind tileKind = grid->CellTypeAt(tileX, tileY);
             i32 voiceGroup = VOICE_DEATHZ_FALL;
-            if (tileKind == TILEKIND_DEATHBRIDGE_UP || tileKind == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
+            if (tileKind == TILEKIND_DEATHBRIDGE_DOWN
+                || tileKind == TILEKIND_TOGGLEDEATHBRIDGE_DOWN) {
                 voiceGroup = VOICE_DEATHZ_HOLE;
                 m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_QUICKFALL");
                 m_object->SetSortKey(-1);
@@ -1079,7 +1080,8 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
             i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
             TileCollisionKind tileKind = grid->CellTypeAt(tileX, tileY);
             i32 voiceGroup = VOICE_DEATHZ_FALL;
-            if (tileKind == TILEKIND_DEATHBRIDGE_UP || tileKind == TILEKIND_TOGGLEDEATHBRIDGE_UP) {
+            if (tileKind == TILEKIND_DEATHBRIDGE_DOWN
+                || tileKind == TILEKIND_TOGGLEDEATHBRIDGE_DOWN) {
                 voiceGroup = VOICE_DEATHZ_HOLE;
                 m_poseDeath = FindAnimation("GRUNTZ_DEATHZ_QUICKFALL2");
                 m_object->SetSortKey(-1);
@@ -1167,7 +1169,7 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
     if (m_aiType == AI_TOOLTHIEF) {
         DropTool();
     }
-    m_powerupType = GRUNT_NORMAL;
+    m_powerupType = PICKUP_NONE;
     m_deathType = static_cast<GruntDeathType>(deathType);
     return 0;
 }
@@ -1176,7 +1178,7 @@ i32 CGrunt::SetDeath(i32 deathType, i32 killerPlayerIndex) {
 
 RVA(0x000612a0, 0x23c)
 i32 CGrunt::Death() {
-    if (m_deathType == DEATH_DROP) {
+    if (m_deathType == DEATH_REMOVE) {
         return 0;
     }
     if (m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta) == ANIM_EVENT_KEY_FRAME) {
@@ -1357,11 +1359,11 @@ i32 CGrunt::Attack() {
     if (advanced == ANIM_EVENT_EFFECT_FRAME) {
 
         switch (m_activePickupType) {
-            case GRUNT_GUNHAT:
-            case GRUNT_NERFGUN:
-            case GRUNT_ROCK:
-            case GRUNT_WELDER:
-            case GRUNT_WINGZ: {
+            case PICKUP_GUNHAT:
+            case PICKUP_NERFGUN:
+            case PICKUP_ROCK:
+            case PICKUP_WELDER:
+            case PICKUP_WINGZ: {
                 CSprite* sprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     m_object->m_screenX,
@@ -1387,7 +1389,7 @@ i32 CGrunt::Attack() {
                 }
                 break;
             }
-            case GRUNT_BOOMERANG: {
+            case PICKUP_BOOMERANG: {
                 CSprite* sprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                     0,
                     m_object->m_screenX,
@@ -1413,7 +1415,7 @@ i32 CGrunt::Attack() {
                 }
                 break;
             }
-            case GRUNT_TIMEBOMB: {
+            case PICKUP_TIMEBOMB: {
                 POINT pos = GetNextTile();
                 CDynamic* sprite = g_pGruntzMgr->World()->GetDynamicMgr()->CreateSprite(
                     0,
@@ -1443,7 +1445,7 @@ i32 CGrunt::Attack() {
                         m_powerupType
                     );
                     if (target->GetEquippedToolType() == PICKUP_BOMB
-                        && m_powerupType != GRUNT_INVULNERABLE) {
+                        && m_powerupType != PICKUP_INVULNERABILITY) {
                         m_gruntMgr->RemoveGrunt(
                             m_playerIndex,
                             m_unitIndex,
@@ -1462,7 +1464,7 @@ i32 CGrunt::Attack() {
         m_busy = true;
         u32 downtime =
             g_ButeMgr.GetDword(static_cast<const char*>(m_animSetName), "AttackDowntime");
-        if (m_powerupType == GRUNT_ROIDZ) {
+        if (m_powerupType == PICKUP_ROIDZ) {
             downtime = 0;
         }
         m_attackTiming.Start(downtime);
@@ -1477,7 +1479,7 @@ i32 CGrunt::Attack() {
     if (!m_wwdObject->GetAnimationCursor().IsComplete() && targetGone == false) {
         return 0;
     }
-    if (m_activePickupType == GRUNT_BOOMERANG) {
+    if (m_activePickupType == PICKUP_BOOMERANG) {
         GiveItem(PICKUP_NONE, true, 0, false);
     }
     m_object->SetSortKey(m_object->m_screenY + 100000);
@@ -1853,7 +1855,7 @@ i32 CGrunt::SetMoving() {
 
     CPoint* targetCoord = GetHeadCoord();
     i32 targetCellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(targetCoord->x, targetCoord->y);
-    if (!(targetCellFlags & BRICKZ_CELL_OCCUPIED)) {
+    if (!(targetCellFlags & IDX(CELL_FLAG_OCCUPIED))) {
         SET_ANIMATION_ACT("D");
         SetAni(m_poseWalk, false);
         SetImageSetByName(FacingInfo()->WalkName().GetBuffer(0));
@@ -1970,7 +1972,7 @@ i32 CGrunt::SetExit() {
     HidePowerupSprite();
     HideSelectedSprite();
 
-    m_powerupType = GRUNT_NORMAL;
+    m_powerupType = PICKUP_NONE;
     FinishCombat();
 
     SetBusyAndDeselect();
@@ -2000,7 +2002,7 @@ RVA(0x00064540, 0x11c)
 i32 CGrunt::Exit() {
     m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {
-        if (m_deathType == GRUNT_DEATH_WARPOUT) {
+        if (m_deathType == DEATH_DRAIN) {
             CState* state = g_pGruntzMgr->GetCurrentState();
             i32 world = state->GetLevelIndex() + 100;
             CString worldName;
@@ -2255,7 +2257,7 @@ i32 CGrunt::UsingItem() {
             m_busy = true;
             u32 downtime =
                 g_ButeMgr.GetDword(static_cast<const char*>(m_animSetName), "ItemDowntime");
-            if (m_powerupType == GRUNT_ROIDZ) {
+            if (m_powerupType == PICKUP_ROIDZ) {
                 downtime = 0;
             }
             m_attackTiming.Start(downtime);
@@ -2340,7 +2342,7 @@ b32 CGrunt::SetAcquireItem(
     unsigned long pickupParam,
     b32 countStats
 ) {
-    if (m_powerupType == GRUNT_CONVERSION || m_powerupType == GRUNT_DEATHTOUCH) {
+    if (m_powerupType == PICKUP_CONVERSION || m_powerupType == PICKUP_DEATHTOUCH) {
         return false;
     }
     if (forced == false) {
@@ -2356,7 +2358,7 @@ b32 CGrunt::SetAcquireItem(
     if (m_busy != false) {
         return false;
     }
-    if (type >= IDX(PICKUP_COLORBRICK_FIRST) && type <= IDX(PICKUP_BRICKZ_LAST)) {
+    if (type >= IDX(PICKUP_COLORBRICKZ_FIRST) && type <= IDX(PICKUP_BRICKZ_LAST)) {
         if (GetEquippedToolType() != PICKUP_BRICK) {
             return false;
         }
@@ -2369,15 +2371,15 @@ b32 CGrunt::SetAcquireItem(
     }
     FinishCombat();
     if (m_activePickupType == PICKUP_WARPSTONE) {
-        if (type >= IDX(PICKUP_EQUIPPABLE_FIRST) && type <= IDX(PICKUP_EQUIPPABLE_LAST)) {
+        if (type >= IDX(PICKUP_TOOLZ_FIRST) && type <= IDX(PICKUP_TOOLZ_LAST)) {
             return false;
         }
-        if (type >= IDX(PICKUP_TIMEDPOWERUP_FIRST) && type <= IDX(PICKUP_TIMEDPOWERUP_LAST)) {
+        if (type >= IDX(PICKUP_TIMED_POWERUPZ_FIRST) && type <= IDX(PICKUP_TIMED_POWERUPZ_LAST)) {
             return false;
         }
     }
     if (countStats != false) {
-        if (type >= IDX(PICKUP_EQUIPPABLE_FIRST) && type <= IDX(PICKUP_EQUIPPABLE_LAST)
+        if (type >= IDX(PICKUP_TOOLZ_FIRST) && type <= IDX(PICKUP_TOOLZ_LAST)
             && type != IDX(PICKUP_WARPSTONE)) {
             g_pGruntzMgr->GetStatsMgr()->RecordToolFound();
             g_pGruntzMgr->GetStatsMgr()->RecordToolPickup(
@@ -2390,8 +2392,8 @@ b32 CGrunt::SetAcquireItem(
                 m_playerIndex,
                 static_cast<PickupType>(type)
             );
-        } else if (type >= IDX(PICKUP_TIMEDPOWERUP_FIRST)
-                   && type <= IDX(PICKUP_TIMEDPOWERUP_LAST)) {
+        } else if (type >= IDX(PICKUP_TIMED_POWERUPZ_FIRST)
+                   && type <= IDX(PICKUP_TIMED_POWERUPZ_LAST)) {
             g_pGruntzMgr->GetStatsMgr()->RecordPowerupFound();
             g_pGruntzMgr->GetStatsMgr()->RecordTimedPowerupPickup(
                 m_playerIndex,
@@ -2553,7 +2555,7 @@ b32 CGrunt::SetAcquireItem(
             m_pickupAnimation = pickupAnimation;
             PickupType n = static_cast<PickupType>(play->GetStatusBar()->GetNextItem());
             if (countStats != false) {
-                if (n >= PICKUP_EQUIPPABLE_FIRST && n <= PICKUP_EQUIPPABLE_LAST
+                if (n >= PICKUP_TOOLZ_FIRST && n <= PICKUP_TOOLZ_LAST
                     && n != PICKUP_WARPSTONE) {
                     g_pGruntzMgr->GetStatsMgr()->RecordToolFound();
                     g_pGruntzMgr->GetStatsMgr()->RecordToolPickup(m_playerIndex, n);
@@ -2787,7 +2789,7 @@ RVA(0x00067b00, 0x92)
 b32 CGrunt::IsEnemyInDefendRadius(i32 playerIndex, i32 unitIndex) {
     CGrunt* other = m_gruntMgr->UnitAt(playerIndex, unitIndex);
     if (other != NULL && other->IsEntranceCommitted() != false
-        && other->GetPowerupType() != GRUNT_GHOST) {
+        && other->GetPowerupType() != PICKUP_GHOST) {
         CPoint otherPx = other->TilePx();
         CPoint postPx = DefenderPosition();
         i32 dy = (otherPx.y >> TILE_SHIFT_PX) - (postPx.y >> TILE_SHIFT_PX);
@@ -2866,7 +2868,7 @@ i32 CGrunt::SetEnter(i32 mode) {
 #define RESOLVE_ENTRANCE_OCCUPANT()                                                                \
     do {                                                                                           \
         i32 flags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(GetScreenTileX(), GetScreenTileY());    \
-        if (flags & BRICKZ_CELL_OCCUPIED) {                                                        \
+        if (flags & IDX(CELL_FLAG_OCCUPIED)) {                                                     \
             i32 owner = g_pGruntzMgr->GetMapMgr()->OccupantAt(GetScreenTileX(), GetScreenTileY()); \
             i32 playerIndex = GruntIdentity::UnpackPlayerIndex(owner);                             \
             i32 unitIndex = GruntIdentity::UnpackUnitIndex(owner);                                 \
@@ -2977,7 +2979,7 @@ i32 CGrunt::StartBombGruntRun() {
     HideWingzTimeSprite();
     HidePowerupSprite();
     HideSelectedSprite();
-    m_powerupType = GRUNT_NORMAL;
+    m_powerupType = PICKUP_NONE;
     FinishCombat();
     SetBusyAndDeselect();
     SnapForward(true);

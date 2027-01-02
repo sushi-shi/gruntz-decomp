@@ -74,7 +74,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
     m_soundStream = new SoundStream();
 
     if (!m_dynamicMgr->Init()) {
-        SetInitError(WORLDERR_CHILD_GROUP);
+        SetInitError(WORLDERR_DYNAMIC_MGR);
         return false;
     }
     if (!m_transientDrawList->Init()) {
@@ -86,7 +86,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         return false;
     }
     if (!m_logicMgr->Init()) {
-        SetInitError(WORLDERR_LOGIC_REGISTRY);
+        SetInitError(WORLDERR_LOGIC_MGR);
         return false;
     }
     if (!m_paletteRegistry->Init()) {
@@ -94,18 +94,18 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         return false;
     }
     if (!m_aniMgr->Init()) {
-        SetInitError(WORLDERR_ANIM_REGISTRY);
+        SetInitError(WORLDERR_ANI_MGR);
         return false;
     }
     if (!m_level->SetViewportSize(w, h)) {
-        SetInitError(WORLDERR_LEVEL_EXTENTS);
+        SetInitError(WORLDERR_VIEWPORT_SIZE);
         return false;
     }
     if (HAS(flags, WAP_DIRECT_OBJECT_MOVEMENT)) {
         m_level->AddFlags(4);
     }
     if (!m_pageMgr->Init(w, h, bpp, flags)) {
-        SetInitError(WORLDERR_CREATE_PAGES);
+        SetInitError(WORLDERR_PAGE_MGR);
         return false;
     }
 
@@ -117,7 +117,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         delete m_soundStream;
         m_soundStream = NULL;
         if (HAS(flags, WAP_REQUIRE_SOUND)) {
-            SetInitError(WORLDERR_SOUND_OUTPUT);
+            SetInitError(WORLDERR_DIRECTSOUND);
             return false;
         }
     }
@@ -128,7 +128,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         }
     }
     if (!m_soundMgr->BindSoundStream(true)) {
-        SetInitError(WORLDERR_SOUND_REGISTRY);
+        SetInitError(WORLDERR_SOUND_MGR);
         return false;
     }
     return true;
@@ -238,7 +238,7 @@ b32 CWap::SaveSnapshot(
     header.m_objIdCounter = g_wwdObjIdCounter;
     archive.Write(&header, sizeof(header));
 
-    if (!DispatchSerializationCallback(&archive, SERIAL_SNAPSHOT_BEGIN, LOGIC_UNSET, NULL)) {
+    if (!DispatchSerializationCallback(&archive, SERIAL_BEGIN_SAVE, LOGIC_UNSET, NULL)) {
         return false;
     }
     if (!GetDynamicMgr()->WriteObjectSnapshots(&archive, typeId)) {
@@ -295,7 +295,7 @@ b32 CWap::LoadSnapshot(WorldSerializationCallback callback, const char* path, Lo
     CSnapshotHeader header;
     archive.Read(&header, sizeof(header));
 
-    if (!DispatchSerializationCallback(&archive, SERIAL_RESTORE_BEGIN, typeId, &header)) {
+    if (!DispatchSerializationCallback(&archive, SERIAL_BEGIN_LOAD, typeId, &header)) {
         return false;
     }
     g_wwdObjIdCounter = header.m_objIdCounter;

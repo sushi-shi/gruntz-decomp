@@ -30,8 +30,8 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
             i32 row = goal->y;
             CMapMgr* grid = m_mapMgr;
             i32 flags = grid->CellFlagsAt(col, row);
-            if ((flags & IDX(CELL_FLAG_GAUNTLET_BRICK))
-                && grid->CellAtUnchecked(col, row).m_tileKind == TILEKIND_GAUNTLET_BRICK_C) {
+            if ((flags & IDX(CELL_FLAG_BRICKZ))
+                && grid->CellAtUnchecked(col, row).m_tileKind == TILEKIND_BRICKZ_3_HIGH) {
                 unit->DeletePathList();
                 return true;
             }
@@ -58,13 +58,13 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                     for (i32 col = search.left; col < search.right; col++) {
                         if (attempts < 5) {
                             i32 flags = cell->m_flags;
-                            if (flags & IDX(CELL_FLAG_HIDDEN_POWERUP)) {
+                            if (flags & IDX(CELL_FLAG_BRICK_PAD)) {
                                 if (RouteUnitTo(
                                         unit,
                                         col,
                                         row,
                                         BATTLEZ_BLOCKED_TERRAIN
-                                            | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+                                            | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                                         0,
                                         0
                                     )) {
@@ -72,14 +72,14 @@ b32 CCompConAI::UpdateBrickzGrunt(CGrunt* unit) {
                                     return true;
                                 }
                                 attempts++;
-                            } else if ((flags & IDX(CELL_FLAG_GAUNTLET_BRICK))
-                                       && cell->m_tileKind != TILEKIND_GAUNTLET_BRICK_C) {
+                            } else if ((flags & IDX(CELL_FLAG_BRICKZ))
+                                       && cell->m_tileKind != TILEKIND_BRICKZ_3_HIGH) {
                                 if (RouteUnitTo(
                                         unit,
                                         col,
                                         row,
                                         BATTLEZ_BLOCKED_TERRAIN
-                                            | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKES),
+                                            | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                                         0,
                                         0
                                     )) {

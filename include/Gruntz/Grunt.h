@@ -68,17 +68,17 @@ GZ_ENUM_CONST_END(GruntArrivalAction)
 
 GZ_ENUM_CONST_BEGIN(ArrivalFlagsPreset)
     BLOCKED_MASK_PLAYER =
-        IDX(CELL_FLAG_SOLID | CELL_FLAG_WATER | CELL_FLAG_SINK_HAZARD | CELL_FLAG_PYRAMID_DOWN),
+        IDX(CELL_FLAG_SOLID | CELL_FLAG_WATER | CELL_FLAG_WATER_EDGE | CELL_FLAG_PYRAMID_UP),
     BLOCKED_MASK_PLAYER_QUESTZ = BLOCKED_MASK_PLAYER | IDX(CELL_FLAG_EXIT_AREA),
     BLOCKED_MASK_BATTLEZ = BLOCKED_MASK_PLAYER | IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW),
-    BLOCKED_MASK_ENEMY = BLOCKED_MASK_BATTLEZ | IDX(CELL_FLAG_SPIKES) | 0x18000000,
-    BLOCKED_MASK_GUARD = IDX(CELL_FLAG_DEATH | CELL_FLAG_SPIKES | CELL_FLAG_OBJECT) | 0x18000000
+    BLOCKED_MASK_ENEMY = BLOCKED_MASK_BATTLEZ | IDX(CELL_FLAG_SPIKEZ) | 0x18000000,
+    BLOCKED_MASK_GUARD = IDX(CELL_FLAG_DEATH | CELL_FLAG_SPIKEZ | CELL_FLAG_OBJECT) | 0x18000000
 GZ_ENUM_CONST_END(ArrivalFlagsPreset)
 
 // Cells a grunt can be pushed or carried into although it would not walk there.
 GZ_ENUM_CONST_BEGIN(PassableFlagsPreset)
     PASSABLE_FLAGS_INVOLUNTARY =
-        IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW | CELL_FLAG_SPIKES) | 0x18000000
+        IDX(CELL_FLAG_DEATH | CELL_FLAG_ARROW | CELL_FLAG_SPIKEZ) | 0x18000000
 GZ_ENUM_CONST_END(PassableFlagsPreset)
 
 GZ_ENUM_BEGIN(GruntAttackPose)
@@ -224,14 +224,14 @@ public:
     inline void PlayGruntVoiceInView(i32 cue);
     PickupType ResolveEquippedToolType(PickupType activePickupType) const {
         PickupType pickup = activePickupType;
-        if (activePickupType > PICKUP_EQUIPPABLE_LAST) {
+        if (activePickupType > PICKUP_TOOLZ_LAST) {
             pickup = m_savedToolType;
         }
         return pickup;
     }
     PickupType GetEquippedToolType() const {
         PickupType pickup = m_activePickupType;
-        if (pickup > PICKUP_EQUIPPABLE_LAST) {
+        if (pickup > PICKUP_TOOLZ_LAST) {
             pickup = m_savedToolType;
         }
         return pickup;
@@ -416,7 +416,7 @@ public:
         m_destinationPx.y = pixelY;
     }
 
-    PickupType GetColorIndex() const {
+    ColorTint GetColorIndex() const {
         return m_colorIndex;
     }
 
@@ -695,7 +695,7 @@ public:
     b32 m_betweenTiles;
     i32 m_playerIndex;
     i32 m_unitIndex;
-    PickupType m_colorIndex;
+    ColorTint m_colorIndex;
     i32 m_savedColorIndex;
     b32 m_entranceCommitted;
     CPoint m_attackTarget;

@@ -844,11 +844,11 @@ b32 CGruntzMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
     g_nAttractScreens = 0;
     CString title;
     title.Format("\\SCREENZ\\TITLE%d", g_nAttractScreens + 1);
-    CRezItm* titleImage = attract->GetRezFromPath(title, IMGTAG_XCP);
+    CRezItm* titleImage = attract->GetRezFromPath(title, REZ_TAG_PCX);
     while (titleImage != NULL) {
         g_nAttractScreens++;
         title.Format("\\SCREENZ\\TITLE%d", g_nAttractScreens + 1);
-        titleImage = attract->GetRezFromPath(title, IMGTAG_XCP);
+        titleImage = attract->GetRezFromPath(title, REZ_TAG_PCX);
     }
     if (!SetGameState(mode, 1, false, 0)) {
         if (mode == GAMESTATE_MULTI) {
@@ -3293,8 +3293,8 @@ b32 CGruntzMgr::PlayLogoMovie() {
 
 RVA(0x00090220, 0x2f)
 void CGruntzMgr::StartLevel(i32 level) {
-    if (level > 0 && level <= IDX(QUESTLEVEL_POST_LAST)) {
-        i32 start = (level == IDX(QUESTLEVEL_RESTART)) ? IDX(QUESTLEVEL_FIRST) : level;
+    if (level > 0 && level <= IDX(QUESTLEVEL_TRAINING_END)) {
+        i32 start = (level == IDX(QUESTLEVEL_TRAINING_END)) ? IDX(QUESTLEVEL_FIRST) : level;
         PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_LOAD_LEVEL), start);
     }
 }
@@ -3542,29 +3542,29 @@ void CGruntzMgr::ReportWorldStatus(WorldInitReportTag tag) {
         ReportError(IDX(IDS_INITIALIZE_GAME), IDX(tag));
     }
     switch (status) {
-        case WORLDERR_CREATE_PAGES:
-            ReportError(IDX(IDS_WORLD_CREATE_PAGES), IDX(WORLDERR_CREATE_PAGES));
+        case WORLDERR_PAGE_MGR:
+            ReportError(IDX(IDS_WORLD_PAGE_MGR), IDX(WORLDERR_PAGE_MGR));
             return;
-        case WORLDERR_SOUND_OUTPUT:
-            ReportError(IDX(IDS_WORLD_SOUND_OUTPUT), IDX(WORLDERR_SOUND_OUTPUT));
+        case WORLDERR_DIRECTSOUND:
+            ReportError(IDX(IDS_WORLD_DIRECTSOUND), IDX(WORLDERR_DIRECTSOUND));
             return;
-        case WORLDERR_SOUND_REGISTRY:
-            ReportError(IDX(IDS_WORLD_SOUND_REGISTRY), IDX(WORLDERR_SOUND_REGISTRY));
+        case WORLDERR_SOUND_MGR:
+            ReportError(IDX(IDS_WORLD_SOUND_MGR), IDX(WORLDERR_SOUND_MGR));
             return;
-        case WORLDERR_FRONT_SURFACE:
-            ReportError(IDX(IDS_WORLD_FRONT_SURFACE), IDX(WORLDERR_FRONT_SURFACE));
+        case WORLDERR_VIEW_PAGE:
+            ReportError(IDX(IDS_WORLD_VIEW_PAGE), IDX(WORLDERR_VIEW_PAGE));
             return;
-        case WORLDERR_BACK_SURFACE:
-            ReportError(IDX(IDS_WORLD_BACK_SURFACE), IDX(WORLDERR_BACK_SURFACE));
+        case WORLDERR_WORK_PAGE:
+            ReportError(IDX(IDS_WORLD_WORK_PAGE), IDX(WORLDERR_WORK_PAGE));
             return;
-        case WORLDERR_OVERLAY_SURFACE:
-            ReportError(IDX(IDS_WORLD_OVERLAY_SURFACE), IDX(WORLDERR_OVERLAY_SURFACE));
+        case WORLDERR_BACKGROUND_PAGE:
+            ReportError(IDX(IDS_WORLD_BACKGROUND_PAGE), IDX(WORLDERR_BACKGROUND_PAGE));
             return;
-        case WORLDERR_CREATE_DEVICE:
-            ReportError(IDX(IDS_WORLD_CREATE_DEVICE), IDX(WORLDERR_CREATE_DEVICE));
+        case WORLDERR_DIRECTDRAW:
+            ReportError(IDX(IDS_WORLD_DIRECTDRAW), IDX(WORLDERR_DIRECTDRAW));
             return;
-        case WORLDERR_CREATE_PALETTE_SURFACE:
-            ReportError(IDX(IDS_WORLD_CREATE_PALETTE_SURFACE), IDX(status));
+        case WORLDERR_PRIMARY_SURFACE:
+            ReportError(IDX(IDS_WORLD_PRIMARY_SURFACE), IDX(status));
             return;
         case WORLDERR_DDRAW_CREATE:
             ReportError(IDX(IDS_WORLD_DDRAW_CREATE), IDX(WORLDERR_DDRAW_CREATE));
@@ -3578,11 +3578,11 @@ void CGruntzMgr::ReportWorldStatus(WorldInitReportTag tag) {
         case WORLDERR_DDRAW_DISPLAY_MODE:
             ReportError(IDX(IDS_WORLD_DDRAW_DISPLAY_MODE), IDX(status));
             return;
-        case WORLDERR_DDRAW_COLOR_MASKS:
-            ReportError(IDX(IDS_WORLD_DDRAW_COLOR_MASKS), IDX(status));
+        case WORLDERR_DDRAW_RGB_FORMAT:
+            ReportError(IDX(IDS_WORLD_DDRAW_RGB_FORMAT), IDX(status));
             return;
         default:
-            ReportError(IDX(IDS_WORLD_UNKNOWN), IDX(status));
+            ReportError(IDX(IDS_WORLD_ENGINE), IDX(status));
             return;
     }
 }

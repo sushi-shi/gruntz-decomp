@@ -20,7 +20,7 @@ RVA_DYNINIT(0x000a1190, 0x29, s_rcVersion)
 
 static inline void
 DisableUnlessCompleted(CMenuItem* item, QuestLevel completedLevel, QuestLevel requiredLevel) {
-    if (completedLevel > QUESTLEVEL_LAST || completedLevel < requiredLevel) {
+    if (completedLevel > QUESTLEVEL_AREA_LAST || completedLevel < requiredLevel) {
         item->SetState(MENU_ITEM_DISABLED);
     }
 }

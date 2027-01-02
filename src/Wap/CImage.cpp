@@ -86,7 +86,7 @@ b32 CImage::LoadDispatch(void* data, FileImageFormat format, u32 size, b32 keyed
         return false;
     }
 
-    if (format == FMT_PID && HAS(desc->m_flags, PID_GRAMMAR_SKIPRUN)) {
+    if (format == FMT_PID && HAS(desc->m_flags, PID_RLECOMPRESSED)) {
         if (!BuildShadeBlitter(desc, size)) {
             return false;
         }

@@ -31,7 +31,7 @@ CToobSpikez::CToobSpikez(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_ALWAYS_ACTIVE));
     m_object->SetSpeedX(ScreenPos(m_object).x >> TILE_SHIFT_PX);
     m_object->SetSpeedY(ScreenPos(m_object).y >> TILE_SHIFT_PX);
-    m_object->SetSortKey(SORTKEY_TOOB_SPIKE);
+    m_object->SetSortKey(SORTKEY_TOOB_SPIKEZ);
 }
 
 RVA_DYNINIT(0x001147c0, 0xa, CToobSpikez::m_stateMap)

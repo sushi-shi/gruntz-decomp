@@ -13,8 +13,8 @@ i32 zErrHandler::ndh = 0;
 
 RVA(0x0016e1a0, 0x23)
 zErrHandler::zErrHandler(const char* s) {
-    mode = FCALL;
-    prevmode = FCALL;
+    mode = fcall;
+    prevmode = fcall;
 
     default_ef = zMinErr::catcher;
     evalue = 0;

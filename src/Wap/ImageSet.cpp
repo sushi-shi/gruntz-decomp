@@ -169,7 +169,8 @@ i32 CImageSet::ReloadFramesFromDir(CRezDir* tab) {
         while (val != NULL) {
             GZ_ENUM_RETURN(RezTypeTag, u32)
             tag = (static_cast<CRezItm*>(val))->GetType();
-            if (tag == IMGTAG_XCP || tag == IMGTAG_PMB || tag == IMGTAG_DIR || tag == IMGTAG_DIP) {
+            if (tag == REZ_TAG_PCX || tag == REZ_TAG_BMP || tag == REZ_TAG_RID
+                || tag == REZ_TAG_PID) {
                 char* p = val->GetName();
                 while (*p != 0) {
                     if (*p >= '0' && *p <= '9') {

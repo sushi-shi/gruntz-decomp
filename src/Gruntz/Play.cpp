@@ -93,6 +93,7 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
+#include <Gruntz/ToolCursorId.h>
 #include <Logic/UserLogic.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/View.h>
@@ -133,47 +134,6 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
-
-GZ_ENUM_BEGIN(ToolCursorId)
-    CURSOR_POINTER = 0,
-    CURSOR_CHIP_FIRST = 1,
-    CURSOR_CHIP_LAST = 38,
-    CURSOR_FLAILINGGRUNT = 102,
-    CURSOR_TOOL_HANDZ = 200,
-    CURSOR_TOOL_FIRST = CURSOR_TOOL_HANDZ,
-    CURSOR_TOOL_BOMBZ = 201,
-    CURSOR_TOOL_BOOMERANGZ = 202,
-    CURSOR_TOOL_BRICKZ = 203,
-    CURSOR_TOOL_CLUBZ = 204,
-    CURSOR_TOOL_GAUNTLETZ = 205,
-    CURSOR_TOOL_GLOVEZ = 206,
-    CURSOR_TOOL_GOOBERZ = 207,
-    CURSOR_TOOL_GRAVITYBOOTZ = 208,
-    CURSOR_TOOL_GUNHATZ = 209,
-    CURSOR_TOOL_NERFGUNZ = 210,
-    CURSOR_TOOL_ROCKZ = 211,
-    CURSOR_TOOL_SHIELDZ = 212,
-    CURSOR_TOOL_SHOVELZ = 213,
-    CURSOR_TOOL_SPRINGZ = 214,
-    CURSOR_TOOL_SPYZ = 215,
-    CURSOR_TOOL_SWORDZ = 216,
-    CURSOR_TOOL_TIMEBOMBZ = 217,
-    CURSOR_TOOL_TOOBZ = 218,
-    CURSOR_TOOL_WANDZ = 219,
-    CURSOR_TOOL_WARPSTONEZ = 220,
-    CURSOR_TOOL_WELDERZ = 221,
-    CURSOR_TOOL_WINGZ = 222,
-    CURSOR_TOOL_BABYWALKERZ = 223,
-    CURSOR_TOOL_BEACHBALLZ = 224,
-    CURSOR_TOOL_BIGWHEELZ = 225,
-    CURSOR_TOOL_GOKARTZ = 226,
-    CURSOR_TOOL_JACKINTHEBOXZ = 227,
-    CURSOR_TOOL_JUMPROPEZ = 228,
-    CURSOR_TOOL_POGOSTICKZ = 229,
-    CURSOR_TOOL_SCROLLZ = 230,
-    CURSOR_TOOL_SQUEAKTOYZ = 231,
-    CURSOR_TOOL_YOYOZ = 232
-GZ_ENUM_END(ToolCursorId)
 
 GZ_ENUM_CONST_BEGIN(EdgeScrollLayout)
     SCROLL_BORDER_X_PX = 12,
@@ -956,7 +916,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
             break;
         default:
             g_areaPitDeath = DEATH_SINK;
-            g_nHazardDeath = DEATH_DROP;
+            g_nHazardDeath = DEATH_REMOVE;
             break;
     }
 
@@ -969,7 +929,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
             && m_mgr->IsBuiltInMultiplayerLevel() == false) {
             sprintf(name, "CUSTOMLEVEL");
         }
-    } else if (level > IDX(QUESTLEVEL_LAST)) {
+    } else if (level > IDX(QUESTLEVEL_AREA_LAST)) {
         sprintf(name, "TRAINING");
     }
 
@@ -1177,7 +1137,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     for (; stage < m_levelIndex; stage++) {
         key.Format("Level%i", stage);
         g_pGruntzMgr->GetGruntMgr()->AddWarpStoneFragment(
-            static_cast<WarpStoneFragment>(g_ButeMgr.GetInt("WarpStone", key))
+            static_cast<WarpStonePiece>(g_ButeMgr.GetInt("WarpStone", key))
         );
     }
     m_statusBar->ResetForLevel(m_levelIndex);
@@ -1988,7 +1948,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
                 == NULL) {
                 return true;
             }
-            m_mgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_DROP, -1);
+            m_mgr->GetGruntMgr()->RemoveGrunt(playerIndex, unitIndex, DEATH_REMOVE, -1);
             return true;
         }
 
@@ -2343,7 +2303,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
             i32 tileX = (worldX & ~TILE_MASK_PX) + TILE_HALF_PX;
             i32 tileY = (worldY & ~TILE_MASK_PX) + TILE_HALF_PX;
             PickupType pickup = static_cast<PickupType>(m_cursorId - IDX(CURSOR_TOOL_FIRST));
-            if (pickup <= PICKUP_EQUIPPABLE_LAST) {
+            if (pickup <= PICKUP_TOOLZ_LAST) {
                 g_pGruntzMgr->GetGruntMgr()
                     ->OnAction(tileX, tileY, 0, 0, false, TARGET_SELECTION_GRUNT, true);
             } else if (pickup >= PICKUP_TOYZ_FIRST && pickup <= PICKUP_TOYZ_LAST) {
@@ -4197,8 +4157,8 @@ b32 CPlay::AddObjects() {
                             m_world->GetLevel()->m_imageSets.GetAt(tile)
                         ))
                            ->GetCollisionAt(0, 0);
-            } else if (type == TILEKIND_GAUNTLET_ROCK_A || type == TILEKIND_GAUNTLET_ROCK_B
-                       || type == TILEKIND_COVERED_POWERUP || type == TILEKIND_REVEALED_POWERUP) {
+            } else if (type == TILEKIND_ROCK_A || type == TILEKIND_ROCK_B || type == TILEKIND_MOUND
+                       || type == TILEKIND_HOLE) {
                 CTileTriggerLogic* cover =
                     m_tileTriggers->GetTriggerFromID(object->m_id, TRIGID_COVERED_POWERUP);
                 if (cover == NULL) {
@@ -4225,7 +4185,7 @@ b32 CPlay::AddObjects() {
             }
             switch (type) {
                 case TILEKIND_MULTI_SWITCH:
-                case TILEKIND_MULTI_SWITCH_UP:
+                case TILEKIND_MULTI_SWITCH_DOWN:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_MULTI_SWITCH,
                             object->GetSpeedX(),
@@ -4237,7 +4197,7 @@ b32 CPlay::AddObjects() {
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
-                            type == TILEKIND_MULTI_SWITCH_UP,
+                            type == TILEKIND_MULTI_SWITCH_DOWN,
                             object->m_damage,
                             0
                         )) {
@@ -4252,7 +4212,7 @@ b32 CPlay::AddObjects() {
                     object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_EXCLUSIVE_SWITCH:
-                case TILEKIND_EXCLUSIVE_SWITCH_UP:
+                case TILEKIND_EXCLUSIVE_SWITCH_DOWN:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_EXCLUSIVE_SWITCH,
                             object->GetSpeedX(),
@@ -4264,7 +4224,7 @@ b32 CPlay::AddObjects() {
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
-                            type == TILEKIND_EXCLUSIVE_SWITCH_UP,
+                            type == TILEKIND_EXCLUSIVE_SWITCH_DOWN,
                             object->m_damage,
                             0
                         )) {
@@ -4281,7 +4241,7 @@ b32 CPlay::AddObjects() {
                 case TILEKIND_SECRET_SWITCH:
                     g_pGruntzMgr->GetStatsMgr()->AddAvailableSecret();
                     // fall through
-                case TILEKIND_SECRET_SWITCH_UP:
+                case TILEKIND_SECRET_SWITCH_DOWN:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_SECRET_SWITCH,
                             object->GetSpeedX(),
@@ -4293,7 +4253,7 @@ b32 CPlay::AddObjects() {
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
-                            type == TILEKIND_SECRET_SWITCH_UP,
+                            type == TILEKIND_SECRET_SWITCH_DOWN,
                             object->m_damage,
                             0
                         )) {
@@ -4308,7 +4268,7 @@ b32 CPlay::AddObjects() {
                     object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_TIME_SWITCH:
-                case TILEKIND_TIME_SWITCH_UP:
+                case TILEKIND_TIME_SWITCH_DOWN:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_TIME_SWITCH,
                             object->GetSpeedX(),
@@ -4320,7 +4280,7 @@ b32 CPlay::AddObjects() {
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
-                            type == TILEKIND_TIME_SWITCH_UP,
+                            type == TILEKIND_TIME_SWITCH_DOWN,
                             object->m_damage,
                             0
                         )) {
@@ -4335,7 +4295,7 @@ b32 CPlay::AddObjects() {
                     object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
                 case TILEKIND_CHECKPOINT:
-                case TILEKIND_CHECKPOINT_UP:
+                case TILEKIND_CHECKPOINT_DOWN:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_CHECKPOINT_SWITCH,
                             object->GetSpeedX(),
@@ -4347,7 +4307,7 @@ b32 CPlay::AddObjects() {
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
-                            type == TILEKIND_CHECKPOINT_UP,
+                            type == TILEKIND_CHECKPOINT_DOWN,
                             object->m_damage,
                             object->GetSmarts()
                         )) {
@@ -4362,8 +4322,8 @@ b32 CPlay::AddObjects() {
                     object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     // Retail bug: the case has no break, so every checkpoint is added as a toggle
                     // switch, too. It should end here.
-                case TILEKIND_SWITCH_A:
-                case TILEKIND_SWITCH_A_UP:
+                case TILEKIND_TOGGLE_SWITCH:
+                case TILEKIND_TOGGLE_SWITCH_DOWN:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_TOGGLE_SWITCH,
                             object->GetSpeedX(),
@@ -4375,9 +4335,9 @@ b32 CPlay::AddObjects() {
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
-                            type == TILEKIND_SWITCH_A_UP || type == TILEKIND_SWITCH_B_UP
-                                || type == TILEKIND_SWITCH_C_UP
-                                || type == TILEKIND_SECRET_SWITCH_UP,
+                            type == TILEKIND_TOGGLE_SWITCH_DOWN || type == TILEKIND_HOLD_SWITCH_DOWN
+                                || type == TILEKIND_ONCE_ONLY_SWITCH_DOWN
+                                || type == TILEKIND_SECRET_SWITCH_DOWN,
                             object->m_damage,
                             0
                         )) {
@@ -4391,8 +4351,8 @@ b32 CPlay::AddObjects() {
                     validCount++;
                     object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
-                case TILEKIND_SWITCH_B:
-                case TILEKIND_SWITCH_B_UP:
+                case TILEKIND_HOLD_SWITCH:
+                case TILEKIND_HOLD_SWITCH_DOWN:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_HOLD_SWITCH,
                             object->GetSpeedX(),
@@ -4404,9 +4364,9 @@ b32 CPlay::AddObjects() {
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
-                            type == TILEKIND_SWITCH_A_UP || type == TILEKIND_SWITCH_B_UP
-                                || type == TILEKIND_SWITCH_C_UP
-                                || type == TILEKIND_SECRET_SWITCH_UP,
+                            type == TILEKIND_TOGGLE_SWITCH_DOWN || type == TILEKIND_HOLD_SWITCH_DOWN
+                                || type == TILEKIND_ONCE_ONLY_SWITCH_DOWN
+                                || type == TILEKIND_SECRET_SWITCH_DOWN,
                             object->m_damage,
                             0
                         )) {
@@ -4420,8 +4380,8 @@ b32 CPlay::AddObjects() {
                     validCount++;
                     object->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
                     break;
-                case TILEKIND_SWITCH_C:
-                case TILEKIND_SWITCH_C_UP:
+                case TILEKIND_ONCE_ONLY_SWITCH:
+                case TILEKIND_ONCE_ONLY_SWITCH_DOWN:
                     if (!m_tileTriggers->AddTriggerSwitch(
                             TRIGID_ONCE_ONLY_SWITCH,
                             object->GetSpeedX(),
@@ -4433,9 +4393,9 @@ b32 CPlay::AddObjects() {
                             object->m_clip,
                             object->GetLogicRecord()->GetUserRect1(),
                             object->GetLogicRecord()->GetUserRect2(),
-                            type == TILEKIND_SWITCH_A_UP || type == TILEKIND_SWITCH_B_UP
-                                || type == TILEKIND_SWITCH_C_UP
-                                || type == TILEKIND_SECRET_SWITCH_UP,
+                            type == TILEKIND_TOGGLE_SWITCH_DOWN || type == TILEKIND_HOLD_SWITCH_DOWN
+                                || type == TILEKIND_ONCE_ONLY_SWITCH_DOWN
+                                || type == TILEKIND_SECRET_SWITCH_DOWN,
                             object->m_damage,
                             0
                         )) {
@@ -4509,8 +4469,8 @@ b32 CPlay::AddObjects() {
                             m_world->GetLevel()->m_imageSets.GetAt(tile)
                         ))
                            ->GetCollisionAt(0, 0);
-            } else if (type == TILEKIND_GAUNTLET_ROCK_A || type == TILEKIND_GAUNTLET_ROCK_B
-                       || type == TILEKIND_COVERED_POWERUP) {
+            } else if (type == TILEKIND_ROCK_A || type == TILEKIND_ROCK_B
+                       || type == TILEKIND_MOUND) {
                 CTileTriggerLogic* cover =
                     m_tileTriggers->GetTriggerFromID(object->m_id, TRIGID_COVERED_POWERUP);
                 if (cover == NULL) {
@@ -4921,7 +4881,7 @@ RVA(0x000d5c10, 0x10d)
 b32 CPlay::DrawScreenTextImage(const char* name) {
     char path[64];
     sprintf(path, "\\SCREENZ\\%sTEXT", name);
-    CRezItm* item = StateResources()->GetRezFromPath(path, IMGTAG_DIP);
+    CRezItm* item = StateResources()->GetRezFromPath(path, REZ_TAG_PID);
     if (item == NULL) {
         return false;
     }
@@ -5004,7 +4964,8 @@ b32 CPlay::StartGame() {
         if (g_pGruntzMgr->m_strWorldFile.IsEmpty()) {
             m_mgr->GetStatsMgr()->UpdateLevelStats(m_levelIndex, true);
             if (g_pGruntzMgr->GetCheatMgr()->HasUsedCheats() == false) {
-                if (m_levelIndex > IDX(QUESTLEVEL_LAST) || m_levelIndex == IDX(QUESTLEVEL_FIRST)) {
+                if (m_levelIndex > IDX(QUESTLEVEL_AREA_LAST)
+                    || m_levelIndex == IDX(QUESTLEVEL_FIRST)) {
                     g_pGruntzMgr->GetSaveMgr()->UpdateLastLevel(CurrentQuestLevel());
                 }
             }
@@ -5086,7 +5047,8 @@ b32 CPlay::CloseLevelOverlay(i32) {
 RVA(0x000d65d0, 0x7cc)
 b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAssetGroups) {
     if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
-        for (i32 gruntType = IDX(GRUNT_BOOMERANG); gruntType <= IDX(GRUNT_YOYO); gruntType++) {
+        for (i32 gruntType = IDX(PICKUP_BOOMERANG); gruntType <= IDX(PICKUP_TOYZ_LAST);
+             gruntType++) {
             if (loadedAssetGroups[gruntType] == false) {
                 UpdateProgressBar(false);
                 loadedAssetGroups[gruntType] = true;
@@ -5095,14 +5057,14 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                 return false;
             }
         }
-        if (!LoadGrunt(IDX(GRUNT_HAREKRISHNA), true, false, multiplayerSession)) {
+        if (!LoadGrunt(IDX(PICKUP_CONVERSION), true, false, multiplayerSession)) {
             return false;
         }
         if (loadedAssetGroups[ASSETGROUP_HAREKRISHNA] == false) {
             UpdateProgressBar(false);
             loadedAssetGroups[ASSETGROUP_HAREKRISHNA] = true;
         }
-        if (!LoadGrunt(IDX(GRUNT_REAPER), true, false, multiplayerSession)) {
+        if (!LoadGrunt(IDX(PICKUP_DEATHTOUCH), true, false, multiplayerSession)) {
             return false;
         }
         if (loadedAssetGroups[ASSETGROUP_REAPER] == false) {
@@ -5147,7 +5109,7 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
             LogicDispatchFn dispatch = object->GetLogicRecord()->GetDispatch();
             if (dispatch == GruntStartingPoint) {
                 i32 gruntType = object->GetPowerup();
-                if (gruntType != IDX(GRUNT_NORMAL)) {
+                if (gruntType != IDX(PICKUP_NONE)) {
                     if (!LoadGrunt(gruntType, true, false, multiplayerSession)) {
                         return false;
                     }
@@ -5157,7 +5119,7 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                     }
                 }
                 gruntType = object->GetDamage();
-                if (gruntType != IDX(GRUNT_NORMAL)) {
+                if (gruntType != IDX(PICKUP_NONE)) {
                     if (!LoadGrunt(gruntType, true, false, multiplayerSession)) {
                         return false;
                     }
@@ -5221,7 +5183,7 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                             loadedAssetGroups[IDX(PICKUP_TIMEBOMB)] = true;
                         }
                         break;
-                    case AI_MAGICWANDGRUNT:
+                    case AI_WANDGRUNT:
                         if (!LoadGrunt(IDX(PICKUP_WAND), true, false, multiplayerSession)) {
                             return false;
                         }
@@ -5246,13 +5208,13 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                 if (pickup == PICKUP_MEGAPHONE) {
                     carried = static_cast<PickupType>(object->GetPoints());
                 }
-                if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
+                if (carried >= PICKUP_TOOLZ_FIRST && carried <= PICKUP_TOOLZ_LAST
                     && carried != PICKUP_WARPSTONE) {
                     m_mgr->GetStatsMgr()->AddAvailableTool();
                 } else if (carried >= PICKUP_TOYZ_FIRST && carried <= PICKUP_TOYZ_LAST) {
                     m_mgr->GetStatsMgr()->AddAvailableToy();
-                } else if (carried >= PICKUP_TIMEDPOWERUP_FIRST
-                           && carried <= PICKUP_TIMEDPOWERUP_LAST) {
+                } else if (carried >= PICKUP_TIMED_POWERUPZ_FIRST
+                           && carried <= PICKUP_TIMED_POWERUPZ_LAST) {
                     m_mgr->GetStatsMgr()->AddAvailablePowerup();
                 } else if (carried == PICKUP_COIN) {
                     m_mgr->GetStatsMgr()->AddAvailableCoin();
@@ -5266,16 +5228,16 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                         UpdateProgressBar(false);
                         loadedAssetGroups[object->GetSmarts()] = true;
                     }
-                } else if (item == GRUNT_HAREKRISHNA) {
-                    if (!LoadGrunt(IDX(GRUNT_HAREKRISHNA), true, false, multiplayerSession)) {
+                } else if (item == PICKUP_CONVERSION) {
+                    if (!LoadGrunt(IDX(PICKUP_CONVERSION), true, false, multiplayerSession)) {
                         return false;
                     }
                     if (loadedAssetGroups[ASSETGROUP_HAREKRISHNA] == false) {
                         UpdateProgressBar(false);
                         loadedAssetGroups[ASSETGROUP_HAREKRISHNA] = true;
                     }
-                } else if (item == GRUNT_REAPER) {
-                    if (!LoadGrunt(IDX(GRUNT_REAPER), true, false, multiplayerSession)) {
+                } else if (item == PICKUP_DEATHTOUCH) {
+                    if (!LoadGrunt(IDX(PICKUP_DEATHTOUCH), true, false, multiplayerSession)) {
                         return false;
                     }
                     if (loadedAssetGroups[ASSETGROUP_REAPER] == false) {
@@ -5305,13 +5267,13 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                 if (powerup == PICKUP_MEGAPHONE) {
                     carried = static_cast<PickupType>(object->GetPoints());
                 }
-                if (carried >= PICKUP_EQUIPPABLE_FIRST && carried <= PICKUP_EQUIPPABLE_LAST
+                if (carried >= PICKUP_TOOLZ_FIRST && carried <= PICKUP_TOOLZ_LAST
                     && carried != PICKUP_WARPSTONE) {
                     m_mgr->GetStatsMgr()->AddAvailableTool();
                 } else if (carried >= PICKUP_TOYZ_FIRST && carried <= PICKUP_TOYZ_LAST) {
                     m_mgr->GetStatsMgr()->AddAvailableToy();
-                } else if (carried >= PICKUP_TIMEDPOWERUP_FIRST
-                           && carried <= PICKUP_TIMEDPOWERUP_LAST) {
+                } else if (carried >= PICKUP_TIMED_POWERUPZ_FIRST
+                           && carried <= PICKUP_TIMED_POWERUPZ_LAST) {
                     m_mgr->GetStatsMgr()->AddAvailablePowerup();
                 } else if (carried == PICKUP_COIN) {
                     m_mgr->GetStatsMgr()->AddAvailableCoin();
@@ -5329,16 +5291,16 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                     // but here the powerup stands in item. The pictures of a conversion or a
                     // deathtouch under a rock are loaded only when the powerup is taken, in the
                     // middle of the game.
-                } else if (object->GetSmarts() == IDX(GRUNT_HAREKRISHNA)) {
-                    if (!LoadGrunt(IDX(GRUNT_HAREKRISHNA), true, false, multiplayerSession)) {
+                } else if (object->GetSmarts() == IDX(PICKUP_CONVERSION)) {
+                    if (!LoadGrunt(IDX(PICKUP_CONVERSION), true, false, multiplayerSession)) {
                         return false;
                     }
                     if (loadedAssetGroups[ASSETGROUP_HAREKRISHNA] == false) {
                         UpdateProgressBar(false);
                         loadedAssetGroups[ASSETGROUP_HAREKRISHNA] = true;
                     }
-                } else if (object->GetSmarts() == IDX(GRUNT_REAPER)) {
-                    if (!LoadGrunt(IDX(GRUNT_REAPER), true, false, multiplayerSession)) {
+                } else if (object->GetSmarts() == IDX(PICKUP_DEATHTOUCH)) {
+                    if (!LoadGrunt(IDX(PICKUP_DEATHTOUCH), true, false, multiplayerSession)) {
                         return false;
                     }
                     if (loadedAssetGroups[ASSETGROUP_REAPER] == false) {
@@ -6149,9 +6111,9 @@ b32 CPlay::DrawBanner() {
     GameModeId gameMode = g_pGruntzMgr->GetGameMode();
     if (gameMode == GAMEMODE_QUESTZ) {
         if (g_pGruntzMgr->IsCustomLevel() != false) {
-            levelLabel.LoadString(IDS_CUSTOM_QUEST_LEVEL);
+            levelLabel.LoadString(IDS_CUSTOM_QUESTZ_LEVEL);
         } else {
-            if (m_levelIndex > IDX(QUESTLEVEL_LAST)) {
+            if (m_levelIndex > IDX(QUESTLEVEL_AREA_LAST)) {
                 switch (CurrentQuestLevel()) {
                     case QUESTLEVEL_TRAINING_FIRST:
                         levelLabel.LoadString(IDS_TRAINING_STAGE1);
@@ -6284,7 +6246,7 @@ b32 CPlay::DrawBanner() {
                     levelTitle.LoadString(IDS_LEVEL_TITLE_TRAINING_STAGE4);
             }
             if (g_isSecretLevel != false) {
-                levelLabel.LoadString(IDS_SECRET_LEVEL_STAGE);
+                levelLabel.LoadString(IDS_SECRET_LEVEL);
                 levelTitle.LoadString(IDS_SECRET_LEVEL_TITLE);
             }
         }

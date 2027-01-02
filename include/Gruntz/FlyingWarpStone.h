@@ -5,7 +5,7 @@
 
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/WarpStoneFragment.h>
+#include <Gruntz/WarpStonePiece.h>
 #include <Ints.h>
 
 class CGruntzStatusBar;
@@ -23,7 +23,7 @@ public:
 
     b32 Archive(CArchiver* ar, i32 mode, u32 typeId, long payload);
 
-    WarpStoneFragment m_fragment;
+    WarpStonePiece m_fragment;
     i32 m_targetX;
     i32 m_targetY;
     double m_currentX;

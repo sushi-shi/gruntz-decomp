@@ -85,7 +85,7 @@ zBitSet::zBitSet(const char* tokens, u32 minSize) : zErrHandling(&zBitSet::ceh) 
         }
         {
             u32* band = body();
-            band[v >> BITARRAY_WORD_SHIFT] |= 1u << (v & BITARRAY_BIT_MASK);
+            band[v >> 5] |= 1u << (v & 31);
         }
         if (*q == 0) {
             break;
@@ -118,7 +118,7 @@ zBitSet::zBitSet(const char* tokens, u32 minSize) : zErrHandling(&zBitSet::ceh) 
             }
             for (++v; v <= rangeEnd; ++v) {
                 u32* band = body();
-                band[v >> BITARRAY_WORD_SHIFT] |= 1u << (v & BITARRAY_BIT_MASK);
+                band[v >> 5] |= 1u << (v & 31);
             }
             if (*q == 0) {
                 break;
