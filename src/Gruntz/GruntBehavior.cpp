@@ -1698,9 +1698,6 @@ b32 CGrunt::SegmentCrossesRect(RECT* rect, POINT* start, POINT* end) {
     return false;
 }
 
-// @early-stop
-// The pose number and the constant 0 have each other's register: the block that draws the
-// roll refers to the pose once more in retail. The remainder is incremented in the pose.
 RVA(0x00062e10, 0x4a0)
 i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
     m_idleVariantActive = false;
@@ -1715,11 +1712,12 @@ i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
         animationChanged = true;
     } else if (AT(m_poseIdle, GRUNT_IDLE2) != NULL) {
         if (chooseIdleVariant != false) {
-            i32 idle = IDX(GRUNT_IDLE2);
+            i32 firstIdle = IDX(GRUNT_IDLE2);
+            i32 lastIdle = firstIdle;
             if (AT(m_poseIdle, GRUNT_IDLE3) != NULL) {
-                idle = IDX(GRUNT_IDLE3);
+                lastIdle = IDX(GRUNT_IDLE3);
             }
-            idle = GetRandom(IDX(GRUNT_IDLE2), idle);
+            i32 idle = GetRandom(firstIdle, lastIdle);
             if (playVoiceCue != false) {
                 i32 roll = g_pGruntzMgr->GetRandomNumber(0, 100);
                 b32 focused = (m_playerIndex == g_curPlayer);
