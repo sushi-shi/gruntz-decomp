@@ -14,7 +14,6 @@ struct MapCell;
 struct ClosedNode;
 struct PATHNODE;
 class CWap;
-struct tagRECT;
 
 class CArchiver;
 
@@ -88,11 +87,11 @@ public:
         return m_height;
     }
 
-    const RECT& GetSearchBounds() const {
+    const CRect& GetSearchBounds() const {
         return m_bounds;
     }
 
-    void SetClipRect(const tagRECT* r);
+    void SetClipRect(CRect* src);
     inline b32 InSearchBounds(i32 x, i32 y) const;
     void ComputeCellFlags(i32 x, i32 y, i32 tileId);
     b32 Init(unsigned long width, unsigned long height, void (*callback)());
@@ -149,7 +148,7 @@ public:
     i32 m_diagonalMask;
     b32 m_dirty;
 
-    RECT m_bounds;
+    CRect m_bounds;
     i32 m_gridW;
     i32 m_gridH;
     CWap* m_world;

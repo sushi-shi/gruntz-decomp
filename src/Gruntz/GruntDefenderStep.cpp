@@ -113,7 +113,7 @@ b32 CGrunt::UpdateDefender() {
             }
 
             if (reachArea.PtInRect(CPoint(enemyTile.x, enemyTile.y)) && m_defenderRadius > 1) {
-                RECT searchBounds = g_pGruntzMgr->GetMapMgr()->GetSearchBounds();
+                CRect searchBounds = g_pGruntzMgr->GetMapMgr()->GetSearchBounds();
                 CDWordArray savedFlags;
                 for (i32 saveY = searchBounds.top; saveY < searchBounds.bottom + 1; saveY++) {
                     for (i32 saveX = searchBounds.left; saveX < searchBounds.right + 1; saveX++) {

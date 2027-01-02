@@ -226,7 +226,7 @@ void CGrunt::Create() {
         - (-0.5)                                                                                   \
     )
 
-static inline void ClipGruntSearch(const RECT* bounds) {
+static inline void ClipGruntSearch(CRect* bounds) {
     g_pGruntzMgr->GetMapMgr()->SetClipRect(bounds);
 }
 
@@ -458,9 +458,7 @@ void CGrunt::PreprocessState(char*) {
                     POINT post;
                     post.x = m_defenderPx.x >> TILE_SHIFT_PX;
                     post.y = m_defenderPx.y >> TILE_SHIFT_PX;
-                    RECT bounds;
-                    SET_RECT_COMPONENTS(
-                        bounds,
+                    CRect bounds(
                         post.x - reach,
                         post.y - reach,
                         post.x + reach + 1,

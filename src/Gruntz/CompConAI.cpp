@@ -1871,8 +1871,7 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             );
             m_mapMgr->SetClipRect(&scan);
 
-            // Byte-evidenced: one rectangle, copied member by member.
-            static_cast<RECT&>(scan) = m_mapMgr->GetSearchBounds();
+            scan = m_mapMgr->GetSearchBounds();
 
             CPoint distance(g->GetCurLocation().x - first.x, g->GetCurLocation().y - first.y);
             // Retail bug: the grunt is sent to the distance between two tiles, taken as a tile. It
@@ -2309,7 +2308,7 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, CPoint cell, b32 requireUnoccupie
         }
     }
 
-    RECT sweep = m_mapMgr->GetSearchBounds();
+    CRect sweep = m_mapMgr->GetSearchBounds();
     for (i32 c = sweep.left; c < sweep.right; c++) {
         for (i32 r = sweep.top; r < sweep.bottom; r++) {
             m_mapMgr->CellFlagsAtUnchecked(c, r) &= ~IDX(CELL_FLAG_CLAIM_VISITED);
@@ -2375,13 +2374,13 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
             m_mapMgr->SetClipRect(&box);
 
             i32 flags = 0;
-            if (ACTIVE_OR_SAVED_TOOL(unit) == PICKUP_TOOB) {
+            if (unit->GetEquippedToolType() == PICKUP_TOOB) {
                 flags = BATTLEZ_ROUTE_TOOB_TRAVERSAL;
             }
-            if (ACTIVE_OR_SAVED_TOOL(unit) == PICKUP_WINGZ) {
+            if (unit->GetEquippedToolType() == PICKUP_WINGZ) {
                 flags = BATTLEZ_ROUTE_WINGZ_TRAVERSAL;
             }
-            if (ACTIVE_OR_SAVED_TOOL(unit) == PICKUP_SPRING) {
+            if (unit->GetEquippedToolType() == PICKUP_SPRING) {
                 flags = BATTLEZ_ROUTE_SPRING_TRAVERSAL;
             }
             if (RouteUnitTo(
@@ -2414,7 +2413,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
         }
         return true;
     }
-    unit->SetEnemyDetectVoicePending(true);
+    unit->m_enemyDetectVoicePending = true;
     return false;
 }
 

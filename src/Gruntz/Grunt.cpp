@@ -3670,7 +3670,7 @@ b32 CGrunt::FindAltPath() {
     CPoint target = *GetTailCoord();
     i32 failures = 0;
 
-    while (position) {
+    while (position != NULL) {
         CPoint* step = static_cast<CPoint*>(route->GetNext(position));
         if (step) {
 
@@ -3689,7 +3689,7 @@ b32 CGrunt::FindAltPath() {
                 if (found != false) {
                     if (!detour.IsEmpty()) {
 
-                        while (position) {
+                        while (position != NULL) {
                             CPoint* rest = static_cast<CPoint*>(route->GetNext(position));
                             detour.AddTail(g_coordPool.PopCopy(*rest));
                         }
@@ -3697,7 +3697,7 @@ b32 CGrunt::FindAltPath() {
                         DeletePathList();
 
                         POSITION detourPosition = detour.GetHeadPosition();
-                        while (detourPosition) {
+                        while (detourPosition != NULL) {
                             CPoint* detourStep =
                                 static_cast<CPoint*>(detour.GetNext(detourPosition));
                             if (detourStep) {
@@ -3764,7 +3764,7 @@ b32 CGrunt::FindAltPath() {
                             DeletePathList();
 
                             POSITION detourPosition = detour.GetHeadPosition();
-                            while (detourPosition) {
+                            while (detourPosition != NULL) {
                                 route->AddTail(detour.GetNext(detourPosition));
                             }
                             detour.RemoveAll();
@@ -3781,7 +3781,7 @@ b32 CGrunt::FindAltPath() {
                                     RECYCLE_HEAD_COORD(detour)
                                     if (!detour.IsEmpty()) {
                                         POSITION lastPosition = detour.GetHeadPosition();
-                                        while (lastPosition) {
+                                        while (lastPosition != NULL) {
                                             route->AddTail(detour.GetNext(lastPosition));
                                         }
                                         detour.RemoveAll();

@@ -488,22 +488,19 @@ inline b32 CMapMgr::CanStepBetween(
 }
 
 RVA(0x0002b340, 0xaa)
-inline void CMapMgr::SetClipRect(const RECT* src) {
+inline void CMapMgr::SetClipRect(CRect* src) {
     CRect bounds(0, 0, m_width, m_height);
-    RECT clip;
-    if (src != NULL) {
+    CRect clip;
+    if (src) {
         clip = *src;
         clip.right++;
         clip.bottom++;
-    } else {
+    } else
         clip = CRect(0, 0, m_width, m_height);
-    }
-    RECT* dst = &m_bounds;
-    if (!IntersectRect(dst, &clip, &bounds)) {
-        *dst = clip;
-    }
-    m_gridW = dst->right - dst->left;
-    m_gridH = dst->bottom - dst->top;
+    if (!m_bounds.IntersectRect(&clip, &bounds))
+        m_bounds = clip;
+    m_gridW = m_bounds.Width();
+    m_gridH = m_bounds.Height();
 }
 
 inline b32 CMapMgr::InSearchBounds(i32 x, i32 y) const {
