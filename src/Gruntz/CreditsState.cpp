@@ -355,7 +355,6 @@ b32 CCreditsState::UpdateCredits() {
     return true;
 }
 
-// @early-stop
 RVA(0x00039a60, 0x179)
 b32 CCreditsState::SetupTitle() {
     CRezItm* creditsText = StateResources()->GetRez("CREDITZ", REZ_TAG_TXT);
@@ -392,7 +391,8 @@ b32 CCreditsState::SetupTitle() {
     }
     m_scrollOffset = 0.0;
     m_scrollTime = static_cast<i32>(s_screenHeight / s_scrollPixelsPerMs);
-    m_scrollSpeed = (s_screenHeight * 1000.0) / static_cast<double>(static_cast<u32>(m_scrollTime));
+    double speed = (s_screenHeight * 1000.0) / static_cast<double>(static_cast<u32>(m_scrollTime));
+    m_scrollSpeed = speed;
     return true;
 }
 
