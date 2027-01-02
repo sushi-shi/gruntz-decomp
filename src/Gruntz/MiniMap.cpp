@@ -84,8 +84,8 @@ b32 CMiniMap::CreateSurface() {
 
     SIZE
     size = mapMgr->GetGridSize();
-    m_surface =
-        world->GetDirectDrawMgr()->CreateOffscreenSurface(size.cx, size.cy, BPP_UNSET, 0, -1);
+    m_surface = world->GetDirectDrawMgr()
+                    ->CreateOffscreenSurface(size.cx, size.cy, BPP_UNSET, 0, COLORKEY_NONE);
     if (m_surface == NULL) {
         return false;
     }

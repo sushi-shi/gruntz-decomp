@@ -472,7 +472,7 @@ void CDirectDrawSurface::SetSrcColorKey(u32 key) {
     DDCOLORKEY ck;
     ck.dwColorSpaceLowValue = key;
     ck.dwColorSpaceHighValue = key;
-    if (static_cast<i32>(key) != -1) {
+    if (static_cast<i32>(key) != COLORKEY_NONE) {
         m_hasColorKey = true;
     } else {
         m_hasColorKey = false;
@@ -911,7 +911,7 @@ i32 CDirectDrawSurface::GetColorKey() {
         }
         CDirectDrawMgr::ReportError(DIRSURF_FILE, 1685, hr);
     }
-    return -1;
+    return COLORKEY_NONE;
 }
 
 RVA(0x0013faa0, 0x108)
@@ -1259,7 +1259,7 @@ void CDirectDrawSurface::DumpSurfaceInfo(b32 detailed) {
             desc->ddpfPixelFormat.dwBBitMask
         );
     }
-    if (colorKey != -1) {
+    if (colorKey != COLORKEY_NONE) {
         DDrawLogLine("Source color key = %lu", colorKey);
     }
     u32 zbuf = caps & DDSCAPS_ZBUFFER;

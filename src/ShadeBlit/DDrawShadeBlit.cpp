@@ -47,7 +47,7 @@ CDDrawShadeBlit::CDDrawShadeBlit() {
     m_palette = NULL;
     m_srcBpp = PIXEL8_BYTES_PER_PIXEL;
     m_dstBpp = PIXEL8_BYTES_PER_PIXEL;
-    m_colorKey = -1;
+    m_colorKey = COLORKEY_NONE;
 }
 
 RVA(0x00148d10, 0x25)
@@ -183,7 +183,7 @@ b32 CDDrawShadeBlit::Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u
     if (HAS(src->m_flags, PID_KEYINDEX)) {
         m_colorKey = static_cast<u8>(src->m_user1);
     } else {
-        m_colorKey = -1;
+        m_colorKey = COLORKEY_NONE;
     }
 
     m_rleLen = size - sizeof(PidWriteHeader);
@@ -282,7 +282,7 @@ b32 CDDrawShadeBlit::SavePid(CString path, i32 offsetX, i32 offsetY) {
     header.m_offsetY = offsetY;
     header.m_user1 = 0;
     header.m_user2 = 0;
-    if (m_colorKey != -1) {
+    if (m_colorKey != COLORKEY_NONE) {
         header.m_user1 = static_cast<u8>(m_colorKey);
         header.m_flags |= IDX(PID_KEYINDEX);
     }
@@ -303,7 +303,7 @@ b32 CDDrawShadeBlit::Decompress(u8* dest) {
         return false;
     }
     i32 fill = m_colorKey;
-    if (fill == -1) {
+    if (fill == COLORKEY_NONE) {
         fill = 0;
     }
     i32 x = 0;

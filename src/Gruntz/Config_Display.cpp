@@ -7,6 +7,11 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 
+typedef enum ConfigDisplayDlgId {
+    IDC_HIGH_DETAIL = 0x46f,
+    IDC_EFFECTS = 0x4d5,
+} ConfigDisplayDlgId;
+
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000377e0, 0x6a)
@@ -35,8 +40,8 @@ void Display_FillDialog(HWND hDlg) {
     if (g_pGruntzMgr == NULL) {
         return;
     }
-    CheckDlgButton(hDlg, 0x46f, g_pGruntzMgr->IsHighDetail());
-    CheckDlgButton(hDlg, 0x4d5, g_pGruntzMgr->IsEffectsEnabled());
+    CheckDlgButton(hDlg, IDC_HIGH_DETAIL, g_pGruntzMgr->IsHighDetail());
+    CheckDlgButton(hDlg, IDC_EFFECTS, g_pGruntzMgr->IsEffectsEnabled());
 }
 
 RVA(0x000378c0, 0x40)
@@ -44,6 +49,6 @@ void Display_ReadDialog(HWND hDlg) {
     if (g_pGruntzMgr == NULL) {
         return;
     }
-    g_pGruntzMgr->SetHighDetail(IsDlgButtonChecked(hDlg, 0x46f));
-    g_pGruntzMgr->SetEffectsEnabled(IsDlgButtonChecked(hDlg, 0x4d5));
+    g_pGruntzMgr->SetHighDetail(IsDlgButtonChecked(hDlg, IDC_HIGH_DETAIL));
+    g_pGruntzMgr->SetEffectsEnabled(IsDlgButtonChecked(hDlg, IDC_EFFECTS));
 }

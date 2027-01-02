@@ -24,6 +24,7 @@ GZ_ENUM_BEGIN_SPLIT(ColorTint, u8)
 GZ_ENUM_END_SPLIT(ColorTint, u8)
 
 GZ_ENUM_CONST_BEGIN(ColorTintConstants)
+    TINT_NONE = -1,
     TINT_COUNT = 17
 GZ_ENUM_CONST_END(ColorTintConstants)
 

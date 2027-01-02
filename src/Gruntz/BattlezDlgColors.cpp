@@ -25,7 +25,7 @@ CBattlezDlgColors::CBattlezDlgColors(
     i32 networked,
     CWnd* pParent
 )
-    : CDialog(194, pParent) {
+    : CDialog(IDD, pParent) {
     m_gameManager = gameManager;
     m_slotIndex = slotIndex;
     m_pickedColor = TINT_ORANGE;

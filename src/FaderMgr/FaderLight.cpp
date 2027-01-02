@@ -345,7 +345,8 @@ u32 CFaderLight::GetFrameCount() {
 RVA(0x00181660, 0x40)
 void CFaderLight::BeginFade() {
     if (m_edgeWidth > 0 && m_clearToBlack) {
-        m_targetCopy = m_deviceManager->CreateOffscreenSurface(m_width, m_height, BPP_UNSET, 0, -1);
+        m_targetCopy =
+            m_deviceManager->CreateOffscreenSurface(m_width, m_height, BPP_UNSET, 0, COLORKEY_NONE);
         m_targetCopy->Blt(m_targetSurface);
     }
 }

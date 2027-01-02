@@ -49,6 +49,10 @@ struct PidHeader {
     u8 m_pixels[1];
 };
 
+GZ_ENUM_CONST_BEGIN(SurfaceColorKey)
+    COLORKEY_NONE = -1
+GZ_ENUM_CONST_END(SurfaceColorKey)
+
 GZ_ENUM_BEGIN(FileImageFormat)
     FMT_BMP = 1,
     FMT_PCX = 2,

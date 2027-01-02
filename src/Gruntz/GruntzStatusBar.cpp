@@ -2383,7 +2383,7 @@ i32 CGruntzStatusBar::HitTestSideTabs(i32 screenX, i32 screenY) {
             }
         }
     }
-    return -1;
+    return TM_UNIT_NONE;
 }
 
 RVA(0x00105310, 0x11a)

@@ -96,15 +96,23 @@ b32 CState::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
         if (deviceManager == NULL) {
             return false;
         }
-        m_cursorSavedSurfaces[0] =
-            deviceManager
-                ->CreateOffscreenSurface(CURSOR_SAVE_SIZE, CURSOR_SAVE_SIZE, BPP_RGB_16, 0, -1);
+        m_cursorSavedSurfaces[0] = deviceManager->CreateOffscreenSurface(
+            CURSOR_SAVE_SIZE,
+            CURSOR_SAVE_SIZE,
+            BPP_RGB_16,
+            0,
+            COLORKEY_NONE
+        );
         if (m_cursorSavedSurfaces[0] == NULL) {
             return false;
         }
-        m_cursorSavedSurfaces[1] =
-            deviceManager
-                ->CreateOffscreenSurface(CURSOR_SAVE_SIZE, CURSOR_SAVE_SIZE, BPP_RGB_16, 0, -1);
+        m_cursorSavedSurfaces[1] = deviceManager->CreateOffscreenSurface(
+            CURSOR_SAVE_SIZE,
+            CURSOR_SAVE_SIZE,
+            BPP_RGB_16,
+            0,
+            COLORKEY_NONE
+        );
         if (m_cursorSavedSurfaces[1] == NULL) {
             return false;
         }

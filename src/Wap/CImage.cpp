@@ -34,7 +34,7 @@ DATA(0x002bf380)
 i32 g_surfaceColorKey = 0;
 
 static inline i32 SurfaceColorKey(b32 keyed) {
-    return keyed ? g_surfaceColorKey : -1;
+    return keyed ? g_surfaceColorKey : COLORKEY_NONE;
 }
 
 inline void CImage::SetBltFastFlags(CDirectDrawSurface* surface) {

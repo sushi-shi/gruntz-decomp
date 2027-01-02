@@ -298,7 +298,7 @@ i32 CGruntMgr::AddGrunt(
                 )
                 == false) {
                 logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-                return -1;
+                return TM_UNIT_NONE;
             }
 
             if (mode == GRUNT_ENTRANCE_WORMHOLE) {
@@ -307,7 +307,7 @@ i32 CGruntMgr::AddGrunt(
                         ->CreateSprite(0, x, y, 0, "Wormhole", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
                 if (hole == NULL) {
                     logic->SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
-                    return -1;
+                    return TM_UNIT_NONE;
                 }
                 hole->SetSmarts(g_ButeMgr.GetInt("Wormhole", "EntranceColor", 0xe));
             } else if (mode == GRUNT_ENTRANCE_RESURRECT || mode == GRUNT_ENTRANCE_DROP) {
@@ -330,7 +330,7 @@ i32 CGruntMgr::AddGrunt(
         }
     }
 fail:
-    return -1;
+    return TM_UNIT_NONE;
 }
 
 // @dead-code
@@ -4154,7 +4154,7 @@ b32 CGruntMgr::RessurectGruntzInRadius(i32 centerX, i32 centerY, i32 radiusTiles
                     0,
                     NULL
                 )
-                != -1) {
+                != TM_UNIT_NONE) {
                 resurrected = true;
             }
         } else if (player->IsActive() != false && player->HasDropped() == false
@@ -4175,7 +4175,7 @@ b32 CGruntMgr::RessurectGruntzInRadius(i32 centerX, i32 centerY, i32 radiusTiles
                         0,
                         NULL
                     )
-                    != -1) {
+                    != TM_UNIT_NONE) {
                     resurrected = true;
                 }
             } else if (player->GetCompConAI()->ResurrectGrunt(tileX, tileY) != false) {
@@ -4275,15 +4275,15 @@ b32 CGruntMgr::DoRandomColors(i32 skipPlayerIndex, b32 enable) {
                 if (grunt != NULL) {
                     if (enable != false) {
                         i32 colorIndex = GetRandom(TINT_COUNT - 1);
-                        if (grunt->GetSavedColorIndex() == -1) {
+                        if (grunt->GetSavedColorIndex() == TINT_NONE) {
                             grunt->SetSavedColorIndex(IDX(grunt->GetColorIndex()));
                         }
                         grunt->SetColor(colorIndex);
                         (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
                             ->DoRandomColors(true);
-                    } else if (grunt->GetSavedColorIndex() != -1) {
+                    } else if (grunt->GetSavedColorIndex() != TINT_NONE) {
                         grunt->SetColor(grunt->GetSavedColorIndex());
-                        grunt->SetSavedColorIndex(-1);
+                        grunt->SetSavedColorIndex(TINT_NONE);
                     }
                 }
             }

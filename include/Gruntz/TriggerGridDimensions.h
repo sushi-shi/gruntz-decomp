@@ -4,6 +4,7 @@
 #include <Enums.h>
 
 GZ_ENUM_CONST_BEGIN(TriggerGridDimensions)
+    TM_UNIT_NONE = -1,
     TM_UNITS_PER_PLAYER = 15
 GZ_ENUM_CONST_END(TriggerGridDimensions)
 

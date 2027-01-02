@@ -668,7 +668,7 @@ CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     CENTER_OBJECT_ON_TILE(m_object);
     m_object->SetSortKey(SORTKEY_INGAME_ICON);
     m_lastReaderPlayerIndex = IDX(PLAYER_SLOT_NONE);
-    m_lastReaderUnitIndex = -1;
+    m_lastReaderUnitIndex = TM_UNIT_NONE;
 }
 
 RVA_DYNINIT(0x000993c0, 0xa, CInGameText::m_stateMap)
@@ -708,7 +708,7 @@ i32 CInGameText::Idle() {
         if (playerIndex != g_curPlayer) {
             return 0;
         }
-        if (m_lastReaderUnitIndex != -1 && playerIndex == m_lastReaderPlayerIndex
+        if (m_lastReaderUnitIndex != TM_UNIT_NONE && playerIndex == m_lastReaderPlayerIndex
             && unitIndex == m_lastReaderUnitIndex) {
             return 0;
         }
@@ -726,7 +726,7 @@ i32 CInGameText::Idle() {
         Hide();
         return 0;
     }
-    m_lastReaderUnitIndex = -1;
+    m_lastReaderUnitIndex = TM_UNIT_NONE;
     Show();
     return 0;
 }

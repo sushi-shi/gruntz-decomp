@@ -49,8 +49,9 @@ b32 CSBI_WellGoo::Init(
     if (key == NULL) {
         return false;
     }
-    m_fillSurface =
-        g_pGruntzMgr->World()->GetDirectDrawMgr()->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
+    m_fillSurface = g_pGruntzMgr->World()
+                        ->GetDirectDrawMgr()
+                        ->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, COLORKEY_NONE);
     if (m_fillSurface == NULL) {
         return false;
     }
@@ -165,7 +166,7 @@ b32 CSBI_WellGoo::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             // removed.
             m_fillSurface = g_pGruntzMgr->World()
                                 ->GetDirectDrawMgr()
-                                ->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, -1);
+                                ->CreateOffscreenSurface(20, 5, BPP_RGB_16, 0, COLORKEY_NONE);
             if (m_fillSurface == NULL) {
                 return false;
             }

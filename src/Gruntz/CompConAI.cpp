@@ -559,7 +559,7 @@ candidateFound:
             NULL
         );
     }
-    if (cell == -1) {
+    if (cell == TM_UNIT_NONE) {
         return false;
     }
 
@@ -3009,7 +3009,7 @@ b32 CCompConAI::ResurrectGrunt(i32 tileX, i32 tileY) {
         0,
         NULL
     );
-    if (unitIndex == -1) {
+    if (unitIndex == TM_UNIT_NONE) {
         return false;
     }
     CGrunt* unit = m_game->GetGruntMgr()->UnitAt(m_playerIndex, unitIndex);

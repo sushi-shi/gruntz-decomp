@@ -130,7 +130,7 @@ b32 CGrunt::UpdateToolThief() {
     } else if (CoordsEmpty()) {
         if (m_aiState == AISTATE_SEEK) {
             i32 best = INT_MAX;
-            i32 bestUnit = -1;
+            i32 bestUnit = TM_UNIT_NONE;
             for (i32 unit = 0; unit < TM_UNITS_PER_PLAYER; unit++) {
                 CGrunt* candidate = g_pGruntzMgr->GetGruntMgr()->UnitAt(0, unit);
                 if (candidate != NULL && candidate->IsEntranceCommitted() != false) {
@@ -158,7 +158,7 @@ b32 CGrunt::UpdateToolThief() {
                     }
                 }
             }
-            if (bestUnit != -1) {
+            if (bestUnit != TM_UNIT_NONE) {
                 m_arrivalCell.x = bestUnit;
                 CPoint targetTile = ScreenTile(g_pGruntzMgr->GetGruntMgr()->UnitAt(0, bestUnit));
                 if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {

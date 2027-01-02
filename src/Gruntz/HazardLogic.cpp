@@ -561,7 +561,7 @@ CSpotLight::CSpotLight(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_orbitCenterObject = NULL;
     CLEAR_HIT_RECT
     m_targetPlayerIndex = IDX(PLAYER_SLOT_NONE);
-    m_targetUnitIndex = -1;
+    m_targetUnitIndex = TM_UNIT_NONE;
     m_isQuestz = false;
     if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         m_isQuestz = true;

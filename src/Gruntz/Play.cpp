@@ -2412,7 +2412,7 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
         }
         SetCursor(IDX(CURSOR_POINTER), false);
         i32 tab = m_statusBar->HitTestSideTabs(x, y);
-        if (tab != -1) {
+        if (tab != TM_UNIT_NONE) {
             m_statusBar->SelectUnitAndCenterCamera(tab, false);
             return true;
         }
@@ -2500,7 +2500,7 @@ b32 CPlay::OnLButtonDblClick(u16 keyFlags, i32 x, i32 y) {
     }
 
     i32 tab = m_statusBar->HitTestSideTabs(x, y);
-    if (tab != -1) {
+    if (tab != TM_UNIT_NONE) {
         m_statusBar->SelectUnitAndCenterCamera(tab, true);
         return true;
     }
@@ -2604,7 +2604,7 @@ b32 CPlay::OnRButtonDown(u16 keyFlags, i32 x, i32 y) {
             return true;
         }
         i32 tab = m_statusBar->HitTestSideTabs(x, y);
-        if (tab != -1) {
+        if (tab != TM_UNIT_NONE) {
             m_statusBar->HideSideTab(tab);
             m_mgr->GetGruntMgr()->StopCameraTracking();
             return true;
@@ -3769,7 +3769,7 @@ b32 CPlay::ProcessGruntzCommand(
                     0,
                     NULL
                 )
-                == -1) {
+                == TM_UNIT_NONE) {
                 m_world->GetSoundMgr()->PlaySound("GAME_BADSELECT");
                 return false;
             }
@@ -4248,7 +4248,7 @@ b32 CPlay::AddGruntz() {
                 logicRecord->GetMaxX(),
                 &object->m_moveRect
             );
-            if (unitIndex == -1) {
+            if (unitIndex == TM_UNIT_NONE) {
                 CString message;
                 message.Format(
                     "Could not add Grunt: Player=%d, x=%d, y=%d",
@@ -5013,7 +5013,7 @@ b32 CPlay::AddEnemyGruntz() {
                 object->GetLogicRecord()->GetMaxX(),
                 &object->m_moveRect
             )
-            == -1) {
+            == TM_UNIT_NONE) {
             CString message;
             message.Format("Could not add Grunt: Player=%d, x=%d, y=%d", object->GetSmarts(), x, y);
             g_pGruntzMgr->DisplayMessage(message);

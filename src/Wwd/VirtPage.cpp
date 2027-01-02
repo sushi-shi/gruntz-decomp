@@ -42,10 +42,13 @@ b32 CVirtPage::Init(i32 w, i32 h, ColorDepth bpp, i32 flags) {
     }
     if (m_id != IDX(DDRAW_PAGE_BACK)) {
         if (HAS(m_flags, RENDER_BUFFER_SYSTEM_MEMORY)) {
-            m_surface =
-                GetWorld()->GetDirectDrawMgr()->CreateOffscreenSurface(w, h, BPP_UNSET, 0, -1);
+            m_surface = GetWorld()
+                            ->GetDirectDrawMgr()
+                            ->CreateOffscreenSurface(w, h, BPP_UNSET, 0, COLORKEY_NONE);
         } else {
-            m_surface = GetWorld()->GetDirectDrawMgr()->CreateKeyedSurface(w, h, BPP_UNSET, 0, -1);
+            m_surface = GetWorld()
+                            ->GetDirectDrawMgr()
+                            ->CreateKeyedSurface(w, h, BPP_UNSET, 0, COLORKEY_NONE);
         }
         if (m_surface == NULL) {
             GetWorld()->SetInitError(WORLDERR_BACKGROUND_PAGE_SURFACE);
@@ -229,10 +232,12 @@ b32 CVirtPage::Resize(i32 w, i32 h, ColorDepth bpp) {
         }
         if (m_id != IDX(DDRAW_PAGE_BACK)) {
             if (systemMemory != 0) {
-                m_surface =
-                    GetWorld()->GetDirectDrawMgr()->CreateOffscreenSurface(w, h, bpp, 0, -1);
+                m_surface = GetWorld()
+                                ->GetDirectDrawMgr()
+                                ->CreateOffscreenSurface(w, h, bpp, 0, COLORKEY_NONE);
             } else {
-                m_surface = GetWorld()->GetDirectDrawMgr()->CreateKeyedSurface(w, h, bpp, 0, -1);
+                m_surface =
+                    GetWorld()->GetDirectDrawMgr()->CreateKeyedSurface(w, h, bpp, 0, COLORKEY_NONE);
             }
             if (m_surface == NULL) {
                 return false;

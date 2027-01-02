@@ -27,7 +27,7 @@ b32 CDDrawOffscreenSurface::Init(
         )) {
         return false;
     }
-    if (colorKey != -1) {
+    if (colorKey != COLORKEY_NONE) {
         SetSrcColorKey(colorKey);
     }
     return true;
@@ -71,7 +71,7 @@ b32 CDDrawOffscreenSurface::Init(
         default:
             return false;
     }
-    if (colorKey != -1 && format != FMT_PID) {
+    if (colorKey != COLORKEY_NONE && format != FMT_PID) {
         SetSrcColorKey(colorKey);
     }
     return true;
@@ -103,7 +103,7 @@ b32 CDDrawOffscreenSurface::Init(
     } else if (!InitRes(manager, sFile, surfaceCaps)) {
         return false;
     }
-    if (colorKey != -1 && applyColorKey) {
+    if (colorKey != COLORKEY_NONE && applyColorKey) {
         SetSrcColorKey(colorKey);
     }
     return true;

@@ -167,7 +167,7 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
                                    | WWD_OBJECT_TYPE_USER_1;
     m_wwdObject->m_attackTypeMask = WWD_OBJECT_TYPE_GENERIC;
     m_playerIndex = IDX(PLAYER_SLOT_NONE);
-    m_unitIndex = -1;
+    m_unitIndex = TM_UNIT_NONE;
     m_attackTarget.x = -1;
     m_attackTarget.y = -1;
     m_warpstoneAnchorIndex = 0;
@@ -1379,7 +1379,7 @@ b32 CGrunt::Init(
     m_unregisteredFromBoard = false;
     m_killerPlayerIndex = IDX(PLAYER_SLOT_NONE);
     m_passableMask = 0;
-    m_savedColorIndex = -1;
+    m_savedColorIndex = TINT_NONE;
     m_lowStaminaCued = false;
     m_battlezTargetPlayerIndex = IDX(PLAYER_SLOT_NONE);
     AcquireToy(carriedToyType);

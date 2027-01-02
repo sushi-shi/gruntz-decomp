@@ -98,7 +98,7 @@ CObjectDropper::CObjectDropper(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_speed = static_cast<double>(TILE_SIZE_PX) / timePerTile;
     m_dropScope = OBJECT_DROP_ALL_PLAYERS;
     m_lastDropPlayerIndex = IDX(PLAYER_SLOT_NONE);
-    m_lastDropUnitIndex = -1;
+    m_lastDropUnitIndex = TM_UNIT_NONE;
     if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
         m_dropScope = OBJECT_DROP_PLAYER_ZERO_ONLY;
     }
@@ -182,14 +182,14 @@ i32 CObjectDropper::Idle() {
         if (m_posX >= g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth()) {
             m_posX = 0.0;
             m_lastDropPlayerIndex = IDX(PLAYER_SLOT_NONE);
-            m_lastDropUnitIndex = -1;
+            m_lastDropUnitIndex = TM_UNIT_NONE;
         }
     } else if (m_travelDx < 0) {
         m_posX -= drift;
         if (m_posX < 0.0) {
             m_posX = g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlanePixelWidth() - 1;
             m_lastDropPlayerIndex = IDX(PLAYER_SLOT_NONE);
-            m_lastDropUnitIndex = -1;
+            m_lastDropUnitIndex = TM_UNIT_NONE;
         }
     }
     if (m_travelDy > 0) {
@@ -197,14 +197,14 @@ i32 CObjectDropper::Idle() {
         if (m_posY > g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight()) {
             m_posY = 0.0;
             m_lastDropPlayerIndex = IDX(PLAYER_SLOT_NONE);
-            m_lastDropUnitIndex = -1;
+            m_lastDropUnitIndex = TM_UNIT_NONE;
         }
     } else if (m_travelDy < 0) {
         m_posY -= drift;
         if (m_posY < 0.0) {
             m_posY = g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlanePixelHeight() - 1;
             m_lastDropPlayerIndex = IDX(PLAYER_SLOT_NONE);
-            m_lastDropUnitIndex = -1;
+            m_lastDropUnitIndex = TM_UNIT_NONE;
         }
     }
 

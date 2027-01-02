@@ -142,7 +142,7 @@ b32 SaveScreenshot(
         return false;
     }
     CDirectDrawSurface* image =
-        deviceManager->CreateOffscreenSurface(width, height, BPP_RGB_16, 0, -1);
+        deviceManager->CreateOffscreenSurface(width, height, BPP_RGB_16, 0, COLORKEY_NONE);
     if (image == NULL) {
         return false;
     }
