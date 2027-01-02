@@ -1,7 +1,7 @@
 # `zErrHandling::handle`: const receiver used as an identity key
 
 [All sites](README.md). This page covers the cast in
-[`zErrHandling::handle`](../../../include/ZTools/Error.h#L147).
+[`zErrHandling::handle`](../../../include/ZTools/ztools.h#L148).
 The separate `handle_inl` site is documented [here](ztools-error-handle-inl.md).
 
 ## Our code and the conflicting declaration

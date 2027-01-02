@@ -19,7 +19,7 @@ prove that a vendor never writes through a pointer.
 | `CNetMgr::CreatePlayer` | `const_cast<char*>(longName)` | [DirectPlay long name](directplay-long-name.md) |
 | `zErrHandling::handle` | `const_cast<zErrHandling*>(this)` | [Error-handler identity](ztools-error-handle.md) |
 | `zErrHandling::handle_inl` | `const_cast<zErrHandling*>(this)` | [Inline error-handler identity](ztools-error-handle-inl.md) |
-| `zBitSet::body` | `const_cast<u32*>(&m_inline)` | [Mutable bitset accessor](ztools-bitset-body.md) |
+| `zBitSet::body` | `const_cast<u32**>(&_body)` | [Mutable bitset accessor](ztools-bitset-body.md) |
 | `CGruntzChatBox::HandleTextInputKey` | CString input view to mutable broadcast input | [Game chat input](chat-input.md) |
 | `CMultiStartDlg::OnSend` | CString message view to mutable broadcast input | [Lobby chat message](chat-dialog.md) |
 | `CMenuSparkle::Archive` | `const_cast<i32*>(&s_minSparkleDelayMs)` | [Sparkle lower bound](menu-sparkle-low.md) |

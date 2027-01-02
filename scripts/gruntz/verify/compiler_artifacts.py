@@ -32,11 +32,11 @@ from gruntz.verify.srcscan import blank_comments, rel, source_files
 
 PLACEMENT_ALLOW = Counter({
     # Constructor, subscript, and the two sourced extend bands.
-    ("include/ZTools/ZDArray.h", "T"): 4,
+    ("include/ZTools/ztools.h", "T"): 4,
 })
 
 ALLOCATION_DEFINITION_ALLOW = Counter({
-    ("include/ZTools/PlacementNew.h", "ZTools placement new"): 1,
+    ("include/ZTools/ztools.h", "ZTools placement new"): 1,
 })
 
 # The complete authored definition, not a call or arbitrary allocator override.
@@ -49,8 +49,8 @@ ZTOOLS_PLACEMENT_DEFINITION_RE = re.compile(
 )
 
 DTOR_CALL_ALLOW = Counter({
-    ("include/ZTools/ZDArray.h", "T"): 1,
-    ("include/ZTools/PTree.h", "T"): 1,
+    # The destructor of the array and the teardown of the symbol table.
+    ("include/ZTools/ztools.h", "T"): 2,
 })
 
 # Rule exceptions only; each entry has a row in docs/todos/rule-exceptions.tsv.

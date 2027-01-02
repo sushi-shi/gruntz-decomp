@@ -1,7 +1,7 @@
 # `zErrHandling::handle_inl`: inline error wrapper's identity key
 
 [All sites](README.md). This page covers the second error-wrapper cast, in
-[`zErrHandling::handle_inl`](../../../include/ZTools/Error.h#L152).
+[`zErrHandling::handle_inl`](../../../include/ZTools/ztools.h#L153).
 Its sibling is documented [separately](ztools-error-handle.md).
 
 ## Our code and the conflicting declaration

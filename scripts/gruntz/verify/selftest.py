@@ -268,7 +268,7 @@ class CompilerArtifactControls(unittest.TestCase):
         from gruntz.verify import compiler_artifacts as ca
         from gruntz.core.paths import REPO
 
-        owner = REPO / 'include/ZTools/PlacementNew.h'
+        owner = REPO / 'include/ZTools/ztools.h'
         original = owner.read_text()
         read_text = Path.read_text
         cases = (
@@ -296,7 +296,7 @@ class CompilerArtifactControls(unittest.TestCase):
         from gruntz.verify import compiler_artifacts as ca
         from gruntz.core.paths import REPO
 
-        owner = REPO / 'include/ZTools/ZDArray.h'
+        owner = REPO / 'include/ZTools/ztools.h'
         original = owner.read_text()
         read_text = Path.read_text
         self.assertEqual(len(ca.PLACEMENT_RE.findall(original)), 4)

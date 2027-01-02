@@ -4,14 +4,14 @@ These sites use a pointer sentinel, preserve an allocation address in an integer
 
 ## 1. No-scratch sentinel
 
-[ZVec.h](../../../include/ZTools/ZVec.h):
+[ztools.h](../../../include/ZTools/ztools.h):
 
 ```cpp
 ZVEC_NO_SCRATCH_ADDRESS = 1
 return reinterpret_cast<char*>(ZVEC_NO_SCRATCH_ADDRESS);
 ```
 
-The enumeration value becomes a `char*`, then converts to the `_zdvec` constructor's `void* overflow` parameter in [ZDArray.h](../../../include/ZTools/ZDArray.h). It represents a non-null sentinel, not allocated character storage. [The base constructor](../../../src/ZTools/ZVecCtDt.cpp) stores it in `ovf` and skips allocating an overflow object when non-null. Its destructor frees `vec`, not this sentinel. There is no object lifetime or alignment claim at address one.
+The enumeration value becomes a `char*`, then converts to the `_zdvec` constructor's `void* overflow` parameter in [ztools.h](../../../include/ZTools/ztools.h). It represents a non-null sentinel, not allocated character storage. [The base constructor](../../../src/ZTools/ZVecCtDt.cpp) stores it in `ovf` and skips allocating an overflow object when non-null. Its destructor frees `vec`, not this sentinel. There is no object lifetime or alignment claim at address one.
 
 The [surviving zDArray constructor](https://github.com/osgcc/no-one-lives-forever/blob/dfbe22fb4cc01bf7e5f54a79174fa8f108dd2f54/LT2/lithshared/incs/ztools.h#L1646-L1665) passes integer one as a `void*` in the same position. This is a genuine family witness. The current `char*` helper result is a reconstruction spelling, not the exact source type in that witness. The conversion depends on the target's integer/pointer mapping. In an allocation/range failure, `get` can return `ovf` after error handling; if handling returns and `operator[]` dereferences it, the sentinel is not a valid `T`. This is an inherited exceptional-path hazard, not proof of a normal successful-path fault. Replacing it with `NULL` would change allocation behavior.
 
@@ -40,7 +40,7 @@ The [lineage ledger](../../../config/lithtech_lineage.tsv), entries `reassess-zd
 cmp = reinterpret_cast<long>(dl[slot].object) - reinterpret_cast<long>(o);
 ```
 
-These are **two distinct casts**, one for the stored `void*` identity and one for the queried `void*`. `cmp` and both converted operands are signed `long`, 32-bit under VC5. [Error.h](../../../include/ZTools/Error.h) owns the fixed `_dhandler` table; `set_ef` inserts/removes identities, while `srch` uses the sign of the difference for binary-search direction. Neither pointer is dereferenced here, so there is no pointee alignment or aliasing requirement. Identity lifetime still matters to callers registering/removing handlers, but the search owns no pointed-to object.
+These are **two distinct casts**, one for the stored `void*` identity and one for the queried `void*`. `cmp` and both converted operands are signed `long`, 32-bit under VC5. [ztools.h](../../../include/ZTools/ztools.h) owns the fixed `_dhandler` table; `set_ef` inserts/removes identities, while `srch` uses the sign of the difference for binary-search direction. Neither pointer is dereferenced here, so there is no pointee alignment or aliasing requirement. Identity lifetime still matters to callers registering/removing handlers, but the search owns no pointed-to object.
 
 The conversions' target mapping is distinct from the subtraction: signed subtraction can overflow, which is undefined behavior in C++. If all converted addresses occupy the usual nonnegative 31-bit domain, their pairwise difference fits; this audit has not proved that invariant for every environment/caller. Matching a wrapped machine subtraction does not establish portable C++ arithmetic. Converting to unsigned arithmetic or replacing the difference with relational comparisons requires an explicit choice of ordering at boundary values; neither is a source-neutral cast deletion.
 

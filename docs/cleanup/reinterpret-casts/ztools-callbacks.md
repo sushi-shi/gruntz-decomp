@@ -1,6 +1,6 @@
 # ZTools typed callbacks: two type-erasing function-pointer casts
 
-[PTree.h](../../../include/ZTools/PTree.h) keeps the two casts of the surviving
+[ztools.h](../../../include/ZTools/ztools.h) keeps the two casts of the surviving
 library design. `zSymTab<T>` stores its typed destructor and passes its typed
 visit function through the erased `zPTree` interface.
 
