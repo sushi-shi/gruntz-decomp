@@ -2,16 +2,6 @@
 
 What this lane found and did not do, and why.
 
-## One class under two names
-
-- **`CFileImagePal` is `CDDPalette`.** Its one used member, the `PALETTEENTRY*`
-  at 0x0c, is `CDDPalette::m_entries`, and `CDib::Save8` of the sister library
-  takes its palette class in the same place. Done and measured: one class fewer in
-  front of every unit that includes `DDSurface.h`, and some twenty functions change through
-  compiler state (`minimap`, `fileimage`, `dirsurf`, `grunt`; the told counts of
-  `SaveBmp16` have its old signature). Taken back in this lane; for one that may
-  tell the counts again.
-
 ## zTools
 
 - **`zBitSet` has one pointer and no union.** `ztools.h` (No One Lives Forever)
@@ -84,7 +74,7 @@ include them; a forward declaration that goes takes a name out of the units.
   `View.h`, `WwdGameReg.h`.
 - A declaration without a definition or a user: `CryptMgr/BitStreamBlowfish.h`
   (`BitStreamBlowfishDecode`).
-- `GameRegistry.h` (88 files) and `SbiConfig.h` (12) hold includes and forward
+- `GameRegistry.h` (87 files) and `SbiConfig.h` (12) hold includes and forward
   declarations only. Dissolving them gives each file the includes it needs.
 
 ## Functions with a jump (names5)
@@ -92,7 +82,5 @@ include them; a forward declaration that goes takes a name out of the units.
 - `GetMapBaseName` (0x3bb50) stands beside `Custom_GetWorldLevel` and takes a
   path: the prefix is probably `Custom_`. Eighteen forms (`GetWorldName`,
   `GetFileName`, `GetName`, `StripPath`, ...) do not fit its eight buckets.
-- `CDirectDrawSurface::FlipVertical` is the twin of the surviving `CDib::Invert`;
-  the level editor calls the flag of the blit beside it Invert too.
 - `CAni::RecordAt` (0x6b270) is out; its result type is an unknown class name as
   well.
