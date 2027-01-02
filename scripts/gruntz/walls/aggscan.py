@@ -323,7 +323,7 @@ def _hermetic() -> int:
 #: a real signature defect: a callee retail hands one block and our source
 #: declared as separate scalars. They must keep matching, in both columns.
 CONTROL = {
-    "?AddBrickz@CTriggerMgr@@QAEPAVCBrickzLogic@@HHHHH@Z": (16, 1,
+    "?AddBrickz@CTriggerMgr@@QAEPAVCBrickzLogic@@HHHHUtagRECT@@@Z": (16, 1,
         "the level record's extent rect, which our source read as four i32 "
         "named player0..3 - the second live instance of the pattern, and the "
         "last one; a signature slip here puts the row back in retail's column"),
