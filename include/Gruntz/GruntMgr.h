@@ -235,6 +235,9 @@ public:
     i32 UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY);
 
     b32 MoveUnitTo(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY, i32 arrivalAction);
+    b32 MoveUnitTo(i32 playerIndex, i32 unitIndex, CPoint world, i32 arrivalAction) {
+        return MoveUnitTo(playerIndex, unitIndex, world.x, world.y, arrivalAction);
+    }
 
     void CheckExitLevel(i32 x, i32 y, const RECT* tileExtents);
 

@@ -3702,8 +3702,7 @@ b32 CPlay::ProcessGruntzCommand(
             if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                     playerIndex,
                     unitIndex,
-                    targetXOrPlayerIndex,
-                    targetYOrUnitIndex,
+                    CPoint(targetXOrPlayerIndex, targetYOrUnitIndex),
                     ARRIVAL_ACTION_NONE
                 )) {
                 if (playerIndex == g_curPlayer && grunt != NULL
@@ -3781,8 +3780,7 @@ b32 CPlay::ProcessGruntzCommand(
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                         playerIndex,
                         unitIndex,
-                        targetXOrPlayerIndex,
-                        targetYOrUnitIndex,
+                        CPoint(targetXOrPlayerIndex, targetYOrUnitIndex),
                         ARRIVAL_ACTION_USE_TOOL
                     )) {
                     if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
@@ -3832,8 +3830,7 @@ b32 CPlay::ProcessGruntzCommand(
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                         playerIndex,
                         unitIndex,
-                        targetX,
-                        targetY,
+                        CPoint(targetX, targetY),
                         ARRIVAL_ACTION_USE_TOOL
                     )) {
                     if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
@@ -3899,8 +3896,7 @@ b32 CPlay::ProcessGruntzCommand(
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                         playerIndex,
                         unitIndex,
-                        targetXOrPlayerIndex,
-                        targetYOrUnitIndex,
+                        CPoint(targetXOrPlayerIndex, targetYOrUnitIndex),
                         ARRIVAL_ACTION_USE_TOY
                     )) {
                     if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
@@ -3951,8 +3947,7 @@ b32 CPlay::ProcessGruntzCommand(
                 if (!m_mgr->GetGruntMgr()->MoveUnitTo(
                         playerIndex,
                         unitIndex,
-                        targetX,
-                        targetY,
+                        CPoint(targetX, targetY),
                         ARRIVAL_ACTION_USE_TOY
                     )) {
                     if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
