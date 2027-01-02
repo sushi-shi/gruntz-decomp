@@ -20,7 +20,6 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SecretLevelTrigger.h>
 #include <Gruntz/SecretTeleporterTrigger.h>
@@ -30,6 +29,7 @@
 #include <Gruntz/Warlord.h>
 #include <Gruntz/Wormhole.h>
 #include <Ints.h>
+#include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>

@@ -23,7 +23,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/LightMgr.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
@@ -33,6 +32,7 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Lith/BDefs.h>
+#include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
 #include <Wwd/AniAdvanceCursor.h>

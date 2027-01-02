@@ -15,7 +15,6 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/Particlez.h>
@@ -24,6 +23,7 @@
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WwdGameReg.h>
+#include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
 #include <Wwd/AniAdvanceCursor.h>

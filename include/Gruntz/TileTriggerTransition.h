@@ -4,10 +4,10 @@
 #include <rva.h>
 
 #include <Gruntz/ActReg.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
+#include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 
 class CTileTriggerTransition : public CUserLogic, public CWapX {

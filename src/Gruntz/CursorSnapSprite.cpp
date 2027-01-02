@@ -9,11 +9,11 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SpriteStateFlags.h>
+#include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/LogicRecordEvent.h>

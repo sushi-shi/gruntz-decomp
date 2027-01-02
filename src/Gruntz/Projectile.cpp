@@ -28,7 +28,6 @@
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LightFx.h>
 #include <Gruntz/LightFxColor.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
@@ -47,6 +46,7 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Ints.h>
+#include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>

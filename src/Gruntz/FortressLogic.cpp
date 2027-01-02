@@ -32,7 +32,6 @@
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelTimer.h>
 #include <Gruntz/LightMgr.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicFnTable.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
@@ -60,6 +59,7 @@
 #include <Gruntz/WarlordOwner.h>
 #include <Gruntz/Wormhole.h>
 #include <Gruntz/WwdGameReg.h>
+#include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>

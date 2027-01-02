@@ -19,7 +19,6 @@
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
-#include <Gruntz/LogicEventDispatch.h>
 #include <Gruntz/LogicRecordHandler.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/Play.h>
@@ -27,6 +26,7 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TypeKeyColl.h>
+#include <Logic/LogicEventDispatch.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
