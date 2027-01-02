@@ -1501,7 +1501,7 @@ dirsurf	?SetColorKeyVal@CDirectDrawSurface@@QAEHII@Z	100.0000	100.0000	1	n1:8b39
 dirsurf	?SetDestColorKey@CDirectDrawSurface@@QAEHI@Z	100.0000	100.0000	1	n1:c8d43651f838	0x13eb80	100.0000	
 dirsurf	?SetPalette@CDirectDrawSurface@@QAEHPAUCDDPalette@@H@Z	100.0000	100.0000	4	n1:f63e0bbf1a2c	0x13e690	100.0000	
 dirsurf	?SetSrcColorKey@CDirectDrawSurface@@QAEXI@Z	100.0000	100.0000	6	n1:5ebc772a4835	0x13eb40	100.0000	
-dirsurf	?ShadeBlt@CDirectDrawSurface@@QAEHPAUtagRECT@@PAV1@0H@Z	86.3354	86.3354	17	n1:cce063fa5027	0x13f020	86.6081	
+dirsurf	?ShadeBlt@CDirectDrawSurface@@QAEHPAUtagRECT@@PAV1@0H@Z	98.6959	98.6959	18	n1:0625c3ff95c8	0x13f020	98.6959	
 dirsurf	?ShadeRect@CDirectDrawSurface@@QAEHHPAUtagRECT@@@Z	100.0000	100.0000	13	n1:0aa1c1cb0f4f	0x13f460	100.0000	
 dirsurf	?StretchBlit@CDirectDrawSurface@@QAEHPAV1@PAUtagRECT@@1HH@Z	100.0000	100.0000	8	n1:96a956d144c8	0x141080	100.0000	
 dirsurf	?Term@CDirectDrawSurface@@UAEXXZ	100.0000	100.0000	4	n1:647f69b6268d	0x13e4d0	100.0000	
