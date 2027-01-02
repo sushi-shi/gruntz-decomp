@@ -57,5 +57,5 @@
   by a row before and not now: `fileimage` (`SaveBmp16`, `DecodePcx`), `gruntzmgr`
   (`Setup`). Below 100 without a row: `dirsurf` `Blit1624`, `fadershape`
   `RenderPartialRoll`, `grunt` `Init`, `gruntshovelzstep` `UpdateShovelz`, `minimap`
-  `SetTileSet1Colors`, `3`, `4` and `8`. Exact without a row now: `compconai`
-  `FindClosestGrunt`, `gruntbehavior` `SetUsingToy`.
+  `SetTileSet1Colors`, `3`, `4` and `8`, `compconai` `FindClosestGrunt`. Exact without a
+  row now: `gruntbehavior` `SetUsingToy`.
