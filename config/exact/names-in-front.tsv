@@ -32,6 +32,7 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x1661d0	dotobject	-	-	-	-	-	0x1660f0	99.8064	?BltDirty@CDotObject@@UAEXPAVCVirtPage@@0@Z
 0x159f00	dynamicmgr	48562	48562 to 48563	-	-	-	0x159f00	99.7143	?CollideBroadcast@CDynamicMgr@@UAEXXZ
 0x15aaf0	dynamicmgr	48614	48600 to 48615	-	-	-	0x15aaf0	99.8518	?ComputeChecksum@CDynamicMgr@@QAEHXZ
+0x17f660	faderflat	40911	40684 to 40937	-	-	-	0x17f660	97.6145	?RenderFrame@CFaderFlat@@UAEXI@Z
 0x180640	faderlight	43038	43032 to 43043	-	-	-	0x180640	98.3118	?RenderFrame@CFaderLight@@UAEXI@Z
 0x181b00	fadershape	42156	42152 to 42159	-	-	-	0x181b00	99.7546	?RenderFrame@CFaderShape@@UAEXI@Z
 0x144640	fileimage	38504	38500 to 38504	-	-	-	0x144640	99.9431	?SaveBmp16@CDirectDrawSurface@@QAEHPADPAUCDDPalette@@H@Z
@@ -44,6 +45,7 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x067b00	gruntbehavior	-	-	-	-	-	0x05d210	99.9592	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z
 0x0ed9f0	gruntcheapchaserstep	68720	68608 to 68863	-	-	-	0x0ed9f0	99.9375	?UpdateCheapChaser@CGrunt@@QAEHXZ
 0x059230	gruntcombat	73154	72955 to 73210	-	-	-	0x059230	97.5470	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z
+0x0ee800	gruntdefenderstep	72526	72512 to 72575	-	-	-	0x0ee800	99.9973	?UpdateDefender@CGrunt@@QAEHXZ
 0x0ef6b0	gruntdumbchaserstep	68715	68608 to 68863	-	-	-	0x0ef6b0	99.9097	?UpdateDumbChaser@CGrunt@@QAEHXZ
 0x0f0130	gruntgauntletzstep	68720	68608 to 68863	-	-	-	0x0f0130	99.1091	?UpdateGauntletz@CGrunt@@QAEHXZ
 0x0f0e20	gruntgooberzstep	74362	74360 to 74366	-	-	-	0x0f0e20	99.9835	?UpdateGooberz@CGrunt@@QAEHXZ
@@ -53,6 +55,7 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x0798d0	gruntmgr	78235	78173 to 78424	-	-	-	0x0798d0	99.8507	?OpenActionOptionsMenu@CGruntMgr@@QAEHVCPoint@@HH@Z
 0x07cf40	gruntmgr	-	-	-	-	-	0x06d300	92.9646	?CenterOnGruntz@CGruntMgr@@QAEHH@Z
 0x0f2b20	gruntscrollzstep	68715	68608 to 68863	-	-	-	0x0f2b20	99.9185	?UpdateScrollz@CGrunt@@QAEHXZ
+0x0f36a0	gruntshovelzstep	72529	72523 to 72550	-	-	-	0x0f36a0	99.9800	?UpdateShovelz@CGrunt@@QAEHXZ
 0x0f42f0	gruntsmartchaserstep	68719	68672 to 68735	-	-	-	0x0f42f0	99.6252	?UpdateSmartChaser@CGrunt@@QAEHXZ
 0x0f8240	gruntwandzstep	68715	68608 to 68863	-	-	-	0x0f8240	99.9052	?UpdateWandz@CGrunt@@QAEHXZ
 0x082250	gruntzmapmgr	72884	72884	-	-	-	0x082250	99.7500	?IsDirectPath@CGruntzMapMgr@@QAEHHHHH@Z
