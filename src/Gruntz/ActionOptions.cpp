@@ -94,8 +94,8 @@ b32 CActionOptions::Init(
     } else {
         yy = y + 0x34;
     }
-    m_playerIndex = playerIndex;
-    m_unitIndex = unitIndex;
+    m_unitId.x = playerIndex;
+    m_unitId.y = unitIndex;
     m_screenX = x;
     m_screenY = yy;
     m_buttonState[0] = primaryState;
@@ -122,7 +122,7 @@ b32 CActionOptions::Update(unsigned long unusedDeltaMs) {
 
 RVA(0x00009330, 0x140)
 b32 CActionOptions::Refresh() {
-    CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    CGrunt* grunt = g_pGruntzMgr->GetGruntMgr()->UnitAt(m_unitId.x, m_unitId.y);
     if (grunt == NULL) {
         m_buttonIcon[1] = PICKUP_NONE;
         m_buttonIcon[0] = PICKUP_NONE;
@@ -202,7 +202,7 @@ b32 CActionOptions::OnMouseMove(i32 mx, i32 my) {
     if (!m_active) {
         return true;
     }
-    CGrunt* unit = g_pGruntzMgr->GetGruntMgr()->UnitAt(m_playerIndex, m_unitIndex);
+    CGrunt* unit = g_pGruntzMgr->GetGruntMgr()->UnitAt(m_unitId.x, m_unitId.y);
     if (unit == NULL) {
         return true;
     }

@@ -2647,15 +2647,12 @@ b32 CGruntMgr::DeselectGrunt(i32 playerIndex, i32 unitIndex, b32 removeFromGroup
             if (grunt != NULL) {
                 grunt->Deselect();
             }
-            CPoint removedIdentity = *p;
-            if (m_cameraTargetIdentity == removedIdentity) {
+            if (m_cameraTargetIdentity == *p) {
                 StopCameraTracking();
             }
             CActionOptions* menu = m_actionOptionsMenu;
             if (menu != NULL) {
-                CPoint selectedIdentity = *p;
-                CPoint menuIdentity(menu->GetPlayerIndex(), menu->GetUnitIndex());
-                if (menuIdentity == selectedIdentity) {
+                if (menu->GetUnitId() == *p) {
                     ActionOptionsOff();
                 }
             }

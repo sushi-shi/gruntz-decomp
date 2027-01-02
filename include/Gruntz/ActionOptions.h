@@ -48,15 +48,11 @@ public:
         return m_active;
     }
 
-    i32 GetPlayerIndex() const {
-        return m_playerIndex;
-    }
-    i32 GetUnitIndex() const {
-        return m_unitIndex;
+    CPoint GetUnitId() const {
+        return m_unitId;
     }
 
-    i32 m_playerIndex;
-    i32 m_unitIndex;
+    CPoint m_unitId;
     i32 m_screenX;
     i32 m_screenY;
     CImage* m_menuBarImage;
