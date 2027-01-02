@@ -815,7 +815,7 @@ b32 CDirectDrawSurface::ShadeRect(i32 pct, RECT* clip) {
 }
 
 RVA(0x0013f740, 0x1c8)
-void BuildColorChannelTables() {
+void CDirectDrawSurface::BuildColorChannelTables() {
     if (PIXEL_FORMAT_IS_RGB555) {
         for (i32 level = 0; level < BLEND_LEVEL_COUNT; level++) {
             for (i32 dst = 0; dst < BLEND_CHANNEL_VALUE_COUNT; dst++) {

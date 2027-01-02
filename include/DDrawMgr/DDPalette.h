@@ -105,7 +105,6 @@ class CDirectDrawMgr;
 
 extern CDirectDrawMgr* g_directDrawMgr;
 
-void BuildColorChannelTables();
 BOOL WINAPI CreateDirectDrawVia(GUID* lpGuid, LPSTR driverDesc, LPSTR driverName, LPVOID context);
 
 #endif // GRUNTZ_DDRAWMGR_DDPALETTE_H

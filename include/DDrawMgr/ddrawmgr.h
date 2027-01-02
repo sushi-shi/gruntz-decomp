@@ -240,6 +240,4 @@ public:
     DDrawDeviceError m_lastError;
 };
 
-void BuildColorChannelTables();
-
 #endif // GRUNTZ_DDRAWMGR_DDRAWMGR_H

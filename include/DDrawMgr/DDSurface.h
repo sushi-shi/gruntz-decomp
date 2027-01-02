@@ -211,6 +211,7 @@ public:
     b32 DecodeByteRun3Planes(u8* dst, u8* src, i32 width, i32 height);
     void SetSrcColorKey(u32 key);
     i32 ShadeRect(i32 pct, RECT* clip);
+    static void BuildColorChannelTables();
 
     i32 Blit248(u8* src, PALETTEENTRY* palette, RasterRowOrder rowOrder);
     i32 Blit2416(u8* src, RasterRowOrder rowOrder);

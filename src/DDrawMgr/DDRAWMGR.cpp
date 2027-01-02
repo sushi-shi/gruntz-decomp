@@ -903,7 +903,7 @@ b32 CDirectDrawMgr::ComputeColorMasks() {
     g_dwLeftShiftB = firstBit;
     g_dwRightShiftB = 8 - count;
 
-    BuildColorChannelTables();
+    CDirectDrawSurface::BuildColorChannelTables();
     return true;
 }
 
