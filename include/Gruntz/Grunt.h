@@ -119,8 +119,8 @@ GZ_ENUM_BEGIN(GruntItemPose)
 GZ_ENUM_END(GruntItemPose)
 
 // @identity-TODO: our name. A computer player's grunt that gets a goober has its orders replaced
-// by one of type 9, and only Save and Load read the list. What the types and the ten numbers
-// mean is not known.
+// by one of type 9, and only Save and Load read the list. No build makes another type, so what
+// the types and the ten numbers mean is not known.
 struct GruntOrder {
     GruntOrder() {
         memset(this, 0, sizeof(GruntOrder));

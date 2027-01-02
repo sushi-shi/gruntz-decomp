@@ -167,7 +167,7 @@ One per project, a plain function of the same file that `/Ob2` would expand:
 
 | project | the call | to |
 | :-- | :-- | :-- |
-| Gruntz | `CBattlezDlg::OnSelChangeType1` | `OnPlayerOptionsChanged` (one byte long) |
+| Gruntz | `CBattlezDlg::OnSelChangeType1` | `BroadcastPlayerSlotChanges` (one byte long) |
 | DinMgr2 | `CInputDevice::ReleaseDevices` | `Unacquire` |
 | Dsndmgr | `CDirectSoundBuffer::SetFrequencyOffsetPercent` | `UpdateDuration` |
 | MidiMgr | `CMidiMgr::PlaySequence` | `EndAndClearCurrent` |

@@ -349,8 +349,6 @@ b32 SlotFileExists(SaveSlot* slot) {
     return false;
 }
 
-// @identity-TODO: our name, for the flag it tests. Nothing calls it in any build, and the jump
-// table excludes it. `ret 4` among cdecl free functions says that it is a member.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000e57d0, 0x1a)

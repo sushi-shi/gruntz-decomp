@@ -1486,8 +1486,6 @@ BOOL CDirectSoundMgr::ClearVolumeRamps() {
     return TRUE;
 }
 
-// @identity-TODO: our name. The debug build of softsound.dll shows the body: a member that
-// answers FALSE whether the manager is initialized or not. Nothing calls it in Gruntz.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00136f50, 0x3)
