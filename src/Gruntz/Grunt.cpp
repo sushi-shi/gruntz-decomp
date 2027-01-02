@@ -5,7 +5,6 @@
 #include <Gruntz/Grunt.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/AniAdvance.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
@@ -13,7 +12,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/Brickz.h>
@@ -108,6 +106,8 @@
 #include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
 #include <Wwd/Ani.h>
+#include <Wwd/AniAdvance.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/MoveMode.h>

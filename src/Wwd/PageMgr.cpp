@@ -4,7 +4,6 @@
 
 #include <Wwd/PageMgr.h>
 
-#include <DDrawMgr/AniAdvance.h>
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDrawPaletteRegistry.h>
@@ -15,7 +14,6 @@
 #include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sprite.h>
@@ -38,6 +36,8 @@
 #include <Wap32/Object.h>
 #include <Wap32/WapObjInline.h>
 #include <Wwd/Ani.h>
+#include <Wwd/AniAdvance.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/TransientItems.h>

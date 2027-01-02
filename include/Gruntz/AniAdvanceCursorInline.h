@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_ANIADVANCECURSORINLINE_H
 #define GRUNTZ_ANIADVANCECURSORINLINE_H
 
-#include <Gruntz/AniAdvanceCursor.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniFrameRecord.h>
 #include <Wwd/AniInline.h>
 

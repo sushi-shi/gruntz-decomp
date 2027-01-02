@@ -5,7 +5,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniCycle.h>
 #include <Gruntz/BehindCandy.h>
@@ -43,6 +42,7 @@
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Wap/CImage.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

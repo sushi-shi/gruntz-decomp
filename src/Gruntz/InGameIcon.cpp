@@ -11,7 +11,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/FrameClock.h>
@@ -51,6 +50,7 @@
 #include <Wap/SoundState.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>

@@ -10,7 +10,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
@@ -34,6 +33,7 @@
 #include <Wap/AniMgr.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>

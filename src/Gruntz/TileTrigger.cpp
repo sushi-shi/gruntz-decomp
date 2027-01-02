@@ -4,12 +4,10 @@
 
 #include <Gruntz/TileTrigger.h>
 
-#include <DDrawMgr/AniAdvance.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
@@ -53,6 +51,8 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
+#include <Wwd/AniAdvance.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/Plane.h>

@@ -6,7 +6,6 @@
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Enums.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
@@ -17,6 +16,7 @@
 #include <Wap/Wap.h>
 #include <Wap/WwdGridIter.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/WwdGameObjectFlags.h>
 #include <ZTools/BitSet.h>
 

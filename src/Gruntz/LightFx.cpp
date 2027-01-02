@@ -6,7 +6,6 @@
 
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameObjectLogicTypes.h>
@@ -27,6 +26,7 @@
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
 #include <Wwd/Ani.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <ZTools/ZDArray.h>
 
 #include <stddef.h>

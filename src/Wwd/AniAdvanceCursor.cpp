@@ -2,9 +2,10 @@
 
 #include <rva.h>
 
-#include <Gruntz/AniAdvanceCursor.h>
+#include <Wwd/AniAdvanceCursor.h>
+
 #include <Wwd/Ani.h>
-#include <DDrawMgr/AniAdvance.h>
+#include <Wwd/AniAdvance.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/AniAdvanceCursorInline.h>

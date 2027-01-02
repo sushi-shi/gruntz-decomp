@@ -10,7 +10,6 @@
 #include <DDrawMgr/LogicMgrFindInline.h>
 #include <Enums.h>
 #include <Globals.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/ObList.h>
@@ -27,6 +26,7 @@
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/DynamicMgrMacros.h>
 #include <Wwd/LogicRecordEvent.h>

@@ -3,14 +3,12 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <DDrawMgr/AniAdvance.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ChatMgr.h>
@@ -73,6 +71,8 @@
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
+#include <Wwd/AniAdvance.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/LogicRecordEvent.h>

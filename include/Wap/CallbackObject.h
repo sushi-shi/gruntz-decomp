@@ -4,12 +4,12 @@
 #include <rva.h>
 
 #include <DDrawMgr/Logic.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
 #include <Wap/WwdGridIter.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/AniAdvanceCursor.h>
 
 class CWap;
 

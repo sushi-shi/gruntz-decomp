@@ -97,7 +97,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
     `InsertSorted(addToMaps)` and `UpdateObjects(advanceClock)`.
   - `include/Wap/WwdGrid.h`, `WwdGridIter.h`: results of `Setup` and
     `Add`; parameters `Query(doRemove)`, `CWwdGridIter::Start`/`Init(remove)`.
-  - `include/Gruntz/AniAdvanceCursor.h`: results of `Serialize`,
+  - `include/Wwd/AniAdvanceCursor.h`: results of `Serialize`,
     `Deserialize`, `Archive`; parameter
     `RestartAnimation(resetElapsedTime)`.
   - `include/DDrawMgr/LogicRecord.h`: results of `Init` and `Consume`.
@@ -112,7 +112,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   `CAniAdvanceCursor::m_currentEventCode`, `m_pendingEventCode` and the
   result of `Advance` hold only that enum (0 is `ANIM_EVENT_NONE`, -1 is
   `ANIM_EVENT_NO_ANIMATION`); they are `i32` in
-  `include/Gruntz/AniAdvanceCursor.h`.
+  `include/Wwd/AniAdvanceCursor.h`.
 - **`CLogicRecord::Init(flags)` is `LogicRecordFlags`.** The object code
   passes template flags or 0 and reads them back as `LogicRecordFlags`.
 - **The third parameter of `CDDrawChildGroup::DeserializeObjects` is a flags

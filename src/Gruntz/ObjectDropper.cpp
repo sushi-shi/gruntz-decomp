@@ -11,7 +11,6 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CardinalDir.h>
@@ -45,6 +44,7 @@
 #include <RectMacros.h>
 #include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/RenderStateInline.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
