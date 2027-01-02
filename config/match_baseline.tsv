@@ -125,7 +125,7 @@ faderradial	7	7
 fadershape	8	7
 fadersine	6	6
 fecmgr	11	11
-fileimage	19	17
+fileimage	19	19
 fileimagesurface	3	3
 filemem	5	5
 font	10	10
@@ -138,7 +138,7 @@ gameinfo	9	9
 gamemgr	10	10
 gamewnd	17	17
 grunt	63	60
-gruntbehavior	51	46
+gruntbehavior	51	49
 gruntbombzstep	1	1
 gruntbrickzstep	1	0
 gruntcheapchaserstep	1	1
@@ -149,13 +149,13 @@ gruntgauntletzstep	1	1
 gruntgooberzstep	2	1
 gruntindicatorlogic	38	35
 gruntmgr	79	67
-gruntobjectguardstep	1	0
+gruntobjectguardstep	1	1
 gruntpostguardstep	1	1
 gruntpuddle	1	1
 gruntscrollzstep	1	1
 gruntshovelzstep	1	1
 gruntsmartchaserstep	1	1
-grunttimebombzstep	1	0
+grunttimebombzstep	1	1
 grunttoolthiefstep	1	1
 grunttoyerstep	1	1
 gruntvoice	15	15
@@ -163,9 +163,9 @@ gruntwandzstep	1	1
 gruntzapp	16	16
 gruntzmapmgr	6	6
 gruntzmgr	223	222
-gruntzstatusbar	125	122
+gruntzstatusbar	125	123
 gruntzwnd	32	32
-hazardlogic	40	39
+hazardlogic	40	38
 helpstate	9	9
 imagepolyclip	8	8
 imageset	16	16
@@ -237,7 +237,7 @@ rezmgr	72	72
 savegamedialogs	10	10
 savemgr	25	25
 sbi_flashingimageset	4	4
-sbi_gruntmachine	6	6
+sbi_gruntmachine	6	5
 sbi_image	5	5
 sbi_imageset	6	6
 sbi_imagesetani	5	5
@@ -1884,7 +1884,7 @@ fecmgr	?SeekFile@CFecMgr@@QAEHI@Z	100.0000	100.0000	3	n1:9b8c275890da	0x17b840	1
 fileimage	?DecodeBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z	100.0000	100.0000	17	n1:9918947abc69	0x143fc0	100.0000	
 fileimage	?DecodeByteRun1Plane@CDirectDrawSurface@@QAEHPAE0HH@Z	100.0000	100.0000	5	n1:9fe6770d1708	0x145270	100.0000	
 fileimage	?DecodeByteRun3Planes@CDirectDrawSurface@@QAEHPAE0HH@Z	100.0000	100.0000	5	n1:84bbdb53748b	0x1453f0	100.0000	
-fileimage	?DecodePcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z	100.0000	99.8775	13	n1:ed5795969a25	0x144ee0	100.0000	
+fileimage	?DecodePcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXI@Z	100.0000	100.0000	13	n1:ed5795969a25	0x144ee0	100.0000	
 fileimage	?DecodePid@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXII@Z	100.0000	100.0000	16	n1:56da1134efec	0x145b10	100.0000	
 fileimage	?InitBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAXHH@Z	100.0000	100.0000	15	n1:cd94a77c6ef8	0x143cf0	100.0000	
 fileimage	?InitBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PBDH@Z	100.0000	100.0000	12	n1:c28bbe9417ec	0x143e60	100.0000	
@@ -1896,7 +1896,7 @@ fileimage	?InitRes@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PADH@Z	100.0000	10
 fileimage	?LoadBmp@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAD@Z	100.0000	100.0000	8	n1:165dad4944a3	0x144110	100.0000	
 fileimage	?LoadPcx@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PAD@Z	100.0000	100.0000	6	n1:165dad4944a3	0x145110	100.0000	
 fileimage	?LoadPid@CDirectDrawSurface@@QAEHPAVCDirectDrawMgr@@PADI@Z	100.0000	100.0000	6	n1:d5f5ede067b7	0x145cd0	100.0000	
-fileimage	?SaveBmp16@CDirectDrawSurface@@QAEHPADPAUCDDPalette@@H@Z	100.0000	99.9431	16	n1:5faebd58cc74	0x144640	100.0000	
+fileimage	?SaveBmp16@CDirectDrawSurface@@QAEHPADPAUCDDPalette@@H@Z	100.0000	100.0000	16	n1:5faebd58cc74	0x144640	100.0000	
 fileimage	?SaveBmp24@CDirectDrawSurface@@QAEHPBDPAUCDDPalette@@H@Z	100.0000	100.0000	19	n1:5fa4b46d6835	0x144900	100.0000	
 fileimage	?SaveBmp8@CDirectDrawSurface@@QAEHPBDPAUCDDPalette@@H@Z	100.0000	100.0000	13	n1:fe609f4682fd	0x1443b0	100.0000	
 fileimage	?SaveBmp@CDirectDrawSurface@@QAEHPADPAUCDDPalette@@H@Z	100.0000	100.0000	3	n1:3e28502a21ae	0x144350	100.0000	
@@ -2098,9 +2098,9 @@ grunt	?SetAnis@CGrunt@@QAEXHH@Z	100.0000	100.0000	5	n1:b902e75c476b	0x49c60	100.
 grunt	?SetAttributes@CGrunt@@QAEXXZ	100.0000	100.0000	5	n1:851c6329e40d	0x48400	100.0000	
 grunt	?SetBombDestination@CGrunt@@QAEHXZ	100.0000	100.0000	24	n1:f3394bc8ed5e	0x52c70	100.0000	
 grunt	?SetColor@CGrunt@@QAEXH@Z	100.0000	100.0000	8	n1:948e073d7e89	0x57800	100.0000	
-grunt	?SetCurrentDestination@CGrunt@@QAEHXZ	97.7430	97.7430	56	n1:b2a44299da64	0x4c170	97.7430	
+grunt	?SetCurrentDestination@CGrunt@@QAEHXZ	98.0011	98.0011	57	n1:58aecb8b2202	0x4c170	98.0011	
 grunt	?SetDirection@CGrunt@@QAEXHVCDirection@@@Z	100.0000	100.0000	19	n1:0259edd4439b	0x4ac10	100.0000	
-grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	99.9293	92.7373	47	n1:855cdbaa4e87	0x4b370	99.9293	
+grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	92.7609	92.7609	48	n1:855db51e7ac5	0x4b370	99.9293	
 grunt	?SetGruntActionTarget@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	9	n1:93bda787a0d1	0x52ed0	100.0000	
 grunt	?SetImages@CGrunt@@QAEXHH@Z	100.0000	100.0000	13	n1:cfce7bb09624	0x48470	100.0000	
 grunt	?SetMaxStep@CMotionMgr@@QAEXN@Z	100.0000	100.0000	5	n1:5b4353508b0b	0x58ca0	100.0000	
@@ -2142,17 +2142,17 @@ gruntbehavior	?GetAni@CAniMgr@@QAEPAVCAni@@PBD@Z	100.0000	100.0000	7	n1:4a7ed990
 gruntbehavior	?Grunt@@YAHPAVCDynamic@@@Z	100.0000	100.0000	8	n1:d8ddd51db5ef	0x5baf0	100.0000	
 gruntbehavior	?Idle@CGrunt@@QAEHXZ	100.0000	100.0000	29	n1:620ba0e99f40	0x633e0	100.0000	
 gruntbehavior	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z	100.0000	100.0000	12	n1:c7fa3e11222a	0x67b00	100.0000	
-gruntbehavior	?Move@CGrunt@@UAEXXZ	100.0000	97.6767	46	n1:98095bc5f4f3	0x5f310	100.0000	
+gruntbehavior	?Move@CGrunt@@UAEXXZ	100.0000	100.0000	46	n1:98095bc5f4f3	0x5f310	100.0000	
 gruntbehavior	?Moving@CGrunt@@QAEHXZ	100.0000	100.0000	14	n1:8accd23279c9	0x63b60	100.0000	
 gruntbehavior	?MovingDeath@CGrunt@@QAEHXZ	100.0000	100.0000	12	n1:59dd89630434	0x69fd0	100.0000	
 gruntbehavior	?MovingStruck@CGrunt@@QAEHXZ	100.0000	100.0000	15	n1:f1926c5aefe9	0x654b0	100.0000	
 gruntbehavior	?MovingToy@CGrunt@@QAEHXZ	100.0000	100.0000	35	n1:19d45f4340e7	0x63db0	100.0000	
 gruntbehavior	?PostprocessState@CGrunt@@UAEXPAD@Z	100.0000	100.0000	23	n1:23440e069258	0x5ecd0	100.0000	
-gruntbehavior	?PreprocessState@CGrunt@@UAEXPAD@Z	99.7064	99.7064	97	n1:fd8bd593c91b	0x5d210	99.7064	
+gruntbehavior	?PreprocessState@CGrunt@@UAEXPAD@Z	100.0000	100.0000	98	n1:deec058f7710	0x5d210	100.0000	
 gruntbehavior	?ProcessState@CGrunt@@UAEXI@Z	100.0000	100.0000	4	n1:affcedb00eef	0x5bcd0	100.0000	
 gruntbehavior	?PtInRect@@YAHPAUtagRECT@@HH@Z	100.0000	100.0000	7	n1:80f8980169f2	0x6b330	100.0000	
 gruntbehavior	?RecordAt@CAni@@QBEPAVCAniFrameRecord@@H@Z	100.0000	100.0000	5	n1:ab8960e655c8	0x6b270	100.0000	
-gruntbehavior	?SegmentCrossesRect@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	100.0000	100.0000	4	n1:e7512e0b7ed8	0x62b70	100.0000	
+gruntbehavior	?SegmentCrossesRect@CGrunt@@QAEHPAUtagRECT@@PAUtagPOINT@@1@Z	100.0000	94.9901	4	n1:e7512e0b7ed8	0x62b70	100.0000	
 gruntbehavior	?SetAcquireItem@CGrunt@@QAEHHHHKH@Z	100.0000	100.0000	51	n1:c041e7148c14	0x65e80	100.0000	
 gruntbehavior	?SetAni@CWapX@@QAEXPAVCAni@@H@Z	100.0000	100.0000	9	n1:7c816361bf89	0x6b2e0	100.0000	
 gruntbehavior	?SetAttack@CGrunt@@QAEHHH@Z	100.0000	100.0000	28	n1:00d8388ab752	0x61940	100.0000	
@@ -2166,8 +2166,8 @@ gruntbehavior	?SetMoving@CGrunt@@QAEHXZ	100.0000	100.0000	28	n1:f001d7fae709	0x6
 gruntbehavior	?SetMovingDeath@CGrunt@@QAEHXZ	100.0000	100.0000	16	n1:853650fef5e3	0x6a060	100.0000	
 gruntbehavior	?SetProjectile@CGrunt@@QAEHXZ	100.0000	100.0000	12	n1:939da8f2a91c	0x61bc0	100.0000	
 gruntbehavior	?SetStruck@CGrunt@@QAEHHHHHHHHH@Z	100.0000	100.0000	52	n1:a765b571f63a	0x646b0	100.0000	
-gruntbehavior	?SetUsingItem@CGrunt@@QAEHHH@Z	97.4118	97.4118	40	n1:9ad0a710337e	0x65630	97.4118	
-gruntbehavior	?SetUsingToy@CGrunt@@QAEHHH@Z	100.0000	98.2770	58	n1:26bc0005cdf5	0x62110	100.0000	
+gruntbehavior	?SetUsingItem@CGrunt@@QAEHHH@Z	100.0000	100.0000	41	n1:ed86a666ee4b	0x65630	100.0000	
+gruntbehavior	?SetUsingToy@CGrunt@@QAEHHH@Z	100.0000	100.0000	58	n1:26bc0005cdf5	0x62110	100.0000	
 gruntbehavior	?SetWingz@CGrunt@@QAEHH@Z	100.0000	100.0000	31	n1:b8b09c63b995	0x68880	100.0000	
 gruntbehavior	?StartBombGruntRun@CGrunt@@QAEHXZ	100.0000	100.0000	30	n1:25e42439fb22	0x68520	100.0000	
 gruntbehavior	?Struck@CGrunt@@QAEHXZ	100.0000	100.0000	16	n1:70ebdb5d330b	0x65300	100.0000	
@@ -2188,7 +2188,7 @@ gruntdefenderstep	?UpdateDefender@CGrunt@@QAEHXZ	100.0000	100.0000	52	n1:07430b5
 gruntdumbchaserstep	?UpdateDumbChaser@CGrunt@@QAEHXZ	100.0000	100.0000	46	n1:5de81297fe4d	0xef6b0	100.0000	
 gruntgauntletzstep	?UpdateGauntletz@CGrunt@@QAEHXZ	100.0000	100.0000	82	n1:10ee96106506	0xf0130	100.0000	
 gruntgooberzstep	?IsPuddleAt@@YAHHH@Z	100.0000	100.0000	9	n1:b804f5edae4d	0xf0db0	100.0000	
-gruntgooberzstep	?UpdateGooberz@CGrunt@@QAEHXZ	98.6207	98.6041	38	n1:012bd0d6ca03	0xf0e20	99.6483	
+gruntgooberzstep	?UpdateGooberz@CGrunt@@QAEHXZ	99.9835	99.9835	39	n1:bfc277e6998e	0xf0e20	99.9835	
 gruntindicatorlogic	??0CGruntHealthSprite@@QAE@PAVCDynamic@@@Z	100.0000	100.0000	9	n1:a9b46a65a5d2	0x7eb00	100.0000	
 gruntindicatorlogic	??0CGruntPowerupSprite@@QAE@PAVCDynamic@@@Z	100.0000	100.0000	8	n1:00613e620727	0x7fdb0	100.0000	
 gruntindicatorlogic	??0CGruntSelectedSprite@@QAE@PAVCDynamic@@@Z	100.0000	100.0000	9	n1:db7dd5416379	0x7e3e0	100.0000	
@@ -2275,7 +2275,7 @@ gruntmgr	?MoveSelectedGruntzToLocation@CGruntMgr@@QAEXHHH@Z	100.0000	100.0000	15
 gruntmgr	?MoveUnitTo@CGruntMgr@@QAEHHHHHH@Z	100.0000	100.0000	20	n1:eac023e25b7b	0x6e800	100.0000	
 gruntmgr	?NearestOtherPlayerUnitDistSq@CGruntMgr@@QAEHHHH@Z	100.0000	100.0000	9	n1:5920c0348628	0x7d1d0	100.0000	
 gruntmgr	?OnAction@CGruntMgr@@QAEHHHHHHHH@Z	99.8538	90.7510	31	n1:961a860546ea	0x79520	99.8538	
-gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	99.1610	99.1045	64	n1:b724a5e48f94	0x78a50	99.4534	
+gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	99.1610	97.8870	64	n1:b724a5e48f94	0x78a50	99.4534	
 gruntmgr	?OpenActionOptionsMenu@CGruntMgr@@QAEHHHHH@Z	100.0000	99.8507	18	n1:b36cc9d1d594	0x798d0	100.0000	
 gruntmgr	?PickGruntAtScreenPoint@CGruntMgr@@QAEPAVCGrunt@@HHPAH0H@Z	100.0000	100.0000	7	n1:66757c876752	0x6be30	100.0000	
 gruntmgr	?PickGruntAtWorldPoint@CGruntMgr@@QAEPAVCGrunt@@HHPAH0H@Z	100.0000	100.0000	13	n1:32e722d70715	0x6bea0	100.0000	
@@ -2306,13 +2306,13 @@ gruntmgr	?Update@CGruntMgr@@QAEHK@Z	100.0000	100.0000	67	n1:a3e9a2df5f4f	0x6eb80
 gruntmgr	?UpdateCameraTracking@CGruntMgr@@QAEHXZ	99.1379	99.1379	13	n1:b5e10c8c75e0	0x788d0	100.0000	
 gruntmgr	?UseTool@CGruntMgr@@QAEHHHHH@Z	100.0000	100.0000	39	n1:357cf4c947aa	0x6dae0	100.0000	
 gruntmgr	?UseToy@CGruntMgr@@QAEHHHHH@Z	100.0000	100.0000	50	n1:f16a064031f1	0x6e120	100.0000	
-gruntobjectguardstep	?UpdateObjectGuard@CGrunt@@QAEHXZ	99.8206	99.8206	51	n1:92a919960c5f	0xf1c70	99.8206	
+gruntobjectguardstep	?UpdateObjectGuard@CGrunt@@QAEHXZ	100.0000	100.0000	52	n1:5e18c4aaadc2	0xf1c70	100.0000	
 gruntpostguardstep	?UpdatePostGuard@CGrunt@@QAEHXZ	100.0000	100.0000	21	n1:67089bc0d93b	0xf26f0	100.0000	
 gruntpuddle	?SetBute@CGruntPuddle@@QAEXPAD@Z	100.0000	100.0000	6	n1:246b662288d1	0x7d810	100.0000	
 gruntscrollzstep	?UpdateScrollz@CGrunt@@QAEHXZ	100.0000	100.0000	66	n1:58aff3ef03dc	0xf2b20	100.0000	
 gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	100.0000	100.0000	42	n1:bcab101efcb8	0xf36a0	100.0000	
 gruntsmartchaserstep	?UpdateSmartChaser@CGrunt@@QAEHXZ	100.0000	100.0000	59	n1:7da35a882c95	0xf42f0	100.0000	
-grunttimebombzstep	?UpdateTimeBombz@CGrunt@@QAEHXZ	98.5187	98.5187	62	n1:d4930add99a9	0xf60f0	98.5187	
+grunttimebombzstep	?UpdateTimeBombz@CGrunt@@QAEHXZ	100.0000	100.0000	62	n1:d4930add99a9	0xf60f0	100.0000	
 grunttoolthiefstep	?UpdateToolThief@CGrunt@@QAEHXZ	100.0000	100.0000	66	n1:56e2785b3c04	0xf71c0	100.0000	
 grunttoyerstep	?UpdateToyThief@CGrunt@@QAEHXZ	100.0000	100.0000	26	n1:5d2a654e4a6e	0xf7d90	100.0000	
 gruntvoice	??0CGruntVoice@@QAE@PAVCDynamic@@@Z	100.0000	100.0000	15	n1:72a7ae75e3f3	0x1198a0	100.0000	
@@ -2485,7 +2485,7 @@ gruntzmgr	?OnActivateApp@CGruntzMgr@@QAEXHK@Z	100.0000	100.0000	10	n1:78ee8fa19f
 gruntzmgr	?OnChar@CGruntzMgr@@QAEHHJ@Z	100.0000	100.0000	4	n1:20403efa273c	0x8d9d0	100.0000	
 gruntzmgr	?OnChar@CState@@UAEHHJ@Z	100.0000	100.0000	3	n1:193e0d62695a	0x8c550	100.0000	
 gruntzmgr	?OnCommand@CGameMgr@@UAEHGIJ@Z	100.0000	100.0000	4	n1:6bca5b00ada8	0x85580	100.0000	
-gruntzmgr	?OnCommand@CGruntzMgr@@UAEHGIJ@Z	100.0000	99.9491	62	n1:d69e67e8571f	0x862f0	100.0000	
+gruntzmgr	?OnCommand@CGruntzMgr@@UAEHGIJ@Z	100.0000	99.9585	62	n1:d69e67e8571f	0x862f0	100.0000	
 gruntzmgr	?OnEnter@CState@@UAEHH@Z	100.0000	100.0000	3	n1:12c5a1eca674	0x8c510	100.0000	
 gruntzmgr	?OnExit@CState@@UAEHH@Z	100.0000	100.0000	5	n1:12c5a1eca674	0x8c530	100.0000	
 gruntzmgr	?OnKeyDown@CGruntzMgr@@QAEHHJ@Z	100.0000	100.0000	4	n1:20403efa273c	0x8da00	100.0000	
@@ -2619,7 +2619,7 @@ gruntzstatusbar	?Archive@CFlyingWarpStone@@QAEHPAVCArchiver@@HIJ@Z	100.0000	100.
 gruntzstatusbar	?Archive@CGruntzStatusBar@@QAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	18	n1:56daf275720b	0x1084d0	100.0000	
 gruntzstatusbar	?CycleMultiplayerPlayer@CGruntzStatusBar@@QAEXH@Z	100.0000	100.0000	9	n1:f9320e14cdc7	0x10b4f0	100.0000	
 gruntzstatusbar	?Draw@CFlyingWarpStone@@QAEHXZ	100.0000	100.0000	6	n1:3126c975a7f8	0x10a2f0	100.0000	
-gruntzstatusbar	?Draw@CGruntzStatusBar@@QAEHXZ	100.0000	99.7895	15	n1:5b901ce96bcc	0xfe6b0	100.0000	
+gruntzstatusbar	?Draw@CGruntzStatusBar@@QAEHXZ	100.0000	100.0000	15	n1:5b901ce96bcc	0xfe6b0	100.0000	
 gruntzstatusbar	?Draw@CStatusBarItem@@UAEHXZ	100.0000	100.0000	1	n1:91a3aaf3ffd4	0x100510	100.0000	
 gruntzstatusbar	?FinishGruntPlacement@CGruntzStatusBar@@QAEXH@Z	100.0000	100.0000	6	n1:5ffbed0e22d2	0x106790	100.0000	
 gruntzstatusbar	?FinishResourcePlacement@CGruntzStatusBar@@QAEXHH@Z	100.0000	100.0000	5	n1:2462819a2e51	0x106820	100.0000	
@@ -2754,7 +2754,7 @@ hazardlogic	?BuildStateMap@CRollingBall@@SAXXZ	100.0000	100.0000	4	n1:51efff8111
 hazardlogic	?BuildStateMap@CSpotLight@@SAXXZ	100.0000	100.0000	5	n1:f719bb60b696	0xb1790	100.0000	
 hazardlogic	?HandleCollision@CRainCloud@@UAEHHH@Z	100.0000	100.0000	25	n1:1f322cb14877	0xb4640	100.0000	
 hazardlogic	?Idle@CKitchenSlime@@QAEHXZ	100.0000	100.0000	45	n1:5379df3d7cdf	0xb2ca0	100.0000	
-hazardlogic	?Idle@CRollingBall@@QAEHXZ	100.0000	100.0000	82	n1:ce8d3f1b6369	0xb0140	100.0000	
+hazardlogic	?Idle@CRollingBall@@QAEHXZ	100.0000	99.9876	82	n1:ce8d3f1b6369	0xb0140	100.0000	
 hazardlogic	?Idle@CSpotLight@@QAEHXZ	100.0000	86.0524	38	n1:3c6d5205ebd4	0xb1af0	100.0000	
 hazardlogic	?KitchenSlime@@YAHPAVCDynamic@@@Z	100.0000	100.0000	4	n1:d8ddd51db5ef	0xaf320	100.0000	
 hazardlogic	?Moving@CPathHazard@@UAEHXZ	100.0000	100.0000	29	n1:8ff26fc46271	0xb4020	100.0000	
@@ -3185,12 +3185,12 @@ minimap	?RemoveSurface@CMiniMap@@AAEXXZ	100.0000	100.0000	5	n1:1fa4fa5a8062	0xa3
 minimap	?ScreenPointToCell@CMiniMap@@QAEHHHPAVCPoint@@H@Z	100.0000	100.0000	4	n1:ab19698f1352	0xa9660	100.0000	
 minimap	?SetTileColors@CMiniMap@@QAEXKKG@Z	100.0000	100.0000	6	n1:4dd5d8f9ab7a	0xa4840	100.0000	
 minimap	?SetTileSet1Colors@CMiniMap@@AAEHXZ	100.0000	97.7811	7	n1:867f22fbc50b	0xa3dc0	100.0000	
-minimap	?SetTileSet2Colors@CMiniMap@@AAEHXZ	100.0000	97.3926	8	n1:7bfc40a34702	0xa4890	100.0000	
+minimap	?SetTileSet2Colors@CMiniMap@@AAEHXZ	100.0000	99.3077	8	n1:7bfc40a34702	0xa4890	100.0000	
 minimap	?SetTileSet3Colors@CMiniMap@@AAEHXZ	100.0000	97.8542	7	n1:87d3bec94f68	0xa5310	100.0000	
 minimap	?SetTileSet4Colors@CMiniMap@@AAEHXZ	100.0000	96.0569	7	n1:4e90627a2fb2	0xa5d90	100.0000	
-minimap	?SetTileSet5Colors@CMiniMap@@AAEHXZ	100.0000	97.6357	8	n1:1d464f90d98e	0xa67d0	100.0000	
-minimap	?SetTileSet6Colors@CMiniMap@@AAEHXZ	100.0000	97.8087	7	n1:1482be488d77	0xa7260	100.0000	
-minimap	?SetTileSet7Colors@CMiniMap@@AAEHXZ	100.0000	99.9125	7	n1:e650fd38f74b	0xa7d50	100.0000	
+minimap	?SetTileSet5Colors@CMiniMap@@AAEHXZ	100.0000	99.9349	8	n1:1d464f90d98e	0xa67d0	100.0000	
+minimap	?SetTileSet6Colors@CMiniMap@@AAEHXZ	100.0000	99.8705	7	n1:1482be488d77	0xa7260	100.0000	
+minimap	?SetTileSet7Colors@CMiniMap@@AAEHXZ	100.0000	99.9690	7	n1:e650fd38f74b	0xa7d50	100.0000	
 minimap	?SetTileSet8Colors@CMiniMap@@AAEHXZ	100.0000	99.4785	7	n1:25763af652d7	0xa8900	100.0000	
 minimap	?SetTileSetColors@CMiniMap@@QAEHH@Z	100.0000	100.0000	4	n1:197b0b4c77dd	0xa3c90	100.0000	
 minimap	?Term@CMiniMap@@QAEXXZ	100.0000	100.0000	3	n1:81551d479ddb	0xa3360	100.0000	
@@ -3653,7 +3653,7 @@ play	?InitProgressBar@CPlay@@QAEHXZ	100.0000	100.0000	11	n1:16a487fd0e7b	0xd7440
 play	?IsValid@CImage@@UAEHXZ	100.0000	100.0000	2	n1:71370ae6ed81	0xd5dc0	100.0000	
 play	?Load@CPlay@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	35	n1:76149c6df9f5	0xd8060	100.0000	
 play	?LoadRequiredCharacterAssets@CPlay@@QAEHPAVCMulti@@PAH@Z	100.0000	100.0000	23	n1:fee3c8624530	0xd65d0	100.0000	
-play	?LoadScrollSpeedOptions@CPlay@@QAEHXZ	98.7500	98.7500	18	n1:e5da1c7e8817	0xd12b0	98.7500	
+play	?LoadScrollSpeedOptions@CPlay@@QAEHXZ	98.7500	98.6250	18	n1:e5da1c7e8817	0xd12b0	98.7500	
 play	?LoadTriggers@CPlay@@QAEHXZ	100.0000	100.0000	54	n1:cf15de22bc3b	0xd53d0	100.0000	
 play	?Mirror@CImage@@UAEXH@Z	100.0000	100.0000	3	n1:7c0e28353b10	0xd5e00	100.0000	
 play	?Mirvert@CImage@@UAEXH@Z	100.0000	100.0000	3	n1:8d55790dcf2c	0xd5e20	100.0000	
@@ -3972,7 +3972,7 @@ sbi_flashingimageset	?Draw@CSBI_FlashingImageSet@@UAEHXZ	100.0000	100.0000	12	n1
 sbi_flashingimageset	?Init@CSBI_FlashingImageSet@@UAEHPAVCGruntzStatusBar@@PAVCWap@@HHVCRect@@PBDHHHHH@Z	100.0000	100.0000	11	n1:89920591e2da	0xe5ad0	100.0000	
 sbi_flashingimageset	?Update@CSBI_FlashingImageSet@@UAEHK@Z	100.0000	100.0000	13	n1:4ff21191c06a	0xe5b90	100.0000	
 sbi_gruntmachine	?Archive@CSBI_GruntMachine@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	13	n1:c842b7b2ebd5	0xe8e00	100.0000	
-sbi_gruntmachine	?Draw@CSBI_GruntMachine@@UAEHXZ	100.0000	100.0000	12	n1:e6a96f2cb2bb	0xe8cb0	100.0000	
+sbi_gruntmachine	?Draw@CSBI_GruntMachine@@UAEHXZ	100.0000	95.7692	12	n1:e6a96f2cb2bb	0xe8cb0	100.0000	
 sbi_gruntmachine	?Init@CSBI_GruntMachine@@QAEHPAVCGruntzStatusBar@@PAVCWap@@HHVCRect@@PBDHH@Z	100.0000	100.0000	23	n1:04d230a87968	0xe8a70	100.0000	
 sbi_gruntmachine	?SetFrames@CSBI_GruntMachine@@QAEXHH@Z	100.0000	100.0000	5	n1:5407a0c86c33	0xe8dc0	100.0000	
 sbi_gruntmachine	?Term@CSBI_GruntMachine@@UAEXXZ	100.0000	100.0000	3	n1:22f99ff9d380	0xe8c70	100.0000	

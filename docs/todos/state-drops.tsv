@@ -145,3 +145,4 @@ rva	unit	function	lost_max	cur	cause
 0x02ab80	compconai	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z	100.0000	97.7232	the score it had; exact with 1 name in front, with no multiple of 4
 0x0d0b30	play	?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z	100.0000	99.9755	the score it had; exact with 32 names in front
 0x077df0	gruntmgr	?GetClosestEnemyGrunt@CGruntMgr@@QAEPAVCGrunt@@PAV2@@Z	100.0000	99.9806	the score it had; exact with 8 names in front
+0x04b370	grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	99.9293	0.0000	the count: for the refresh lane. The unedited function reads 0.00 on main too since the globals landing (ec427bc69) moved declarations in front of it; on the tree before, the edited form read 99.9623 and the old one 99.9293
