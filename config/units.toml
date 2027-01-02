@@ -215,8 +215,8 @@ source = "src/ShadeTable/ShadeTable.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "battlezbrickstep"
-source = "src/Gruntz/BattlezBrickStep.cpp"
+unit = "compconaibrickzstep"
+source = "src/Gruntz/CompConAIBrickzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -335,8 +335,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gruntvoice"
-source = "src/Gruntz/GruntVoice.cpp"
+unit = "voice"
+source = "src/Gruntz/Voice.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -516,14 +516,14 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "spritereftable"
-source = "src/Gruntz/SpriteRefTable.cpp"
+unit = "gruntpalettetable"
+source = "src/Gruntz/GruntPaletteTable.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "spriteref"
-source = "src/Gruntz/SpriteRef.cpp"
+unit = "gruntpalette"
+source = "src/Gruntz/GruntPalette.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -670,8 +670,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "playassetload"
-source = "src/Gruntz/PlayAssetLoad.cpp"
+unit = "playload"
+source = "src/Gruntz/PlayLoad.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 [[unit]]
@@ -723,32 +723,32 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezattackstep"
-source = "src/Gruntz/BattlezAttackStep.cpp"
+unit = "compconaiattackstep"
+source = "src/Gruntz/CompConAIAttackStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezspawncheck"
-source = "src/Gruntz/BattlezSpawnCheck.cpp"
+unit = "compconaigauntletzstep"
+source = "src/Gruntz/CompConAIGauntletzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezgoostep"
-source = "src/Gruntz/BattlezGooStep.cpp"
+unit = "compconaigooberstep"
+source = "src/Gruntz/CompConAIGooberStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezreserveplace"
-source = "src/Gruntz/BattlezReservePlace.cpp"
+unit = "compconaishovelzstep"
+source = "src/Gruntz/CompConAIShovelzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezspystep"
-source = "src/Gruntz/BattlezSpyStep.cpp"
+unit = "compconaispyzstep"
+source = "src/Gruntz/CompConAISpyzStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1054,8 +1054,8 @@ flags = "cpp-ob2"
 pch = "auto"
 
 [[unit]]
-unit = "ddrawpaletteregistry"
-source = "src/Wwd/DDrawPaletteRegistry.cpp"
+unit = "palettemgr"
+source = "src/Wwd/PaletteMgr.cpp"
 flags = "cpp-ob2"
 pch = "auto"
 
@@ -1252,8 +1252,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "battlezswitchstep"
-source = "src/Gruntz/BattlezSwitchStep.cpp"
+unit = "compconaiswitchstep"
+source = "src/Gruntz/CompConAISwitchStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1543,8 +1543,8 @@ flags = "cpp"
 pch = "auto"
 
 [[unit]]
-unit = "battlezdefenderstep"
-source = "src/Gruntz/BattlezDefenderStep.cpp"
+unit = "compconaidefenderstep"
+source = "src/Gruntz/CompConAIDefenderStep.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -1572,8 +1572,8 @@ source = "src/ZTools/ZBitSetAdd.cpp"
 flags = "cpp"
 
 [[unit]]
-unit = "bitarray"
-source = "src/ZTools/BitArray.cpp"
+unit = "zbitsetrealloc"
+source = "src/ZTools/ZBitSetRealloc.cpp"
 flags = "cpp"
 [[unit]]
 unit = "zbitsetwrite"

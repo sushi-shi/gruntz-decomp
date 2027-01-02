@@ -66,7 +66,7 @@ grep -rn "Retail bug:" src include
 - **They start a chase on a way they cannot walk.** The first way towards an
   enemy can go over spikes, switches and water: what has to be avoided is
   handed over in the wrong place. (`PursueNearbyEnemy`,
-  [BattlezAttackStep.cpp](../src/Gruntz/BattlezAttackStep.cpp))
+  [CompConAIAttackStep.cpp](../src/Gruntz/CompConAIAttackStep.cpp))
 - **They get the next item at once** after a tool that was waiting in the
   queue. The clock for the next one is not started. (`Update`,
   [CompConAI.cpp](../src/Gruntz/CompConAI.cpp))
@@ -90,7 +90,7 @@ grep -rn "Retail bug:" src include
   [CompConAI.cpp](../src/Gruntz/CompConAI.cpp))
 - **Their defenders stay where a chase ends.** The way back to the post is
   found and then deleted. (`StepDefenderUnit`,
-  [BattlezDefenderStep.cpp](../src/Gruntz/BattlezDefenderStep.cpp))
+  [CompConAIDefenderStep.cpp](../src/Gruntz/CompConAIDefenderStep.cpp))
 - **Their thieves can steal nothing** and never try again. This happens when
   the victim loses its tool while the thief is on its way. (`UpdateToolThief`,
   [GruntToolThiefStep.cpp](../src/Gruntz/GruntToolThiefStep.cpp))

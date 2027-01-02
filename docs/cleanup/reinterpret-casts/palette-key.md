@@ -4,7 +4,7 @@
 
 ## Original occurrence and final source
 
-The one original cast in [DDrawPaletteRegistry.cpp](../../../src/Wwd/DDrawPaletteRegistry.cpp), `CPaletteMgr::LoadPaletteFromTrailingData`, was:
+The one original cast in [PaletteMgr.cpp](../../../src/Wwd/PaletteMgr.cpp), `CPaletteMgr::LoadPaletteFromTrailingData`, was:
 
 ```cpp
 // key was an i32 parameter
@@ -17,7 +17,7 @@ if (keyArg != NULL) {
 }
 ```
 
-The declaration in [DDrawPaletteRegistry.h](../../../include/DDrawMgr/DDrawPaletteRegistry.h) and its definition now take `const char* key`. The body uses that parameter directly:
+The declaration in [PaletteMgr.h](../../../include/Wwd/PaletteMgr.h) and its definition now take `const char* key`. The body uses that parameter directly:
 
 ```cpp
 char buf[0x50];

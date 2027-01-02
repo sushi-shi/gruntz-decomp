@@ -13,10 +13,10 @@
 #include <Wap/ImageSetMgr.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
-#include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/PageMgr.h>
+#include <Wwd/PaletteMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/TransientItems.h>
 

@@ -83,7 +83,7 @@ calls than retail:
 
 ```sh
 gruntz walls inline-price CGrunt::DeletePathList
-gruntz walls inline-price CGrunt::DeletePathList --from 90 --to 110 --units battlezattackstep,gruntgooberzstep
+gruntz walls inline-price CGrunt::DeletePathList --from 90 --to 110 --units compconaiattackstep,gruntgooberzstep
 gruntz walls inline-price CGrunt::DeletePathList --with GetSquaredTileDistance:68   # another helper cheaper too
 gruntz walls inline-price CGrunt::DeletePathList --try include/Gruntz/Grunt.h=FILE  # the callers as FILE has them
 ```

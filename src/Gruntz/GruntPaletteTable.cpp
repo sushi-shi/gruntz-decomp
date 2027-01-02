@@ -2,16 +2,17 @@
 
 #include <rva.h>
 
+#include <Gruntz/GruntPaletteTable.h>
+
 #include <DDrawMgr/DDPalette.h>
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
-#include <Gruntz/GruntPaletteTable.h>
 #include <RezMgr/rezmgr.h>
 #include <ShadeTable/ShadeTableCache.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Wap.h>
-#include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DDrawPaletteResource.h>
+#include <Wwd/PaletteMgr.h>
 
 #include <stdio.h>
 

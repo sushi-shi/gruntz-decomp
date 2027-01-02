@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Wwd/DDrawPaletteRegistry.h>
+#include <Wwd/PaletteMgr.h>
 
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>

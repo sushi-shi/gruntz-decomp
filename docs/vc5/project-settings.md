@@ -103,7 +103,7 @@ that the units' header classes were in one; that it was `/YX` and not a shared
 | the shade tables (`ShadeTable`) | `shadetablecache`, `shadetable` | `cpp` | 1 P | - | - | P |
 | the world framework, two libraries (`Wap`, `Wwd`) | the units of the next table | `cpp-ob2` | **2** P | P | `/YX` P | P |
 | the motion streams (`Motion`) | `movinglogicserial` | `cpp` | - | - | - | - |
-| zTools | `ptlook` to `ptdiff`, `zbitsetwrite`, `zbitsetread`, `pttrav`, `ptins`, `zbitsetadd`, `bitarray` | `cpp` | 1 P | P | - | P |
+| zTools | `ptlook` to `ptdiff`, `zbitsetwrite`, `zbitsetread`, `pttrav`, `ptins`, `zbitsetadd`, `zbitsetrealloc` | `cpp` | 1 P | P | - | P |
 | the logic library (`Logic`) | `logiceventdispatch`, `userlogic`, `movinglogic` | `cpp-noeh` | - | - | - | **without** P |
 | CryptMgr | `cryptmgr`, `blowfish` | `cpp` | - | - | - | - |
 | ButeMgr | `butemgr` | `cpp` | 1 P | P | not its own header P | P |
@@ -134,7 +134,7 @@ and both with the one setting no other project has. Their files stand in
 | | span | units | contents |
 | :-- | :-- | :-- | :-- |
 | `Wap` | 0x1504d0 to 0x1588f0 | `sprite`, `dynamic`, `imageset`, `animgr`, `cimage`, `imagesetmgr`, `wap`, `soundmgr`, `sound`; inferred: `wwdgrid` | `CSprite`, `CDynamic`, `CImageSet`; `CAniMgr`; `CImage`; `CImageSetMgr`; `CWap`; `CSoundMgr`, `CSound`; `CWwdGrid` |
-| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `worldmgr`, `plane`, `transientdrawlist`, `virtpage`, `frontpage`, `renderstate`, `logic`, `logicmgr`, `ani`, `ddrawpaletteregistry`, `filemem`, `transientpixel`, `transientimage`, `dotobject`, `containerobject`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `worldmgrmove`, `wwdspatialmgr`, `aniframerecord`, `ddrawpaletteresource` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CWorldMgr`; `CPlane`; the draw list, the pages, `CRenderState`, `CLogic`, `CLogicMgr`, `CAni`, the palettes, `CFileArchiver`, the transient items; `CDotObject`, `CContainerObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord`, `CDDrawPaletteResource` |
+| `Wwd` | 0x1588f0 to 0x169000 | `pagemgr`, `dynamicmgr`, `aniadvancecursor`, `worldmgr`, `plane`, `transientdrawlist`, `virtpage`, `frontpage`, `renderstate`, `logic`, `logicmgr`, `ani`, `palettemgr`, `filemem`, `transientpixel`, `transientimage`, `dotobject`, `containerobject`, `recttileimageset`, `uniformtileimageset`, `pixeltileimageset`, `worldmgrmove`, `wwdspatialmgr`, `aniframerecord`, `ddrawpaletteresource` | `CPageMgr`; `CDynamicMgr`; `CAniAdvanceCursor`; `CWorldMgr`; `CPlane`; the draw list, the pages, `CRenderState`, `CLogic`, `CLogicMgr`, `CAni`, the palettes, `CFileArchiver`, the transient items; `CDotObject`, `CContainerObject`; the tile image sets; `CWwdSpatialMgr`; `CAniFrameRecord`, `CDDrawPaletteResource` |
 
 The boundary is behind `CSound`: only `CSoundMgr` asks for it, so it
 comes last in its library, and retail has the pages behind it. `wwdgrid` arrives

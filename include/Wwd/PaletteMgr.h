@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_DDRAWMGR_DDRAWPALETTEREGISTRY_H
-#define GRUNTZ_DDRAWMGR_DDRAWPALETTEREGISTRY_H
+#ifndef GRUNTZ_WWD_PALETTEMGR_H
+#define GRUNTZ_WWD_PALETTEMGR_H
 
 #include <rva.h>
 
@@ -38,4 +38,4 @@ public:
     i32 RemovePaletteByName(const char* key);
 };
 
-#endif // GRUNTZ_DDRAWMGR_DDRAWPALETTEREGISTRY_H
+#endif // GRUNTZ_WWD_PALETTEMGR_H

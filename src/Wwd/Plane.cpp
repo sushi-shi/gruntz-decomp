@@ -22,11 +22,11 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/Archiver.h>
-#include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/LogicMgrFindInline.h>
 #include <Wwd/PageMgr.h>
+#include <Wwd/PaletteMgr.h>
 #include <Wwd/PlaneDrawMacros.h>
 #include <Wwd/PlaneInline.h>
 #include <Wwd/VirtPage.h>

@@ -30,9 +30,9 @@
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniFrameRecord.h>
 #include <Wwd/Archiver.h>
-#include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicMgr.h>
+#include <Wwd/PaletteMgr.h>
 #include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/TransientItems.h>

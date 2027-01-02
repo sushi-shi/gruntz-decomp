@@ -91,7 +91,7 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x14e9f0	shadetablecache	-	-	-	-	-	0x14e540	99.2571	?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z
 0x14eef0	shadetablecache	-	-	-	-	-	0x14e540	83.5227	?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ
 0x14f080	shadetablecache	-	-	-	-	-	0x14e540	94.9121	?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z
-0x0e2df0	spriteref	71697	71697 to 71698	-	-	64249=?g_dwLeftShiftG@@3HA 64248=?g_dwLeftShiftR@@3HA 64252=?g_dwRightShiftG@@3HA 64251=?g_dwRightShiftR@@3HA	-	96.4676	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z
+0x0e2df0	gruntpalette	71697	71697 to 71698	-	-	64249=?g_dwLeftShiftG@@3HA 64248=?g_dwLeftShiftR@@3HA 64252=?g_dwRightShiftG@@3HA 64251=?g_dwRightShiftR@@3HA	-	96.4676	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z
 0x15f610	worldmgr	52767	52763 to 52770	-	-	-	0x15f610	98.5915	?ClimbUp@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z
 0x15fe40	worldmgr	-	-	-	-	-	0x15f610	99.9730	?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z
 0x15ff20	worldmgr	-	-	-	-	-	0x15f610	99.9767	?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z

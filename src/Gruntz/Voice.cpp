@@ -2,8 +2,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/GruntVoice.h>
-
 #include <Dsndmgr/StreamVoice.h>
 #include <Globals.h>
 #include <Gruntz/ActId.h>
@@ -13,6 +11,7 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntVoice.h>
 #include <Gruntz/GruntVoiceInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HazardLogic.h>
