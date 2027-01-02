@@ -2,8 +2,8 @@
 
 #include <rva.h>
 
-#include <Gruntz/FaderBufferInline.h>
-#include <Gruntz/FaderSubtypes.h>
+#include <FaderMgr/FaderBufferInline.h>
+#include <FaderMgr/FaderSubtypes.h>
 
 #include <math.h>
 

@@ -5,10 +5,10 @@
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/PixelShift.h>
 #include <FaderMgr/Fader.h>
+#include <FaderMgr/FaderBufferInline.h>
 #include <FaderMgr/FaderMode.h>
-#include <Gruntz/FaderBufferInline.h>
-#include <Gruntz/FaderShapeInit.h>
-#include <Gruntz/FaderSubtypes.h>
+#include <FaderMgr/FaderShapeInit.h>
+#include <FaderMgr/FaderSubtypes.h>
 
 #include <io.h>
 #include <math.h>

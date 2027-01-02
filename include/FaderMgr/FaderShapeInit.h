@@ -3,7 +3,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/FaderInit.h>
+#include <FaderMgr/FaderInit.h>
 
 GZ_ENUM_FORWARD(FaderMode);
 

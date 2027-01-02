@@ -4,8 +4,8 @@
 
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <FaderMgr/Fader.h>
-#include <Gruntz/FaderBufferInline.h>
-#include <Gruntz/FaderSubtypes.h>
+#include <FaderMgr/FaderBufferInline.h>
+#include <FaderMgr/FaderSubtypes.h>
 #include <Lith/BDefs.h>
 
 #include <math.h>

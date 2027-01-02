@@ -6,7 +6,7 @@
 
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <FaderMgr/FaderMode.h>
-#include <Gruntz/FaderShapeInit.h>
+#include <FaderMgr/FaderShapeInit.h>
 #include <Wap32/ScreenGeometry.h>
 
 RVA(0x0017e450, 0x23)

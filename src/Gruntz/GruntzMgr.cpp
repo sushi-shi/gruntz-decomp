@@ -32,8 +32,8 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/ErrorStringId.h>
-#include <Gruntz/FaderMgr.h>
-#include <Gruntz/FaderSettings.h>
+#include <FaderMgr/FaderMgr.h>
+#include <FaderMgr/FaderSettings.h>
 #include <Gruntz/Fonts.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>

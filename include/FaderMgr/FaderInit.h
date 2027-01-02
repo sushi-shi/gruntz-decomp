@@ -3,7 +3,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/FaderInitType.h>
+#include <FaderMgr/FaderInitType.h>
 #include <Ints.h>
 
 class CFaderInit {
