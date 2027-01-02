@@ -2868,7 +2868,7 @@ field:CGrunt::m_attackWindupActive	field	CGrunt::m_attackWindupActive	include/Gr
 field:CGrunt::m_battlezTargetPlayerIndex	field	CGrunt::m_battlezTargetPlayerIndex	include/Gruntz/Grunt.h	7	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_battlezTask	field	CGrunt::m_battlezTask	include/Gruntz/Grunt.h	8	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_betweenTiles	field	CGrunt::m_betweenTiles	include/Gruntz/Grunt.h	24	ours				ec113c272ff9	keep	renamed from CGrunt::m_arrivalPending. set when a step takes the next tile, cleared by the two functions that put the grunt on a tile
-field:CGrunt::m_blockedMask	field	CGrunt::m_blockedMask	include/Gruntz/Grunt.h	35	ours				ec113c272ff9	keep	renamed from CGrunt::m_arrivalFlags. cross-file (Grunt.h): every reader passes it as blockedMask; its partners are m_passableMask and m_routeBlockedMask
+field:CGrunt::m_blockedMask	field	CGrunt::m_blockedMask	include/Gruntz/Grunt.h	34	ours				ec113c272ff9	keep	renamed from CGrunt::m_arrivalFlags. cross-file (Grunt.h): every reader passes it as blockedMask; its partners are m_passableMask and m_routeBlockedMask
 field:CGrunt::m_bombRunStarting	field	CGrunt::m_bombRunStarting	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_brickPickupType	field	CGrunt::m_brickPickupType	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_busy	field	CGrunt::m_busy	include/Gruntz/Grunt.h	49	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -2917,7 +2917,7 @@ field:CGrunt::m_movePosY	field	CGrunt::m_movePosY	include/Gruntz/Grunt.h	12	ours
 field:CGrunt::m_moveSpeed	field	CGrunt::m_moveSpeed	include/Gruntz/Grunt.h	11	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_neighborScanEnabled	field	CGrunt::m_neighborScanEnabled	include/Gruntz/Grunt.h	19	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_orders	field	CGrunt::m_orders	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	renamed from CGrunt::m_payloads. done: holds GruntOrder records of 44 bytes, made by new with a zeroing constructor
-field:CGrunt::m_passableMask	field	CGrunt::m_passableMask	include/Gruntz/Grunt.h	54	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_passableMask	field	CGrunt::m_passableMask	include/Gruntz/Grunt.h	49	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_pendingPickupType	field	CGrunt::m_pendingPickupType	include/Gruntz/Grunt.h	17	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_pendingTrigger	field	CGrunt::m_pendingTrigger	include/Gruntz/Grunt.h	10	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_pendingTriggerPx	field	CGrunt::m_pendingTriggerPx	include/Gruntz/Grunt.h	8	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -3059,7 +3059,7 @@ method:CGrunt::GetAiType	method	CGrunt::GetAiType	include/Gruntz/Grunt.h	1	ours	
 method:CGrunt::GetArrivalAction	method	CGrunt::GetArrivalAction	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetBattlezTargetPlayerIndex	method	CGrunt::GetBattlezTargetPlayerIndex	include/Gruntz/Grunt.h	5	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetBattlezTask	method	CGrunt::GetBattlezTask	include/Gruntz/Grunt.h	21	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::GetBlockedMask	method	CGrunt::GetBlockedMask	include/Gruntz/Grunt.h	50	ours			not judged: no retail address	dfc02efd0d2e	keep	goes with m_blockedMask (was GetArrivalFlags)
+method:CGrunt::GetBlockedMask	method	CGrunt::GetBlockedMask	include/Gruntz/Grunt.h	51	ours			not judged: no retail address	dfc02efd0d2e	keep	goes with m_blockedMask (was GetArrivalFlags)
 method:CGrunt::GetBrickPickupType	method	CGrunt::GetBrickPickupType	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetCarriedToyType	method	CGrunt::GetCarriedToyType	include/Gruntz/Grunt.h	19	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetColorIndex	method	CGrunt::GetColorIndex	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
@@ -3079,7 +3079,7 @@ method:CGrunt::GetHealth	method	CGrunt::GetHealth	include/Gruntz/Grunt.h	8	ours	
 method:CGrunt::GetLocation	method	CGrunt::GetLocation	include/Gruntz/Grunt.h	13	ours			not judged: no retail address	dfc02efd0d2e	keep	our name: an inline that passes GetPos on. Retail has it: the point is written in place and GetPos is called, not expanded, at twelve sites
 method:CGrunt::GetNextCoord	method	CGrunt::GetNextCoord	include/Gruntz/Grunt.h	9	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetNextTile	method	CGrunt::GetNextTile	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	keep	inferred: jump table, 0.05% of names fit this slot by chance, as POINT GetNextTile(): the source has that signature
-method:CGrunt::GetPassableMask	method	CGrunt::GetPassableMask	include/Gruntz/Grunt.h	1	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::GetPassableMask	method	CGrunt::GetPassableMask	include/Gruntz/Grunt.h	6	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetPlayerIndex	method	CGrunt::GetPlayerIndex	include/Gruntz/Grunt.h	132	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetPos	method	CGrunt::GetPos	include/Gruntz/Grunt.h	4	ours			fits	dfc02efd0d2e	keep	inferred: jump table, 0.10% of names fit this slot by chance, as CPoint GetPos(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
 method:CGrunt::GetPowerupType	method	CGrunt::GetPowerupType	include/Gruntz/Grunt.h	21	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again

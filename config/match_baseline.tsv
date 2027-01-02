@@ -137,7 +137,7 @@ gamedevice	2	2
 gameinfo	9	9
 gamemgr	10	10
 gamewnd	17	17
-grunt	63	61
+grunt	63	60
 gruntbehavior	51	51
 gruntbombzstep	1	1
 gruntbrickzstep	1	0
@@ -2079,7 +2079,7 @@ grunt	?FindAltPath@CGrunt@@QAEHXZ	100.0000	100.0000	34	n1:28d0a06b0cce	0x57db0	1
 grunt	?GetDirectionTo@CGrunt@@QAEPAVCDirection@@PAV1@_N@Z	100.0000	100.0000	7	n1:a4b509c597a7	0x4a780	100.0000	
 grunt	?GetNextTile@CGrunt@@QAE?AUtagPOINT@@XZ	100.0000	100.0000	6	n1:3021a4fff9c5	0x56f80	100.0000	
 grunt	?GiveItem@CGrunt@@QAEHHHHH@Z	100.0000	100.0000	61	n1:e39d71eb3b9d	0x4dd50	100.0000	
-grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	100.0000	42	n1:3da639f917b9	0x4d800	100.0000	
+grunt	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z	100.0000	99.7193	42	n1:3da639f917b9	0x4d800	100.0000	
 grunt	?Init@CMotionMgr@@QAEHNNNNNNNNNNN@Z	100.0000	100.0000	5	n1:1613a817044b	0x58bc0	100.0000	
 grunt	?IntersectsTileObjectAxes@CGrunt@@QAEHXZ	100.0000	100.0000	6	n1:23fa6d5779f8	0x4a9f0	100.0000	
 grunt	?IsPtInToolAA@CGrunt@@QAEHHH@Z	100.0000	100.0000	7	n1:1b67cf6ee8ca	0x51850	100.0000	
@@ -2100,7 +2100,7 @@ grunt	?SetBombDestination@CGrunt@@QAEHXZ	100.0000	100.0000	25	n1:6715fc10e17f	0x
 grunt	?SetColor@CGrunt@@QAEXH@Z	100.0000	100.0000	9	n1:a65fb5fb16ef	0x57800	100.0000	
 grunt	?SetCurrentDestination@CGrunt@@QAEHXZ	98.0011	98.0011	59	n1:4431c0557507	0x4c170	98.0011	
 grunt	?SetDirection@CGrunt@@QAEXHVCDirection@@@Z	100.0000	100.0000	19	n1:0259edd4439b	0x4ac10	100.0000	
-grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	99.9458	0.0000	52	n1:60e3f1533521	0x4b370	99.9623	
+grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	0.0000	0.0000	53	n1:8643cb7e7839	0x4b370	99.9623	
 grunt	?SetGruntActionTarget@CGrunt@@QAEHVCPoint@@HH@Z	100.0000	100.0000	10	n1:066cd0b56ae5	0x52ed0	100.0000	
 grunt	?SetImages@CGrunt@@QAEXHH@Z	100.0000	100.0000	13	n1:cfce7bb09624	0x48470	100.0000	
 grunt	?SetMaxStep@CMotionMgr@@QAEXN@Z	100.0000	100.0000	5	n1:5b4353508b0b	0x58ca0	100.0000	
