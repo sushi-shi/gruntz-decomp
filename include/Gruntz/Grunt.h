@@ -706,6 +706,9 @@ public:
     b32 m_attackQueued;
     b32 m_inCombat;
     b32 m_daFlag;
+    b32 GetDaFlag() const {
+        return m_daFlag;
+    }
     b32 m_toyBreakStarted;
     b32 m_bombRunStarting;
     b32 m_actionTargetsGrunt;
@@ -831,6 +834,9 @@ public:
     }
 
     b32 m_toolConfigured; // set on every tool (re)config; never read
+    b32 IsNeighborScanEnabled() const {
+        return m_neighborScanEnabled;
+    }
     b32 m_neighborScanEnabled;
     b32 m_tileMoveCommitted;
     GruntDeathType m_deathType;

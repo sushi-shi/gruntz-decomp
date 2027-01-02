@@ -147,11 +147,6 @@ void CMultiMgr::DisplayDebugInfo() {
                 continue;
             }
             i32 rnd = rand();
-            PickupType type = grunt->GetActivePickupType();
-            i32 wp = WeaponPriority(type);
-            b32 da = grunt->GetDaFlag();
-            PickupType toy = grunt->GetCarriedToyType();
-            PickupType tool = grunt->ResolveEquippedToolType(type);
             wsprintfA(
                 szLine,
                 "[p=%d][g=%d][health=%d][x=%d][y=%d][dir=%d][stm=%d][ttl=%d][tool=%d]"
@@ -164,10 +159,10 @@ void CMultiMgr::DisplayDebugInfo() {
                 grunt->m_facing.m_direction,
                 grunt->GetStamina(),
                 grunt->GetToyTimePercent(),
-                tool,
-                toy,
-                da,
-                wp,
+                grunt->GetEquippedToolType(),
+                grunt->GetCarriedToyType(),
+                grunt->GetDaFlag(),
+                WeaponPriority(grunt->GetActivePickupType()),
                 grunt->IsInCombat(),
                 grunt->IsAttackQueued(),
                 grunt->GetArrivalAction(),
