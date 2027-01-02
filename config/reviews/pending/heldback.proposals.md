@@ -120,3 +120,6 @@ another. `a4`: `GetPlayerColor` at every slot: the note calls a wider use "possi
   of this branch tries even numbers only and finds none; main's tries odd ones too.
 - **`CGruntzMgr::Init`** (99.75 here) is exact in a trial that tells it 72354:72354. Its row in
   `names-in-front.tsv` says the same, and the tree still reads 99.75. Not explained.
+- **`ztools.h`** follows the declarations that `namesrev-libs.md` and `image-font.md` quote from the surviving file
+  (blob 8f548108). The two files were not compared, and the order of its parts is ours.
+- After the rebase on main `SetFinalDestination`, `CGruntzMgr::Init` and `CGruntzStatusBar::Draw` keep their best scores.

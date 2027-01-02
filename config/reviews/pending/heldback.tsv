@@ -40,8 +40,8 @@ names	file:Object.h	keep	gone: it held nothing; its users include what they use
 names	file:ErrorStringId.h	keep	gone: the ids of the string table stand in StringId.h
 names	file:PlayStringId.h	keep	gone: the ids of the string table stand in StringId.h
 names	enum:ErrorStringId	rename:StringId	one enum for the ids of the string table
-names	file:BitArrayWord.h	keep	gone: UPB is a constant of ztools.h, as in the surviving source
-names	enumerator:UPB	keep	a const of ztools.h now: 8 * sizeof(unsigned*), as in the surviving source
+names	file:BitArrayWord.h	keep	gone: UPB is a constant of ztools.h, after the quotation of the surviving source in image-font.md
+names	enumerator:UPB	keep	a const of ztools.h now: 8 * sizeof(unsigned*), after the quotation of the surviving source in image-font.md
 names	file:BitSet.h	rename:ztools.h	joined into ztools.h, the one header of the surviving source and of the debug library
 names	file:Error.h	rename:ztools.h	joined into ztools.h, the one header of the surviving source and of the debug library
 names	file:PTree.h	rename:ztools.h	joined into ztools.h, the one header of the surviving source and of the debug library
