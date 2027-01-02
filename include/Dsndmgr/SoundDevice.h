@@ -53,6 +53,7 @@ public:
     i32 TickVolumeRamps(i32 timestampMs);
 
     static i32 VolumeToAttenuation(i32 volumePct);
+    static i32 ConvertVolumeToPercent(i32 attenuation);
     static void BuildVolumeTable();
 
     CLTList<SoundSample> m_samples;

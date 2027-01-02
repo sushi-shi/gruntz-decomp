@@ -162,5 +162,4 @@ public:
 
 i32 ParseWaveChunks(void* data, WAVEFORMATEX** outFormat, u8** outData, u32* outDataBytes);
 
-i32 ConvertVolumeToPercent(i32 attenuation);
 #endif // DSNDMGR_DIRECTSOUNDBUFFER_H

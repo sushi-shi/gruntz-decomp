@@ -53,7 +53,7 @@ i32 CDirectSoundMgr::VolumeToAttenuation(i32 volumePct) {
 }
 
 RVA(0x00135110, 0x8e)
-i32 ConvertVolumeToPercent(i32 attenuation) {
+i32 CDirectSoundMgr::ConvertVolumeToPercent(i32 attenuation) {
     ASSERT(attenuation >= DSBPAN_LEFT);
     ASSERT(attenuation <= DSBPAN_RIGHT);
     if (attenuation == 0) {
@@ -329,7 +329,7 @@ i32 CDirectSoundBuffer::GetVolumePercent() {
     if (!m_owner->IsInitialized()) {
         return 0;
     }
-    return ConvertVolumeToPercent(GetVolume());
+    return CDirectSoundMgr::ConvertVolumeToPercent(GetVolume());
 }
 
 RVA(0x00135660, 0xe0)
@@ -427,9 +427,9 @@ i32 CDirectSoundBuffer::GetPanPercent() {
         return 0;
     }
     if (pan > 0) {
-        return VOLUME_PCT_MAX - ConvertVolumeToPercent(-pan);
+        return VOLUME_PCT_MAX - CDirectSoundMgr::ConvertVolumeToPercent(-pan);
     }
-    return ConvertVolumeToPercent(pan) - VOLUME_PCT_MAX;
+    return CDirectSoundMgr::ConvertVolumeToPercent(pan) - VOLUME_PCT_MAX;
 }
 
 RVA(0x00135880, 0x60)
