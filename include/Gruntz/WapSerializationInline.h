@@ -7,10 +7,10 @@
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/UserLogic.h>
-#include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
 #include <Wap/Wap.h>
+#include <Wwd/FileMem.h>
 
 #include <string.h>
 

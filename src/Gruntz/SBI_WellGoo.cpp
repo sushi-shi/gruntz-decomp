@@ -14,12 +14,12 @@
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <Wap/CImage.h>
 #include <Wap/CImageShade.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
+#include <Wwd/FileMem.h>
 
 GZ_ENUM_CONST_BEGIN(WellGooFrame)
     WELL_GOO_FRAME_BOTTOM = 2,

@@ -12,7 +12,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 #include <Wwd/WorldMgrInline.h>
-#include <Io/FileMem.h>
+#include <Wwd/FileMem.h>
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>

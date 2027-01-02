@@ -31,11 +31,11 @@
 #include <Gruntz/Warlord.h>
 #include <Gruntz/Wormhole.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Wap/Wap.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/WorldMgr.h>
 

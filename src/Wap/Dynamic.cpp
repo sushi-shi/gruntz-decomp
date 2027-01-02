@@ -9,7 +9,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <SafeDelete.h>
 #include <Wap/CallbackObject.h>
 #include <Wap/CImage.h>
@@ -18,6 +17,7 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/Logic.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/LogicMgrFindInline.h>

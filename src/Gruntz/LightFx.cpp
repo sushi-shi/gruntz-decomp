@@ -17,7 +17,6 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/SerialArchive.h>
-#include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
 #include <Wap/CImage.h>
@@ -27,6 +26,7 @@
 #include <Wap/WapFindInline.h>
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/FileMem.h>
 #include <ZTools/ZDArray.h>
 
 #include <stddef.h>

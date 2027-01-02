@@ -20,7 +20,6 @@
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/Warlord.h>
-#include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
 #include <Wap/CImage.h>
@@ -30,6 +29,7 @@
 #include <Wap/WapFindInline.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgrLookupInline.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 
 #include <string.h>

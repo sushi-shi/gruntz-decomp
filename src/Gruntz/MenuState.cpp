@@ -29,7 +29,6 @@
 #include <Gruntz/String.h>
 #include <Gruntz/WinMain.h>
 #include <Gruntz/WwdGameReg.h>
-#include <Io/FileMem.h>
 #include <Menu/MenuTree.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
@@ -42,6 +41,7 @@
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>

@@ -86,7 +86,6 @@
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <Pix16.h>
 #include <RectMacros.h>
@@ -108,6 +107,7 @@
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/MoveMode.h>
 #include <Wwd/RenderStateInline.h>

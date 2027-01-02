@@ -19,7 +19,7 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Wap/CImage.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
+#include <Wwd/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CallbackObject.h>
 #include <Wap/Dynamic.h>

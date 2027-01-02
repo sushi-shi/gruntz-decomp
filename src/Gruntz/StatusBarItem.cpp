@@ -8,7 +8,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Io/FileMem.h>
+#include <Wwd/FileMem.h>
 
 RVA(0x0010bfa0, 0x1)
 void CStatusBarItem::Term() {}

@@ -26,7 +26,6 @@
 #include <Gruntz/String.h>
 #include <Gruntz/WinMain.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Wap/AniMgr.h>
@@ -35,6 +34,7 @@
 #include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 

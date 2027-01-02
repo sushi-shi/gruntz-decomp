@@ -48,7 +48,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Utils/Square.h>
@@ -60,6 +59,7 @@
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/MoveMode.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>

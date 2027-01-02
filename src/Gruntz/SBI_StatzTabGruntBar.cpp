@@ -17,12 +17,12 @@
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 
 GZ_ENUM_CONST_BEGIN(SelectedBarFrame)

@@ -40,7 +40,6 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Gruntz/WarpStoneFragment.h>
-#include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
 #include <Wap/Sound.h>
@@ -51,6 +50,7 @@
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>

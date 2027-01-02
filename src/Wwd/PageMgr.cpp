@@ -15,7 +15,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StateId.h>
-#include <Io/FileMem.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
@@ -36,6 +35,7 @@
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>

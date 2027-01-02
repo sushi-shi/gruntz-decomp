@@ -25,7 +25,7 @@
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>
-#include <Io/FileMem.h>
+#include <Wwd/FileMem.h>
 
 #include <dsound.h>
 #include <string.h>

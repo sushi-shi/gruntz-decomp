@@ -13,12 +13,12 @@
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 
 RVA(0x000e8a70, 0x18c)

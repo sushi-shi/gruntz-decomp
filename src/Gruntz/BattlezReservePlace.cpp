@@ -37,9 +37,9 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Io/FileMem.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 #include <ZTools/BitSet.h>

@@ -12,10 +12,10 @@
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
-#include <Io/FileMem.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 
 // @dead-code

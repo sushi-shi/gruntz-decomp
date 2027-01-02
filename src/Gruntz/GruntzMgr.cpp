@@ -89,7 +89,7 @@
 #include <Gruntz/Warlord.h>
 #include <Wap/CImage.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
+#include <Wwd/FileMem.h>
 #include <Io/SmackMgr.h>
 #include <Lith/BDefs.h>
 #include <MidiMgr/MidiMgr.h>

@@ -9,8 +9,8 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Io/FileMem.h>
 #include <RectMacros.h>
+#include <Wwd/FileMem.h>
 
 #include <stdlib.h>
 #include <string.h>

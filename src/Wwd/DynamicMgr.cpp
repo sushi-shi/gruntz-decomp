@@ -14,7 +14,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/UserLogic.h>
-#include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CallbackObject.h>
 #include <Wap/Dynamic.h>
@@ -26,6 +25,7 @@
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/DynamicMgrMacros.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/Logic.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/LogicMgrFindInline.h>

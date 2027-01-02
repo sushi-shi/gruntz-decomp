@@ -54,12 +54,12 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrScanInline.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/Plane.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>

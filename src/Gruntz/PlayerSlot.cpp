@@ -70,7 +70,6 @@
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
@@ -91,6 +90,7 @@
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>

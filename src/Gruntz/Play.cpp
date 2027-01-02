@@ -99,7 +99,7 @@
 #include <Gruntz/WwdGameReg.h>
 #include <Wap/CImage.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
+#include <Wwd/FileMem.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Pix16.h>
 #include <RectMacros.h>

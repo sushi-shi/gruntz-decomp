@@ -17,7 +17,6 @@
 #include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTab.h>
-#include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
@@ -27,6 +26,7 @@
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 
 RVA(0x000e80e0, 0x8c)

@@ -11,7 +11,6 @@
 #include <Globals.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Io/FileMem.h>
 #include <MakeRect.h>
 #include <RectMacros.h>
 #include <Wap/CallbackObject.h>
@@ -25,6 +24,7 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/LogicMgrFindInline.h>
 #include <Wwd/PageMgr.h>

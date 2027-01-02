@@ -13,8 +13,8 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/State.h>
 #include <Gruntz/WwdGameReg.h>
-#include <Io/FileMem.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/WorldMgr.h>
 
 #include <string.h>

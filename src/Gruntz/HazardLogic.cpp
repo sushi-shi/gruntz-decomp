@@ -45,7 +45,6 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/Ufo.h>
 #include <Gruntz/UserLogic.h>
-#include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
@@ -57,6 +56,7 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>

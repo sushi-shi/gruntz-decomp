@@ -24,7 +24,6 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/String.h>
-#include <Io/FileMem.h>
 #include <Io/SmackMgr.h>
 #include <MidiMgr/MidiMgr.h>
 #include <RezMgr/rezmgr.h>
@@ -35,6 +34,7 @@
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
 #include <Wap32/ScreenGeometry.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 

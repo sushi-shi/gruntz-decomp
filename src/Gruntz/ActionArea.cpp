@@ -20,9 +20,9 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
-#include <Io/FileMem.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
+#include <Wwd/FileMem.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

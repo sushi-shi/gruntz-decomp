@@ -55,7 +55,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WarlordHeadState.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <MakeRect.h>
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>
@@ -73,6 +72,7 @@
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WorldMgr.h>

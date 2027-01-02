@@ -7,8 +7,8 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
-#include <Io/FileMem.h>
 #include <Wap/Dynamic.h>
+#include <Wwd/FileMem.h>
 #include <ZTools/PTree.h>
 #include <ZTools/ZDArray.h>
 

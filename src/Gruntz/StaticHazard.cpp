@@ -27,7 +27,6 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TypeKeyColl.h>
-#include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
@@ -35,6 +34,7 @@
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
+#include <Wwd/FileMem.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

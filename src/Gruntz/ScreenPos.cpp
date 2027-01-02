@@ -15,10 +15,10 @@
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/Timer.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>

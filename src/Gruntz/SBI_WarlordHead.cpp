@@ -12,11 +12,11 @@
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Gruntz/WarlordHeadState.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <Wap/CImage.h>
 #include <Wap/CImageShade.h>
 #include <Wap/ImageSet.h>
 #include <Wap/Wap.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 
 GZ_ENUM_CONST_BEGIN(WarlordHeadFrame)

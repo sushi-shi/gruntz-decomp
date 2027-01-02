@@ -53,7 +53,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
-#include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
@@ -67,6 +66,7 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/FileMem.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>
