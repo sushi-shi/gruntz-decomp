@@ -17,12 +17,12 @@
 #include <stdio.h>
 
 RVA(0x000e2250, 0x26)
-i32 CGruntPaletteTable::Init(CShadeTableCache* cache, CWap* holder) {
+i32 CGruntPaletteTable::Init(CShadeTableCache* cache, CWap* world) {
     if (!cache) {
         return 0;
     }
     m_shadeCache = cache;
-    m_world = holder;
+    m_world = world;
     m_built = false;
     return 1;
 }

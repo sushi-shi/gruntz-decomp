@@ -54,7 +54,7 @@ public:
     CGruntPaletteTable();
     ~CGruntPaletteTable();
 
-    i32 Init(CShadeTableCache* cache, CWap* holder);
+    i32 Init(CShadeTableCache* cache, CWap* world);
 
     void Reset();
 

@@ -1,8 +1,0 @@
-#ifndef GRUNTZ_GRUNTZ_GRUNTENTRANCEMOVE_H
-#define GRUNTZ_GRUNTZ_GRUNTENTRANCEMOVE_H
-
-#include <rva.h>
-
-static void GruntScratchTeardown();
-
-#endif // GRUNTZ_GRUNTZ_GRUNTENTRANCEMOVE_H

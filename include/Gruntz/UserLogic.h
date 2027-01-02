@@ -137,8 +137,6 @@ public:
 
     void BuildLogicTypeTable(CDynamic* obj);
 
-    void LoadGruntTuningConstants(i32);
-
     const CString& GetAnimationActName() const {
         return ::GetAnimationActName(m_logicRecord->EventCode());
     }

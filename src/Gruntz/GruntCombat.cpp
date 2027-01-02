@@ -27,8 +27,6 @@
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntDirStatics.h>
-#include <Gruntz/GruntEntranceArrival.h>
-#include <Gruntz/GruntEntranceMove.h>
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementInline.h>

@@ -4,7 +4,6 @@
 #include <Gruntz/CoordNode.h>
 #include <Utils/FreeNodePool.h>
 
-typedef FreeNodePool<CPoint>::Node CoordPoolNode;
 extern FreeNodePool<CPoint> g_coordPool;
 
 // Return payloads to the pool; the caller still owns the list nodes.
