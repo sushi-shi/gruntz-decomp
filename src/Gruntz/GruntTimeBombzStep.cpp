@@ -89,6 +89,8 @@ b32 CGrunt::UpdateTimeBombz() {
                             m_enemyDetectVoicePending = false;
                         }
                     } else {
+                        // Retail bug: with no enemy near the cry should be made ready again. Nothing
+                        // here sets it, so a bomber that has seen no enemy at once never cries out.
                         m_enemyDetectVoicePending = false;
                     }
                 }

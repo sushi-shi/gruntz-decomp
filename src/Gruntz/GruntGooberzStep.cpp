@@ -56,8 +56,6 @@ b32 IsPuddleAt(i32 tileX, i32 tileY) {
     return false;
 }
 
-// @early-stop
-// The step of the route and two scratch registers of the puddle loop differ.
 RVA(0x000f0e20, 0x928)
 b32 CGrunt::UpdateGooberz() {
     if (IsAnimationAct("I")) {
@@ -105,6 +103,8 @@ b32 CGrunt::UpdateGooberz() {
             return true;
         }
     } else {
+        // Retail bug: with no enemy near the cry should be made ready again. Nothing here sets it,
+        // so a goober that has seen no enemy at once never cries out.
         m_enemyDetectVoicePending = false;
     }
 
@@ -137,6 +137,8 @@ b32 CGrunt::UpdateGooberz() {
         }
 
         i32 r = GetDefenderRadius();
+        // Retail bug: the right and the lower edge are left out below, so the last column and
+        // row of the radius are never searched. The area should end at r + 1.
         CRect area(tileX - r, tileY - r, tileX + r, tileY + r);
         CRect map(0, 0, grid->GetWidth(), grid->GetHeight());
         CRect search;
@@ -164,7 +166,7 @@ b32 CGrunt::UpdateGooberz() {
                     grid->SetClipRect(NULL);
                     return true;
                 }
-                CPoint tile = GetCurLocation();
+                CPoint tile = ScreenTile(this);
                 i32 distance = abs(puddleX - tile.x) + abs(puddleY - tile.y);
                 if (distance < best && search.PtInRect(CPoint(puddleX, puddleY))) {
                     best = distance;
@@ -187,6 +189,7 @@ b32 CGrunt::UpdateGooberz() {
             }
         }
         grid->SetClipRect(NULL);
+        ResetDwell();
     } else {
         CPoint* step = GetHeadCoord();
         if (!IsPuddleAt(step->x, step->y)) {
@@ -199,7 +202,7 @@ b32 CGrunt::UpdateGooberz() {
             TileCenterPixel(step->y)
         );
         StopGrunt(1, 1);
+        ResetDwell();
     }
-    ResetDwell();
     return true;
 }
