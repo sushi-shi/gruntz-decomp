@@ -19,9 +19,11 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x154750	cimage	42682	42678 to 42685	-	-	-	0x154750	99.3254	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x02ab80	compconai	70190	70190	-	-	-	0x02ab80	97.7232	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z
 0x039a60	creditsstate	73103	73103	-	-	-	0x039a60	99.9206	?SetupTitle@CCreditsState@@QAEHXZ
-0x14c9f0	ddrawshadeblit	39302	39302	-	-	-	0x14c9f0	90.7646	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z
-0x14cfc0	ddrawshadeblit	-	-	-	-	-	0x14c9f0	99.0881	?ConvertRowMirrored@CDDrawShadeBlit@@QAEXPAE0H@Z
-0x14d5e0	ddrawshadeblit	-	-	-	-	-	0x14c9f0	97.4647	?ConvertRowDoubleForward@CDDrawShadeBlit@@QAEXPAE0HH@Z
+0x14b770	ddrawshadeblit	39258	39256 to 39262	-	-	-	0x14b770	98.1901	?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z
+0x14c9f0	ddrawshadeblit	40759	40758 to 40765	-	-	-	0x14c9f0	90.7834	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z
+0x14cfc0	ddrawshadeblit	-	-	-	-	-	0x14b770	99.0881	?ConvertRowMirrored@CDDrawShadeBlit@@QAEXPAE0H@Z
+0x14d5e0	ddrawshadeblit	-	-	-	-	-	0x14b770	97.4647	?ConvertRowDoubleForward@CDDrawShadeBlit@@QAEXPAE0HH@Z
+0x14d950	ddrawshadeblit	39876	39875 to 39877	-	-	-	0x14d950	98.1524	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z
 0x175b80	dib	30143	30137 to 30144	-	-	-	0x175b80	99.7312	?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z
 0x175d50	dib	-	-	-	-	-	0x175b80	99.9677	?Fill@CDib@@QAEXE@Z
 0x175e00	dib	-	-	-	-	-	0x175b80	99.6154	?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z

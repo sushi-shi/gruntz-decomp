@@ -830,7 +830,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
                     ConvertRow,
                     ConvertRowDoubleForward,
                     base + x * m_dstBpp,
-                    &m_rleData[pos + 1],
+                    m_rleData + pos + 1,
                     m_rleData[pos]
                 )
                 x += m_rleData[pos];
@@ -882,7 +882,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
                         ConvertRow,
                         ConvertRowDoubleForward,
                         base + (x - clip->left) * m_dstBpp,
-                        &m_rleData[pos + 1],
+                        m_rleData + pos + 1,
                         m_rleData[pos]
                     )
                     x += m_rleData[pos];
@@ -909,7 +909,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
                         ConvertRow,
                         ConvertRowDoubleForward,
                         base + x * m_dstBpp,
-                        &m_rleData[pos + 1],
+                        m_rleData + pos + 1,
                         max(0, clip->right - x)
                     )
                     x += m_rleData[pos];
@@ -919,7 +919,7 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
                         ConvertRow,
                         ConvertRowDoubleForward,
                         base + x * m_dstBpp,
-                        &m_rleData[pos + 1],
+                        m_rleData + pos + 1,
                         m_rleData[pos]
                     )
                     x += m_rleData[pos];
@@ -937,7 +937,6 @@ void CDDrawShadeBlit::BlitShadedForward(RECT* dst, CDirectDrawSurface* surf, REC
     surf->Unlock();
 }
 
-// @early-stop
 RVA(0x0014b770, 0x1280)
 void CDDrawShadeBlit::BlitShadedMirrored(
     RECT* dst,
@@ -991,7 +990,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                     ConvertRowMirrored,
                     ConvertRowDoubleMirrored,
                     base + x * m_dstBpp,
-                    &m_rleData[pos + 1],
+                    m_rleData + pos + 1,
                     m_rleData[pos]
                 )
                 x -= m_rleData[pos];
@@ -1019,7 +1018,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                         ConvertRowMirrored,
                         ConvertRowDoubleMirrored,
                         base + (x - clip->left) * m_dstBpp,
-                        &m_rleData[pos + 1],
+                        m_rleData + pos + 1,
                         max(0, x - clip->left)
                     )
                     x -= m_rleData[pos];
@@ -1029,7 +1028,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                         ConvertRowMirrored,
                         ConvertRowDoubleMirrored,
                         base + (x - clip->left) * m_dstBpp,
-                        &m_rleData[pos + 1],
+                        m_rleData + pos + 1,
                         m_rleData[pos]
                     )
                     x -= m_rleData[pos];
@@ -1083,7 +1082,7 @@ void CDDrawShadeBlit::BlitShadedMirrored(
                         ConvertRowMirrored,
                         ConvertRowDoubleMirrored,
                         base + x * m_dstBpp,
-                        &m_rleData[pos + 1],
+                        m_rleData + pos + 1,
                         m_rleData[pos]
                     )
                     x -= m_rleData[pos];
@@ -1100,7 +1099,6 @@ void CDDrawShadeBlit::BlitShadedMirrored(
     surf->Unlock();
 }
 
-// @early-stop
 RVA(0x0014c9f0, 0x5d0)
 void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
     switch (m_shadeMode) {
@@ -1123,8 +1121,11 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             memcpy(g_scratch, dst, count * 2);
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             while (count-- > 0) {
-                i32 level = *src >> SHADE16_LEVEL_SHIFT;
-                *dstPix = table[rgb444[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
+                u16 color = table
+                    [rgb444[*scratch]
+                     + (static_cast<u16>(*src >> SHADE16_LEVEL_SHIFT)
+                        << SHADE16_LEVEL_INDEX_SHIFT)];
+                *dstPix = color;
                 dstPix++;
                 scratch++;
                 src++;
@@ -1135,7 +1136,8 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             u16* table = m_shadeTable->Lut16();
             while (count-- > 0) {
-                *dstPix = table[*src];
+                u16 color = table[*src];
+                *dstPix = color;
                 dstPix++;
                 src++;
             }
@@ -1182,7 +1184,8 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
                     red = m_redTable[BLEND555_RED_INDEX(color, *scratch)];
                     green = m_greenTable[BLEND555_GREEN_INDEX(color, *scratch)];
                     blue = m_blueTable[BLEND_BLUE_INDEX(color, *scratch)];
-                    *dstPix = red | green | blue;
+                    color = red | green | blue;
+                    *dstPix = color;
                     dstPix++;
                     src++;
                     scratch++;
@@ -1193,7 +1196,8 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
                     red = m_redTable[BLEND565_RED_INDEX(color, *scratch)];
                     green = m_greenTable[BLEND565_GREEN_INDEX(color, *scratch)];
                     blue = m_blueTable[BLEND_BLUE_INDEX(color, *scratch)];
-                    *dstPix = red | green | blue;
+                    color = red | green | blue;
+                    *dstPix = color;
                     dstPix++;
                     src++;
                     scratch++;
@@ -1245,7 +1249,6 @@ void CDDrawShadeBlit::ConvertRow(u8* dst, u8* src, i32 count) {
     }
 }
 
-// @early-stop
 RVA(0x0014cfc0, 0x620)
 void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
     u8* table;
@@ -1273,8 +1276,10 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
             memcpy(g_scratch, dst - (count + 1) * 2, count * 2);
             u16* scratch = reinterpret_cast<u16*>(&g_scratch[(count - 1) * 2]); // byte-forced
             while (count-- > 0) {
-                i32 level = *src >> SHADE16_LEVEL_SHIFT;
-                u16 color = table16[rgb444[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
+                u16 color = table16
+                    [rgb444[*scratch]
+                     + (static_cast<u16>(*src >> SHADE16_LEVEL_SHIFT)
+                        << SHADE16_LEVEL_INDEX_SHIFT)];
                 *dstPix = color;
                 dstPix--;
                 scratch--;
@@ -1286,7 +1291,8 @@ void CDDrawShadeBlit::ConvertRowMirrored(u8* dst, u8* src, i32 count) {
             u16* dstPix = reinterpret_cast<u16*>(dst); // byte-forced
             u16* table16 = m_shadeTable->Lut16();
             while (count-- > 0) {
-                *dstPix = table16[*src];
+                u16 color = table16[*src];
+                *dstPix = color;
                 dstPix--;
                 src++;
             }
@@ -1434,8 +1440,11 @@ void CDDrawShadeBlit::ConvertRowDoubleForward(u8* dst, u8* src, i32 count, i32 r
             memcpy(g_scratch, dst, count * 2);
             u16* scratch = reinterpret_cast<u16*>(g_scratch); // byte-forced
             while (count-- > 0) {
-                i32 level = *src >> SHADE16_LEVEL_SHIFT;
-                *dstPix = table[rgb444[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
+                u16 color = table
+                    [rgb444[*scratch]
+                     + (static_cast<u16>(*src >> SHADE16_LEVEL_SHIFT)
+                        << SHADE16_LEVEL_INDEX_SHIFT)];
+                *dstPix = color;
                 dstPix[rowDelta / 2] = *dstPix;
                 dstPix++;
                 scratch++;
@@ -1516,7 +1525,7 @@ void CDDrawShadeBlit::ConvertRowDoubleMirrored(u8* dst, u8* src, i32 count, i32 
             memcpy(g_scratch, dst - (count + 1) * 2, count * 2);
             u16* scratch = reinterpret_cast<u16*>(&g_scratch[(count - 1) * 2]); // byte-forced
             while (count-- > 0) {
-                i32 level = *src >> SHADE16_LEVEL_SHIFT;
+                u8 level = *src >> SHADE16_LEVEL_SHIFT;
                 *dstPix = table[rgb444[*scratch] + (level << SHADE16_LEVEL_INDEX_SHIFT)];
                 dstPix[rowDelta / 2] = *dstPix;
                 dstPix--;
