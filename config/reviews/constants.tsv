@@ -466,7 +466,7 @@ call:c:@F@SmackToBuffer:argument:2	call	call SmackToBuffer(Smack *, unsigned lon
 call:c:@F@SmackToBuffer:argument:3	call	call SmackToBuffer(Smack *, unsigned long, unsigned long, unsigned long, unsigned long, const void *, unsigned long):argument:3	unsigned long	0	1	include/SmackMgr/SmackMgrInline.h	1		0	2f7f8301a9f7	keep	left and top of the buffer
 value:c:@S@_DDBLTFX@Ua@FI@dwFillColor	value	value (anonymous union at build/clangd/inc-lower/dx/ddraw.h)::dwFillColor	DWORD	0	1	include/SmackMgr/SmackMgrInline.h	1		0	6944a75c4363	keep	black
 nodest:FreeNodePool.h:FreeNodePool<T>():trivial-function-literal	nodest	FreeNodePool<T>(): trivial-function-literal		0	2	include/Utils/FreeNodePool.h	1		0	8c75be32502e	arithmetic	an empty pool, and the last node of a block
-nodest:FreeNodePool.h:Init(i32, i32):trivial-function-literal	nodest	Init(i32, i32): trivial-function-literal		1	1	include/Utils/FreeNodePool.h	1		0	ff09f06967c6	auto:pointer-arithmetic	
+nodest:FreeNodePool.h:Init(i32, i32):call-argument	nodest	Init(i32, i32): call-argument		1	1	include/Utils/FreeNodePool.h	1		0	58a6be7b8e38	pending	
 operand(<):c:FreeNodePool.h@ST>1#T@FreeNodePool@F@Init#I#I#@i/via:-[1]	operand(<)	operand(<) Init::i via -[1]	u32	1	1	include/Utils/FreeNodePool.h	1		0	ddedc25671cc	arithmetic	an empty pool, and the last node of a block
 value:c:@ST>1#T@FreeNodePool@FI@m_count	value	value FreeNodePool::m_count	i32	0	1	include/Utils/FreeNodePool.h	1		0	d9597cf4f8d2	arithmetic	an empty pool, and the last node of a block
 value:c:@ST>1#T@FreeNodePool@FI@m_linkOffset	value	value FreeNodePool::m_linkOffset	i32	0	1	include/Utils/FreeNodePool.h	1		0	c0e2c9fe1066	arithmetic	an empty pool, and the last node of a block
@@ -585,34 +585,183 @@ value:c:@S@CWwdSpatialMgr@FI@m_largeRegionHalfWidth/via:/[1]	value	value CWwdSpa
 value:c:@S@CWwdSpatialMgr@FI@m_smallRegionHalfHeight/via:/[1]	value	value CWwdSpatialMgr::m_smallRegionHalfHeight via /[1]	i32	2	1	include/Wwd/WwdSpatialMgr.h	1		0	7a4a8c42386f	arithmetic	half
 value:c:@S@CWwdSpatialMgr@FI@m_smallRegionHalfWidth/via:/[1]	value	value CWwdSpatialMgr::m_smallRegionHalfWidth via /[1]	i32	2	1	include/Wwd/WwdSpatialMgr.h	1		0	77b72fe351dd	arithmetic	half
 return:c:@S@CWwdSpatialMgr@F@DeactivateIfOutside#*$@S@CWwdGrid#&1$@S@tagRECT#I#I#*$@S@__POSITION#*$@S@CDynamic#*$@S@WwdRegion#I#	return	return CWwdSpatialMgr::DeactivateIfOutside(CWwdGrid *, const RECT &, i32, i32, POSITION, CDynamic *, WwdRegion *, WwdGameObjectFlags)	i32	0,1	2	include/Wwd/WwdSpatialMgrInline.h	1		0	1355023cd279	count/size	one object deactivated; the caller adds the results
-index:c:@S@zBitSet@F@body#1/via:>>[1]	index	index zBitSet::body() via >>[1]		5	3	include/ZTools/ztools.h	2		0	1f007bc4c198	arithmetic	bits to words of 32 bits, as the ZTools source spells it
+call:c:@F@memtest#*1v#i#:argument:2/via:/[1]	call	call memtest(const void *, size_t):argument:2 via /[1]	size_t	8	2	include/ZTools/ztools.h	1		0	76e29256dd87	pending	
+call:c:@S@zDList@F@move#I#:argument:1	call	call zDList::move(int):argument:1	int	1	1	include/ZTools/ztools.h	1		0	afebf55c856c	pending	
+call:c:@S@zDList@F@move#I#:argument:1/via:UNARY_OPERATOR	call	call zDList::move(int):argument:1 via UNARY_OPERATOR	int	-1	1	include/ZTools/ztools.h	1		0	77eb38b03b6d	pending	
+call:c:@S@zPTree@F@_trav#*FI(#*1C#*v#S3_)#S3_#*$@S@zPTreeNode#:argument:3	call	call zPTree::_trav(stvf_t, void *, zPTreeNode *):argument:3	zPTreeNode *	0	1	include/ZTools/ztools.h	1		0	568bc566d868	pending	
+call:c:@S@zSList@F@_clear#I#:argument:1	call	call zSList::_clear(int):argument:1	int	0,1	2	include/ZTools/ztools.h	1		0	88e07a12a85c	pending	
+extent:c:@S@zAVLpath@FI@descent	extent	extent zAVLpath::descent	int[32]	32	1	include/ZTools/ztools.h	1		0	c2049fc8c121	pending	
+extent:c:@S@zAVLpath@FI@ptr	extent	extent zAVLpath::ptr	zAVLnode *[32]	32	1	include/ZTools/ztools.h	1		0	3efa2165d2c9	pending	
+extent:c:@S@zDFA@FI@cset	extent	extent zDFA::cset	int[256]	256	1	include/ZTools/ztools.h	1		0	df8558f42a8d	pending	
+extent:c:@S@zNFA@FI@sets	extent	extent zNFA::sets	char *[20]	20	1	include/ZTools/ztools.h	1		0	d46dbbd4f73a	pending	
+index:c:@S@zAList@FI@body	index	index zAList::body		0	2	include/ZTools/ztools.h	1		0	7c576a25fa8e	auto:index-zero	
+index:c:@S@zAList@FI@body/via:-[1]	index	index zAList::body via -[1]		1	1	include/ZTools/ztools.h	1		0	dcf69e3d6da9	pending	
+index:c:@S@zPQbase@FI@heap	index	index zPQbase::heap		1	1	include/ZTools/ztools.h	1		0	a77b2bc45b1c	pending	
 index:c:ztools.h@S@zPTree@F@bit#*1C#I#S@s/via:>>[1]	index	index bit::s via >>[1]		3	1	include/ZTools/ztools.h	1		0	18748521fb1f	arithmetic	renamed from index:c:PTree.h@S@zPTree@F@bit#*1C#I#S@s/via:>>[1]. byte and bit of a position in the key
-nodest:ztools.h:geterr(void *, i32):trivial-function-literal	nodest	geterr(void *, i32): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	5b64eaaa03be	pending	
-nodest:ztools.h:operator+=(u32):trivial-function-literal	nodest	operator+=(u32): trivial-function-literal		1	1	include/ZTools/ztools.h	1		0	63f429a266c4	pending	
-operand(&):c:ztools.h@S@zBitSet@F@operator()#i#1@idx	operand(&)	operand(&) operator()::idx	u32	31	1	include/ZTools/ztools.h	1		0	bac2023e417e	pending	
-operand(&):c:ztools.h@S@zBitSet@F@operator+=#i#@idx	operand(&)	operand(&) operator+=::idx	u32	31	1	include/ZTools/ztools.h	1		0	d987f7a1fc55	pending	
+nodest:ztools.h:_rtrav(vf_t, void *, zBinTree::order, zBinTreeNode *):trivial-function-literal	nodest	_rtrav(vf_t, void *, zBinTree::order, zBinTreeNode *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	11fd63f837f6	pending	
+nodest:ztools.h:_set(const char *, int, int, int):trivial-function-literal	nodest	_set(const char *, int, int, int): trivial-function-literal		0	3	include/ZTools/ztools.h	1		0	c7b2708070d3	pending	
+nodest:ztools.h:_trav(vf_t, void *, zAVLTree::order, zAVLnode *):trivial-function-literal	nodest	_trav(vf_t, void *, zAVLTree::order, zAVLnode *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	a5ead10f59d3	pending	
+nodest:ztools.h:cleanup(zAVLnode *):trivial-function-literal	nodest	cleanup(zAVLnode *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	d10e602a8792	pending	
+nodest:ztools.h:cleanup(zPTreeNode *):trivial-function-literal	nodest	cleanup(zPTreeNode *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	b7d6179bd2a4	pending	
+nodest:ztools.h:draw(zAVLnode *, int, int, int):trivial-function-literal	nodest	draw(zAVLnode *, int, int, int): trivial-function-literal		0	3	include/ZTools/ztools.h	1		0	11fc2fb097d3	pending	
+nodest:ztools.h:draw(zBinTreeNode *, int, int, int):trivial-function-literal	nodest	draw(zBinTreeNode *, int, int, int): trivial-function-literal		0	4	include/ZTools/ztools.h	1		0	ab30fc950bd2	pending	
+nodest:ztools.h:draw(zPTreeNode *, int, int, int):trivial-function-literal	nodest	draw(zPTreeNode *, int, int, int): trivial-function-literal		0	4	include/ZTools/ztools.h	1		0	fb4a8b5dafb9	pending	
+nodest:ztools.h:dump(zBinTreeNode *):trivial-function-literal	nodest	dump(zBinTreeNode *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	b3b70730c667	pending	
+nodest:ztools.h:dump(zPTreeNode *):trivial-function-literal	nodest	dump(zPTreeNode *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	d6b433b0cb87	pending	
+nodest:ztools.h:dump(zTBinTreeNode *):trivial-function-literal	nodest	dump(zTBinTreeNode *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	827a616810fd	pending	
+nodest:ztools.h:extract(istream &, chandlerf_t, void *):trivial-function-literal	nodest	extract(istream &, chandlerf_t, void *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	74f3c1066a85	pending	
+nodest:ztools.h:format(int):trivial-function-literal	nodest	format(int): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	8384f4d447cc	pending	
+nodest:ztools.h:geterr(void *, int):trivial-function-literal	nodest	geterr(void *, int): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	06a385d0be7c	pending	
+nodest:ztools.h:operator void *():trivial-function-literal	nodest	operator void *(): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	1deda963c134	pending	
+nodest:ztools.h:process(const char *, chandlerf_t, void *):trivial-function-literal	nodest	process(const char *, chandlerf_t, void *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	b7b087882bde	pending	
+nodest:ztools.h:set(const char *, int, int, int):trivial-function-literal	nodest	set(const char *, int, int, int): trivial-function-literal		0	3	include/ZTools/ztools.h	1		0	a0d1f96c45de	pending	
+nodest:ztools.h:set(int, int, int, int, int, int):trivial-function-literal	nodest	set(int, int, int, int, int, int): trivial-function-literal		0	3	include/ZTools/ztools.h	1		0	e82525ce0578	pending	
+nodest:ztools.h:setstate(int, int, int, int, int):trivial-function-literal	nodest	setstate(int, int, int, int, int): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	73ca0c285891	pending	
+nodest:ztools.h:zBitSet(const char *, unsigned int):trivial-function-literal	nodest	zBitSet(const char *, unsigned int): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	b5b0781033cc	pending	
+nodest:ztools.h:zBitSet(unsigned int *, int, unsigned int):trivial-function-literal	nodest	zBitSet(unsigned int *, int, unsigned int): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	4761ebeb75a9	pending	
+nodest:ztools.h:zBitSet(unsigned int, unsigned int):trivial-function-literal	nodest	zBitSet(unsigned int, unsigned int): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	4e26e58400ad	pending	
+nodest:ztools.h:zDArray<T>(int, int):trivial-function-literal	nodest	zDArray<T>(int, int): trivial-function-literal		1	1	include/ZTools/ztools.h	1		0	7b7d78d684fb	pending	
+nodest:ztools.h:zDFA(const int *, int):trivial-function-literal	nodest	zDFA(const int *, int): trivial-function-literal		1	1	include/ZTools/ztools.h	1		0	50c503a3f150	pending	
+nodest:ztools.h:zDFA(const zNFA &, int):trivial-function-literal	nodest	zDFA(const zNFA &, int): trivial-function-literal		1	1	include/ZTools/ztools.h	1		0	c10cd920cd83	pending	
+nodest:ztools.h:zILStack():trivial-function-literal	nodest	zILStack(): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	63e584f73c9c	pending	
+nodest:ztools.h:zIQueue():trivial-function-literal	nodest	zIQueue(): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	285bc1242056	pending	
+nodest:ztools.h:zSilent(classemf_t):trivial-function-literal	nodest	zSilent(classemf_t): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	2bebcd824bab	pending	
+nodest:ztools.h:zSilent(zErrHandling *):trivial-function-literal	nodest	zSilent(zErrHandling *): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	3a7374d8bcc9	pending	
+nodest:ztools.h:zTimeInfo(const char *, int, int, int):trivial-function-literal	nodest	zTimeInfo(const char *, int, int, int): trivial-function-literal		0	3	include/ZTools/ztools.h	1		0	58f71b6b9e2b	pending	
+nodest:ztools.h:zTimeInfo(int, int, int):trivial-function-literal	nodest	zTimeInfo(int, int, int): trivial-function-literal		0	1	include/ZTools/ztools.h	1		0	09584624d86d	pending	
+operand(&):c:@S@zTBinTreeNode@FI@flags	operand(&)	operand(&) zTBinTreeNode::flags	unsigned short	3	1	include/ZTools/ztools.h	1		3	8e3eb8f07dec	pending	
+operand(&):c:ztools.h@S@zBitSet@F@operator()#i#1@i	operand(&)	operand(&) operator()::i	unsigned int	31	1	include/ZTools/ztools.h	1		0	dcc7fa9eacba	pending	
+operand(&):c:ztools.h@S@zBitSet@F@operator+=#i#@n	operand(&)	operand(&) operator+=::n	unsigned int	31	1	include/ZTools/ztools.h	1		0	a6b8e6374a69	pending	
+operand(&):c:ztools.h@S@zBitSet@F@operator-=#i#@n	operand(&)	operand(&) operator-=::n	unsigned int	31	1	include/ZTools/ztools.h	1		0	55e3129324af	pending	
 operand(&):c:ztools.h@S@zPTree@F@bit#*1C#I#S@n	operand(&)	operand(&) bit::n	int	7	1	include/ZTools/ztools.h	1		0	9cb4ca37d9b4	arithmetic	renamed from operand(&):c:PTree.h@S@zPTree@F@bit#*1C#I#S@n. byte and bit of a position in the key
-return:c:@S@zBitSet@F@operator()#i#1	return	return zBitSet::operator()(u32)	i32	0	1	include/ZTools/ztools.h	1		0	0a577005b51e	keep	the bit is not set
-return:c:@S@zBitSet@F@operator()#i#1/via:!=[0]/&[1]/<<[0]	return	return zBitSet::operator()(u32) via !=[0]/&[1]/<<[0]	i32	1	1	include/ZTools/ztools.h	1		0	de3ba4c0334e	arithmetic	one bit of a word
-return:c:@S@zBitSet@F@operator()#i#1/via:!=[1]	return	return zBitSet::operator()(u32) via !=[1]	i32	0	1	include/ZTools/ztools.h	1		0	3863efdb0dd4	keep	the bit is not set
+operand(<):c:@S@zDirectory@FI@cn/via:-[1]	operand(<)	operand(<) zDirectory::cn via -[1]	int	1	1	include/ZTools/ztools.h	1		0	98c2af039a98	pending	
+operand(<):c:ztools.h@S@zAVLnode@F@ptr#I#@a	operand(<)	operand(<) ptr::a	int	0	1	include/ZTools/ztools.h	1		0	8f56004e03db	auto:sign-test	
+operand(<):c:ztools.h@S@zBinTreeNode@F@ptr#I#@d	operand(<)	operand(<) ptr::d	int	0	1	include/ZTools/ztools.h	1		0	72bff3d03ed5	auto:sign-test	
+operand(<):c:ztools.h@S@zTBinTreeNode@F@ptr#I#@d	operand(<)	operand(<) ptr::d	int	0	1	include/ZTools/ztools.h	1		0	2588853e431b	auto:sign-test	
+operand(<):c:ztools.h@S@zTBinTreeNode@F@setthread#I#@d	operand(<)	operand(<) setthread::d	int	0	1	include/ZTools/ztools.h	1		0	a827fc723b40	auto:sign-test	
+operand(<):c:ztools.h@S@zTBinTreeNode@F@thread#I#@d	operand(<)	operand(<) thread::d	int	0	1	include/ZTools/ztools.h	1		0	38feebc9a71c	auto:sign-test	
+operand(<):c:ztools.h@S@zTBinTreeNode@F@unsetthread#I#@d	operand(<)	operand(<) unsetthread::d	int	0	1	include/ZTools/ztools.h	1		0	beff624252d5	auto:sign-test	
+operand(>):c:@S@zBitSet@F@members#1	operand(>)	operand(>) zBitSet::members()	unsigned int	1	2	include/ZTools/ztools.h	1		0	1078ff8363b2	pending	
+preprocessor:ztools.h	preprocessor	include/ZTools/ztools.h		32	1	include/ZTools/ztools.h	1		0	f62e66a025e0	pending	
+return:c:@S@zAList@F@current#1/via:CONDITIONAL_OPERATOR	return	return zAList::current() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	cc59b792c67c	pending	
+return:c:@S@zAList@F@first#1/via:CONDITIONAL_OPERATOR	return	return zAList::first() via CONDITIONAL_OPERATOR	int	1	1	include/ZTools/ztools.h	1		0	5a9b48669892	pending	
+return:c:@S@zAList@F@head#1/via:CONDITIONAL_OPERATOR	return	return zAList::head() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	00bb8fe03a88	pending	
+return:c:@S@zAList@F@last#1/via:CONDITIONAL_OPERATOR	return	return zAList::last() via CONDITIONAL_OPERATOR	int	1	1	include/ZTools/ztools.h	1		0	0d01c300f659	pending	
+return:c:@S@zAList@F@last#1/via:CONDITIONAL_OPERATOR/==[1]/-[1]	return	return zAList::last() via CONDITIONAL_OPERATOR/==[1]/-[1]	int	1	1	include/ZTools/ztools.h	1		0	59dbcf2ead33	pending	
+return:c:@S@zAList@F@setfirst#/via:CONDITIONAL_OPERATOR	return	return zAList::setfirst() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	3f41ba24d4a3	pending	
+return:c:@S@zAList@F@setlast#/via:CONDITIONAL_OPERATOR	return	return zAList::setlast() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	936e9784b7b7	pending	
+return:c:@S@zAList@F@tail#1/via:CONDITIONAL_OPERATOR	return	return zAList::tail() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	2ffa5b9874fd	pending	
+return:c:@S@zBitSet@F@operator()#i#1/via:CONDITIONAL_OPERATOR	return	return zBitSet::operator()(unsigned int) via CONDITIONAL_OPERATOR	int	0	1	include/ZTools/ztools.h	1		0	c755f14f28fc	pending	
+return:c:@S@zBitSet@F@operator()#i#1/via:CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR	return	return zBitSet::operator()(unsigned int) via CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR	int	0,1	2	include/ZTools/ztools.h	1		0	7b4648fc256a	pending	
+return:c:@S@zBitSet@F@operator()#i#1/via:CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR/&[0]/UNARY_OPERATOR/+[1]/>>[1]	return	return zBitSet::operator()(unsigned int) via CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR/&[0]/UNARY_OPERATOR/+[1]/>>[1]	int	5	1	include/ZTools/ztools.h	1		0	00014ed2e3cb	pending	
+return:c:@S@zBitSet@F@operator()#i#1/via:CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR/&[1]/<<[0]	return	return zBitSet::operator()(unsigned int) via CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR/&[1]/<<[0]	int	1	1	include/ZTools/ztools.h	1		0	66e7ac732d86	pending	
+return:c:@S@zBitSet@F@operator+=#i#/via:CONDITIONAL_OPERATOR/,[0]/|=[0]/UNARY_OPERATOR/+[1]/>>[1]	return	return zBitSet::operator+=(unsigned int) via CONDITIONAL_OPERATOR/,[0]/|=[0]/UNARY_OPERATOR/+[1]/>>[1]	zBitSet &	5	1	include/ZTools/ztools.h	1		0	a80e5be5b618	pending	
+return:c:@S@zBitSet@F@operator+=#i#/via:CONDITIONAL_OPERATOR/,[0]/|=[1]/<<[0]	return	return zBitSet::operator+=(unsigned int) via CONDITIONAL_OPERATOR/,[0]/|=[1]/<<[0]	zBitSet &	1	1	include/ZTools/ztools.h	1		0	a1c9da2db224	pending	
+return:c:@S@zBitSet@F@operator-=#i#/via:CONDITIONAL_OPERATOR/,[0]/&=[0]/UNARY_OPERATOR/+[1]/>>[1]	return	return zBitSet::operator-=(unsigned int) via CONDITIONAL_OPERATOR/,[0]/&=[0]/UNARY_OPERATOR/+[1]/>>[1]	zBitSet &	5	1	include/ZTools/ztools.h	1		0	cdf659041de5	pending	
+return:c:@S@zBitSet@F@operator-=#i#/via:CONDITIONAL_OPERATOR/,[0]/&=[1]/UNARY_OPERATOR/<<[0]	return	return zBitSet::operator-=(unsigned int) via CONDITIONAL_OPERATOR/,[0]/&=[1]/UNARY_OPERATOR/<<[0]	zBitSet &	1	1	include/ZTools/ztools.h	1		0	45f331dea2b3	pending	
+return:c:@S@zDFA@F@unpacked#1/via:+[1]	return	return zDFA::unpacked() via +[1]	int	3	1	include/ZTools/ztools.h	1		0	0167c59a707c	pending	
+return:c:@S@zDLCursor@F@current#1/via:CONDITIONAL_OPERATOR	return	return zDLCursor::current() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	6996396a7cef	pending	
+return:c:@S@zDLCursor@F@setfirst#/via:CONDITIONAL_OPERATOR	return	return zDLCursor::setfirst() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	9cb6ffc2b300	pending	
+return:c:@S@zDLCursor@F@setlast#/via:CONDITIONAL_OPERATOR	return	return zDLCursor::setlast() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	aa8ddea5dcbf	pending	
+return:c:@S@zDList@F@current#1/via:CONDITIONAL_OPERATOR	return	return zDList::current() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	4cab03eaa52e	pending	
+return:c:@S@zDList@F@head#1/via:CONDITIONAL_OPERATOR	return	return zDList::head() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	f6445d071ab6	pending	
+return:c:@S@zDList@F@setfirst#/via:CONDITIONAL_OPERATOR	return	return zDList::setfirst() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	be6a82c80729	pending	
+return:c:@S@zDList@F@setlast#/via:CONDITIONAL_OPERATOR	return	return zDList::setlast() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	353e4c16c05a	pending	
+return:c:@S@zDList@F@tail#1/via:CONDITIONAL_OPERATOR	return	return zDList::tail() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	f036baa29c5a	pending	
+return:c:@S@zDirectory@F@attribute#1/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	return	return zDirectory::attribute() via CONDITIONAL_OPERATOR/UNARY_OPERATOR	unsigned int	-1	1	include/ZTools/ztools.h	1		0	576e7b6ce884	pending	
+return:c:@S@zDirectory@F@filetime#1/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	return	return zDirectory::filetime() via CONDITIONAL_OPERATOR/UNARY_OPERATOR	time_t	-1	1	include/ZTools/ztools.h	1		0	83e5e5cf6822	pending	
+return:c:@S@zDirectory@F@first#/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	return	return zDirectory::first() via CONDITIONAL_OPERATOR/UNARY_OPERATOR	int	-1	1	include/ZTools/ztools.h	1		0	c0ecab0b3c1b	pending	
+return:c:@S@zDirectory@F@last#/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	return	return zDirectory::last() via CONDITIONAL_OPERATOR/UNARY_OPERATOR	int	-1	1	include/ZTools/ztools.h	1		0	f442e2d64d0b	pending	
+return:c:@S@zDirectory@F@name#1/via:CONDITIONAL_OPERATOR	return	return zDirectory::name() via CONDITIONAL_OPERATOR	char *	0	1	include/ZTools/ztools.h	1		0	5598e708dab3	pending	
+return:c:@S@zDirectory@F@next#/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	return	return zDirectory::next() via CONDITIONAL_OPERATOR/UNARY_OPERATOR	int	-1	1	include/ZTools/ztools.h	1		0	f04d235bc928	pending	
+return:c:@S@zDirectory@F@prev#/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	return	return zDirectory::prev() via CONDITIONAL_OPERATOR/UNARY_OPERATOR	int	-1	1	include/ZTools/ztools.h	1		0	d818d452bdca	pending	
+return:c:@S@zDirectory@F@size#1/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	return	return zDirectory::size() via CONDITIONAL_OPERATOR/UNARY_OPERATOR	long	-1	1	include/ZTools/ztools.h	1		0	61926360ebfb	pending	
+return:c:@S@zIAStack@F@pop#/via:CONDITIONAL_OPERATOR	return	return zIAStack::pop() via CONDITIONAL_OPERATOR	int	0	1	include/ZTools/ztools.h	1		0	e8c7f6ba833e	pending	
+return:c:@S@zIAStack@F@top#1/via:CONDITIONAL_OPERATOR	return	return zIAStack::top() via CONDITIONAL_OPERATOR	int	0	1	include/ZTools/ztools.h	1		0	165884724734	pending	
+return:c:@S@zPQbase@F@front#1	return	return zPQbase::front()	void *	0	2	include/ZTools/ztools.h	1		0	b4d630e13afa	pending	
 return:c:@S@zPTree@F@bit#*1C#I#S/via:&[1]/<<[0]	return	return zPTree::bit(const char *, int) via &[1]/<<[0]	int	1	1	include/ZTools/ztools.h	1		0	f3ed5a6f2f36	arithmetic	byte and bit of a position in the key
-unparsed:ztools.h	unparsed	include/ZTools/ztools.h		0	4	include/ZTools/ztools.h	1		0	74e88971a163	pending	
-value:c:@S@_zdvec@FI@initcount	value	value _zdvec::initcount	i32	0	1	include/ZTools/ztools.h	1		0	6f2e0d76b932	keep	no element is constructed
-value:c:@S@zMinErr@_quiet	value	value zMinErr::_quiet	i32	0,1	3	include/ZTools/ztools.h	2		0	09fcd076b0d8	keep	an i32 flag
+return:c:@S@zSLCursor@F@current#1/via:CONDITIONAL_OPERATOR	return	return zSLCursor::current() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	dc264e053b84	pending	
+return:c:@S@zSLCursor@F@empty#1/via:CONDITIONAL_OPERATOR	return	return zSLCursor::empty() via CONDITIONAL_OPERATOR	int	0,1	2	include/ZTools/ztools.h	1		0	d34ae57a8258	pending	
+return:c:@S@zSLCursor@F@next#/via:CONDITIONAL_OPERATOR	return	return zSLCursor::next() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	feb6cbe49d06	pending	
+return:c:@S@zSLCursor@F@next#/via:CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR	return	return zSLCursor::next() via CONDITIONAL_OPERATOR/CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	e5446d9987bf	pending	
+return:c:@S@zSLCursor@F@reset#/via:CONDITIONAL_OPERATOR	return	return zSLCursor::reset() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	b1d7c5f34497	pending	
+return:c:@S@zSList@F@empty#1/via:CONDITIONAL_OPERATOR	return	return zSList::empty() via CONDITIONAL_OPERATOR	int	0,1	2	include/ZTools/ztools.h	1		0	cd1403c914b4	pending	
+return:c:@S@zSList@F@head#1/via:CONDITIONAL_OPERATOR	return	return zSList::head() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	a86a5651268b	pending	
+return:c:@S@zSList@F@tail#1/via:CONDITIONAL_OPERATOR	return	return zSList::tail() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	cca9950720ec	pending	
+return:c:@S@zTBinTree@F@current#1/via:CONDITIONAL_OPERATOR	return	return zTBinTree::current() via CONDITIONAL_OPERATOR	void *	0	1	include/ZTools/ztools.h	1		0	cfd8441a6861	pending	
+return:c:@S@zTBinTreeNode@F@leaf#/via:==[1]	return	return zTBinTreeNode::leaf() via ==[1]	int	3	1	include/ZTools/ztools.h	1		0	b7c5f635f9b5	pending	
+unparsed:ztools.h	unparsed	include/ZTools/ztools.h		0,1	46	include/ZTools/ztools.h	1		0	7cad4db3a202	pending	
+value:c:@F@strchr	value	value strchr(const char *, int)	char *	0	1	include/ZTools/ztools.h	1	NULL=0	1	cbda5ac10c3a	pending	
+value:c:@S@_zdvec@FI@initcount	value	value _zdvec::initcount	int	0	2	include/ZTools/ztools.h	1		0	55c68f6bd0d3	pending	reopened (was keep; changed: sites) no element is constructed
+value:c:@S@zAList@FI@_current	value	value zAList::_current	int	0	2	include/ZTools/ztools.h	1		0	a4338a413929	pending	
+value:c:@S@zAList@FI@_current/via:-[1]	value	value zAList::_current via -[1]	int	1	1	include/ZTools/ztools.h	1		0	f9dc45d84e51	pending	
+value:c:@S@zAVLpath@FI@level	value	value zAVLpath::level	int	0	1	include/ZTools/ztools.h	1		0	13aea4d2bae0	pending	
+value:c:@S@zBinTree@FI@root	value	value zBinTree::root	zBinTreeNode *	0	1	include/ZTools/ztools.h	1		0	4d3343774242	pending	
+value:c:@S@zBitSet@F@members#1	value	value zBitSet::members()	unsigned int	1	6	include/ZTools/ztools.h	1		0	48098993349d	pending	
+value:c:@S@zBitSet@F@operator()#i#1	value	value zBitSet::operator()(unsigned int)	int	0	2	include/ZTools/ztools.h	1		0	140bb809bfaa	pending	
+value:c:@S@zDList@FI@root	value	value zDList::root	zDLNode *	0	1	include/ZTools/ztools.h	1		0	a9f6ae0d9255	pending	
+value:c:@S@zDirectory@FI@cn	value	value zDirectory::cn	int	0	1	include/ZTools/ztools.h	1		0	d60cbb6c17e2	pending	
+value:c:@S@zDirectory@FI@cn/via:-[1]	value	value zDirectory::cn via -[1]	int	1	1	include/ZTools/ztools.h	1		0	ad1a596a43e7	pending	
+value:c:@S@zILStack@FI@_count/via:CONDITIONAL_OPERATOR	value	value zILStack::_count via CONDITIONAL_OPERATOR	int	0	1	include/ZTools/ztools.h	1		0	aa424b397eb6	pending	
+value:c:@S@zILStack@FI@_count/via:CONDITIONAL_OPERATOR/-[1]	value	value zILStack::_count via CONDITIONAL_OPERATOR/-[1]	int	1	1	include/ZTools/ztools.h	1		0	0bbf57171ff5	pending	
+value:c:@S@zIQueue@FI@_count/via:CONDITIONAL_OPERATOR	value	value zIQueue::_count via CONDITIONAL_OPERATOR	int	0	1	include/ZTools/ztools.h	1		0	dfc00ba18d31	pending	
+value:c:@S@zIQueue@FI@_count/via:CONDITIONAL_OPERATOR/-[1]	value	value zIQueue::_count via CONDITIONAL_OPERATOR/-[1]	int	1	1	include/ZTools/ztools.h	1		0	2c65573f3188	pending	
+value:c:@S@zMinErr@_quiet	value	value zMinErr::_quiet	int	0,1	3	include/ZTools/ztools.h	2		0	09fcd076b0d8	keep	an i32 flag
 value:c:@S@zPTree@FI@preview	value	value zPTree::preview	int	0	1	include/ZTools/ztools.h	1		0	386e6d948589	keep	no preview: a flag of the tree
-value:c:ztools.h@MAX_DEDICATED	value	value MAX_DEDICATED	i32	32	1	include/ZTools/ztools.h	1		0	32de7366c333	auto:named-definition	
-value:c:ztools.h@S@_zdvec@F@realloc#I#I#@batch	value	value realloc::batch	i32	0	1	include/ZTools/ztools.h	1		0	045679b10ddf	pending	
-value:c:ztools.h@S@zBitSet@F@zBitSet#*1C#i#@minSize	value	value zBitSet::minSize	u32	0	1	include/ZTools/ztools.h	1		0	7f561a4ab737	pending	
-value:c:ztools.h@S@zBitSet@F@zBitSet#i#i#@sizehint	value	value zBitSet::sizehint	u32	0	1	include/ZTools/ztools.h	1		0	8314ccb91087	pending	
-value:c:ztools.h@S@zErrHandling@F@reseterr#I#@n	value	value reseterr::n	i32	0	1	include/ZTools/ztools.h	1		0	8be561f3dd2d	keep	renamed from value:c:Error.h@S@zErrHandling@F@reseterr#I#@n. default of the argument
-value:c:ztools.h@S@zErrHandling@F@zErrHandling#*$@S@zErrHandler#@p	value	value zErrHandling::p	zErrHandler *	0	1	include/ZTools/ztools.h	1		0	a64c7c03d3e1	auto:proven-replacement	
+value:c:@S@zPTree@FI@root	value	value zPTree::root	zPTreeNode *	0	1	include/ZTools/ztools.h	1		0	8dad5e72ad61	pending	
+value:c:@S@zSLink@FI@next	value	value zSLink::next	zSLink *	0	1	include/ZTools/ztools.h	1		0	170c8690b535	pending	
+value:c:@S@zTBinTree@FI@root	value	value zTBinTree::root	zTBinTreeNode *	0	1	include/ZTools/ztools.h	1		0	568c89796641	pending	
+value:c:ztools.h@CHUNK	value	value CHUNK	int	32	1	include/ZTools/ztools.h	1		0	3f043c3584ec	auto:named-definition	
+value:c:ztools.h@DAYS/via:*[1]	value	value DAYS via *[1]	long	24	1	include/ZTools/ztools.h	1		0	9468767bab48	pending	
+value:c:ztools.h@HOURS/via:*[1]	value	value HOURS via *[1]	long	60	1	include/ZTools/ztools.h	1		0	8fa3ca59d153	pending	
+value:c:ztools.h@MAXSTATES	value	value MAXSTATES	int	32	1	include/ZTools/ztools.h	1		0	fb1cecfd89c7	auto:named-definition	
+value:c:ztools.h@MAX_DEDICATED	value	value MAX_DEDICATED	int	32	1	include/ZTools/ztools.h	1		0	32de7366c333	auto:named-definition	
+value:c:ztools.h@MINUTES/via:*[1]	value	value MINUTES via *[1]	long	60	1	include/ZTools/ztools.h	1		0	d8966a8beece	pending	
+value:c:ztools.h@S@_zdvec@F@realloc#I#I#@batch	value	value realloc::batch	int	0	1	include/ZTools/ztools.h	1		0	045679b10ddf	pending	
+value:c:ztools.h@S@zAList@F@dump#I#1@contents	value	value dump::contents	int	0	1	include/ZTools/ztools.h	1		0	90956017e814	pending	
+value:c:ztools.h@S@zAList@F@reset#I#@n	value	value reset::n	int	0	1	include/ZTools/ztools.h	1		0	ed12efe11e8b	pending	
+value:c:ztools.h@S@zAVLTree@F@checkAVL#*$@S@zAVLnode#1@p	value	value checkAVL::p	zAVLnode *	0	1	include/ZTools/ztools.h	1		0	3021a5e7b8b6	pending	
+value:c:ztools.h@S@zAVLTree@F@draw#*$@S@zAVLnode#I#I#I#1@p	value	value draw::p	zAVLnode *	0	1	include/ZTools/ztools.h	1		0	258d1d3f50c1	pending	
+value:c:ztools.h@S@zAVLTree@F@dump#*$@S@zAVLnode#1@p	value	value dump::p	zAVLnode *	0	1	include/ZTools/ztools.h	1		0	740348a7e7de	pending	
+value:c:ztools.h@S@zDFA@F@setmode#I#@m	value	value setmode::m	int	0	1	include/ZTools/ztools.h	1		0	439348651545	pending	
+value:c:ztools.h@S@zErrHandling@F@reseterr#I#@n	value	value reseterr::n	int	0	1	include/ZTools/ztools.h	1		0	8be561f3dd2d	keep	renamed from value:c:Error.h@S@zErrHandling@F@reseterr#I#@n. default of the argument
+value:c:ztools.h@S@zErrHandling@F@zErrHandling#*$@S@zErrHandler#@p	value	value zErrHandling::p	zErrHandler *	0	1	include/ZTools/ztools.h	1		0	a64c7c03d3e1	pending	
+value:c:ztools.h@S@zNFA@F@zNFA#*1C#I#C#C#@longest	value	value zNFA::longest	int	1	1	include/ZTools/ztools.h	1		0	6e0812f3bc99	pending	
+value:c:ztools.h@S@zPQbase@F@zPQbase#*Fv(#*v)#*FI(#S2_#S2_)#$@S@zPtrColl@E@cleanup_behaviour#i#@allocchunk	value	value zPQbase::allocchunk	size_t	16	1	include/ZTools/ztools.h	1		0	1082427fe9d3	pending	
 value:c:ztools.h@S@zPtrColl@F@resetc#i#@v	value	value resetc::v	size_t	0	1	include/ZTools/ztools.h	1		0	7b897394517b	keep	renamed from value:c:PTree.h@S@zPtrColl@F@resetc#i#@v. default of the argument
+value:c:ztools.h@S@zSList@F@zSList#*Fv(#*v)#S2_#@item	value	value zSList::item	void *	0	1	include/ZTools/ztools.h	1		0	22c69daded68	pending	
+value:c:ztools.h@S@zTimeInfo@F@adjustby#I#I#@years	value	value adjustby::years	int	0	1	include/ZTools/ztools.h	1		0	8b66f924f528	pending	
+value:c:ztools.h@S@zTimeInfo@F@tod#I#@show_seconds	value	value tod::show_seconds	int	0	1	include/ZTools/ztools.h	1		0	bf8d929024e8	pending	
+value:c:ztools.h@SECONDS	value	value SECONDS	long	1	1	include/ZTools/ztools.h	1		0	3b831709984f	auto:named-definition	
+value:c:ztools.h@ST>1#T@zArray@F@zArray#I#I#*t0.0#@overflow	value	value zArray<T>::overflow	T *	0	1	include/ZTools/ztools.h	1		0	4717aad51799	pending	
+value:c:ztools.h@ST>1#T@zBDArray@F@zBDArray#I#I#I#@batch	value	value zBDArray<T>::batch	int	32	1	include/ZTools/ztools.h	1		0	257b58c906a8	pending	
+value:c:ztools.h@ST>1#T@zBDArray@F@zBDArray#I#I#I#@high	value	value zBDArray<T>::high	int	0	1	include/ZTools/ztools.h	1		0	c616e4a7205a	pending	
+value:c:ztools.h@ST>1#T@zBDArray@F@zBDArray#I#I#I#@low	value	value zBDArray<T>::low	int	0	1	include/ZTools/ztools.h	1		0	3a098f83bae6	pending	
 value:c:ztools.h@ST>1#T@zDArray@F@operator[]#I#@t	value	value operator[]::t	T *	0	2	include/ZTools/ztools.h	1		0	8038cbbf62a8	pending	
-value:c:ztools.h@ST>1#T@zDArray@F@zDArray#I#I#@hi	value	value zDArray<T>::hi	i32	0	1	include/ZTools/ztools.h	1		0	fecc2a087291	keep	renamed from value:c:ZDArray.h@ST>1#T@zDArray@F@zDArray#I#I#@hi. default of the argument
-value:c:ztools.h@ST>1#T@zDArray@F@zDArray#I#I#@lo	value	value zDArray<T>::lo	i32	0	1	include/ZTools/ztools.h	1		0	922a8d184088	keep	renamed from value:c:ZDArray.h@ST>1#T@zDArray@F@zDArray#I#I#@lo. default of the argument
+value:c:ztools.h@ST>1#T@zDArray@F@zDArray#I#I#@high	value	value zDArray<T>::high	int	0	1	include/ZTools/ztools.h	1		0	ddf7af6bee4f	pending	
+value:c:ztools.h@ST>1#T@zDArray@F@zDArray#I#I#@low	value	value zDArray<T>::low	int	0	1	include/ZTools/ztools.h	1		0	eeb1b735905b	pending	
 value:c:ztools.h@ST>1#T@zDArray@F@zDArray#I#I#@t	value	value zDArray<T>::t	T *	0	2	include/ZTools/ztools.h	1		0	bfc6670ce93c	keep	renamed from value:c:ZDArray.h@ST>1#T@zDArray@F@zDArray#I#I#@t. placement new of PlacementNew.h: two arguments the operator ignores
-value:c:ztools.h@ST>1#T@zDArray@F@~zDArray#@i/via:+[1]	value	value ~zDArray<T>::i via +[1]	i32	1	1	include/ZTools/ztools.h	1		0	2fa74a89086b	auto:loop-counter	
-value:c:ztools.h@UPB/via:*[0]	value	value UPB via *[0]	i32	8	1	include/ZTools/ztools.h	1		0	7f9c5518c8f9	auto:sizeof-arithmetic	
+value:c:ztools.h@ST>1#T@zDArray@F@~zDArray#@i	value	value ~zDArray<T>::i	int	1	1	include/ZTools/ztools.h	1		0	cf7d8aced550	auto:loop-counter	
+value:c:ztools.h@ST>1#T@zEArray@F@zEArray#I#I#*t0.0#@overflow	value	value zEArray<T>::overflow	T *	0	1	include/ZTools/ztools.h	1		0	80678a750c19	pending	
+value:c:ztools.h@ST>1#T@zGAList@F@reset#I#@n	value	value reset::n	int	0	1	include/ZTools/ztools.h	1		0	3fab7dc2ab1e	pending	
+value:c:ztools.h@ST>1#T@zGAList@F@traverse#*Fv(#*t0.0#*v)#S4_#@supplementary	value	value traverse::supplementary	void *	0	1	include/ZTools/ztools.h	1		0	f5f6da58cc30	pending	
+value:c:ztools.h@ST>1#T@zGAVLTree@F@traverse#*Fv(#*t0.0#*v)#S4_#$@S@zAVLTree@E@order#@supplementary	value	value traverse::supplementary	void *	0	1	include/ZTools/ztools.h	1		0	a0df701afea0	pending	
+value:c:ztools.h@ST>1#T@zGBinTree@F@r_traverse#*Fv(#*t0.0#*v)#S4_#$@S@zBinTree@E@order#1@supplementary	value	value r_traverse::supplementary	void *	0	1	include/ZTools/ztools.h	1		0	bdb5ae3829aa	pending	
+value:c:ztools.h@ST>1#T@zGBinTree@F@traverse#*Fv(#*t0.0#*v)#S4_#$@S@zBinTree@E@order#1@supplementary	value	value traverse::supplementary	void *	0	1	include/ZTools/ztools.h	1		0	c54f6061e84c	pending	
+value:c:ztools.h@ST>1#T@zGDList@F@traverse#*Fv(#*t0.0#*v)#S4_#1@supplementary	value	value traverse::supplementary	void *	0	1	include/ZTools/ztools.h	1		0	7daddf168ec0	pending	
+value:c:ztools.h@ST>1#T@zGHashTable@F@traverse#*Fv(#*t0.0#*v)#S4_#1@p	value	value traverse::p	void *	0	1	include/ZTools/ztools.h	1		0	18646f2ffb9f	pending	
+value:c:ztools.h@ST>1#T@zGHashTableDQ@F@traverse#*Fv(#*t0.0#*v)#S4_#1@p	value	value traverse::p	void *	0	1	include/ZTools/ztools.h	1		0	b1b95832f875	pending	
+value:c:ztools.h@ST>1#T@zGHashTableDS@F@traverse#*Fv(#*t0.0#*v)#S4_#1@p	value	value traverse::p	void *	0	1	include/ZTools/ztools.h	1		0	c8b54b7b672e	pending	
+value:c:ztools.h@ST>1#T@zGSList@F@traverse#*Fv(#*t0.0#*v)#S4_#@supplementary	value	value traverse::supplementary	void *	0	1	include/ZTools/ztools.h	1		0	29f50978a212	pending	
+value:c:ztools.h@ST>1#T@zGSList@F@zGSList#*t0.0#@a	value	value zGSList<T>::a	T *	0	1	include/ZTools/ztools.h	1		0	39c6525fb34e	pending	
+value:c:ztools.h@ST>1#T@zGTBTree@F@r_traverse#*Fv(#*t0.0#*v)#S4_#$@S@zTBinTree@E@order#1@supplementary	value	value r_traverse::supplementary	void *	0	1	include/ZTools/ztools.h	1		0	588fe063a2a7	pending	
+value:c:ztools.h@ST>1#T@zGTBTree@F@traverse#*Fv(#*t0.0#*v)#S4_#$@S@zTBinTree@E@order#1@supplementary	value	value traverse::supplementary	void *	0	1	include/ZTools/ztools.h	1		0	32a4f434be2e	pending	
+value:c:ztools.h@ST>1#T@zPriorityQueue@F@zPriorityQueue#*FI(#*t0.0#S2_)#$@S@zPtrColl@E@cleanup_behaviour#i#@cs	value	value zPriorityQueue<T>::cs	size_t	16	1	include/ZTools/ztools.h	1		0	e72df7b78acc	pending	
+value:c:ztools.h@ST>1#T@zQueue@F@zQueue#*t0.0#@a	value	value zQueue<T>::a	T *	0	1	include/ZTools/ztools.h	1		0	fb16a49d53cc	pending	
+value:c:ztools.h@ST>1#T@zStack@F@zStack#*t0.0#@a	value	value zStack<T>::a	T *	0	1	include/ZTools/ztools.h	1		0	250b802f14d2	pending	
+value:c:ztools.h@ST>1#T@zSymTab@F@traverse#*Fv(#*1C#*t0.0#*v)#S5_#@supplementary	value	value traverse::supplementary	void *	0	1	include/ZTools/ztools.h	1		0	cbc73dcc1ff4	pending	
+value:c:ztools.h@UB/via:*[0]	value	value UB via *[0]	int	8	1	include/ZTools/ztools.h	1		0	864a170a26a4	auto:sizeof-arithmetic	
+value:c:ztools.h@UPB/via:*[0]	value	value UPB via *[0]	int	8	1	include/ZTools/ztools.h	1		0	7f9c5518c8f9	auto:sizeof-arithmetic	
 call:c:@F@strtoul:argument:3	call	call strtoul(const char *, char **, int):argument:3	int	10	1	src/ButeMgr/ButeMgr.cpp	1		0	452cbc3fd597	keep	base ten of strtoul
 call:c:@S@ios@F@precision#I#:argument:1	call	call ios::precision(int):argument:1	int	100	2	src/ButeMgr/ButeMgr.cpp	1		0	dd76feda9e9a	keep	digits kept for a double, more than any has; not in the surviving text
 call:c:@S@istream@F@seekg#L#$@S@ios@E@seek_dir#:argument:1	call	call istream::seekg(streamoff, ios::seek_dir):argument:1	streamoff	0	1	src/ButeMgr/ButeMgr.cpp	1		0	323d151776fe	keep	offset 0 from the end or the start of the stream
@@ -4978,7 +5127,8 @@ return:c:@S@zBitSet@F@realloc#i#	return	return zBitSet::realloc(u32)	i32	0,1	2	s
 value:c:BitArray.cpp@S@zBitSet@F@realloc#i#@ndwords/via:+[0]/>>[1]	value	value realloc::ndwords via +[0]/>>[1]	i32	5	1	src/ZTools/BitArray.cpp	1		0	fd04353e754b	arithmetic	bits to words of 32 bits, as the ZTools source spells it
 value:c:BitArray.cpp@S@zBitSet@F@realloc#i#@ndwords/via:+[1]/!=[1]	value	value realloc::ndwords via +[1]/!=[1]	i32	0	1	src/ZTools/BitArray.cpp	1		0	fae5ce04577c	arithmetic	one word more for the remaining bits
 value:c:BitArray.cpp@S@zBitSet@F@realloc#i#@oldn/via:>>[1]	value	value realloc::oldn via >>[1]	u32	5	1	src/ZTools/BitArray.cpp	1		0	dc38764fa031	arithmetic	bits to words of 32 bits, as the ZTools source spells it
-call:c:@S@zBitSet@F@realloc#i#:argument:1/via:+[1]	call	call zBitSet::realloc(u32):argument:1 via +[1]	u32	1	1	src/ZTools/ZBitSetAdd.cpp	1		0	4a1c1f85cd04	arithmetic	room for bit idx is idx + 1 bits
+call:c:@S@zBitSet@F@realloc#i#:argument:1/via:+[1]	call	call zBitSet::realloc(unsigned int):argument:1 via +[1]	unsigned int	1	1	src/ZTools/ZBitSetAdd.cpp	1		0	4a1c1f85cd04	arithmetic	room for bit idx is idx + 1 bits
+index:c:@S@zBitSet@F@body#1/via:>>[1]	index	index zBitSet::body() via >>[1]		5	1	src/ZTools/ZBitSetAdd.cpp	1		0	fd097a9b8480	pending	reopened (was arithmetic; changed: sites) bits to words of 32 bits, as the ZTools source spells it
 nodest:ZBitSetAdd.cpp:extend(u32):trivial-function-literal	nodest	extend(u32): trivial-function-literal		1	1	src/ZTools/ZBitSetAdd.cpp	1		0	fb0602a9da6e	arithmetic	one bit of a word
 operand(&):c:ZBitSetAdd.cpp@S@zBitSet@F@extend#i#@idx	operand(&)	operand(&) extend::idx	u32	31	1	src/ZTools/ZBitSetAdd.cpp	1		0	24c35790f9fe	arithmetic	the place of a bit in its word of 32 bits
 value:c:ZBitSetAdd.cpp@S@zBitSet@F@operator+=#&1$@S@zBitSet#@i	value	value operator+=::i	i32	0	1	src/ZTools/ZBitSetAdd.cpp	1		0	b400d8244ddf	auto:loop-counter	
@@ -4993,8 +5143,8 @@ value:c:ZBitSetCt.cpp@S@zBitSet@F@zBitSet#i#i#@n/via:+[1]	value	value zBitSet::n
 value:c:ZBitSetCt.cpp@S@zBitSet@F@zBitSet#i#i#@slot/via:+[1]/>>[1]	value	value zBitSet::slot via +[1]/>>[1]	u32 *	5	1	src/ZTools/ZBitSetCt.cpp	1		0	6e1ce9f022cc	arithmetic	bits to words of 32 bits, as the ZTools source spells it
 operand(&):c:ZBitSetFixup.cpp@S@zBitSet@F@fixup#i#@nbits	operand(&)	operand(&) fixup::nbits	u32	31	1	src/ZTools/ZBitSetFixup.cpp	1		0	b8fb8551fdd5	arithmetic	the place of a bit in its word of 32 bits
 return:c:@S@zBitSet@F@fixup#i#	return	return zBitSet::fixup(u32)	i32	0,1	3	src/ZTools/ZBitSetFixup.cpp	1		0	58e521299859	keep	int 1 or 0 as the surviving declaration of zBitSet has its results
-value:c:@S@zBitSet@FI@max/via:+[0]/>>[1]	value	value zBitSet::max via +[0]/>>[1]	u32	5	1	src/ZTools/ZBitSetFixup.cpp	1		0	1df0bf2f6953	arithmetic	bits to words of 32 bits, as the ZTools source spells it
-value:c:@S@zBitSet@FI@max/via:+[1]/!=[1]	value	value zBitSet::max via +[1]/!=[1]	u32	0	1	src/ZTools/ZBitSetFixup.cpp	1		0	aeea2ca37220	arithmetic	a capacity of no bits
+value:c:@S@zBitSet@FI@max/via:+[0]/>>[1]	value	value zBitSet::max via +[0]/>>[1]	unsigned int	5	1	src/ZTools/ZBitSetFixup.cpp	1		0	1df0bf2f6953	arithmetic	bits to words of 32 bits, as the ZTools source spells it
+value:c:@S@zBitSet@FI@max/via:+[1]/!=[1]	value	value zBitSet::max via +[1]/!=[1]	unsigned int	0	1	src/ZTools/ZBitSetFixup.cpp	1		0	aeea2ca37220	arithmetic	a capacity of no bits
 index:c:ZBitSetParse.cpp@S@zBitSet@F@zBitSet#*1C#i#@band/via:>>[1]	index	index zBitSet::band via >>[1]		5	2	src/ZTools/ZBitSetParse.cpp	1		0	a1fe263a866d	arithmetic	bits to words of 32 bits, as the ZTools source spells it
 nodest:ZBitSetParse.cpp:zBitSet(const char *, u32):trivial-function-literal	nodest	zBitSet(const char *, u32): trivial-function-literal		0,1	11	src/ZTools/ZBitSetParse.cpp	1		0	c702be194699	arithmetic	decimal digits of a list of numbers
 operand(&):c:ZBitSetParse.cpp@S@zBitSet@F@zBitSet#*1C#i#@v	operand(&)	operand(&) zBitSet::v	u32	31	2	src/ZTools/ZBitSetParse.cpp	1		0	c7acf86b7c26	arithmetic	the place of a bit in its word of 32 bits
@@ -5008,7 +5158,7 @@ value:c:ZBitSetParse.cpp@S@zBitSet@F@zBitSet#*1C#i#@v/via:+[0]/*[1]	value	value 
 call:c:@S@istream@F@ipfx#I#:argument:1	call	call istream::ipfx(int):argument:1	int	0	1	src/ZTools/ZBitSetRead.cpp	1		0	7b4eb8f46567	keep	ipfx(0), the formatted-input prefix of iostream.h
 value:c:ZBitSetRead.cpp@F@operator>>#&$@S@istream#&$@S@zBitSet#@bit/via:UNARY_OPERATOR	value	value operator>>::bit via UNARY_OPERATOR	i32	-1	2	src/ZTools/ZBitSetRead.cpp	1		0	fc7d363ec0a7	keep	renamed from value:c:BitArrayStream.cpp@F@operator>>#&$@S@istream#&$@S@zBitSet#@bit/via:UNARY_OPERATOR. -1 stays when no number could be read
 value:c:ZBitSetWrite.cpp@F@operator<<#&$@S@ostream#&1$@S@zBitSet#@i	value	value operator<<::i	u32	0	1	src/ZTools/ZBitSetWrite.cpp	1		0	762d7c9f48a9	auto:loop-counter	
-value:c:@S@_zdvec@FI@initcount/via:+[1]	value	value _zdvec::initcount via +[1]	i32	1	1	src/ZTools/ZDVecCtDt.cpp	1		0	62412d3df7b0	arithmetic	elements from lo to hi
+value:c:@S@_zdvec@FI@initcount/via:+[1]	value	value _zdvec::initcount via +[1]	int	1	1	src/ZTools/ZDVecCtDt.cpp	1		0	62412d3df7b0	arithmetic	elements from lo to hi
 call:c:@F@realloc:argument:2/via:*[0]/+[1]	call	call realloc(void *, size_t):argument:2 via *[0]/+[1]	size_t	1	2	src/ZTools/ZDVecRealloc.cpp	1		0	f6b22446f071	arithmetic	elements from lo to hi
 return:c:@S@_zdvec@F@realloc#I#I#	return	return _zdvec::realloc(i32, i32)	i32	0	2	src/ZTools/ZDVecRealloc.cpp	1		0	54556d006b1d	keep	no memory
 value:c:@S@_zdvec@FI@init/via:+[1]/*[0]/+[1]	value	value _zdvec::init via +[1]/*[0]/+[1]	void *	1	1	src/ZTools/ZDVecRealloc.cpp	1		0	a3dd30d88f93	arithmetic	elements from lo to hi
@@ -5032,23 +5182,23 @@ value:c:deferr.cpp@S@zMinErr@F@catcher#*1C#I#S@e/via:/[1]	value	value catcher::e
 value:c:deferr.cpp@S@zMinErr@F@catcher#*1C#I#S@i	value	value catcher::i	i32	4,7	2	src/ZTools/errclass/deferr.cpp	1		0	571f429d4840	arithmetic	decimal digits of the error number and hexadecimal ones of the address
 extent:c:@S@zErrHandler@dl	extent	extent zErrHandler::dl	_dhandler[32]	32	1	src/ZTools/errclass/ehctdt.cpp	1		0	fdcc96ded743	count/size	handlers and message room
 value:c:@S@zErrHandler@FI@evalue	value	value zErrHandler::evalue	short	0	1	src/ZTools/errclass/ehctdt.cpp	1		0	dd798417790b	keep	no error yet, no handler yet
-value:c:@S@zErrHandler@ndh	value	value zErrHandler::ndh	i32	0	3	src/ZTools/errclass/ehctdt.cpp	3		0	9999d7328b8f	keep	no error yet, no handler yet
+value:c:@S@zErrHandler@ndh	value	value zErrHandler::ndh	int	0	3	src/ZTools/errclass/ehctdt.cpp	3		0	9999d7328b8f	keep	no error yet, no handler yet
 call:c:@F@strncat:argument:3	call	call strncat(char *, const char *, size_t):argument:3	size_t	79	1	src/ZTools/errclass/ehhandle.cpp	1		0	2fbe3fe593a9	count/size	handlers and message room
 extent:c:ehhandle.cpp@S@zErrHandler@F@handle#*v#*1C#I#@buf	extent	extent handle::buf	char[160]	160	1	src/ZTools/errclass/ehhandle.cpp	1		0	6207fe024b0d	count/size	handlers and message room
 value:c:ehhandle.cpp@S@zErrHandler@F@handle#*v#*1C#I#@rv/via:UNARY_OPERATOR	value	value handle::rv via UNARY_OPERATOR	i32	-1	2	src/ZTools/errclass/ehhandle.cpp	1		0	cc3133bbad27	keep	-1: no handler for this object
 call:c:@F@memmove:argument:3/via:*[0]/-[1]	call	call memmove(void *, const void *, size_t):argument:3 via *[0]/-[1]	size_t	1	1	src/ZTools/errclass/ehset.cpp	1		0	c76795018473	arithmetic	insert, remove and binary search in the table of handlers
 index:c:@S@zErrHandler@dl/via:+[1]	index	index zErrHandler::dl via +[1]		1	2	src/ZTools/errclass/ehset.cpp	1		0	365b8429a1b8	arithmetic	insert, remove and binary search in the table of handlers
 value:c:@S@_dhandler@FI@lasterr	value	value _dhandler::lasterr	short	0	1	src/ZTools/errclass/ehset.cpp	1		0	a26109a47e2d	keep	no error yet, no handler yet
-value:c:@S@zErrHandler@ndh/via:+[1]	value	value zErrHandler::ndh via +[1]	i32	1	1	src/ZTools/errclass/ehset.cpp	1		0	bc78e720a0ac	arithmetic	insert, remove and binary search in the table of handlers
-value:c:@S@zErrHandler@ndh/via:-[1]	value	value zErrHandler::ndh via -[1]	i32	1	1	src/ZTools/errclass/ehset.cpp	1		0	1d3508eb9f4c	arithmetic	insert, remove and binary search in the table of handlers
+value:c:@S@zErrHandler@ndh/via:+[1]	value	value zErrHandler::ndh via +[1]	int	1	1	src/ZTools/errclass/ehset.cpp	1		0	bc78e720a0ac	arithmetic	insert, remove and binary search in the table of handlers
+value:c:@S@zErrHandler@ndh/via:-[1]	value	value zErrHandler::ndh via -[1]	int	1	1	src/ZTools/errclass/ehset.cpp	1		0	1d3508eb9f4c	arithmetic	insert, remove and binary search in the table of handlers
 value:c:ehset.cpp@S@zErrHandler@F@set_ef#*v#*Fv(#*1C#I)#@rv/via:CONDITIONAL_OPERATOR/UNARY_OPERATOR	value	value set_ef::rv via CONDITIONAL_OPERATOR/UNARY_OPERATOR	i32	-1	1	src/ZTools/errclass/ehset.cpp	1		0	2b181329c60d	keep	-1: no handler for this object
 value:c:ehset.cpp@S@zErrHandler@F@set_ef#*v#*Fv(#*1C#I)#@rv/via:UNARY_OPERATOR	value	value set_ef::rv via UNARY_OPERATOR	i32	-1	1	src/ZTools/errclass/ehset.cpp	1		0	38ec73e37500	keep	-1: no handler for this object
 operand(<):c:ehsrch.cpp@S@zErrHandler@F@srch#*v#@cmp	operand(<)	operand(<) srch::cmp	long	0	1	src/ZTools/errclass/ehsrch.cpp	1		0	58614c7e755d	auto:sign-test	
 operand(<=):c:ehsrch.cpp@S@zErrHandler@F@srch#*v#@cmp	operand(<=)	operand(<=) srch::cmp	long	0	1	src/ZTools/errclass/ehsrch.cpp	1		0	51c218010242	auto:sign-test	
 operand(>=):c:ehsrch.cpp@S@zErrHandler@F@srch#*v#@hi	operand(>=)	operand(>=) srch::hi	i32	0	1	src/ZTools/errclass/ehsrch.cpp	1		0	3860a695e2ea	auto:sign-test	
 return:c:@S@zErrHandler@F@srch#*v#/via:UNARY_OPERATOR	return	return zErrHandler::srch(void *) via UNARY_OPERATOR	i32	-1	1	src/ZTools/errclass/ehsrch.cpp	1		0	b2daef9fff31	keep	-1: no handler for this object
-value:c:@S@zErrHandler@FI@slot/via:+[1]	value	value zErrHandler::slot via +[1]	i32	1	1	src/ZTools/errclass/ehsrch.cpp	1		0	fb84854510cc	arithmetic	insert, remove and binary search in the table of handlers
-value:c:@S@zErrHandler@FI@slot/via:/[1]	value	value zErrHandler::slot via /[1]	i32	2	1	src/ZTools/errclass/ehsrch.cpp	1		0	fe73682410b4	arithmetic	insert, remove and binary search in the table of handlers
+value:c:@S@zErrHandler@FI@slot/via:+[1]	value	value zErrHandler::slot via +[1]	int	1	1	src/ZTools/errclass/ehsrch.cpp	1		0	fb84854510cc	arithmetic	insert, remove and binary search in the table of handlers
+value:c:@S@zErrHandler@FI@slot/via:/[1]	value	value zErrHandler::slot via /[1]	int	2	1	src/ZTools/errclass/ehsrch.cpp	1		0	fe73682410b4	arithmetic	insert, remove and binary search in the table of handlers
 value:c:ehsrch.cpp@S@zErrHandler@F@srch#*v#@hi/via:-[1]	value	value srch::hi via -[1]	i32	1	2	src/ZTools/errclass/ehsrch.cpp	1		0	7df33425fdc8	arithmetic	insert, remove and binary search in the table of handlers
 value:c:ehsrch.cpp@S@zErrHandler@F@srch#*v#@lo	value	value srch::lo	i32	0	1	src/ZTools/errclass/ehsrch.cpp	1		0	23132d5125ea	auto:local-zero-init	
 value:c:ehsrch.cpp@S@zErrHandler@F@srch#*v#@lo/via:+[1]	value	value srch::lo via +[1]	i32	1	1	src/ZTools/errclass/ehsrch.cpp	1		0	a78f2ce0a681	arithmetic	insert, remove and binary search in the table of handlers

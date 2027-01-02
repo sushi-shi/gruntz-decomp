@@ -1095,15 +1095,15 @@ enumerator:MIDI_VOLUME_MAX	enumerator	MIDI_VOLUME_MAX	include/Dsndmgr/VolumeScal
 enumerator:VOLUME_PCT_MAX	enumerator	VOLUME_PCT_MAX	include/Dsndmgr/VolumeScale.h	45	ours				f1ed770c0f8d	keep	read with every reader and writer in the library; the name fits
 function:MidiVolumeToPercent	function	MidiVolumeToPercent	include/Dsndmgr/VolumeScale.h	1	ours			not judged: no retail address	0850474946ae	keep	read with every reader and writer in the library; the name fits
 function:PercentToMidiVolume	function	PercentToMidiVolume	include/Dsndmgr/VolumeScale.h	2	ours			not judged: no retail address	0850474946ae	keep	read with every reader and writer in the library; the name fits
-file:Enums.h	file	Enums.h	include/Enums.h	248	ours				d60079d85bab	keep	ours: the enum device of this tree
+file:Enums.h	file	Enums.h	include/Enums.h	220	ours				d60079d85bab	keep	ours: the enum device of this tree
 macro:AT	macro	AT	include/Enums.h	119	ours				b6a495f506f5	keep	ours: array element by enumerator
 macro:BIT	macro	BIT	include/Enums.h	0	ours				b6a495f506f5	keep	ours: bit by enumerator
-macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	113	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
+macro:GZ_ENUM_BEGIN	macro	GZ_ENUM_BEGIN	include/Enums.h	110	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
 macro:GZ_ENUM_BEGIN_SPLIT	macro	GZ_ENUM_BEGIN_SPLIT	include/Enums.h	8	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
 macro:GZ_ENUM_BITFIELD	macro	GZ_ENUM_BITFIELD	include/Enums.h	0	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
-macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	172	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
-macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	172	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
-macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	113	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
+macro:GZ_ENUM_CONST_BEGIN	macro	GZ_ENUM_CONST_BEGIN	include/Enums.h	171	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
+macro:GZ_ENUM_CONST_END	macro	GZ_ENUM_CONST_END	include/Enums.h	171	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
+macro:GZ_ENUM_END	macro	GZ_ENUM_END	include/Enums.h	110	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
 macro:GZ_ENUM_END_SPLIT	macro	GZ_ENUM_END_SPLIT	include/Enums.h	8	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
 macro:GZ_ENUM_FLAGS_BEGIN	macro	GZ_ENUM_FLAGS_BEGIN	include/Enums.h	28	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
 macro:GZ_ENUM_FLAGS_END	macro	GZ_ENUM_FLAGS_END	include/Enums.h	28	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
@@ -1113,10 +1113,10 @@ macro:GZ_ENUM_FORWARD_SPLIT	macro	GZ_ENUM_FORWARD_SPLIT	include/Enums.h	1	ours		
 macro:GZ_ENUM_PARAM	macro	GZ_ENUM_PARAM	include/Enums.h	36	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
 macro:GZ_ENUM_RETURN	macro	GZ_ENUM_RETURN	include/Enums.h	2	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
 macro:GZ_ENUM_STEPPED	macro	GZ_ENUM_STEPPED	include/Enums.h	2	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
-macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	34	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
+macro:GZ_ENUM_STORAGE	macro	GZ_ENUM_STORAGE	include/Enums.h	32	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
 macro:GZ_STRICT_ENUMS	macro	GZ_STRICT_ENUMS	include/Enums.h	3	ours				b6a495f506f5	keep	ours: the enum device of this tree, in the prefix all its macros share
 macro:HAS	macro	HAS	include/Enums.h	104	ours				b6a495f506f5	keep	ours: flag test over a flags enum
-macro:IDX	macro	IDX	include/Enums.h	2392	ours				b6a495f506f5	keep	ours: integer value of an enumerator
+macro:IDX	macro	IDX	include/Enums.h	2386	ours				b6a495f506f5	keep	ours: integer value of an enumerator
 file:Fader.h	file	Fader.h	include/FaderMgr/Fader.h	13	ours				c4cc6003d1b4	keep	holds CFader; proposal: move to include/DDrawMgr with the library
 class:CFader	class	CFader	include/FaderMgr/Fader.h	27	ours			not judged: no destructor or default constructor has a jump	5b1c828887c7	keep	inferred: CFaderMgr (quoted by retail) is its manager and CArray<CFader*> its container; no RTTI, the library is compiled without /GR
 field:CFader::m_cache	field	CFader::m_cache	include/FaderMgr/Fader.h	6	ours				eb5b35307e86	keep	the shade-table cache every fader builds its ramp in
@@ -8268,11 +8268,11 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
 typedef:b32	typedef	b32	include/Ints.h	4105	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	9726	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	9675	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u16	typedef	u16	include/Ints.h	559	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:u32	typedef	u32	include/Ints.h	1306	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as unsigned int
+typedef:u32	typedef	u32	include/Ints.h	1291	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as unsigned int
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	keep	ours: integer type of a stated width; no user
 typedef:u8	typedef	u8	include/Ints.h	889	ours				384d2ce2574b	keep	ours: integer type of a stated width
 file:BDefs.h	file	BDefs.h	include/Lith/BDefs.h	145	ours				f70edb6d4dfd	keep	inferred: SQR and ROUND stand together in the engine's bdefs.h; the case of the name is ours
@@ -11230,164 +11230,820 @@ file:WwdSpatialMgrInline.h	file	WwdSpatialMgrInline.h	include/Wwd/WwdSpatialMgrI
 file:WwdTileHandle.h	file	WwdTileHandle.h	include/Wwd/WwdTileHandle.h	139	ours				c8402e6b8633	keep	the special values of a tile handle
 enumerator:WWD_TILE_FILLED	enumerator	WWD_TILE_FILLED	include/Wwd/WwdTileHandle.h	14	editor	level-editor-labels.md			bb7ed7aad885	auto:editor	
 enumerator:WWD_TILE_IMAGE_SET_INDEX_MASK	enumerator	WWD_TILE_IMAGE_SET_INDEX_MASK	include/Wwd/WwdTileHandle.h	13	ours				8243c0639f75	keep	our name; meaning checked at its sites in this lane; sites in other lanes not re-read; no editor label or string names it
-file:ztools.h	file	ztools.h	include/ZTools/ztools.h	167	ours				a117e7512264	pending	
-class:_dhandler	class	_dhandler	include/ZTools/ztools.h	4	ours			not judged: no destructor or default constructor has a jump	0a01c956cef1	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-class:_zdvec	class	_zdvec	include/ZTools/ztools.h	4	rtti	RTTI class _zdvec		not judged: no destructor or default constructor has a jump	84d7b5ec8f7d	auto:rtti	
-class:_zvec	class	_zvec	include/ZTools/ztools.h	6	rtti	RTTI class _zvec		not judged: no destructor or default constructor has a jump	84d7b5ec8f7d	auto:rtti	
-class:zBitSet	class	zBitSet	include/ZTools/ztools.h	31	string	word in: zBitSet:		not judged: no destructor or default constructor has a jump	cff9ad488cc8	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
+file:ztools.h	file	ztools.h	include/ZTools/ztools.h	165	lineage	nolf-ztools-file			ba570931041e	auto:lineage	
+class:_NFAnfa	class	_NFAnfa	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:_NFAtransition	class	_NFAtransition	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:_dhandler	class	_dhandler	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+class:_zbdvec	class	_zbdvec	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:_zdvec	class	_zdvec	include/ZTools/ztools.h	6	rtti	RTTI class _zdvec		not judged: no destructor or default constructor has a jump	84d7b5ec8f7d	auto:rtti	
+class:_zvec	class	_zvec	include/ZTools/ztools.h	7	rtti	RTTI class _zvec		not judged: no destructor or default constructor has a jump	84d7b5ec8f7d	auto:rtti	
+class:zAList	class	zAList	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zAVLTree	class	zAVLTree	include/ZTools/ztools.h	12	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zAVLnode	class	zAVLnode	include/ZTools/ztools.h	15	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zAVLpath	class	zAVLpath	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zArray	class	zArray	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zBDArray	class	zBDArray	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zBinTree	class	zBinTree	include/ZTools/ztools.h	7	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zBinTreeNode	class	zBinTreeNode	include/ZTools/ztools.h	8	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zBitSet	class	zBitSet	include/ZTools/ztools.h	129	string	word in: zBitSet:		not judged: no destructor or default constructor has a jump	cff9ad488cc8	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
 class:zDArray	class	zDArray	include/ZTools/ztools.h	7	rtti	RTTI template zDArray		not judged: no destructor or default constructor has a jump	84d7b5ec8f7d	auto:rtti	
-class:zErrHandler	class	zErrHandler	include/ZTools/ztools.h	19	lineage	hs-error-owner-identity		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
-class:zErrHandling	class	zErrHandling	include/ZTools/ztools.h	22	rtti	RTTI class zErrHandling		not judged: no destructor or default constructor has a jump	84d7b5ec8f7d	auto:rtti	
-class:zMinErr	class	zMinErr	include/ZTools/ztools.h	9	lineage	reassess-zminerr-owner		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zDFA	class	zDFA	include/ZTools/ztools.h	3	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zDLCursor	class	zDLCursor	include/ZTools/ztools.h	3	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zDLNode	class	zDLNode	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zDList	class	zDList	include/ZTools/ztools.h	11	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zDirectory	class	zDirectory	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zEArray	class	zEArray	include/ZTools/ztools.h	3	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zErrHandler	class	zErrHandler	include/ZTools/ztools.h	33	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zErrHandling	class	zErrHandling	include/ZTools/ztools.h	36	rtti	RTTI class zErrHandling		not judged: no destructor or default constructor has a jump	84d7b5ec8f7d	auto:rtti	
+class:zFileName	class	zFileName	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGAList	class	zGAList	include/ZTools/ztools.h	5	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGAVLTree	class	zGAVLTree	include/ZTools/ztools.h	5	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGBinTree	class	zGBinTree	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGDLCursor	class	zGDLCursor	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGDList	class	zGDList	include/ZTools/ztools.h	5	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGHashTable	class	zGHashTable	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGHashTableDQ	class	zGHashTableDQ	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGHashTableDS	class	zGHashTableDS	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGSLCursor	class	zGSLCursor	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGSList	class	zGSList	include/ZTools/ztools.h	5	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zGTBTree	class	zGTBTree	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zHashTable	class	zHashTable	include/ZTools/ztools.h	5	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zIAStack	class	zIAStack	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zILStack	class	zILStack	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zIQueue	class	zIQueue	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zList	class	zList	include/ZTools/ztools.h	28	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zMinErr	class	zMinErr	include/ZTools/ztools.h	10	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zNFA	class	zNFA	include/ZTools/ztools.h	9	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zPQbase	class	zPQbase	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
 class:zPTree	class	zPTree	include/ZTools/ztools.h	16	rtti	RTTI class zPTree		fits	84d7b5ec8f7d	auto:rtti	
-class:zPTreeNode	class	zPTreeNode	include/ZTools/ztools.h	12	lineage	nolf-zptree-core-api		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
-class:zPtrColl	class	zPtrColl	include/ZTools/ztools.h	8	rtti	RTTI class zPtrColl		not judged: no destructor or default constructor has a jump	84d7b5ec8f7d	auto:rtti	
+class:zPTreeNode	class	zPTreeNode	include/ZTools/ztools.h	14	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zPriorityQueue	class	zPriorityQueue	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zPtrColl	class	zPtrColl	include/ZTools/ztools.h	38	rtti	RTTI class zPtrColl		not judged: no destructor or default constructor has a jump	84d7b5ec8f7d	auto:rtti	
+class:zQueue	class	zQueue	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zSLCursor	class	zSLCursor	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zSLFreeCache	class	zSLFreeCache	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zSLink	class	zSLink	include/ZTools/ztools.h	5	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zSList	class	zSList	include/ZTools/ztools.h	21	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zSilent	class	zSilent	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zStack	class	zStack	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
 class:zSymTab	class	zSymTab	include/ZTools/ztools.h	8	string	word in: zSymTab:		not judged: no destructor or default constructor has a jump	cff9ad488cc8	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-enum:zErrHandler::error_mode	enum	zErrHandler::error_mode	include/ZTools/ztools.h	4	ours				ca586cf8a7e9	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
-enum:zPtrColl::cleanup_behaviour	enum	zPtrColl::cleanup_behaviour	include/ZTools/ztools.h	5	ours				ca586cf8a7e9	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 }; enum marker_validity { suspect = 4 };
-enum:zPtrColl::marker_validity	enum	zPtrColl::marker_validity	include/ZTools/ztools.h	0	ours				ca586cf8a7e9	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 }; enum marker_validity { suspect = 4 };
-enumerator:ZVEC_NO_SCRATCH_ADDRESS	enumerator	ZVEC_NO_SCRATCH_ADDRESS	include/ZTools/ztools.h	1	ours				c2e7cd0a9c0a	keep	ours; the "no overflow storage" address that _zvec gets from the array classes
-enumerator:zErrHandler::error_mode::exception	enumerator	zErrHandler::error_mode::exception	include/ZTools/ztools.h	0	ours				c2e7cd0a9c0a	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
-enumerator:zErrHandler::error_mode::fcall	enumerator	zErrHandler::error_mode::fcall	include/ZTools/ztools.h	5	ours				c2e7cd0a9c0a	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
-enumerator:zErrHandler::error_mode::logging	enumerator	zErrHandler::error_mode::logging	include/ZTools/ztools.h	3	ours				c2e7cd0a9c0a	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
-enumerator:zErrHandler::error_mode::quickest	enumerator	zErrHandler::error_mode::quickest	include/ZTools/ztools.h	2	ours				c2e7cd0a9c0a	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
-enumerator:zPtrColl::cleanup_behaviour::active	enumerator	zPtrColl::cleanup_behaviour::active	include/ZTools/ztools.h	3	ours				c2e7cd0a9c0a	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
-enumerator:zPtrColl::cleanup_behaviour::none	enumerator	zPtrColl::cleanup_behaviour::none	include/ZTools/ztools.h	2	asset-key	"None"			05bc6890cea8	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
-enumerator:zPtrColl::cleanup_behaviour::passive	enumerator	zPtrColl::cleanup_behaviour::passive	include/ZTools/ztools.h	1	ours				c2e7cd0a9c0a	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
-enumerator:zPtrColl::marker_validity::suspect	enumerator	zPtrColl::marker_validity::suspect	include/ZTools/ztools.h	3	ours				c2e7cd0a9c0a	proven	ztools.h of the No One Lives Forever source: enum marker_validity { suspect = 4 };
-field:_dhandler::handler	field	_dhandler::handler	include/ZTools/ztools.h	4	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:_dhandler::lasterr	field	_dhandler::lasterr	include/ZTools/ztools.h	2	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:_dhandler::object	field	_dhandler::object	include/ZTools/ztools.h	2	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:_zdvec::init	field	_zdvec::init	include/ZTools/ztools.h	8	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:_zdvec::initcount	field	_zdvec::initcount	include/ZTools/ztools.h	8	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:_zvec::hi	field	_zvec::hi	include/ZTools/ztools.h	13	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:_zvec::lo	field	_zvec::lo	include/ZTools/ztools.h	17	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:_zvec::ovf	field	_zvec::ovf	include/ZTools/ztools.h	6	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:_zvec::size	field	_zvec::size	include/ZTools/ztools.h	12	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:_zvec::vec	field	_zvec::vec	include/ZTools/ztools.h	11	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zBitSet::_body	field	zBitSet::_body	include/ZTools/ztools.h	17	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zBitSet::max	field	zBitSet::max	include/ZTools/ztools.h	26	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zErrHandler::default_ef	field	zErrHandler::default_ef	include/ZTools/ztools.h	2	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zErrHandler::evalue	field	zErrHandler::evalue	include/ZTools/ztools.h	3	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zErrHandler::id	field	zErrHandler::id	include/ZTools/ztools.h	2	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zErrHandler::mode	field	zErrHandler::mode	include/ZTools/ztools.h	15	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zErrHandler::prevmode	field	zErrHandler::prevmode	include/ZTools/ztools.h	7	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zErrHandler::slot	field	zErrHandler::slot	include/ZTools/ztools.h	15	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zErrHandling::hp	field	zErrHandling::hp	include/ZTools/ztools.h	13	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTree::p	field	zPTree::p	include/ZTools/ztools.h	29	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTree::preview	field	zPTree::preview	include/ZTools/ztools.h	7	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTree::q	field	zPTree::q	include/ZTools/ztools.h	33	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTree::root	field	zPTree::root	include/ZTools/ztools.h	12	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTree::sbits	field	zPTree::sbits	include/ZTools/ztools.h	9	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTreeNode::body	field	zPTreeNode::body	include/ZTools/ztools.h	7	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTreeNode::index	field	zPTreeNode::index	include/ZTools/ztools.h	22	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTreeNode::left	field	zPTreeNode::left	include/ZTools/ztools.h	7	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTreeNode::right	field	zPTreeNode::right	include/ZTools/ztools.h	7	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPTreeNode::symbol	field	zPTreeNode::symbol	include/ZTools/ztools.h	12	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPtrColl::_count	field	zPtrColl::_count	include/ZTools/ztools.h	5	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPtrColl::dtor	field	zPtrColl::dtor	include/ZTools/ztools.h	3	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-field:zPtrColl::flags	field	zPtrColl::flags	include/ZTools/ztools.h	7	ours				0bf4ee8d65e7	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-function:ZVecNoScratch	function	ZVecNoScratch	include/ZTools/ztools.h	1	ours			not judged: no retail address	5d83d2b699c6	keep	ours: names the (void *) 1 that zDArray passes as its overflow slot in ztools.h; there it is a literal
-function:__caller_ip	function	__caller_ip	include/ZTools/ztools.h	2	lineage	reassess-zminerr-caller-ip-function		not judged: library object	6e2501856006	auto:lineage	
-function:__ip	function	__ip	include/ZTools/ztools.h	2	ours			not judged: library object	5d83d2b699c6	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-global:MAX_DEDICATED	global	MAX_DEDICATED	include/ZTools/ztools.h	3	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-global:UPB	global	UPB	include/ZTools/ztools.h	11	ours				b25883def5e0	pending	renamed from enumerator:UPB. reopened (was keep; changed: kind, owner) a const of ztools.h now: 8 * sizeof(unsigned*), after the quotation of the surviving source in image-font.md
-global:_zvec::ceh	global	_zvec::ceh	include/ZTools/ztools.h	2	lineage	reassess-zvec-static-error-mode			b938dc82428f	auto:lineage	
-global:zBitSet::ceh	global	zBitSet::ceh	include/ZTools/ztools.h	4	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zBitSet::defcap	global	zBitSet::defcap	include/ZTools/ztools.h	3	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandler::dl	global	zErrHandler::dl	include/ZTools/ztools.h	12	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandler::ndh	global	zErrHandler::ndh	include/ZTools/ztools.h	12	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandling::_badarg	global	zErrHandling::_badarg	include/ZTools/ztools.h	2	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandling::_exists	global	zErrHandling::_exists	include/ZTools/ztools.h	1	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandling::_inval	global	zErrHandling::_inval	include/ZTools/ztools.h	1	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandling::_nomem	global	zErrHandling::_nomem	include/ZTools/ztools.h	12	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandling::_nosuch	global	zErrHandling::_nosuch	include/ZTools/ztools.h	1	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandling::_nullparg	global	zErrHandling::_nullparg	include/ZTools/ztools.h	5	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandling::_overflow	global	zErrHandling::_overflow	include/ZTools/ztools.h	1	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zErrHandling::_range	global	zErrHandling::_range	include/ZTools/ztools.h	2	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zMinErr::_quiet	global	zMinErr::_quiet	include/ZTools/ztools.h	4	lineage	reassess-zminerr-quiet-storage			b938dc82428f	auto:lineage	
-global:zMinErr::caller_ip	global	zMinErr::caller_ip	include/ZTools/ztools.h	7	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zMinErr::ef	global	zMinErr::ef	include/ZTools/ztools.h	6	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-global:zPTree::ceh	global	zPTree::ceh	include/ZTools/ztools.h	2	ours				b25883def5e0	proven	ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
-method:_zdvec::get	method	_zdvec::get	include/ZTools/ztools.h	1	ours			fits	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:_zdvec::realloc	method	_zdvec::realloc	include/ZTools/ztools.h	1	lineage	reassess-zdvec-realloc-return		not judged: library object	4fc8f6a4e461	auto:lineage	
-method:_zvec::class_error_mode	method	_zvec::class_error_mode	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:_zvec::get	method	_zvec::get	include/ZTools/ztools.h	0	lineage	reassess-zvec-fixed-get		not judged: no retail address	4fc8f6a4e461	auto:lineage	
-method:_zvec::high	method	_zvec::high	include/ZTools/ztools.h	0	lineage	reassess-zvec-high-low		not judged: no retail address	4fc8f6a4e461	auto:lineage	
-method:_zvec::low	method	_zvec::low	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zBitSet::body	method	zBitSet::body	include/ZTools/ztools.h	10	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zBitSet::class_error_mode	method	zBitSet::class_error_mode	include/ZTools/ztools.h	0	lineage	hs-bitset-extra-mode		not judged: no retail address	4fc8f6a4e461	auto:lineage	
-method:zBitSet::extend	method	zBitSet::extend	include/ZTools/ztools.h	1	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zBitSet::fixup	method	zBitSet::fixup	include/ZTools/ztools.h	4	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zBitSet::realloc	method	zBitSet::realloc	include/ZTools/ztools.h	2	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zDArray::extend	method	zDArray::extend	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::callfunc	method	zErrHandler::callfunc	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::fast	method	zErrHandler::fast	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::geterr	method	zErrHandler::geterr	include/ZTools/ztools.h	2	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::handle	method	zErrHandler::handle	include/ZTools/ztools.h	2	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::log	method	zErrHandler::log	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::ok_set_ef	method	zErrHandler::ok_set_ef	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::prevstate	method	zErrHandler::prevstate	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::set_default_ef	method	zErrHandler::set_default_ef	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::set_ef	method	zErrHandler::set_ef	include/ZTools/ztools.h	2	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::setmode	method	zErrHandler::setmode	include/ZTools/ztools.h	3	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandler::srch	method	zErrHandler::srch	include/ZTools/ztools.h	2	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::callfunc	method	zErrHandling::callfunc	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::fast	method	zErrHandling::fast	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::geterr	method	zErrHandling::geterr	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::handle	method	zErrHandling::handle	include/ZTools/ztools.h	19	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::handle_inl	method	zErrHandling::handle_inl	include/ZTools/ztools.h	2	ours			fits	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::log	method	zErrHandling::log	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::ok_set_ef	method	zErrHandling::ok_set_ef	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::prevstate	method	zErrHandling::prevstate	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::reseterr	method	zErrHandling::reseterr	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::set_default_ef	method	zErrHandling::set_default_ef	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zErrHandling::set_ef	method	zErrHandling::set_ef	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zMinErr::caller	method	zMinErr::caller	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zMinErr::catcher	method	zMinErr::catcher	include/ZTools/ztools.h	2	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zMinErr::handle	method	zMinErr::handle	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zMinErr::handle_inl	method	zMinErr::handle_inl	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zMinErr::quiet	method	zMinErr::quiet	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zMinErr::set_erf	method	zMinErr::set_erf	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zMinErr::use_error_function	method	zMinErr::use_error_function	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTree::_trav	method	zPTree::_trav	include/ZTools/ztools.h	3	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTree::add	method	zPTree::add	include/ZTools/ztools.h	1	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTree::bit	method	zPTree::bit	include/ZTools/ztools.h	6	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTree::class_error_mode	method	zPTree::class_error_mode	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTree::cleanup	method	zPTree::cleanup	include/ZTools/ztools.h	4	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTree::clear	method	zPTree::clear	include/ZTools/ztools.h	6	ours			fits	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTree::diffpos	method	zPTree::diffpos	include/ZTools/ztools.h	2	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTree::insert	method	zPTree::insert	include/ZTools/ztools.h	1	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTree::lookup	method	zPTree::lookup	include/ZTools/ztools.h	1	ours			not judged: library object	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPTreeNode::ptr	method	zPTreeNode::ptr	include/ZTools/ztools.h	12	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::count	method	zPtrColl::count	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::decc	method	zPtrColl::decc	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::destroy	method	zPtrColl::destroy	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::destructor	method	zPtrColl::destructor	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::incc	method	zPtrColl::incc	include/ZTools/ztools.h	2	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::invalidate	method	zPtrColl::invalidate	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::leave	method	zPtrColl::leave	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::makevalid	method	zPtrColl::makevalid	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::noclean	method	zPtrColl::noclean	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::purge	method	zPtrColl::purge	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::resetc	method	zPtrColl::resetc	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zPtrColl::same	method	zPtrColl::same	include/ZTools/ztools.h	0	lineage	reassess-zptrcoll-same-placement		not judged: no retail address	4fc8f6a4e461	auto:lineage	
-method:zPtrColl::valid	method	zPtrColl::valid	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zSymTab::add	method	zSymTab::add	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zSymTab::dtf	method	zSymTab::dtf	include/ZTools/ztools.h	1	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zSymTab::insert	method	zSymTab::insert	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zSymTab::lookup	method	zSymTab::lookup	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-method:zSymTab::traverse	method	zSymTab::traverse	include/ZTools/ztools.h	0	ours			not judged: no retail address	e97018a0dd21	proven	ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
-typedef:dtorf_t	typedef	dtorf_t	include/ZTools/ztools.h	7	ours				c4dd4f891540	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-typedef:ehm_t	typedef	ehm_t	include/ZTools/ztools.h	6	ours				c4dd4f891540	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-typedef:erf_t	typedef	erf_t	include/ZTools/ztools.h	18	ours				c4dd4f891540	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-typedef:stvf_t	typedef	stvf_t	include/ZTools/ztools.h	3	ours				c4dd4f891540	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
-typedef:vf_t	typedef	vf_t	include/ZTools/ztools.h	0	ours				c4dd4f891540	proven	ztools.h (No One Lives Forever, blob 8f548108), word for word
+class:zTBinTree	class	zTBinTree	include/ZTools/ztools.h	10	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zTBinTreeNode	class	zTBinTreeNode	include/ZTools/ztools.h	9	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+class:zTimeInfo	class	zTimeInfo	include/ZTools/ztools.h	19	lineage	nolf-ztools-file		not judged: no destructor or default constructor has a jump	0cae79a73198	auto:lineage	
+enum:zAVLTree::direction	enum	zAVLTree::direction	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zAVLTree::order	enum	zAVLTree::order	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zBinTree::direction	enum	zBinTree::direction	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zBinTree::order	enum	zBinTree::order	include/ZTools/ztools.h	4	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zDirectory::sort_flag	enum	zDirectory::sort_flag	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zErrHandler::error_mode	enum	zErrHandler::error_mode	include/ZTools/ztools.h	4	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+enum:zFileName::zFileName_errors	enum	zFileName::zFileName_errors	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zHashTable::mode	enum	zHashTable::mode	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zList::position	enum	zList::position	include/ZTools/ztools.h	14	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zNFA::zNFA_tokens	enum	zNFA::zNFA_tokens	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zPtrColl::cleanup_behaviour	enum	zPtrColl::cleanup_behaviour	include/ZTools/ztools.h	26	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 }; enum marker_validity { suspect = 4 };
+enum:zPtrColl::marker_validity	enum	zPtrColl::marker_validity	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 }; enum marker_validity { suspect = 4 };
+enum:zSLCursor::position	enum	zSLCursor::position	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zTBinTree::direction	enum	zTBinTree::direction	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zTBinTree::node_pointers	enum	zTBinTree::node_pointers	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zTBinTree::order	enum	zTBinTree::order	include/ZTools/ztools.h	5	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zTBinTreeNode::zTBinTreeNode_flags	enum	zTBinTreeNode::zTBinTreeNode_flags	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enum:zTimeInfo::zTimeInfo_flags	enum	zTimeInfo::zTimeInfo_flags	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			68c36e04a6b7	auto:lineage	
+enumerator:zAVLTree::direction::higher	enumerator	zAVLTree::direction::higher	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zAVLTree::direction::lower	enumerator	zAVLTree::direction::lower	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zAVLTree::order::inorder	enumerator	zAVLTree::order::inorder	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zAVLTree::order::postorder	enumerator	zAVLTree::order::postorder	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zAVLTree::order::preorder	enumerator	zAVLTree::order::preorder	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zAVLTree::order::revorder	enumerator	zAVLTree::order::revorder	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zBinTree::direction::higher	enumerator	zBinTree::direction::higher	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zBinTree::direction::lower	enumerator	zBinTree::direction::lower	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zBinTree::order::inorder	enumerator	zBinTree::order::inorder	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zBinTree::order::postorder	enumerator	zBinTree::order::postorder	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zBinTree::order::preorder	enumerator	zBinTree::order::preorder	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zBinTree::order::revorder	enumerator	zBinTree::order::revorder	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zDirectory::sort_flag::nosort	enumerator	zDirectory::sort_flag::nosort	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zDirectory::sort_flag::sort	enumerator	zDirectory::sort_flag::sort	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zErrHandler::error_mode::exception	enumerator	zErrHandler::error_mode::exception	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+enumerator:zErrHandler::error_mode::fcall	enumerator	zErrHandler::error_mode::fcall	include/ZTools/ztools.h	5	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+enumerator:zErrHandler::error_mode::logging	enumerator	zErrHandler::error_mode::logging	include/ZTools/ztools.h	4	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+enumerator:zErrHandler::error_mode::quickest	enumerator	zErrHandler::error_mode::quickest	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+enumerator:zFileName::zFileName_errors::baddrive	enumerator	zFileName::zFileName_errors::baddrive	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zFileName::zFileName_errors::badext	enumerator	zFileName::zFileName_errors::badext	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zFileName::zFileName_errors::badname	enumerator	zFileName::zFileName_errors::badname	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zFileName::zFileName_errors::badpath	enumerator	zFileName::zFileName_errors::badpath	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zFileName::zFileName_errors::colon	enumerator	zFileName::zFileName_errors::colon	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zFileName::zFileName_errors::invalid	enumerator	zFileName::zFileName_errors::invalid	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zFileName::zFileName_errors::memory	enumerator	zFileName::zFileName_errors::memory	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zFileName::zFileName_errors::noname	enumerator	zFileName::zFileName_errors::noname	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zFileName::zFileName_errors::nullptr_	enumerator	zFileName::zFileName_errors::nullptr_	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zFileName::zFileName_errors::pathlength	enumerator	zFileName::zFileName_errors::pathlength	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zHashTable::mode::queueing	enumerator	zHashTable::mode::queueing	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zHashTable::mode::stacking	enumerator	zHashTable::mode::stacking	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zHashTable::mode::unique	enumerator	zHashTable::mode::unique	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zList::position::after	enumerator	zList::position::after	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zList::position::before	enumerator	zList::position::before	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zList::position::cur	enumerator	zList::position::cur	include/ZTools/ztools.h	6	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zList::position::listend	enumerator	zList::position::listend	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zList::position::liststart	enumerator	zList::position::liststart	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::character	enumerator	zNFA::zNFA_tokens::character	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::charset	enumerator	zNFA::zNFA_tokens::charset	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::closure	enumerator	zNFA::zNFA_tokens::closure	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::end	enumerator	zNFA::zNFA_tokens::end	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::error	enumerator	zNFA::zNFA_tokens::error	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::exclusion	enumerator	zNFA::zNFA_tokens::exclusion	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::lparen	enumerator	zNFA::zNFA_tokens::lparen	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::marker	enumerator	zNFA::zNFA_tokens::marker	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::null	enumerator	zNFA::zNFA_tokens::null	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::or_	enumerator	zNFA::zNFA_tokens::or_	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::posclosure	enumerator	zNFA::zNFA_tokens::posclosure	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::repeat	enumerator	zNFA::zNFA_tokens::repeat	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::rparen	enumerator	zNFA::zNFA_tokens::rparen	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zNFA::zNFA_tokens::zeroone	enumerator	zNFA::zNFA_tokens::zeroone	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zPtrColl::cleanup_behaviour::active	enumerator	zPtrColl::cleanup_behaviour::active	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
+enumerator:zPtrColl::cleanup_behaviour::none	enumerator	zPtrColl::cleanup_behaviour::none	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
+enumerator:zPtrColl::cleanup_behaviour::passive	enumerator	zPtrColl::cleanup_behaviour::passive	include/ZTools/ztools.h	19	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
+enumerator:zPtrColl::marker_validity::suspect	enumerator	zPtrColl::marker_validity::suspect	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	reopened (was proven; changed: provenance) ztools.h of the No One Lives Forever source: enum marker_validity { suspect = 4 };
+enumerator:zSLCursor::position::after	enumerator	zSLCursor::position::after	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zSLCursor::position::before	enumerator	zSLCursor::position::before	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTree::direction::higher	enumerator	zTBinTree::direction::higher	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTree::direction::lower	enumerator	zTBinTree::direction::lower	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTree::node_pointers::leftp	enumerator	zTBinTree::node_pointers::leftp	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTree::node_pointers::rightp	enumerator	zTBinTree::node_pointers::rightp	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTree::order::inorder	enumerator	zTBinTree::order::inorder	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTree::order::postorder	enumerator	zTBinTree::order::postorder	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTree::order::preorder	enumerator	zTBinTree::order::preorder	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTree::order::revorder	enumerator	zTBinTree::order::revorder	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTreeNode::zTBinTreeNode_flags::lthread	enumerator	zTBinTreeNode::zTBinTreeNode_flags::lthread	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTreeNode::zTBinTreeNode_flags::rthread	enumerator	zTBinTreeNode::zTBinTreeNode_flags::rthread	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTBinTreeNode::zTBinTreeNode_flags::tag	enumerator	zTBinTreeNode::zTBinTreeNode_flags::tag	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTimeInfo::zTimeInfo_flags::dayname	enumerator	zTimeInfo::zTimeInfo_flags::dayname	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTimeInfo::zTimeInfo_flags::hyphen	enumerator	zTimeInfo::zTimeInfo_flags::hyphen	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTimeInfo::zTimeInfo_flags::monthname	enumerator	zTimeInfo::zTimeInfo_flags::monthname	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTimeInfo::zTimeInfo_flags::not_us	enumerator	zTimeInfo::zTimeInfo_flags::not_us	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTimeInfo::zTimeInfo_flags::show_date	enumerator	zTimeInfo::zTimeInfo_flags::show_date	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTimeInfo::zTimeInfo_flags::show_second	enumerator	zTimeInfo::zTimeInfo_flags::show_second	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+enumerator:zTimeInfo::zTimeInfo_flags::show_time	enumerator	zTimeInfo::zTimeInfo_flags::show_time	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			a8980f0dadde	auto:lineage	
+field:_NFAnfa::final	field	_NFAnfa::final	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:_NFAnfa::initial	field	_NFAnfa::initial	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:_NFAnfa::lowest	field	_NFAnfa::lowest	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:_NFAtransition::edge	field	_NFAtransition::edge	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:_NFAtransition::next1	field	_NFAtransition::next1	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:_NFAtransition::next2	field	_NFAtransition::next2	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:_NFAtransition::val	field	_NFAtransition::val	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:_dhandler::handler	field	_dhandler::handler	include/ZTools/ztools.h	4	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:_dhandler::lasterr	field	_dhandler::lasterr	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:_dhandler::object	field	_dhandler::object	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:_zbdvec::chunk	field	_zbdvec::chunk	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:_zdvec::init	field	_zdvec::init	include/ZTools/ztools.h	8	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:_zdvec::initcount	field	_zdvec::initcount	include/ZTools/ztools.h	9	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:_zvec::hi	field	_zvec::hi	include/ZTools/ztools.h	14	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:_zvec::lo	field	_zvec::lo	include/ZTools/ztools.h	20	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:_zvec::ovf	field	_zvec::ovf	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:_zvec::size	field	_zvec::size	include/ZTools/ztools.h	14	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:_zvec::vec	field	_zvec::vec	include/ZTools/ztools.h	13	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zAList::_current	field	zAList::_current	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAList::body	field	zAList::body	include/ZTools/ztools.h	5	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAList::size	field	zAList::size	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAVLTree::cf	field	zAVLTree::cf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAVLTree::root	field	zAVLTree::root	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAVLnode::balance	field	zAVLnode::balance	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAVLnode::body	field	zAVLnode::body	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAVLnode::left	field	zAVLnode::left	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAVLnode::right	field	zAVLnode::right	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAVLpath::descent	field	zAVLpath::descent	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAVLpath::level	field	zAVLpath::level	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zAVLpath::ptr	field	zAVLpath::ptr	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zBinTree::cf	field	zBinTree::cf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zBinTree::root	field	zBinTree::root	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zBinTreeNode::body	field	zBinTreeNode::body	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zBinTreeNode::left	field	zBinTreeNode::left	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zBinTreeNode::right	field	zBinTreeNode::right	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zBitSet::_body	field	zBitSet::_body	include/ZTools/ztools.h	17	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zBitSet::max	field	zBitSet::max	include/ZTools/ztools.h	30	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zDFA::alphabet	field	zDFA::alphabet	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDFA::cset	field	zDFA::cset	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDFA::dstates	field	zDFA::dstates	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDFA::dtran	field	zDFA::dtran	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDFA::longest	field	zDFA::longest	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDFA::maxstates	field	zDFA::maxstates	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDFA::nstates	field	zDFA::nstates	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDLCursor::cp	field	zDLCursor::cp	include/ZTools/ztools.h	9	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDLCursor::thislist	field	zDLCursor::thislist	include/ZTools/ztools.h	11	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDLNode::body	field	zDLNode::body	include/ZTools/ztools.h	8	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDLNode::next	field	zDLNode::next	include/ZTools/ztools.h	5	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDLNode::prev	field	zDLNode::prev	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDList::cp	field	zDList::cp	include/ZTools/ztools.h	10	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDList::root	field	zDList::root	include/ZTools/ztools.h	16	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDirectory::cn	field	zDirectory::cn	include/ZTools/ztools.h	6	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDirectory::d	field	zDirectory::d	include/ZTools/ztools.h	9	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zDirectory::sf	field	zDirectory::sf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zErrHandler::default_ef	field	zErrHandler::default_ef	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zErrHandler::evalue	field	zErrHandler::evalue	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zErrHandler::id	field	zErrHandler::id	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zErrHandler::mode	field	zErrHandler::mode	include/ZTools/ztools.h	15	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zErrHandler::prevmode	field	zErrHandler::prevmode	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zErrHandler::slot	field	zErrHandler::slot	include/ZTools/ztools.h	15	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zErrHandling::hp	field	zErrHandling::hp	include/ZTools/ztools.h	13	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zFileName::_drive	field	zFileName::_drive	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zFileName::_ext	field	zFileName::_ext	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zFileName::_name	field	zFileName::_name	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zFileName::_path	field	zFileName::_path	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zFileName::epos	field	zFileName::epos	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zFileName::fn	field	zFileName::fn	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zFileName::forbid	field	zFileName::forbid	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zHashTable::_mode	field	zHashTable::_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zHashTable::cf	field	zHashTable::cf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zHashTable::hashfunc	field	zHashTable::hashfunc	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zHashTable::table	field	zHashTable::table	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zHashTable::tabsize	field	zHashTable::tabsize	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zIAStack::_count	field	zIAStack::_count	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zIAStack::alloc	field	zIAStack::alloc	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zIAStack::sp	field	zIAStack::sp	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zILStack::_count	field	zILStack::_count	include/ZTools/ztools.h	6	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zIQueue::_count	field	zIQueue::_count	include/ZTools/ztools.h	6	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::ccs	field	zNFA::ccs	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::cp	field	zNFA::cp	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::ct	field	zNFA::ct	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::cval	field	zNFA::cval	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::hc	field	zNFA::hc	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::invalid	field	zNFA::invalid	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::lastfactor	field	zNFA::lastfactor	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::laststate	field	zNFA::laststate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::lc	field	zNFA::lc	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::longest	field	zNFA::longest	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::maxstate	field	zNFA::maxstate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::mt	field	zNFA::mt	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::sets	field	zNFA::sets	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zNFA::state	field	zNFA::state	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zPQbase::cf	field	zPQbase::cf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zPQbase::chunk	field	zPQbase::chunk	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zPQbase::heap	field	zPQbase::heap	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zPQbase::spare	field	zPQbase::spare	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zPTree::p	field	zPTree::p	include/ZTools/ztools.h	29	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPTree::preview	field	zPTree::preview	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPTree::q	field	zPTree::q	include/ZTools/ztools.h	33	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPTree::root	field	zPTree::root	include/ZTools/ztools.h	12	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPTree::sbits	field	zPTree::sbits	include/ZTools/ztools.h	9	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPTreeNode::body	field	zPTreeNode::body	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPTreeNode::index	field	zPTreeNode::index	include/ZTools/ztools.h	22	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPTreeNode::left	field	zPTreeNode::left	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPTreeNode::right	field	zPTreeNode::right	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPTreeNode::symbol	field	zPTreeNode::symbol	include/ZTools/ztools.h	12	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPtrColl::_count	field	zPtrColl::_count	include/ZTools/ztools.h	5	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPtrColl::dtor	field	zPtrColl::dtor	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zPtrColl::flags	field	zPtrColl::flags	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			962756953264	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+field:zSLCursor::cp	field	zSLCursor::cp	include/ZTools/ztools.h	11	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSLCursor::list	field	zSLCursor::list	include/ZTools/ztools.h	9	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSLCursor::pp	field	zSLCursor::pp	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSLink::body	field	zSLink::body	include/ZTools/ztools.h	6	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSLink::next	field	zSLink::next	include/ZTools/ztools.h	5	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSList::cachedestructor	field	zSList::cachedestructor	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSList::dtor	field	zSList::dtor	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSList::last	field	zSList::last	include/ZTools/ztools.h	14	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSilent::func	field	zSilent::func	include/ZTools/ztools.h	4	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSilent::handler	field	zSilent::handler	include/ZTools/ztools.h	6	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zSilent::old	field	zSilent::old	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTBinTree::cf	field	zTBinTree::cf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTBinTree::cp	field	zTBinTree::cp	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTBinTree::root	field	zTBinTree::root	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTBinTreeNode::body	field	zTBinTreeNode::body	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTBinTreeNode::flags	field	zTBinTreeNode::flags	include/ZTools/ztools.h	6	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTBinTreeNode::left	field	zTBinTreeNode::left	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTBinTreeNode::right	field	zTBinTreeNode::right	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTimeInfo::dbuf	field	zTimeInfo::dbuf	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTimeInfo::last	field	zTimeInfo::last	include/ZTools/ztools.h	4	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTimeInfo::tbuf	field	zTimeInfo::tbuf	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			962756953264	auto:lineage	
+field:zTimeInfo::ts	field	zTimeInfo::ts	include/ZTools/ztools.h	8	lineage	nolf-ztools-file			962756953264	auto:lineage	
+function:__caller_ip	function	__caller_ip	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: library object	6e2501856006	auto:lineage	
+function:__ip	function	__ip	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: library object	6e2501856006	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+function:memrcmp	function	memrcmp	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	6e2501856006	auto:lineage	
+function:memtest	function	memtest	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	6e2501856006	auto:lineage	
+function:same_address	function	same_address	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	6e2501856006	auto:lineage	
+global:CHUNK	global	CHUNK	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:DAYS	global	DAYS	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:HOURS	global	HOURS	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:MAXSTATES	global	MAXSTATES	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:MAX_DEDICATED	global	MAX_DEDICATED	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+global:MINUTES	global	MINUTES	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:SECONDS	global	SECONDS	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:SVP	global	SVP	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:UB	global	UB	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:UPB	global	UPB	include/ZTools/ztools.h	11	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	renamed from enumerator:UPB. reopened (was keep; changed: kind, owner) a const of ztools.h now: 8 * sizeof(unsigned*), after the quotation of the surviving source in image-font.md
+global:_zvec::ceh	global	_zvec::ceh	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zAList::ceh	global	zAList::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zAList::chunk	global	zAList::chunk	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zAVLTree::ceh	global	zAVLTree::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zBinTree::ceh	global	zBinTree::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zBitSet::ceh	global	zBitSet::ceh	include/ZTools/ztools.h	4	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zBitSet::defcap	global	zBitSet::defcap	include/ZTools/ztools.h	5	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zDFA::ceh	global	zDFA::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zDList::ceh	global	zDList::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zDirectory::ceh	global	zDirectory::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zErrHandler::dl	global	zErrHandler::dl	include/ZTools/ztools.h	12	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zErrHandler::ndh	global	zErrHandler::ndh	include/ZTools/ztools.h	12	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zErrHandling::_badarg	global	zErrHandling::_badarg	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zErrHandling::_exists	global	zErrHandling::_exists	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zErrHandling::_inval	global	zErrHandling::_inval	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zErrHandling::_nomem	global	zErrHandling::_nomem	include/ZTools/ztools.h	13	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zErrHandling::_nosuch	global	zErrHandling::_nosuch	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zErrHandling::_nullparg	global	zErrHandling::_nullparg	include/ZTools/ztools.h	5	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zErrHandling::_overflow	global	zErrHandling::_overflow	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zErrHandling::_range	global	zErrHandling::_range	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zFileName::ceh	global	zFileName::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zFileName::dfa	global	zFileName::dfa	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zFileName::maxdrive	global	zFileName::maxdrive	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zHashTable::ceh	global	zHashTable::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zIAStack::block	global	zIAStack::block	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zIAStack::ceh	global	zIAStack::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zMinErr::_quiet	global	zMinErr::_quiet	include/ZTools/ztools.h	4	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zMinErr::caller_ip	global	zMinErr::caller_ip	include/ZTools/ztools.h	7	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zMinErr::ef	global	zMinErr::ef	include/ZTools/ztools.h	6	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zNFA::ceh	global	zNFA::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zPQbase::ceh	global	zPQbase::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zPTree::ceh	global	zPTree::ceh	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), the class static, word for word
+global:zSLink::cache	global	zSLink::cache	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zTBinTree::ceh	global	zTBinTree::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zTimeInfo::_flags	global	zTimeInfo::_flags	include/ZTools/ztools.h	6	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+global:zTimeInfo::ceh	global	zTimeInfo::ceh	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			b938dc82428f	auto:lineage	
+macro:CHUNK	macro	CHUNK	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			eda2dccb1952	auto:lineage	
+macro:SECSPERDAY	macro	SECSPERDAY	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			eda2dccb1952	auto:lineage	
+macro:export	macro	export	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			eda2dccb1952	auto:lineage	
+macro:nullptr	macro	nullptr	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			eda2dccb1952	auto:lineage	
+macro:or	macro	or	include/ZTools/ztools.h	1	lineage	nolf-ztools-file			eda2dccb1952	auto:lineage	
+method:_zbdvec::bget	method	_zbdvec::bget	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:_zdvec::get	method	_zdvec::get	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		fits	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:_zdvec::realloc	method	_zdvec::realloc	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	
+method:_zvec::class_error_mode	method	_zvec::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:_zvec::get	method	_zvec::get	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:_zvec::high	method	_zvec::high	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:_zvec::low	method	_zvec::low	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zAList::append	method	zAList::append	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::class_error_mode	method	zAList::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::clear	method	zAList::clear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::currency	method	zAList::currency	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::current	method	zAList::current	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::dump	method	zAList::dump	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::first	method	zAList::first	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::gethead	method	zAList::gethead	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::gettail	method	zAList::gettail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::head	method	zAList::head	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::insert	method	zAList::insert	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::last	method	zAList::last	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::merge	method	zAList::merge	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::move	method	zAList::move	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::prepend	method	zAList::prepend	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::remove	method	zAList::remove	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::reset	method	zAList::reset	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::setchunk	method	zAList::setchunk	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::setfirst	method	zAList::setfirst	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::setlast	method	zAList::setlast	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::sizedown	method	zAList::sizedown	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::sizeup	method	zAList::sizeup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::tail	method	zAList::tail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::traverse	method	zAList::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAList::update	method	zAList::update	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::_trav	method	zAVLTree::_trav	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::checkAVL	method	zAVLTree::checkAVL	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::class_error_mode	method	zAVLTree::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::cleanup	method	zAVLTree::cleanup	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::concat	method	zAVLTree::concat	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::concatenate	method	zAVLTree::concatenate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::depth	method	zAVLTree::depth	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::draw	method	zAVLTree::draw	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::dump	method	zAVLTree::dump	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::insert	method	zAVLTree::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::lookup	method	zAVLTree::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::max	method	zAVLTree::max	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::min	method	zAVLTree::min	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::remove	method	zAVLTree::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::rotate	method	zAVLTree::rotate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::seek	method	zAVLTree::seek	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLTree::traverse	method	zAVLTree::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLnode::ptr	method	zAVLnode::ptr	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLpath::pop	method	zAVLpath::pop	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zAVLpath::push	method	zAVLpath::push	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zArray::recover	method	zArray::recover	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBDArray::extend	method	zBDArray::extend	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::_rtrav	method	zBinTree::_rtrav	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::_trav	method	zBinTree::_trav	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::class_error_mode	method	zBinTree::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::cleanup	method	zBinTree::cleanup	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::clear	method	zBinTree::clear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::draw	method	zBinTree::draw	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::dump	method	zBinTree::dump	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::insert	method	zBinTree::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::lookup	method	zBinTree::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::max	method	zBinTree::max	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::min	method	zBinTree::min	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::remove	method	zBinTree::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTree::seek	method	zBinTree::seek	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTreeNode::leaf	method	zBinTreeNode::leaf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTreeNode::ptr	method	zBinTreeNode::ptr	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBinTreeNode::reverse	method	zBinTreeNode::reverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBitSet::bitcount	method	zBitSet::bitcount	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBitSet::body	method	zBitSet::body	include/ZTools/ztools.h	14	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zBitSet::class_error_mode	method	zBitSet::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBitSet::dump	method	zBitSet::dump	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBitSet::equal	method	zBitSet::equal	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBitSet::extend	method	zBitSet::extend	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zBitSet::fixup	method	zBitSet::fixup	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zBitSet::members	method	zBitSet::members	include/ZTools/ztools.h	8	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBitSet::realloc	method	zBitSet::realloc	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zBitSet::set_default_capacity	method	zBitSet::set_default_capacity	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zBitSet::subset	method	zBitSet::subset	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDArray::extend	method	zDArray::extend	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zDFA::characters	method	zDFA::characters	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::class_error_mode	method	zDFA::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::dump	method	zDFA::dump	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::export_	method	zDFA::export_	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::extract	method	zDFA::extract	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::find_charset	method	zDFA::find_charset	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::format	method	zDFA::format	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::pack	method	zDFA::pack	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::packed	method	zDFA::packed	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::process	method	zDFA::process	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::realloc	method	zDFA::realloc	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::setmode	method	zDFA::setmode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::states	method	zDFA::states	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::store	method	zDFA::store	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::store_as_is	method	zDFA::store_as_is	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::store_size	method	zDFA::store_size	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::subset_construction	method	zDFA::subset_construction	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDFA::unpacked	method	zDFA::unpacked	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::current	method	zDLCursor::current	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::empty	method	zDLCursor::empty	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::first	method	zDLCursor::first	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::insert	method	zDLCursor::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::insync	method	zDLCursor::insync	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::last	method	zDLCursor::last	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::move	method	zDLCursor::move	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::remove	method	zDLCursor::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::setfirst	method	zDLCursor::setfirst	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::setlast	method	zDLCursor::setlast	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::sync	method	zDLCursor::sync	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::update	method	zDLCursor::update	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDLCursor::valid	method	zDLCursor::valid	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::class_error_mode	method	zDList::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::cleanup	method	zDList::cleanup	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::clear	method	zDList::clear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::current	method	zDList::current	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::first	method	zDList::first	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::gethead	method	zDList::gethead	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::gettail	method	zDList::gettail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::head	method	zDList::head	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::insert	method	zDList::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::last	method	zDList::last	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::merge	method	zDList::merge	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::move	method	zDList::move	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::remove	method	zDList::remove	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::setfirst	method	zDList::setfirst	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::setlast	method	zDList::setlast	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::tail	method	zDList::tail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::traverse	method	zDList::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDList::update	method	zDList::update	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::attribute	method	zDirectory::attribute	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::class_error_mode	method	zDirectory::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::cmp	method	zDirectory::cmp	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::count	method	zDirectory::count	include/ZTools/ztools.h	10	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::filetime	method	zDirectory::filetime	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::first	method	zDirectory::first	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::last	method	zDirectory::last	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::name	method	zDirectory::name	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::next	method	zDirectory::next	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::open_nosort	method	zDirectory::open_nosort	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::open_sort	method	zDirectory::open_sort	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::prev	method	zDirectory::prev	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zDirectory::size	method	zDirectory::size	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zEArray::extend	method	zEArray::extend	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zEArray::recover	method	zEArray::recover	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zErrHandler::callfunc	method	zErrHandler::callfunc	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::fast	method	zErrHandler::fast	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::geterr	method	zErrHandler::geterr	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::handle	method	zErrHandler::handle	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::log	method	zErrHandler::log	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::ok_set_ef	method	zErrHandler::ok_set_ef	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::prevstate	method	zErrHandler::prevstate	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::set_default_ef	method	zErrHandler::set_default_ef	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::set_ef	method	zErrHandler::set_ef	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::setmode	method	zErrHandler::setmode	include/ZTools/ztools.h	16	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandler::srch	method	zErrHandler::srch	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::callfunc	method	zErrHandling::callfunc	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::fast	method	zErrHandling::fast	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::geterr	method	zErrHandling::geterr	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::handle	method	zErrHandling::handle	include/ZTools/ztools.h	20	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::handle_inl	method	zErrHandling::handle_inl	include/ZTools/ztools.h	3	lineage	nolf-ztools-file		fits	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::log	method	zErrHandling::log	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::ok_set_ef	method	zErrHandling::ok_set_ef	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::prevstate	method	zErrHandling::prevstate	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::reseterr	method	zErrHandling::reseterr	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::set_default_ef	method	zErrHandling::set_default_ef	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zErrHandling::set_ef	method	zErrHandling::set_ef	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zFileName::attribute	method	zFileName::attribute	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::build	method	zFileName::build	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::class_error_mode	method	zFileName::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::drive	method	zFileName::drive	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::errpos	method	zFileName::errpos	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::exists	method	zFileName::exists	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::ext	method	zFileName::ext	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::get	method	zFileName::get	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::name	method	zFileName::name	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::parse	method	zFileName::parse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::path	method	zFileName::path	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::size	method	zFileName::size	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zFileName::time	method	zFileName::time	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::append	method	zGAList::append	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::current	method	zGAList::current	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::dtf	method	zGAList::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::gethead	method	zGAList::gethead	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::gettail	method	zGAList::gettail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::head	method	zGAList::head	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::insert	method	zGAList::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::merge	method	zGAList::merge	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::next	method	zGAList::next	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::prepend	method	zGAList::prepend	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::prev	method	zGAList::prev	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::remove	method	zGAList::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::reset	method	zGAList::reset	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::setfirst	method	zGAList::setfirst	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::setlast	method	zGAList::setlast	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::tail	method	zGAList::tail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::traverse	method	zGAList::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAList::update	method	zGAList::update	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAVLTree::concatenate	method	zGAVLTree::concatenate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAVLTree::dtf	method	zGAVLTree::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAVLTree::insert	method	zGAVLTree::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAVLTree::lookup	method	zGAVLTree::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAVLTree::max	method	zGAVLTree::max	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAVLTree::min	method	zGAVLTree::min	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAVLTree::remove	method	zGAVLTree::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAVLTree::seek	method	zGAVLTree::seek	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGAVLTree::traverse	method	zGAVLTree::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGBinTree::dtf	method	zGBinTree::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGBinTree::insert	method	zGBinTree::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGBinTree::lookup	method	zGBinTree::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGBinTree::max	method	zGBinTree::max	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGBinTree::min	method	zGBinTree::min	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGBinTree::r_traverse	method	zGBinTree::r_traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGBinTree::remove	method	zGBinTree::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGBinTree::seek	method	zGBinTree::seek	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGBinTree::traverse	method	zGBinTree::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDLCursor::current	method	zGDLCursor::current	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDLCursor::insert	method	zGDLCursor::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDLCursor::move	method	zGDLCursor::move	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDLCursor::next	method	zGDLCursor::next	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDLCursor::prev	method	zGDLCursor::prev	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDLCursor::remove	method	zGDLCursor::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDLCursor::setfirst	method	zGDLCursor::setfirst	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDLCursor::setlast	method	zGDLCursor::setlast	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDLCursor::update	method	zGDLCursor::update	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::append	method	zGDList::append	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::current	method	zGDList::current	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::dtf	method	zGDList::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::gethead	method	zGDList::gethead	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::gettail	method	zGDList::gettail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::head	method	zGDList::head	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::insert	method	zGDList::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::next	method	zGDList::next	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::prepend	method	zGDList::prepend	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::prev	method	zGDList::prev	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::remove	method	zGDList::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::setfirst	method	zGDList::setfirst	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::setlast	method	zGDList::setlast	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::tail	method	zGDList::tail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::traverse	method	zGDList::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGDList::update	method	zGDList::update	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTable::dtf	method	zGHashTable::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTable::insert	method	zGHashTable::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTable::lookup	method	zGHashTable::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTable::remove	method	zGHashTable::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTable::traverse	method	zGHashTable::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDQ::dtf	method	zGHashTableDQ::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDQ::insert	method	zGHashTableDQ::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDQ::lookup	method	zGHashTableDQ::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDQ::remove	method	zGHashTableDQ::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDQ::traverse	method	zGHashTableDQ::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDS::dtf	method	zGHashTableDS::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDS::insert	method	zGHashTableDS::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDS::lookup	method	zGHashTableDS::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDS::remove	method	zGHashTableDS::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGHashTableDS::traverse	method	zGHashTableDS::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSLCursor::current	method	zGSLCursor::current	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSLCursor::insert	method	zGSLCursor::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSLCursor::next	method	zGSLCursor::next	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSLCursor::remove	method	zGSLCursor::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSLCursor::reset	method	zGSLCursor::reset	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSList::append	method	zGSList::append	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSList::dtf	method	zGSList::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSList::gethead	method	zGSList::gethead	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSList::head	method	zGSList::head	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSList::prepend	method	zGSList::prepend	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSList::tail	method	zGSList::tail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGSList::traverse	method	zGSList::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::dtf	method	zGTBTree::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::insert	method	zGTBTree::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::lookup	method	zGTBTree::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::max	method	zGTBTree::max	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::min	method	zGTBTree::min	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::next	method	zGTBTree::next	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::prev	method	zGTBTree::prev	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::r_traverse	method	zGTBTree::r_traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::remove	method	zGTBTree::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::seek	method	zGTBTree::seek	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zGTBTree::traverse	method	zGTBTree::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::class_error_mode	method	zHashTable::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::clear	method	zHashTable::clear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::default_hash	method	zHashTable::default_hash	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::insert	method	zHashTable::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::lookup	method	zHashTable::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::merge	method	zHashTable::merge	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::pow2	method	zHashTable::pow2	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::remove	method	zHashTable::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::report	method	zHashTable::report	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zHashTable::traverse	method	zHashTable::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIAStack::class_error_mode	method	zIAStack::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIAStack::count	method	zIAStack::count	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIAStack::pop	method	zIAStack::pop	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIAStack::push	method	zIAStack::push	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIAStack::realloc	method	zIAStack::realloc	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIAStack::setblock	method	zIAStack::setblock	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIAStack::top	method	zIAStack::top	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zILStack::count	method	zILStack::count	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zILStack::dtf	method	zILStack::dtf	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zILStack::pop	method	zILStack::pop	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zILStack::push	method	zILStack::push	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zILStack::top	method	zILStack::top	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIQueue::count	method	zIQueue::count	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIQueue::dequeue	method	zIQueue::dequeue	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIQueue::dtf	method	zIQueue::dtf	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIQueue::enqueue	method	zIQueue::enqueue	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zIQueue::front	method	zIQueue::front	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zList::empty	method	zList::empty	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zMinErr::caller	method	zMinErr::caller	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zMinErr::catcher	method	zMinErr::catcher	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zMinErr::handle	method	zMinErr::handle	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zMinErr::handle_inl	method	zMinErr::handle_inl	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zMinErr::quiet	method	zMinErr::quiet	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zMinErr::set_erf	method	zMinErr::set_erf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zMinErr::use_error_function	method	zMinErr::use_error_function	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zNFA::adjuststate	method	zNFA::adjuststate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::backtrack	method	zNFA::backtrack	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::class_error_mode	method	zNFA::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::dump	method	zNFA::dump	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::e_closure	method	zNFA::e_closure	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::expression	method	zNFA::expression	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::factor	method	zNFA::factor	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::getrepeat	method	zNFA::getrepeat	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::includes	method	zNFA::includes	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::move	method	zNFA::move	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::nexttok	method	zNFA::nexttok	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::parseset	method	zNFA::parseset	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::realloc	method	zNFA::realloc	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::setlast	method	zNFA::setlast	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::setstate	method	zNFA::setstate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zNFA::term	method	zNFA::term	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPQbase::class_error_mode	method	zPQbase::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPQbase::dequeue	method	zPQbase::dequeue	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPQbase::dump	method	zPQbase::dump	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPQbase::front	method	zPQbase::front	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPQbase::insert	method	zPQbase::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPQbase::setchunk	method	zPQbase::setchunk	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPTree::_trav	method	zPTree::_trav	include/ZTools/ztools.h	3	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPTree::add	method	zPTree::add	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPTree::bit	method	zPTree::bit	include/ZTools/ztools.h	6	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPTree::class_error_mode	method	zPTree::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPTree::cleanup	method	zPTree::cleanup	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPTree::clear	method	zPTree::clear	include/ZTools/ztools.h	6	lineage	nolf-ztools-file		fits	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPTree::diffpos	method	zPTree::diffpos	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPTree::draw	method	zPTree::draw	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPTree::dump	method	zPTree::dump	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPTree::insert	method	zPTree::insert	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPTree::lookup	method	zPTree::lookup	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: library object	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPTreeNode::ptr	method	zPTreeNode::ptr	include/ZTools/ztools.h	12	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPriorityQueue::dequeue	method	zPriorityQueue::dequeue	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPriorityQueue::dtf	method	zPriorityQueue::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPriorityQueue::front	method	zPriorityQueue::front	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPriorityQueue::insert	method	zPriorityQueue::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPtrColl::count	method	zPtrColl::count	include/ZTools/ztools.h	13	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::decc	method	zPtrColl::decc	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::destroy	method	zPtrColl::destroy	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::destructor	method	zPtrColl::destructor	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::incc	method	zPtrColl::incc	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::invalidate	method	zPtrColl::invalidate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::leave	method	zPtrColl::leave	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::makevalid	method	zPtrColl::makevalid	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::noclean	method	zPtrColl::noclean	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::purge	method	zPtrColl::purge	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::resetc	method	zPtrColl::resetc	include/ZTools/ztools.h	3	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zPtrColl::same	method	zPtrColl::same	include/ZTools/ztools.h	5	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zPtrColl::valid	method	zPtrColl::valid	include/ZTools/ztools.h	5	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zQueue::dequeue	method	zQueue::dequeue	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zQueue::dtf	method	zQueue::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zQueue::enqueue	method	zQueue::enqueue	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zQueue::front	method	zQueue::front	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSLCursor::current	method	zSLCursor::current	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSLCursor::empty	method	zSLCursor::empty	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSLCursor::first	method	zSLCursor::first	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSLCursor::insert	method	zSLCursor::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSLCursor::last	method	zSLCursor::last	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSLCursor::next	method	zSLCursor::next	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSLCursor::remove	method	zSLCursor::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSLCursor::reset	method	zSLCursor::reset	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSLink::freecache	method	zSLink::freecache	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::_clear	method	zSList::_clear	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::append	method	zSList::append	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::clear	method	zSList::clear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::empty	method	zSList::empty	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::gethead	method	zSList::gethead	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::head	method	zSList::head	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::merge	method	zSList::merge	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::prepend	method	zSList::prepend	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::purge	method	zSList::purge	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::same	method	zSList::same	include/ZTools/ztools.h	3	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::set_dtor	method	zSList::set_dtor	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::tail	method	zSList::tail	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSList::traverse	method	zSList::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zStack::dtf	method	zStack::dtf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zStack::pop	method	zStack::pop	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zStack::push	method	zStack::push	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zStack::top	method	zStack::top	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zSymTab::add	method	zSymTab::add	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zSymTab::dtf	method	zSymTab::dtf	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zSymTab::insert	method	zSymTab::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zSymTab::lookup	method	zSymTab::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zSymTab::traverse	method	zSymTab::traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108): the class and its method, word for word
+method:zTBinTree::_rtrav	method	zTBinTree::_rtrav	include/ZTools/ztools.h	1	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::_trav	method	zTBinTree::_trav	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::class_error_mode	method	zTBinTree::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::cleanup	method	zTBinTree::cleanup	include/ZTools/ztools.h	2	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::clear	method	zTBinTree::clear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::current	method	zTBinTree::current	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::dump	method	zTBinTree::dump	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::insert	method	zTBinTree::insert	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::lookup	method	zTBinTree::lookup	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::max	method	zTBinTree::max	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::min	method	zTBinTree::min	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::next	method	zTBinTree::next	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::prev	method	zTBinTree::prev	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::r_traverse	method	zTBinTree::r_traverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::remove	method	zTBinTree::remove	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::reverse	method	zTBinTree::reverse	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTree::seek	method	zTBinTree::seek	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTreeNode::leaf	method	zTBinTreeNode::leaf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTreeNode::leftmost	method	zTBinTreeNode::leftmost	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTreeNode::ptr	method	zTBinTreeNode::ptr	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTreeNode::rightmost	method	zTBinTreeNode::rightmost	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTreeNode::setthread	method	zTBinTreeNode::setthread	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTreeNode::tagged	method	zTBinTreeNode::tagged	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTreeNode::thread	method	zTBinTreeNode::thread	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTBinTreeNode::unsetthread	method	zTBinTreeNode::unsetthread	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::UK	method	zTimeInfo::UK	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::US	method	zTimeInfo::US	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::_set	method	zTimeInfo::_set	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::adjustby	method	zTimeInfo::adjustby	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::allocbuf	method	zTimeInfo::allocbuf	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::class_error_mode	method	zTimeInfo::class_error_mode	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::date	method	zTimeInfo::date	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::day	method	zTimeInfo::day	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::dayno	method	zTimeInfo::dayno	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::daysin	method	zTimeInfo::daysin	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::dayw	method	zTimeInfo::dayw	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::decmonth	method	zTimeInfo::decmonth	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::decyear	method	zTimeInfo::decyear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::dldate	method	zTimeInfo::dldate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::fdate	method	zTimeInfo::fdate	include/ZTools/ztools.h	4	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::flags	method	zTimeInfo::flags	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::hour	method	zTimeInfo::hour	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::incmonth	method	zTimeInfo::incmonth	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::incyear	method	zTimeInfo::incyear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::ldate	method	zTimeInfo::ldate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::min	method	zTimeInfo::min	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::mon	method	zTimeInfo::mon	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::nextmonth	method	zTimeInfo::nextmonth	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::nextyear	method	zTimeInfo::nextyear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::now	method	zTimeInfo::now	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::prevmonth	method	zTimeInfo::prevmonth	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::prevyear	method	zTimeInfo::prevyear	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::sdate	method	zTimeInfo::sdate	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::sec	method	zTimeInfo::sec	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::set	method	zTimeInfo::set	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::tod	method	zTimeInfo::tod	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::wday	method	zTimeInfo::wday	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::yday	method	zTimeInfo::yday	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+method:zTimeInfo::year	method	zTimeInfo::year	include/ZTools/ztools.h	0	lineage	nolf-ztools-file		not judged: no retail address	4fc8f6a4e461	auto:lineage	
+typedef:chandlerf_t	typedef	chandlerf_t	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	
+typedef:classemf_t	typedef	classemf_t	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	
+typedef:cmpf_t	typedef	cmpf_t	include/ZTools/ztools.h	10	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	
+typedef:dtorf_t	typedef	dtorf_t	include/ZTools/ztools.h	22	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+typedef:ehm_t	typedef	ehm_t	include/ZTools/ztools.h	35	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+typedef:erf_t	typedef	erf_t	include/ZTools/ztools.h	18	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+typedef:hashfunc_t	typedef	hashfunc_t	include/ZTools/ztools.h	2	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	
+typedef:size_t	typedef	size_t	include/ZTools/ztools.h	0	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	
+typedef:stvf_t	typedef	stvf_t	include/ZTools/ztools.h	3	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
+typedef:vf_t	typedef	vf_t	include/ZTools/ztools.h	11	lineage	nolf-ztools-file			e2db3e1d8304	auto:lineage	reopened (was proven; changed: provenance) ztools.h (No One Lives Forever, blob 8f548108), word for word
 file:rva.h	file	rva.h	include/rva.h	261	ours				200f902e2fda	keep	ours: the labels the build reads
 macro:DATA	macro	DATA	include/rva.h	465	ours				a653078ff8e7	keep	ours: a label of this tree, read by the build
 macro:DATA_COMPGEN	macro	DATA_COMPGEN	include/rva.h	5	ours				a653078ff8e7	keep	ours: a label of this tree, read by the build
 macro:DATA_MESSAGE_MAP	macro	DATA_MESSAGE_MAP	include/rva.h	6	ours				a653078ff8e7	keep	ours: a label of this tree, read by the build
-macro:OVERRIDE	macro	OVERRIDE	include/rva.h	726	ours				a653078ff8e7	keep	ours: marks a virtual that overrides one of a base
+macro:OVERRIDE	macro	OVERRIDE	include/rva.h	722	ours				a653078ff8e7	keep	ours: marks a virtual that overrides one of a base
 macro:RVA	macro	RVA	include/rva.h	3955	ours				a653078ff8e7	keep	ours: a label of this tree, read by the build
 macro:RVA_COMPGEN	macro	RVA_COMPGEN	include/rva.h	411	ours				a653078ff8e7	keep	ours: a label of this tree, read by the build
 macro:RVA_DYNINIT	macro	RVA_DYNINIT	include/rva.h	556	ours				a653078ff8e7	keep	ours: a label of this tree, read by the build
