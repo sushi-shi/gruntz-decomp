@@ -124,7 +124,7 @@ protected:
 
 public:
     void UpdatePlayerSlotEnabled(i32 slot);
-    void OnPlayerOptionsChanged();
+    void BroadcastPlayerSlotChanges();
     void UpdateGameSettings();
     void UpdatePlayers(b32 force);
     i32 GetLocalSlot();

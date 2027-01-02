@@ -457,28 +457,28 @@ void CBattlezDlg::SetName(i32 slot, char* name) {
 RVA(0x00015de0, 0x5f)
 void CBattlezDlg::OnSelChangeType1() {
     UpdatePlayerSlotEnabled(0);
-    OnPlayerOptionsChanged();
+    BroadcastPlayerSlotChanges();
     UpdateOkButton();
 }
 
 RVA(0x00015e60, 0x5f)
 void CBattlezDlg::OnSelChangeType2() {
     UpdatePlayerSlotEnabled(1);
-    OnPlayerOptionsChanged();
+    BroadcastPlayerSlotChanges();
     UpdateOkButton();
 }
 
 RVA(0x00015ee0, 0x5f)
 void CBattlezDlg::OnSelChangeType3() {
     UpdatePlayerSlotEnabled(2);
-    OnPlayerOptionsChanged();
+    BroadcastPlayerSlotChanges();
     UpdateOkButton();
 }
 
 RVA(0x00015f60, 0x5f)
 void CBattlezDlg::OnSelChangeType4() {
     UpdatePlayerSlotEnabled(3);
-    OnPlayerOptionsChanged();
+    BroadcastPlayerSlotChanges();
     UpdateOkButton();
 }
 
@@ -607,7 +607,7 @@ void CBattlezDlg::OnColor1() {
     CBattlezDlgColors dlg(m_gameManager, 0, false, NULL);
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(0, dlg.m_pickedColor)) {
-            OnPlayerOptionsChanged();
+            BroadcastPlayerSlotChanges();
             GetDlgItem(IDC_COLOR1)->InvalidateRect(NULL, true);
         }
     }
@@ -619,7 +619,7 @@ void CBattlezDlg::OnColor2() {
     CBattlezDlgColors dlg(m_gameManager, 1, false, NULL);
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(1, dlg.m_pickedColor)) {
-            OnPlayerOptionsChanged();
+            BroadcastPlayerSlotChanges();
             GetDlgItem(IDC_COLOR2)->InvalidateRect(NULL, true);
         }
     }
@@ -630,7 +630,7 @@ void CBattlezDlg::OnColor3() {
     CBattlezDlgColors dlg(m_gameManager, 2, false, NULL);
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(2, dlg.m_pickedColor)) {
-            OnPlayerOptionsChanged();
+            BroadcastPlayerSlotChanges();
             GetDlgItem(IDC_COLOR3)->InvalidateRect(NULL, true);
         }
     }
@@ -641,7 +641,7 @@ void CBattlezDlg::OnColor4() {
     CBattlezDlgColors dlg(m_gameManager, 3, false, NULL);
     if (dlg.DoModal() == IDOK) {
         if (ChangeColor(3, dlg.m_pickedColor)) {
-            OnPlayerOptionsChanged();
+            BroadcastPlayerSlotChanges();
             GetDlgItem(IDC_COLOR4)->InvalidateRect(NULL, true);
         }
     }
@@ -716,7 +716,7 @@ void CBattlezDlg::HandleNameKillfocus(i32 slot) {
 }
 
 RVA(0x000173e0, 0x1)
-void CBattlezDlg::OnPlayerOptionsChanged() {}
+void CBattlezDlg::BroadcastPlayerSlotChanges() {}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.

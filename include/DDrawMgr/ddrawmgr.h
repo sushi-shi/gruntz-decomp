@@ -230,7 +230,7 @@ public:
 
     DDCAPS m_driverCaps;
     DDCAPS m_helCaps;
-    DDCAPS m_caps;
+    DDCAPS m_unusedCaps;
     CPtrList m_surfaces;
     CPtrList m_palettes;
     CPtrArray m_displayModes;

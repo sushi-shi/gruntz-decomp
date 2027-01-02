@@ -13,7 +13,7 @@
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/UnsetCoord.h>
 
-static inline void CancelQueuedSpawn(CGrunt* unit) {
+static inline void ResumeAdvance(CGrunt* unit) {
     unit->SetBattlezTask(BZTASK_ADVANCE);
     unit->DeletePathList();
     UNSET_COORD(unit->m_arrivalCell);
@@ -39,12 +39,12 @@ b32 CCompConAI::UpdateGauntletzGrunt(CGrunt* unit) {
                 0
             )
             == false) {
-            CancelQueuedSpawn(unit);
+            ResumeAdvance(unit);
         } else {
             unit->ResetDwell();
         }
     } else {
-        CancelQueuedSpawn(unit);
+        ResumeAdvance(unit);
     }
     return true;
 }

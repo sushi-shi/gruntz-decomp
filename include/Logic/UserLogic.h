@@ -176,7 +176,7 @@ public:
     CSprite* m_object;
 
     CLogic* m_logicRecord;
-    zBitSet m_actBits;
+    zBitSet m_unusedBits;
     i32 m_gatedCallbackCode;
     i32 m_unusedTwo;
 
@@ -261,7 +261,7 @@ typedef i32 (CUserLogic::*CActHandler)();
     m_logicRecord = (obj)->GetLogicRecord();                                                       \
     {                                                                                              \
         zBitSet tmp("", 0);                                                                        \
-        m_actBits = tmp;                                                                           \
+        m_unusedBits = tmp;                                                                        \
     }                                                                                              \
     if (!g_logicTypesRegistered) {                                                                 \
         BuildLogicTypeTable(m_logicObject);                                                        \

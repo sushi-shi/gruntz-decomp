@@ -250,7 +250,7 @@ b32 DrawTextToFrontSurface(
     if (frontSurface == NULL) {
         return false;
     }
-    return EngStr_RenderText(
+    return DrawTextToSurface(
         surfaceMgr,
         text,
         bounds,
@@ -281,7 +281,7 @@ b32 DrawTextToOverlaySurface(
     if (overlaySurface == NULL) {
         return false;
     }
-    return EngStr_RenderText(
+    return DrawTextToSurface(
         surfaceMgr,
         text,
         bounds,
@@ -310,7 +310,7 @@ b32 DrawTextToBackSurface(
     if (backSurface == NULL) {
         return false;
     }
-    return EngStr_RenderText(
+    return DrawTextToSurface(
         surfaceMgr,
         text,
         bounds,
@@ -389,7 +389,7 @@ b32 Tools_Term() {
 }
 
 RVA(0x00115930, 0x18f)
-b32 EngStr_RenderText(
+b32 DrawTextToSurface(
     void* worldContext,
     CString* text,
     RECT* bounds,

@@ -45,7 +45,7 @@ b32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             char* buf = new char[len];
             ar->Read(buf, len);
             istrstream accum(buf, len);
-            accum >> m_actBits;
+            accum >> m_unusedBits;
             delete[] buf;
             ar->Read(&m_gatedCallbackCode, sizeof(m_gatedCallbackCode));
             ar->Read(&m_unusedTwo, sizeof(m_unusedTwo));
@@ -64,7 +64,7 @@ b32 CUserLogic::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 
             char buf[0x100];
             ostrstream accum(buf, 0x100);
-            accum << m_actBits;
+            accum << m_unusedBits;
             i32 len = accum.pcount();
             ar->Write(&len, sizeof(len));
             ar->Write(accum.str(), len);
