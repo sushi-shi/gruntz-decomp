@@ -69,7 +69,7 @@ cheatmgr	6	6
 checkpointdlg	6	6
 cimage	28	28
 commandmgr	44	44
-compconai	46	42
+compconai	46	43
 compress	1	1
 config_audio	16	16
 config_display	3	3
@@ -1089,7 +1089,7 @@ compconai	?Save@CCompConAI@@QAEHPAVCArchiver@@@Z	100.0000	100.0000	8	n1:34585250
 compconai	?SendTeammateToSwitch@CCompConAI@@QAEHPAVCGrunt@@HVCPoint@@@Z	100.0000	100.0000	47	n1:9f411cfe6b57	0x2edb0	100.0000	
 compconai	?SetClipRect@CMapMgr@@QAEXPBUtagRECT@@@Z	100.0000	100.0000	5	n1:d8ec639ca827	0x2b340	100.0000	
 compconai	?Term@CCompConAI@@QAEXXZ	100.0000	100.0000	6	n1:a6d4dc0d838d	0x25ca0	100.0000	
-compconai	?TrySpawnGrunt@CCompConAI@@QAEHH@Z	99.1071	99.1071	44	n1:1826ad87b794	0x26470	99.1071	
+compconai	?TrySpawnGrunt@CCompConAI@@QAEHH@Z	100.0000	100.0000	45	n1:84967311221a	0x26470	100.0000	
 compconai	?Update@CCompConAI@@QAEHXZ	100.0000	100.0000	36	n1:b6678a6c8fd8	0x25d90	100.0000	
 compconai	?UpdateAllGruntz@CCompConAI@@QAEHXZ	100.0000	100.0000	78	n1:d3b68abbd660	0x267c0	100.0000	
 compconai	?ValidateUnitPath@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	57	n1:16dd9b1e09d9	0x29b40	100.0000	
