@@ -109,6 +109,9 @@ i32 CAniAdvanceCursor::Advance(u32 elapsedMs) {
     if (m_recordDurationRemaining > 0) {
         if (m_useElapsedTime) {
             if (elapsedMs >= m_recordDurationRemaining) {
+                // Retail bug: the part of elapsedMs beyond the end of the record is dropped and the
+                // next record starts with its whole duration, so animations run slow at a low frame
+                // rate. It should be taken off the next record.
                 m_recordDurationRemaining = 0;
                 m_currentEventCode = m_pendingEventCode;
             } else {

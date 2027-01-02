@@ -65,6 +65,9 @@ void CFaderFlat::RenderFrame(u32 frame) {
             &sourceBits[m_sourceSurface->PixelOffset(0, y) / 2 + leftWidth],
             rightShown * 2
         );
+        // Retail bug: the second row of a pair is not held against the end of the band, so a band of
+        // an odd number of rows at the bottom writes a row behind the end of the surface. It should
+        // stop when y reaches the end.
         y++;
         memcpy(
             &targetBits[m_targetSurface->PixelOffset(0, y) / 2],
@@ -79,6 +82,8 @@ void CFaderFlat::RenderFrame(u32 frame) {
         y++;
     }
     i32 bandEnd = min(height - 1, bandRows + bandTop);
+    // Retail bug: the copy stops in front of the last row, which keeps what the band drew last. The
+    // limit should be height.
     for (i32 row = bandEnd;
          row < min(height - 1, static_cast<i32>(bandEnd + frame - m_previousFrame));
          row++) {

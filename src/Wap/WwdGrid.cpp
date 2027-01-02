@@ -13,6 +13,9 @@
 RVA(0x001915c0, 0x15d)
 b32 CWwdGrid::Setup(RECT rect, SIZE cell) {
     m_count = 0;
+    // Retail bug: the bounds are kept before the rectangle is put in order, so for one that is
+    // turned round Add counts the cells from the wrong corner. This should follow the exchanges
+    // below.
     m_bounds = rect;
     if (rect.right < rect.left) {
         i32 t = rect.left;
