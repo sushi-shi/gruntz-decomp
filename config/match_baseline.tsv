@@ -1077,7 +1077,7 @@ compconai	?Push@?$FreeNodePool@VCPoint@@@@QAEXPAX@Z	100.0000	100.0000	4	cpp:n1:c
 compconai	?QueueForTool@CCompConAI@@QAEHPAVCGrunt@@W4PickupType@@@Z	100.0000	100.0000	10	n1:e4a75165bb97	0x2c0a0	100.0000	
 compconai	?RepathAroundBlockedTiles@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	40	n1:abb397ecf9f2	0x2a570	100.0000	
 compconai	?RerouteIdleUnit@CCompConAI@@QAEXPAVCGrunt@@VCPoint@@HHH@Z	100.0000	100.0000	8	n1:379bad608934	0x29af0	100.0000	
-compconai	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	69	n1:30141faa1366	0x2c690	100.0000	
+compconai	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	70	n1:952c2e5a84b6	0x2c690	100.0000	
 compconai	?ResolveTileClaim@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@H@Z	100.0000	100.0000	30	n1:ca5689dccf47	0x2dfa0	100.0000	
 compconai	?ResurrectGrunt@CCompConAI@@QAEHHH@Z	100.0000	100.0000	29	n1:40270b7301c4	0x30990	100.0000	
 compconai	?RouteToLinkedSwitch@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@@Z	100.0000	100.0000	36	n1:8fc9dd499c5c	0x30b20	100.0000	
@@ -1091,7 +1091,7 @@ compconai	?SetClipRect@CMapMgr@@QAEXPBUtagRECT@@@Z	100.0000	100.0000	5	n1:d8ec63
 compconai	?Term@CCompConAI@@QAEXXZ	100.0000	100.0000	6	n1:a6d4dc0d838d	0x25ca0	100.0000	
 compconai	?TrySpawnGrunt@CCompConAI@@QAEHH@Z	100.0000	100.0000	45	n1:84967311221a	0x26470	100.0000	
 compconai	?Update@CCompConAI@@QAEHXZ	100.0000	100.0000	36	n1:b6678a6c8fd8	0x25d90	100.0000	
-compconai	?UpdateAllGruntz@CCompConAI@@QAEHXZ	100.0000	100.0000	80	n1:2fe129a0a530	0x267c0	100.0000	
+compconai	?UpdateAllGruntz@CCompConAI@@QAEHXZ	100.0000	100.0000	81	n1:a21d151972c9	0x267c0	100.0000	
 compconai	?ValidateUnitPath@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	59	n1:1d497fb8a29c	0x29b40	100.0000	
 compconai	?get@_zdvec@@IAEPAXH@Z	100.0000	100.0000	1	cpp:n1:c6e8fb176f9a	0x312a0	100.0000	
 compress	_compress	100.0000	100.0000	31	n1:6c4466d69217	0x1853b0	100.0000	
