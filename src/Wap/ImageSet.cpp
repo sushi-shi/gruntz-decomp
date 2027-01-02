@@ -8,10 +8,10 @@
 #include <DDrawMgr/DDrawShadeBlit.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
+#include <Wap/CImage.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
 #include <Wap32/WapObj.h>

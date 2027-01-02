@@ -20,10 +20,10 @@
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/Warlord.h>
-#include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>

@@ -59,7 +59,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WarlordHeadState.h>
 #include <Gruntz/WorldMgr.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <MakeRect.h>
@@ -68,6 +67,7 @@
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>

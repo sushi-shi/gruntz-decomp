@@ -8,8 +8,8 @@
 #include <Gruntz/MapStringToOb.h>
 #include <Gruntz/StateId.h>
 #include <Gruntz/String.h>
-#include <Image/CImage.h>
 #include <RezMgr/rezmgr.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap32/WapObjInline.h>
 

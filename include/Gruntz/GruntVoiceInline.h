@@ -7,8 +7,8 @@
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/UserLogic.h>
-#include <Image/CImage.h>
 #include <Utils/MapTyped.h>
+#include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 

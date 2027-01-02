@@ -57,12 +57,12 @@
 #include <Gruntz/WarlordOwner.h>
 #include <Gruntz/WarpLetter.h>
 #include <Gruntz/WwdGameReg.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/ScreenGeometry.h>

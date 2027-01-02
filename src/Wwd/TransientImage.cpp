@@ -4,7 +4,7 @@
 
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
-#include <Image/CImage.h>
+#include <Wap/CImage.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
 #include <Wwd/TransientItems.h>

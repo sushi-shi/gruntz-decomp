@@ -44,7 +44,7 @@ class CDialog;
 #include <MidiMgr/MidiMgr.h>
 #include <Gruntz/State.h>
 #include <Gruntz/String.h>
-#include <Image/CImage.h>
+#include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
 

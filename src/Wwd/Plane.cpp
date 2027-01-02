@@ -16,11 +16,11 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/WorldMgr.h>
-#include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <MakeRect.h>
 #include <RectMacros.h>
 #include <Wap/CallbackObject.h>
+#include <Wap/CImage.h>
 #include <Wap/DynamicInline.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>

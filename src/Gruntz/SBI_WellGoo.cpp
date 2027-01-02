@@ -13,10 +13,10 @@
 #include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/StatusBarTabWidgets.h>
-#include <Image/CImage.h>
-#include <Image/CImageShade.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/CImage.h>
+#include <Wap/CImageShade.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>

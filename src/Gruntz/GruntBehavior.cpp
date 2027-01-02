@@ -74,7 +74,6 @@
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WorldMgr.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
@@ -85,6 +84,7 @@
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
 #include <Wap/AniMgr.h>
+#include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
 #include <Wap/ImageSet.h>
 #include <Wap/Wap.h>

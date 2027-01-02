@@ -8,11 +8,11 @@
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/WorldMgr.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
+#include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>

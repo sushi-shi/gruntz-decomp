@@ -32,13 +32,13 @@
 #include <Gruntz/String.h>
 #include <Gruntz/WinMain.h>
 #include <Gruntz/WwdGameReg.h>
-#include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Menu/MenuTree.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>

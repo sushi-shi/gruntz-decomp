@@ -72,7 +72,7 @@
   `FileImageSurface.cpp`, `DIRSURF.cpp`, `DDrawShadeBlit.cpp` and
   `DDrawSurfacePair.cpp` compare with it or pass it.
 - Still open from the status bar lane: `CImage::SetShadeMode` and
-  `SetShadeTable` as members. The two bodies are in `Image/CImageShade.h`;
+  `SetShadeTable` as members. The two bodies are in `Wap/CImageShade.h`;
   sixteen calls in `SBI_WellGoo.cpp` and `SBI_WarlordHead.cpp` change with it.
 
 ## ImagePolyClip

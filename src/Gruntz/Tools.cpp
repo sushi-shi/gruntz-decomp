@@ -15,10 +15,10 @@
 #include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>

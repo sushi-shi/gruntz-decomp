@@ -12,11 +12,11 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/UserLogic.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <SafeDelete.h>
 #include <Wap/CallbackObject.h>
+#include <Wap/CImage.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>

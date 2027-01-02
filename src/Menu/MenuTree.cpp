@@ -10,10 +10,10 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
-#include <Image/CImage.h>
 #include <Menu/MenuPage.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/WapFindInline.h>

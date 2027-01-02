@@ -26,7 +26,7 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WwdGameReg.h>
-#include <Image/CImage.h>
+#include <Wap/CImage.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
 #include <ZTools/BitSet.h>

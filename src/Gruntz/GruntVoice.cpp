@@ -31,8 +31,8 @@
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/VoiceTrigger.h>
 #include <Gruntz/WorldMgr.h>
-#include <Image/CImage.h>
 #include <Utils/MapTyped.h>
+#include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <ZTools/BitSet.h>

@@ -4,9 +4,9 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <Menu/MenuItem.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 
 class CMenuPage;

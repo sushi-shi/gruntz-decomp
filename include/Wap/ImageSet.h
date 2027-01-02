@@ -5,8 +5,8 @@
 
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/ShadeTableCache.h>
-#include <Image/CImage.h>
 #include <Ints.h>
+#include <Wap/CImage.h>
 #include <Wap32/WapObj.h>
 
 #include <stddef.h>

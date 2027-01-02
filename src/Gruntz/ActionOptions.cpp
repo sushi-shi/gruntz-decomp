@@ -14,8 +14,8 @@
 #include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/WorldMgr.h>
-#include <Image/CImage.h>
 #include <Io/FileMem.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>

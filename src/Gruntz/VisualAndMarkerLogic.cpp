@@ -40,9 +40,9 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WayPoint.h>
 #include <Gruntz/WwdGameReg.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/CImage.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

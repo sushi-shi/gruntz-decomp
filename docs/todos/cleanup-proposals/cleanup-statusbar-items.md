@@ -24,7 +24,7 @@ lanes.
   `CWarlord::Archive` are no longer exact.
 - `CImage::SetShadeMode(ShadeMode)` and `CImage::SetShadeTable(CShadeTable*)` as
   inline members, declared in `CImage.h`. The bodies are the two functions of
-  `include/Image/CImageShade.h` (new), which the lane had to write as free
+  `include/Wap/CImageShade.h` (new), which the lane had to write as free
   functions. Eight sites in `SBI_WellGoo.cpp` and `SBI_WarlordHead.cpp` are exact
   through them, and the image pointer that retail reloads between the two steps
   is their receiver. `CImageSet::SetAllShadeModes` and `SetAllShadeTables` do the

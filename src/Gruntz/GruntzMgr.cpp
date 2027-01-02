@@ -87,7 +87,7 @@
 #include <Gruntz/Utils.h>
 #include <Gruntz/Config_Audio.h>
 #include <Gruntz/Warlord.h>
-#include <Image/CImage.h>
+#include <Wap/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Io/SmackMgr.h>

@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <Gruntz/GameRegistry.h>
-#include <Image/CImage.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/Wap.h>
 

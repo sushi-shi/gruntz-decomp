@@ -7,8 +7,8 @@
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/WwdGridIter.h>
-#include <Image/CImage.h>
 #include <Ints.h>
+#include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>

@@ -65,10 +65,10 @@
 #include <Gruntz/WorldMgr.h>
 #include <Gruntz/Wormhole.h>
 #include <Gruntz/WwdGameReg.h>
-#include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
+#include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>

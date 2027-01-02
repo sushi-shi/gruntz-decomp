@@ -73,7 +73,6 @@
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WorldMgr.h>
 #include <Gruntz/WwdGameReg.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <MidiMgr/MidiMgr.h>
@@ -82,6 +81,7 @@
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
+#include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>

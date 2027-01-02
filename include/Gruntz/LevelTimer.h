@@ -7,8 +7,8 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/Timer.h>
-#include <Image/CImage.h>
 #include <Ints.h>
+#include <Wap/CImage.h>
 
 class CVirtPage;
 

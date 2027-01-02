@@ -34,9 +34,9 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
-#include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
+#include <Wap/CImage.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
 #include <ZTools/ZDArray.h>

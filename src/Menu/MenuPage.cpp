@@ -7,9 +7,9 @@
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Sprite.h>
-#include <Image/CImage.h>
 #include <Menu/MenuItemState.h>
 #include <Menu/MenuTree.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>

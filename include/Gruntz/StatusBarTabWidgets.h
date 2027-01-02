@@ -13,9 +13,9 @@
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/Timer.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <MakeRect.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>

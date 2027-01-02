@@ -48,8 +48,8 @@
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WarpStonePad.h>
 #include <Gruntz/WorldMgr.h>
-#include <Image/CImage.h>
 #include <Io/FileMem.h>
+#include <Wap/CImage.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>

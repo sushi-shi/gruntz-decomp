@@ -2,8 +2,8 @@
 #define GRUNTZ_GRUNTZ_OBJECTCOORDINLINE_H
 
 #include <Gruntz/CoordNode.h>
-#include <Image/CImage.h>
 #include <Ints.h>
+#include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
 #include <Wap32/TileGeometry.h>
 

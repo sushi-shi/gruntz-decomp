@@ -41,9 +41,9 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WorldMgr.h>
-#include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
+#include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/RenderStateInline.h>
 #include <ZTools/BitSet.h>

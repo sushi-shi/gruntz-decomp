@@ -16,9 +16,9 @@
 #include <Gruntz/SmallIconFrame.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTabWidgets.h>
-#include <Image/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
+#include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>

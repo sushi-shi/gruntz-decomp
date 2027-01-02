@@ -16,7 +16,7 @@
 #include <Gruntz/SoundState.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Image/CImage.h>
+#include <Wap/CImage.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
