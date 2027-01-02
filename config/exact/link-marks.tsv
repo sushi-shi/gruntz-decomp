@@ -41,7 +41,7 @@ thunk	compconai	0x02c0a0	?QueueForTool@CCompConAI@@QAEHPAVCGrunt@@W4PickupType@@
 thunk	compconai	0x02c140	?RouteToNearbyPickup@CCompConAI@@QAEHPAVCGrunt@@@Z	-	-	$at$jcGTR94P	the original name
 thunk	compconai	0x02c670	?AcceptAlwaysArg@CCompConAI@@QAEHH@Z	-	-	$at$NjUoFf4S	the original name
 thunk	compconai	0x02c690	?ResolveArrival@CCompConAI@@QAEHPAVCGrunt@@@Z	-	-	$at$DomNJj8k	the original name
-thunk	compconai	0x02d800	?ClaimTilesAround@CCompConAI@@QAEXPAVCGrunt@@UtagPOINT@@H@Z	-	-	$at$odsoVo1H	the original name
+thunk	compconai	0x02d800	?ClaimTilesAround@CCompConAI@@QAEXPAVCGrunt@@VCPoint@@H@Z	-	-	$at$odsoVo1H	the original name
 thunk	compconai	0x02dfa0	?ResolveTileClaim@CCompConAI@@QAEHPAVCGrunt@@VCPoint@@H@Z	-	-	$at$02kGqZ2u	the original name
 thunk	compconai	0x02e3a0	?RouteToNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	-	-	$at$fogGLy0b	the original name
 thunk	compconai	0x02ed90	?PathToNearbyUnit@CCompConAI@@QAEHPAVCGrunt@@@Z	-	-	$at$70ExAb0V	the original name
