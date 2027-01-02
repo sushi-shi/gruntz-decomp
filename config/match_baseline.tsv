@@ -43,7 +43,7 @@ aniadvancecursor	14	14
 aniframerecord	4	4
 animatedmenuitem	8	8
 animgr	14	14
-archive	246	245
+archive	246	246
 attract	10	10
 basehash	13	13
 baselist	5	5
@@ -117,7 +117,7 @@ ehling	3	3
 ehset	1	1
 ehsrch	1	1
 fader	17	17
-faderflat	8	7
+faderflat	8	8
 faderlight	10	10
 fadermesh	12	12
 fadermgr	13	13
@@ -143,7 +143,7 @@ gruntbombzstep	1	1
 gruntbrickzstep	1	1
 gruntcheapchaserstep	1	1
 gruntcombat	6	6
-gruntdefenderstep	1	0
+gruntdefenderstep	1	1
 gruntdumbchaserstep	1	1
 gruntgauntletzstep	1	1
 gruntgooberzstep	2	2
@@ -153,7 +153,7 @@ gruntobjectguardstep	1	1
 gruntpostguardstep	1	1
 gruntpuddle	1	1
 gruntscrollzstep	1	1
-gruntshovelzstep	1	0
+gruntshovelzstep	1	1
 gruntsmartchaserstep	1	1
 grunttimebombzstep	1	1
 grunttoolthiefstep	1	1
@@ -205,7 +205,7 @@ movinglogicserial	2	2
 multi	111	111
 multidialogs	20	20
 multihelpdlg	5	5
-multimgr	31	30
+multimgr	31	31
 multiplayer	18	18
 multistartdlg	64	64
 netmgr	46	46
@@ -621,7 +621,7 @@ archive	?Archive@CWayPoint@@UAEHPAVCArchiver@@HIJ@Z	100.0000	100.0000	6	n1:bca34
 archive	?Archive_Assert@@YAHPAVCArchiver@@HPBDH@Z	100.0000	100.0000	6	n1:e44ff3046bda	0x13610	100.0000	
 archive	?Archive_Load@@YAHPAVCGruntzMgr@@PBD@Z	100.0000	100.0000	10	n1:847599c84945	0xd210	100.0000	
 archive	?Archive_Save@@YAHPAVCGruntzMgr@@PBD@Z	100.0000	100.0000	13	n1:5611580e9e7d	0xd170	100.0000	
-archive	?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z	100.0000	99.9944	11	n1:23596412c15f	0xd2a0	100.0000	
+archive	?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z	100.0000	100.0000	11	n1:23596412c15f	0xd2a0	100.0000	
 archive	?GetUserClassType@CAniCycle@@UAEKXZ	100.0000	100.0000	2	n1:dd31f72ca38f	0xf450	100.0000	
 archive	?GetUserClassType@CBehindCandy@@UAEKXZ	100.0000	100.0000	2	n1:dd31f72ca38f	0xfb70	100.0000	
 archive	?GetUserClassType@CBehindCandyAni@@UAEKXZ	100.0000	100.0000	2	n1:dd31f72ca38f	0x10030	100.0000	
@@ -1813,7 +1813,7 @@ faderflat	?FinishFrame@CFaderFlat@@QAEXXZ	100.0000	100.0000	1	n1:7bb9cf808c1c	0x
 faderflat	?GetFrameCount@CFaderFlat@@UAEIXZ	100.0000	100.0000	5	n1:1be8d2937603	0x17f950	100.0000	
 faderflat	?Init@CFaderFlat@@QAEHPAVCFaderInit@@@Z	100.0000	100.0000	8	n1:fdc093703a59	0x17f5e0	100.0000	
 faderflat	?PrepareFrame@CFaderFlat@@QAEXXZ	100.0000	100.0000	1	n1:7bb9cf808c1c	0x17f980	100.0000	
-faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	97.6145	97.6145	13	n1:428cdce4c5fa	0x17f660	99.2727	
+faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	100.0000	100.0000	13	n1:428cdce4c5fa	0x17f660	100.0000	
 faderlight	??0CFaderLight@@QAE@XZ	100.0000	100.0000	2	n1:6bbc1419de3e	0x180410	100.0000	
 faderlight	??1CFaderLight@@UAE@XZ	100.0000	100.0000	3	n1:8fca28aa5be4	0x180450	100.0000	
 faderlight	??_GCFaderLight@@UAEPAXI@Z	100.0000	100.0000	1	cpp:n1:d8e4d711240c	0x180430	100.0000	
@@ -2184,7 +2184,7 @@ gruntcombat	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z	100.0000	100.0000	31	n1:039
 gruntcombat	?OnStruck@CGrunt@@QAEHHHHHHHHH@Z	100.0000	100.0000	75	n1:57301031de64	0x597a0	100.0000	
 gruntcombat	?ThrowProjectile@CGrunt@@QAEHHH@Z	100.0000	100.0000	16	n1:656b0155ded6	0x5b570	100.0000	
 gruntcombat	?TryAttackRememberedTarget@CGrunt@@QAEPAV1@H@Z	100.0000	100.0000	18	n1:d24a31f9b192	0x5b6f0	100.0000	
-gruntdefenderstep	?UpdateDefender@CGrunt@@QAEHXZ	99.9973	99.9973	56	n1:f5df9a31fb44	0xee800	100.0000	
+gruntdefenderstep	?UpdateDefender@CGrunt@@QAEHXZ	100.0000	100.0000	56	n1:f5df9a31fb44	0xee800	100.0000	
 gruntdumbchaserstep	?UpdateDumbChaser@CGrunt@@QAEHXZ	100.0000	100.0000	49	n1:f9f5b266c871	0xef6b0	100.0000	
 gruntgauntletzstep	?UpdateGauntletz@CGrunt@@QAEHXZ	100.0000	100.0000	85	n1:d35fc491cec2	0xf0130	100.0000	
 gruntgooberzstep	?IsPuddleAt@@YAHHH@Z	100.0000	100.0000	9	n1:b804f5edae4d	0xf0db0	100.0000	
@@ -2310,7 +2310,7 @@ gruntobjectguardstep	?UpdateObjectGuard@CGrunt@@QAEHXZ	100.0000	100.0000	54	n1:5
 gruntpostguardstep	?UpdatePostGuard@CGrunt@@QAEHXZ	100.0000	100.0000	23	n1:176424f7e343	0xf26f0	100.0000	
 gruntpuddle	?SetBute@CGruntPuddle@@QAEXPAD@Z	100.0000	100.0000	6	n1:246b662288d1	0x7d810	100.0000	
 gruntscrollzstep	?UpdateScrollz@CGrunt@@QAEHXZ	100.0000	100.0000	69	n1:437dd620a5ee	0xf2b20	100.0000	
-gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	99.9800	99.9800	46	n1:6a6a6a53695b	0xf36a0	100.0000	
+gruntshovelzstep	?UpdateShovelz@CGrunt@@QAEHXZ	100.0000	100.0000	46	n1:6a6a6a53695b	0xf36a0	100.0000	
 gruntsmartchaserstep	?UpdateSmartChaser@CGrunt@@QAEHXZ	100.0000	100.0000	62	n1:5660aab022a6	0xf42f0	100.0000	
 grunttimebombzstep	?UpdateTimeBombz@CGrunt@@QAEHXZ	100.0000	100.0000	65	n1:854a7f16a592	0xf60f0	100.0000	
 grunttoolthiefstep	?UpdateToolThief@CGrunt@@QAEHXZ	100.0000	100.0000	71	n1:6bb3fcc34269	0xf71c0	100.0000	
@@ -3345,11 +3345,11 @@ multihelpdlg	?GetMessageMap@CMultiHelpDlg@@MBEPBUAFX_MSGMAP@@XZ	100.0000	100.000
 multimgr	?AddPlayer@CMultiMgr@@QAEPAVCMultiPlayer@@HH@Z	100.0000	100.0000	8	n1:a32cf0dc07ff	0xbfff0	100.0000	
 multimgr	?AdvanceFrame@CMultiMgr@@QAEHXZ	100.0000	100.0000	6	n1:bb557f3d4160	0xc01d0	100.0000	
 multimgr	?AllocateNetFrame@@YAPAUNetFrame@@H@Z	100.0000	100.0000	4	n1:0d64220a6063	0xbf530	100.0000	
-multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	99.9797	98.5338	32	n1:f7efc3af0031	0xc0590	100.0000	
+multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	100.0000	100.0000	33	n1:16d857cc7de5	0xc0590	100.0000	
 multimgr	?CheckDroppedPlayers@CMultiMgr@@QAEXXZ	100.0000	100.0000	8	n1:2301b948a60e	0xc00f0	100.0000	
 multimgr	?CheckSyncCRC@CMultiMgr@@QAEHXZ	100.0000	100.0000	12	n1:5d5c6412c674	0xc04f0	100.0000	
 multimgr	?Clear@CMultiPlayer@@QAEXXZ	100.0000	100.0000	4	n1:405efcb929ff	0xbf120	100.0000	
-multimgr	?DisplayDebugInfo@CMultiMgr@@QAEXXZ	100.0000	100.0000	26	n1:7855723a3525	0xbf1d0	100.0000	
+multimgr	?DisplayDebugInfo@CMultiMgr@@QAEXXZ	100.0000	100.0000	27	n1:ab760db6ed01	0xbf1d0	100.0000	
 multimgr	?FindPlayerById@CMultiMgr@@QAEPAVCMultiPlayer@@H@Z	100.0000	100.0000	7	n1:0b1f3c23fcbf	0xc00a0	100.0000	
 multimgr	?GetDeadPlayer@CMultiMgr@@QAEPAVCMultiPlayer@@K@Z	100.0000	100.0000	7	n1:d240d4c0b5aa	0xc0460	100.0000	
 multimgr	?GetFrameCommand@CMultiMgr@@QAEPAVCGruntzCommand@@E@Z	100.0000	100.0000	3	n1:7a33656e154a	0xc0430	100.0000	
