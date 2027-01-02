@@ -13,6 +13,7 @@ Start with the root [README](../README.md) for setup and the build loop.
 - [The number of names in front](tooling/names-in-front.md): the counts the compiler is told for a function, and [what follows from them on VC5](vc5/names-in-front.md).
 - [Match tracking](matching/match-status.md), [inline trace and solver](tooling/inline-solver.md), [pattern sweeps](tooling/pattern-sweeps.md), and the small [compiler-pattern reference](vc5/patterns/INDEX.md).
 - [Level-editor labels](oracles/level-editor-labels.md): the names Monolith's WAP editors and the GruntzEdit help give WWD flags, types and ids.
+- [The game's own words](oracles/game-texts.md): what retail's string table, its pictures and the shipped levels name, with the kind of every action tile.
 - [Data attribution](matching/data-attribution.md), [linked-image comparison](tooling/image-diff.md), [the exact link](tooling/exact-link.md), [cleanliness](cleanup/cleanliness-metrics.md), and [source markers](matching/comment-markers.md).
 - [Cleanup lanes and review lists](cleanup/README.md): the globals, names and bare-number lists, how a worker takes rows and records verdicts; [the brief of one lane](cleanup/lane-brief.md); [constant review](cleanup/constant-review.md).
 - [Const-cast contracts](cleanup/const-casts/README.md): every remaining cast, the declarations that require it, provenance, and GitHub comparisons.

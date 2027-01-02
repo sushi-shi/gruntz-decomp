@@ -50,7 +50,8 @@ layout. `gruntz sibling find` reports both.
 
 A function that is identical in three games is library code: match it as such
 and test a fix against all three. The editors label the level format's flags
-and fields; see [level editor labels](level-editor-labels.md) once written.
+and fields; see [level editor labels](level-editor-labels.md). Retail's own texts,
+pictures and levels name as much: see [the game's own words](game-texts.md).
 
 ## Debug builds
 

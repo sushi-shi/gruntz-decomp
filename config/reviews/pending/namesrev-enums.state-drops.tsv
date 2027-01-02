@@ -1,0 +1,2 @@
+rva	unit	function	lost_max	cur	cause
+0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	99.1610	99.1045	compiler state: another count of enumerators in front; one to three header names more give 99.16 again

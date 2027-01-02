@@ -126,7 +126,7 @@ pub mod flags {
     /// `CImage::LoadDispatch` @0x152fde. Note the sense: the bit being **clear**
     /// selects the run-length grammar, so "compression" is a misnomer - both
     /// settings are run-length coded. The C++ side now spells it
-    /// `PID_GRAMMAR_SKIPRUN`; the name here is kept for API stability.
+    /// `PID_RLECOMPRESSED`; the name here is kept for API stability.
     pub const COMPRESSION: u32 = 0x20;
     /// A 768-byte VGA palette is appended at end-of-resource. Read by
     /// `CDDSurface::DecodePid` @0x145b85 (`test BYTE PTR [esp+0x18],0x80`).

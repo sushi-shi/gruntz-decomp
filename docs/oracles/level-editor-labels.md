@@ -139,7 +139,7 @@ a Mask is an image of attributes.
 | Ground | `2` | GZ CW GM | `TILEKIND_GROUND` |
 | Climb | `3` | GZ CW GM | `TILEKIND_CLIMB` |
 | Death | `4` | GZ CW GM | `TILEKIND_DEATH` |
-| User (with "User Value") | any | GZ GM | `TILEKIND_WATER` and above |
+| User (with "User Value") | any | GZ GM | `TILEKIND_WATER` and above ([the tiles](game-texts.md)) |
 
 Claw's editor has no User choice. The Gruntz values from `10` up are user
 values; the editors do not name them.
@@ -224,7 +224,8 @@ Rolling Ballz 6: `SPELL_RANDOM` to `SPELL_ROLLING_BALLZ`, all agreeing.
 Dumb Chaserz 1, Smart Chaserz 2, Hit and Runnerz 3, Defenderz 4, Post Guardz
 5, Object Guardz 6, Bomberz 7, Brick Layerz 8, Gauntletz Gruntz 9, Goo Suckerz
 10, Diggerz 11, Time Bomberz 12, Tool Thievez 13, Toyerz 14: `AI_DUMBCHASER`
-to `AI_TOYER`, all agreeing. The help does not list 15 to 17.
+to `AI_TOYER`, all agreeing but 3: retail's own dialog `DEBUG_GRUNTTYPE` says
+"CHEAP CHASER = 3", so it is `AI_CHEAPCHASER`. The help does not list 15 to 17.
 
 ### Other fields with fixed values
 
@@ -233,4 +234,4 @@ to `AI_TOYER`, all agreeing. The help does not list 15 to 17.
 | GruntPuddle "Score" (colour) | Orange 0 to White 16 | `ColorTint`; spelled after the game's `DKBLUETOOL`, `TURQTOY` keys |
 | "Smarts" owner on forts, flags, creation points, guard points | Player 1 to 4 = 0 to 3 | `PlayerSlot` |
 | Teleporter "Smarts" | 0 always usable, 1 disappears after use | `TELEPORTER_NORMAL`, `TELEPORTER_SINGLE_USE` |
-| SpotLight "Direction" | 0 counterclockwise, 1 clockwise | none |
+| SpotLight "Direction" | 0 counterclockwise, 1 clockwise | `SPOTLIGHT_COUNTERCLOCKWISE`, `SPOTLIGHT_CLOCKWISE` |

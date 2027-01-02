@@ -1,0 +1,1231 @@
+list	key	verdict	note
+names	enum:QuestLevel	keep	ours; the level number of the stats manager, 1 to 40
+names	enumerator:QuestLevel::QUESTLEVEL_NONE	keep	ours; CInitLevel::Init refuses 0
+names	enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE1_END	rename:QUESTLEVEL_AREA1_STAGE1	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE2_END	rename:QUESTLEVEL_AREA1_STAGE2	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE3_END	rename:QUESTLEVEL_AREA1_STAGE3	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE4_END	rename:QUESTLEVEL_AREA1_STAGE4	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA2_STAGE1_END	rename:QUESTLEVEL_AREA2_STAGE1	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA2_STAGE2_END	rename:QUESTLEVEL_AREA2_STAGE2	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA2_STAGE3_END	rename:QUESTLEVEL_AREA2_STAGE3	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA2_STAGE4_END	rename:QUESTLEVEL_AREA2_STAGE4	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA3_STAGE1_END	rename:QUESTLEVEL_AREA3_STAGE1	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA3_STAGE2_END	rename:QUESTLEVEL_AREA3_STAGE2	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA3_STAGE3_END	rename:QUESTLEVEL_AREA3_STAGE3	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA3_STAGE4_END	rename:QUESTLEVEL_AREA3_STAGE4	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA4_STAGE1_END	rename:QUESTLEVEL_AREA4_STAGE1	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA4_STAGE2_END	rename:QUESTLEVEL_AREA4_STAGE2	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA4_STAGE3_END	rename:QUESTLEVEL_AREA4_STAGE3	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA4_STAGE4_END	rename:QUESTLEVEL_AREA4_STAGE4	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA5_STAGE1_END	rename:QUESTLEVEL_AREA5_STAGE1	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA5_STAGE2_END	rename:QUESTLEVEL_AREA5_STAGE2	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA5_STAGE3_END	rename:QUESTLEVEL_AREA5_STAGE3	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA5_STAGE4_END	rename:QUESTLEVEL_AREA5_STAGE4	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA6_STAGE1_END	rename:QUESTLEVEL_AREA6_STAGE1	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA6_STAGE2_END	rename:QUESTLEVEL_AREA6_STAGE2	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA6_STAGE3_END	rename:QUESTLEVEL_AREA6_STAGE3	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA6_STAGE4_END	rename:QUESTLEVEL_AREA6_STAGE4	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA7_STAGE1_END	rename:QUESTLEVEL_AREA7_STAGE1	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA7_STAGE2_END	rename:QUESTLEVEL_AREA7_STAGE2	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA7_STAGE3_END	rename:QUESTLEVEL_AREA7_STAGE3	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA7_STAGE4_END	rename:QUESTLEVEL_AREA7_STAGE4	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE1_END	rename:QUESTLEVEL_AREA8_STAGE1	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE2_END	rename:QUESTLEVEL_AREA8_STAGE2	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE3_END	rename:QUESTLEVEL_AREA8_STAGE3	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE4_END	rename:QUESTLEVEL_AREA8_STAGE4	unused alias, removed
+names	enumerator:QuestLevel::QUESTLEVEL_RESERVED_33	rename:QUESTLEVEL_AREA9_STAGE1	inferred: a level is (level - 1) % 36 / 4 + 1 of an area, so 33 to 36 are the four stages of a ninth area that has no level; the number in the name said nothing
+names	enumerator:QuestLevel::QUESTLEVEL_RESERVED_34	rename:QUESTLEVEL_AREA9_STAGE2	inferred: see QUESTLEVEL_AREA9_STAGE1
+names	enumerator:QuestLevel::QUESTLEVEL_RESERVED_35	rename:QUESTLEVEL_AREA9_STAGE3	inferred: see QUESTLEVEL_AREA9_STAGE1
+names	enumerator:QuestLevel::QUESTLEVEL_RESERVED_36	rename:QUESTLEVEL_AREA9_STAGE4	inferred: see QUESTLEVEL_AREA9_STAGE1
+names	enumerator:QuestLevel::QUESTLEVEL_LAST	rename:QUESTLEVEL_AREA_LAST	the last level that counts to an area, not the last level: a level above it is a training level
+names	enumerator:QuestLevel::QUESTLEVEL_RESTART	rename:QUESTLEVEL_TRAINING_END	StartLevel(m_levelIndex + 1) wraps to the first level one past the last training stage; three names for that one value
+names	enumerator:QuestLevel::QUESTLEVEL_POST_LAST	rename:QUESTLEVEL_TRAINING_END	StartLevel(m_levelIndex + 1) wraps to the first level one past the last training stage; three names for that one value
+names	enumerator:QuestLevel::QUESTLEVEL_TRAINING_END	keep	ours; one past the last training stage
+names	enumerator:QuestLevel::QUESTLEVEL_TRAINING_FIRST	keep	ours; the bounds that the level commands and the save game test
+names	enumerator:QuestLevel::QUESTLEVEL_TRAINING_LAST	keep	ours; the bounds that the level commands and the save game test
+names	enumerator:QuestLevel::QUESTLEVEL_FIRST	keep	ours; the bounds that the level commands and the save game test
+names	enumerator:QuestLevel::QUESTLEVEL_CAMPAIGN_END	keep	ours; the bounds that the level commands and the save game test
+names	enumerator:QuestLevel::QUESTLEVEL_CAMPAIGN_LAST	keep	ours; the bounds that the level commands and the save game test
+names	enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE1	proven	the menu keys TRAINING and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE2	proven	the menu keys TRAINING and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE3	proven	the menu keys TRAINING and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_TRAINING_STAGE4	proven	the menu keys TRAINING and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE1	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE2	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE3	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA1_STAGE4	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA2_STAGE1	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA2_STAGE2	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA2_STAGE3	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA2_STAGE4	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA3_STAGE1	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA3_STAGE2	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA3_STAGE3	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA3_STAGE4	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA4_STAGE1	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA4_STAGE2	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA4_STAGE3	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA4_STAGE4	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA5_STAGE1	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA5_STAGE2	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA5_STAGE3	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA5_STAGE4	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA6_STAGE1	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA6_STAGE2	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA6_STAGE3	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA6_STAGE4	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA7_STAGE1	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA7_STAGE2	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA7_STAGE3	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA7_STAGE4	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE1	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE2	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE3	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QuestLevel::QUESTLEVEL_AREA8_STAGE4	proven	the menu keys AREA1 to AREA8 and STAGE1 to STAGE4 load this level number; the order of the words is ours
+names	enumerator:QUESTLEVEL_PER_AREA	keep	ours; four stages an area in every use
+names	enum:LevelArea	keep	ours; "area" is the menu's word (MENU_AREAS_AREA1TITLE)
+names	enumerator:LevelArea::AREA_ROCKY_ROADZ	proven	"Rocky Roadz", the title the game shows for the area of this number
+names	enumerator:LevelArea::AREA_GRUNTZICLEZ	proven	"Gruntziclez", the title the game shows for the area of this number
+names	enumerator:LevelArea::AREA_TROUBLE_IN_THE_TROPICZ	proven	"Trouble in the Tropicz", the title the game shows for the area of this number
+names	enumerator:LevelArea::AREA_HIGH_ON_SWEETZ	proven	"High on Sweetz", the title the game shows for the area of this number
+names	enumerator:LevelArea::AREA_HIGH_ROLLERZ	proven	"High Rollerz", the title the game shows for the area of this number
+names	enumerator:LevelArea::AREA_HONEY_I_SHRUNK_THE_GRUNTZ	proven	"Honey, I Shrunk the Gruntz!", the title the game shows for the area of this number
+names	enumerator:LevelArea::AREA_MINIATURE_MASTERZ	proven	"The Miniature Masterz", the title the game shows for the area of this number
+names	enumerator:LevelArea::AREA_GRUNTZ_IN_SPACE	proven	"Gruntz in Space", the title the game shows for the area of this number
+names	enumerator:LevelArea::AREA_LAST	keep	ours; a bound
+names	enumerator:LevelArea::AREA_COUNT	todo	deleted: no use, and the value of AREA_LAST
+names	enumerator:LevelArea::AREA_TILESET_A_LAST	keep	ours; areas 1 to 4 and 5 to 8 have two numberings of the moving-death and crumble tiles (MovingDeathTileSetAId)
+names	enumerator:LevelArea::AREA_TILESET_B_FIRST	keep	ours; areas 1 to 4 and 5 to 8 have two numberings of the moving-death and crumble tiles (MovingDeathTileSetAId)
+names	enum:SbiCommandId	keep	ours; the id a CStatusBarItem carries and the status bar switches on
+names	enumerator:SbiCommandId::SBICMD_NONE	keep	ours
+names	enumerator:SbiCommandId::SBICMD_TAB_STATZ	proven	image GAME_STATUSBAR_TABZ_<word>TAB of the item with this id
+names	enumerator:SbiCommandId::SBICMD_TAB_GRUNTZ	proven	image GAME_STATUSBAR_TABZ_<word>TAB of the item with this id
+names	enumerator:SbiCommandId::SBICMD_TAB_RESOURCE	proven	image GAME_STATUSBAR_TABZ_<word>TAB of the item with this id
+names	enumerator:SbiCommandId::SBICMD_TAB_MULTIPLAYER	proven	image GAME_STATUSBAR_TABZ_<word>TAB of the item with this id
+names	enumerator:SbiCommandId::SBICMD_TAB_GAME	proven	image GAME_STATUSBAR_TABZ_<word>TAB of the item with this id
+names	enumerator:SbiCommandId::SBICMD_TAB_FIRST	keep	ours; bounds of the five tabs
+names	enumerator:SbiCommandId::SBICMD_TAB_LAST	keep	ours; bounds of the five tabs
+names	enumerator:SbiCommandId::SBICMD_SIDE_TAB_FIRST	keep	CSBI_SideTab (RTTI), one for each of the 15 gruntz
+names	enumerator:SbiCommandId::SBICMD_SIDE_TAB_LAST	keep	CSBI_SideTab (RTTI), one for each of the 15 gruntz
+names	enumerator:SbiCommandId::SBICMD_GRUNT_SLOT_FIRST	rename:SBICMD_GRUNT_OVEN_FIRST	image GAME_STATUSBAR_TABZ_GRUNTZTAB_GRUNTOVEN; attribute key GruntOvenDelay
+names	enumerator:SbiCommandId::SBICMD_GRUNT_SLOT_LAST	rename:SBICMD_GRUNT_OVEN_LAST	image GAME_STATUSBAR_TABZ_GRUNTZTAB_GRUNTOVEN; attribute key GruntOvenDelay
+names	enumerator:SbiCommandId::SBICMD_GRUNT_WELL	proven	image GAME_STATUSBAR_TABZ_GRUNTZTAB_WELL, _WELLGOO and _WELLTEXT of the item
+names	enumerator:SbiCommandId::SBICMD_GRUNT_WELL_GOO	proven	image GAME_STATUSBAR_TABZ_GRUNTZTAB_WELL, _WELLGOO and _WELLTEXT of the item
+names	enumerator:SbiCommandId::SBICMD_GRUNT_WELL_TEXT	proven	image GAME_STATUSBAR_TABZ_GRUNTZTAB_WELL, _WELLGOO and _WELLTEXT of the item
+names	enumerator:SbiCommandId::SBICMD_GRUNT_OVENS_TEXT	rename:SBICMD_GRUNT_OVENZ_TEXT	image GAME_STATUSBAR_TABZ_GRUNTZTAB_OVENZTEXT
+names	enumerator:SbiCommandId::SBICMD_GRUNT_OVENZ_TEXT	proven	image GAME_STATUSBAR_TABZ_GRUNTZTAB_OVENZTEXT
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_MAIN_BACKGROUND	proven	image GAME_STATUSBAR_TABZ_RESOURCETAB_MAINBACKGROUND, _UPPERBACKGROUND and _WINDOWBACKGROUND of the item
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_UPPER_BACKGROUND	proven	image GAME_STATUSBAR_TABZ_RESOURCETAB_MAINBACKGROUND, _UPPERBACKGROUND and _WINDOWBACKGROUND of the item
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_WINDOW_BACKGROUND	proven	image GAME_STATUSBAR_TABZ_RESOURCETAB_MAINBACKGROUND, _UPPERBACKGROUND and _WINDOWBACKGROUND of the item
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_BELT_TOOLS	rename:SBICMD_RESOURCE_BELT_TOOLZ	image RESOURCETAB_BELT; the game spells toolz, toyz and brickz, as RESOURCE_TOOLZ does
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_BELT_TOYS	rename:SBICMD_RESOURCE_BELT_TOYZ	image RESOURCETAB_BELT; the game spells toolz, toyz and brickz, as RESOURCE_TOYZ does
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_BELT_BRICKS	rename:SBICMD_RESOURCE_BELT_BRICKZ	image RESOURCETAB_BELT; the game spells toolz, toyz and brickz, as RESOURCE_BRICKZ does
+names	enumerator:SbiCommandId::SBICMD_CONVEYOR_TOP	rename:SBICMD_RESOURCE_TOP_SHREDDER	image GAME_STATUSBAR_TABZ_RESOURCETAB_TOPSHREDDER
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_TOP_SHREDDER	proven	image GAME_STATUSBAR_TABZ_RESOURCETAB_TOPSHREDDER
+names	enumerator:SbiCommandId::SBICMD_CONVEYOR_BOTTOM	rename:SBICMD_RESOURCE_BOTTOM_SHREDDER	image GAME_STATUSBAR_TABZ_RESOURCETAB_BOTTOMSHREDDER
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_BOTTOM_SHREDDER	proven	image GAME_STATUSBAR_TABZ_RESOURCETAB_BOTTOMSHREDDER
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_MACHINE_BACKGROUND	rename:SBICMD_RESOURCE_MACHINE	image GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE; the item is a CSBI_GruntMachine
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_MACHINE	proven	image GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE; the item is a CSBI_GruntMachine
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_MACHINE_FOREGROUND	rename:SBICMD_RESOURCE_FRAMEWORK	image GAME_STATUSBAR_TABZ_RESOURCETAB_FRAMEWORK
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_FRAMEWORK	proven	image GAME_STATUSBAR_TABZ_RESOURCETAB_FRAMEWORK
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_CURRENT_ITEM	rename:SBICMD_RESOURCE_NEXT_ITEM	the grey chip of m_nextItem in m_nextItemRect
+names	enumerator:SbiCommandId::SBICMD_RESOURCE_FALLING_ITEM	keep	ours; "falling item" as in the attribute key FallingItemShredderDelay
+names	enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD1	proven	image GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_HEAD1 to HEAD4 of the item
+names	enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD2	proven	image GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_HEAD1 to HEAD4 of the item
+names	enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD3	proven	image GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_HEAD1 to HEAD4 of the item
+names	enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD4	proven	image GAME_STATUSBAR_TABZ_MULTIPLAYERTAB_HEAD1 to HEAD4 of the item
+names	enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD_FIRST	keep	ours; bounds of the four heads
+names	enumerator:SbiCommandId::SBICMD_MULTIPLAYER_HEAD_LAST	keep	ours; bounds of the four heads
+names	enumerator:SbiCommandId::SBICMD_PAUSE	proven	image GAME_STATUSBAR_TABZ_GAMETAB_PAUSE, _SETTINGS, _QUIT, _DESTRUCT and _MISSIONSTATUS of the item
+names	enumerator:SbiCommandId::SBICMD_SETTINGS	proven	image GAME_STATUSBAR_TABZ_GAMETAB_PAUSE, _SETTINGS, _QUIT, _DESTRUCT and _MISSIONSTATUS of the item
+names	enumerator:SbiCommandId::SBICMD_QUIT	proven	image GAME_STATUSBAR_TABZ_GAMETAB_PAUSE, _SETTINGS, _QUIT, _DESTRUCT and _MISSIONSTATUS of the item
+names	enumerator:SbiCommandId::SBICMD_DESTRUCT	proven	image GAME_STATUSBAR_TABZ_GAMETAB_PAUSE, _SETTINGS, _QUIT, _DESTRUCT and _MISSIONSTATUS of the item
+names	enumerator:SbiCommandId::SBICMD_MISSION_STATUS	proven	image GAME_STATUSBAR_TABZ_GAMETAB_PAUSE, _SETTINGS, _QUIT, _DESTRUCT and _MISSIONSTATUS of the item
+names	enumerator:SbiCommandId::SBICMD_LOAD_GAME	keep	images GAME_STATUSBAR_TABZ_GAMETAB_LOAD and _SAVE; named for the command they post
+names	enumerator:SbiCommandId::SBICMD_SAVE_GAME	keep	images GAME_STATUSBAR_TABZ_GAMETAB_LOAD and _SAVE; named for the command they post
+names	enumerator:SbiCommandId::SBICMD_BOOTY_STATE	rename:SBICMD_HELP	image GAME_STATUSBAR_TABZ_GAMETAB_HELP; the item posts CMD_HELP
+names	enumerator:SbiCommandId::SBICMD_HELP	proven	image GAME_STATUSBAR_TABZ_GAMETAB_HELP; the item posts CMD_HELP
+names	enumerator:SbiCommandId::SBICMD_GAME_TAB	rename:SBICMD_GAME_TAB_MENU	puts GAME_TAB_MENU back into the game tab; the old name was SBICMD_TAB_GAME with the words exchanged
+names	enumerator:SbiCommandId::SBICMD_DOCK_LEFT	keep	ours; the three hot areas that dock the bar on a side or hide it
+names	enumerator:SbiCommandId::SBICMD_DOCK_RIGHT	keep	ours; the three hot areas that dock the bar on a side or hide it
+names	enumerator:SbiCommandId::SBICMD_HIDE	keep	ours; the three hot areas that dock the bar on a side or hide it
+names	enumerator:SbiCommandId::SBICMD_DOCK_FIRST	todo	deleted: unused alias of SBICMD_DOCK_LEFT
+names	enumerator:SbiCommandId::SBICMD_TAB_TITLE_TEXT	proven	images GAME_STATUSBAR_TABZ_<tab>TAB_TITLETEXT of the item
+names	enumerator:SbiCommandId::SBICMD_WARPSTONE_BASE	keep	image GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE: the base and the four pieces set into it
+names	enumerator:SbiCommandId::SBICMD_WARPSTONE_FRAGMENT1	rename:SBICMD_WARPSTONE_PIECE1	image GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE, one frame for each piece; the texts say "warpstone piece"
+names	enumerator:SbiCommandId::SBICMD_WARPSTONE_FRAGMENT2	rename:SBICMD_WARPSTONE_PIECE2	see SBICMD_WARPSTONE_PIECE1
+names	enumerator:SbiCommandId::SBICMD_WARPSTONE_FRAGMENT3	rename:SBICMD_WARPSTONE_PIECE3	see SBICMD_WARPSTONE_PIECE1
+names	enumerator:SbiCommandId::SBICMD_WARPSTONE_FRAGMENT4	rename:SBICMD_WARPSTONE_PIECE4	see SBICMD_WARPSTONE_PIECE1
+names	enumerator:SbiCommandId::SBICMD_DIALOG_FRAME	keep	ours; images GAME_STATUSBAR_TABZ_DIALOG and _AREYOUSURE, the picture behind the buttons
+names	enumerator:SbiCommandId::SBICMD_DIALOG_MISSION_STATUS	proven	image GAME_STATUSBAR_TABZ_DIALOG_MISSIONSTATUS, _REASON, _YES and _NO of the item
+names	enumerator:SbiCommandId::SBICMD_DIALOG_REASON	proven	image GAME_STATUSBAR_TABZ_DIALOG_MISSIONSTATUS, _REASON, _YES and _NO of the item
+names	enumerator:SbiCommandId::SBICMD_DIALOG_YES	proven	image GAME_STATUSBAR_TABZ_DIALOG_MISSIONSTATUS, _REASON, _YES and _NO of the item
+names	enumerator:SbiCommandId::SBICMD_DIALOG_NO	proven	image GAME_STATUSBAR_TABZ_DIALOG_MISSIONSTATUS, _REASON, _YES and _NO of the item
+names	enumerator:SbiCommandId::SBICMD_DIALOG_PRIMARY	keep	ours; the upper and the lower button, whose picture (PLAYNEXTLEVEL, REPLAYLEVEL; QUITTOMAINMENU, STATZ) follows how the level ended
+names	enumerator:SbiCommandId::SBICMD_DIALOG_SECONDARY	keep	ours; the upper and the lower button, whose picture (PLAYNEXTLEVEL, REPLAYLEVEL; QUITTOMAINMENU, STATZ) follows how the level ended
+names	enumerator:SbiCommandId::SBICMD_STAT_TOGGLE_FIRST	rename:SBICMD_STATZ_ARROW_FIRST	image GAME_STATUSBAR_TABZ_STATZTAB_ARROW; the item is a CSBI_StatzTabArrow (RTTI)
+names	enumerator:SbiCommandId::SBICMD_STAT_TOGGLE_LAST	rename:SBICMD_STATZ_ARROW_LAST	image GAME_STATUSBAR_TABZ_STATZTAB_ARROW; the item is a CSBI_StatzTabArrow (RTTI)
+names	enumerator:SbiCommandId::SBICMD_CURSOR_TARGET_FIRST	rename:SBICMD_STATZ_GRUNT_BAR_FIRST	the item is a CSBI_StatzTabGruntBar (RTTI), one for each of the 15 gruntz
+names	enumerator:SbiCommandId::SBICMD_CURSOR_TARGET_LAST	rename:SBICMD_STATZ_GRUNT_BAR_LAST	the item is a CSBI_StatzTabGruntBar (RTTI), one for each of the 15 gruntz
+names	enumerator:SbiCommandId::SBICMD_TOOL_RESOURCE_TOP	rename:SBICMD_TOOL_CHIP_TOP	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToolChip
+names	enumerator:SbiCommandId::SBICMD_TOOL_RESOURCE_FIRST	rename:SBICMD_TOOL_CHIP_FIRST	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToolChip
+names	enumerator:SbiCommandId::SBICMD_TOOL_RESOURCE_UPPER_MIDDLE	rename:SBICMD_TOOL_CHIP_UPPER_MIDDLE	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToolChip
+names	enumerator:SbiCommandId::SBICMD_TOOL_RESOURCE_LOWER_MIDDLE	rename:SBICMD_TOOL_CHIP_LOWER_MIDDLE	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToolChip
+names	enumerator:SbiCommandId::SBICMD_TOOL_RESOURCE_BOTTOM	rename:SBICMD_TOOL_CHIP_BOTTOM	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToolChip
+names	enumerator:SbiCommandId::SBICMD_TOOL_RESOURCE_LAST	todo	deleted: unused alias of the bottom chip
+names	enumerator:SbiCommandId::SBICMD_TOY_RESOURCE_LAST	todo	deleted: unused alias of the bottom chip
+names	enumerator:SbiCommandId::SBICMD_BRICK_RESOURCE_LAST	todo	deleted: unused alias of the bottom chip
+names	enumerator:SbiCommandId::SBICMD_TOY_RESOURCE_TOP	rename:SBICMD_TOY_CHIP_TOP	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToyChip
+names	enumerator:SbiCommandId::SBICMD_TOY_RESOURCE_FIRST	rename:SBICMD_TOY_CHIP_FIRST	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToyChip
+names	enumerator:SbiCommandId::SBICMD_TOY_RESOURCE_UPPER_MIDDLE	rename:SBICMD_TOY_CHIP_UPPER_MIDDLE	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToyChip
+names	enumerator:SbiCommandId::SBICMD_TOY_RESOURCE_LOWER_MIDDLE	rename:SBICMD_TOY_CHIP_LOWER_MIDDLE	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToyChip
+names	enumerator:SbiCommandId::SBICMD_TOY_RESOURCE_BOTTOM	rename:SBICMD_TOY_CHIP_BOTTOM	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabToyChip
+names	enumerator:SbiCommandId::SBICMD_BRICK_RESOURCE_TOP	rename:SBICMD_BRICK_CHIP_TOP	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabBrickChip
+names	enumerator:SbiCommandId::SBICMD_BRICK_RESOURCE_FIRST	rename:SBICMD_BRICK_CHIP_FIRST	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabBrickChip
+names	enumerator:SbiCommandId::SBICMD_BRICK_RESOURCE_UPPER_MIDDLE	rename:SBICMD_BRICK_CHIP_UPPER_MIDDLE	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabBrickChip
+names	enumerator:SbiCommandId::SBICMD_BRICK_RESOURCE_LOWER_MIDDLE	rename:SBICMD_BRICK_CHIP_LOWER_MIDDLE	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabBrickChip
+names	enumerator:SbiCommandId::SBICMD_BRICK_RESOURCE_BOTTOM	rename:SBICMD_BRICK_CHIP_BOTTOM	image GAME_INGAMEICONZ_NORMCHIPZ, taken by GrabBrickChip
+names	enumerator:PickupType::GRUNT_NORMAL	rename:PICKUP_NONE	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_INVULNERABLE	rename:PICKUP_INVULNERABILITY	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_HAREKRISHNA	rename:PICKUP_CONVERSION	alias: LoadGrunt loads HAREKRISHNAGRUNT for the pickup CONVERSION; one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_REAPER	rename:PICKUP_DEATHTOUCH	alias: LoadGrunt loads REAPERGRUNT for the pickup DEATHTOUCH; one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_BOMB	rename:PICKUP_BOMB	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_BOOMERANG	rename:PICKUP_BOOMERANG	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_BRICK	rename:PICKUP_BRICK	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_CLUB	rename:PICKUP_CLUB	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_GAUNTLETZ	rename:PICKUP_GAUNTLETZ	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_GLOVEZ	rename:PICKUP_GLOVEZ	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_GOOBER	rename:PICKUP_GOOBER	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_GRAVITYBOOTZ	rename:PICKUP_GRAVITYBOOTZ	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_GUNHAT	rename:PICKUP_GUNHAT	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_NERFGUN	rename:PICKUP_NERFGUN	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_ROCK	rename:PICKUP_ROCK	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_SHIELD	rename:PICKUP_SHIELD	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_SHOVEL	rename:PICKUP_SHOVEL	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_SPRING	rename:PICKUP_SPRING	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_SPY	rename:PICKUP_SPY	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_SWORD	rename:PICKUP_SWORD	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_TIMEBOMB	rename:PICKUP_TIMEBOMB	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_TOOB	rename:PICKUP_TOOB	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_WAND	rename:PICKUP_WAND	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_WARPSTONE	rename:PICKUP_WARPSTONE	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_WELDER	rename:PICKUP_WELDER	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_WINGZ	rename:PICKUP_WINGZ	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_BABYWALKER	rename:PICKUP_BABYWALKER	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_BEACHBALL	rename:PICKUP_BEACHBALL	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_BIGWHEEL	rename:PICKUP_BIGWHEEL	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_GOKART	rename:PICKUP_GOKART	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_JACKINTHEBOX	rename:PICKUP_JACKINTHEBOX	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_JUMPROPE	rename:PICKUP_JUMPROPE	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_POGOSTICK	rename:PICKUP_POGOSTICK	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_SCROLL	rename:PICKUP_SCROLL	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_SQUEAKTOY	rename:PICKUP_SQUEAKTOY	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_YOYO	rename:PICKUP_YOYO	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_GHOST	rename:PICKUP_GHOST	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_SUPERSPEED	rename:PICKUP_SUPERSPEED	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_CONVERSION	rename:PICKUP_CONVERSION	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_DEATHTOUCH	rename:PICKUP_DEATHTOUCH	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_ROIDZ	rename:PICKUP_ROIDZ	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enumerator:PickupType::GRUNT_REACTIVEARMOR	rename:PICKUP_REACTIVEARMOR	alias of the same pickup: LoadGrunt and m_powerupType take the pickup's number, one meaning has one enumerator
+names	enum:PickupType	keep	ours; "pickup" is the word of the keys GRUNTZ_PICKUPS_*; the number of the help's appendix B
+names	enumerator:PickupType::PICKUP_BEACHBALL	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_BLACKBRICK	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_BLACKSCREEN	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_BLUEBRICK	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_BOOMERANG	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_BRICK	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_CLUB	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_CONVERSION	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_DEATHTOUCH	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_GAUNTLETZ	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_GLOVEZ	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_GOKART	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_GOLDBRICK	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_GOOBER	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_GRAVITYBOOTZ	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_GUNHAT	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_HEALTH2	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_HELPBOX	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_INVULNERABILITY	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_JACKINTHEBOX	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_JUMPROPE	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_POGOSTICK	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_REDBRICK	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_ROCK	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_ROIDZ	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_SCREENSHAKE	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_SCROLL	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_SHIELD	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_SHOVEL	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_SPRING	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_SPY	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_SQUEAKTOY	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_SWORD	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_TIMEBOMB	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_TOOB	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_WAND	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_WARPSTONE	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_WELDER	proven	the key GRUNTZ_PICKUPS_<word> that retail's executable holds for this number
+names	enumerator:PickupType::PICKUP_BROWNBRICK	keep	ours; the plain brick beside REDBRICK, BLUEBRICK, GOLDBRICK and BLACKBRICK, no key GRUNTZ_PICKUPS_ names it
+names	enumerator:PickupType::PICKUP_BARE_HANDS_ICON	keep	ours; the icon of a grunt without a tool (PICKUP_NONE) in the action options
+names	enumerator:PickupType::PICKUP_NONE	keep	ours; the two empty values
+names	enumerator:PickupType::PICKUP_INVALID	keep	ours; the two empty values
+names	enumerator:PickupType::PICKUP_MOVEICON_END	rename:TINT_COUNT	the test is on CGrunt::m_colorIndex, which is a ColorTint and not a pickup: 17 is the count of colours
+names	enumerator:PickupType::PICKUP_EQUIPPABLE_FIRST	rename:PICKUP_TOOLZ_FIRST	ids 1 to 22 are the help's toolz (GAME_INGAMEICONZ_TOOLZ_*), beside PICKUP_TOYZ_FIRST, _BRICKZ_, _POWERUPZ_ and _CURSEZ_
+names	enumerator:PickupType::PICKUP_EQUIPPABLE_LAST	rename:PICKUP_TOOLZ_LAST	see PICKUP_TOOLZ_FIRST
+names	enumerator:PickupType::PICKUP_EQUIPPABLE_END	rename:PICKUP_TOOLZ_END	see PICKUP_TOOLZ_FIRST
+names	enumerator:PickupType::PICKUP_COLORBRICK_FIRST	rename:PICKUP_COLORBRICKZ_FIRST	the bricks with a colour of their own, plural as the other bounds
+names	enumerator:PickupType::PICKUP_TIMEDPOWERUP_FIRST	rename:PICKUP_TIMED_POWERUPZ_FIRST	the help's "timed powerup"; plural as the other bounds
+names	enumerator:PickupType::PICKUP_TIMEDPOWERUP_LAST	rename:PICKUP_TIMED_POWERUPZ_LAST	the help's "timed powerup"; plural as the other bounds
+names	enumerator:PickupType::PICKUP_TOYZ_FIRST	keep	ours; bounds of a group, in the help's words (toyz, brickz, powerupz, cursez)
+names	enumerator:PickupType::PICKUP_TOYZ_LAST	keep	ours; bounds of a group, in the help's words (toyz, brickz, powerupz, cursez)
+names	enumerator:PickupType::PICKUP_BRICKZ_FIRST	keep	ours; bounds of a group, in the help's words (toyz, brickz, powerupz, cursez)
+names	enumerator:PickupType::PICKUP_BRICKZ_LAST	keep	ours; bounds of a group, in the help's words (toyz, brickz, powerupz, cursez)
+names	enumerator:PickupType::PICKUP_POWERUPZ_FIRST	keep	ours; bounds of a group, in the help's words (toyz, brickz, powerupz, cursez)
+names	enumerator:PickupType::PICKUP_CURSEZ_FIRST	keep	ours; bounds of a group, in the help's words (toyz, brickz, powerupz, cursez)
+names	enumerator:PickupType::PICKUP_CURSEZ_LAST	keep	ours; bounds of a group, in the help's words (toyz, brickz, powerupz, cursez)
+names	enumerator:PickupType::PICKUP_POWERUPZ_LAST	todo	deleted: unused alias of PICKUP_REACTIVEARMOR
+names	enumerator:ColorTint::TINT_TURQ	proven	the image key <word>TOOL (TURQTOOL, DKBLUETOOL, HOTPINKTOOL) that CGruntPalettes loads for this colour
+names	enumerator:ColorTint::TINT_DKBLUE	proven	the image key <word>TOOL (TURQTOOL, DKBLUETOOL, HOTPINKTOOL) that CGruntPalettes loads for this colour
+names	enumerator:ColorTint::TINT_DKGREEN	proven	the image key <word>TOOL (TURQTOOL, DKBLUETOOL, HOTPINKTOOL) that CGruntPalettes loads for this colour
+names	enumerator:ColorTint::TINT_DKRED	proven	the image key <word>TOOL (TURQTOOL, DKBLUETOOL, HOTPINKTOOL) that CGruntPalettes loads for this colour
+names	enumerator:ColorTint::TINT_DKYELLOW	proven	the image key <word>TOOL (TURQTOOL, DKBLUETOOL, HOTPINKTOOL) that CGruntPalettes loads for this colour
+names	enumerator:ColorTint::TINT_HOTPINK	proven	the image key <word>TOOL (TURQTOOL, DKBLUETOOL, HOTPINKTOOL) that CGruntPalettes loads for this colour
+names	enumerator:TINT_COUNT	keep	ours; the number of colours
+names	enumerator:ColorTint::TINT_BLACK	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_BLUE	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_CYAN	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_GREEN	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_GREY	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_ORANGE	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_PINK	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_PURPLE	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_RED	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_WHITE	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:ColorTint::TINT_YELLOW	proven	the image key <word>TOOL (GREENTOOL and so on) for this colour; the help lists the numbers 0 to 16 in this order
+names	enumerator:LogicTypeId::LOGIC_ACTIONAREA	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_ANICYCLE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_BEHINDCANDY	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_BEHINDCANDYANI	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_BOOMERANG	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_BRICKZ	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_CHECKPOINTTRIGGER	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_COVEREDPOWERUP	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_CURSORSNAPSPRITE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_DONOTHING	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_DONOTHINGNORMAL	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_DROPPEDOBJECT	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_DROPPEDOBJECTSHADOW	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_EXITTRIGGER	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_EXPLOSION	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_EYECANDY	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_EYECANDYANI	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_FORTRESSFLAG	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_FRONTCANDY	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_FRONTCANDYANI	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GIANTROCK	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNT	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTCREATIONPOINT	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTHEALTHSPRITE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTPOWERUPSPRITE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTPUDDLE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTSELECTEDSPRITE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTSTAMINASPRITE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTSTARTINGPOINT	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTTOYSPRITE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTTOYTIMESPRITE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GRUNTWINGZTIMESPRITE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_GUARDPOINT	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_INGAMEICON	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_INGAMETEXT	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_KITCHENSLIME	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_LEVELTIME	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_LIGHTFX	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_MENUSPARKLE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_NONE	keep	ours; the value of a logic without an id of its own and the empty value of a record
+names	enumerator:LogicTypeId::LOGIC_OBJECTDROPPER	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_PARTICLEZ	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_PATHHAZARD	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_PROJECTILE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_RAINCLOUD	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_ROLLINGBALL	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_SECRETLEVELTRIGGER	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_SECRETTELEPORTERTRIGGER	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_SIMPLEANIMATION	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_SINGLEANIMATION	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_SPOTLIGHT	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_STATICHAZARD	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_STATUSBARSPRITE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_TELEPORTER	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_TILESECRETTRIGGER	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_TILETRIGGER	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_TILETRIGGERSWITCH	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_TILETRIGGERTRANSITION	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_TIMEBOMB	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_TOOBSPIKEZ	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_TOYPEEK	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_VOICETRIGGER	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_WARLORD	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_WARPSTONEPAD	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_WAYPOINT	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_WORMHOLE	proven	the game registers the logic under this word; the class of the same name returns the id
+names	enumerator:LogicTypeId::LOGIC_UFO	proven	the game registers the logic "UFO"; CUFO returns the id
+names	enumerator:LogicTypeId::LOGIC_SINGLEFRAMEMESSAGE	proven	the class CSingleFrameMessage (RTTI) returns the id
+names	enumerator:LogicTypeId::LOGIC_UNSET	keep	ours; the value of a logic without an id of its own and the empty value of a record
+names	enum:TileCollisionKind	keep	ours; the editor calls the value the "Attribute" of a tile
+names	enumerator:TileCollisionKind::TILEKIND_ARROW_UP_A	rename:TILEKIND_ARROW_UP	kind of tile 0xcd, the arrow with one direction (tile image of the demo); "_A" said nothing
+names	enumerator:TileCollisionKind::TILEKIND_ARROW_DOWN_A	rename:TILEKIND_ARROW_DOWN	see TILEKIND_ARROW_UP
+names	enumerator:TileCollisionKind::TILEKIND_ARROW_LEFT_A	rename:TILEKIND_ARROW_LEFT	see TILEKIND_ARROW_UP
+names	enumerator:TileCollisionKind::TILEKIND_ARROW_RIGHT_A	rename:TILEKIND_ARROW_RIGHT	see TILEKIND_ARROW_UP
+names	enumerator:TileCollisionKind::TILEKIND_ARROW_UP_B	rename:TILEKIND_TWO_DIRECTIONAL_ARROW_UP	retail's string 0x811f: "Yellow switchez change the direction of the two-directional arrowz"; Toggle turns this kind into its opposite
+names	enumerator:TileCollisionKind::TILEKIND_TWO_DIRECTIONAL_ARROW_UP	proven	retail's string 0x811f: "Yellow switchez change the direction of the two-directional arrowz"; Toggle turns this kind into its opposite
+names	enumerator:TileCollisionKind::TILEKIND_ARROW_DOWN_B	rename:TILEKIND_TWO_DIRECTIONAL_ARROW_DOWN	see TILEKIND_TWO_DIRECTIONAL_ARROW_UP
+names	enumerator:TileCollisionKind::TILEKIND_TWO_DIRECTIONAL_ARROW_DOWN	proven	see TILEKIND_TWO_DIRECTIONAL_ARROW_UP
+names	enumerator:TileCollisionKind::TILEKIND_ARROW_LEFT_B	rename:TILEKIND_TWO_DIRECTIONAL_ARROW_LEFT	see TILEKIND_TWO_DIRECTIONAL_ARROW_UP
+names	enumerator:TileCollisionKind::TILEKIND_TWO_DIRECTIONAL_ARROW_LEFT	proven	see TILEKIND_TWO_DIRECTIONAL_ARROW_UP
+names	enumerator:TileCollisionKind::TILEKIND_ARROW_RIGHT_B	rename:TILEKIND_TWO_DIRECTIONAL_ARROW_RIGHT	see TILEKIND_TWO_DIRECTIONAL_ARROW_UP
+names	enumerator:TileCollisionKind::TILEKIND_TWO_DIRECTIONAL_ARROW_RIGHT	proven	see TILEKIND_TWO_DIRECTIONAL_ARROW_UP
+names	enumerator:TileCollisionKind::TILEKIND_ARROW_CURRENT	rename:TILEKIND_ARROW_ANY_DIRECTION	the cross with four arrowheads (tile 0xd1 in the demo): a grunt leaves it the way it faces
+names	enumerator:TileCollisionKind::TILEKIND_GAUNTLET_ROCK_A	rename:TILEKIND_ROCK_A	the game's rockz; A and B are the rock on the level's first and second ground, which leave ROCKTILE_A_BROKEN and ROCKTILE_B_BROKEN
+names	enumerator:TileCollisionKind::TILEKIND_GAUNTLET_ROCK_B	rename:TILEKIND_ROCK_B	see TILEKIND_ROCK_A
+names	enumerator:TileCollisionKind::TILEKIND_SPIKES	rename:TILEKIND_SPIKEZ	retail's string 0x810f: "Gruntz can walk on spikez, but they will lose some health"
+names	enumerator:TileCollisionKind::TILEKIND_SPIKEZ	proven	retail's string 0x810f: "Gruntz can walk on spikez, but they will lose some health"
+names	enumerator:TileCollisionKind::TILEKIND_GIANT_ROCK	proven	the logic GiantRock stands on these nine tiles; "No giant rock logic found at"
+names	enumerator:TileCollisionKind::TILEKIND_COVERED_POWERUP	rename:TILEKIND_MOUND	retail's string 0x8127: shovelz "fill in holez, or dig out moundz"; the shovel turns tile 0xc3 into 0xc4. A mound need not cover a powerup
+names	enumerator:TileCollisionKind::TILEKIND_MOUND	proven	retail's string 0x8127: shovelz "fill in holez, or dig out moundz"; the shovel turns tile 0xc3 into 0xc4. A mound need not cover a powerup
+names	enumerator:TileCollisionKind::TILEKIND_REVEALED_POWERUP	rename:TILEKIND_HOLE	retail's string 0x8127: shovelz "fill in holez, or dig out moundz"; a grunt dies DEATH_HOLE on it
+names	enumerator:TileCollisionKind::TILEKIND_HOLE	proven	retail's string 0x8127: shovelz "fill in holez, or dig out moundz"; a grunt dies DEATH_HOLE on it
+names	enumerator:TileCollisionKind::TILEKIND_SINK_HAZARD	rename:TILEKIND_WATER_EDGE	the tiles 0x8e to 0xa9 between land and water (tile images of the demo): only a toob crosses them and a rolling ball sinks as in water
+names	enumerator:TileCollisionKind::TILEKIND_SWITCH_A	rename:TILEKIND_TOGGLE_SWITCH	"Bad toggle switch at", the message for the two kinds
+names	enumerator:TileCollisionKind::TILEKIND_TOGGLE_SWITCH	proven	"Bad toggle switch at", the message for the two kinds
+names	enumerator:TileCollisionKind::TILEKIND_SWITCH_A_UP	rename:TILEKIND_TOGGLE_SWITCH_DOWN	"Bad toggle switch at"; SetDown steps to the next tile, whose kind is this one, and StepOffTile calls SetUp for it, so the switch is down
+names	enumerator:TileCollisionKind::TILEKIND_TOGGLE_SWITCH_DOWN	proven	"Bad toggle switch at"; SetDown steps to the next tile, whose kind is this one, and StepOffTile calls SetUp for it, so the switch is down
+names	enumerator:TileCollisionKind::TILEKIND_SWITCH_B	rename:TILEKIND_HOLD_SWITCH	"Bad hold switch at", the message for the two kinds
+names	enumerator:TileCollisionKind::TILEKIND_HOLD_SWITCH	proven	"Bad hold switch at", the message for the two kinds
+names	enumerator:TileCollisionKind::TILEKIND_SWITCH_B_UP	rename:TILEKIND_HOLD_SWITCH_DOWN	"Bad hold switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_HOLD_SWITCH_DOWN	proven	"Bad hold switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_SWITCH_C	rename:TILEKIND_ONCE_ONLY_SWITCH	"Bad once-only switch at", the message for the two kinds
+names	enumerator:TileCollisionKind::TILEKIND_ONCE_ONLY_SWITCH	proven	"Bad once-only switch at", the message for the two kinds
+names	enumerator:TileCollisionKind::TILEKIND_SWITCH_C_UP	rename:TILEKIND_ONCE_ONLY_SWITCH_DOWN	"Bad once-only switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_ONCE_ONLY_SWITCH_DOWN	proven	"Bad once-only switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_MULTI_SWITCH	proven	"Bad multi switch at", "Bad secret switch at" and "Bad time switch at"
+names	enumerator:TileCollisionKind::TILEKIND_SECRET_SWITCH	proven	"Bad multi switch at", "Bad secret switch at" and "Bad time switch at"
+names	enumerator:TileCollisionKind::TILEKIND_TIME_SWITCH	proven	"Bad multi switch at", "Bad secret switch at" and "Bad time switch at"
+names	enumerator:TileCollisionKind::TILEKIND_MULTI_SWITCH_UP	rename:TILEKIND_MULTI_SWITCH_DOWN	"Bad multi switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_MULTI_SWITCH_DOWN	proven	"Bad multi switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_SECRET_SWITCH_UP	rename:TILEKIND_SECRET_SWITCH_DOWN	"Bad secret switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_SECRET_SWITCH_DOWN	proven	"Bad secret switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_TIME_SWITCH_UP	rename:TILEKIND_TIME_SWITCH_DOWN	"Bad time switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_TIME_SWITCH_DOWN	proven	"Bad time switch at"; the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_EXCLUSIVE_SWITCH	keep	CTileExclusiveTriggerSwitchLogic (RTTI); the messages call it an up-down switch
+names	enumerator:TileCollisionKind::TILEKIND_EXCLUSIVE_SWITCH_UP	rename:TILEKIND_EXCLUSIVE_SWITCH_DOWN	CTileExclusiveTriggerSwitchLogic (RTTI); the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_CHECKPOINT	keep	CCheckpointTriggerSwitchLogic (RTTI); the messages call it a pressure plate
+names	enumerator:TileCollisionKind::TILEKIND_CHECKPOINT_UP	rename:TILEKIND_CHECKPOINT_DOWN	CCheckpointTriggerSwitchLogic (RTTI); the pressed state, see TILEKIND_TOGGLE_SWITCH_DOWN
+names	enumerator:TileCollisionKind::TILEKIND_CHECKPOINTPYRAMID_DOWN	proven	image set GAME_CHECKPOINTPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_CHECKPOINTPYRAMID_UP	proven	image set GAME_CHECKPOINTPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_WHITEPYRAMID_DOWN	proven	image set GAME_WHITEPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_WHITEPYRAMID_UP	proven	image set GAME_WHITEPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_ORANGEPYRAMID_DOWN	proven	image set GAME_ORANGEPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_ORANGEPYRAMID_UP	proven	image set GAME_ORANGEPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_BLACKPYRAMID_DOWN	proven	image set GAME_BLACKPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_BLACKPYRAMID_UP	proven	image set GAME_BLACKPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_GREENPYRAMID_DOWN	proven	image set GAME_GREENPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_GREENPYRAMID_UP	proven	image set GAME_GREENPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_REDPYRAMID_DOWN	proven	image set GAME_REDPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_REDPYRAMID_UP	proven	image set GAME_REDPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_PURPLEPYRAMID_DOWN	proven	image set GAME_PURPLEPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_PURPLEPYRAMID_UP	proven	image set GAME_PURPLEPYRAMIDZ; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays GAME_PYRAMIDUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_WATERBRIDGE_DOWN	proven	image set LEVEL_WATERBRIDGE; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays LEVEL_BRIDGEUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_WATERBRIDGE_UP	proven	image set LEVEL_WATERBRIDGE; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays LEVEL_BRIDGEUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_DEATHBRIDGE_DOWN	proven	image set LEVEL_DEATHBRIDGE; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays LEVEL_BRIDGEUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_DEATHBRIDGE_UP	proven	image set LEVEL_DEATHBRIDGE; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays LEVEL_BRIDGEUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_TOGGLEWATERBRIDGE_DOWN	proven	image set LEVEL_TOGGLEWATERBRIDGE; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays LEVEL_BRIDGEUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_TOGGLEWATERBRIDGE_UP	proven	image set LEVEL_TOGGLEWATERBRIDGE; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays LEVEL_BRIDGEUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_TOGGLEDEATHBRIDGE_DOWN	proven	image set LEVEL_TOGGLEDEATHBRIDGE; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays LEVEL_BRIDGEUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_TOGGLEDEATHBRIDGE_UP	proven	image set LEVEL_TOGGLEDEATHBRIDGE; UP and DOWN exchanged: in all 28 shipped levels the kind belongs to the raised tile, and Toggle plays LEVEL_BRIDGEUP for the other one
+names	enumerator:TileCollisionKind::TILEKIND_PYRAMID_LATCH_A	rename:TILEKIND_REDPYRAMID_UP	second name of the same kind, the raised red pyramid
+names	enumerator:TileCollisionKind::TILEKIND_PYRAMID_LATCH_B	rename:TILEKIND_REDPYRAMID_DOWN	second name of the same kind, the lowered red pyramid
+names	enumerator:TileCollisionKind::TILEKIND_CRUMBLEWATERBRIDGE	proven	image sets LEVEL_CRUMBLEWATERBRIDGE and LEVEL_CRUMBLEDEATHBRIDGE
+names	enumerator:TileCollisionKind::TILEKIND_CRUMBLEDEATHBRIDGE	proven	image sets LEVEL_CRUMBLEWATERBRIDGE and LEVEL_CRUMBLEDEATHBRIDGE
+names	enumerator:TileCollisionKind::TILEKIND_TOGGLE_BRIDGE_FIRST	keep	bounds; "Bad toggle-bridge trigger at"
+names	enumerator:TileCollisionKind::TILEKIND_TOGGLE_BRIDGE_LAST	keep	bounds; "Bad toggle-bridge trigger at"
+names	enumerator:TileCollisionKind::TILEKIND_HIDDEN_POWERUP	rename:TILEKIND_BRICK_PAD	retail's string 0x81de: "The silver squarez you see ahead are BRICK PADZ.  A Grunt with BRICK LAYING TOOLZ can build brickz on top of brick padz"; kind of tile 0x12d
+names	enumerator:TileCollisionKind::TILEKIND_BRICK_PAD	proven	retail's string 0x81de: "The silver squarez you see ahead are BRICK PADZ.  A Grunt with BRICK LAYING TOOLZ can build brickz on top of brick padz"; kind of tile 0x12d
+names	enumerator:TileCollisionKind::TILEKIND_GAUNTLET_BRICK_A	rename:TILEKIND_BRICKZ_1_HIGH	the kind of the tiles with one brick (0x12f, 0x132 and so on); the game's brickz
+names	enumerator:TileCollisionKind::TILEKIND_GAUNTLET_BRICK_B	rename:TILEKIND_BRICKZ_2_HIGH	the kind of the tiles with two brickz on each other (0x130, 0x133 and so on)
+names	enumerator:TileCollisionKind::TILEKIND_GAUNTLET_BRICK_C	rename:TILEKIND_BRICKZ_3_HIGH	the kind of the tiles with three brickz on each other (0x131, 0x135 and so on); no brick goes on top
+names	enumerator:TileCollisionKind::TILEKIND_AI_PATH_BLOCKER	rename:TILEKIND_BRICKZ_POST	ours; tile 0x12e, the steel post that ends a row of brickz in the sample levels: solid, and part of the wall for IsClaimCandidate
+names	enumerator:CELL_FLAG_SOLID	keep	the editor's "Solid" and "Death"; the flag ComputeCellFlags gives the kind of the same name
+names	enumerator:CELL_FLAG_DEATH	keep	the editor's "Solid" and "Death"; the flag ComputeCellFlags gives the kind of the same name
+names	enumerator:CELL_FLAG_WATER	keep	the editor's "Solid" and "Death"; the flag ComputeCellFlags gives the kind of the same name
+names	enumerator:CELL_FLAG_SWITCH	proven	the game's texts call the tiles switchez, arrowz and toggle bridgez; ComputeCellFlags gives the flag to all kinds of them
+names	enumerator:CELL_FLAG_ARROW	proven	the game's texts call the tiles switchez, arrowz and toggle bridgez; ComputeCellFlags gives the flag to all kinds of them
+names	enumerator:CELL_FLAG_TOGGLE_BRIDGE	proven	the game's texts call the tiles switchez, arrowz and toggle bridgez; ComputeCellFlags gives the flag to all kinds of them
+names	enumerator:CELL_FLAG_PYRAMID_OR_BRIDGE	keep	ours; a raised pyramid or a lowered bridge, what a switch may open
+names	enumerator:CELL_FLAG_EXIT_AREA	keep	ours; the nine cells round the ExitTrigger object
+names	enumerator:CELL_FLAG_BREAKABLE	keep	the help's "breakable tiles": rockz, the giant rock and brickz
+names	enumerator:CELL_FLAG_REVEALED_POWERUP	rename:CELL_FLAG_HOLE	the flag of TILEKIND_HOLE; the texts' holez
+names	enumerator:CELL_FLAG_HOLE	proven	the flag of TILEKIND_HOLE; the texts' holez
+names	enumerator:CELL_FLAG_SPIKES	rename:CELL_FLAG_SPIKEZ	the flag of TILEKIND_SPIKEZ; the texts' spikez
+names	enumerator:CELL_FLAG_SPIKEZ	proven	the flag of TILEKIND_SPIKEZ; the texts' spikez
+names	enumerator:CELL_FLAG_SINK_HAZARD	rename:CELL_FLAG_WATER_EDGE	the flag of TILEKIND_WATER_EDGE
+names	enumerator:CELL_FLAG_WATER_CROSSING	keep	ours; a water cell with open ground on both sides, which a spring jumps over
+names	enumerator:CELL_FLAG_GAUNTLET_BRICK	rename:CELL_FLAG_BRICKZ	the flag of the three TILEKIND_BRICKZ_*_HIGH kinds
+names	enumerator:CELL_FLAG_HIDDEN_POWERUP	rename:CELL_FLAG_BRICK_PAD	the flag of TILEKIND_BRICK_PAD; the texts' brick padz
+names	enumerator:CELL_FLAG_BRICK_PAD	proven	the flag of TILEKIND_BRICK_PAD; the texts' brick padz
+names	enumerator:CELL_FLAG_COVERED_POWERUP	rename:CELL_FLAG_MOUND	the flag of TILEKIND_MOUND; the texts' dirt moundz
+names	enumerator:CELL_FLAG_MOUND	proven	the flag of TILEKIND_MOUND; the texts' dirt moundz
+names	enumerator:CELL_FLAG_CLAIM_VISITED	keep	ours; set by ClaimTilesAround while it walks the connected cells, cleared after
+names	enumerator:CELL_FLAG_OBJECT	keep	ours; set with the cell's m_objectId
+names	enumerator:CELL_FLAG_TIME_BOMB	keep	set where a timebomb lies
+names	enumerator:CELL_FLAG_PYRAMID_DOWN	rename:CELL_FLAG_PYRAMID_UP	ComputeCellFlags gives it to the raised pyramids, which block a grunt
+names	enum:BrickTileId	keep	ours; the tiles CMapMgr and CBrickzLogic put down for brickz
+names	enumerator:BrickTileId::BRICKTILE_CLEARED	rename:BRICKTILE_PAD	tile 0x12d, the brick pad (string 0x81de) that is left when the last brick breaks
+names	enumerator:BrickTileId::BRICKTILE_PAD	proven	tile 0x12d, the brick pad (string 0x81de) that is left when the last brick breaks
+names	enumerator:BrickTileId::BRICKTILE_BROWN_1	proven	the texts' "brown brickz"; the number is the height of the stack
+names	enumerator:BrickTileId::BRICKTILE_BROWN_2	proven	the texts' "brown brickz"; the number is the height of the stack
+names	enumerator:BrickTileId::BRICKTILE_BROWN_3	proven	the texts' "brown brickz"; the number is the height of the stack
+names	enumerator:BrickTileId::BRICKTILE_RED_1	proven	the keys RedBrick, BlueBrick, GoldBrick and BlackBrick; the number is the height of the stack
+names	enumerator:BrickTileId::BRICKTILE_BLUE_1	proven	the keys RedBrick, BlueBrick, GoldBrick and BlackBrick; the number is the height of the stack
+names	enumerator:BrickTileId::BRICKTILE_GOLD_1	proven	the keys RedBrick, BlueBrick, GoldBrick and BlackBrick; the number is the height of the stack
+names	enumerator:BrickTileId::BRICKTILE_BLACK_1	proven	the keys RedBrick, BlueBrick, GoldBrick and BlackBrick; the number is the height of the stack
+names	enumerator:BrickTileId::BRICKTILE_BLACK_2_LOW	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_BLACK_2_TOP	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_BLACK_3_LOW	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_BLACK_3_MID	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_BLACK_3_TOP	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_BLUE_2_LOW	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_BLUE_2_TOP	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_BLUE_3_LOW	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_BLUE_3_MID	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_BLUE_3_TOP	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_GOLD_2_LOW	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_GOLD_2_TOP	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_GOLD_3_LOW	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_GOLD_3_MID	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_GOLD_3_TOP	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_RED_2_LOW	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_RED_2_TOP	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_RED_3_LOW	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_RED_3_MID	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enumerator:BrickTileId::BRICKTILE_RED_3_TOP	keep	colour (keys RedBrick, BlueBrick, GoldBrick, BlackBrick), height of the stack and place of the coloured brick in it
+names	enum:RockTileId	keep	ours; tile numbers that the trigger logics put down
+names	enum:ArrowTileId	keep	ours; tile numbers that the trigger logics put down
+names	enum:PyramidTileId	keep	ours; tile numbers that the trigger logics put down
+names	enumerator:RockTileId::ROCKTILE_A_BROKEN	keep	the bare first and second ground that a broken rock leaves (tile images of the demo)
+names	enumerator:RockTileId::ROCKTILE_B_BROKEN	keep	the bare first and second ground that a broken rock leaves (tile images of the demo)
+names	enumerator:ArrowTileId::ARROWTILE_TOGGLE_UP	rename:ARROWTILE_TWO_DIRECTIONAL_UP	retail's string 0x811f: "the two-directional arrowz"; tiles 0xc9 to 0xcc carry the four kinds
+names	enumerator:ArrowTileId::ARROWTILE_TWO_DIRECTIONAL_UP	proven	retail's string 0x811f: "the two-directional arrowz"; tiles 0xc9 to 0xcc carry the four kinds
+names	enumerator:ArrowTileId::ARROWTILE_TOGGLE_DOWN	rename:ARROWTILE_TWO_DIRECTIONAL_DOWN	see ARROWTILE_TWO_DIRECTIONAL_UP
+names	enumerator:ArrowTileId::ARROWTILE_TWO_DIRECTIONAL_DOWN	proven	see ARROWTILE_TWO_DIRECTIONAL_UP
+names	enumerator:ArrowTileId::ARROWTILE_TOGGLE_LEFT	rename:ARROWTILE_TWO_DIRECTIONAL_LEFT	see ARROWTILE_TWO_DIRECTIONAL_UP
+names	enumerator:ArrowTileId::ARROWTILE_TWO_DIRECTIONAL_LEFT	proven	see ARROWTILE_TWO_DIRECTIONAL_UP
+names	enumerator:ArrowTileId::ARROWTILE_TOGGLE_RIGHT	rename:ARROWTILE_TWO_DIRECTIONAL_RIGHT	see ARROWTILE_TWO_DIRECTIONAL_UP
+names	enumerator:ArrowTileId::ARROWTILE_TWO_DIRECTIONAL_RIGHT	proven	see ARROWTILE_TWO_DIRECTIONAL_UP
+names	enumerator:PyramidTileId::PYRAMIDTILE_BLACK_DOWN	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_BLACK_UP	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_CHECKPOINT_DOWN	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_CHECKPOINT_UP	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_GREEN_DOWN	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_GREEN_UP	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_ORANGE_DOWN	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_ORANGE_UP	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_PURPLE_DOWN	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_PURPLE_UP	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_RED_DOWN	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_RED_UP	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_WHITE_DOWN	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enumerator:PyramidTileId::PYRAMIDTILE_WHITE_UP	proven	image sets GAME_<word>PYRAMIDZ with GAME_PYRAMIDUP or GAME_PYRAMIDDOWN, which Toggle plays as it puts the tile down
+names	enum:BridgeTileId	keep	ours; tile numbers of the bridges
+names	enumerator:BridgeTileId::BRIDGETILE_WATER_UP_ALT	rename:BRIDGETILE_CRUMBLE_WATER	tile 0x105 has the kind of LEVEL_CRUMBLEWATERBRIDGE in all shipped levels; not another picture of the plain bridge
+names	enumerator:BridgeTileId::BRIDGETILE_DEATH_UP_ALT	rename:BRIDGETILE_CRUMBLE_DEATH	tile 0x106 has the kind of LEVEL_CRUMBLEDEATHBRIDGE in all shipped levels; not another picture of the plain bridge
+names	enumerator:BridgeTileId::BRIDGETILE_DEATH_DOWN	proven	image sets LEVEL_WATERBRIDGE, LEVEL_DEATHBRIDGE, LEVEL_TOGGLEWATERBRIDGE and LEVEL_TOGGLEDEATHBRIDGE with LEVEL_BRIDGEUP or LEVEL_BRIDGEDOWN
+names	enumerator:BridgeTileId::BRIDGETILE_DEATH_UP	proven	image sets LEVEL_WATERBRIDGE, LEVEL_DEATHBRIDGE, LEVEL_TOGGLEWATERBRIDGE and LEVEL_TOGGLEDEATHBRIDGE with LEVEL_BRIDGEUP or LEVEL_BRIDGEDOWN
+names	enumerator:BridgeTileId::BRIDGETILE_TOGGLE_DEATH_DOWN	proven	image sets LEVEL_WATERBRIDGE, LEVEL_DEATHBRIDGE, LEVEL_TOGGLEWATERBRIDGE and LEVEL_TOGGLEDEATHBRIDGE with LEVEL_BRIDGEUP or LEVEL_BRIDGEDOWN
+names	enumerator:BridgeTileId::BRIDGETILE_TOGGLE_DEATH_UP	proven	image sets LEVEL_WATERBRIDGE, LEVEL_DEATHBRIDGE, LEVEL_TOGGLEWATERBRIDGE and LEVEL_TOGGLEDEATHBRIDGE with LEVEL_BRIDGEUP or LEVEL_BRIDGEDOWN
+names	enumerator:BridgeTileId::BRIDGETILE_TOGGLE_WATER_DOWN	proven	image sets LEVEL_WATERBRIDGE, LEVEL_DEATHBRIDGE, LEVEL_TOGGLEWATERBRIDGE and LEVEL_TOGGLEDEATHBRIDGE with LEVEL_BRIDGEUP or LEVEL_BRIDGEDOWN
+names	enumerator:BridgeTileId::BRIDGETILE_TOGGLE_WATER_UP	proven	image sets LEVEL_WATERBRIDGE, LEVEL_DEATHBRIDGE, LEVEL_TOGGLEWATERBRIDGE and LEVEL_TOGGLEDEATHBRIDGE with LEVEL_BRIDGEUP or LEVEL_BRIDGEDOWN
+names	enumerator:BridgeTileId::BRIDGETILE_WATER_DOWN	proven	image sets LEVEL_WATERBRIDGE, LEVEL_DEATHBRIDGE, LEVEL_TOGGLEWATERBRIDGE and LEVEL_TOGGLEDEATHBRIDGE with LEVEL_BRIDGEUP or LEVEL_BRIDGEDOWN
+names	enumerator:BridgeTileId::BRIDGETILE_WATER_UP	proven	image sets LEVEL_WATERBRIDGE, LEVEL_DEATHBRIDGE, LEVEL_TOGGLEWATERBRIDGE and LEVEL_TOGGLEDEATHBRIDGE with LEVEL_BRIDGEUP or LEVEL_BRIDGEDOWN
+names	enumerator:BRICKZ_BLOCKED_MASK	rename:BLOCKED_MASK_TERRAIN	the cells on which nothing can stand or be put down; written with the cell flags now, prefix as the other BLOCKED_MASK_ presets
+names	enumerator:BRICKZ_CELL_ROUTE_MASKB	rename:CELL_FLAG_NO_DIAGONAL	moved to MapCellFlags: a bit of MapCell::m_flags; FindPath's diagonalMask, no diagonal step goes past a cell that has it
+names	enumerator:BRICKZ_CELL_OCCUPIED	rename:CELL_FLAG_OCCUPIED	moved to MapCellFlags: a bit of MapCell::m_flags, set where a grunt stands
+names	enumerator:BRICKZ_CELL_UNOCCUPIED_MASK	rename:CELL_FLAG_OCCUPIED	the complement of one flag, written ~IDX(CELL_FLAG_OCCUPIED)
+names	enumerator:BRICK_COLOR_ROLL_PERCENT_MAX	keep	ours; the rolls that choose which brick of a stack has the colour
+names	enumerator:BRICK_TWO_STACK_TOP_PERCENT	keep	ours; the rolls that choose which brick of a stack has the colour
+names	enumerator:BRICK_THREE_STACK_LAYER_ROLL_MAX	keep	ours; the rolls that choose which brick of a stack has the colour
+names	enumerator:BRICK_THREE_STACK_LOW_ROLL_MAX	keep	ours; the rolls that choose which brick of a stack has the colour
+names	enumerator:BRICK_THREE_STACK_MIDDLE_ROLL_MAX	keep	ours; the rolls that choose which brick of a stack has the colour
+names	enumerator:BATTLEZ_ROUTE_OTHER_TOOLS	rename:BATTLEZ_ROUTE_BREAKABLE	the cells a route may cross: CELL_FLAG_BREAKABLE; named for the flags, not for guessed tools
+names	enumerator:BATTLEZ_ROUTE_WINGZ_SHOVEL	rename:BATTLEZ_ROUTE_HOLEZ	the cells a route may cross: CELL_FLAG_HOLE
+names	enumerator:BATTLEZ_ROUTE_ALL_TOOLS	rename:BATTLEZ_ROUTE_BREAKABLE_HOLEZ	CELL_FLAG_BREAKABLE and CELL_FLAG_HOLE
+names	enumerator:BATTLEZ_ROUTE_OTHER_TOOLS_EXPANDED	rename:BATTLEZ_ROUTE_BREAKABLE_SWITCHED	with the pyramidz and bridgez that switches move (CELL_FLAG_PYRAMID_OR_BRIDGE, CELL_FLAG_TOGGLE_BRIDGE)
+names	enumerator:BATTLEZ_ROUTE_WINGZ_SHOVEL_EXPANDED	rename:BATTLEZ_ROUTE_HOLEZ_SWITCHED	with the pyramidz and bridgez that switches move
+names	enumerator:BATTLEZ_ROUTE_ALL_TOOLS_EXPANDED	rename:BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED	with the pyramidz and bridgez that switches move
+names	enumerator:BATTLEZ_ROUTE_ALL_TOOLS_WINGZ	rename:BATTLEZ_ROUTE_BREAKABLE_WINGZ	CELL_FLAG_BREAKABLE and what wingz fly over
+names	enumerator:BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER	rename:BATTLEZ_ROUTE_BREAKABLE_BRICKZ	CELL_FLAG_BREAKABLE and CELL_FLAG_BRICKZ
+names	enumerator:BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER	rename:BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED_BRICKZ	the widest mask, with CELL_FLAG_BRICKZ
+names	enumerator:BATTLEZ_ROUTE_ALL_TOOLS_TRIGGER_NO_TOGGLE_BRIDGE	rename:BATTLEZ_ROUTE_BREAKABLE_HOLEZ_BRICKZ_NO_TOGGLE_BRIDGE	the widest mask without CELL_FLAG_TOGGLE_BRIDGE
+names	enumerator:BATTLEZ_ROUTE_OTHER_TOOLS_TRIGGER_WINGZ	rename:BATTLEZ_ROUTE_BREAKABLE_BRICKZ_WINGZ	CELL_FLAG_BREAKABLE, CELL_FLAG_BRICKZ and what wingz fly over
+names	enumerator:BATTLEZ_BLOCKED_TERRAIN	keep	ours; what a grunt with the tool of the name crosses, or what stops one without
+names	enum:WorldInitError	keep	ours; the codes CWap, its pages and CDirectDrawMgr leave in m_lastError, and the detail numbers of ReportWorldStatus
+names	enum:WorldInitReportTag	keep	ours; the codes CWap, its pages and CDirectDrawMgr leave in m_lastError, and the detail numbers of ReportWorldStatus
+names	enum:DDrawDeviceError	keep	ours; the codes CWap, its pages and CDirectDrawMgr leave in m_lastError, and the detail numbers of ReportWorldStatus
+names	enumerator:WorldInitError::WORLDERR_NONE	keep	ours
+names	enumerator:DDrawDeviceError::DDRAWERR_NONE	keep	ours
+names	enumerator:WorldInitError::WORLDERR_CHILD_GROUP	rename:WORLDERR_DYNAMIC_MGR	CDynamicMgr::Init failed; follows m_dynamicMgr
+names	enumerator:WorldInitError::WORLDERR_TRANSIENT_DRAW_LIST	keep	follow the members of CWap whose Init failed
+names	enumerator:WorldInitError::WORLDERR_IMAGE_REGISTRY	keep	follow the members of CWap whose Init failed
+names	enumerator:WorldInitError::WORLDERR_PALETTE_REGISTRY	keep	follow the members of CWap whose Init failed
+names	enumerator:WorldInitError::WORLDERR_LOGIC_REGISTRY	rename:WORLDERR_LOGIC_MGR	CLogicMgr::Init failed; follows m_logicMgr
+names	enumerator:WorldInitError::WORLDERR_ANIM_REGISTRY	rename:WORLDERR_ANI_MGR	CAniMgr::Init failed; follows m_aniMgr
+names	enumerator:WorldInitError::WORLDERR_LEVEL_EXTENTS	rename:WORLDERR_VIEWPORT_SIZE	CWorldMgr::SetViewportSize failed
+names	enumerator:WorldInitError::WORLDERR_CREATE_PAGES	rename:WORLDERR_PAGE_MGR	CPageMgr::Init failed; reported as "Can't initialize the page manager."
+names	enumerator:WorldInitError::WORLDERR_SOUND_OUTPUT	rename:WORLDERR_DIRECTSOUND	reported as "Can't initialize DirectSound."
+names	enumerator:WorldInitError::WORLDERR_SOUND_REGISTRY	rename:WORLDERR_SOUND_MGR	the CSoundMgr; reported as "Can't initialize the sound manager."
+names	enumerator:WorldInitError::WORLDERR_FRONT_SURFACE	rename:WORLDERR_VIEW_PAGE	reported as "Can't create the view page."
+names	enumerator:WorldInitError::WORLDERR_BACK_SURFACE	rename:WORLDERR_WORK_PAGE	reported as "Can't create the work page."
+names	enumerator:WorldInitError::WORLDERR_OVERLAY_SURFACE	rename:WORLDERR_BACKGROUND_PAGE	reported as "Can't create the background page."
+names	enumerator:WorldInitError::WORLDERR_CREATE_DEVICE	rename:WORLDERR_DIRECTDRAW	reported as "Can't initialize DirectDraw."
+names	enumerator:WorldInitError::WORLDERR_CREATE_PALETTE_SURFACE	rename:WORLDERR_PRIMARY_SURFACE	reported as "Can't get the primary surface.  DirectX 5 is required."
+names	enumerator:WorldInitError::WORLDERR_FRONT_DIMENSIONS	rename:WORLDERR_WORK_PAGE_INIT	CVirtPage::Init of the page DDRAW_PAGE_BACK, the work page of the error texts; no front page is involved
+names	enumerator:WorldInitError::WORLDERR_BACK_DIMENSIONS	rename:WORLDERR_BACKGROUND_PAGE_INIT	CVirtPage::Init of any other page than the work page
+names	enumerator:WorldInitError::WORLDERR_FRONT_SURFACE_COPY	rename:WORLDERR_WORK_PAGE_SURFACE	the work page got no attached back buffer
+names	enumerator:WorldInitError::WORLDERR_BACK_SURFACE_CREATE	rename:WORLDERR_BACKGROUND_PAGE_SURFACE	no surface for a page other than the work page
+names	enumerator:WorldInitError::WORLDERR_DDRAW_CREATE	keep	reported as "Unable to create the DirectDraw object.", "... set the DirectDraw cooperative level.", "... get the DirectDraw capabilities.", "... set the DirectDraw display mode."
+names	enumerator:WorldInitError::WORLDERR_DDRAW_COOPERATIVE_LEVEL	keep	reported as "Unable to create the DirectDraw object.", "... set the DirectDraw cooperative level.", "... get the DirectDraw capabilities.", "... set the DirectDraw display mode."
+names	enumerator:WorldInitError::WORLDERR_DDRAW_CAPABILITIES	keep	reported as "Unable to create the DirectDraw object.", "... set the DirectDraw cooperative level.", "... get the DirectDraw capabilities.", "... set the DirectDraw display mode."
+names	enumerator:WorldInitError::WORLDERR_DDRAW_DISPLAY_MODE	keep	reported as "Unable to create the DirectDraw object.", "... set the DirectDraw cooperative level.", "... get the DirectDraw capabilities.", "... set the DirectDraw display mode."
+names	enumerator:WorldInitError::WORLDERR_DDRAW_COLOR_MASKS	rename:WORLDERR_DDRAW_RGB_FORMAT	reported as "Unable to set the DirectDraw RGB format."
+names	enumerator:DDrawDeviceError::DDRAWERR_COLOR_MASKS	rename:DDRAWERR_RGB_FORMAT	becomes "Unable to set the DirectDraw RGB format."
+names	enumerator:DDrawDeviceError::DDRAWERR_CAPABILITIES	keep	the DirectDraw step that failed; the error texts use the same words
+names	enumerator:DDrawDeviceError::DDRAWERR_COOPERATIVE_LEVEL	keep	the DirectDraw step that failed; the error texts use the same words
+names	enumerator:DDrawDeviceError::DDRAWERR_CREATE	keep	the DirectDraw step that failed; the error texts use the same words
+names	enumerator:DDrawDeviceError::DDRAWERR_DISPLAY_MODE	keep	the DirectDraw step that failed; the error texts use the same words
+names	enumerator:DDrawDeviceError::DDRAWERR_QUERY_INTERFACE	keep	the DirectDraw step that failed; the error texts use the same words
+names	enumerator:WorldInitReportTag::WORLD_REPORT_COLOR_DEPTH_REINIT	keep	ours; the detail numbers 1031 and 1087 that the error box shows for the start and the change of colour depth
+names	enumerator:WorldInitReportTag::WORLD_REPORT_STARTUP_INIT	keep	ours; the detail numbers 1031 and 1087 that the error box shows for the start and the change of colour depth
+names	enum:ErrorStringId	keep	ours; numbers of retail's string table, for ReportError
+names	enumerator:ErrorStringId::IDS_SET_GAME_STATE	keep	named after the text of the string, "Unable to set the game state." and so on
+names	enumerator:ErrorStringId::IDS_RESTORE_GAME	keep	named after the text of the string, "Unable to set the game state." and so on
+names	enumerator:ErrorStringId::IDS_CHANGE_LEVEL	keep	named after the text of the string, "Unable to set the game state." and so on
+names	enumerator:ErrorStringId::IDS_SET_VIDEO_MODE	keep	named after the text of the string, "Unable to set the game state." and so on
+names	enumerator:ErrorStringId::IDS_INITIALIZE_GAME	keep	named after the text of the string, "Unable to set the game state." and so on
+names	enumerator:ErrorStringId::IDS_LOAD_RESOURCE_FILE	keep	named after the text of the string, "Unable to set the game state." and so on
+names	enumerator:ErrorStringId::IDS_CHANGE_COLOR_DEPTH	keep	named after the text of the string, "Unable to set the game state." and so on
+names	enumerator:ErrorStringId::IDS_LOAD_VOICE_RESOURCE_FILE	keep	named after the text of the string, "Unable to set the game state." and so on
+names	enumerator:ErrorStringId::IDS_DEFAULT_ERROR	rename:IDS_CONTINUE_GAME	the text is "Unable to continue the game."; the others are named after their text too
+names	enumerator:ErrorStringId::IDS_WORLD_UNKNOWN	rename:IDS_WORLD_ENGINE	the text is "Unable to initialize the engine."
+names	enumerator:ErrorStringId::IDS_WORLD_SOUND_REGISTRY	rename:IDS_WORLD_SOUND_MGR	the text is "Can't initialize the sound manager."
+names	enumerator:ErrorStringId::IDS_WORLD_SOUND_OUTPUT	rename:IDS_WORLD_DIRECTSOUND	the text is "Can't initialize DirectSound."
+names	enumerator:ErrorStringId::IDS_WORLD_CREATE_DEVICE	rename:IDS_WORLD_DIRECTDRAW	the text is "Can't initialize DirectDraw."
+names	enumerator:ErrorStringId::IDS_WORLD_CREATE_PAGES	rename:IDS_WORLD_PAGE_MGR	the text is "Can't initialize the page manager."
+names	enumerator:ErrorStringId::IDS_WORLD_CREATE_PALETTE_SURFACE	rename:IDS_WORLD_PRIMARY_SURFACE	the text is "Can't get the primary surface.  DirectX 5 is required."
+names	enumerator:ErrorStringId::IDS_WORLD_OVERLAY_SURFACE	rename:IDS_WORLD_BACKGROUND_PAGE	the text is "Can't create the background page."
+names	enumerator:ErrorStringId::IDS_WORLD_BACK_SURFACE	rename:IDS_WORLD_WORK_PAGE	the text is "Can't create the work page."
+names	enumerator:ErrorStringId::IDS_WORLD_FRONT_SURFACE	rename:IDS_WORLD_VIEW_PAGE	the text is "Can't create the view page."
+names	enumerator:ErrorStringId::IDS_WORLD_DDRAW_COLOR_MASKS	rename:IDS_WORLD_DDRAW_RGB_FORMAT	the text is "Unable to set the DirectDraw RGB format."
+names	enumerator:ErrorStringId::IDS_WORLD_DDRAW_CAPABILITIES	keep	named after the text, "Unable to set the DirectDraw display mode." and so on
+names	enumerator:ErrorStringId::IDS_WORLD_DDRAW_COOPERATIVE_LEVEL	keep	named after the text, "Unable to set the DirectDraw display mode." and so on
+names	enumerator:ErrorStringId::IDS_WORLD_DDRAW_CREATE	keep	named after the text, "Unable to set the DirectDraw display mode." and so on
+names	enumerator:ErrorStringId::IDS_WORLD_DDRAW_DISPLAY_MODE	keep	named after the text, "Unable to set the DirectDraw display mode." and so on
+names	enumerator:IDS_QUEST_LEVEL	rename:IDS_QUESTZ_LEVEL	the text is "Questz Level"; nothing loads it, but the string table has it
+names	enumerator:IDS_CUSTOM_QUEST_LEVEL	rename:IDS_CUSTOM_QUESTZ_LEVEL	the text is "Custom Questz Level"
+names	enumerator:IDS_SECRET_LEVEL_STAGE	rename:IDS_SECRET_LEVEL	the text is "Secret Level"; it has no stage
+names	enumerator:IDS_SECRET_LEVEL_TITLE	keep	the text is "?????", shown where the level's title stands
+names	enumerator:IDS_LEVEL_TITLE_AREA1_STAGE1	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA1_STAGE2	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA1_STAGE3	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA1_STAGE4	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA2_STAGE1	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA2_STAGE2	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA2_STAGE3	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA2_STAGE4	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA3_STAGE1	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA3_STAGE2	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA3_STAGE3	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA3_STAGE4	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA4_STAGE1	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA4_STAGE2	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA4_STAGE3	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA4_STAGE4	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA5_STAGE1	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA5_STAGE2	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA5_STAGE3	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA5_STAGE4	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA6_STAGE1	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA6_STAGE2	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA6_STAGE3	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA6_STAGE4	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA7_STAGE1	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA7_STAGE2	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA7_STAGE3	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA7_STAGE4	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA8_STAGE1	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA8_STAGE2	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA8_STAGE3	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_AREA8_STAGE4	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_TRAINING_STAGE1	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_TRAINING_STAGE2	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_TRAINING_STAGE3	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_LEVEL_TITLE_TRAINING_STAGE4	keep	the title of the level, from "the giant rock" to "the final battle" and the four of the training
+names	enumerator:IDS_AREA1_TITLE	keep	the title of the area, "Rocky Roadz" to "Gruntz in Space"
+names	enumerator:IDS_AREA2_TITLE	keep	the title of the area, "Rocky Roadz" to "Gruntz in Space"
+names	enumerator:IDS_AREA3_TITLE	keep	the title of the area, "Rocky Roadz" to "Gruntz in Space"
+names	enumerator:IDS_AREA4_TITLE	keep	the title of the area, "Rocky Roadz" to "Gruntz in Space"
+names	enumerator:IDS_AREA5_TITLE	keep	the title of the area, "Rocky Roadz" to "Gruntz in Space"
+names	enumerator:IDS_AREA6_TITLE	keep	the title of the area, "Rocky Roadz" to "Gruntz in Space"
+names	enumerator:IDS_AREA7_TITLE	keep	the title of the area, "Rocky Roadz" to "Gruntz in Space"
+names	enumerator:IDS_AREA8_TITLE	keep	the title of the area, "Rocky Roadz" to "Gruntz in Space"
+names	enumerator:IDS_BATTLEZ_LEVEL	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_CONTINUE_PROMPT	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_CUSTOM_BATTLEZ_LEVEL	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_CUSTOM_MULTIPLAYER_LEVEL	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_LOADING	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_MULTIPLAYER_LEVEL	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_PLEASE_WAIT	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_TRAINING_STAGE1	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_TRAINING_STAGE2	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_TRAINING_STAGE3	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_TRAINING_STAGE4	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:IDS_TRAINING_WORLD_NAME	keep	named after the text of the string: "Times Up!", "Game Paused", "Loading...", "Training Stage 1" and so on
+names	enumerator:SORTKEY_GRUNT_CREATION	rename:SORTKEY_GRUNT_CREATION_POINT	the key of a CGruntCreationPoint (RTTI)
+names	enumerator:SORTKEY_TOOB_SPIKE	rename:SORTKEY_TOOB_SPIKEZ	the key of a CToobSpikez (RTTI)
+names	enumerator:SORTKEY_INGAME_INFO	rename:SORTKEY_INGAME_ICON	the key of a CInGameIcon and of the CInGameText that stands for one; nothing else takes it
+names	enumerator:SORTKEY_INGAME_INFO_FX	rename:SORTKEY_INGAME_ICON_FX	the animation in front of an icon
+names	enumerator:SORTKEY_GRUNT_HUD	rename:SORTKEY_GRUNT_SPRITE	the health, stamina, toy, toy time and wingz time sprites over a grunt; the classes are CGrunt...Sprite (RTTI)
+names	enumerator:SORTKEY_ACTION_AREA	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_ACTOR	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_ACTOR_BEHIND	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_ACTOR_FRONT	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_BOOTY_WARLORD	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_EXIT_TRIGGER	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_GRUNT_DEATH	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_GRUNT_POWERUP	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_GRUNT_PUDDLE	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_GRUNT_SELECTED	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_GRUNT_VOICE	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_KITCHEN_SLIME	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_OVERLAY	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_PROJECTILE	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_TELEPORT	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enumerator:SORTKEY_WARLORD	keep	ours; the drawing order of the objects of the logic or class that sets it
+names	enum:EnemyAiType	keep	ours; the dialog DEBUG_GRUNTTYPE labels the number "AI Type"
+names	enumerator:EnemyAiType::AI_NONE	keep	the dialog DEBUG_GRUNTTYPE: "NONE = 0"
+names	enumerator:EnemyAiType::AI_DUMBCHASER	proven	the dialog DEBUG_GRUNTTYPE: "DUMB CHASER = 1, SMART CHASER = 2, DEFENDER = 4, POST GUARD = 5, OBJECT GUARD = 6"; the editor's help has the same numbers
+names	enumerator:EnemyAiType::AI_SMARTCHASER	proven	the dialog DEBUG_GRUNTTYPE: "DUMB CHASER = 1, SMART CHASER = 2, DEFENDER = 4, POST GUARD = 5, OBJECT GUARD = 6"; the editor's help has the same numbers
+names	enumerator:EnemyAiType::AI_DEFENDER	proven	the dialog DEBUG_GRUNTTYPE: "DUMB CHASER = 1, SMART CHASER = 2, DEFENDER = 4, POST GUARD = 5, OBJECT GUARD = 6"; the editor's help has the same numbers
+names	enumerator:EnemyAiType::AI_POSTGUARD	proven	the dialog DEBUG_GRUNTTYPE: "DUMB CHASER = 1, SMART CHASER = 2, DEFENDER = 4, POST GUARD = 5, OBJECT GUARD = 6"; the editor's help has the same numbers
+names	enumerator:EnemyAiType::AI_OBJECTGUARD	proven	the dialog DEBUG_GRUNTTYPE: "DUMB CHASER = 1, SMART CHASER = 2, DEFENDER = 4, POST GUARD = 5, OBJECT GUARD = 6"; the editor's help has the same numbers
+names	enumerator:EnemyAiType::AI_HITANDRUNNER	rename:AI_CHEAPCHASER	the dialog DEBUG_GRUNTTYPE: "CHEAP CHASER = 3", between DUMB CHASER, SMART CHASER and DEFENDER; UpdateCheapChaser fits the slot of the step function in the jump table (1.2%), beside UpdateDumbChaser and UpdateSmartChaser; the help for players says "Hit and Runnerz"
+names	enumerator:EnemyAiType::AI_BOMBER	proven	the editor's help, appendix C, gives the name and the number
+names	enumerator:EnemyAiType::AI_BRICKLAYER	proven	the editor's help, appendix C, gives the name and the number
+names	enumerator:EnemyAiType::AI_GAUNTLETZGRUNT	proven	the editor's help, appendix C, gives the name and the number
+names	enumerator:EnemyAiType::AI_GOOSUCKER	proven	the editor's help, appendix C, gives the name and the number
+names	enumerator:EnemyAiType::AI_DIGGER	proven	the editor's help, appendix C, gives the name and the number
+names	enumerator:EnemyAiType::AI_TIMEBOMBER	proven	the editor's help, appendix C, gives the name and the number
+names	enumerator:EnemyAiType::AI_TOOLTHIEF	proven	the editor's help, appendix C, gives the name and the number
+names	enumerator:EnemyAiType::AI_TOYER	proven	the editor's help, appendix C, gives the name and the number
+names	enumerator:EnemyAiType::AI_MAGICWANDGRUNT	rename:AI_WANDGRUNT	loads WANDGRUNT and runs UpdateWandz; no text says "magic"
+names	enumerator:EnemyAiType::AI_SCROLLGRUNT	keep	loads SCROLLGRUNT and runs UpdateScrollz; the help does not list the number
+names	enumerator:EnemyAiType::AI_BATTLEZ_PATH	keep	ours; the gruntz that CCompConAI steers in Battlez
+names	enum:GruntDeathType	keep	ours
+names	enumerator:GruntDeathType::DEATH_NONE	keep	ours
+names	enumerator:GruntDeathType::DEATH_DROP	rename:DEATH_REMOVE	the grunt goes at once, without an animation; a dropped entrance (GRUNT_ENTRANCE_DROP) is something else
+names	enumerator:GruntDeathType::DEATH_NORMAL	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_SQUASH	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_HOLE	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_SINK	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_MELT	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_SHATTER	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_BURN	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_FALL	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_FALL2	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_ELECTROCUTE	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_KAROKE	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_EXPLODE	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_QUICKFALL	proven	the animation GRUNTZ_DEATHZ_<word> (GRUNTZ_NORMALGRUNT_DEATH) that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_DRAIN	proven	the animation GRUNTZ_EXITZ_DRAIN that SetDeath plays for the value
+names	enumerator:GruntDeathType::DEATH_EXIT	keep	ours; RemoveGrunt calls SetExit for it instead of SetDeath
+names	enumerator:GruntDeathType::GRUNT_DEATH_WARPOUT	rename:DEATH_DRAIN	second name of the same value, without the prefix of the others
+names	enumerator:IDC_GRUNTTYPE_AI_TYPE	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_COL	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_COLOR	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_MOVE_BOTTOM	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_MOVE_LEFT	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_MOVE_RIGHT	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_MOVE_TOP	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_PLAYER	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_RADIUS	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_ROW	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_TOOL	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_GRUNTTYPE_TOY	keep	the label beside the control in DEBUG_GRUNTTYPE: Player, Tool, Toy, AI Type, Col, Row, Color, Radius, Move Rect with Left, Right, Top and Bottom
+names	enumerator:IDC_JUMPLEVEL_LEVEL	keep	the label beside the control: "Level:", "X:", "Y:", "Save as warp position"
+names	enumerator:IDC_POSITION_SAVE_WARP	keep	the label beside the control: "Level:", "X:", "Y:", "Save as warp position"
+names	enumerator:IDC_POSITION_X	keep	the label beside the control: "Level:", "X:", "Y:", "Save as warp position"
+names	enumerator:IDC_POSITION_Y	keep	the label beside the control: "Level:", "X:", "Y:", "Save as warp position"
+names	enumerator:IDC_SETSKILL_SKILL	keep	ours; the dialog DEBUG_SETSKILL is not in the resources, the same number as in DEBUG_JUMPLEVEL
+names	enumerator:WARP_UNSET	keep	ours; no "Level %i Warp X" in the registry
+names	enum:GameStateId	keep	ours
+names	enumerator:GameStateId::GAMESTATE_NONE	keep	ours
+names	enumerator:GameStateId::GAMESTATE_BASE	keep	ours
+names	enumerator:GameStateId::GAMESTATE_ATTRACT	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_PLAY	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_MENU	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_CREDITS	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_BOOTY	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_DEMO	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_HELP	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_SPLASH	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_MULTI	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_MULTIBOOTY	keep	the state class of SetGameState's switch (RTTI): CAttract, CPlay, CMenuState and so on; the command line says PLAY, MULTI and DEMO
+names	enumerator:GameStateId::GAMESTATE_CREDITS_OVER_CURRENT	keep	ours; set with keepCurrent by CMD_CREDITS_OVER_CURRENT and CMD_BOOTY_OVER_CURRENT; SetGameState makes no state for them
+names	enumerator:GameStateId::GAMESTATE_BOOTY_OVER_CURRENT	keep	ours; set with keepCurrent by CMD_CREDITS_OVER_CURRENT and CMD_BOOTY_OVER_CURRENT; SetGameState makes no state for them
+names	enumerator:GameStateId::GAMESTATE_LEVEL_SELECT	keep	the command line word SELECT; SetGameState makes no state for it
+names	enumerator:GameStateId::GAMESTATE_RESERVED_0F	todo	only CMD_HELP tests for state 15; neither SetGameState's switch nor a command makes one, so nothing says what it was
+names	enum:FinishLevelReason	keep	ours; "reason" is the image GAME_STATUSBAR_TABZ_DIALOG_REASON, whose frame is the value
+names	enum:FinishLevelState	keep	ours; "reason" is the image GAME_STATUSBAR_TABZ_DIALOG_REASON, whose frame is the value
+names	enumerator:FinishLevelReason::FINISH_REASON_NONE	keep	ours; "reason" is the image GAME_STATUSBAR_TABZ_DIALOG_REASON, whose frame is the value
+names	enumerator:FinishLevelReason::FINISH_REASON_WARPSTONE_EXIT	rename:FINISH_REASON_WARPSTONE_PIECE_RECOVERED	frame 1 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "Warpstone piece recovered"
+names	enumerator:FinishLevelReason::FINISH_REASON_WARPSTONE_PIECE_RECOVERED	proven	frame 1 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "Warpstone piece recovered"
+names	enumerator:FinishLevelReason::FINISH_REASON_BATTLEZ_VICTORY	rename:FINISH_REASON_ALL_FORTRESSES_OVERTAKEN	frame 2 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "All fortresses overtaken"
+names	enumerator:FinishLevelReason::FINISH_REASON_ALL_FORTRESSES_OVERTAKEN	proven	frame 2 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "All fortresses overtaken"
+names	enumerator:FinishLevelReason::FINISH_REASON_NO_GRUNTZ_REMAIN	rename:FINISH_REASON_LOST_ALL_GRUNTZ	frame 3 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "Lost all Gruntz"
+names	enumerator:FinishLevelReason::FINISH_REASON_LOST_ALL_GRUNTZ	proven	frame 3 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "Lost all Gruntz"
+names	enumerator:FinishLevelReason::FINISH_REASON_TIME_EXPIRED	proven	frame 4 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "Time expired"
+names	enumerator:FinishLevelReason::FINISH_REASON_BATTLEZ_DEFEAT	rename:FINISH_REASON_FORTRESS_OVERTAKEN	frame 5 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "Fortress overtaken"
+names	enumerator:FinishLevelReason::FINISH_REASON_FORTRESS_OVERTAKEN	proven	frame 5 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "Fortress overtaken"
+names	enumerator:FinishLevelReason::FINISH_REASON_WARPSTONE_RESET	rename:FINISH_REASON_LOST_WARPSTONE	frame 6 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "Lost Warpstone"
+names	enumerator:FinishLevelReason::FINISH_REASON_LOST_WARPSTONE	proven	frame 6 of GAME_STATUSBAR_TABZ_DIALOG_REASON reads "Lost Warpstone"
+names	enumerator:FinishLevelState::FINISH_STATE_ACTIVE	keep	ours; still playing, won or lost
+names	enumerator:FinishLevelState::FINISH_STATE_DEFEAT	keep	ours; still playing, won or lost
+names	enumerator:FinishLevelState::FINISH_STATE_VICTORY	keep	ours; still playing, won or lost
+names	enum:GruntAiState	keep	ours; the state of the AI step functions
+names	enumerator:GruntAiState::AISTATE_ATTACK	keep	ours; meaning checked in the step functions: what the grunt does until the next one
+names	enumerator:GruntAiState::AISTATE_BATTLEZ_FINAL_ROUTE	keep	ours; meaning checked in the step functions: what the grunt does until the next one
+names	enumerator:GruntAiState::AISTATE_BATTLEZ_ROUTE_TARGET	keep	ours; meaning checked in the step functions: what the grunt does until the next one
+names	enumerator:GruntAiState::AISTATE_CHASE	keep	ours; meaning checked in the step functions: what the grunt does until the next one
+names	enumerator:GruntAiState::AISTATE_COOLDOWN	keep	ours; meaning checked in the step functions: what the grunt does until the next one
+names	enumerator:GruntAiState::AISTATE_RETREAT	keep	ours; meaning checked in the step functions: what the grunt does until the next one
+names	enumerator:GruntAiState::AISTATE_RETURN	keep	ours; meaning checked in the step functions: what the grunt does until the next one
+names	enumerator:GruntAiState::AISTATE_SEEK	keep	ours; meaning checked in the step functions: what the grunt does until the next one
+names	enumerator:DWELL_COOLDOWN_MS	keep	ours; the time a step waits before it does what the name says
+names	enumerator:DWELL_REPATH_MS	keep	ours; the time a step waits before it does what the name says
+names	enumerator:DWELL_SEEK_PATH_MS	keep	ours; the time a step waits before it does what the name says
+names	enum:GruntDirection	keep	ours; the cells of a 3 by 3 grid round a grunt
+names	enumerator:GruntDirection::DIR_CENTER	keep	ours; the cells of a 3 by 3 grid round a grunt
+names	enumerator:GruntDirection::DIR_RING_COUNT	keep	ours; the cells of a 3 by 3 grid round a grunt
+names	enumerator:GruntDirection::DIR_COUNT	keep	ours; the cells of a 3 by 3 grid round a grunt
+names	enumerator:GruntDirection::DIR_EAST	proven	the image and animation keys GRUNTZ_<grunt>_<word>_WALK; the order is that of the eight directions
+names	enumerator:GruntDirection::DIR_NORTH	proven	the image and animation keys GRUNTZ_<grunt>_<word>_WALK; the order is that of the eight directions
+names	enumerator:GruntDirection::DIR_NORTHEAST	proven	the image and animation keys GRUNTZ_<grunt>_<word>_WALK; the order is that of the eight directions
+names	enumerator:GruntDirection::DIR_NORTHWEST	proven	the image and animation keys GRUNTZ_<grunt>_<word>_WALK; the order is that of the eight directions
+names	enumerator:GruntDirection::DIR_SOUTH	proven	the image and animation keys GRUNTZ_<grunt>_<word>_WALK; the order is that of the eight directions
+names	enumerator:GruntDirection::DIR_SOUTHEAST	proven	the image and animation keys GRUNTZ_<grunt>_<word>_WALK; the order is that of the eight directions
+names	enumerator:GruntDirection::DIR_SOUTHWEST	proven	the image and animation keys GRUNTZ_<grunt>_<word>_WALK; the order is that of the eight directions
+names	enumerator:GruntDirection::DIR_WEST	proven	the image and animation keys GRUNTZ_<grunt>_<word>_WALK; the order is that of the eight directions
+names	enumerator:LEFT_MACHINE_LEVER_FIRST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:LEFT_MACHINE_LEVER_LAST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:LEFT_MACHINE_SNOOZING_FIRST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:LEFT_MACHINE_SNOOZING_LAST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:LEFT_MACHINE_WAKING_FIRST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:LEFT_MACHINE_WAKING_LAST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:LEFT_MACHINE_WHEEL_FIRST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:LEFT_MACHINE_WHEEL_LAST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:RIGHT_MACHINE_RUNNING_FIRST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:RIGHT_MACHINE_RUNNING_LAST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:RIGHT_MACHINE_SPEWING_FIRST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:RIGHT_MACHINE_SPEWING_LAST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_MACHINE, seen in the demo: the grunt sleeps, wakes, turns the wheel and pulls the lever, then the machine itself
+names	enumerator:GRUNT_OVEN_ANY_READY	keep	ours; "GRUNT OVENZ" in the texts, image GRUNTZTAB_GRUNTOVEN with 26 frames
+names	enumerator:GRUNT_OVEN_COUNT	keep	ours; "GRUNT OVENZ" in the texts, image GRUNTZTAB_GRUNTOVEN with 26 frames
+names	enumerator:GRUNT_OVEN_FRAME_EMPTY	keep	ours; "GRUNT OVENZ" in the texts, image GRUNTZTAB_GRUNTOVEN with 26 frames
+names	enumerator:GRUNT_OVEN_NONE	keep	ours; "GRUNT OVENZ" in the texts, image GRUNTZTAB_GRUNTOVEN with 26 frames
+names	enumerator:RESOURCE_TOOLZ	proven	the game's words for the three belts of the resource tab; order of the category index
+names	enumerator:RESOURCE_TOYZ	proven	the game's words for the three belts of the resource tab; order of the category index
+names	enumerator:RESOURCE_BRICKZ	proven	the game's words for the three belts of the resource tab; order of the category index
+names	enumerator:RESOURCE_CATEGORY_COUNT	keep	ours; counts and the two states of a chip
+names	enumerator:RESOURCE_CHIP_EMPTY	keep	ours; counts and the two states of a chip
+names	enumerator:RESOURCE_CHIP_STORED	keep	ours; counts and the two states of a chip
+names	enumerator:RESOURCE_ROW_COUNT	keep	ours; counts and the two states of a chip
+names	enumerator:STATUSBAR_TAB_LIST_COUNT	keep	ours; counts and the two states of a chip
+names	enum:PlayerCommandKind	keep	ours; the kind byte of CGruntzCommand
+names	enumerator:PlayerCommandKind::PLAYERCMD_GIVE_TOOL	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_GUARD_BEGIN	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_GUARD_END	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_MOVE	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_PLACE_GRUNT	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_STOP	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_USE_TOOL_AT_POINT	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_USE_TOOL_ON_GRUNT	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_AT_POINT	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_USE_TOY_ON_GRUNT	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enumerator:PlayerCommandKind::PLAYERCMD_WITH_ITEM_FIRST	keep	ours; named for the CCommandMgr method that queues it and the case of CPlay that runs it
+names	enum:SerialMode	keep	ours
+names	enumerator:SERIAL_NAME_LEN	keep	ours
+names	enumerator:SerialMode::SERIAL_SNAPSHOT_BEGIN	rename:SERIAL_BEGIN_SAVE	CWap::SaveState sends it first, before PRESAVE, SAVE and POSTSAVE
+names	enumerator:SerialMode::SERIAL_RESTORE_BEGIN	rename:SERIAL_BEGIN_LOAD	CWap::LoadState sends it first, before PRELOAD, LOAD and POSTLOAD
+names	enumerator:SerialMode::SERIAL_CREATE	keep	ours; the phase of saving or loading a game that Archive and Serialize get
+names	enumerator:SerialMode::SERIAL_CREATE_BY_SERIAL_ID	keep	ours; the phase of saving or loading a game that Archive and Serialize get
+names	enumerator:SerialMode::SERIAL_LOAD	keep	ours; the phase of saving or loading a game that Archive and Serialize get
+names	enumerator:SerialMode::SERIAL_POSTLOAD	keep	ours; the phase of saving or loading a game that Archive and Serialize get
+names	enumerator:SerialMode::SERIAL_POSTSAVE	keep	ours; the phase of saving or loading a game that Archive and Serialize get
+names	enumerator:SerialMode::SERIAL_PRELOAD	keep	ours; the phase of saving or loading a game that Archive and Serialize get
+names	enumerator:SerialMode::SERIAL_PRESAVE	keep	ours; the phase of saving or loading a game that Archive and Serialize get
+names	enumerator:SerialMode::SERIAL_SAVE	keep	ours; the phase of saving or loading a game that Archive and Serialize get
+names	enumerator:TrigErrSite::TRIGSITE_CHECKPOINTTRIGGER_KEY_MISS	keep	ours; the detail number the error box shows for the place
+names	enumerator:TrigErrSite::TRIGSITE_CHECKPOINT_KEY_MISS	keep	ours; the detail number the error box shows for the place
+names	enumerator:TrigErrSite::TRIGSITE_CHECKPOINT_NO_TRIGGER	keep	ours; the detail number the error box shows for the place
+names	enumerator:TrigErrSite::TRIGSITE_EXCLUSIVE_KEY_MISS	keep	ours; the detail number the error box shows for the place
+names	enumerator:TrigErrSite::TRIGSITE_EXCLUSIVE_NO_TRIGGER	keep	ours; the detail number the error box shows for the place
+names	enumerator:TrigErrSite::TRIGSITE_MULTI_KEY_MISS	keep	ours; the detail number the error box shows for the place
+names	enumerator:TrigErrSite::TRIGSITE_MULTI_NO_TRIGGER	keep	ours; the detail number the error box shows for the place
+names	enumerator:TrigErrSite::TRIGSITE_SECRET_NO_TILE	keep	ours; the detail number the error box shows for the place
+names	enumerator:TILE_TRIGGER_SWITCH_MAX	keep	ours; fits every use
+names	enumerator:TIMED_SEQUENCE_DONE	keep	ours; fits every use
+names	enumerator:TIMED_SEQUENCE_IDLE	keep	ours; fits every use
+names	enumerator:TIMED_SEQUENCE_RUNNING	keep	ours; fits every use
+names	enum:RezTypeTag	keep	ours; the four-character types of the .REZ directory
+names	enumerator:RezTypeTag::REZ_TAG_NONE	keep	ours; the four-character types of the .REZ directory
+names	enumerator:RezTypeTag::IMGTAG_PMB	rename:REZ_TAG_BMP	0x424d50 is 'BMP', as the other tags spell their extension; the old name read the bytes backwards and had a second prefix
+names	enumerator:RezTypeTag::IMGTAG_XCP	rename:REZ_TAG_PCX	0x504358 is 'PCX'
+names	enumerator:RezTypeTag::IMGTAG_DIR	rename:REZ_TAG_RID	0x524944 is 'RID'
+names	enumerator:RezTypeTag::IMGTAG_DIP	rename:REZ_TAG_PID	0x504944 is 'PID'
+names	enumerator:RezTypeTag::REZ_TAG_ANI	keep	the extension that the value spells
+names	enumerator:RezTypeTag::REZ_TAG_PAL	keep	the extension that the value spells
+names	enumerator:RezTypeTag::REZ_TAG_TXT	keep	the extension that the value spells
+names	enumerator:RezTypeTag::REZ_TAG_WAV	keep	the extension that the value spells
+names	enumerator:RezTypeTag::REZ_TAG_WWD	keep	the extension that the value spells
+names	enumerator:RezTypeTag::REZ_TAG_XMI	keep	the extension that the value spells
+names	enum:Resolution	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:Resolution::RES_1024X768	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:Resolution::RES_640X480	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:Resolution::RES_800X600	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:Resolution::RES_UNSET	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:DISPLAY_HEIGHT_480	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:DISPLAY_HEIGHT_600	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:DISPLAY_HEIGHT_768	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:DISPLAY_WIDTH_1024	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:DISPLAY_WIDTH_640	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enumerator:DISPLAY_WIDTH_800	keep	ours; the three sizes of the option "Video Resolution (640x480)"
+names	enum:StatusBarTab	keep	ours; the lists of the status bar and the empty and the all value
+names	enumerator:StatusBarTab::TAB_ALL	keep	ours; the lists of the status bar and the empty and the all value
+names	enumerator:StatusBarTab::TAB_NONE	keep	ours; the lists of the status bar and the empty and the all value
+names	enumerator:StatusBarTab::TAB_CONTROLS	keep	ours; the lists of the status bar and the empty and the all value
+names	enumerator:StatusBarTab::TAB_DIALOG	keep	ours; the lists of the status bar and the empty and the all value
+names	enumerator:StatusBarTab::TAB_STATZ	proven	images GAME_STATUSBAR_TABZ_<word>TAB
+names	enumerator:StatusBarTab::TAB_GRUNTZ	proven	images GAME_STATUSBAR_TABZ_<word>TAB
+names	enumerator:StatusBarTab::TAB_RESOURCE	proven	images GAME_STATUSBAR_TABZ_<word>TAB
+names	enumerator:StatusBarTab::TAB_MULTIPLAYER	proven	images GAME_STATUSBAR_TABZ_<word>TAB
+names	enumerator:StatusBarTab::TAB_GAME	proven	images GAME_STATUSBAR_TABZ_<word>TAB
+names	enumerator:StatusBarTab::TAB_LAST	todo	deleted: unused alias of TAB_GAME
+names	enum:ColorDepth	keep	ours; bits per pixel and the kind of pixel
+names	enumerator:ColorDepth::BPP_MONO_1	keep	ours; bits per pixel and the kind of pixel
+names	enumerator:ColorDepth::BPP_PALETTED_2	keep	ours; bits per pixel and the kind of pixel
+names	enumerator:ColorDepth::BPP_PALETTED_4	keep	ours; bits per pixel and the kind of pixel
+names	enumerator:ColorDepth::BPP_PALETTED_8	keep	ours; bits per pixel and the kind of pixel
+names	enumerator:ColorDepth::BPP_RGB_16	keep	ours; bits per pixel and the kind of pixel
+names	enumerator:ColorDepth::BPP_RGB_24	keep	ours; bits per pixel and the kind of pixel
+names	enumerator:ColorDepth::BPP_RGB_32	keep	ours; bits per pixel and the kind of pixel
+names	enumerator:ColorDepth::BPP_UNSET	keep	ours; bits per pixel and the kind of pixel
+names	enum:ActionOptionButtonState	keep	ours; "action optionz" in the texts
+names	enum:ActionOptionHit	keep	ours; "action optionz" in the texts
+names	enumerator:ActionOptionHit::ACTIONOPTION_HIT_PRIMARY	rename:ACTIONOPTION_HIT_TOOL	the left button: m_buttonIcon[0] is the equipped tool, and the handler uses it
+names	enumerator:ActionOptionHit::ACTIONOPTION_HIT_SECONDARY	rename:ACTIONOPTION_HIT_TOY	the right button: m_buttonIcon[1] is the carried toy, and the handler uses it
+names	enumerator:ActionOptionButtonState::ACTIONOPTION_DISABLED	keep	ours; fits every use
+names	enumerator:ActionOptionButtonState::ACTIONOPTION_HIDDEN	keep	ours; fits every use
+names	enumerator:ActionOptionButtonState::ACTIONOPTION_NORMAL	keep	ours; fits every use
+names	enumerator:ActionOptionButtonState::ACTIONOPTION_SELECTED	keep	ours; fits every use
+names	enumerator:ActionOptionHit::ACTIONOPTION_HIT_NONE	keep	ours; fits every use
+names	enum:NetLobbyCtrlId	keep	the caption of the button: "Send", "&Restart", "&Continue", "&Abort", "&Resume", "&Drop Player"
+names	enumerator:NetLobbyCtrlId::IDC_NETCHAT_SEND	keep	the caption of the button: "Send", "&Restart", "&Continue", "&Abort", "&Resume", "&Drop Player"
+names	enumerator:NetLobbyCtrlId::IDC_NET_ABORT	keep	the caption of the button: "Send", "&Restart", "&Continue", "&Abort", "&Resume", "&Drop Player"
+names	enumerator:NetLobbyCtrlId::IDC_NET_CONTINUE	keep	the caption of the button: "Send", "&Restart", "&Continue", "&Abort", "&Resume", "&Drop Player"
+names	enumerator:NetLobbyCtrlId::IDC_NET_DROPIN_ACCEPT	keep	the caption of the button: "Send", "&Restart", "&Continue", "&Abort", "&Resume", "&Drop Player"
+names	enumerator:NetLobbyCtrlId::IDC_NET_DROPIN_REJECT	keep	the caption of the button: "Send", "&Restart", "&Continue", "&Abort", "&Resume", "&Drop Player"
+names	enumerator:NetLobbyCtrlId::IDC_NET_DROP_PLAYER	keep	the caption of the button: "Send", "&Restart", "&Continue", "&Abort", "&Resume", "&Drop Player"
+names	enumerator:NetLobbyCtrlId::IDC_NET_RESTART	keep	the caption of the button: "Send", "&Restart", "&Continue", "&Abort", "&Resume", "&Drop Player"
+names	enumerator:NetLobbyCtrlId::IDC_NET_RESUME	keep	the caption of the button: "Send", "&Restart", "&Continue", "&Abort", "&Resume", "&Drop Player"
+names	enumerator:ConfigAudioDlgId::IDC_EASY_MODE@Config_Audio.cpp	keep	the caption or the value that goes into the control: "Easy Mode", "Video Resolution", the switches and sliders of sound, music and voice, the scroll speed
+names	enumerator:ConfigAudioDlgId::IDC_MUSIC@Config_Audio.cpp	keep	the caption or the value that goes into the control: "Easy Mode", "Video Resolution", the switches and sliders of sound, music and voice, the scroll speed
+names	enumerator:ConfigAudioDlgId::IDC_MUSIC_VOLUME@Config_Audio.cpp	keep	the caption or the value that goes into the control: "Easy Mode", "Video Resolution", the switches and sliders of sound, music and voice, the scroll speed
+names	enumerator:ConfigAudioDlgId::IDC_RESOLUTION@Config_Audio.cpp	keep	the caption or the value that goes into the control: "Easy Mode", "Video Resolution", the switches and sliders of sound, music and voice, the scroll speed
+names	enumerator:ConfigAudioDlgId::IDC_SCROLL_SPEED@Config_Audio.cpp	keep	the caption or the value that goes into the control: "Easy Mode", "Video Resolution", the switches and sliders of sound, music and voice, the scroll speed
+names	enumerator:ConfigAudioDlgId::IDC_SOUND@Config_Audio.cpp	keep	the caption or the value that goes into the control: "Easy Mode", "Video Resolution", the switches and sliders of sound, music and voice, the scroll speed
+names	enumerator:ConfigAudioDlgId::IDC_SOUND_VOLUME@Config_Audio.cpp	keep	the caption or the value that goes into the control: "Easy Mode", "Video Resolution", the switches and sliders of sound, music and voice, the scroll speed
+names	enumerator:ConfigAudioDlgId::IDC_VOICE@Config_Audio.cpp	keep	the caption or the value that goes into the control: "Easy Mode", "Video Resolution", the switches and sliders of sound, music and voice, the scroll speed
+names	enumerator:ConfigAudioDlgId::IDC_VOICE_VOLUME@Config_Audio.cpp	keep	the caption or the value that goes into the control: "Easy Mode", "Video Resolution", the switches and sliders of sound, music and voice, the scroll speed
+names	enum:CardinalDir	keep	ours; the four directions of a rolling ball and a kitchen slime
+names	enumerator:CardinalDir::CARDINAL_COUNT	keep	ours; the four directions of a rolling ball and a kitchen slime
+names	enumerator:CardinalDir::CARDINAL_EAST	keep	ours; the four directions of a rolling ball and a kitchen slime
+names	enumerator:CardinalDir::CARDINAL_FIRST	keep	ours; the four directions of a rolling ball and a kitchen slime
+names	enumerator:CardinalDir::CARDINAL_LAST	keep	ours; the four directions of a rolling ball and a kitchen slime
+names	enumerator:CardinalDir::CARDINAL_NORTH	keep	ours; the four directions of a rolling ball and a kitchen slime
+names	enumerator:CardinalDir::CARDINAL_SOUTH	keep	ours; the four directions of a rolling ball and a kitchen slime
+names	enumerator:CardinalDir::CARDINAL_WEST	keep	ours; the four directions of a rolling ball and a kitchen slime
+names	enum:GruntAreaEffectKind	keep	ours
+names	enumerator:GruntAreaEffectKind::GRUNT_AREA_EFFECT_DROP	rename:GRUNT_AREA_EFFECT_REMOVE	removes the gruntz with DEATH_REMOVE
+names	enumerator:GruntAreaEffectKind::GRUNT_AREA_EFFECT_EXPLODE	keep	ours; what the case does to each grunt in the radius
+names	enumerator:GruntAreaEffectKind::GRUNT_AREA_EFFECT_FREEZE	keep	ours; what the case does to each grunt in the radius
+names	enumerator:GruntAreaEffectKind::GRUNT_AREA_EFFECT_GIVE_TOY	keep	ours; what the case does to each grunt in the radius
+names	enumerator:GruntAreaEffectKind::GRUNT_AREA_EFFECT_HEAL	keep	ours; what the case does to each grunt in the radius
+names	enumerator:GruntAreaEffectKind::GRUNT_AREA_EFFECT_SQUASH	keep	ours; what the case does to each grunt in the radius
+names	enumerator:GruntAreaEffectKind::GRUNT_AREA_EFFECT_TELEPORT	keep	ours; what the case does to each grunt in the radius
+names	enumerator:BELT_DROP_FIRST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_BELT, with the sounds GAME_REZBELTDROP, _REZBELTRETRACT and _REZBELTRETURN
+names	enumerator:BELT_DROP_LAST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_BELT, with the sounds GAME_REZBELTDROP, _REZBELTRETRACT and _REZBELTRETURN
+names	enumerator:BELT_RETRACT_FIRST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_BELT, with the sounds GAME_REZBELTDROP, _REZBELTRETRACT and _REZBELTRETURN
+names	enumerator:BELT_RETRACT_LAST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_BELT, with the sounds GAME_REZBELTDROP, _REZBELTRETRACT and _REZBELTRETURN
+names	enumerator:BELT_RUNNING_FIRST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_BELT, with the sounds GAME_REZBELTDROP, _REZBELTRETRACT and _REZBELTRETURN
+names	enumerator:BELT_RUNNING_LAST	keep	ours; frames of GAME_STATUSBAR_TABZ_RESOURCETAB_BELT, with the sounds GAME_REZBELTDROP, _REZBELTRETRACT and _REZBELTRETURN
+names	enumerator:BLOCKED_MASK_BATTLEZ	keep	ours; the cells a grunt of the kind does not walk on
+names	enumerator:BLOCKED_MASK_ENEMY	keep	ours; the cells a grunt of the kind does not walk on
+names	enumerator:BLOCKED_MASK_GUARD	keep	ours; the cells a grunt of the kind does not walk on
+names	enumerator:BLOCKED_MASK_PLAYER	keep	ours; the cells a grunt of the kind does not walk on
+names	enumerator:BLOCKED_MASK_PLAYER_QUESTZ	keep	ours; the cells a grunt of the kind does not walk on
+names	enumerator:PASSABLE_FLAGS_INVOLUNTARY	keep	ours; the cells a grunt of the kind does not walk on
+names	enum:GruntEntranceMode	keep	ours
+names	enumerator:GruntEntranceMode::GRUNT_ENTRANCE_NONE	keep	ours
+names	enumerator:GruntEntranceMode::GRUNT_ENTRANCE_RESURRECT_DIRECT	rename:GRUNT_ENTRANCE_NONE	unused second name of 0
+names	enumerator:GruntEntranceMode::GRUNT_ENTRANCE_DROP	keep	image sets GRUNTZ_ENTRANCEZ_DROP and GRUNTZ_ENTRANCEZ_RESSURECT, and the wormhole that lets a grunt out; the game spells "ressurect"
+names	enumerator:GruntEntranceMode::GRUNT_ENTRANCE_RESURRECT	keep	image sets GRUNTZ_ENTRANCEZ_DROP and GRUNTZ_ENTRANCEZ_RESSURECT, and the wormhole that lets a grunt out; the game spells "ressurect"
+names	enumerator:GruntEntranceMode::GRUNT_ENTRANCE_WORMHOLE	keep	image sets GRUNTZ_ENTRANCEZ_DROP and GRUNTZ_ENTRANCEZ_RESSURECT, and the wormhole that lets a grunt out; the game spells "ressurect"
+names	enum:MovieEntryId	keep	ours; the entry of Gruntz.FEC
+names	enumerator:MovieEntryId::MOVIE_ENTRY_FIRST	keep	ours; the entry of Gruntz.FEC
+names	enumerator:MovieEntryId::MOVIE_ENTRY_LAST	keep	ours; the entry of Gruntz.FEC
+names	enumerator:MovieEntryId::MOVIE_ENTRY_LOGO	proven	the menu items LOGO (MENU_MOVIEZ_LOGO) and INTRO (MENU_MOVIEZ_INTRO) play the entry
+names	enumerator:MovieEntryId::MOVIE_ENTRY_INTRO	proven	the menu items LOGO (MENU_MOVIEZ_LOGO) and INTRO (MENU_MOVIEZ_INTRO) play the entry
+names	enumerator:MovieEntryId::MOVIE_ENTRY_ENDING	keep	ours; played after the last level
+names	enumerator:PLAYER_SLOT_COUNT	keep	ours; the four players and the value for all of them
+names	enumerator:PlayerSlot::PLAYER_SLOT_0	keep	ours; the four players and the value for all of them
+names	enumerator:PlayerSlot::PLAYER_SLOT_1	keep	ours; the four players and the value for all of them
+names	enumerator:PlayerSlot::PLAYER_SLOT_2	keep	ours; the four players and the value for all of them
+names	enumerator:PlayerSlot::PLAYER_SLOT_3	keep	ours; the four players and the value for all of them
+names	enumerator:PlayerSlot::PLAYER_SLOT_ALL	keep	ours; the four players and the value for all of them
+names	enum:SbiMenuItemState	keep	ours; fits every use
+names	enumerator:SbiMenuItemState::MENUITEM_DISABLED	keep	ours; fits every use
+names	enumerator:SbiMenuItemState::MENUITEM_HIGHLIGHT	keep	ours; fits every use
+names	enumerator:SbiMenuItemState::MENUITEM_NORMAL	keep	ours; fits every use
+names	enumerator:SbiMenuItemState::MENUITEM_SELECTED	keep	ours; fits every use
+names	enumerator:SbiMenuItemState::MENUITEM_UNSET	keep	ours; fits every use
+names	enum:StatusBarDock	keep	ours; fits every use
+names	enumerator:StatusBarDock::STATUSBAR_DOCK_LEFT	keep	ours; fits every use
+names	enumerator:StatusBarDock::STATUSBAR_DOCK_RIGHT	keep	ours; fits every use
+names	enumerator:StatusBarDock::STATUSBAR_HIDDEN	keep	ours; fits every use
+names	enumerator:StatusBarDock::STATUSBAR_NONRIGHT_FIRST	todo	deleted: served one range test that is a switch now; nothing uses them
+names	enumerator:StatusBarDock::STATUSBAR_NONRIGHT_LAST	todo	deleted: served one range test that is a switch now; nothing uses them
+names	enumerator:StatusBarDock::STATUSBAR_NONRIGHT_BEFORE_FIRST	todo	deleted: served one range test that is a switch now; nothing uses them
+names	enum:StatusSampleMode	keep	ours; what the side tab of a grunt shows
+names	enumerator:StatusSampleMode::STATUS_SAMPLE_HEALTH	keep	ours; what the side tab of a grunt shows
+names	enumerator:StatusSampleMode::STATUS_SAMPLE_NONE	keep	ours; what the side tab of a grunt shows
+names	enumerator:StatusSampleMode::STATUS_SAMPLE_TOOL	keep	ours; what the side tab of a grunt shows
+names	enumerator:StatusSampleMode::STATUS_SAMPLE_TOY	keep	ours; what the side tab of a grunt shows
+names	enumerator:StatusSampleMode::STATUS_SAMPLE_UNINITIALIZED	keep	ours; what the side tab of a grunt shows
+names	enum:CButeMgr::SymTypes	proven	ButeMgr.h of Monolith's 2001 source (avp2, LithTech 845119c): enum SymTypes; in the decorated names of the 2000 library too
+names	enumerator:CButeMgr::SymTypes::INT_TYPE	rename:IntType	ButeMgr.h of Monolith's 2001 source: enum SymTypes { NullType, IntType, DwordType, ... }; retail has no value in front of it and none for bytes and booleans yet
+names	enumerator:CButeMgr::SymTypes::DWORD_TYPE	rename:DwordType	see IntType
+names	enumerator:CButeMgr::SymTypes::DOUBLE_TYPE	rename:DoubleType	see IntType
+names	enumerator:CButeMgr::SymTypes::FLOAT_TYPE	rename:FloatType	see IntType
+names	enumerator:CButeMgr::SymTypes::STRING_TYPE	rename:StringType	see IntType
+names	enumerator:CButeMgr::SymTypes::RECT_TYPE	rename:RectType	see IntType
+names	enumerator:CButeMgr::SymTypes::POINT_TYPE	rename:PointType	see IntType
+names	enumerator:CButeMgr::SymTypes::VECTOR_TYPE	rename:VectorType	see IntType
+names	enumerator:CButeMgr::SymTypes::RANGE_TYPE	rename:RangeType	see IntType
+names	enum:zPtrColl::cleanup_behaviour	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 }; enum marker_validity { suspect = 4 };
+names	enum:zPtrColl::marker_validity	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 }; enum marker_validity { suspect = 4 };
+names	enumerator:zPtrColl::cleanup_behaviour::PASSIVE	rename:passive	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
+names	enumerator:zPtrColl::cleanup_behaviour::passive	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
+names	enumerator:zPtrColl::cleanup_behaviour::NONE	rename:none	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
+names	enumerator:zPtrColl::cleanup_behaviour::none	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
+names	enumerator:zPtrColl::cleanup_behaviour::ACTIVE	rename:active	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
+names	enumerator:zPtrColl::cleanup_behaviour::active	proven	ztools.h of the No One Lives Forever source: enum cleanup_behaviour { passive = 0, none = 1, active = 2 };
+names	enumerator:zPtrColl::marker_validity::SUSPECT	rename:suspect	ztools.h of the No One Lives Forever source: enum marker_validity { suspect = 4 };
+names	enumerator:zPtrColl::marker_validity::suspect	proven	ztools.h of the No One Lives Forever source: enum marker_validity { suspect = 4 };
+names	enum:zErrHandler::error_mode	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+names	enumerator:zErrHandler::error_mode::LOGGING	rename:logging	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+names	enumerator:zErrHandler::error_mode::logging	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+names	enumerator:zErrHandler::error_mode::FCALL	rename:fcall	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+names	enumerator:zErrHandler::error_mode::fcall	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+names	enumerator:zErrHandler::error_mode::QUICKEST	rename:quickest	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+names	enumerator:zErrHandler::error_mode::quickest	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+names	enumerator:zErrHandler::error_mode::EXCEPTION	rename:exception	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+names	enumerator:zErrHandler::error_mode::exception	proven	ztools.h of the No One Lives Forever source: enum error_mode { logging = 1, fcall = 2, quickest = 4, exception = 8 };
+names	enumerator:ZVEC_NO_SCRATCH_ADDRESS	keep	ours; the "no overflow storage" address that _zvec gets from the array classes
+names	enum:PcxPlaneCount	keep	ours; the two kinds of PCX file that the decoder takes
+names	enum:PcxBitsPerPlane	keep	ours; the two kinds of PCX file that the decoder takes
+names	enumerator:PcxPlaneCount::PCX_PLANES_PALETTED	keep	ours; the two kinds of PCX file that the decoder takes
+names	enumerator:PcxPlaneCount::PCX_PLANES_RGB	keep	ours; the two kinds of PCX file that the decoder takes
+names	enumerator:PcxBitsPerPlane::PCX_BITS_PER_PLANE_8	keep	ours; the two kinds of PCX file that the decoder takes
+names	enumerator:PCX_HEADER_SIZE	todo	deleted: nothing uses it; the header is a struct of that size
+names	enum:FontSel	keep	ours
+names	enumerator:FontSel::FONTSEL_TINY	proven	the font files tiny.fnt, small.fnt, medium.fnt and large.fnt that CState loads into the four fonts
+names	enumerator:FontSel::FONTSEL_SMALL	proven	the font files tiny.fnt, small.fnt, medium.fnt and large.fnt that CState loads into the four fonts
+names	enumerator:FontSel::FONTSEL_MEDIUM	proven	the font files tiny.fnt, small.fnt, medium.fnt and large.fnt that CState loads into the four fonts
+names	enumerator:FontSel::FONTSEL_LARGE	proven	the font files tiny.fnt, small.fnt, medium.fnt and large.fnt that CState loads into the four fonts
+names	enumerator:FRAME_CLOCK_PERIOD_100_MS	keep	ours; the period that is the clock's name, beside g_period50CountdownMs and the others
+names	enumerator:FRAME_CLOCK_PERIOD_200_MS	keep	ours; the period that is the clock's name, beside g_period50CountdownMs and the others
+names	enumerator:FRAME_CLOCK_PERIOD_400_MS	keep	ours; the period that is the clock's name, beside g_period50CountdownMs and the others
+names	enumerator:FRAME_CLOCK_PERIOD_500_MS	keep	ours; the period that is the clock's name, beside g_period50CountdownMs and the others
+names	enumerator:FRAME_CLOCK_PERIOD_50_MS	keep	ours; the period that is the clock's name, beside g_period50CountdownMs and the others
+names	enum:GameModeId	keep	ours
+names	enumerator:GameModeId::GAMEMODE_NONE	keep	ours
+names	enumerator:GameModeId::GAMEMODE_QUESTZ	proven	the menu keys QUESTZ, MULTIPLAYER and BATTLEZ start the mode; "Questz Level", "Multiplayer Level" and "Battlez Level" are its titles
+names	enumerator:GameModeId::GAMEMODE_MULTIPLAYER	proven	the menu keys QUESTZ, MULTIPLAYER and BATTLEZ start the mode; "Questz Level", "Multiplayer Level" and "Battlez Level" are its titles
+names	enumerator:GameModeId::GAMEMODE_BATTLEZ	proven	the menu keys QUESTZ, MULTIPLAYER and BATTLEZ start the mode; "Questz Level", "Multiplayer Level" and "Battlez Level" are its titles
+names	enumerator:UNIT_ACTION_DONE	keep	ours; fits every use
+names	enumerator:UNIT_ACTION_OUT_OF_RANGE	keep	ours; fits every use
+names	enumerator:UNIT_ACTION_REFUSED	keep	ours; fits every use
+names	enumerator:SELECTION_GROUP_COUNT	keep	ours; fits every use
+names	enumerator:SELECTION_GROUP_MARKER_MULTIPLE	keep	ours; fits every use
+names	enumerator:CMD_PLAY_RACING	proven	Game, Play, "Racing": label of the leftover menu of Claw and Get Medieval with this id; moved to GruntzCommandId
+names	enumerator:CMD_WARP_POSITION	proven	Tools, "Warp Position": label of Get Medieval's menu with this id; moved to GruntzCommandId
+names	enumerator:CMD_ADD_PLAYER	proven	Players, "Add Player 1" to "Add Player 4" in Get Medieval's menu are the four ids in front of it; lParam is the player; moved to GruntzCommandId
+names	enumerator:CMD_MENU_PLAYER	proven	Players, "Menu Player 1" to "Menu Player 4" in Get Medieval's menu are the four ids in front of it; lParam is the player; moved to GruntzCommandId
+names	enumerator:CMD_GOTO_POSITION	keep	ours; posted after DEBUG_POSITION has a new world position; no menu of the three games has the id; moved to GruntzCommandId
+names	enum:TargetSelectionKind	keep	ours; what OnAction takes the click for
+names	enumerator:TargetSelectionKind::TARGET_SELECTION_AUTO	keep	ours; what OnAction takes the click for
+names	enumerator:TargetSelectionKind::TARGET_SELECTION_GRUNT	keep	ours; what OnAction takes the click for
+names	enumerator:TargetSelectionKind::TARGET_SELECTION_POINT	keep	ours; what OnAction takes the click for
+names	enumerator:TargetSelectionKind::TARGET_SELECTION_TOY	keep	ours; what OnAction takes the click for
+names	enum:WarpStoneFragment	rename:WarpStonePiece	the texts say "warpstone piece" ("You just found the warpstone piece for this level!", "Warpstone piece recovered"), never fragment
+names	enumerator:WarpStoneFragment::WARPSTONE_FRAGMENT_FIRST	rename:WARPSTONE_PIECE_FIRST	see WarpStonePiece
+names	enumerator:WarpStoneFragment::WARPSTONE_FRAGMENT_SECOND	rename:WARPSTONE_PIECE_SECOND	see WarpStonePiece
+names	enumerator:WarpStoneFragment::WARPSTONE_FRAGMENT_THIRD	rename:WARPSTONE_PIECE_THIRD	see WarpStonePiece
+names	enumerator:WarpStoneFragment::WARPSTONE_FRAGMENT_FOURTH	rename:WARPSTONE_PIECE_FOURTH	see WarpStonePiece
+names	enumerator:INPUT_DIRECTION_DOWN	keep	ours; fits every use
+names	enumerator:INPUT_DIRECTION_LEFT	keep	ours; fits every use
+names	enumerator:INPUT_DIRECTION_RIGHT	keep	ours; fits every use
+names	enumerator:INPUT_DIRECTION_UP	keep	ours; fits every use
+names	enum:CustomMapSelection	keep	ours; the registry values CustomMap and CustomMultiMap
+names	enumerator:CustomMapSelection::CUSTOM_MAP_SELECTED	keep	ours; the registry values CustomMap and CustomMultiMap
+names	enumerator:CustomMapSelection::CUSTOM_MAP_STANDARD	keep	ours; the registry values CustomMap and CustomMultiMap
+names	enumerator:CustomMapSelection::CUSTOM_MAP_UNINITIALIZED	keep	ours; the registry values CustomMap and CustomMultiMap
+names	enumerator:IDC_NETCHAT_INPUT	keep	ours; the title, the log and the input line that the network dialogs share, and their timer
+names	enumerator:IDC_NETCHAT_LOG	keep	ours; the title, the log and the input line that the network dialogs share, and their timer
+names	enumerator:IDC_NET_TITLE	keep	ours; the title, the log and the input line that the network dialogs share, and their timer
+names	enumerator:NET_DIALOG_TIMER	keep	ours; the title, the log and the input line that the network dialogs share, and their timer
+names	enumerator:PATHHAZARD_WAYPOINT_COUNT	keep	ours; fits every use
+names	enumerator:HAZARD_CONTACT_INSET_PX	keep	ours; fits every use
+names	enumerator:RAINCLOUD_SHADE_FLASH	rename:LMCT_LIGHT	the argument of CLightMgr::GetShadeTable, whose tables LightFxColor numbers: the flashing cloud is drawn with the light table
+names	enumerator:RAINCLOUD_SHADE_NORMAL	rename:LMCT_BLACK	the argument of CLightMgr::GetShadeTable, whose tables LightFxColor numbers: the cloud is drawn with the black table, as the shadows of ObjectDropper.cpp are
+names	enum:SpriteTeamColorVariant	keep	ours; the three colours a palette keeps for the minimap
+names	enumerator:SpriteTeamColorVariant::SPRITE_TEAM_COLOR_PRIMARY	keep	ours; the three colours a palette keeps for the minimap
+names	enumerator:SpriteTeamColorVariant::SPRITE_TEAM_COLOR_SECONDARY	keep	ours; the three colours a palette keeps for the minimap
+names	enumerator:SpriteTeamColorVariant::SPRITE_TEAM_COLOR_TERTIARY	keep	ours; the three colours a palette keeps for the minimap
+names	enumerator:BLEND_CHANNEL_VALUE_COUNT	keep	ours; the extents of the blend tables of DIRSURF.cpp
+names	enumerator:BLEND_LEVEL_COUNT	keep	ours; the extents of the blend tables of DIRSURF.cpp
+names	enumerator:BLEND_LEVEL_SHIFT	keep	ours; the extents of the blend tables of DIRSURF.cpp
+names	enumerator:LOGIC_RECORD_FLAG_KEEP_ACTIVE	keep	ours; the flags of RegisterLogicType: which region around the view keeps the object active
+names	enumerator:LOGIC_RECORD_FLAG_LARGE_ACTIVE_REGION	keep	ours; the flags of RegisterLogicType: which region around the view keeps the object active
+names	enumerator:LOGIC_RECORD_FLAG_SMALL_ACTIVE_REGION	keep	ours; the flags of RegisterLogicType: which region around the view keeps the object active
+names	enum:RasterRowOrder	keep	ours; the second writes the first source row to the last line
+names	enumerator:RasterRowOrder::RASTER_ROWS_BOTTOM_UP	keep	ours; the second writes the first source row to the last line
+names	enumerator:RasterRowOrder::RASTER_ROWS_TOP_DOWN	keep	ours; the second writes the first source row to the last line
+names	enum:DemoMoverState	keep	ours; the two states of the logic DemoMover
+names	enumerator:DemoMoverState::DEMO_MOVER_CHOOSE_TARGET	keep	ours; the two states of the logic DemoMover
+names	enumerator:DemoMoverState::DEMO_MOVER_SCROLL_TO_TARGET	keep	ours; the two states of the logic DemoMover
+names	enumerator:SPOTLIGHT_OF_UFO	keep	ours; the score CUfo gives its spotlights
+names	enumerator:SPOTLIGHT_COUNTERCLOCKWISE	proven	the editor's help: SpotLight "Direction" 0 counterclockwise, 1 clockwise
+names	enumerator:SPOTLIGHT_CLOCKWISE	proven	the editor's help: SpotLight "Direction" 0 counterclockwise, 1 clockwise
+names	enumerator:STAMINA_EMPTY	todo	deleted: nothing uses it
+names	enumerator:STAMINA_HALF	keep	ours; fits every use
+names	enumerator:STAMINA_FULL	keep	ours; fits every use
+names	enumerator:HEALTH_EMPTY	todo	deleted: nothing uses it
+names	enumerator:BYTE_RUN_CONTROL_MASK	keep	ours; the run byte of PCX data: two high bits set, the length in the rest
+names	enumerator:BYTE_RUN_LENGTH_MASK	keep	ours; the run byte of PCX data: two high bits set, the length in the rest
+names	enumerator:BYTE_RUN_MARKER	keep	ours; the run byte of PCX data: two high bits set, the length in the rest
+names	enumerator:MILLIS_PER_SECOND	keep	ours; fits every use
+names	enumerator:MILLIS_PER_MINUTE	keep	ours; fits every use
+names	enumerator:MILLIS_PER_HOUR	todo	deleted: nothing uses it
+names	enumerator:ACTIVE_CENTER_UNSET	keep	ours; fits every use
+names	enumerator:OUTSIDE_LEVEL_MARGIN_X	keep	ours; fits every use
+names	enumerator:OUTSIDE_LEVEL_MARGIN_Y	keep	ours; fits every use
+names	enum:StartUpStringId@StartUpPrompt.cpp	keep	named after the texts "Gruntz" and "Gruntz CD-ROM not found. Run in Spawn Mode?"
+names	enumerator:StartUpStringId::IDS_GAME_TITLE@StartUpPrompt.cpp	keep	named after the texts "Gruntz" and "Gruntz CD-ROM not found. Run in Spawn Mode?"
+names	enumerator:StartUpStringId::IDS_RUN_IN_SPAWN_MODE@StartUpPrompt.cpp	keep	named after the texts "Gruntz" and "Gruntz CD-ROM not found. Run in Spawn Mode?"
+names	enumerator:ACT_ID_FIRST	keep	ours; the range of ids every class's m_stateMap is made with
+names	enumerator:ACT_ID_LAST	keep	ours; the range of ids every class's m_stateMap is made with
+names	enumerator:CHEAT_ENTRY_NON_CHEAT	keep	ours; an entry that does not mark the game as cheated
+names	enumerator:CHEAT_ENTRY_NO_FLAGS	keep	ours; an entry that does not mark the game as cheated
+names	enumerator:GRUNT_IDENTITY_COMPONENT_MASK	keep	ours; the packed player and unit of a grunt
+names	enumerator:GRUNT_IDENTITY_PLAYER_SHIFT	keep	ours; the packed player and unit of a grunt
+names	enumerator:GRUNT_PICK_HALF_PX	keep	ours; fits every use
+names	enumerator:GRUNT_BODY_HALF_PX	keep	ours; fits every use
+names	enumerator:kPickupCursorIdBase	rename:CURSOR_TOOL_FIRST	the same base as ToolCursorId, which has a header now
+names	enum:ToolCursorId@Play.cpp	keep	moved to include/Gruntz/ToolCursorId.h: GruntMgr.cpp uses it too
+names	enumerator:VOICE_INDICATOR_AT_IMAGE_ORIGIN	keep	ours; where the sign of a speaking grunt stands
+names	enumerator:VOICE_INDICATOR_AT_LOGIC_OBJECT	keep	ours; where the sign of a speaking grunt stands
+names	enumerator:KITCHENSLIME_CLOCKWISE	keep	the way the slime turns at a corner; the numbers are those the code tests
+names	enumerator:KITCHENSLIME_COUNTERCLOCKWISE	keep	the way the slime turns at a corner; the numbers are those the code tests
+names	enumerator:GRUNTZ_PATH_BUFFER_MAX_CHARS	keep	ours; fits every use
+names	enumerator:GRUNTZ_PATH_BUFFER_SIZE	keep	ours; fits every use
+names	enumerator:SPRITE_STATE_NONE	keep	ours; no flag, and the phase of a flashing sprite
+names	enumerator:SPRITE_STATE_FLASH_VISIBLE	keep	ours; no flag, and the phase of a flashing sprite
+names	enum:StateId	todo	deleted with its header: an enum without a user; state 9 is GAMESTATE_HELP
+names	enumerator:StateId::STATE_ANIMWORKER	todo	deleted with its header: an enum without a user; state 9 is GAMESTATE_HELP
+names	enumerator:UFO_ALPHA	keep	ours; fits every use
+names	enumerator:UFO_SPOTLIGHT_COUNT	keep	ours; fits every use
+names	enumerator:BattlezTask::BZTASK_PURSUE_ENEMY	keep	ours; the task that runs PursueNearbyEnemy
+names	enumerator:CHECKPOINT_SWITCH_MAX	keep	ours; fits every use
+names	enumerator:EXPLOSION_HITS_AREA	keep	ours; the score that makes an Explosion hit the gruntz round it
+names	enumerator:MENU_TREE_WRAP	keep	ours; the selection goes round at the ends
+names	enumerator:SF_DEVICE_RATING_UNUSABLE	keep	ours; fits its use
+names	enumerator:CURSOR_SAVE_SIZE	keep	ours; side of the surfaces under the cursor
+names	enumerator:HAZARD_AREA_HALF_PX	keep	ours; fits every use
+names	enumerator:TM_UNITS_PER_PLAYER	keep	ours; fifteen gruntz a player
+names	enumerator:ASYNC_KEYSTATE_DOWN	keep	ours; the sign bit of GetAsyncKeyState's result
+names	enum:AdvancedDlgId@AdvancedOptions.cpp	keep	ours; controls of CONFIG_ADVANCED
+names	enumerator:IDS_CHEATED_CANNOT_SAVE@GruntzMgr.cpp	keep	named after the text "Since you have cheated, you may not save your game."
+names	enumerator:PID_GRAMMAR_SKIPRUN	rename:PID_RLECOMPRESSED	word of the surviving Dib.h, IDF_RLECOMPRESSED 0x00000020, tested by CDib::InitPid; include/DibMgr/Dib.h has that macro, so this copy keeps its PID_ prefix
+names	enumerator:PID_FILL_IS_WORD	rename:PID_KEYINDEX	word of the surviving Dib.h, IDF_KEYINDEX 0x00000100; the key index is the low word of user1; include/DibMgr/Dib.h has that macro, so this copy keeps its PID_ prefix
+names	enumerator:BITARRAY_WORD_SHIFT	todo	deleted: the surviving ztools.h writes n >> 5 and n & 31
+names	enumerator:BITARRAY_BIT_MASK	todo	deleted: the surviving ztools.h writes n >> 5 and n & 31
+names	enum:LogicTypeId	keep	ours; the class ids of the save game that GetLogicTypeId returns
+names	enumerator:BattlezTask::BZTASK_CHECK_QUEUED_SPAWN	rename:BZTASK_CARRY_GAUNTLETZ	UpdateGauntletzGrunt runs the task, as UpdateGooberGrunt, UpdateSpyzGrunt and UpdateBrickzGrunt run the three other CARRY tasks: the grunt walks to a cell that is CELL_FLAG_BREAKABLE
+names	enumerator:EnemyAiType::AI_CHEAPCHASER	proven	the dialog DEBUG_GRUNTTYPE: "CHEAP CHASER = 3", between DUMB CHASER, SMART CHASER and DEFENDER; UpdateCheapChaser fits the slot of the step function in the jump table (1.2%), beside UpdateDumbChaser and UpdateSmartChaser; the help for players says "Hit and Runnerz"
+names	enum:ToolCursorId	keep	moved to include/Gruntz/ToolCursorId.h: GruntMgr.cpp uses it too
+names	enumerator:ToolCursorId::CURSOR_CHIP_FIRST	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_CHIP_LAST	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_FLAILINGGRUNT	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_POINTER	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_BABYWALKERZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_BEACHBALLZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_BIGWHEELZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_BOMBZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_BOOMERANGZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_BRICKZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_CLUBZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_FIRST	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_GAUNTLETZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_GLOVEZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_GOKARTZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_GOOBERZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_GRAVITYBOOTZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_GUNHATZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_HANDZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_JACKINTHEBOXZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_JUMPROPEZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_NERFGUNZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_POGOSTICKZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_ROCKZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_SCROLLZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_SHIELDZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_SHOVELZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_SPRINGZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_SPYZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_SQUEAKTOYZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_SWORDZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_TIMEBOMBZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_TOOBZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_WANDZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_WARPSTONEZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_WELDERZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_WINGZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:ToolCursorId::CURSOR_TOOL_YOYOZ	keep	ordinary use: the cursor images of the tools, toys and bricks. moved with its enum to include/Gruntz/ToolCursorId.h
+names	enumerator:GruntzCommandId::CMD_PLAY_RACING	proven	Game, Play, "Racing": label of the leftover menu of Claw and Get Medieval with this id; moved from GruntzCommandMacros.h
+names	enumerator:GruntzCommandId::CMD_WARP_POSITION	proven	Tools, "Warp Position": label of Get Medieval's menu with this id; moved from GruntzCommandMacros.h
+names	enumerator:GruntzCommandId::CMD_ADD_PLAYER	proven	Players, "Add Player 1" to "Add Player 4" in Get Medieval's menu are the four ids in front of it; lParam is the player; moved from GruntzCommandMacros.h
+names	enumerator:GruntzCommandId::CMD_MENU_PLAYER	proven	Players, "Menu Player 1" to "Menu Player 4" in Get Medieval's menu are the four ids in front of it; lParam is the player; moved from GruntzCommandMacros.h
+names	enumerator:GruntzCommandId::CMD_GOTO_POSITION	keep	ours; posted after DEBUG_POSITION has a new world position; no menu of the three games has the id; moved from GruntzCommandMacros.h
+names	enumerator:CELL_FLAG_OCCUPIED	keep	ours; a bit of MapCell::m_flags, set where a grunt stands
+names	enumerator:CELL_FLAG_NO_DIAGONAL	keep	ours; a bit of MapCell::m_flags; FindPath's diagonalMask, no diagonal step goes past a cell that has it
+names	file:ToolCursorId.h	keep	new header of this lane, named after its enum
+names	file:WarpStonePiece.h	keep	was WarpStoneFragment.h; named after its enum
