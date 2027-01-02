@@ -47,7 +47,7 @@ archive	246	245
 attract	10	10
 basehash	13	13
 baselist	5	5
-battlezattackstep	4	3
+battlezattackstep	4	4
 battlezbrickstep	1	1
 battlezdefenderstep	4	3
 battlezdlg	64	64
@@ -719,7 +719,7 @@ baselist	?InsertAfter@CBaseList@@QAEXPAVCBaseListItem@@0@Z	100.0000	100.0000	4	n
 baselist	?InsertBefore@CBaseList@@QAEXPAVCBaseListItem@@0@Z	100.0000	100.0000	4	n1:3335a8e24f73	0x139190	100.0000	
 baselist	?InsertFirst@CBaseList@@QAEXPAVCBaseListItem@@@Z	100.0000	100.0000	4	n1:c0358424cd88	0x1390e0	100.0000	
 baselist	?InsertLast@CBaseList@@QAEXPAVCBaseListItem@@@Z	100.0000	100.0000	4	n1:b50d32f8354c	0x139110	100.0000	
-battlezattackstep	?AdvanceToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	97.1727	97.1727	60	n1:1fcf75215a6d	0x32060	100.0000	
+battlezattackstep	?AdvanceToEnemyBase@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	60	n1:1fcf75215a6d	0x32060	100.0000	
 battlezattackstep	?GetCurLocation@CGrunt@@QAE?AVCPoint@@XZ	100.0000	100.0000	7	n1:d47b2a7591c4	0x31c70	100.0000	
 battlezattackstep	?PursueNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	46	n1:98fdf029bbc8	0x31610	100.0000	
 battlezattackstep	?TrackAssignedEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	41	n1:aaec44ec71a5	0x31ca0	100.0000	
