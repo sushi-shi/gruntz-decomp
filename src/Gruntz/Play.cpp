@@ -5387,10 +5387,10 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
                         UpdateProgressBar(false);
                         loadedAssetGroups[object->GetPowerup()] = true;
                     }
-                    // Retail bug: this and the next arm ask GetSmarts, as the arms for an icon do, but
-                    // here the powerup stands in item. The pictures of a conversion or a deathtouch
-                    // under a rock are loaded only when the powerup is taken, in the middle of the
-                    // game.
+                    // Retail bug: this and the next arm ask GetSmarts, as the arms for an icon do,
+                    // but here the powerup stands in item. The pictures of a conversion or a
+                    // deathtouch under a rock are loaded only when the powerup is taken, in the
+                    // middle of the game.
                 } else if (object->GetSmarts() == IDX(GRUNT_HAREKRISHNA)) {
                     if (!LoadGrunt(IDX(GRUNT_HAREKRISHNA), true, false, multiplayerSession)) {
                         return false;

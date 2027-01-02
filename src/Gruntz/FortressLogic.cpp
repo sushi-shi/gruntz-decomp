@@ -199,8 +199,8 @@ CGruntCreationPoint::CGruntCreationPoint(CDynamic* obj) : CUserLogic(obj), CWapX
     m_object->SetSortKey(SORTKEY_GRUNT_CREATION);
     SwitchAnimationByName("GAME_CYCLE100", 0);
 
-    // Retail bug: for a player who does not take part nothing sets this, and it is used all the same
-    // to pick the colours below. The object is marked for removal, so nobody sees them.
+    // Retail bug: for a player who does not take part nothing sets this, and it is used all the
+    // same to pick the colours below. The object is marked for removal, so nobody sees them.
     i32 idx;
     if (g_gameReg->GetGameMode() != GAMEMODE_QUESTZ) {
         if (g_gameReg->GetPlayer(m_object->GetSmarts()).IsActive() != false) {
