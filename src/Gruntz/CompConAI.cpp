@@ -1880,13 +1880,11 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             // Byte-evidenced: one rectangle, copied member by member.
             static_cast<RECT&>(scan) = m_mapMgr->GetSearchBounds();
 
+            CPoint distance(g->GetCurLocation().x - first.x, g->GetCurLocation().y - first.y);
             // Retail bug: the grunt is sent to the distance between two tiles, taken as a tile. It
             // should be sent to a tile.
             if (g->MoveToTile(
-                    CPoint(
-                        (g->GetLocation().x >> TILE_SHIFT_PX) - first.x,
-                        g->GetCurLocation().y - first.y
-                    ),
+                    distance,
                     0,
                     BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_OCCUPIED),
                     true,
