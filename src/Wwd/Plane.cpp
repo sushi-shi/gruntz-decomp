@@ -11,7 +11,6 @@
 #include <Globals.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <MakeRect.h>
 #include <RectMacros.h>
 #include <Wap/CallbackObject.h>
 #include <Wap/CImage.h>

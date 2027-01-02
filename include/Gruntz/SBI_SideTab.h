@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/SbiConfig.h>
+#include <Wap/ImageSet.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SmallIconFrame.h>
 #include <Gruntz/StatusBarItem.h>

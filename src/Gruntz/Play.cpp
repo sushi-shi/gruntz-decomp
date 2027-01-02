@@ -8,6 +8,7 @@
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
 #include <DDrawMgr/DDPalette.h>
+#include <Gruntz/StringId.h>
 #include <Wap32/DebugTiming.h>
 #include <Wwd/DynamicMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
@@ -19,7 +20,6 @@
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/AmbientSoundMgr.h>
 #include <Wap/AniMgr.h>
-#include <Gruntz/BankMgr.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
@@ -32,9 +32,7 @@
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/DrawDebugStats.h>
 #include <Gruntz/EnemyAiType.h>
-#include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/VisualAndMarkerLogic.h>
@@ -44,7 +42,6 @@
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/GruntIndicatorLogic.h>
 #include <Gruntz/GameRand.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
@@ -72,7 +69,6 @@
 #include <Gruntz/PlayHudLayoutPx.h>
 #include <Gruntz/PlayInline.h>
 #include <Gruntz/PlayIntervalMs.h>
-#include <Gruntz/PlayStringId.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/SBI_Image.h>
@@ -91,7 +87,6 @@
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
-#include <Gruntz/String.h>
 #include <Gruntz/TextBounds.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileTriggerLogic.h>
@@ -99,12 +94,10 @@
 #include <Gruntz/ToolCursorId.h>
 #include <Logic/UserLogic.h>
 #include <Gruntz/Utils.h>
-#include <Gruntz/View.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/FortressLogic.h>
 #include <Wwd/WorldMgr.h>
-#include <Gruntz/WwdGameReg.h>
 #include <Wap/CImage.h>
 #include <Ints.h>
 #include <Wwd/Archiver.h>
@@ -123,7 +116,6 @@
 #include <Wap/WapFindInline.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/EngStr.h>
-#include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgrLookupInline.h>

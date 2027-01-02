@@ -4,7 +4,7 @@
 
 #include <Gruntz/SF.h>
 
-#include <Dsndmgr/SfManager.h>
+#include <SFMAN100.H>
 #include <Gruntz/PathBuffer.h>
 
 #include <stdio.h>

@@ -7,7 +7,6 @@
 #include <Enums.h>
 #include <Ints.h>
 #include <SmackMgr/FecMgr.h>
-#include <Wap32/Object.h>
 
 #include <ddraw.h>
 #include <stddef.h>

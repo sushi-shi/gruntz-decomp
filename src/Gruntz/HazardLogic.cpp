@@ -17,7 +17,6 @@
 #include <Gruntz/EffectLogic.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirection.h>

@@ -19,7 +19,6 @@
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRand.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
@@ -83,11 +82,10 @@
 #include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
-#include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
 #include <Wwd/Ani.h>
-#include <Wwd/AniAdvance.h>
+#include <Wwd/AniFrameRecord.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>

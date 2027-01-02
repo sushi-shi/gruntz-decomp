@@ -15,16 +15,14 @@
 #include <FaderMgr/FaderType.h>
 #include <Font/FontSel.h>
 #include <Gruntz/Attract.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/PlayStringId.h>
 #include <Gruntz/PreviewState.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/String.h>
+#include <Gruntz/StringId.h>
 #include <Gruntz/WinMain.h>
 #include <Ints.h>
 #include <RezMgr/rezmgr.h>

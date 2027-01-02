@@ -5,7 +5,6 @@
 
 #include <Ints.h>
 #include <Utils/MapTyped.h>
-#include <Wap32/Object.h>
 #include <Wwd/AniFrameRecord.h>
 
 class CRezItm;

@@ -8,7 +8,6 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Globals.h>
 #include <Gruntz/ActId.h>
-#include <Gruntz/ActName.h>
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
@@ -16,7 +15,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EffectLogic.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCoordRecycleMacros.h>
 #include <Gruntz/GruntDirStatics.h>

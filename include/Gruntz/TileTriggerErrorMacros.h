@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_TILETRIGGERERRORMACROS_H
 #define GRUNTZ_TILETRIGGERERRORMACROS_H
 
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/TileTriggerLogic.h>
 

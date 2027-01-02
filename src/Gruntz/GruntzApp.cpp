@@ -4,11 +4,11 @@
 
 #include <Gruntz/GruntzApp.h>
 
-#include <Gruntz/ErrorStringId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzWnd.h>
 #include <Gruntz/NetLobby.h>
+#include <Gruntz/StringId.h>
 #include <Wap32/Wap32.h>
 
 #include <stdio.h>

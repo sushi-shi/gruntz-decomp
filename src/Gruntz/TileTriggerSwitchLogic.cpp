@@ -12,9 +12,7 @@
 #include <Gruntz/BrickzLogic.h>
 #include <Gruntz/BridgeTileId.h>
 #include <Gruntz/EffectLogic.h>
-#include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -22,6 +20,7 @@
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SortKeyLayer.h>
+#include <Gruntz/StringId.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TileTrigger.h>
 #include <Gruntz/TileTriggerLogic.h>

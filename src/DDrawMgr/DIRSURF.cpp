@@ -20,7 +20,6 @@
 #include <Image/PcxFormat.h>
 #include <Image/RasterVtx.h>
 #include <Lith/BDefs.h>
-#include <MakeRect.h>
 #include <Pix16.h>
 #include <RectMacros.h>
 

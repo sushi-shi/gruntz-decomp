@@ -11,7 +11,6 @@
 #include <Font/FontSel.h>
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/AmbientSoundMgr.h>
-#include <Gruntz/BankMgr.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ChatBox.h>
 #include <Gruntz/ChatMgr.h>
@@ -21,13 +20,10 @@
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/DrawDebugStats.h>
 #include <Gruntz/EnemyAiType.h>
-#include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FortressLogic.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDeathType.h>
@@ -49,7 +45,6 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerCommandKind.h>
 #include <Gruntz/PlayerSlot.h>
-#include <Gruntz/PlayStringId.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/SBI_Image.h>
@@ -59,14 +54,12 @@
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
-#include <Gruntz/String.h>
+#include <Gruntz/StringId.h>
 #include <Gruntz/TileTrigger.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
-#include <Gruntz/View.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Logic/UserLogic.h>
 #include <MidiMgr/MidiMgr.h>
@@ -85,7 +78,6 @@
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/EngStr.h>
-#include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Archiver.h>

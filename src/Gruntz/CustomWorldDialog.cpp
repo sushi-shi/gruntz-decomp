@@ -5,11 +5,9 @@
 #include <Gruntz/CustomWorldDialog.h>
 
 #include <Enums.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/NetLobby.h>
-#include <Gruntz/PortalPath.h>
 #include <Gruntz/Utils.h>
 #include <Ints.h>
 #include <Wwd/WorldMgr.h>

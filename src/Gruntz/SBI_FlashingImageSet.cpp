@@ -5,11 +5,10 @@
 #include <Gruntz/SBI_FlashingImageSet.h>
 
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/SbiConfig.h>
+#include <Wap/ImageSet.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
 #include <Wap/CImage.h>

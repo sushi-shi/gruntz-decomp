@@ -8,7 +8,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FortressLogic.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntCoordRecycleMacros.h>
@@ -30,7 +29,6 @@
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
-#include <MakeRect.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/ZDArray.h>

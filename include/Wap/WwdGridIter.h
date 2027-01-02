@@ -5,7 +5,6 @@
 
 #include <Ints.h>
 #include <Lith/TypedList.h>
-#include <Wap32/Object.h>
 
 #include <stddef.h>
 

@@ -9,7 +9,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/DestructWarningState.h>
 #include <Gruntz/FallingItemState.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameTabContent.h>
 #include <Gruntz/GruntMachineState.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -17,7 +16,8 @@
 #include <Gruntz/NextItemState.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/ResourceSlotRow.h>
-#include <Gruntz/SbiConfig.h>
+#include <Wap/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatusBarDock.h>
@@ -28,7 +28,6 @@
 #include <Gruntz/TriggerGridDimensions.h>
 #include <Gruntz/WarpStonePiece.h>
 #include <Ints.h>
-#include <MakeRect.h>
 #include <Wap32/ScreenGeometry.h>
 
 class CDirectSoundBuffer;
@@ -69,10 +68,6 @@ struct GruntMachineAnimation {
     i32 m_frameIndex;
     CTimer m_clock;
 };
-
-GZ_ENUM_CONST_BEGIN(StatusBarErrorString)
-    IDS_ADD_STATUS_BAR_ITEMS = 0x80e4
-GZ_ENUM_CONST_END(StatusBarErrorString)
 
 GZ_ENUM_CONST_BEGIN(StatusBarExtent)
     GRUNT_OVEN_COUNT = 5,

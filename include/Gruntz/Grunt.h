@@ -11,7 +11,6 @@
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRand.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirection.h>
@@ -27,10 +26,8 @@
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpellId.h>
-#include <Gruntz/String.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/UnsetCoord.h>
-#include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Logic/MovingLogic.h>
 #include <Logic/UserLogic.h>

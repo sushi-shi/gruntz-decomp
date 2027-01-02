@@ -9,7 +9,6 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
-#include <Wap32/Object.h>
 
 struct CSnapshotHeader {
     i32 m_version;

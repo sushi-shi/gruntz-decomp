@@ -5,8 +5,6 @@
 #include <Wap/ImageSetMgr.h>
 
 #include <DDrawMgr/DDSurface.h>
-#include <Gruntz/MapStringToOb.h>
-#include <Gruntz/String.h>
 #include <RezMgr/rezmgr.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>

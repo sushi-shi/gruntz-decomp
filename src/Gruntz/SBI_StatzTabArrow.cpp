@@ -5,7 +5,8 @@
 #include <Enums.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/SBI_ImageSetAni.h>
-#include <Gruntz/SbiConfig.h>
+#include <Wap/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Ints.h>
 
 GZ_ENUM_CONST_BEGIN(StatzTabArrowFrame)

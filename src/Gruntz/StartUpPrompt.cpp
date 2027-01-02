@@ -6,16 +6,12 @@
 
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/PathBuffer.h>
+#include <Gruntz/StringId.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/WinAPICdRom.h>
 #include <Gruntz/WinMain.h>
 
 #include <string.h>
-
-typedef enum StartUpStringId {
-    IDS_GAME_TITLE = 0x8003,
-    IDS_RUN_IN_SPAWN_MODE = 0x8021,
-} StartUpStringId;
 
 RVA(0x0001f9b0, 0x2d2)
 b32 CD_VerifyGame(HWND hWnd) {

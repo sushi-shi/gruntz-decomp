@@ -12,7 +12,6 @@
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/State.h>
-#include <Gruntz/WwdGameReg.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/WorldMgr.h>

@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <Gruntz/Dialogs.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Multi.h>

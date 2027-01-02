@@ -8,14 +8,12 @@
 #include <DinMgr2/DirectInputMgr.h>
 #include <Enums.h>
 #include <Gruntz/Attract.h>
-#include <Gruntz/BankMgr.h>
-#include <Gruntz/ErrorStringId.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
+#include <Gruntz/StringId.h>
 #include <RezMgr/rezmgr.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>

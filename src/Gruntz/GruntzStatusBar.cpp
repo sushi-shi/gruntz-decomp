@@ -14,7 +14,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/FlyingWarpStone.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMachineState.h>
@@ -48,12 +47,12 @@
 #include <Gruntz/StatusBarSerialMacros.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/StatusBarTabWidgets.h>
+#include <Gruntz/StringId.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/WarlordHeadState.h>
 #include <Ints.h>
 #include <Logic/UserLogic.h>
-#include <MakeRect.h>
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>
 #include <RezMgr/rezmgr.h>

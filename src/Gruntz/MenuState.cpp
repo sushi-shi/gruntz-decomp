@@ -13,9 +13,7 @@
 #include <FaderMgr/Fader.h>
 #include <Font/FontSel.h>
 #include <Gruntz/Attract.h>
-#include <Gruntz/BankMgr.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -27,9 +25,7 @@
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/State.h>
 #include <Gruntz/StatsMgr.h>
-#include <Gruntz/String.h>
 #include <Gruntz/WinMain.h>
-#include <Gruntz/WwdGameReg.h>
 #include <Menu/MenuTree.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>

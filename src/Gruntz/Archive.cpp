@@ -7,7 +7,6 @@
 #include <Wap/Wap.h>
 #include <Enums.h>
 #include <Gruntz/ActionArea.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>

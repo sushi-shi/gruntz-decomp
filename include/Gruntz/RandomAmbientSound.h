@@ -7,7 +7,6 @@
 #include <Globals.h>
 #include <Gruntz/AmbientSound.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegistry.h>
 #include <Ints.h>
 
 class CRandomAmbientSound : public CAmbientSound {

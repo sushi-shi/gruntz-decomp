@@ -5,11 +5,9 @@
 #include <Gruntz/SBI_ImageSet.h>
 
 #include <Globals.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
 #include <Ints.h>

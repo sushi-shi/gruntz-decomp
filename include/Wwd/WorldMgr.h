@@ -7,7 +7,6 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileCollisionKind.h>
-#include <Wap32/Object.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/Plane.h>
 #include <Wwd/WwdFile.h>

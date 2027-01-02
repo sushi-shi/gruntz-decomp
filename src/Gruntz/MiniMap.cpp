@@ -11,7 +11,6 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntIdentity.h>

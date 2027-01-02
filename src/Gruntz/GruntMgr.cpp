@@ -22,11 +22,9 @@
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/EffectLogic.h>
 #include <Gruntz/EnemyAiType.h>
-#include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FortressLogic.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRand.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntDeathType.h>
@@ -67,7 +65,7 @@
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarTab.h>
-#include <Gruntz/String.h>
+#include <Gruntz/StringId.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileTriggerErrorMacros.h>
 #include <Gruntz/TileTriggerLogic.h>

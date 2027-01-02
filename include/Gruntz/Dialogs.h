@@ -7,11 +7,8 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/MultiStartDlgCtrlId.h>
 #include <Gruntz/NetLobby.h>
-#include <Gruntz/ObList.h>
 #include <Gruntz/PlayerSlot.h>
-#include <Gruntz/String.h>
 #include <Ints.h>
-#include <Wap32/Object.h>
 
 class CString;
 struct HWND__;

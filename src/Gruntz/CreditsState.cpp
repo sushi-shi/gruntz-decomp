@@ -11,11 +11,8 @@
 #include <Enums.h>
 #include <FaderMgr/Fader.h>
 #include <Gruntz/Attract.h>
-#include <Gruntz/BankMgr.h>
-#include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameRand.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -23,7 +20,7 @@
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/String.h>
+#include <Gruntz/StringId.h>
 #include <MidiMgr/MidiMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>

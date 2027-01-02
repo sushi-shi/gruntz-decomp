@@ -16,11 +16,9 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EffectLogic.h>
-#include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRand.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -44,10 +42,10 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/State.h>
 #include <Gruntz/StatsMgr.h>
+#include <Gruntz/StringId.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WarlordOwner.h>
-#include <Gruntz/WwdGameReg.h>
 #include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
@@ -57,7 +55,8 @@
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
-#include <Wwd/AniAdvance.h>
+#include <Wap/ImageSet.h>
+#include <Wwd/AniFrameRecord.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>

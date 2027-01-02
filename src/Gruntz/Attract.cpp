@@ -10,16 +10,14 @@
 #include <Dsndmgr/SoundStream.h>
 #include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
-#include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
-#include <Gruntz/String.h>
+#include <Gruntz/StringId.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap/SoundMgr.h>

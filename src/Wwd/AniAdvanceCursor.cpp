@@ -5,11 +5,10 @@
 #include <Wwd/AniAdvanceCursor.h>
 
 #include <Wwd/Ani.h>
-#include <Wwd/AniAdvance.h>
+#include <Wwd/AniFrameRecord.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/Logic.h>
 #include <Wap/AniMgr.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SerialArchive.h>
 #include <Wap/Sound.h>

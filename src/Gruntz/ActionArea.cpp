@@ -10,7 +10,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzStatusBar.h>
-#include <Gruntz/HaznColl.h>
 #include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>

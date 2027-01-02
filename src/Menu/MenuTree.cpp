@@ -7,7 +7,6 @@
 #include <DDrawMgr/DDPalette.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Menu/MenuPage.h>
 #include <RectMacros.h>

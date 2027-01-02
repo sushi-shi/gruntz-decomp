@@ -7,11 +7,9 @@
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActId.h>
-#include <Gruntz/ActName.h>
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GruntDeathType.h>
@@ -25,6 +23,7 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
+#include <Gruntz/StringId.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Logic/LogicEventDispatch.h>
 #include <RectMacros.h>

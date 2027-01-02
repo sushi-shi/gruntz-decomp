@@ -51,10 +51,6 @@ GZ_ENUM_CONST_BEGIN(MultiDialogId)
     MULTI_JOIN_TIMER = 1
 GZ_ENUM_CONST_END(MultiDialogId)
 
-GZ_ENUM_CONST_BEGIN(MultiStringId)
-    IDS_CANT_GET_GAME_SETTINGS = 0x8022
-GZ_ENUM_CONST_END(MultiStringId)
-
 class CMulti : public CPlay {
 public:
     CMulti() {

@@ -3,7 +3,6 @@
 #include <Gruntz/ActionOptions.h>
 
 #include <Enums.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>

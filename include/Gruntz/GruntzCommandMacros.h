@@ -2,6 +2,7 @@
 #define GRUNTZ_GRUNTZ_GRUNTZCOMMANDMACROS_H
 
 #include <Enums.h>
+#include <Gruntz/StringId.h>
 
 // Cheat: the item becomes the mouse cursor, to be dropped on a grunt.
 #define GIVE_ITEM(item, message)                                                                   \

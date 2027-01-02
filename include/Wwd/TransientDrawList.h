@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/ObList.h>
 #include <Ints.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/TransientItems.h>

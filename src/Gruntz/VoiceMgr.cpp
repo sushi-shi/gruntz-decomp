@@ -10,7 +10,6 @@
 #include <Dsndmgr/StreamVoice.h>
 #include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntVoice.h>

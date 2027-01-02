@@ -12,7 +12,6 @@
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/DrawText.h>
 #include <Gruntz/Fonts.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Ints.h>

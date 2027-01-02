@@ -15,7 +15,7 @@
 #include <Gruntz/MultiStartDlg.h>
 #include <Gruntz/MultiStartDlgCtrlId.h>
 #include <Gruntz/NetLobby.h>
-#include <Gruntz/PlayStringId.h>
+#include <Gruntz/StringId.h>
 #include <RegMgr/RegMgr.h>
 #include <RezMgr/rezmgr.h>
 

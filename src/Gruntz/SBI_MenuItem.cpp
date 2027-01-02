@@ -11,7 +11,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/SbiConfig.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>

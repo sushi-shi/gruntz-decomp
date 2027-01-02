@@ -21,7 +21,6 @@
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/UserLogicInline.h>
-#include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Logic/UserLogic.h>
 #include <Wap/CImage.h>

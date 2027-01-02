@@ -5,7 +5,6 @@
 
 #include <FaderMgr/Fader.h>
 #include <Ints.h>
-#include <Wap32/Object.h>
 
 GZ_ENUM_FORWARD(FaderType);
 

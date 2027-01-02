@@ -5,7 +5,6 @@
 
 #include <Enums.h>
 #include <Ints.h>
-#include <Wap32/Object.h>
 
 #include <stddef.h>
 

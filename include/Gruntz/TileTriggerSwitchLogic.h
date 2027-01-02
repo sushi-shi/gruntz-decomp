@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/UnsetCoord.h>

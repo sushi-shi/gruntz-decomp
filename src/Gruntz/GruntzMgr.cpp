@@ -5,8 +5,8 @@
 #include <Gruntz/GruntzMgr.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <CryptMgr/BitStreamBlowfish.h>
 #include <CryptMgr/Blowfish.h>
+#include <Gruntz/StringId.h>
 #include <SmackMgr/FecMgr.h>
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
@@ -31,7 +31,6 @@
 #include <Gruntz/UnsetCoord.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/Dialogs.h>
-#include <Gruntz/ErrorStringId.h>
 #include <FaderMgr/FaderMgr.h>
 #include <FaderMgr/FaderSettings.h>
 #include <Gruntz/Fonts.h>
@@ -41,7 +40,6 @@
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/AddLogics.h>
 #include <Gruntz/GameRand.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -67,8 +65,6 @@
 #include <Gruntz/PathBuffer.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayHudLayoutPx.h>
-#include <Gruntz/PlayStringId.h>
-#include <Gruntz/PortalPath.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Resolution.h>
 #include <Gruntz/Tools.h>
@@ -104,7 +100,6 @@
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/GameApp.h>
-#include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/Wap32.h>
 #include <Wwd/WwdFile.h>
@@ -387,10 +382,6 @@ RVA_COMPGEN(0x00083330, 0x1e, ??_GCGruntzMgr@@UAEPAXI@Z)
 GZ_ENUM_CONST_BEGIN(GruntzGameTiming)
     GRUNTZ_PERIODIC_TIMER_MS = 33
 GZ_ENUM_CONST_END(GruntzGameTiming)
-
-GZ_ENUM_CONST_BEGIN(CheatStringId)
-    IDS_CHEATED_CANNOT_SAVE = 0x81aa
-GZ_ENUM_CONST_END(CheatStringId)
 
 DATA(0x002455b4)
 b32 g_disableAudio = false;

@@ -4,7 +4,6 @@
 
 #include <Gruntz/StatsMgr.h>
 
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>

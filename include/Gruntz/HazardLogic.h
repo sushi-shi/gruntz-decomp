@@ -7,7 +7,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/DoubleVector.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Timer.h>

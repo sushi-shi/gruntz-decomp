@@ -11,7 +11,6 @@
 #include <Gruntz/StatusBarItemKind.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Ints.h>
-#include <MakeRect.h>
 
 #include <stddef.h>
 

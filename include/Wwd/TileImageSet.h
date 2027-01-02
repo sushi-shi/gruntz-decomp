@@ -4,7 +4,6 @@
 #include <Enums.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Ints.h>
-#include <Wap32/Object.h>
 
 GZ_ENUM_CONST_BEGIN(TileImageSetKind)
     TILE_IMAGESET_SINGLE = 1,

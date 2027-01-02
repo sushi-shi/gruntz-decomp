@@ -5,12 +5,10 @@
 #include <Gruntz/ChatBox.h>
 
 #include <ButeMgr/ButeMgr.h>
-#include <CryptMgr/BitStreamBlowfish.h>
 #include <CryptMgr/Blowfish.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Multi.h>

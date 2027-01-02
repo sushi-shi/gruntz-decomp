@@ -6,7 +6,6 @@
 #include <Globals.h>
 #include <Gruntz/Archive.h>
 #include <Gruntz/ColorTint.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntzMgr.h>
 #include <ShadeTable/ShadeTableCache.h>

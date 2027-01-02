@@ -12,7 +12,6 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntIdentity.h>
@@ -38,7 +37,8 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
-#include <Wwd/AniAdvance.h>
+#include <Wap/ImageSet.h>
+#include <Wwd/AniFrameRecord.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/LogicState.h>

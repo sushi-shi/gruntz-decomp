@@ -10,7 +10,6 @@
 #include <Wap/Wap.h>
 #include <Wap/WwdGrid.h>
 #include <Wap/WwdGridIter.h>
-#include <Wap32/Object.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicState.h>
 #include <Wwd/ObjectActivationGrid.h>

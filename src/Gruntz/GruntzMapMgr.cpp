@@ -13,7 +13,6 @@
 #include <Gruntz/FortressLogic.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRand.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/ImageSets.h>

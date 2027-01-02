@@ -4,7 +4,6 @@
 
 #include <Enums.h>
 #include <Globals.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>

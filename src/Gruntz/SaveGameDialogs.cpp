@@ -15,6 +15,7 @@
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/SaveSlotCtrlId.h>
+#include <Gruntz/StringId.h>
 #include <Gruntz/Tools.h>
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>

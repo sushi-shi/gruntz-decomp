@@ -6,7 +6,6 @@
 #include <Ints.h>
 #include <Lith/baselist.h>
 #include <Wap/WwdGridIter.h>
-#include <Wap32/Object.h>
 
 class CWwdGrid : public CObject {
 public:

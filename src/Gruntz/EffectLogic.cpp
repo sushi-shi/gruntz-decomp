@@ -11,7 +11,6 @@
 #include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntPaletteTable.h>
@@ -21,7 +20,6 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/WwdGameReg.h>
 #include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Wap/CImage.h>

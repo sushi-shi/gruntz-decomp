@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Gruntz/ActReg.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>

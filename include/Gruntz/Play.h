@@ -7,7 +7,6 @@
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/DrawText.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/LevelTimer.h>
@@ -22,7 +21,6 @@
 #include <Gruntz/Timer.h>
 #include <Gruntz/ToolCursorId.h>
 #include <Gruntz/UnsetCoord.h>
-#include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
 #include <Gruntz/WarpStonePiece.h>
 #include <Wap/Wap.h>

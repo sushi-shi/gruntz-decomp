@@ -10,7 +10,6 @@
 #include <Globals.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/ObList.h>
 #include <Gruntz/SerialArchive.h>
 #include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>

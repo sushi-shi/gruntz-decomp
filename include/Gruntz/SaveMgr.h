@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Stats.h>
 
@@ -17,11 +16,6 @@ GZ_ENUM_CONST_BEGIN(SaveSlotFlags)
     SAVESLOT_PRESENT = 0x1,
     SAVESLOT_CHEATS_USED = 0x2
 GZ_ENUM_CONST_END(SaveSlotFlags)
-
-GZ_ENUM_CONST_BEGIN(SaveGameStringId)
-    IDS_SAVING_GAME = 0x81a6,
-    IDS_QUICKSAVING_GAME = 0x81a7
-GZ_ENUM_CONST_END(SaveGameStringId)
 
 enum {
     SAVE_SLOT_COUNT = 10,

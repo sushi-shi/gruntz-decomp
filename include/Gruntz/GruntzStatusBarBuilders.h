@@ -7,10 +7,10 @@
 #include <Gruntz/SBI_Image.h>
 #include <Gruntz/SBI_ImageSet.h>
 #include <Gruntz/SBI_ImageSetAni.h>
-#include <Gruntz/SbiConfig.h>
+#include <Wap/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Ints.h>
-#include <MakeRect.h>
 
 #define NEW_STATUS_BAR_ITEM(item, type, host, cmd, tab, rect, key, frame, flags)                   \
     item = new type;                                                                               \

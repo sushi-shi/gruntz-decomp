@@ -20,7 +20,6 @@
 #include <Wap/Dynamic.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/WapInline.h>
-#include <Wap32/Object.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>

@@ -7,15 +7,12 @@
 #include <Dsndmgr/StreamVoice.h>
 #include <Globals.h>
 #include <Gruntz/ActId.h>
-#include <Gruntz/ActName.h>
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
-#include <Gruntz/GruntVoiceActReg.h>
 #include <Gruntz/GruntVoiceInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HazardLogic.h>

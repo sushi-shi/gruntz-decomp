@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/GameRegistry.h>
 #include <Gruntz/SetList.h>
 #include <Ints.h>
 #include <Logic/UserLogic.h>
