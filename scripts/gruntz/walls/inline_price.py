@@ -15,7 +15,9 @@ cost means that the helper is not what those functions lack.
 callers as another header has them, for instance with a changed signature.
 
 A function with retail's calls keeps every decision where it is. One without them has
-to come to retail's number of calls for each callee, whatever their order.
+to come to retail's number of calls for each callee, whatever their order. Retail's calls
+are compared with those of the last build, so build first when a source or a header has
+changed; a unit whose object is older than the tree is not priced.
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 import sys
 
+from gruntz.core.paths import REPO
 from gruntz.manifest import unit_name
 
 #: How far from the cost of today the prices go, when nothing else is asked.
@@ -114,15 +117,26 @@ def _callers(report: dict, pair, helper: str, prices, beside) -> list[tuple]:
     return found
 
 
+def stale(report: dict, built) -> bool:
+    """Whether the trace is of another object than `built`, from which the calls
+    are counted: the tree is newer than the build."""
+    from gruntz.walls import inline_trace
+    return not built.is_file() or report["object_sha256"] != inline_trace.object_sha(built)
+
+
 def _unit(job) -> tuple[list[tuple], str]:
     """One unit's callers of the helper, and why it has no answer."""
+    from gruntz import graph
     from gruntz.graph import trial
     from gruntz.tool import ToolError
     from gruntz.walls import inline_trace
     unit, helper, prices, beside, one = job
     try:
         if one is None:
-            return _callers(inline_trace.load(unit), None, helper, prices, beside), ""
+            report = inline_trace.load(unit)
+            if stale(report, REPO / graph.BASE_DIR / f"{unit}.obj"):
+                return [], f"{unit}: the tree is newer than its object, run `gruntz build`"
+            return _callers(report, None, helper, prices, beside), ""
         source, headers = trial.part_of(unit, one)
         if source is None and not headers:
             return [], ""

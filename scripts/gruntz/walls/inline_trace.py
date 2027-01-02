@@ -337,7 +337,7 @@ def _comparable(data: bytes) -> tuple:
     return sections, symbols
 
 
-def _object_sha(path: Path) -> str:
+def object_sha(path: Path) -> str:
     return hashlib.sha256(repr(_comparable(path.read_bytes())).encode()).hexdigest()
 
 
@@ -385,7 +385,7 @@ def trace_unit(unit: str) -> dict:
     report = parse(text)
     report.update(unit=unit, source=str(src.relative_to(REPO)), flags=flags,
                   shim_sha256=_shim_sha(), input_sha256=_input_key(src),
-                  object_sha256=_object_sha(expected))
+                  object_sha256=object_sha(expected))
     (TRACES / f"{unit}.json").write_text(json.dumps(report, indent=1) + "\n")
     return report
 
@@ -399,7 +399,7 @@ def load(unit: str, *, refresh: bool = False) -> dict:
     if not refresh and path.is_file() and expected.is_file():
         report = json.loads(path.read_text())
         if report.get("shim_sha256") == _shim_sha() \
-                and report.get("object_sha256") == _object_sha(expected) \
+                and report.get("object_sha256") == object_sha(expected) \
                 and report.get("input_sha256") == _input_key(unit_source(unit)[0]):
             return report
     return trace_unit(unit)

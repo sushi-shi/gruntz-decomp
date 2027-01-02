@@ -91,7 +91,8 @@ gruntz walls inline-price CGrunt::DeletePathList --try include/Gruntz/Grunt.h=FI
 A range with "every one has retail's calls" is what the helper's text has to come
 to; `inline-budget <fn> --cost <helper> --try FILE` counts a text without a
 build. Compile only a text in that range. No such range means that this helper
-is not what those functions lack. It answers for calls and expansions, not for
+is not what those functions lack. Run `gruntz build` first when a header has
+changed; a unit whose object is older than the tree is named and left out. It answers for calls and expansions, not for
 registers. cl does not charge a callee of 40 or less.
 
 ## The traced back end

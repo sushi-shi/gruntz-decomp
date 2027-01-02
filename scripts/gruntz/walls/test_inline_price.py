@@ -1,6 +1,9 @@
 """Which cost of a helper gives its callers retail's calls."""
 
+from pathlib import Path
+import tempfile
 import unittest
+from unittest import mock
 
 from gruntz.walls import inline_price
 from gruntz.walls.inline_solve import Model
@@ -22,6 +25,15 @@ class Price(unittest.TestCase):
 
     def test_one_call_less_in_retail_needs_a_cheaper_helper(self):
         self.assertEqual(self.suits(range(245, 260), delta={LEAF: -1}), set(range(245, 251)))
+
+    def test_a_trace_of_another_object_is_stale(self):
+        with tempfile.TemporaryDirectory() as work:
+            built = Path(work) / "unit.obj"
+            self.assertTrue(inline_price.stale({"object_sha256": "old"}, built))
+            built.write_bytes(b"new")
+            with mock.patch("gruntz.walls.inline_trace.object_sha", return_value="new"):
+                self.assertTrue(inline_price.stale({"object_sha256": "old"}, built))
+                self.assertFalse(inline_price.stale({"object_sha256": "new"}, built))
 
     def test_neighbouring_costs_with_the_same_functions_are_one_range(self):
         one, none = frozenset({"?f@@YAXXZ"}), frozenset()
