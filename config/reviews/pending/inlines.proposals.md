@@ -113,3 +113,10 @@ Offsets of the first function that retail wants behind a body of the prelude, an
 - Seven edited functions wait for their count; each was compiled at 21 counts and is exact at some (the state drops of this lane).
 - The rows of `gruntmgr` in `config/exact/names-in-front.tsv` still name `StepOnTile` with `Coord`, so they tell nothing since `CPoint`.
 - The five step functions of the first set (`UpdateGauntletz`, `StepHitAndRunnerBehavior`, `UpdateScrollz`, `UpdateSmartChaser`, `UpdateWandz`) are exact again without a row.
+
+## For a decision: a unit whose own header is not the first
+
+- Retail puts the constructor of `CPoint` (0x075a10) between `CGrunt::GetFinalDestination` and `CMapMgr::CellFlagsAt`. That follows if
+  `GruntMgr.cpp` includes `<Gruntz/GruntzMgr.h>` in front of `<Gruntz/GruntMgr.h>`; the order row of `gruntmgr` goes away and no score moves.
+- `gruntz verify include-order` wants the own header first, also in a pinned file, so the swap is not in this set and the row stays.
+  It needs an entry by which a pinned file may keep the place of its own header. The headers cannot say it: `GruntzMgr.h` includes `GruntMgr.h`.
