@@ -13,7 +13,6 @@
 #include <Ints.h>
 #include <Pix16.h>
 #include <RectMacros.h>
-#include <RezMgr/rezmgr.h>
 
 #include <ddraw.h>
 #include <string.h>
