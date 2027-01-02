@@ -545,8 +545,8 @@ i32 CWorldMgr::DispatchMove(CDynamic* object, i32 destX, i32 destY, i32 moveFlag
 
     switch (mode) {
         case MOVE_GROUNDED:
-        case MOVE_GROUNDED_2:
-        case MOVE_GROUNDED_5:
+        case MOVE_WALKING:
+        case MOVE_DUCKING:
             result = MoveGrounded(object, destX, destY, moveFlags);
             break;
         case MOVE_RISING:

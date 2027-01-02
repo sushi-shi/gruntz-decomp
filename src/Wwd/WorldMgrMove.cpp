@@ -25,7 +25,7 @@ i32 CWorldMgr::ApplyMove(CDynamic* target, i32 destX, i32 destY, i32 moveFlags) 
 
     switch (moveMode) {
         case MOVE_GROUNDED:
-        case MOVE_GROUNDED_2:
+        case MOVE_WALKING:
             result = MoveAxisAligned(target, destX, destY, moveFlags);
             break;
         case MOVE_DIRECT:
