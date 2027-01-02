@@ -154,7 +154,7 @@ line, and the object stays the plain compiler's. What a declaration takes:
 | :-- | --: |
 | a comment, blank lines, the use of a macro, a second `#include` of a guarded header | 0 |
 | a name that the unit or its precompiled header has not used before | its length and 1, in steps of four; once |
-| `#define M` | 8 |
+| `#define M`, and with a value, `#define M 15` | 8, 12 |
 | `typedef int T;`, `extern int x;`, `void f(int);` | 48 |
 | `class C;` | 40 and 72; the 40 are the record |
 | each member of a class | 48, and 4 in the list of the members |
@@ -174,6 +174,11 @@ next record stands at the start of a page. Two things follow.
 - **The effect is not a shift.** A few bytes more in front make a pool take its
   block earlier or later, and a class behind it moves by thousands. And behind
   the next block a difference in front is gone, but for whole pages.
+
+The sorted array of the vtable walk lies there, too, and holds each class whose inline
+constructor or destructor has been read. When it is full it is copied to one of a quarter
+and one more entries (`0x1044c5c9`): 59, 74, 93, 117, 147, 184. The new one takes 4 bytes for
+each and 4, so once the 117th class is passed 592 bytes.
 
 ## The symbols an object mentions
 
@@ -234,7 +239,17 @@ classes. Four units have a group of them: `serialobjectfactory` with 65 classes,
   have to end at a page the arithmetic came out right. The same search on shuffled
   orders needs some 40 blocks for each build.
 - **What it resolves.** A size is known to about 50 bytes, one or two members.
-  It says that something is missing or too much between two classes, not what.
+  It says that something is missing or too much between two classes, not what. The fit leans
+  on the sizes it starts from, so a stretch at 0 is one that nothing contradicts, not a proof.
+- **Where the surplus stands tells the shape of the headers.** With a header for each class ours
+  lacked text behind just the 14 classes that come last in their `.cpp`, as much as the declarations
+  of the procedures of that `.cpp` take; behind `CLevelTime` it was the whole of `CLevelTimer`.
+  So each logic `.cpp` had one header.
+- **A test that does not lean on ours.** The sizes are held; for each build only the first address and
+  what is left in eight pools are searched, and every block follows from the text. Of the 13,237 pairs
+  552 stand the wrong way round with the sizes of our headers, 627 to 653 when each class is moved by 20 to 60 bytes
+  at random, 1,074 with a header for each class and its enumerations. The search is not exhaustive: the
+  numbers compare, they are no limit.
 - **Classes that are neighbours in every build were declared side by side.**
   `CSBI_StatzTabArrow`, `CSBI_WellGoo`, `CSBI_GruntMachine` and
   `CSBI_WarlordHead` are, in the order of the pointers in `CGruntzStatusBar`, so
