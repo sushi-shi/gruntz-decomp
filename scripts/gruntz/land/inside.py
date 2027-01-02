@@ -205,6 +205,11 @@ def read_rows(path: Path) -> list[list[str]]:
             if line.strip() and not line.startswith(("#", "rva\t"))]
 
 
+def joined_notes(before: str, now: str) -> str:
+    """A lane that lands again adds to its notes, unless the new ones hold the old."""
+    return now if before.strip() in now else f"{before.rstrip()}\n\n{now}"
+
+
 def ledgers(lane: str, drops: Path, proposals: Path) -> set[tuple[str, str]]:
     """Move the lane's state drops and proposals to their committed places;
     the (unit, function) pairs whose lower score is accounted for."""
@@ -228,7 +233,8 @@ def ledgers(lane: str, drops: Path, proposals: Path) -> set[tuple[str, str]]:
     if proposals.is_file():
         target = REPO / PROPOSALS / f"{lane}.md"
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(proposals, target)
+        before = target.read_text() if target.is_file() else ""
+        target.write_text(joined_notes(before, proposals.read_text()))
         say(f"proposals: {target.relative_to(REPO)}")
     return {(row[1], row[2]) for row in
             [*read_rows(path), *read_rows(REPO / RECOVERY)] if len(row) > 2}

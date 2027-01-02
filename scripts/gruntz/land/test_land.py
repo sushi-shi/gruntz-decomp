@@ -263,6 +263,11 @@ class Inside(unittest.TestCase):
         fresh = [("a", "f", 98.0, 100.0), ("z", "q", 1.0, 2.0)]
         self.assertEqual(inside.unexplained(fresh, accounted), [fresh[1]])
 
+    def test_a_second_landing_adds_to_the_notes(self):
+        self.assertEqual(inside.joined_notes("", "- b\n"), "- b\n")
+        self.assertEqual(inside.joined_notes("- a\n", "- b\n"), "- a\n\n- b\n")
+        self.assertEqual(inside.joined_notes("- a\n", "- a\n- b\n"), "- a\n- b\n")
+
     def test_a_malformed_state_drop_stops(self):
         self.put(inside.STATE_DROPS, "rva\tunit\tfunction\tlost_max\tcur\tcause\n")
         for row in ("0x1\ta\tf\n", "sub_1\ta\tf\t1\t1\tc\n"):
