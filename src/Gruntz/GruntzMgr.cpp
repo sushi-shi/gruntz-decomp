@@ -90,7 +90,7 @@
 #include <Wap/CImage.h>
 #include <Ints.h>
 #include <Wwd/FileMem.h>
-#include <Io/SmackMgr.h>
+#include <SmackMgr/SmackMgr.h>
 #include <Lith/BDefs.h>
 #include <MidiMgr/MidiMgr.h>
 #include <NetMgr/NetMgr.h>

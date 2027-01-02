@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_IO_SMACKMGRINLINE_H
 #define GRUNTZ_IO_SMACKMGRINLINE_H
 
-#include <Io/SmackMgr.h>
+#include <SmackMgr/SmackMgr.h>
 
 #include <smack.h>
 

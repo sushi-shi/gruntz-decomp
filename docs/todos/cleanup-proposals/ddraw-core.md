@@ -21,7 +21,7 @@ Changes that need files outside the lane, or that no review list holds.
   Merge it into `ddrawmgr.h`, the file name retail's reports prove, or give it
   the name of `DirPal.h`.
 - `DDModeInfo`, which it declares too, is used by `CSmackMgr` alone: move it to
-  `Io/SmackMgr.h`.
+  `SmackMgr/SmackMgr.h`.
 
 ## `CDirectDrawMgr`
 

@@ -24,10 +24,10 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/String.h>
-#include <Io/SmackMgr.h>
 #include <MidiMgr/MidiMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
+#include <SmackMgr/SmackMgr.h>
 #include <Wap/AniMgr.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/SoundMgr.h>
