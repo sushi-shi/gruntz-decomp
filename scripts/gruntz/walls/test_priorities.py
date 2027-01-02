@@ -5,7 +5,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from gruntz.tool import ToolError
 from gruntz.walls import inline_trace, priorities, register_trace
+from gruntz.walls.copies import Copy, Lost, survived
 from gruntz.walls.semdiff import Line
 from gruntz.walls.wholediff import align, instructions
 
@@ -68,6 +70,36 @@ class Moves(unittest.TestCase):
 
 
 @unittest.skipUnless(os.environ.get("MSVC_DIR"), "requires the pinned VC5 environment")
+class Crashes(unittest.TestCase):
+    """A forced choice may be more than the back end can take."""
+
+    def runs(self, deadly):
+        self.sizes = []
+
+        def do(task):
+            _work, copies = task
+            self.sizes.append(len(copies))
+            if any(copy.own in deadly for copy in copies):
+                raise ToolError("made no object")
+            return [[copy.own] for copy in copies]
+        return do
+
+    def test_only_what_crashes_is_lost(self):
+        many = [Copy(own=number) for number in range(16)]
+        found = survived((None, many), self.runs({5, 11}))
+        self.assertEqual([at for at, one in enumerate(found) if one is Lost.CRASHED], [5, 11])
+        self.assertEqual([one for one in found if one is not Lost.CRASHED],
+                         [[at] for at in range(16) if at not in (5, 11)])
+
+    def test_a_run_without_a_crash_is_made_once(self):
+        survived((None, [Copy(own=number) for number in range(16)]), self.runs(set()))
+        self.assertEqual(self.sizes, [16])
+
+    def test_what_crashed_is_never_the_nearest(self):
+        self.assertEqual(priorities.left(Lost.CRASHED, []), float("inf"))
+        self.assertEqual(priorities.left(None, []), 0)
+
+
 class Compiler(unittest.TestCase):
     SOURCE = """extern int emit(int, int);
 int Fn(int a, int b, int c) {

@@ -21,6 +21,7 @@ import os
 import shutil
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
+from enum import Enum
 from pathlib import Path
 from typing import NamedTuple
 
@@ -111,6 +112,27 @@ def compared(task: tuple[Work, list[Copy]]) -> list[list | None]:
         if copy.digest not in seen:
             seen[copy.digest] = against_retail(work, data, number)
     return [seen[copy.digest] for copy in found]
+
+
+class Lost(Enum):
+    """In place of what a copy differs in."""
+    CRASHED = "the back end makes no object with it"
+
+
+def survived(task: tuple[Work, list[Copy]], do=compared) -> list:
+    """`compared`, for decisions that may be more than the back end can take: a
+    copy that ends it is `Lost.CRASHED`, and the others of its run are compiled
+    without it."""
+    from gruntz.tool import ToolError
+    work, copies = task
+    try:
+        return do(task)
+    except ToolError:
+        if len(copies) == 1:
+            return [Lost.CRASHED]
+        half = len(copies) // 2
+        return [found for part in (copies[:half], copies[half:])
+                for found in survived((work, part), do)]
 
 
 def digests(task: tuple[Work, list[Copy]]) -> list[tuple[str, int]]:

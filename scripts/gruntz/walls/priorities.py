@@ -36,7 +36,7 @@ import sys
 from typing import NamedTuple
 
 from gruntz.walls import register_trace, wholediff
-from gruntz.walls.copies import Copy, prepared, runner, traced
+from gruntz.walls.copies import Copy, Lost, prepared, runner, survived, traced
 from gruntz.walls.operand_keys import _line, opening
 
 #: So many choices are changed one on top of the other, at most so many copies
@@ -81,6 +81,7 @@ class Found(NamedTuple):
     tried: int
     untried: int                  # of these, for want of room
     unassigned: int               # choices of a register that were not tried
+    crashed: int = 0              # of those tried: the compiler made no object
 
 
 def swapped(rows: list[wholediff.Row]) -> set[tuple[str, str]]:
@@ -156,11 +157,24 @@ def _weighed(moves) -> tuple:
     return tuple((value["group"], by) for value, by in moves)
 
 
+def left(rows: list | None | Lost, before: list) -> float:
+    """The differences of a copy; None is the code as it was, `before`."""
+    return float("inf") if rows is Lost.CRASHED else \
+        wholediff.differences(before if rows is None else rows)
+
+
 def found(made, name: str, ours: list, retail: list, every: bool = False, limit: int = LAST,
           say=lambda text: None) -> Found:
     records = dict(registers=True, colors=True)
-    with prepared(made, name, ours, retail) as work, runner(work) as each:
+    crashed = 0
+    with prepared(made, name, ours, retail) as work, runner(work) as run:
         from gruntz.walls.copies import against_retail
+
+        def each(copies: list[Copy]) -> list:
+            nonlocal crashed
+            results = run(copies, survived)
+            crashed += results.count(Lost.CRASHED)
+            return results
 
         def allocation(copies: list[Copy]) -> dict:
             return register_trace.function_report(traced(work, copies, **records)[1])
@@ -183,7 +197,7 @@ def found(made, name: str, ours: list, retail: list, every: bool = False, limit:
             results = each([Copy(assigned=(*assigned(), (value["group"], _NUMBERS[register])))
                             for value, register in options])
             tried += len(options)
-            counted = [wholediff.differences(before if one is None else one) for one in results]
+            counted = [left(one, before) for one in results]
             at = min(range(len(options)), key=counted.__getitem__)
             if counted[at] >= wholediff.differences(rows):
                 break
@@ -195,7 +209,7 @@ def found(made, name: str, ours: list, retail: list, every: bool = False, limit:
                           for move, _other in moves]) if moves else []
             tried += len(moves)
             movers = sorted((Mover(move[0], move[1], other if move[0] is not other else value,
-                                   wholediff.differences(before if one is None else one))
+                                   left(one, before))
                              for (move, other), one in zip(moves, moved)),
                             key=lambda mover: (mover.left, abs(mover.by)))
             choices.append(Choice(value, register, counted[at],
@@ -210,11 +224,11 @@ def found(made, name: str, ours: list, retail: list, every: bool = False, limit:
             now = wholediff.differences(before)
             for (block, value, by), rows in zip(moves, each(
                     [_copy_of(*move) for move in moves[:limit]])):
-                if rows is not None and wholediff.differences(rows) < now:
-                    helpful.append(Weight(block, value, by, wholediff.differences(rows)))
+                if left(rows, before) < now:
+                    helpful.append(Weight(block, value, by, left(rows, before)))
     helpful.sort(key=lambda weight: (weight.left, weight.value is not None))
     return Found(first, before, choices, helpful, tried + min(len(moves), limit),
-                 max(0, len(moves) - limit), untried)
+                 max(0, len(moves) - limit), untried, crashed)
 
 
 # --------------------------------------------------------------------------- #
@@ -278,6 +292,8 @@ def report(result: Found, source: tuple | None = None) -> list[str]:
                    if swapped(result.before) else
                    "no instruction differs in its registers alone, so no value was given "
                    "another (--all does)")
+    if result.crashed:
+        out.append(f"    {result.crashed} of those tried end the compiler, so nothing is known of them")
     if result.unassigned:
         out.append(f"    {result.unassigned} more choices of a register were not tried")
     return out
