@@ -240,7 +240,7 @@ extent:c:@S@CGrunt@FI@m_unusedSavedPair	extent	extent CGrunt::m_unusedSavedPair	
 extent:c:@S@CGrunt@S@CDirectionInfo@FI@m_rects	extent	extent CDirectionInfo::m_rects	RECT[3]	3	1	include/Gruntz/Grunt.h	1		0	d42dbf73f782	count/size	three rectangles that are only saved
 extent:c:@S@GruntOrder@FI@m_arguments	extent	extent GruntOrder::m_arguments	i32[10]	10	1	include/Gruntz/Grunt.h	1		0	d59b8ad9a4fd	count/size	words of an order nothing but the save code reads
 preprocessor:Grunt.h	preprocessor	include/Gruntz/Grunt.h		1000	1	include/Gruntz/Grunt.h	1		0	940cbd8c7588	keep	each #define is the name of its number: a type id, a frame or a count
-value:c:@S@CGrunt@FI@m_dwell	value	value CGrunt::m_dwell	i32	0	2	include/Gruntz/Grunt.h	2		0	f0b3b2b9e069	keep	a timer in ms set back to zero
+value:c:@S@CGrunt@FI@m_dwell	value	value CGrunt::m_dwell	i32	0	3	include/Gruntz/Grunt.h	3		0	f0b3b2b9e069	keep	a timer in ms set back to zero
 value:c:@S@CPtrList@F@GetCount#1	value	value CPtrList::GetCount()	int	0,1	4	include/Gruntz/Grunt.h	3		0	372a8a1a7e71	count/size	the length of a list: none, or exactly one unit selected
 value:c:Grunt.h@S@CGrunt@F@RandomExtentPoint#&I#S0_#@spanX	value	value RandomExtentPoint::spanX	i32 &	0	1	include/Gruntz/Grunt.h	1		0	01775b6581f8	pending	
 value:c:Grunt.h@S@CGrunt@F@RandomExtentPoint#&I#S0_#@spanY	value	value RandomExtentPoint::spanY	i32 &	0	1	include/Gruntz/Grunt.h	1		0	80b6b8b95e6f	pending	
