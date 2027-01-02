@@ -14,6 +14,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Multi.h>
+#include <Gruntz/PlayHudLayoutPx.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
@@ -49,7 +50,7 @@ void CGruntzChatBox::SetPos(i32 layout) {
         m_originX = 0;
         m_originY = g_pGruntzMgr->GetModeSize().cy - 66;
     } else if (layout == CHATBOX_WITH_LEFT_STATUSBAR) {
-        m_originX = 160;
+        m_originX = STATUSBAR_WIDTH_PX;
         m_originY = g_pGruntzMgr->GetModeSize().cy - 66;
     }
     m_gameText->m_unusedMoved = true;
@@ -112,7 +113,7 @@ void CGruntzChatBox::OnChar(i32 charCode, long keyData) {
                             if (g_pGruntzMgr->GetCheatMgr()->SetCheat(
                                     static_cast<const char*>(code),
                                     bute.GetInt(text, "Value", IDX(CHEAT_KEVIN_LAMBERT)),
-                                    0
+                                    CHEAT_ENTRY_NO_FLAGS
                                 )) {
                                 enabled++;
                             }

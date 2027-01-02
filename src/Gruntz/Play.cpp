@@ -13,6 +13,7 @@
 #include <DinMgr2/InputMgrPtr.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
+#include <Font/FontSel.h>
 #include <Globals.h>
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/AmbientSoundMgr.h>
@@ -337,7 +338,17 @@ b32 CPlay::OnExit(i32 nextState) {
         textRect.bottom = modeSize.cy;
         textRect.left = 0;
         textRect.top = 0;
-        DrawTextToOverlaySurface(m_world, &text, &textRect, 120, true, 255, 255, 0, true);
+        DrawTextToOverlaySurface(
+            m_world,
+            &text,
+            &textRect,
+            IDX(FONTSEL_MEDIUM),
+            true,
+            255,
+            255,
+            0,
+            true
+        );
         DissolveFadeIn(80, 1000, 0, true);
         if (m_mgr && m_mgr->GetGruntMgr()) {
             m_mgr->GetGruntMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
@@ -383,7 +394,16 @@ b32 CPlay::OnUpdate() {
             m_messageBlinkTimer.Start(MESSAGE_BLINK_INTERVAL_MS);
         }
         if (m_messageBlinkVisible != false) {
-            DisplayTextMessage(IDS_CONTINUE_PROMPT, 120, false, 255, 255, 0, true, NULL);
+            DisplayTextMessage(
+                IDS_CONTINUE_PROMPT,
+                IDX(FONTSEL_MEDIUM),
+                false,
+                255,
+                255,
+                0,
+                true,
+                NULL
+            );
         }
 
         CVirtPage* backBuffer = m_world->GetPageMgr()->GetBackPage();
@@ -408,7 +428,14 @@ b32 CPlay::OnUpdate() {
 
         if (m_cursorId == IDX(CURSOR_FLAILINGGRUNT)) {
             if (m_carriedGruntVoiceTimer.Expired()) {
-                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_SCARED, -1, true, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    NULL,
+                    VOICE_CURSOR_SCARED,
+                    VOICE_ANY_VARIANT,
+                    true,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
                 m_carriedGruntVoiceTimer.Start(CARRIED_GRUNT_VOICE_INTERVAL_MS);
             }
         }
@@ -490,7 +517,7 @@ b32 CPlay::OnUpdate() {
                     g_pGruntzMgr->m_world,
                     &text,
                     &box,
-                    130,
+                    IDX(FONTSEL_LARGE),
                     true,
                     255,
                     255,
@@ -512,7 +539,16 @@ b32 CPlay::OnUpdate() {
                 m_messageBlinkTimer.Start(MESSAGE_BLINK_INTERVAL_MS);
             }
             if (m_messageBlinkVisible != false) {
-                DisplayTextMessage(IDS_TIMES_UP, 120, false, 255, 255, 0, true, NULL);
+                DisplayTextMessage(
+                    IDS_TIMES_UP,
+                    IDX(FONTSEL_MEDIUM),
+                    false,
+                    255,
+                    255,
+                    0,
+                    true,
+                    NULL
+                );
             }
         }
 
@@ -568,7 +604,16 @@ b32 CPlay::OnUpdate() {
             DrawVisibleWorld();
             m_statusBar->Draw();
             backBuffer->GetSurface()->ShadeRect(50, NULL);
-            DisplayTextMessage(m_lastMessageId, 120, false, 255, 255, 0, true, NULL);
+            DisplayTextMessage(
+                m_lastMessageId,
+                IDX(FONTSEL_MEDIUM),
+                false,
+                255,
+                255,
+                0,
+                true,
+                NULL
+            );
             m_levelTimer->Draw(backBuffer, true);
         }
         UpdateAmbientMusic();
@@ -576,7 +621,16 @@ b32 CPlay::OnUpdate() {
         DrawVisibleWorld();
         m_statusBar->Draw();
         if (m_statusBar->m_dialogActive == false && m_statusBar->m_quitDialogActive == false) {
-            DisplayTextMessage(IDS_GAME_PAUSED, 120, false, 255, 255, 0, true, NULL);
+            DisplayTextMessage(
+                IDS_GAME_PAUSED,
+                IDX(FONTSEL_MEDIUM),
+                false,
+                255,
+                255,
+                0,
+                true,
+                NULL
+            );
         }
         m_levelTimer->Draw(backBuffer, true);
     }
@@ -1225,7 +1279,17 @@ b32 CPlay::SetLevel(i32 level, i32) {
         RECT textRect;
         SET_RECT_COMPONENTS(textRect, 0, 0, SCREEN_W_PX, SCREEN_H_PX);
         if (text.LoadString(IDS_CONTINUE_PROMPT)) {
-            DrawTextToFrontSurface(m_world, &text, &textRect, 120, true, 255, 255, 0, true);
+            DrawTextToFrontSurface(
+                m_world,
+                &text,
+                &textRect,
+                IDX(FONTSEL_MEDIUM),
+                true,
+                255,
+                255,
+                0,
+                true
+            );
         }
     } else {
         m_inputBlocked = true;
@@ -2204,7 +2268,14 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
                 }
             }
             if (!placed) {
-                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_BAD, -1, true, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    NULL,
+                    VOICE_CURSOR_BAD,
+                    VOICE_ANY_VARIANT,
+                    true,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             m_gruntPlacementActive = false;
             m_statusBar->FinishGruntPlacement(placed);
@@ -2329,8 +2400,14 @@ b32 CPlay::OnLButtonDown(u16 keyFlags, i32 x, i32 y) {
         if (m_cursorId >= IDX(CURSOR_TOOL_FIRST)) {
             CGrunt* selected = g_pGruntzMgr->GetGruntMgr()->SoleSelectedGrunt();
             if (selected != NULL && selected->IsEntranceCommitted() != false) {
-                g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(selected, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    selected,
+                    VOICE_ACKNOWLEDGE_BADCOMMAND,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
         }
         SetCursor(IDX(CURSOR_POINTER), false);
@@ -3019,7 +3096,14 @@ b32 CPlay::SetCursor(i32 cursorId, b32 targetValid) {
         m_cursorOffset.y = 0;
         m_gruntPlacementActive = true;
         m_cursorTargetValid = false;
-        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(NULL, VOICE_CURSOR_SCARED, -1, true, -1, -1);
+        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+            NULL,
+            VOICE_CURSOR_SCARED,
+            VOICE_ANY_VARIANT,
+            true,
+            VOICE_DEFAULT_PRIORITY,
+            VOICE_DEFAULT_PERCENT
+        );
         m_carriedGruntVoiceTimer.Start(CARRIED_GRUNT_VOICE_INTERVAL_MS);
     } else {
         if (cursorId < IDX(CURSOR_TOOL_FIRST)) {
@@ -3579,7 +3663,7 @@ void CPlay::DrawSaveMessage(i32 messageId) {
     RECT textRect;
     RECT viewport = m_world->GetLevel()->GetViewportRect();
     GetTextBounds(&textRect, &viewport);
-    DrawTextToFrontSurface(m_world, &text, &textRect, 120, true, 255, 255, 0, true);
+    DrawTextToFrontSurface(m_world, &text, &textRect, IDX(FONTSEL_MEDIUM), true, 255, 255, 0, true);
     m_redrawFrames = 2;
 }
 
@@ -3708,15 +3792,27 @@ b32 CPlay::ProcessGruntzCommand(
                 )) {
                 if (playerIndex == g_curPlayer && grunt != NULL
                     && grunt->IsEntranceCommitted() != false) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        grunt,
+                        VOICE_ACKNOWLEDGE_BADCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
                 return false;
             }
             if (playerIndex == g_curPlayer && grunt != NULL
                 && grunt->IsEntranceCommitted() != false) {
-                g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    grunt,
+                    VOICE_ACKNOWLEDGE_GOODCOMMAND,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             break;
         }
@@ -3772,8 +3868,14 @@ b32 CPlay::ProcessGruntzCommand(
                     ->UseTool(playerIndex, unitIndex, targetXOrPlayerIndex, targetYOrUnitIndex);
             if (result == UNIT_ACTION_REFUSED) {
                 if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        grunt,
+                        VOICE_ACKNOWLEDGE_BADCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
                 return false;
             }
@@ -3785,20 +3887,38 @@ b32 CPlay::ProcessGruntzCommand(
                         ARRIVAL_ACTION_USE_TOOL
                     )) {
                     if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                        g_pGruntzMgr->GetVoiceMgr()
-                            ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                            grunt,
+                            VOICE_ACKNOWLEDGE_BADCOMMAND,
+                            VOICE_ANY_VARIANT,
+                            false,
+                            VOICE_DEFAULT_PRIORITY,
+                            VOICE_DEFAULT_PERCENT
+                        );
                     }
                     return false;
                 }
                 if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        grunt,
+                        VOICE_ACKNOWLEDGE_GOODCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
                 break;
             }
             if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    grunt,
+                    VOICE_ACKNOWLEDGE_GOODCOMMAND,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             break;
         }
@@ -3822,8 +3942,14 @@ b32 CPlay::ProcessGruntzCommand(
             i32 result = m_mgr->GetGruntMgr()->UseTool(playerIndex, unitIndex, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
                 if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        grunt,
+                        VOICE_ACKNOWLEDGE_BADCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
                 return false;
             }
@@ -3835,22 +3961,40 @@ b32 CPlay::ProcessGruntzCommand(
                         ARRIVAL_ACTION_USE_TOOL
                     )) {
                     if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                        g_pGruntzMgr->GetVoiceMgr()
-                            ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                            grunt,
+                            VOICE_ACKNOWLEDGE_BADCOMMAND,
+                            VOICE_ANY_VARIANT,
+                            false,
+                            VOICE_DEFAULT_PRIORITY,
+                            VOICE_DEFAULT_PERCENT
+                        );
                     }
                     return false;
                 }
                 if (playerIndex == g_curPlayer && g_curPlayer != targetXOrPlayerIndex
                     && grunt->IsEntranceCommitted() != false) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        grunt,
+                        VOICE_ACKNOWLEDGE_ATTACKCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
                 break;
             }
             if (playerIndex == g_curPlayer && g_curPlayer != targetXOrPlayerIndex
                 && grunt->IsEntranceCommitted() != false) {
-                g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    grunt,
+                    VOICE_ACKNOWLEDGE_ATTACKCOMMAND,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             break;
         }
@@ -3888,8 +4032,14 @@ b32 CPlay::ProcessGruntzCommand(
                     ->UseToy(playerIndex, unitIndex, targetXOrPlayerIndex, targetYOrUnitIndex);
             if (result == UNIT_ACTION_REFUSED) {
                 if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        grunt,
+                        VOICE_ACKNOWLEDGE_BADCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
                 return false;
             }
@@ -3901,20 +4051,38 @@ b32 CPlay::ProcessGruntzCommand(
                         ARRIVAL_ACTION_USE_TOY
                     )) {
                     if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                        g_pGruntzMgr->GetVoiceMgr()
-                            ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                            grunt,
+                            VOICE_ACKNOWLEDGE_BADCOMMAND,
+                            VOICE_ANY_VARIANT,
+                            false,
+                            VOICE_DEFAULT_PRIORITY,
+                            VOICE_DEFAULT_PERCENT
+                        );
                     }
                     return false;
                 }
                 if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        grunt,
+                        VOICE_ACKNOWLEDGE_GOODCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
                 break;
             }
             if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_GOODCOMMAND, -1, false, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    grunt,
+                    VOICE_ACKNOWLEDGE_GOODCOMMAND,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             break;
         }
@@ -3939,8 +4107,14 @@ b32 CPlay::ProcessGruntzCommand(
             i32 result = m_mgr->GetGruntMgr()->UseToy(playerIndex, unitIndex, targetX, targetY);
             if (result == UNIT_ACTION_REFUSED) {
                 if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        grunt,
+                        VOICE_ACKNOWLEDGE_BADCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
                 return false;
             }
@@ -3952,22 +4126,40 @@ b32 CPlay::ProcessGruntzCommand(
                         ARRIVAL_ACTION_USE_TOY
                     )) {
                     if (playerIndex == g_curPlayer && grunt->IsEntranceCommitted() != false) {
-                        g_pGruntzMgr->GetVoiceMgr()
-                            ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+                        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                            grunt,
+                            VOICE_ACKNOWLEDGE_BADCOMMAND,
+                            VOICE_ANY_VARIANT,
+                            false,
+                            VOICE_DEFAULT_PRIORITY,
+                            VOICE_DEFAULT_PERCENT
+                        );
                     }
                     return false;
                 }
                 if (playerIndex == g_curPlayer && g_curPlayer != targetXOrPlayerIndex
                     && grunt->IsEntranceCommitted() != false) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        grunt,
+                        VOICE_ACKNOWLEDGE_ATTACKCOMMAND,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
                 break;
             }
             if (playerIndex == g_curPlayer && g_curPlayer != targetXOrPlayerIndex
                 && grunt->IsEntranceCommitted() != false) {
-                g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(grunt, VOICE_ACKNOWLEDGE_ATTACKCOMMAND, -1, false, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    grunt,
+                    VOICE_ACKNOWLEDGE_ATTACKCOMMAND,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             break;
         }
@@ -6291,10 +6483,50 @@ b32 CPlay::DrawBanner() {
     SetRect(&levelLabelRect, 0, 43, SCREEN_W_PX, 89);
     SetRect(&levelTitleRect, 0, 374, SCREEN_W_PX, 418);
     SetRect(&loadingTextRect, 0, 440, SCREEN_W_PX, SCREEN_H_PX);
-    DrawTextToFrontSurface(m_world, &areaTitle, &areaTitleRect, 120, false, 0, 0, 0, true);
-    DrawTextToFrontSurface(m_world, &levelLabel, &levelLabelRect, 110, false, 0, 0, 0, true);
-    DrawTextToFrontSurface(m_world, &levelTitle, &levelTitleRect, 110, false, 0, 0, 0, true);
-    DrawTextToFrontSurface(m_world, &loadingText, &loadingTextRect, 110, false, 0, 0, 0, true);
+    DrawTextToFrontSurface(
+        m_world,
+        &areaTitle,
+        &areaTitleRect,
+        IDX(FONTSEL_MEDIUM),
+        false,
+        0,
+        0,
+        0,
+        true
+    );
+    DrawTextToFrontSurface(
+        m_world,
+        &levelLabel,
+        &levelLabelRect,
+        IDX(FONTSEL_SMALL),
+        false,
+        0,
+        0,
+        0,
+        true
+    );
+    DrawTextToFrontSurface(
+        m_world,
+        &levelTitle,
+        &levelTitleRect,
+        IDX(FONTSEL_SMALL),
+        false,
+        0,
+        0,
+        0,
+        true
+    );
+    DrawTextToFrontSurface(
+        m_world,
+        &loadingText,
+        &loadingTextRect,
+        IDX(FONTSEL_SMALL),
+        false,
+        0,
+        0,
+        0,
+        true
+    );
     return true;
 }
 

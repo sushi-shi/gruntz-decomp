@@ -16,7 +16,7 @@ RVA(0x0016de30, 0xe7)
 _zvec::_zvec(size_t s, i32 l, i32 h, void* overflow)
     : zErrHandling(&_zvec::ceh), lo(l), hi(h), vec(NULL), ovf(overflow), size(s) {
     if (lo > hi) {
-        handle("Inconsistent bounds", 0x16);
+        handle("Inconsistent bounds", EINVAL);
         return;
     }
     i32 total = (hi - lo + 1) * s;
@@ -32,7 +32,7 @@ _zvec::_zvec(size_t s, i32 l, i32 h, void* overflow)
             return;
         }
     }
-    handle("out of memory", 0xc);
+    handle("out of memory", ENOMEM);
 }
 
 RVA_COMPGEN(0x0016df20, 0x1e, ??_G_zvec@@MAEPAXI@Z)

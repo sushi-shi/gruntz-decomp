@@ -390,7 +390,7 @@ void CGrunt::PreprocessState(char*) {
                     break;
             }
             if (lethal != false) {
-                m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, hazard, -1);
+                m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, hazard, IDX(PLAYER_SLOT_NONE));
                 return;
             }
         }
@@ -415,7 +415,12 @@ void CGrunt::PreprocessState(char*) {
                     m_health = health;
                     if (health <= 0) {
                         SnapGrunt(true);
-                        m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                        m_gruntMgr->RemoveGrunt(
+                            m_playerIndex,
+                            m_unitIndex,
+                            DEATH_NORMAL,
+                            IDX(PLAYER_SLOT_NONE)
+                        );
                         return;
                     }
                     PlayVoiceInView(VOICE_DAMAGETILE);
@@ -579,7 +584,8 @@ void CGrunt::PreprocessState(char*) {
             m_health = Max(0, health);
             if (m_health <= 0) {
                 SnapGrunt(true);
-                m_gruntMgr->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, -1);
+                m_gruntMgr
+                    ->RemoveGrunt(m_playerIndex, m_unitIndex, DEATH_NORMAL, IDX(PLAYER_SLOT_NONE));
                 return;
             }
             m_powerupTiming.Start(g_ButeMgr.GetDword("Powerupz", "ConversionTime", 500));
@@ -2741,7 +2747,14 @@ b32 CGrunt::SetAcquireItem(
     if (id != 0) {
         if (::PtInRect(g_pGruntzMgr->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)
             || alwaysPlay != false) {
-            g_pGruntzMgr->GetVoiceMgr()->PlayVoice(this, id, -1, false, -1, -1);
+            g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                this,
+                id,
+                VOICE_ANY_VARIANT,
+                false,
+                VOICE_DEFAULT_PRIORITY,
+                VOICE_DEFAULT_PERCENT
+            );
         }
     }
     m_busy = true;
@@ -2832,22 +2845,40 @@ i32 CGrunt::SetEnter(i32 mode) {
         if (roll > 320) {
             entranceAnimation = FindAnimation("GRUNTZ_ENTRANCEZ_ONE");
             if (playVoice != false) {
-                g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(this, VOICE_ENTRANCEZ_ONE, -1, false, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    this,
+                    VOICE_ENTRANCEZ_ONE,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         } else if (roll > 160) {
             entranceAnimation = FindAnimation("GRUNTZ_ENTRANCEZ_TWO");
             if (playVoice != false) {
-                g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(this, VOICE_ENTRANCEZ_TWO, -1, false, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    this,
+                    VOICE_ENTRANCEZ_TWO,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         } else {
             entranceAnimation = FindAnimation("GRUNTZ_ENTRANCEZ_THREE");
             if (playVoice != false) {
-                g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(this, VOICE_ENTRANCEZ_THREE, -1, false, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    this,
+                    VOICE_ENTRANCEZ_THREE,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             imageSetName = "GRUNTZ_ENTRANCEZ";
         }
@@ -2888,8 +2919,14 @@ i32 CGrunt::SetEnter(i32 mode) {
         if (m_wwdObject->GetAnimationCursor().GetAnimation()                                       \
             == m_wwdObject->GetWorld()->GetAniMgr()->GetAni("GRUNTZ_ENTRANCEZ_DROP")) {            \
             if (m_playerIndex == g_curPlayer) {                                                    \
-                g_pGruntzMgr->GetVoiceMgr()                                                        \
-                    ->PlayVoice(this, VOICE_CURSOR_GOOD, -1, false, -1, -1);                       \
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(                                            \
+                    this,                                                                          \
+                    VOICE_CURSOR_GOOD,                                                             \
+                    VOICE_ANY_VARIANT,                                                             \
+                    false,                                                                         \
+                    VOICE_DEFAULT_PRIORITY,                                                        \
+                    VOICE_DEFAULT_PERCENT                                                          \
+                );                                                                                 \
                 m_gruntMgr->SelectGrunt(m_playerIndex, m_unitIndex, false, false);                 \
             }                                                                                      \
             m_spawnProtectionActive = true;                                                        \

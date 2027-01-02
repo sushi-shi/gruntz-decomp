@@ -1238,8 +1238,8 @@ b32 CBootyState::UpdateWarp() {
                     VOICE_PICKUPZ_GENERIC,
                     g_pGruntzMgr->GetRandomNumber(0, 16),
                     true,
-                    -1,
-                    -1
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
                 );
                 m_letterPickupStarted = true;
             } else {
@@ -1253,7 +1253,14 @@ b32 CBootyState::UpdateWarp() {
                 m_letterGruntSprites[m_warpLetterIndex]->SetShadeOverride(SHADE_PAL_16, shadeTable);
                 m_letterIcons[m_warpLetterIndex]->Hide();
                 m_warpLetterIndex++;
-                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(NULL, VOICE_BOOTY_SOUNDZ, 0, true, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    NULL,
+                    VOICE_BOOTY_SOUNDZ,
+                    0,
+                    true,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
                 if (m_warpLetterIndex
                     == g_pGruntzMgr->GetStatsMgr()->GetLevelNumber() % QUESTLEVEL_PER_AREA) {
                     m_warpLetterIndex = WARPLETTER_COUNT;

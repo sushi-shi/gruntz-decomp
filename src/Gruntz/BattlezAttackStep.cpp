@@ -192,7 +192,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
         return true;
     }
     i32 targetPlayerIndex = unit->GetBattlezTargetPlayerIndex();
-    if (targetPlayerIndex == -1) {
+    if (targetPlayerIndex == IDX(PLAYER_SLOT_NONE)) {
         targetPlayerIndex = ChooseOpponent();
         CPlayerSlot* slot = &m_game->GetPlayer(targetPlayerIndex);
         if (slot->IsEliminated() != false) {
@@ -208,7 +208,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
         if (slot->IsEliminated() != false || slot->IsActive() == false) {
             unit->DeletePathList();
             unit->SetArrivalCell(CPoint(-1, -1));
-            unit->SetBattlezTargetPlayerIndex(-1);
+            unit->SetBattlezTargetPlayerIndex(IDX(PLAYER_SLOT_NONE));
             unit->SetDefenderPosition(CPoint(-1, -1));
             unit->SetAiState(AISTATE_SEEK);
             unit->SetRouteBlockedMask(g_battlezRouteBlockedMask);

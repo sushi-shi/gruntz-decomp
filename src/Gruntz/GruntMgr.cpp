@@ -598,11 +598,24 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
                         g->GetSpriteObject()->m_screenX,
                         g->GetSpriteObject()->m_screenY
                     )) {
-                    g_pGruntzMgr->GetVoiceMgr()
-                        ->PlayVoice(g, VOICE_SECRETSWITCH, -1, false, -1, -1);
+                    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                        g,
+                        VOICE_SECRETSWITCH,
+                        VOICE_ANY_VARIANT,
+                        false,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
+                    );
                 }
             } else if (::PtInRect(g_pGruntzMgr->GetViewBounds(), px.x, px.y)) {
-                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(NULL, VOICE_SECRETSWITCH, -1, true, -1, -1);
+                g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    NULL,
+                    VOICE_SECRETSWITCH,
+                    VOICE_ANY_VARIANT,
+                    true,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
             return true;
 
@@ -2824,10 +2837,10 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
         return true;
     }
     CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-    if (m_targetingCursorId == 0) {
+    if (m_targetingCursorId == IDX(CURSOR_POINTER)) {
 
         if (grunt->CanUseItem() == false) {
-            play->SetCursor(0, false);
+            play->SetCursor(IDX(CURSOR_POINTER), false);
             return true;
         }
     }
@@ -2861,7 +2874,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
     PickupType toolType = SAVED_OR_ACTIVE_TOOL(grunt);
 
     if (targetsGrunt != false) {
-        if (targetingCursorId != 0) {
+        if (targetingCursorId != IDX(CURSOR_POINTER)) {
             if (toolType != PICKUP_ROCK && toolType != PICKUP_WELDER && toolType != PICKUP_BOOMERANG
                 && toolType != PICKUP_GUNHAT && toolType != PICKUP_NERFGUN
                 && toolType != PICKUP_WINGZ) {
@@ -2885,7 +2898,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 return true;
             }
         } else {
-            play->SetCursor(0, false);
+            play->SetCursor(IDX(CURSOR_POINTER), false);
         }
         return true;
     } else {
@@ -2927,34 +2940,34 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 break;
 
             case PICKUP_BOMB:
-                if (targetingCursorId != 0) {
+                if (targetingCursorId != IDX(CURSOR_POINTER)) {
                     play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                 } else {
-                    play->SetCursor(0, false);
+                    play->SetCursor(IDX(CURSOR_POINTER), false);
                 }
                 return true;
 
             case PICKUP_WARPSTONE:
                 if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
-                    if (targetingCursorId != 0) {
+                    if (targetingCursorId != IDX(CURSOR_POINTER)) {
                         play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                     } else {
-                        play->SetCursor(0, false);
+                        play->SetCursor(IDX(CURSOR_POINTER), false);
                     }
                     return true;
                 }
                 break;
             case PICKUP_SPRING:
-                if (targetingCursorId != 0) {
+                if (targetingCursorId != IDX(CURSOR_POINTER)) {
                     play->SetCursor(IDX(toolType) + IDX(CURSOR_TOOL_FIRST), true);
                 } else {
-                    play->SetCursor(0, false);
+                    play->SetCursor(IDX(CURSOR_POINTER), false);
                 }
                 return true;
 
             case PICKUP_SPY: {
                 CGruntzMapMgr* grid = g_pGruntzMgr->GetMapMgr();
-                if (targetingCursorId != 0 || collision == TILEKIND_ROCK_A
+                if (targetingCursorId != IDX(CURSOR_POINTER) || collision == TILEKIND_ROCK_A
                     || collision == TILEKIND_ROCK_B || collision == TILEKIND_GIANT_ROCK
                     || collision == TILEKIND_BRICKZ_1_HIGH || collision == TILEKIND_BRICKZ_2_HIGH
                     || collision == TILEKIND_BRICKZ_3_HIGH) {
@@ -2983,7 +2996,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
             case PICKUP_ROCK:
             case PICKUP_WELDER:
             case PICKUP_WINGZ:
-                if (targetingCursorId != 0) {
+                if (targetingCursorId != IDX(CURSOR_POINTER)) {
                     LONG sourceX = grunt->GetSpriteObject()->m_screenX;
                     LONG sourceY = grunt->GetSpriteObject()->m_screenY;
                     LONG targetX = x;
@@ -3004,7 +3017,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 break;
 
             case PICKUP_TIMEBOMB: {
-                if (targetingCursorId == 0) {
+                if (targetingCursorId == IDX(CURSOR_POINTER)) {
                     break;
                 }
                 CGruntzMapMgr* grid = g_pGruntzMgr->GetMapMgr();
@@ -3049,8 +3062,9 @@ b32 CGruntMgr::OnAction(
             targetKind = static_cast<TargetSelectionKind>(selector);
         } else if (hit != NULL) {
             if (hit == selectedGrunt) {
-                m_targetingCursorId = 0;
-                (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->SetCursor(0, false);
+                m_targetingCursorId = IDX(CURSOR_POINTER);
+                (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
+                    ->SetCursor(IDX(CURSOR_POINTER), false);
                 CDynamic* sprite = hit->GetSpriteObject();
 
                 OpenActionOptionsMenu(sprite->m_screenX, sprite->m_screenY, pointerX, pointerY);
@@ -3152,8 +3166,14 @@ b32 CGruntMgr::OnAction(
             return true;
     }
 
-    g_pGruntzMgr->GetVoiceMgr()
-        ->PlayVoice(selectedGrunt, VOICE_ACKNOWLEDGE_BADCOMMAND, -1, false, -1, -1);
+    g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+        selectedGrunt,
+        VOICE_ACKNOWLEDGE_BADCOMMAND,
+        VOICE_ANY_VARIANT,
+        false,
+        VOICE_DEFAULT_PRIORITY,
+        VOICE_DEFAULT_PERCENT
+    );
     return false;
 }
 
@@ -3773,7 +3793,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 RVA(0x0007b1b0, 0x12b)
 b32 CGruntMgr::CheckActionOptions(i32 x, i32 y) {
     CActionOptions* menu = m_actionOptionsMenu;
-    m_targetingCursorId = 0;
+    m_targetingCursorId = IDX(CURSOR_POINTER);
     if (menu == NULL || menu->IsActive() == false) {
         return false;
     }
@@ -4076,11 +4096,11 @@ b32 CGruntMgr::AffectGruntzInRadius(
 RVA(0x0007be10, 0x34)
 void CGruntMgr::ResetActionCursor() {
     CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
-    if (m_targetingCursorId == 0 && play->IsCursorTargetValid() == false) {
+    if (m_targetingCursorId == IDX(CURSOR_POINTER) && play->IsCursorTargetValid() == false) {
         return;
     }
-    play->SetCursor(0, false);
-    m_targetingCursorId = 0;
+    play->SetCursor(IDX(CURSOR_POINTER), false);
+    m_targetingCursorId = IDX(CURSOR_POINTER);
 }
 
 RVA(0x0007be60, 0x21e)
@@ -4774,12 +4794,13 @@ void CGruntMgr::RestartLoopingSounds() {
 
 RVA(0x0007d450, 0x112)
 b32 CGruntMgr::ToggleToolTargeting() {
-    if (m_targetingCursorId != 0) {
-        m_targetingCursorId = 0;
-        (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->SetCursor(0, false);
+    if (m_targetingCursorId != IDX(CURSOR_POINTER)) {
+        m_targetingCursorId = IDX(CURSOR_POINTER);
+        (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
+            ->SetCursor(IDX(CURSOR_POINTER), false);
         return false;
     }
-    m_targetingCursorId = 0;
+    m_targetingCursorId = IDX(CURSOR_POINTER);
 
     CGrunt* grunt = SoleSelectedGrunt();
     if (grunt != NULL && grunt->GetPlayerIndex() == g_curPlayer) {
@@ -4810,12 +4831,13 @@ b32 CGruntMgr::ToggleToolTargeting() {
 
 RVA(0x0007d5c0, 0xdc)
 b32 CGruntMgr::ToggleToyTargeting() {
-    if (m_targetingCursorId != 0) {
-        m_targetingCursorId = 0;
-        (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))->SetCursor(0, false);
+    if (m_targetingCursorId != IDX(CURSOR_POINTER)) {
+        m_targetingCursorId = IDX(CURSOR_POINTER);
+        (static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState()))
+            ->SetCursor(IDX(CURSOR_POINTER), false);
         return false;
     }
-    m_targetingCursorId = 0;
+    m_targetingCursorId = IDX(CURSOR_POINTER);
     CGrunt* grunt = SoleSelectedGrunt();
     if (grunt != NULL && grunt->GetPlayerIndex() == g_curPlayer) {
         if (grunt->GetActivePickupType() >= PICKUP_TOYZ_FIRST) {

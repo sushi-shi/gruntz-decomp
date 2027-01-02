@@ -67,6 +67,7 @@
 #include <Gruntz/PathBuffer.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayHudLayoutPx.h>
+#include <Gruntz/PlayStringId.h>
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Resolution.h>
@@ -4507,7 +4508,7 @@ RVA(0x00093170, 0x1e3)
 b32 CGruntzMgr::SetupBattlez() {
     b32 training = false;
     CString trainingWorld;
-    if (trainingWorld.LoadString(0x81ab)) {
+    if (trainingWorld.LoadString(IDS_TRAINING_WORLD_NAME)) {
         if (trainingWorld == m_strWorldFile) {
             training = true;
         }

@@ -11,6 +11,7 @@
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <FaderMgr/Fader.h>
+#include <Font/FontSel.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/FrameClock.h>
@@ -396,5 +397,5 @@ void CMenuState::DisplayVersionInfo(CRect bounds) {
     if (g_spawnMode) {
         text += " (SPAWN MODE)";
     }
-    DrawTextToOverlaySurface(m_world, &text, &bounds, 100, true, 255, 255, 0, false);
+    DrawTextToOverlaySurface(m_world, &text, &bounds, IDX(FONTSEL_TINY), true, 255, 255, 0, false);
 }

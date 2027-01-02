@@ -667,7 +667,7 @@ CInGameText::CInGameText(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
 
     CENTER_OBJECT_ON_TILE(m_object);
     m_object->SetSortKey(SORTKEY_INGAME_ICON);
-    m_lastReaderPlayerIndex = -1;
+    m_lastReaderPlayerIndex = IDX(PLAYER_SLOT_NONE);
     m_lastReaderUnitIndex = -1;
 }
 

@@ -22,7 +22,7 @@ b32 CCompConAI::RerouteSwitchSeeker(CGrunt* grunt) {
     }
     i32 targetPlayerIndex = grunt->GetBattlezTargetPlayerIndex();
     b32 targetUnavailable = false;
-    if (targetPlayerIndex != -1) {
+    if (targetPlayerIndex != IDX(PLAYER_SLOT_NONE)) {
         CPlayerSlot* targetPlayer = &m_game->GetPlayer(targetPlayerIndex);
         if (targetPlayer->IsEliminated()) {
             targetUnavailable = true;

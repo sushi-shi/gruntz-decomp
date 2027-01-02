@@ -13,6 +13,7 @@
 #include <FaderMgr/FaderMgr.h>
 #include <FaderMgr/FaderSettings.h>
 #include <FaderMgr/FaderType.h>
+#include <Font/FontSel.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
@@ -540,7 +541,7 @@ b32 CState::OnRestore() {
         rect.bottom = mode.cy;
         rect.left = 0;
         rect.top = 0;
-        DrawTextToFrontSurface(World(), &text, &rect, 120, true, 255, 255, 0, true);
+        DrawTextToFrontSurface(World(), &text, &rect, IDX(FONTSEL_MEDIUM), true, 255, 255, 0, true);
     }
     while (ShowCursor(false) >= 0) {
     }

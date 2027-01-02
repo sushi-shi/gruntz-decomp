@@ -29,6 +29,7 @@
 #include <Gruntz/WarpStonePiece.h>
 #include <Ints.h>
 #include <MakeRect.h>
+#include <Wap32/ScreenGeometry.h>
 
 class CDirectSoundBuffer;
 class CSBI_SideTab;
@@ -442,7 +443,7 @@ inline CGruntzStatusBar::CGruntzStatusBar() {
     m_tabsBuilt = false;
     m_dialogActive = false;
     m_quitDialogActive = false;
-    m_displayHeight = 480;
+    m_displayHeight = SCREEN_H_PX;
     m_multiplayerPlayerIndex = 0;
     memset(m_sideTabModes, 0, sizeof(m_sideTabModes));
     memset(m_sideTabs, 0, sizeof(m_sideTabs));

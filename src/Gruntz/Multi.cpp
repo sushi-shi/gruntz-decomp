@@ -10,6 +10,7 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
+#include <Font/FontSel.h>
 #include <Gruntz/AmbientSoundMgr.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/Brickz.h>
@@ -290,7 +291,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
         return false;
     }
     m_waitingForPlayers = false;
-    if (!SetCursor(0, false)) {
+    if (!SetCursor(IDX(CURSOR_POINTER), false)) {
         return false;
     }
     ReceiveMessages();
@@ -373,7 +374,7 @@ b32 CMulti::OnExit(i32 nextState) {
         r.bottom = mode.cy;
         r.left = 0;
         r.top = 0;
-        DrawTextToOverlaySurface(m_world, &s, &r, 120, 1, 255, 255, 0, 1);
+        DrawTextToOverlaySurface(m_world, &s, &r, IDX(FONTSEL_MEDIUM), true, 255, 255, 0, true);
         DissolveFadeIn(80, 1000, 0, true);
         if (m_mgr && m_mgr->GetGruntMgr()) {
             m_mgr->GetGruntMgr()->RemoveAllGruntz(PLAYER_SLOT_ALL);
@@ -2371,7 +2372,17 @@ b32 CMulti::WaitForOtherPlayers() {
             rc.bottom = mode.cy;
             rc.left = 0;
             rc.top = 0;
-            DrawTextToFrontSurface(g->World(), &waitStr, &rc, 130, 1, 255, 255, 0, 1);
+            DrawTextToFrontSurface(
+                g->World(),
+                &waitStr,
+                &rc,
+                IDX(FONTSEL_LARGE),
+                true,
+                255,
+                255,
+                0,
+                true
+            );
 
             i32 resend = MULTI_RESEND_MS;
             i32 abort = MULTI_START_TIMEOUT_MS;

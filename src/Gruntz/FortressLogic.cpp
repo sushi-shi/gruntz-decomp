@@ -1032,7 +1032,14 @@ i32 CSecretTeleporterTrigger::Idle() {
             i32 ex = eo->m_screenX;
             CPlane* rc = g->World()->GetLevel()->m_mainPlane;
             if (::PtInRect(rc->GetPlaneViewRect(), ex, ey)) {
-                g->GetVoiceMgr()->PlayVoice(hit, VOICE_SECRETSPOT, -1, false, -1, -1);
+                g->GetVoiceMgr()->PlayVoice(
+                    hit,
+                    VOICE_SECRETSPOT,
+                    VOICE_ANY_VARIANT,
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                );
             }
         }
         SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
@@ -1301,9 +1308,9 @@ i32 CWarlord::Panic() {
             g_pGruntzMgr->GetVoiceMgr()->PlayWarlordVoice(
                 m_object->GetObjectId(),
                 VOICE_WARLORDZSINGLEPLAYER_PANIC,
-                -1,
-                -1,
-                -1
+                VOICE_ANY_VARIANT,
+                VOICE_DEFAULT_PRIORITY,
+                VOICE_DEFAULT_PERCENT
             );
             m_cooldownTimer.Start(30000);
         }
@@ -1391,9 +1398,9 @@ b32 CWarlord::SetPanic() {
                 g_pGruntzMgr->GetVoiceMgr()->PlayWarlordVoice(
                     m_object->GetObjectId(),
                     VOICE_WARLORDZSINGLEPLAYER_PANIC,
-                    -1,
-                    -1,
-                    -1
+                    VOICE_ANY_VARIANT,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
                 );
                 m_cooldownTimer.Start(30000);
             } else {
@@ -1402,9 +1409,9 @@ b32 CWarlord::SetPanic() {
                     g_pGruntzMgr->GetVoiceMgr()->PlayWarlordVoice(
                         m_object->GetObjectId(),
                         VOICE_WARLORDZMULTIPLAYER_PANIC,
-                        -1,
-                        -1,
-                        -1
+                        VOICE_ANY_VARIANT,
+                        VOICE_DEFAULT_PRIORITY,
+                        VOICE_DEFAULT_PERCENT
                     );
                     RVA_DYNINIT(0x000455d0, 0xa, s_alert)
                     DATA(0x002446fc)
@@ -1441,10 +1448,22 @@ b32 CWarlord::SetPanic() {
             i32 x = h->m_screenX;                                                                  \
             i32 y = h->m_screenY;                                                                  \
             if (::PtInRect(g->GetViewBounds(), x, y)) {                                            \
-                g->GetVoiceMgr()->PlayWarlordVoice(h->GetObjectId(), cue, -1, -1, -1);             \
+                g->GetVoiceMgr()->PlayWarlordVoice(                                                \
+                    h->GetObjectId(),                                                              \
+                    cue,                                                                           \
+                    VOICE_ANY_VARIANT,                                                             \
+                    VOICE_DEFAULT_PRIORITY,                                                        \
+                    VOICE_DEFAULT_PERCENT                                                          \
+                );                                                                                 \
             }                                                                                      \
         } else {                                                                                   \
-            g->GetVoiceMgr()->PlayWarlordVoice(m_object->GetObjectId(), (otherCue), -1, -1, -1);   \
+            g->GetVoiceMgr()->PlayWarlordVoice(                                                    \
+                m_object->GetObjectId(),                                                           \
+                (otherCue),                                                                        \
+                VOICE_ANY_VARIANT,                                                                 \
+                VOICE_DEFAULT_PRIORITY,                                                            \
+                VOICE_DEFAULT_PERCENT                                                              \
+            );                                                                                     \
         }                                                                                          \
     }
 
@@ -1461,10 +1480,22 @@ b32 CWarlord::SetDeath() {
         i32 x = h->m_screenX;
         i32 y = h->m_screenY;
         if (::PtInRect(g->GetViewBounds(), x, y)) {
-            g->GetVoiceMgr()->PlayWarlordVoice(h->GetObjectId(), m_deathVoice, -1, -1, -1);
+            g->GetVoiceMgr()->PlayWarlordVoice(
+                h->GetObjectId(),
+                m_deathVoice,
+                VOICE_ANY_VARIANT,
+                VOICE_DEFAULT_PRIORITY,
+                VOICE_DEFAULT_PERCENT
+            );
         }
     } else {
-        g->GetVoiceMgr()->PlayWarlordVoice(m_object->GetObjectId(), m_deathVoice, -1, -1, -1);
+        g->GetVoiceMgr()->PlayWarlordVoice(
+            m_object->GetObjectId(),
+            m_deathVoice,
+            VOICE_ANY_VARIANT,
+            VOICE_DEFAULT_PRIORITY,
+            VOICE_DEFAULT_PERCENT
+        );
     }
 
     SetAni(m_animDeath, false);

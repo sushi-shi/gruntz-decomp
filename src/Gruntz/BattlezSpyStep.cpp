@@ -46,7 +46,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
         opponent = player->GetCompConAI();
     }
     if (unit->CoordsEmpty()) {
-        if (targetPlayer == -1) {
+        if (targetPlayer == IDX(PLAYER_SLOT_NONE)) {
             if (static_cast<u32>(unit->GetDwell()) <= static_cast<u32>(m_advanceRouteDelay)) {
                 return true;
             }

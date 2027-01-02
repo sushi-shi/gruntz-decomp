@@ -166,7 +166,7 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
                                    | WWD_OBJECT_TYPE_SHOT | WWD_OBJECT_TYPE_PSHOT
                                    | WWD_OBJECT_TYPE_USER_1;
     m_wwdObject->m_attackTypeMask = WWD_OBJECT_TYPE_GENERIC;
-    m_playerIndex = -1;
+    m_playerIndex = IDX(PLAYER_SLOT_NONE);
     m_unitIndex = -1;
     m_attackTarget.x = -1;
     m_attackTarget.y = -1;
@@ -1381,7 +1381,7 @@ b32 CGrunt::Init(
     m_passableMask = 0;
     m_savedColorIndex = -1;
     m_lowStaminaCued = false;
-    m_battlezTargetPlayerIndex = -1;
+    m_battlezTargetPlayerIndex = IDX(PLAYER_SLOT_NONE);
     AcquireToy(carriedToyType);
     GiveItem(typeKind, true, IDX(SPELL_RANDOM), false);
     if (span != NULL) {

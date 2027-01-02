@@ -588,7 +588,7 @@ candidateFound:
     UNSET_COORD(unit->m_arrivalCell);
     UNSET_COORD(unit->m_unusedBattleCell);
     UNSET_COORD(unit->m_defenderPx);
-    unit->SetBattlezTargetPlayerIndex(-1);
+    unit->SetBattlezTargetPlayerIndex(IDX(PLAYER_SLOT_NONE));
     unit->SetDefenderPickupType(PICKUP_NONE);
     unit->SetDefenderQueuePosition(0);
     unit->ResetDwell();
@@ -2954,7 +2954,7 @@ b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) 
         if (assign) {
             CPoint current = ScreenTile(unit);
             if (unit->GetBattlezTask() == BZTASK_ADVANCE
-                && unit->GetBattlezTargetPlayerIndex() != -1) {
+                && unit->GetBattlezTargetPlayerIndex() != IDX(PLAYER_SLOT_NONE)) {
                 CPoint marker = m_game->GetPlayer(unit->GetBattlezTargetPlayerIndex())
                                     .GetCompConAI()
                                     ->GetBaseTile();
@@ -3018,7 +3018,7 @@ b32 CCompConAI::ResurrectGrunt(i32 tileX, i32 tileY) {
     }
     unit->SetAiType(AI_BATTLEZ_PATH);
     UNSET_COORD(unit->m_arrivalCell);
-    unit->SetBattlezTargetPlayerIndex(-1);
+    unit->SetBattlezTargetPlayerIndex(IDX(PLAYER_SLOT_NONE));
     UNSET_COORD(unit->m_unusedBattleCell);
     unit->SetAiState(AISTATE_SEEK);
     UNSET_COORD(unit->m_defenderPx);

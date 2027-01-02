@@ -155,8 +155,14 @@ i32 CVoiceTrigger::Idle() {
         i32 hy = hs->m_screenY;
         i32 hx = hs->m_screenX;
         if (::PtInRect(g_pGruntzMgr->GetViewBounds(), hx, hy)) {
-            if (g_pGruntzMgr->GetVoiceMgr()
-                    ->PlayVoice(hit, m_object->GetSmarts(), m_object->GetHealth(), false, -1, -1)) {
+            if (g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+                    hit,
+                    m_object->GetSmarts(),
+                    m_object->GetHealth(),
+                    false,
+                    VOICE_DEFAULT_PRIORITY,
+                    VOICE_DEFAULT_PERCENT
+                )) {
                 SetObjectFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }
         }

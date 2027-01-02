@@ -530,7 +530,7 @@ protected:
 public:
     b32 SetCursor(i32 cursorId, b32 targetValid);
     b32 LoadScrollSpeedOptions();
-    b32 LoadGrunt(i32 gruntType, i32 loadAssets, i32 showLoadingText, CMulti* multiplayerSession);
+    b32 LoadGrunt(i32 gruntType, b32 loadAssets, b32 showLoadingText, CMulti* multiplayerSession);
     b32 LoadGrunt(
         CString& resourceGroup,
         b32 loadAssets,

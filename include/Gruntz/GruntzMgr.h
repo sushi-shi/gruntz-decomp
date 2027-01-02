@@ -284,7 +284,14 @@ public:
 
     void PlayVoiceAt(CGrunt* grunt, i32 cue, i32 x, i32 y) {
         if (::PtInRect(World()->GetLevel()->GetMainPlane()->GetPlaneViewRect(), x, y)) {
-            GetVoiceMgr()->PlayVoice(grunt, cue, -1, false, -1, -1);
+            GetVoiceMgr()->PlayVoice(
+                grunt,
+                cue,
+                VOICE_ANY_VARIANT,
+                false,
+                VOICE_DEFAULT_PRIORITY,
+                VOICE_DEFAULT_PERCENT
+            );
         }
     }
 
@@ -619,7 +626,14 @@ inline void CGrunt::PlayVoiceInView(i32 tag) {
             m_object->m_screenX,
             m_object->m_screenY
         )) {
-        reg->GetVoiceMgr()->PlayVoice(this, tag, -1, false, -1, -1);
+        reg->GetVoiceMgr()->PlayVoice(
+            this,
+            tag,
+            VOICE_ANY_VARIANT,
+            false,
+            VOICE_DEFAULT_PRIORITY,
+            VOICE_DEFAULT_PERCENT
+        );
     }
 }
 

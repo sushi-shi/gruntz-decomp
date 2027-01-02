@@ -117,7 +117,7 @@ b32 g_playerColorAvailable[TINT_COUNT];
 
 RVA(0x000da790, 0xb0)
 CPlayerSlot::CPlayerSlot() {
-    m_playerIndex = -1;
+    m_playerIndex = IDX(PLAYER_SLOT_NONE);
     m_networkPlayerId = s_noNetworkPlayer;
     m_active = false;
     m_joined = false;
@@ -154,7 +154,7 @@ b32 CPlayerSlot::Init(i32 index) {
 }
 
 inline void CPlayerSlot::Clear() {
-    m_playerIndex = -1;
+    m_playerIndex = IDX(PLAYER_SLOT_NONE);
     m_networkPlayerId = s_noNetworkPlayer;
     m_active = false;
     m_humanControlled = true;

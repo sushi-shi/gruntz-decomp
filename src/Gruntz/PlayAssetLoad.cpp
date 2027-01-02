@@ -8,6 +8,7 @@
 #include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputMgrPtr.h>
 #include <Enums.h>
+#include <Font/FontSel.h>
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/AmbientSoundMgr.h>
 #include <Gruntz/BankMgr.h>
@@ -500,8 +501,8 @@ b32 CPlay::SetSoundDelays() {
 RVA(0x000dc6d0, 0x2e0)
 b32 CPlay::LoadGrunt(
     i32 gruntType,
-    i32 loadAssets,
-    i32 showLoadingText,
+    b32 loadAssets,
+    b32 showLoadingText,
     CMulti* multiplayerSession
 ) {
     CString resourceGroup("NORMALGRUNT");
@@ -635,7 +636,17 @@ b32 CPlay::LoadGrunt(
                 RECT r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
                 RECT r2;
                 CopyRect(&r2, &r);
-                DrawTextToFrontSurface(g_pGruntzMgr->World(), &cs, &r2, 0x82, 1, 0xff, 0xff, 0, 1);
+                DrawTextToFrontSurface(
+                    g_pGruntzMgr->World(),
+                    &cs,
+                    &r2,
+                    IDX(FONTSEL_LARGE),
+                    true,
+                    255,
+                    255,
+                    0,
+                    true
+                );
             }
             g_imagesInSystemMemory = true;
             CRezDir* tree = m_gruntResources->GetDirFromPath("IMAGEZ_" + resourceGroup);
@@ -694,31 +705,31 @@ RVA(0x000dd050, 0x24b)
 b32 CPlay::LoadGruntz(CMulti* multiplayerSession) {
     CString s;
     s = "NORMALGRUNT";
-    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, true, false, multiplayerSession)) {
         return false;
     }
     s = "DEATHZ";
-    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, true, false, multiplayerSession)) {
         return false;
     }
     s = "ENTRANCEZ";
-    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, true, false, multiplayerSession)) {
         return false;
     }
     s = "EXITZ";
-    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, true, false, multiplayerSession)) {
         return false;
     }
     s = "GRUNTPUDDLE";
-    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, true, false, multiplayerSession)) {
         return false;
     }
     s = "PICKUPS";
-    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, true, false, multiplayerSession)) {
         return false;
     }
     s = "BOMBGRUNT";
-    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, true, false, multiplayerSession)) {
         return false;
     }
     return true;
@@ -727,26 +738,26 @@ b32 CPlay::LoadGruntz(CMulti* multiplayerSession) {
 RVA(0x000dd340, 0x189)
 b32 CPlay::UnloadGruntz(CMulti* multiplayerSession) {
     for (i32 id = IDX(PICKUP_BOOMERANG); id <= IDX(PICKUP_TOYZ_LAST); id++) {
-        if (!LoadGrunt(static_cast<PickupType>(id), 0, 0, NULL)) {
+        if (!LoadGrunt(static_cast<PickupType>(id), false, false, NULL)) {
             return false;
         }
     }
-    if (!LoadGrunt(PICKUP_CONVERSION, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(PICKUP_CONVERSION, false, false, multiplayerSession)) {
         return false;
     }
-    if (!LoadGrunt(PICKUP_DEATHTOUCH, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(PICKUP_DEATHTOUCH, false, false, multiplayerSession)) {
         return false;
     }
     CString s("WARLORDZ_NAPOLEAN");
-    if (!LoadGrunt(s, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, false, false, multiplayerSession)) {
         return false;
     }
     s = "WARLORDZ_VIKING";
-    if (!LoadGrunt(s, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, false, false, multiplayerSession)) {
         return false;
     }
     s = "WARLORDZ_PATTON";
-    if (!LoadGrunt(s, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, false, false, multiplayerSession)) {
         return false;
     }
     return true;

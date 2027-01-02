@@ -377,7 +377,14 @@ i32 CCheckpointTrigger::Unset() {
     i32 y = grunt->GetSpriteObject()->m_screenY;
     i32 x = grunt->GetSpriteObject()->m_screenX;
     if (PtInRect(g_pGruntzMgr->World()->GetLevel()->m_mainPlane->GetPlaneViewRect(), x, y)) {
-        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(grunt, VOICE_CHECKPOINT_GOOD, -1, false, -1, -1);
+        g_pGruntzMgr->GetVoiceMgr()->PlayVoice(
+            grunt,
+            VOICE_CHECKPOINT_GOOD,
+            VOICE_ANY_VARIANT,
+            false,
+            VOICE_DEFAULT_PRIORITY,
+            VOICE_DEFAULT_PERCENT
+        );
     }
     return 0;
 }

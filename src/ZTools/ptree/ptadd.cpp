@@ -13,7 +13,7 @@ void* zPTree::add(const char* s, void* d) {
     zPTreeNode* t;
 
     if (preview == false) {
-        handle("No prior lookup", 0x16);
+        handle("No prior lookup", EINVAL);
         return NULL;
     }
     preview = false;

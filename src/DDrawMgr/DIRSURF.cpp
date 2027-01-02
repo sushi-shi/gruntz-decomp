@@ -1455,7 +1455,18 @@ b32 CDirectDrawSurface::StretchBlit(
     v[3].m_y = static_cast<float>(dstRect->bottom);
     v[3].m_u = static_cast<float>(sr.left);
     v[3].m_v = static_cast<float>(sr.bottom);
-    DrawTexturedPolygonClipped(v, 4, this, src, mode, colorkey, -1, -1, -1, -1);
+    DrawTexturedPolygonClipped(
+        v,
+        4,
+        this,
+        src,
+        mode,
+        colorkey,
+        RASTER_CLIP_NONE,
+        RASTER_CLIP_NONE,
+        RASTER_CLIP_NONE,
+        RASTER_CLIP_NONE
+    );
     return true;
 }
 

@@ -48,7 +48,7 @@ b32 CGrunt::UpdateBombz() {
                 CDynamic* object = enemy->GetSpriteObject();
                 if (m_gruntMgr
                         ->UseTool(m_playerIndex, m_unitIndex, object->m_screenX, object->m_screenY)
-                    == -1) {
+                    == UNIT_ACTION_OUT_OF_RANGE) {
                     ResetDwell();
                     if (m_enemyDetectVoicePending != false) {
                         PlayVoiceInView(VOICE_ENEMYDETECT);

@@ -14,7 +14,7 @@ i32 _zdvec::realloc(i32 idx, i32 at) {
         idx -= at;
         p = static_cast<char*>(::realloc(vec, (hi - idx + 1) * size));
         if (!p) {
-            handle("out of memory", 0x22);
+            handle("out of memory", ERANGE);
             return 0;
         }
         i32 oldbytes = (hi - lo + 1) * size;
@@ -28,7 +28,7 @@ i32 _zdvec::realloc(i32 idx, i32 at) {
         idx += at;
         p = static_cast<char*>(::realloc(vec, (idx - lo + 1) * size));
         if (!p) {
-            handle("out of memory", 0x22);
+            handle("out of memory", ERANGE);
             return 0;
         }
         init = p + (hi - lo + 1) * size;

@@ -20,6 +20,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TargetSelectionKind.h>
 #include <Gruntz/Timer.h>
+#include <Gruntz/ToolCursorId.h>
 #include <Gruntz/TriggerGridDimensions.h>
 #include <Gruntz/WarpStonePiece.h>
 #include <Ints.h>
@@ -85,7 +86,7 @@ public:
     void StartLevel() {
         m_finishCheckActive = true;
         m_finishState = FINISH_STATE_ACTIVE;
-        m_targetingCursorId = 0;
+        m_targetingCursorId = IDX(CURSOR_POINTER);
         m_gooTimer.Clear();
         m_resourceTimer.Clear();
         m_finishReason = FINISH_REASON_NONE;
@@ -125,7 +126,7 @@ public:
     }
 
     b32 IsTargeting() const {
-        return m_targetingCursorId != 0;
+        return m_targetingCursorId != IDX(CURSOR_POINTER);
     }
     void ResetActionCursor();
 
