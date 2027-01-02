@@ -1,0 +1,155 @@
+# Free functions that stand between two members of one class in retail, or at the edge of a run of one: is each a member?
+# function: its name before the sweep. before, after: the class of the nearest member on that side, other free functions skipped. member: what it was made.
+# verdict: proven | inferred | refuted | open
+rva	unit	function	before	after	member	verdict	evidence
+0x007c60	actionarea	?ActionArea@@YAHPAVCDynamic@@@Z	-	CActionArea	-	refuted	the free form fits its slot of the jump table (chance 0.17%), a logic function that SerialObjectFactory registers
+0x00c810	ambientsoundmgr	?GlobalAmbientSound@@YAHPAVCDynamic@@@Z	CAmbientPosSound	CRandomAmbientSound	-	refuted	the free form fits its slot of the jump table (chance 0.07%), a logic function that SerialObjectFactory registers
+0x00c840	ambientsoundmgr	?AmbientSound@@YAHPAVCDynamic@@@Z	CAmbientPosSound	CRandomAmbientSound	-	refuted	the free form fits its slot of the jump table (chance 0.59%), a logic function that SerialObjectFactory registers
+0x00c9d0	ambientsoundmgr	?AmbientPosSound@@YAHPAVCDynamic@@@Z	CAmbientPosSound	CRandomAmbientSound	-	refuted	the free form fits its slot of the jump table (chance 0.92%), a logic function that SerialObjectFactory registers
+0x00ca00	ambientsoundmgr	?SpotAmbientSound@@YAHPAVCDynamic@@@Z	CAmbientPosSound	CRandomAmbientSound	-	refuted	the free form fits its slot of the jump table (chance 0.07%), a logic function that SerialObjectFactory registers
+0x00d170	serialobjectfactory	?Archive_Save@@YAHPAVCGruntzMgr@@PBD@Z	-	CGrunt	-	refuted	the free form fits its slot of the jump table (chance 0.94%)
+0x00d210	serialobjectfactory	?Archive_Load@@YAHPAVCGruntzMgr@@PBD@Z	-	CGrunt	-	refuted	the free form fits its slot of the jump table (chance 0.59%)
+0x00d2a0	serialobjectfactory	?GameSerializationCallback@@YAHPAVCWap@@PAVCArchiver@@W4SerialMode@@W4LogicTypeId@@PAX@Z	-	CGrunt	-	refuted	handed to CWap as the serialization callback; head of its file
+0x013610	serialobjectfactory	?Archive_Assert@@YAHPAVCArchiver@@HPBDH@Z	CVoiceTrigger	CMotionMgr	-	refuted	the free form fits its slot of the jump table (chance 0.45%)
+0x015a10	battlezdlg	?BattlezMapComboEditProc@@YGJPAUHWND__@@IIJ@Z	CBattlezDlg	CBattlezDlg	-	refuted	no jump in retail: a file static
+0x02c670	compconai	?BattlezMapConfigAcceptAlwaysArg@@YGHH@Z	CCompConAI	CCompConAI	CCompConAI::AcceptAlwaysArg	inferred	ret 4 though nobody hands it out as a callback; external; between two members; no other function of the game pops its arguments without need
+0x030b00	compconai	?BattlezMapConfigAcceptAlwaysSixArgs@@YGHHHHHHH@Z	CCompConAI	CCompConAI	CCompConAI::AcceptAlwaysSixArgs	inferred	ret 24 though nobody hands it out as a callback; external; between two members
+0x0388e0	inputdeviceconfig	?PopulateInputDeviceCombo@@YAHPAUHWND__@@HH@Z	CInputConfig	-	CControlMgr::FillInputListBox	proven	lane names5: CControlMgr::FillInputListBox fits the slot
+0x03a200	cursorsnapsprite	?CursorSnapSprite@@YAHPAVCDynamic@@@Z	-	CCursorSnapSprite	-	refuted	the free form fits its slot of the jump table (chance 0.59%), a logic function that SerialObjectFactory registers
+0x03c300	demo	?DemoMover@@YAHPAVCDynamic@@@Z	CDemo	-	-	refuted	the free form fits its slot of the jump table (chance 0.20%), a logic function that SerialObjectFactory registers
+0x03c500	demo	?DemoSign@@YAHPAVCDynamic@@@Z	CDemo	-	-	refuted	the free form fits its slot of the jump table (chance 0.22%), a logic function that SerialObjectFactory registers
+0x03c7f0	direction	??8@YA_NABVCDirection@@0@Z	-	CDirection	-	refuted	the free form fits its slot of the jump table (chance 0.37%)
+0x03c820	direction	??9@YA_NABVCDirection@@0@Z	-	CDirection	-	refuted	the free form fits its slot of the jump table (chance 0.22%)
+0x03d2b0	fortresslogic	?GruntStartingPoint@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 0.50%), a logic function that SerialObjectFactory registers
+0x03d3f0	fortresslogic	?ExitTrigger@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 0.57%), a logic function that SerialObjectFactory registers
+0x03d530	fortresslogic	?GruntCreationPoint@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 0.35%), a logic function that SerialObjectFactory registers
+0x03d670	fortresslogic	?Wormhole@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 0.57%), a logic function that SerialObjectFactory registers
+0x03d7b0	fortresslogic	?GruntPuddle@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 0.37%), a logic function that SerialObjectFactory registers
+0x03d8f0	fortresslogic	?Teleporter@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 1.26%), a logic function that SerialObjectFactory registers
+0x03da30	fortresslogic	?SecretTeleporterTrigger@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 0.62%), a logic function that SerialObjectFactory registers
+0x03db70	fortresslogic	?Warlord@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 0.30%), a logic function that SerialObjectFactory registers
+0x03dcb0	fortresslogic	?FortressFlag@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 0.27%), a logic function that SerialObjectFactory registers
+0x03ddf0	fortresslogic	?SecretLevelTrigger@@YAHPAVCDynamic@@@Z	-	CGruntStartingPoint	-	refuted	the free form fits its slot of the jump table (chance 0.45%), a logic function that SerialObjectFactory registers
+0x046850	effectlogic	?Particlez@@YAHPAVCDynamic@@@Z	-	CParticlez	-	refuted	the free form fits its slot of the jump table (chance 1.26%), a logic function that SerialObjectFactory registers
+0x046990	effectlogic	?Explosion@@YAHPAVCDynamic@@@Z	-	CParticlez	-	refuted	the free form fits its slot of the jump table (chance 0.40%), a logic function that SerialObjectFactory registers
+0x05baf0	gruntbehavior	?Grunt@@YAHPAVCDynamic@@@Z	-	CGrunt	-	refuted	the free form fits its slot of the jump table (chance 0.57%), a logic function that SerialObjectFactory registers
+0x06f2f0	gruntmgr	?FindDetourStep@CGruntMgr@@QAE?AVCDirection@@PAVCGrunt@@HHHHW4GruntDirection@@PAVCPoint@@PAH@Z	CGruntMgr	CGrunt	CGruntMgr::FindDetourStep	proven	landed by lane a5: retail has none of the delays cl gives a __stdcall body
+0x075a90	gruntmgr	?IsCellPassable@@YAHHHH@Z	CMapMgr	CGruntzMgr	-	open	cdecl inline of a header, called from FindDetourStep alone: free or static; 320 names with four signatures, free and in four classes, give nothing that reads well
+0x07db20	gruntindicatorlogic	?GruntSelectedSprite@@YAHPAVCDynamic@@@Z	-	CGruntSelectedSprite	-	refuted	the free form fits its slot of the jump table (chance 0.89%), a logic function that SerialObjectFactory registers
+0x07dc60	gruntindicatorlogic	?GruntHealthSprite@@YAHPAVCDynamic@@@Z	-	CGruntSelectedSprite	-	refuted	the free form fits its slot of the jump table (chance 0.30%), a logic function that SerialObjectFactory registers
+0x07dda0	gruntindicatorlogic	?GruntToySprite@@YAHPAVCDynamic@@@Z	-	CGruntSelectedSprite	-	refuted	the free form fits its slot of the jump table (chance 0.99%), a logic function that SerialObjectFactory registers
+0x07dee0	gruntindicatorlogic	?GruntStaminaSprite@@YAHPAVCDynamic@@@Z	-	CGruntSelectedSprite	-	refuted	the free form fits its slot of the jump table (chance 0.10%), a logic function that SerialObjectFactory registers
+0x07e020	gruntindicatorlogic	?GruntToyTimeSprite@@YAHPAVCDynamic@@@Z	-	CGruntSelectedSprite	-	refuted	the free form fits its slot of the jump table (chance 0.17%), a logic function that SerialObjectFactory registers
+0x07e160	gruntindicatorlogic	?GruntWingzTimeSprite@@YAHPAVCDynamic@@@Z	-	CGruntSelectedSprite	-	refuted	the free form fits its slot of the jump table (chance 0.57%), a logic function that SerialObjectFactory registers
+0x07e2a0	gruntindicatorlogic	?GruntPowerupSprite@@YAHPAVCDynamic@@@Z	-	CGruntSelectedSprite	-	refuted	the free form fits its slot of the jump table (chance 0.37%), a logic function that SerialObjectFactory registers
+0x08b8c0	gruntzmgr	?RestoreGameGraphics@@YAHXZ	CGruntzMgr	CGruntzMgr	-	open	cdecl without arguments, handed to CWap as a callback: free or static; no name fits either way
+0x08e4e0	gruntzmgr	?Debug_PositionDlg@@YGHPAUHWND__@@IIJ@Z	CGruntzMgr	CGruntzMgr	-	refuted	the free form fits its slot of the jump table (chance 0.10%)
+0x08e7c0	gruntzmgr	?Debug_JumpLevelDlg@@YGHPAUHWND__@@IIJ@Z	CGruntzMgr	CGruntzMgr	-	refuted	the free form fits its slot of the jump table (chance 0.15%)
+0x08e8c0	gruntzmgr	?Debug_SkillDlg@@YGHPAUHWND__@@IIJ@Z	CGruntzMgr	CGruntzMgr	-	refuted	the free form fits its slot of the jump table (chance 0.25%)
+0x090550	gruntzmgr	?GetPortalPath@@YGHPAD@Z	CGruntzMgr	CGruntzMgr	CGruntzMgr::GetPortalPath	inferred	ret 4 though no callback; between two members; its one caller still has its own this in ecx, which fits and proves nothing
+0x092a30	gruntzmgr	?PsycheDlg@@YGHPAUHWND__@@IIJ@Z	CGruntzMgr	CGruntzMgr	-	refuted	the free form fits its slot of the jump table (chance 0.77%)
+0x092ab0	gruntzmgr	?Debug_GruntTypeDlg@@YGHPAUHWND__@@IIJ@Z	CGruntzMgr	CGruntzMgr	-	refuted	the free form fits its slot of the jump table (chance 0.52%)
+0x0942e0	gruntzmgr	?BeginLog@@YAXXZ	CGruntzMgr	-	-	refuted	the free form fits its slot of the jump table (chance 0.84%)
+0x094310	gruntzmgr	?EndLog@@YAXXZ	CGruntzMgr	-	-	refuted	the free form fits its slot of the jump table (chance 0.12%)
+0x095750	ingameicon	?InGameIcon@@YAHPAVCDynamic@@@Z	-	CInGameIcon	-	refuted	the free form fits its slot of the jump table (chance 0.45%), a logic function that SerialObjectFactory registers
+0x095890	ingameicon	?InGameText@@YAHPAVCDynamic@@@Z	-	CInGameIcon	-	refuted	the free form fits its slot of the jump table (chance 0.59%), a logic function that SerialObjectFactory registers
+0x0959d0	ingameicon	?ToyPeek@@YAHPAVCDynamic@@@Z	-	CInGameIcon	-	refuted	the free form fits its slot of the jump table (chance 0.20%), a logic function that SerialObjectFactory registers
+0x099d10	initlevel	?InitLevel@@YAHH@Z	CSetList	CInitLevel	-	refuted	the free form fits its slot of the jump table (chance 1.26%)
+0x09b770	leveltimer	?LevelTime@@YAHPAVCDynamic@@@Z	-	CLevelTime	-	refuted	the free form fits its slot of the jump table (chance 0.84%), a logic function that SerialObjectFactory registers
+0x09cdc0	lightfx	?LightFx@@YAHPAVCDynamic@@@Z	-	CLightFx	-	refuted	the free form fits its slot of the jump table (chance 0.59%), a logic function that SerialObjectFactory registers
+0x09fe10	mapmgr	?SetVersionRect@@YAXXZ	CMapMgr	-	-	refuted	the initializer of a file-scope rectangle, no jump: file static
+0x0a9a40	visualandmarkerlogic	?AniCycle@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.22%), a logic function that SerialObjectFactory registers
+0x0a9b80	visualandmarkerlogic	?SingleFrameMessage@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 1.26%), a logic function that SerialObjectFactory registers
+0x0a9cc0	visualandmarkerlogic	?DoNothing@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.22%), a logic function that SerialObjectFactory registers
+0x0a9e00	visualandmarkerlogic	?DoNothingNormal@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.77%), a logic function that SerialObjectFactory registers
+0x0a9f60	visualandmarkerlogic	?SimpleAnimation@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.57%), a logic function that SerialObjectFactory registers
+0x0aa0a0	visualandmarkerlogic	?MenuSparkle@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 1.16%), a logic function that SerialObjectFactory registers
+0x0aa1e0	visualandmarkerlogic	?FrontCandy@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 1.19%), a logic function that SerialObjectFactory registers
+0x0aa320	visualandmarkerlogic	?BehindCandy@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.99%), a logic function that SerialObjectFactory registers
+0x0aa460	visualandmarkerlogic	?FrontCandyAni@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.15%), a logic function that SerialObjectFactory registers
+0x0aa5a0	visualandmarkerlogic	?BehindCandyAni@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.52%), a logic function that SerialObjectFactory registers
+0x0aa6e0	visualandmarkerlogic	?EyeCandy@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.12%), a logic function that SerialObjectFactory registers
+0x0aa820	visualandmarkerlogic	?EyeCandyAni@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.30%), a logic function that SerialObjectFactory registers
+0x0aa960	visualandmarkerlogic	?WayPoint@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.25%), a logic function that SerialObjectFactory registers
+0x0aaaa0	visualandmarkerlogic	?SingleAnimation@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.97%), a logic function that SerialObjectFactory registers
+0x0aabe0	visualandmarkerlogic	?GuardPoint@@YAHPAVCDynamic@@@Z	-	CAniCycle	-	refuted	the free form fits its slot of the jump table (chance 0.37%), a logic function that SerialObjectFactory registers
+0x0ae360	visualandmarkerlogic	?GameIconFlashEffect@@YAHPAVCDynamic@@@Z	CMenuSparkle	CWayPoint	-	refuted	registered by address as a logic function, as its fourteen siblings of the file
+0x0af0a0	hazardlogic	?RollingBall@@YAHPAVCDynamic@@@Z	-	CRollingBall	-	refuted	the free form fits its slot of the jump table (chance 0.57%), a logic function that SerialObjectFactory registers
+0x0af1e0	hazardlogic	?SpotLight@@YAHPAVCDynamic@@@Z	-	CRollingBall	-	refuted	the free form fits its slot of the jump table (chance 0.12%), a logic function that SerialObjectFactory registers
+0x0af320	hazardlogic	?KitchenSlime@@YAHPAVCDynamic@@@Z	-	CRollingBall	-	refuted	the free form fits its slot of the jump table (chance 0.32%), a logic function that SerialObjectFactory registers
+0x0af460	hazardlogic	?PathHazard@@YAHPAVCDynamic@@@Z	-	CRollingBall	-	refuted	the free form fits its slot of the jump table (chance 0.74%), a logic function that SerialObjectFactory registers
+0x0af5a0	hazardlogic	?RainCloud@@YAHPAVCDynamic@@@Z	-	CRollingBall	-	refuted	the free form fits its slot of the jump table (chance 1.34%), a logic function that SerialObjectFactory registers
+0x0af6e0	hazardlogic	?UFO@@YAHPAVCDynamic@@@Z	-	CRollingBall	-	refuted	the free form fits its slot of the jump table (chance 0.27%), a logic function that SerialObjectFactory registers
+0x0b7b10	multi	?Multi_ServiceDlg@@YGHPAUHWND__@@IIJ@Z	CMulti	CMulti	-	refuted	the free form fits its slot of the jump table (chance 0.57%)
+0x0b8020	multi	?Multi_JoinDlg@@YGHPAUHWND__@@IIJ@Z	CMulti	CMulti	-	refuted	the free form fits its slot of the jump table (chance 0.30%)
+0x0b89e0	multi	?FillSessionList@@YAXPAUHWND__@@PAVCNetMgr@@@Z	CMultiStartDlg	CMulti	CMulti::FillSessionList	proven	lane names5: public static member, name and class fit the slot: CMulti::FillSessionList
+0x0b8af0	multi	?Multi_UpdateSelection@@YAXPAUHWND__@@0@Z	CMultiStartDlg	CMulti	-	refuted	the free form fits its slot of the jump table (chance 0.27%)
+0x0bd4c0	multi	?FileLogNoOp@@YAXXZ	CMulti	-	-	open	void without arguments, no caller in any of the seven builds: nothing can tell
+0x0bd4e0	multi	?FileLogNoOpNext@@YAXXZ	CMulti	-	-	open	void without arguments, no caller in any of the seven builds: nothing can tell
+0x0bf530	multimgr	?AllocateNetFrame@@YAPAUNetFrame@@H@Z	CMultiMgr	CMultiMgr	-	open	external, between two members, called from CMultiPlayer only: a static member is likely; the name of its structure is not known, so the slot cannot say
+0x0bf580	multimgr	?RecycleNetFrame@@YAXPAUNetFrame@@@Z	CMultiMgr	CMultiMgr	-	open	external, between two members, called from CMultiPlayer only: a static member is likely; the name of its structure is not known, so the slot cannot say
+0x0bfb20	multimgr	?NoopSync@@YAXPAVCGruntzCommand@@@Z	CMultiMgr	CMultiMgr	-	refuted	no jump in retail: a file static
+0x0c1a10	multistartdlg	?MultiMapComboEditProc@@YGJPAUHWND__@@IIJ@Z	CMultiStartDlg	CMultiStartDlg	-	refuted	no jump in retail: a file static
+0x0c5630	objectdropper	?ObjectDropper@@YAHPAVCDynamic@@@Z	-	CObjectDropper	-	refuted	the free form fits its slot of the jump table (chance 0.27%), a logic function that SerialObjectFactory registers
+0x0c5770	objectdropper	?DroppedObject@@YAHPAVCDynamic@@@Z	-	CObjectDropper	-	refuted	the free form fits its slot of the jump table (chance 0.20%), a logic function that SerialObjectFactory registers
+0x0c58b0	objectdropper	?DroppedObjectShadow@@YAHPAVCDynamic@@@Z	-	CObjectDropper	-	refuted	the free form fits its slot of the jump table (chance 0.12%), a logic function that SerialObjectFactory registers
+0x0daaa0	playerslot	?FillColorCombo@@YAHPAUHWND__@@HH@Z	CPlayerSlot	CPlayerSlot	CPlayerSlot::FillColorListBox	proven	lane names5: public static member, name and class fit the slot; found a second time here without knowing it
+0x0dabc0	playerslot	?FillDifficultyCombo@@YAHPAUHWND__@@HH@Z	CPlayerSlot	CPlayerSlot	CPlayerSlot::FillSkillListBox	proven	lane names5: public static member, name and class fit the slot; found a second time here without knowing it
+0x0db050	playerslot	?GetColorName@@YA?AVCString@@HH@Z	CPlayerSlot	CPlayerSlot	CPlayerSlot::GetColorString	proven	lane names5: public static member, name and class fit the slot; found a second time here without knowing it
+0x0db110	playerslot	?GetDifficultyName@@YA?AVCString@@HH@Z	CPlayerSlot	CPlayerSlot	CPlayerSlot::GetSkillString	proven	lane names5: public static member, name and class fit the slot; found a second time here without knowing it
+0x0db1d0	playerslot	?ResetPlayerColorAvailability@@YAXXZ	CPlayerSlot	CPlayerSlot	CPlayerSlot::ResetColorAvail	proven	lane names5: public static member, name and class fit the slot; found a second time here without knowing it
+0x0db280	playerslot	?FindAvailablePlayerColor@@YA?AW4ColorTint@@XZ	CPlayerSlot	CPlayerSlot	CPlayerSlot::FindFreeColor	proven	lane names5: public static member, name and class fit the slot; found a second time here without knowing it
+0x0db2b0	playerslot	?SetPlayerColorAvailable@@YAXW4ColorTint@@H@Z	CPlayerSlot	CPlayerSlot	CPlayerSlot::SetColorAvail	proven	lane names5: public static member, name and class fit the slot; found a second time here without knowing it
+0x0db2d0	playerslot	?IsPlayerColorAvailable@@YAHW4ColorTint@@@Z	CPlayerSlot	CPlayerSlot	CPlayerSlot::IsColorAvail	proven	lane names5: public static member, name and class fit the slot; found a second time here without knowing it
+0x0de8a0	projectile	?Projectile@@YAHPAVCDynamic@@@Z	-	CProjectile	-	refuted	the free form fits its slot of the jump table (chance 0.67%), a logic function that SerialObjectFactory registers
+0x0de9e0	projectile	?Boomerang@@YAHPAVCDynamic@@@Z	-	CProjectile	-	refuted	the free form fits its slot of the jump table (chance 0.52%), a logic function that SerialObjectFactory registers
+0x0deb20	projectile	?TimeBomb@@YAHPAVCDynamic@@@Z	-	CProjectile	-	refuted	the free form fits its slot of the jump table (chance 0.30%), a logic function that SerialObjectFactory registers
+0x0e5700	savemgr	?SlotFileExists@@YAHPAUSaveSlot@@@Z	CSaveMgr	CSaveMgr	-	open	external, between two members; its dialog callers hold a slot and no manager: a static member is likely; the name of the slot structure is not known
+0x0f0db0	gruntgooberzstep	?IsPuddleAt@@YAHHH@Z	-	CGrunt	-	open	cdecl, one caller, stands in front of the only member of its file; no name fits free or static
+0x0fb660	statichazard	?StaticHazard@@YAHPAVCDynamic@@@Z	-	CStaticHazard	-	refuted	the free form fits its slot of the jump table (chance 0.42%), a logic function that SerialObjectFactory registers
+0x10c0f0	statusbarspriteacts	?StatusBarSprite@@YAHPAVCDynamic@@@Z	-	CStatusBarSprite	-	refuted	the free form fits its slot of the jump table (chance 0.20%), a logic function that SerialObjectFactory registers
+0x10cb10	tiletrigger	?TileTrigger@@YAHPAVCDynamic@@@Z	-	CWarpStonePad	-	refuted	the free form fits its slot of the jump table (chance 0.69%), a logic function that SerialObjectFactory registers
+0x10cc50	tiletrigger	?TileTriggerSwitch@@YAHPAVCDynamic@@@Z	-	CWarpStonePad	-	refuted	the free form fits its slot of the jump table (chance 0.17%), a logic function that SerialObjectFactory registers
+0x10cd90	tiletrigger	?TileSecretTrigger@@YAHPAVCDynamic@@@Z	-	CWarpStonePad	-	refuted	the free form fits its slot of the jump table (chance 0.30%), a logic function that SerialObjectFactory registers
+0x10ced0	tiletrigger	?GiantRock@@YAHPAVCDynamic@@@Z	-	CWarpStonePad	-	refuted	the free form fits its slot of the jump table (chance 1.19%), a logic function that SerialObjectFactory registers
+0x10d010	tiletrigger	?CoveredPowerup@@YAHPAVCDynamic@@@Z	-	CWarpStonePad	-	refuted	the free form fits its slot of the jump table (chance 0.59%), a logic function that SerialObjectFactory registers
+0x10d150	tiletrigger	?TileTriggerTransition@@YAHPAVCDynamic@@@Z	-	CWarpStonePad	-	refuted	the free form fits its slot of the jump table (chance 1.14%), a logic function that SerialObjectFactory registers
+0x10d290	tiletrigger	?CheckpointTrigger@@YAHPAVCDynamic@@@Z	-	CWarpStonePad	-	refuted	the free form fits its slot of the jump table (chance 0.17%), a logic function that SerialObjectFactory registers
+0x10d3d0	tiletrigger	?Brickz@@YAHPAVCDynamic@@@Z	-	CWarpStonePad	-	refuted	the free form fits its slot of the jump table (chance 0.15%), a logic function that SerialObjectFactory registers
+0x10d510	tiletrigger	?WarpStonePad@@YAHPAVCDynamic@@@Z	-	CWarpStonePad	-	refuted	the free form fits its slot of the jump table (chance 0.22%), a logic function that SerialObjectFactory registers
+0x114480	toobspikez	?ToobSpikez@@YAHPAVCDynamic@@@Z	-	CToobSpikez	-	refuted	the free form fits its slot of the jump table (chance 0.35%), a logic function that SerialObjectFactory registers
+0x118310	gameinfo	?ValidateGameTime@@YAHPAUCUserScore@@@Z	CUser	CUser	-	open	external, between two members, called from CUser only: a static member is likely; the name of the score structure is not known
+0x118330	gameinfo	?BuildGameDate@@YAHPAUCUserScore@@@Z	CUser	CUser	-	open	external, between two members, called from CUser only: a static member is likely; the name of the score structure is not known
+0x119620	gruntvoice	?GruntVoice@@YAHPAVCDynamic@@@Z	-	CGruntVoice	-	refuted	the free form fits its slot of the jump table (chance 0.30%), a logic function that SerialObjectFactory registers
+0x119760	gruntvoice	?VoiceTrigger@@YAHPAVCDynamic@@@Z	-	CGruntVoice	-	refuted	the free form fits its slot of the jump table (chance 0.17%), a logic function that SerialObjectFactory registers
+0x132fc0	dinmgr2	?DinEnumJoystickCallback@@YGHPBUDIDEVICEINSTANCEA@@PAX@Z	CDirectInputMgr	CDirectInputMgr	-	refuted	a callback of DirectX: stdcall because the SDK asks for it, never called by name
+0x133560	dinmgr2reporterror	?SetDInputReportModes@@YAXHHHH@Z	-	CDirectInputMgr	-	open	head of the file; its siblings in the drawing and sound libraries are alike; nobody calls it
+0x135110	dsndmgr	?ConvertVolumeToPercent@@YAHH@Z	CDirectSoundMgr	CDirectSoundMgr	CDirectSoundMgr::ConvertVolumeToPercent	inferred	between two static members of CDirectSoundMgr and the inverse of the one in front of it; called from CDirectSoundBuffer
+0x137110	dsndmgr	?ParseWaveChunks@@YAHPAXPAPAUtWAVEFORMATEX@@PAPAEPAI@Z	SoundVolumeRamp	CDirectSoundMgr	-	refuted	the DirectX SDK sample function DSParseWaveResource nearly word for word, a free function there
+0x13df30	gamemgr	?WaitKeyEdge@@YAXHH@Z	CGameMgr	-	-	open	tail of the file, dead code; a loop over GetAsyncKeyState that needs no object
+0x13e9a0	dirsurf	?EnumAttachedSurfacesCallback@@YGJPAUIDirectDrawSurface@@PAU_DDSURFACEDESC@@PAX@Z	CDirectDrawSurface	CDirectDrawSurface	-	refuted	a callback of DirectX: stdcall because the SDK asks for it, never called by name
+0x13f740	dirsurf	?BuildColorChannelTables@@YAXXZ	CDirectDrawSurface	CDirectDrawSurface	CDirectDrawSurface::BuildColorChannelTables	inferred	between two members; called from two other classes, so no private helper; fills the tables the blits of CDirectDrawSurface read
+0x1413d0	ddrawmgrreporterror	?SetDDrawReportModes@@YAXHHHH@Z	-	CDirectDrawMgr	-	open	head of the file; its three siblings in the input and sound libraries are alike; nobody calls it
+0x141cb0	ddrawmgr	?DDrawLogLine@@YAXPADZZ	-	CDirectDrawMgr	-	refuted	variable arguments, a log call of the whole library at the head of the file
+0x143390	ddrawmgr	?DdEnumModesCallback@@YGJPAU_DDSURFACEDESC@@PAX@Z	CDirectDrawMgr	CDirectDrawMgr	-	refuted	a callback of DirectX: stdcall because the SDK asks for it, never called by name
+0x1437e0	ddrawmgr	?SetSurfaceRestoreHandler@@YAXP6AHXZ@Z	CDirectDrawMgr	CDirectDrawMgr	CDirectDrawMgr::SetSurfaceRestoreHandler	inferred	between two members; called from CWap, which has no need of an object; the class has other static members (ReportError)
+0x1437f0	ddrawmgr	?RestoreLostSurfaces@@YAHXZ	CDirectDrawMgr	CDirectDrawMgr	CDirectDrawMgr::RestoreLostSurfaces	inferred	between two members; the other half of the handler pair; called from CDirectDrawSurface
+0x143880	ddrawmgr	?CreateDirectDrawVia@@YGHPAU_GUID@@PAD1PAX@Z	CDirectDrawMgr	CDirectDrawMgr	-	refuted	a callback of DirectX: stdcall because the SDK asks for it, never called by name
+0x148720	dirpal	?ClearSystemPalette@@YAHXZ	CDDPalette	CDDPalette	CDDPalette::ClearSystemPalette	inferred	between two members; the surviving CDibPal of the same library family has it as a static member
+0x14dcf0	ddrawshadeblit	?SetDefaultShadeTable@@YAXPAUCShadeTable@@W4ShadeMode@@@Z	CDDrawShadeBlit	CDDrawShadeBlit	CDDrawShadeBlit::SetDefaultShadeTable	inferred	between two members; sets the tables that Select, the next member, falls back on; called from CLightMgr
+0x14fcc0	shadetablecache	?RgbToHsv@@YA?AUColorHSV@@K@Z	CShadeTableCache	-	-	open	cdecl, called by two members of CShadeTableCache only: a private helper
+0x1782d0	netmgr	?NetEnumProviderCallback@@YGHPAU_GUID@@PADKKPAX@Z	CNetMgr	CNetMgr	-	refuted	a callback of DirectX: stdcall because the SDK asks for it, never called by name
+0x1786a0	netmgr	?NetEnumSessionCallback@@YGHPBUDPSESSIONDESC2@@PAKKPAX@Z	CNetMgr	CNetMgr	-	refuted	a callback of DirectX: stdcall because the SDK asks for it, never called by name
+0x178b00	netmgr	?NetEnumPlayerCallback@@YGHKKPBUDPNAME@@KPAX@Z	CNetMgr	CNetMgr	-	refuted	a callback of DirectX: stdcall because the SDK asks for it, never called by name
+0x184d50	dprintf	?dprintfmonoincline@@YAXXZ	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184db0	dprintf	?dprintfmonoclrscr@@YAXXZ	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184de0	dprintf	?dprintfmonoprint@@YAXPAD@Z	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184df0	dprintf	?dprintfdoprint@@YAXPAD@Z	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184e00	dprintf	?dprintf@@YAXPADZZ	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184e60	dprintf	?dprintf@@YAXHHPADZZ	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184ed0	dprintf	?dprintf@@YAXIPADZZ	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184f30	dprintf	?dprintf@@YAXIHHPADZZ	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184fb0	dprintf	?dgotoxy@@YAXHH@Z	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184fd0	dprintf	?dgotoxy@@YAXIHH@Z	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184fe0	dprintf	?dclrscr@@YAXXZ	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
+0x184ff0	dprintf	?dclrscr@@YAXI@Z	dprintfExcludeRegions	dprintfinittype	-	refuted	surviving source or an operator: free
