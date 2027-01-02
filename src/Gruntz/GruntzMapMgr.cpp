@@ -239,52 +239,50 @@ b32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
 
 RVA(0x00081e10, 0x1a7)
 b32 CGruntzMapMgr::FindPathWithEndpointOverrides(
-    i32 startX,
-    i32 startY,
-    i32 goalX,
-    i32 goalY,
+    CPoint start,
+    CPoint goal,
     CPtrList* outPath,
     i32 clearEndpointFlags,
     i32 blockedMask,
     i32 passableMask
 ) {
-    if (static_cast<u32>(startX) >= GetWidth() || static_cast<u32>(startY) >= GetHeight()
-        || static_cast<u32>(goalX) >= GetWidth() || static_cast<u32>(goalY) >= GetHeight()) {
+    if (static_cast<u32>(start.x) >= GetWidth() || static_cast<u32>(start.y) >= GetHeight()
+        || static_cast<u32>(goal.x) >= GetWidth() || static_cast<u32>(goal.y) >= GetHeight()) {
         return false;
     }
-    b32 goalWasOccupied = (CellFlagsAtUnchecked(goalX, goalY) & IDX(CELL_FLAG_OCCUPIED)) != 0;
-    i32 savedStartOccupantId = m_rows[startY][startX].m_occupantId;
-    i32 savedGoalOccupantId = m_rows[goalY][goalX].m_occupantId;
-    i32 savedStartFlags = CellFlagsAtUnchecked(startX, startY);
-    i32 savedGoalFlags = CellFlagsAtUnchecked(goalX, goalY);
+    b32 goalWasOccupied = (CellFlagsAtUnchecked(goal.x, goal.y) & IDX(CELL_FLAG_OCCUPIED)) != 0;
+    i32 savedStartOccupantId = m_rows[start.y][start.x].m_occupantId;
+    i32 savedGoalOccupantId = m_rows[goal.y][goal.x].m_occupantId;
+    i32 savedStartFlags = CellFlagsAtUnchecked(start.x, start.y);
+    i32 savedGoalFlags = CellFlagsAtUnchecked(goal.x, goal.y);
     if (goalWasOccupied != false) {
-        CellFlagsAtUnchecked(goalX, goalY) &= ~IDX(CELL_FLAG_OCCUPIED);
+        CellFlagsAtUnchecked(goal.x, goal.y) &= ~IDX(CELL_FLAG_OCCUPIED);
     }
 
-    m_rows[startY][startX].m_occupantId = GRUNT_IDENTITY_NONE;
-    m_rows[goalY][goalX].m_occupantId = GRUNT_IDENTITY_NONE;
+    m_rows[start.y][start.x].m_occupantId = GRUNT_IDENTITY_NONE;
+    m_rows[goal.y][goal.x].m_occupantId = GRUNT_IDENTITY_NONE;
     m_edgeMask = blockedMask & IDX(CELL_FLAG_OCCUPIED);
     if (clearEndpointFlags != 0) {
-        CellFlagsAtUnchecked(startX, startY) = 0;
-        CellFlagsAtUnchecked(goalX, goalY) = 0;
+        CellFlagsAtUnchecked(start.x, start.y) = 0;
+        CellFlagsAtUnchecked(goal.x, goal.y) = 0;
     }
     blockedMask = CMapMgr::FindPath(
-        CPoint(startX, startY),
-        CPoint(goalX, goalY),
+        start,
+        goal,
         outPath,
         blockedMask,
         IDX(CELL_FLAG_NO_DIAGONAL),
         passableMask
     );
     m_edgeMask = 0;
-    m_rows[startY][startX].m_occupantId = savedStartOccupantId;
-    m_rows[goalY][goalX].m_occupantId = savedGoalOccupantId;
+    m_rows[start.y][start.x].m_occupantId = savedStartOccupantId;
+    m_rows[goal.y][goal.x].m_occupantId = savedGoalOccupantId;
     if (clearEndpointFlags != 0) {
-        CellFlagsAtUnchecked(startX, startY) = savedStartFlags;
-        CellFlagsAtUnchecked(goalX, goalY) = savedGoalFlags;
+        CellFlagsAtUnchecked(start.x, start.y) = savedStartFlags;
+        CellFlagsAtUnchecked(goal.x, goal.y) = savedGoalFlags;
     }
     if (goalWasOccupied != false) {
-        CellFlagsAtUnchecked(goalX, goalY) |= IDX(CELL_FLAG_OCCUPIED);
+        CellFlagsAtUnchecked(goal.x, goal.y) |= IDX(CELL_FLAG_OCCUPIED);
     }
     return blockedMask;
 }

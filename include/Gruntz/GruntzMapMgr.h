@@ -23,34 +23,13 @@ public:
 
     b32 Init(unsigned long width, unsigned long height);
     b32 FindPathWithEndpointOverrides(
-        i32 startX,
-        i32 startY,
-        i32 goalX,
-        i32 goalY,
+        CPoint start,
+        CPoint goal,
         CPtrList* outPath,
         b32 clearEndpointFlags,
         i32 blockedMask,
         i32 passableMask
     );
-    b32 FindPathWithEndpointOverrides(
-        POINT start,
-        POINT goal,
-        CPtrList* outPath,
-        b32 clearEndpointFlags,
-        i32 blockedMask,
-        i32 passableMask
-    ) {
-        return FindPathWithEndpointOverrides(
-            start.x,
-            start.y,
-            goal.x,
-            goal.y,
-            outPath,
-            clearEndpointFlags,
-            blockedMask,
-            passableMask
-        );
-    }
     b32 UpdateDiagonals(CGruntzMgr* unused);
     b32 IsDirectPath(i32 x0, i32 y0, i32 x1, i32 y1);
 

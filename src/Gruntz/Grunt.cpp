@@ -3652,15 +3652,12 @@ void CGrunt::StopAllLoopingSounds() {
     STOP_GRUNT_LOOP_SOUNDS;
 }
 
-// @early-stop
-// Retail adds dx and the target's x on every pass of the inner loop, ours counts the column up
-// beside dx. cl adds them where dx has as many uses in the loop as the column; ours has one less.
 RVA(0x00057db0, 0x8f8)
 b32 CGrunt::FindAltPath() {
     CGruntzMapMgr* map = g_pGruntzMgr->GetMapMgr();
 
     CPtrList* route = GetCoordList();
-    if (CoordsEmpty()) {
+    if (route->IsEmpty()) {
         return true;
     }
 
@@ -3685,10 +3682,8 @@ b32 CGrunt::FindAltPath() {
 
                 CPtrList detour(10);
                 b32 found = map->FindPathWithEndpointOverrides(
-                    start.x,
-                    start.y,
-                    step->x,
-                    step->y,
+                    start,
+                    *step,
                     &detour,
                     true,
                     m_blockedMask | IDX(CELL_FLAG_OCCUPIED),
@@ -3743,9 +3738,7 @@ b32 CGrunt::FindAltPath() {
                 if (dy == 0 && dx == 0) {
                     continue;
                 }
-                CPoint tile(target.x + dx, target.y + dy);
-
-                i32 flags = map->CellFlagsAt(tile.x, tile.y);
+                i32 flags = map->CellFlagsAt(target.x + dx, target.y + dy);
                 if (!IsCellPassable(
                         flags,
                         m_blockedMask
@@ -3755,15 +3748,17 @@ b32 CGrunt::FindAltPath() {
                     continue;
                 }
                 CPtrList detour(10);
-                b32 found = map->FindPathWithEndpointOverrides(
-                    start,
-                    tile,
-                    &detour,
-                    false,
-                    m_blockedMask | IDX(CELL_FLAG_OCCUPIED | CELL_FLAG_OBJECT | CELL_FLAG_DEATH),
-                    m_passableMask
-                );
-                if (found != false) {
+                CPoint tile = target + CPoint(dx, dy);
+                if (map->FindPathWithEndpointOverrides(
+                        start,
+                        tile,
+                        &detour,
+                        false,
+                        m_blockedMask
+                            | IDX(CELL_FLAG_OCCUPIED | CELL_FLAG_OBJECT | CELL_FLAG_DEATH),
+                        m_passableMask
+                    )
+                    != false) {
 
                     if (!detour.IsEmpty()) {
                         RECYCLE_HEAD_COORD(detour)

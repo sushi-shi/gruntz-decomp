@@ -1279,18 +1279,16 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
         if (unit->ResolveEquippedToolType(er) == PICKUP_SPRING) {
             flags = BATTLEZ_ROUTE_SPRING_TRAVERSAL;
         }
-        if (m_mapMgr->FindPathWithEndpointOverrides(
-                center.x,
-                center.y,
-                coord->x,
-                coord->y,
-                &list,
-                true,
-                BATTLEZ_BLOCKED_TERRAIN
-                    | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_OCCUPIED),
-                flags
-            ) == false
-            || list.IsEmpty()) {
+        b32 found = m_mapMgr->FindPathWithEndpointOverrides(
+            center,
+            *coord,
+            &list,
+            true,
+            BATTLEZ_BLOCKED_TERRAIN
+                | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_OCCUPIED),
+            flags
+        );
+        if (found == false || list.IsEmpty()) {
             iter++;
             continue;
         }
@@ -1300,7 +1298,8 @@ b32 CCompConAI::RepathAroundBlockedTiles(CGrunt* unit) {
             continue;
         }
         while (node != NULL) {
-            list.AddTail(g_coordPool.PopCopy(*static_cast<CPoint*>(coordList->GetNext(node))));
+            CPoint* rest = static_cast<CPoint*>(coordList->GetNext(node));
+            list.AddTail(g_coordPool.PopCopy(*rest));
         }
 
         unit->DeletePathList();
@@ -1907,10 +1906,8 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                         if (!(rowCell->m_flags & IDX(CELL_FLAG_OCCUPIED))) {
                             CPoint start = g->GetScreenTile();
                             if (m_mapMgr->FindPathWithEndpointOverrides(
-                                    start.x,
-                                    start.y,
-                                    scanCol,
-                                    scan.top,
+                                    start,
+                                    CPoint(scanCol, scan.top),
                                     &path,
                                     false,
                                     IDX(CELL_FLAG_SOLID | CELL_FLAG_DEATH | CELL_FLAG_WATER
@@ -2145,7 +2142,7 @@ RVA_DYNINIT(0x0002d7e0, 0x1, g_battlezClaimTarget)
 DATA(0x0022b730)
 CPoint g_battlezClaimTarget;
 
-inline void CCompConAI::SetClaimTarget(POINT cell) {
+inline void CCompConAI::SetClaimTarget(CPoint cell) {
     g_battlezClaimSearchActive = false;
     g_battlezClaimTarget = cell;
 }
@@ -2155,7 +2152,7 @@ static inline b32 CanClaimDiagonal(const CMapMgr* grid, i32 x, i32 y) {
 }
 
 RVA(0x0002d800, 0x605)
-void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupied) {
+void CCompConAI::ClaimTilesAround(CGrunt* unit, CPoint cell, b32 requireUnoccupied) {
     if (g_battlezClaimSearchActive == false) {
         return;
     }
@@ -2236,44 +2233,53 @@ void CCompConAI::ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupie
 
     m_mapMgr->m_rows[cell.y][cell.x].m_flags |= IDX(CELL_FLAG_CLAIM_VISITED);
 
+    CPoint next;
     i32 left = cell.x - 1;
     i32 right = cell.x + 1;
     i32 above = cell.y - 1;
     i32 below = cell.y + 1;
     if (static_cast<u32>(left) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(left, cell.y)) {
-        POINT next = {left, cell.y};
+        next.x = left;
+        next.y = cell.y;
         ClaimTilesAround(unit, next, requireUnoccupied);
     }
     if (static_cast<u32>(right) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(right, cell.y)) {
-        POINT next = {right, cell.y};
+        next.x = right;
+        next.y = cell.y;
         ClaimTilesAround(unit, next, requireUnoccupied);
     }
     // Retail bug: the rows, too, are held against the width of the map. On a map that is higher
     // than wide the lower part is never searched, and on one that is wider than high the search
     // can leave the map.
     if (static_cast<u32>(above) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(cell.x, above)) {
-        POINT next = {cell.x, above};
+        next.x = cell.x;
+        next.y = above;
         ClaimTilesAround(unit, next, requireUnoccupied);
     }
     if (static_cast<u32>(below) < m_mapMgr->m_width && m_mapMgr->IsClaimCandidate(cell.x, below)) {
-        POINT next = {cell.x, below};
+        next.x = cell.x;
+        next.y = below;
         ClaimTilesAround(unit, next, requireUnoccupied);
     }
     if (CanClaimDiagonal(m_mapMgr, right, above)) {
-        POINT next = {right, above};
+        next.x = right;
+        next.y = above;
         ClaimTilesAround(unit, next, requireUnoccupied);
     }
     if (CanClaimDiagonal(m_mapMgr, right, below)) {
-        POINT next = {right, below};
+        next.x = right;
+        next.y = below;
         ClaimTilesAround(unit, next, requireUnoccupied);
     }
     if (CanClaimDiagonal(m_mapMgr, left, below)) {
-        POINT next = {left, below};
+        next.x = left;
+        next.y = below;
         ClaimTilesAround(unit, next, requireUnoccupied);
     }
 
     if (CanClaimDiagonal(m_mapMgr, left, above)) {
-        POINT next = {left, above};
+        next.x = left;
+        next.y = above;
         ClaimTilesAround(unit, next, requireUnoccupied);
     }
 }
@@ -2290,8 +2296,7 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, CPoint cell, b32 requireUnoccupie
         bottom + 8
     );
     m_mapMgr->SetClipRect(&box);
-    // Byte-evidenced: the tile goes over whole, without a copy of its halves.
-    ClaimTilesAround(unit, reinterpret_cast<POINT&>(cell), requireUnoccupied);
+    ClaimTilesAround(unit, cell, requireUnoccupied);
     b32 searching = g_battlezClaimSearchActive;
     if (searching == false) {
         cell = unit->GetFinalDestination();
@@ -2511,10 +2516,8 @@ b32 CCompConAI::SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, CPoint tile
                 CPtrList list(10);
                 CPoint oc = cand->GetCurLocation();
                 if (m_mapMgr->FindPathWithEndpointOverrides(
-                        oc.x,
-                        oc.y,
-                        target.x,
-                        target.y,
+                        oc,
+                        target,
                         &list,
                         true,
                         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_PYRAMID_OR_BRIDGE),
@@ -2757,10 +2760,8 @@ b32 CCompConAI::RouteUnitTo(
     }
     CPoint start = unit->GetCurLocation();
     if (m_mapMgr->FindPathWithEndpointOverrides(
-            start.x,
-            start.y,
-            goalCol,
-            goalRow,
+            start,
+            CPoint(goalCol, goalRow),
             &list,
             clearEndpointFlags,
             blockedMask,

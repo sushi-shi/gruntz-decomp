@@ -121,8 +121,8 @@ public:
 
     b32 ValidateUnitPath(CGrunt* unit);
 
-    void ClaimTilesAround(CGrunt* unit, POINT cell, b32 requireUnoccupied);
-    static void SetClaimTarget(POINT cell);
+    void ClaimTilesAround(CGrunt* unit, CPoint cell, b32 requireUnoccupied);
+    static void SetClaimTarget(CPoint cell);
     b32 SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, CPoint tile);
     b32 RouteToLinkedSwitch(CGrunt* unit, CPoint tile);
     CGrunt* PickRandomIdleUnit(i32 unused);
