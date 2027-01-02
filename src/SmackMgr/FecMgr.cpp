@@ -2,8 +2,9 @@
 
 #include <rva.h>
 
+#include <SmackMgr/FecMgr.h>
+
 #include <Ints.h>
-#include <Io/FecMgr.h>
 
 #include <direct.h>
 #include <stdio.h>

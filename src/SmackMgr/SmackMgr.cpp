@@ -8,11 +8,11 @@
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Ints.h>
-#include <Io/FecMgr.h>
 #include <Io/SmackMgr.h>
 #include <Io/SmackMgrInline.h>
 #include <RectMacros.h>
 #include <SafeDelete.h>
+#include <SmackMgr/FecMgr.h>
 #include <Wap32/ScreenGeometry.h>
 
 #include <ddraw.h>

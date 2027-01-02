@@ -6,7 +6,7 @@
 #include <DDrawMgr/ColorDepth.h>
 #include <Enums.h>
 #include <Ints.h>
-#include <Io/FecMgr.h>
+#include <SmackMgr/FecMgr.h>
 #include <Wap32/Object.h>
 
 #include <ddraw.h>

@@ -7,7 +7,7 @@
 #include <ButeMgr/ButeMgr.h>
 #include <CryptMgr/BitStreamBlowfish.h>
 #include <CryptMgr/Blowfish.h>
-#include <Io/FecMgr.h>
+#include <SmackMgr/FecMgr.h>
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <ShadeBlit/DDrawShadeBlit.h>
