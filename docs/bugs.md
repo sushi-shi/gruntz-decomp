@@ -200,6 +200,9 @@ grep -rn "Retail bug:" src include
 - **The sounds are too loud or too soft after loading.** Only the looping ones
   take the volume of the saved game. (`Load`,
   [GruntzMgr.cpp](../src/Gruntz/GruntzMgr.cpp))
+- **A saved custom level of Questz does not load out of a Battlez game.** After one
+  of the game's own Battlez levels the file is looked for among those.
+  (`OnCommand`, [GruntzMgr.cpp](../src/Gruntz/GruntzMgr.cpp))
 - **The window about a saved game keeps the computer busy** when there is no
   picture of the level. (`SaveMgr_InfoDlg`,
   [SaveGameDialogs.cpp](../src/Gruntz/SaveGameDialogs.cpp))
