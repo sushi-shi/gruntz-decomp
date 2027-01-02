@@ -8,7 +8,7 @@ from collections import Counter
 from gruntz.core.paths import BUILD, retail_exe
 from gruntz.sibling import builds as cfg
 from gruntz.sibling import functions as fns
-from gruntz.sibling import listing, shape, tables
+from gruntz.sibling import listing, search, shape, tables
 from gruntz.sibling.codes import Codes
 from gruntz.sibling.image import ImageError, Program
 from gruntz.sibling.mask import MIN_COMPARE, find_all, matches_at
@@ -129,6 +129,15 @@ def _describe(row: dict) -> str:
     return f"{s:<10} {at}"
 
 
+def _never_searched(instructions: int) -> str:
+    """What to say of a function that is too short to be looked for."""
+    if instructions >= search.MIN_INSTRUCTIONS:
+        return ""
+    return (f"  {instructions} instructions: a function of fewer than {search.MIN_INSTRUCTIONS} is "
+            "only looked for by its exact bytes, never by shape or content, so a build may "
+            "hold another version of it that is not listed")
+
+
 def find(args) -> int:
     ref, functions, have, rows = _tables(args)
     try:
@@ -149,11 +158,8 @@ def find(args) -> int:
         print(f"  {b.key:<{width}}  {b.family:<8}  {b.linked}  {_describe(row)}")
         if row["s"] in tables.SECOND and row["nums"]:
             print(f"  {'':<{width}}  {shape.summary(_numbers(row))}")
-    count = len(Codes(ref, {fn.rva: fn.size}, [fn.rva]).insns(fn.rva))
-    if count < search.MIN_INSTRUCTIONS:
-        print(f"  {count} instructions: a function of fewer than {search.MIN_INSTRUCTIONS} is "
-              "only looked for by its exact bytes, never by shape or content, so a build "
-              "may hold another version of it that is not listed")
+    if note := _never_searched(len(Codes(ref, {fn.rva: fn.size}, [fn.rva]).insns(fn.rva))):
+        print(note)
     return 1 if differs else 0
 
 
