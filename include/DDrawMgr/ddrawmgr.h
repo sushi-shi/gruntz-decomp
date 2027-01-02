@@ -16,7 +16,7 @@ struct IDirectDraw2;
 
 class CDDrawOverlaySurface : public CDirectDrawSurface {
 public:
-    virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
+    virtual DDSurfaceKind GetKind() OVERRIDE;
     virtual b32 CreateOverlay(CDirectDrawMgr* manager, i32 width, i32 height, i32 caps);
 
     virtual i32 UpdateOverlay(
@@ -31,7 +31,7 @@ public:
 class CDDrawPrimarySurface : public CDirectDrawSurface {
 public:
     virtual b32 Init(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
-    virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
+    virtual DDSurfaceKind GetKind() OVERRIDE;
     virtual b32
     CreatePrimary(CDirectDrawMgr* manager, i32 caps, i32 descFlags, i32 backBufferCount);
     virtual b32 InstallColorFormat();
@@ -40,7 +40,7 @@ public:
 class CDDrawZBufferSurface : public CDirectDrawSurface {
 public:
     virtual b32 Init(CDirectDrawMgr*, const DDSURFACEDESC*) OVERRIDE;
-    virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
+    virtual DDSurfaceKind GetKind() OVERRIDE;
 
     virtual b32 CreateZBuffer(
         CDirectDrawMgr* manager,

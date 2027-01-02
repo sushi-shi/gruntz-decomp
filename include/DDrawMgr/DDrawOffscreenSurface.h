@@ -10,7 +10,7 @@ class CDirectDrawMgr;
 
 class CDDrawOffscreenSurface : public CDirectDrawSurface {
 public:
-    virtual DDSurfacePoolKind GetPoolKind() OVERRIDE;
+    virtual DDSurfaceKind GetKind() OVERRIDE;
 
     virtual i32 Init(
         CDirectDrawMgr* manager,

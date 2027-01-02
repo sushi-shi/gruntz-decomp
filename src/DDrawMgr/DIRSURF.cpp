@@ -1520,8 +1520,8 @@ b32 CDirectDrawSurface::IsValid() {
 }
 
 RVA(0x00141300, 0x3)
-DDSurfacePoolKind CDirectDrawSurface::GetPoolKind() {
-    return POOLKIND_PLAIN;
+DDSurfaceKind CDirectDrawSurface::GetKind() {
+    return SURFACEKIND_PLAIN;
 }
 
 RVA_COMPGEN(0x00141330, 0x1e, ??_GCDirectDrawSurface@@UAEPAXI@Z)

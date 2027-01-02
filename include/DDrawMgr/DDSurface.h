@@ -69,13 +69,13 @@ GZ_ENUM_BEGIN(FileImageFormat)
     FMT_PID = 4
 GZ_ENUM_END(FileImageFormat)
 
-GZ_ENUM_BEGIN(DDSurfacePoolKind)
-    POOLKIND_PLAIN = 0,
-    POOLKIND_PRIMARY = 1,
-    POOLKIND_FILEIMAGE = 2,
-    POOLKIND_OVERLAY = 3,
-    POOLKIND_ZBUFFER = 4
-GZ_ENUM_END(DDSurfacePoolKind)
+GZ_ENUM_BEGIN(DDSurfaceKind)
+    SURFACEKIND_PLAIN = 0,
+    SURFACEKIND_PRIMARY = 1,
+    SURFACEKIND_OFFSCREEN = 2,
+    SURFACEKIND_OVERLAY = 3,
+    SURFACEKIND_ZBUFFER = 4
+GZ_ENUM_END(DDSurfaceKind)
 
 class CDirectDrawSurface {
 public:
@@ -88,7 +88,7 @@ public:
     virtual void Term();
     virtual i32 IsValid();
 
-    virtual DDSurfacePoolKind GetPoolKind();
+    virtual DDSurfaceKind GetKind();
     virtual i32 RestoreSurface();
     virtual i32 CreateSurface(CDirectDrawMgr* manager);
 

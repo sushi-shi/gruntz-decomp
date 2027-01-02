@@ -924,21 +924,21 @@ CDirectDrawMgr::SetDisplayMode(i32 width, i32 height, ColorDepth bpp, i32 refres
 }
 
 RVA(0x00143cb0, 0x6)
-DDSurfacePoolKind CDDrawOverlaySurface::GetPoolKind() {
-    return POOLKIND_OVERLAY;
+DDSurfaceKind CDDrawOverlaySurface::GetKind() {
+    return SURFACEKIND_OVERLAY;
 }
 
 RVA(0x00143cc0, 0x6)
-DDSurfacePoolKind CDDrawOffscreenSurface::GetPoolKind() {
-    return POOLKIND_FILEIMAGE;
+DDSurfaceKind CDDrawOffscreenSurface::GetKind() {
+    return SURFACEKIND_OFFSCREEN;
 }
 
 RVA(0x00143cd0, 0x6)
-DDSurfacePoolKind CDDrawPrimarySurface::GetPoolKind() {
-    return POOLKIND_PRIMARY;
+DDSurfaceKind CDDrawPrimarySurface::GetKind() {
+    return SURFACEKIND_PRIMARY;
 }
 
 RVA(0x00143ce0, 0x6)
-DDSurfacePoolKind CDDrawZBufferSurface::GetPoolKind() {
-    return POOLKIND_ZBUFFER;
+DDSurfaceKind CDDrawZBufferSurface::GetKind() {
+    return SURFACEKIND_ZBUFFER;
 }
