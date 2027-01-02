@@ -15,7 +15,6 @@
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
-#include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarTab.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>

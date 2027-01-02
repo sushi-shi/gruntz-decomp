@@ -3,8 +3,8 @@
 
 #include <rva.h>
 
-#include <Gruntz/Sprite.h>
 #include <Ints.h>
+#include <Wap/ImageSet.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniFrameRecord.h>
 

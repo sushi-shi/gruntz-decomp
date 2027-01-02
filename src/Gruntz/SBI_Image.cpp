@@ -14,9 +14,9 @@
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
-#include <Gruntz/Sprite.h>
 #include <Ints.h>
 #include <Wap/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>

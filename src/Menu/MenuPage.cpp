@@ -6,7 +6,6 @@
 
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/Sprite.h>
 #include <Menu/MenuItemState.h>
 #include <Menu/MenuTree.h>
 #include <Wap/CImage.h>

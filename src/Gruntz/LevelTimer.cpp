@@ -18,7 +18,6 @@
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialWorkerRefMacros.h>
-#include <Gruntz/Sprite.h>
 #include <Gruntz/Warlord.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>

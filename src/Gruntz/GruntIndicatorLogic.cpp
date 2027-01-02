@@ -28,13 +28,13 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Lith/BDefs.h>
 #include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/FileMem.h>
 #include <Wwd/LogicRecordEvent.h>

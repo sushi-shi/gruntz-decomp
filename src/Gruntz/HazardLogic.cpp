@@ -40,7 +40,6 @@
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpotLight.h>
-#include <Gruntz/Sprite.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/Ufo.h>
@@ -48,6 +47,7 @@
 #include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>

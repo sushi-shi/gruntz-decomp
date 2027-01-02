@@ -14,7 +14,6 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Multi.h>
-#include <Gruntz/Sprite.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>

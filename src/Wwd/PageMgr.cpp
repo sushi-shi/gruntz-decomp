@@ -13,7 +13,6 @@
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/Sprite.h>
 #include <Gruntz/StateId.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>

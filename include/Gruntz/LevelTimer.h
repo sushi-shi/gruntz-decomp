@@ -5,10 +5,10 @@
 
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/Sprite.h>
 #include <Gruntz/Timer.h>
 #include <Ints.h>
 #include <Wap/CImage.h>
+#include <Wap/ImageSet.h>
 
 class CVirtPage;
 

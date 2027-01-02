@@ -15,7 +15,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundState.h>
-#include <Gruntz/Sprite.h>
+#include <Wap/ImageSet.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Wap/CImage.h>
 #include <Ints.h>

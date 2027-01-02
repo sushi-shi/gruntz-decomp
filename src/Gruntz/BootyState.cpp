@@ -40,7 +40,6 @@
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/Sprite.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/State.h>
@@ -59,6 +58,7 @@
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
 #include <Wap/CImage.h>
+#include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundMgr.h>

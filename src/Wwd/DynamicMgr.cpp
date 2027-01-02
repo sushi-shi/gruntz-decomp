@@ -12,12 +12,12 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/ObList.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/Sprite.h>
 #include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CallbackObject.h>
 #include <Wap/Dynamic.h>
 #include <Wap/DynamicInline.h>
+#include <Wap/ImageSet.h>
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>

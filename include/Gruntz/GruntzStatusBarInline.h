@@ -9,7 +9,7 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SBI_ImageSet.h>
-#include <Gruntz/Sprite.h>
+#include <Wap/ImageSet.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>

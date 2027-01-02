@@ -18,7 +18,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
 #include <Gruntz/SmallIconFrame.h>
-#include <Gruntz/Sprite.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Ints.h>
 #include <Wap/CImage.h>
