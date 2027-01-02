@@ -329,7 +329,6 @@ b32 CDDrawShadeBlit::Decompress(u8* dest) {
     return true;
 }
 
-// @early-stop
 RVA(0x001495d0, 0x1a6)
 u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
     i32 i;
@@ -371,14 +370,12 @@ u8* CDDrawShadeBlit::EncodeRle16(const u8* src) {
     x = 0;
     row = 0;
     while (row < m_height) {
-        u8 token = src[pos];
-        out[outPos] = token;
-        if (token & SHADE_RLE_TRANSPARENT_FLAG) {
-            outPos++;
+        if (src[pos] & SHADE_RLE_TRANSPARENT_FLAG) {
+            out[outPos++] = src[pos];
             x += m_rleData[pos] - SHADE_RLE_TRANSPARENT_FLAG;
             pos++;
         } else {
-            outPos++;
+            out[outPos++] = src[pos];
             for (i = 0; i < src[pos]; i++) {
                 u16 color = table[src[pos + i + 1]];
                 out[outPos++] = static_cast<u8>(color);
