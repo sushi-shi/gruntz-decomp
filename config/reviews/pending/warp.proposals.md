@@ -71,6 +71,10 @@ Refuted with other code: a NULL test of the text in the helper 55 rows, a test o
 
 Compiled: 10 readings and 11 probes of the mechanism.
 
+The text of the animation as a named local, `CString animationName = "GRUNTZ_PICKUPS_" + letter;`, tried after the hint
+of one more store of 0 in b18: refuted. In the skip loop alone 15 rows, with the later place too 44, and 2 in
+`HandleContinueInput`. Retail reads the text from the result of `operator+`, so it is a temporary, as it is here.
+
 ## For the tools: a told reference went to all constants
 
 `o1.md` says it first: `GRUNTZ_C2_USE`, and with it "one reference to N more" of `walls priorities`, found a value by its
