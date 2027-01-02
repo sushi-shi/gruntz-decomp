@@ -3128,21 +3128,19 @@ b32 CGruntMgr::OnAction(
                     && (selectedGrunt != hit || hit->GetCarriedToyType() != PICKUP_SCROLL)) {
                     break;
                 }
-                i32 hitPlayerIndex = hit->GetPlayerIndex();
-                i32 hitUnitIndex = hit->GetUnitIndex();
-                i32 selectedUnitIndex = selectedGrunt->GetUnitIndex();
-                i32 selectedPlayerIndex = selectedGrunt->GetPlayerIndex();
                 g_pGruntzMgr->GetCommandMgr()->UseToyOnGrunt(
-                    selectedPlayerIndex,
-                    selectedUnitIndex,
-                    hitPlayerIndex,
-                    hitUnitIndex
+                    selectedGrunt->GetPlayerIndex(),
+                    selectedGrunt->GetUnitIndex(),
+                    hit->GetPlayerIndex(),
+                    hit->GetUnitIndex()
                 );
             } else {
-                i32 selectedUnitIndex = selectedGrunt->GetUnitIndex();
-                i32 selectedPlayerIndex = selectedGrunt->GetPlayerIndex();
-                g_pGruntzMgr->GetCommandMgr()
-                    ->UseToyAtPoint(selectedPlayerIndex, selectedUnitIndex, targetX, targetY);
+                g_pGruntzMgr->GetCommandMgr()->UseToyAtPoint(
+                    selectedGrunt->GetPlayerIndex(),
+                    selectedGrunt->GetUnitIndex(),
+                    targetX,
+                    targetY
+                );
             }
             if (showCursor == false) {
                 return true;
@@ -3341,8 +3339,7 @@ b32 CGruntMgr::PlaceWarpStone(i32 x, i32 y, i32 anchorIndex) {
 // @early-stop
 RVA(0x00079fb0, 0x169)
 void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) {
-    i32 idx = playerIndex * TM_UNITS_PER_PLAYER + unitIndex;
-    CGrunt* grunt = m_units[idx];
+    CGrunt* grunt = UnitAt(playerIndex, unitIndex);
     if (grunt == NULL) {
         return;
     }
@@ -3356,11 +3353,11 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
         grunt->TilePx().x >> TILE_SHIFT_PX,
         grunt->TilePx().y >> TILE_SHIFT_PX
     );
-    m_units[idx] = NULL;
+    m_units[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = NULL;
     m_unitCountByPlayer[playerIndex] -= 1;
 
     if (exitedLevel != false) {
-        m_unitExited[idx] = true;
+        m_unitExited[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = true;
         m_gruntzExitedByPlayer[playerIndex] += 1;
         if (grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
             if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
