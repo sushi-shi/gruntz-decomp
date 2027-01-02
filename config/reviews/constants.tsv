@@ -4657,11 +4657,11 @@ return:c:@S@CWwdGrid@F@Query#$@S@tagRECT#I#	return	return CWwdGrid::Query(RECT, 
 value:c:@S@CWwdGrid@FI@m_cols/via:+[1]	value	value CWwdGrid::m_cols via +[1]	i32	1	1	src/Wap/WwdGrid.cpp	1		0	cf44cbceb4b1	arithmetic	columns = width / cell + 1
 value:c:@S@CWwdGrid@FI@m_count	value	value CWwdGrid::m_count	i32	0	2	src/Wap/WwdGrid.cpp	1		0	88323a8d2805	count/size	number of regions held
 value:c:@S@CWwdGrid@FI@m_rows/via:+[1]	value	value CWwdGrid::m_rows via +[1]	i32	1	1	src/Wap/WwdGrid.cpp	1		0	6f3d32eb5f35	arithmetic	rows = height / cell + 1
+value:c:@S@tagSIZE@FI@cx/via:/[1]	value	value tagSIZE::cx via /[1]	LONG	10	2	src/Wap/WwdGrid.cpp	1		0	d603937d7d52	pending	
+value:c:@S@tagSIZE@FI@cy/via:/[1]	value	value tagSIZE::cy via /[1]	LONG	10	2	src/Wap/WwdGrid.cpp	1		0	207bbe091bb9	pending	
 value:c:WwdGrid.cpp@S@CWwdGrid@F@Clear#@i	value	value Clear::i	i32	0	1	src/Wap/WwdGrid.cpp	1		0	9c1cb98ddb68	auto:loop-counter	
 value:c:WwdGrid.cpp@S@CWwdGrid@F@Clear#@nonEmpty	value	value Clear::nonEmpty	i32	0	1	src/Wap/WwdGrid.cpp	1		0	fa4bf1ff19b8	auto:local-zero-init	
 value:c:WwdGrid.cpp@S@CWwdGrid@F@Query#$@S@tagRECT#I#@fired	value	value Query::fired	i32	0	1	src/Wap/WwdGrid.cpp	1		0	3d866b945f9b	auto:local-zero-init	
-value:c:WwdGrid.cpp@S@CWwdGrid@F@Setup#$@S@tagRECT#@cellH/via:/[1]	value	value Setup::cellH via /[1]	i32	10	2	src/Wap/WwdGrid.cpp	1		0	47678916e9db	count/size	default of ten cells per axis in the one-argument Setup
-value:c:WwdGrid.cpp@S@CWwdGrid@F@Setup#$@S@tagRECT#@cellW/via:/[1]	value	value Setup::cellW via /[1]	i32	10	2	src/Wap/WwdGrid.cpp	1		0	02dfd391699f	count/size	default of ten cells per axis in the one-argument Setup
 extent:c:DebugTiming.cpp@F@DebugTrace#*1C.#@buf	extent	extent DebugTrace::buf	char[256]	256	1	src/Wap32/DebugTiming.cpp	1		0	3201b4d997f5	count/size	text buffer
 index:c:@S@GameInfo@FI@m_szWindowClassName	index	index GameInfo::m_szWindowClassName		0	1	src/Wap32/GameApp.cpp	1		0	f15d2b44edf1	auto:index-zero	
 index:c:@S@GameInfo@FI@m_szWindowName	index	index GameInfo::m_szWindowName		0	1	src/Wap32/GameApp.cpp	1		0	1a2517e86232	auto:index-zero	

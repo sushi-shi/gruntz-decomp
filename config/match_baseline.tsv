@@ -290,7 +290,7 @@ winapicdrom	5	5
 winmain	1	1
 worldmgr	101	97
 worldmgrmove	11	11
-wwdgrid	13	12
+wwdgrid	13	13
 wwdspatialmgr	19	19
 zbitsetadd	2	2
 zbitsetassign	1	1
@@ -4710,8 +4710,8 @@ wwdgrid	?GetNext@CWwdGridIter@@QAEPAUWwdRegion@@XZ	100.0000	100.0000	9	n1:7289d9
 wwdgrid	?Init@CWwdGridIter@@QAEPAUWwdRegion@@PAVCWwdGrid@@UtagRECT@@H@Z	100.0000	100.0000	7	n1:cc67e84d4dfa	0x191b10	100.0000	
 wwdgrid	?Query@CWwdGrid@@QAEHUtagRECT@@H@Z	100.0000	100.0000	7	n1:ce5697d87d95	0x1918c0	100.0000	
 wwdgrid	?Remove@CWwdGrid@@QAEXPAUWwdRegion@@@Z	100.0000	100.0000	2	n1:0177d55a0adf	0x191890	100.0000	
-wwdgrid	?Setup@CWwdGrid@@QAEHUtagRECT@@@Z	100.0000	100.0000	10	n1:35f998aa4f03	0x191770	100.0000	
-wwdgrid	?Setup@CWwdGrid@@QAEHUtagRECT@@HH@Z	99.9658	99.9658	10	n1:ed115c98e957	0x1915c0	99.9658	
+wwdgrid	?Setup@CWwdGrid@@QAEHUtagRECT@@@Z	100.0000	100.0000	11	n1:a6e05fa9157e	0x191770	100.0000	
+wwdgrid	?Setup@CWwdGrid@@QAEHUtagRECT@@UtagSIZE@@@Z	100.0000	100.0000	11	n1:1b5762c6a190	0x1915c0	100.0000	
 wwdgrid	?Start@CWwdGridIter@@QAEPAUWwdRegion@@PAVCWwdGrid@@H@Z	100.0000	100.0000	4	n1:5256862f78cb	0x191ad0	100.0000	
 wwdspatialmgr	??1CObjectActivationGrid@@UAE@XZ	100.0000	100.0000	1	cpp:n1:8b949d34ce05	0x1682a0	100.0000	
 wwdspatialmgr	??1CWwdGrid@@UAE@XZ	100.0000	100.0000	1	cpp:n1:8b949d34ce05	0x168c10	100.0000	
@@ -4729,7 +4729,7 @@ wwdspatialmgr	?ForEachGrid@CWwdSpatialMgr@@QAEHPAVCWwdGrid@@P6AXPAVCDynamic@@@Z@
 wwdspatialmgr	?FreeGrids@CWwdSpatialMgr@@QAEXXZ	100.0000	100.0000	3	n1:8f91930b038a	0x1682f0	100.0000	
 wwdspatialmgr	?GetFirstObject@CWwdSpatialMgr@@QAEPAVCDynamic@@XZ	100.0000	100.0000	4	n1:4251500315f4	0x168af0	100.0000	
 wwdspatialmgr	?GetNextObject@CWwdSpatialMgr@@QAEPAVCDynamic@@XZ	100.0000	100.0000	4	n1:4cc2dddfb667	0x168b60	100.0000	
-wwdspatialmgr	?Init@CWwdSpatialMgr@@QAEHPAVCDynamicMgr@@PAUtagRECT@@PAUtagSIZE@@22222@Z	100.0000	100.0000	9	n1:754b37846d52	0x168080	100.0000	
+wwdspatialmgr	?Init@CWwdSpatialMgr@@QAEHPAVCDynamicMgr@@PAUtagRECT@@PAUtagSIZE@@22222@Z	100.0000	100.0000	10	n1:60f971dced85	0x168080	100.0000	
 wwdspatialmgr	?OnFound@CObjectActivationGrid@@UAEXPAUWwdRegion@@@Z	100.0000	100.0000	4	n1:9a4f5565c423	0x168060	100.0000	
 wwdspatialmgr	?ParkObject@CWwdSpatialMgr@@QAEXPAVCDynamic@@@Z	100.0000	100.0000	5	n1:fd036cd0cddf	0x1688f0	100.0000	
 zbitsetadd	??YzBitSet@@QAEAAV0@ABV0@@Z	100.0000	100.0000	5	n1:2db066ff0721	0x193680	100.0000	
