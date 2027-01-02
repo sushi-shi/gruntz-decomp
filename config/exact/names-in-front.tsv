@@ -91,8 +91,6 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x0dfd00	projectile	68764	68736 to 68767	-	-	-	0x0dfd00	99.9957	?Move@CProjectile@@UAEXXZ
 0x0e5410	savemgr	72872	72692 to 72934	-	-	-	0x0e5410	83.7083	?Encode@CSaveMgr@@QAEHPAX@Z
 0x0e5460	savemgr	-	-	-	-	-	0x0e5410	83.7600	?Decode@CSaveMgr@@QAEHPAX@Z
-0x14e540	shadetablecache	32824	32824 to 32825	-	-	-	0x14e540	87.5275	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z
-0x14e9f0	shadetablecache	-	-	-	-	-	0x14e540	94.3143	?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z
 0x15f610	worldmgr	52767	52763 to 52770	-	-	-	0x15f610	98.5915	?ClimbUp@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z
 0x15fe40	worldmgr	-	-	-	-	-	0x15f610	99.9730	?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z
 0x15ff20	worldmgr	-	-	-	-	-	0x15f610	99.9767	?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z
