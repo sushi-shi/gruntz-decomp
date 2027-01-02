@@ -483,8 +483,8 @@ public:
     }
     b32 m_drewThisFrame;
 
-    POINT m_pathPreviewSource;
-    POINT m_pathPreviewDestination;
+    CPoint m_pathPreviewSource;
+    CPoint m_pathPreviewDestination;
     i16 m_pathPreviewColor;
 
     CTimer m_tinyViewportCurseTimer;
