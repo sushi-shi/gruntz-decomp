@@ -2865,7 +2865,7 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
         return true;
     }
 
-    PickupType toolType = SAVED_OR_ACTIVE_TOOL(grunt);
+    PickupType toolType = grunt->GetEquippedToolType();
 
     if (targetsGrunt != false) {
         if (targetingCursorId != IDX(CURSOR_POINTER)) {
