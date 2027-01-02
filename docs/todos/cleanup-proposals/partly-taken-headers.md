@@ -25,6 +25,11 @@ functions go from 7,375 to 7,372 without told numbers and from 7,432 to 7,429 wi
 function that moves has the text it had. An earlier trial brought nine functions of `minimap` to 100
 together. It had one name less than the original, and with that name only `DrawBorder` comes.
 
+Its age is an assumption. The oldest compiled trace of `CBaseListCounter` is the debug `RegMgr.lib` of NOLF,
+compiled on 2001-04-19, and no older library of Monolith that reads these headers is in the archive. None of
+our library units (`rezmgr`, `rezfile`, `rezhash`, `regmgr`, `butemgr`, `baselist`, `basehash`, `virtlist`) changes with it, so they
+do not say either.
+
 ## butemgr.h is a later revision than the one of Gruntz
 
 **The object was linked whole.** 16 of the 46 ordinary members in retail have no reference in the whole

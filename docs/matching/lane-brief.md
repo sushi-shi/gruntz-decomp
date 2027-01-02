@@ -182,6 +182,8 @@ workers own other units and may be editing them right now.
   whether stores to it wait for other memory operations, follows from the type
   and from whether its address is taken. Test both, over all callers; where exact
   callers lose retail's code the two numbers were two numbers.
+  A `CPoint` local also costs inline budget, because its empty constructor is
+  expanded; a `POINT` local does not. One call too many or too few can be that word.
 - **A getter that returns a point by value leaves stores that nothing reads** when
   a call follows in the same statement, and none when the statement ends before
   the next call. So a dead store that only retail has says: the point is built
