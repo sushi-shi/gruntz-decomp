@@ -207,7 +207,7 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_spawnLastFire = 0;
     m_claimLastFire = 0;
     m_claimDelay = (rand() % 4 + 5) * 1000;
-    m_claimTimer = 0;
+    m_unusedTimer = 0;
     m_defenderSearchRadiusX = 6;
     m_defenderSearchRadiusY = 6;
     m_idleRouteLimitX = 6;
@@ -474,7 +474,7 @@ b32 CCompConAI::Update() {
     UpdateAllGruntz();
     m_spawnTimer += g_frameDelta;
     m_resourceTimer += g_frameDelta;
-    m_claimTimer += g_frameDelta;
+    m_unusedTimer += g_frameDelta;
     return true;
 }
 
@@ -899,7 +899,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             }
         }
 
-        if (PathToNearbyUnit(unit) != false) {
+        if (ReturnFalse(unit) != false) {
             return true;
         }
         if (unit->CoordsEmpty() && unit->GetAiState() == AISTATE_COOLDOWN) {
@@ -907,7 +907,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             UNSET_COORD(unit->m_unusedBattleCell);
         }
         if (unit->GetAnimationActName() != "D") {
-            ResolveArrival(unit);
+            HandlePathObstacle(unit);
         }
 
         if (!IsGruntIdle(unit)) {
@@ -1362,7 +1362,7 @@ CGrunt* CCompConAI::FindClosestGrunt(CPoint center, i32 halfW, i32 halfH) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0002ad40, 0x71)
-CGrunt* CCompConAI::PickRandomIdleUnit(i32) {
+CGrunt* CCompConAI::PickOpponentGrunt(i32) {
     i32 opponent = ChooseOpponent();
     // Retail bug: the random start is moved on below and never used. The scan always begins with
     // the first grunt, so that one is picked as long as it lives.
@@ -1519,7 +1519,7 @@ b32 CCompConAI::Save(CArchiver* ar) {
     ar->Write(&m_unusedValueIndex, sizeof(m_unusedValueIndex));
     ar->Write(&m_roundRobinTick, sizeof(m_roundRobinTick));
     ar->Write(&m_claimDelay, sizeof(m_claimDelay));
-    ar->Write(&m_claimTimer, sizeof(m_claimTimer));
+    ar->Write(&m_unusedTimer, sizeof(m_unusedTimer));
     ar->Write(&m_claimLastFire, sizeof(m_claimLastFire));
 
     u32 i;
@@ -1608,7 +1608,7 @@ b32 CCompConAI::Load(CArchiver* ar) {
     ar->Read(&m_unusedValueIndex, sizeof(m_unusedValueIndex));
     ar->Read(&m_roundRobinTick, sizeof(m_roundRobinTick));
     ar->Read(&m_claimDelay, sizeof(m_claimDelay));
-    ar->Read(&m_claimTimer, sizeof(m_claimTimer));
+    ar->Read(&m_unusedTimer, sizeof(m_unusedTimer));
     ar->Read(&m_claimLastFire, sizeof(m_claimLastFire));
 
     u32 i;
@@ -1688,7 +1688,7 @@ b32 CCompConAI::Archive(CArchiver* ar, i32 mode, u32, long) {
 }
 
 RVA(0x0002c080, 0x8)
-b32 CCompConAI::AcceptAlways(CGrunt*) {
+b32 CCompConAI::ReturnTrue(CGrunt*) {
     return true;
 }
 
@@ -1697,7 +1697,7 @@ b32 CCompConAI::QueueForTool(CGrunt* unit, PickupType tool) {
     if (unit->GetAiState() == AISTATE_RETURN) {
         return true;
     }
-    m_claimTimer = 0;
+    m_unusedTimer = 0;
     unit->SetAiState(AISTATE_RETURN);
     unit->SetDefenderPickupType(tool);
     CGrunt** units = m_gruntMgr->PlayerUnits(m_playerIndex);
@@ -1828,7 +1828,7 @@ b32 CCompConAI::RouteToNearbyPickup(CGrunt* unit) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0002c670, 0x8)
-i32 CCompConAI::AcceptAlwaysArg(i32) {
+i32 CCompConAI::ReturnTrue(i32) {
     return 1;
 }
 
@@ -1842,7 +1842,7 @@ inline void CCompConAI::UseToolAt(CGrunt* unit, const CPoint& tile) {
 }
 
 RVA(0x0002c690, 0xdb4)
-b32 CCompConAI::ResolveArrival(CGrunt* g) {
+b32 CCompConAI::HandlePathObstacle(CGrunt* g) {
     CPtrList* coordList = g->GetCoordList();
     if (RepathAroundBlockedTiles(g)) {
         return true;
@@ -2415,7 +2415,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
 }
 
 RVA(0x0002ed90, 0x5)
-b32 CCompConAI::PathToNearbyUnit(CGrunt*) {
+b32 CCompConAI::ReturnFalse(CGrunt*) {
     return false;
 }
 
@@ -3002,7 +3002,7 @@ b32 CCompConAI::ResurrectGrunt(i32 tileX, i32 tileY) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00030b00, 0x8)
-i32 CCompConAI::AcceptAlwaysSixArgs(i32, i32, i32, i32, i32, i32) {
+i32 CCompConAI::ReturnTrue(i32, i32, i32, i32, i32, i32) {
     return 1;
 }
 

@@ -39,7 +39,7 @@ public:
     b32 PathCrossesSwitch(CGrunt* unit);
     b32 IsCoordOccupied(CGrunt* selfUnit, i32 tileX, i32 tileY);
     b32 Archive(CArchiver* ar, i32 mode, u32, long);
-    b32 PathToNearbyUnit(CGrunt* unit);
+    b32 ReturnFalse(CGrunt* unit);
     b32 Save(CArchiver* ar);
     b32 Load(CArchiver* ar);
     b32 AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32 tileX, i32 tileY);
@@ -125,10 +125,10 @@ public:
     static void SetClaimTarget(CPoint cell);
     b32 SendTeammateToSwitch(CGrunt* unit, b32 useGivenTile, CPoint tile);
     b32 RouteToLinkedSwitch(CGrunt* unit, CPoint tile);
-    CGrunt* PickRandomIdleUnit(i32 unused);
-    b32 AcceptAlways(CGrunt* unit);
-    i32 AcceptAlwaysArg(i32);
-    i32 AcceptAlwaysSixArgs(i32, i32, i32, i32, i32, i32);
+    CGrunt* PickOpponentGrunt(i32 unused);
+    b32 ReturnTrue(CGrunt* unit);
+    i32 ReturnTrue(i32);
+    i32 ReturnTrue(i32, i32, i32, i32, i32, i32);
     b32 UpdateGauntletzGrunt(CGrunt* unit);
     b32 UpdateSpyzGrunt(CGrunt* unit);
     b32 UpdateAllGruntz();
@@ -150,7 +150,7 @@ public:
     b32 TrackAssignedEnemy(CGrunt* unit);
     b32 AdvanceToEnemyBase(CGrunt* unit);
 
-    b32 ResolveArrival(CGrunt* g);
+    b32 HandlePathObstacle(CGrunt* g);
     inline void UseToolAt(CGrunt* unit, const CPoint& tile);
     b32 PursueNearbyEnemy(CGrunt* unit);
     b32 StepDefenderUnit(CGrunt* grunt);
@@ -234,7 +234,7 @@ public:
     i32 m_unusedValueIndex;
     i32 m_roundRobinTick;
     i32 m_claimDelay;
-    i32 m_claimTimer;
+    i32 m_unusedTimer;
     i32 m_claimLastFire;
     i32 m_toolzPct;
     i32 m_toyzPct;

@@ -70,7 +70,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
                     )) {
                     CPoint assignment(index, 0);
                     unit->SetArrivalCell(assignment);
-                    AcceptAlways(unit);
+                    ReturnTrue(unit);
                 }
             }
             unit->ResetDwell();

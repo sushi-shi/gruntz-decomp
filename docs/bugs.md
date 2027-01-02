@@ -74,7 +74,7 @@ grep -rn "Retail bug:" src include
   two gruntz are to carry one. (`GiveRandomResource`,
   [CompConAI.cpp](../src/Gruntz/CompConAI.cpp))
 - **They always send the same idle grunt.** The game draws a random one and
-  then begins with the first all the same. (`PickRandomIdleUnit`,
+  then begins with the first all the same. (`PickOpponentGrunt`,
   [CompConAI.cpp](../src/Gruntz/CompConAI.cpp))
 - **They walk to one tile, not around it.** The game draws two random numbers
   for the place and throws them away. (`RerouteIdleUnit`,

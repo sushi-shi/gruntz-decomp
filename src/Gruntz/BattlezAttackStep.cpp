@@ -59,7 +59,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                     return true;
                 }
                 unit->SetAiAttackTarget(candidateTarget);
-                AcceptAlways(unit);
+                ReturnTrue(unit);
                 return true;
             }
 
