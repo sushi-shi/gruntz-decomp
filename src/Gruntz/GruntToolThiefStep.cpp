@@ -160,9 +160,9 @@ b32 CGrunt::UpdateToolThief() {
             }
             if (bestUnit != TM_UNIT_NONE) {
                 m_arrivalCell.x = bestUnit;
-                CPoint targetTile = g_pGruntzMgr->GetGruntMgr()
-                                        ->UnitAt(IDX(PLAYER_SLOT_0), bestUnit)
-                                        ->GetScreenTile();
+                CPoint targetTile = ScreenTile(g_pGruntzMgr->GetGruntMgr()
+                                                   ->UnitAt(IDX(PLAYER_SLOT_0), bestUnit)
+                                                   ->GetSpriteObject());
                 if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                 }

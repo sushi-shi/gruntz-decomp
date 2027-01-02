@@ -114,10 +114,8 @@ another. `a4`: `GetPlayerColor` at every slot: the note calls a wider use "possi
 - `constants`: its "Left for others": lanes constants2 and constants3.
 - The told numbers of `CGruntzMgr::Init`, `zBitSet::realloc`, `CGruntzStatusBar::Draw`, `UpdateBrickz` and `UpdateShovelz` have to
   be searched again; `names-in-front` was not refreshed here.
-- **`UpdateToolThief`** (98.45). Retail calls `PtInRect` inside `PlayVoiceInView`; ours misses that by one unit of the
-  budget. `GetScreenTile` through `GetScreenX()` gives the call back and takes `SendTeammateToSwitch`
-  (96.99) and `MovingToy` (97.21). So the member is right at each, and the unit is somewhere else in
-  `UpdateToolThief`.
+- **`UpdateToolThief`** is exact with `ScreenTile(unit->GetSpriteObject())` at the second of its two tiles,
+  the form of the two sites in `PursueNearbyEnemy`; with the member there cl expands `PtInRect`, which retail calls.
 - **`FindClosestGrunt`** (97.72 here) is exact with 1, 3, 5, 7 or 9 names more and not with 2. `walls keys`
   of this branch tries even numbers only and finds none; main's tries odd ones too.
 - **`CGruntzMgr::Init`** (99.75 here) is exact in a trial that tells it 72354:72354. Its row in
