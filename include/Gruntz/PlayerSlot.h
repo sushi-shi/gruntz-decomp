@@ -62,6 +62,15 @@ public:
     b32 Deactivate();
     CString GetDefaultPlayerName(i32);
 
+    static b32 FillColorListBox(HWND hDlg, u32 nID, i32 curSel);
+    static b32 FillSkillListBox(HWND hDlg, u32 nID, i32 curSel);
+    static CString GetColorString(i32 color, b32 upper);
+    static CString GetSkillString(i32 difficulty, b32 upper);
+    static void ResetColorAvail();
+    static GZ_ENUM_RETURN(ColorTint, i32) FindFreeColor();
+    static void SetColorAvail(GZ_ENUM_PARAM(ColorTint, i32) color, b32 available);
+    static b32 IsColorAvail(GZ_ENUM_PARAM(ColorTint, i32) color);
+
     b32 IsHumanControlled() const {
         return m_humanControlled;
     }
@@ -159,13 +168,5 @@ public:
 
     PlayerLatency m_latency;
 };
-
-CString GetColorName(i32 colorIdx, b32 upper);
-CString GetDifficultyName(i32 diffIdx, b32 upper);
-
-void ResetPlayerColorAvailability();
-ColorTint FindAvailablePlayerColor();
-void SetPlayerColorAvailable(ColorTint color, b32 available);
-i32 IsPlayerColorAvailable(ColorTint color);
 
 #endif // GRUNTZ_PLAYERSLOT_H

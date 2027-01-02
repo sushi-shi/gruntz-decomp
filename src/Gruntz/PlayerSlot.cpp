@@ -195,7 +195,7 @@ b32 CPlayerSlot::ActivatePlayer() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000daaa0, 0xd3)
-b32 FillColorCombo(HWND hDlg, i32 nID, i32 curSel) {
+b32 CPlayerSlot::FillColorListBox(HWND hDlg, u32 nID, i32 curSel) {
     if (hDlg == NULL) {
         return false;
     }
@@ -205,7 +205,7 @@ b32 FillColorCombo(HWND hDlg, i32 nID, i32 curSel) {
     }
     ComboBox_ResetContent(cb);
     for (i32 i = 0; i < TINT_COUNT; i++) {
-        ComboBox_AddString(cb, static_cast<const char*>(GetColorName(i, false)));
+        ComboBox_AddString(cb, static_cast<const char*>(GetColorString(i, false)));
     }
     if (curSel >= 0) {
         ComboBox_SetCurSel(cb, curSel);
@@ -216,7 +216,7 @@ b32 FillColorCombo(HWND hDlg, i32 nID, i32 curSel) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000dabc0, 0xd3)
-b32 FillDifficultyCombo(HWND hDlg, i32 nID, i32 curSel) {
+b32 CPlayerSlot::FillSkillListBox(HWND hDlg, u32 nID, i32 curSel) {
     if (hDlg == NULL) {
         return false;
     }
@@ -226,7 +226,7 @@ b32 FillDifficultyCombo(HWND hDlg, i32 nID, i32 curSel) {
     }
     ComboBox_ResetContent(cb);
     for (i32 i = 0; i < IDX(BZDIFF_HARD) + 1; i++) {
-        ComboBox_AddString(cb, static_cast<const char*>(GetDifficultyName(i, false)));
+        ComboBox_AddString(cb, static_cast<const char*>(GetSkillString(i, false)));
     }
     if (curSel >= 0) {
         ComboBox_SetCurSel(cb, curSel);
@@ -287,9 +287,9 @@ CString CPlayerSlot::GetDefaultPlayerName(i32) {
 }
 
 RVA(0x000db050, 0x90)
-CString GetColorName(i32 colorIdx, b32 upper) {
+CString CPlayerSlot::GetColorString(i32 color, b32 upper) {
     CString s;
-    s = g_colorNames[colorIdx];
+    s = g_colorNames[color];
     if (upper) {
         s.MakeUpper();
     }
@@ -297,9 +297,9 @@ CString GetColorName(i32 colorIdx, b32 upper) {
 }
 
 RVA(0x000db110, 0x90)
-CString GetDifficultyName(i32 diffIdx, b32 upper) {
+CString CPlayerSlot::GetSkillString(i32 difficulty, b32 upper) {
     CString s;
-    s = g_difficultyNames[diffIdx];
+    s = g_difficultyNames[difficulty];
     if (upper) {
         s.MakeUpper();
     }
@@ -307,7 +307,7 @@ CString GetDifficultyName(i32 diffIdx, b32 upper) {
 }
 
 RVA(0x000db1d0, 0x14)
-void ResetPlayerColorAvailability() {
+void CPlayerSlot::ResetColorAvail() {
     for (i32 i = 0; i < TINT_COUNT; i++) {
         g_playerColorAvailable[i] = true;
     }
@@ -318,9 +318,9 @@ b32 CPlayerSlot::ChangeColor(i32 color) {
     if (m_color == color) {
         return true;
     }
-    if (IsPlayerColorAvailable(static_cast<ColorTint>(color))) {
-        SetPlayerColorAvailable(m_color, true);
-        SetPlayerColorAvailable(static_cast<ColorTint>(color), false);
+    if (IsColorAvail(static_cast<ColorTint>(color))) {
+        SetColorAvail(m_color, true);
+        SetColorAvail(static_cast<ColorTint>(color), false);
         m_color = static_cast<ColorTint>(color);
         return true;
     }
@@ -328,7 +328,7 @@ b32 CPlayerSlot::ChangeColor(i32 color) {
 }
 
 RVA(0x000db280, 0x1b)
-ColorTint FindAvailablePlayerColor() {
+GZ_ENUM_RETURN(ColorTint, i32) CPlayerSlot::FindFreeColor() {
     for (i32 i = 0; i < TINT_COUNT; i++) {
         if (g_playerColorAvailable[i]) {
             return static_cast<ColorTint>(i);
@@ -338,12 +338,12 @@ ColorTint FindAvailablePlayerColor() {
 }
 
 RVA(0x000db2b0, 0x10)
-void SetPlayerColorAvailable(ColorTint color, b32 available) {
+void CPlayerSlot::SetColorAvail(GZ_ENUM_PARAM(ColorTint, i32) color, b32 available) {
     g_playerColorAvailable[IDX(color)] = available;
 }
 
 RVA(0x000db2d0, 0xc)
-b32 IsPlayerColorAvailable(ColorTint color) {
+b32 CPlayerSlot::IsColorAvail(GZ_ENUM_PARAM(ColorTint, i32) color) {
     return g_playerColorAvailable[IDX(color)];
 }
 

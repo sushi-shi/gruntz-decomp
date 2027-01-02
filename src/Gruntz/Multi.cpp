@@ -203,7 +203,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_mgr->SetLoadingSaveGame(false);
     m_mgr->ClearCheats();
     m_mgr->ResetPlayers();
-    ResetPlayerColorAvailability();
+    CPlayerSlot::ResetColorAvail();
 
     m_netMgr = new CNetMgr();
     g_netMgr = m_netMgr;
@@ -1078,7 +1078,7 @@ b32 CMulti::StartSession() {
                 return false;
             }
             player->m_active = false;
-            SetPlayerColorAvailable(player->GetColor(), true);
+            CPlayerSlot::SetColorAvail(player->GetColor(), true);
             SendPlayerTable(NULL);
         }
         if (m_isHost == false && m_removedByHost == false) {
@@ -1560,10 +1560,10 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             }
 
             CNetPlayerRegistrationPacket* registration = wire.m_playerRegistration;
-            if (!IsPlayerColorAvailable(static_cast<ColorTint>(registration->m_color))) {
-                registration->m_color = FindAvailablePlayerColor();
+            if (!CPlayerSlot::IsColorAvail(static_cast<ColorTint>(registration->m_color))) {
+                registration->m_color = CPlayerSlot::FindFreeColor();
             }
-            SetPlayerColorAvailable(static_cast<ColorTint>(registration->m_color), false);
+            CPlayerSlot::SetColorAvail(static_cast<ColorTint>(registration->m_color), false);
             RegisterPlayerFromPacket(registration);
             SendPlayerTable(NULL);
             SendGameSettings(senderPlayer);
@@ -1802,7 +1802,7 @@ b32 CMulti::RemovePlayer(unsigned long playerId) {
         g_playersInOptionsCount--;
     }
     slot->m_active = false;
-    SetPlayerColorAvailable(slot->GetColor(), true);
+    CPlayerSlot::SetColorAvail(slot->GetColor(), true);
 
     CString line = slot->GetName() + " has left the game.";
     m_mgr->GetChatMgr()->AddString(line, GAME_TEXT_SHADOW, 17);
@@ -1926,7 +1926,7 @@ b32 CMulti::ApplyPlayerTable(CNetPlayerTablePacket* packet) {
         return false;
     }
     if (m_isHost == false) {
-        ResetPlayerColorAvailability();
+        CPlayerSlot::ResetColorAvail();
     }
 
     for (i32 i = 0; i < PLAYER_SLOT_COUNT; i++) {
@@ -1945,7 +1945,7 @@ b32 CMulti::ApplyPlayerTable(CNetPlayerTablePacket* packet) {
             player->m_name = packet->m_rows[i].m_name;
             player->m_networkPlayerId = packet->m_rows[i].m_networkPlayerId;
             if (m_isHost == false && player->IsActive()) {
-                SetPlayerColorAvailable(player->GetColor(), false);
+                CPlayerSlot::SetColorAvail(player->GetColor(), false);
             }
         }
     }
@@ -1998,7 +1998,7 @@ b32 CMulti::RegisterPlayer(
         }
     }
 
-    SetPlayerColorAvailable(color, false);
+    CPlayerSlot::SetColorAvail(color, false);
 
     slot->m_name = CString(name);
     slot->m_color = color;
@@ -2036,7 +2036,7 @@ b32 CMulti::DeactivatePlayer(i32 slotIndex) {
         return false;
     }
     player->m_active = false;
-    SetPlayerColorAvailable(player->GetColor(), true);
+    CPlayerSlot::SetColorAvail(player->GetColor(), true);
     return true;
 }
 
@@ -2659,7 +2659,7 @@ i32 CMulti::DoDialog(const char* tmpl, DLGPROC handler, b32 notify) {
     }
     m_mgr->GetVoiceMgr()->StopAll();
     i32 result = m_mgr->DoDialog(tmpl, handler, notify);
-    SetActiveAndFocus(m_mgr->GetGameWindow()->GetHwnd());
+    ForceActiveFocus(m_mgr->GetGameWindow()->GetHwnd());
     SendKeepAliveMessage();
     return result;
 }

@@ -631,8 +631,7 @@ extern GZ_ENUM_STORAGE(DebugDisplayFlags, u32) g_debugDisplayFlags;
 CString Custom_GetWorldFile(HWND parent, CString* out);
 b32 __stdcall GetPortalPath(char* path);
 
-char GetGruntzDriveLetter();
-void ResetPlayerColorAvailability();
+char CD_GetDriveLetterWithGame();
 
 BOOL CALLBACK Debug_SkillDlg(HWND, UINT, WPARAM, LPARAM);
 BOOL CALLBACK Debug_PositionDlg(HWND, UINT, WPARAM, LPARAM);

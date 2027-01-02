@@ -3154,7 +3154,7 @@ char CGruntzMgr::GetCdRomDriveLetter() {
     if (m_driveLetterProbed) {
         return m_driveLetter;
     }
-    m_driveLetter = ::GetGruntzDriveLetter();
+    m_driveLetter = ::CD_GetDriveLetterWithGame();
     m_driveLetterProbed = true;
     return m_driveLetter;
 }
@@ -4483,7 +4483,7 @@ b32 CGruntzMgr::DoBattlezLevel() {
         && state != GAMESTATE_DEMO) {
         return false;
     }
-    ResetPlayerColorAvailability();
+    CPlayerSlot::ResetColorAvail();
     if (DoDialogMFC(&dlg, true) != IDOK) {
         return false;
     }
