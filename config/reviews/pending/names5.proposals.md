@@ -31,34 +31,46 @@
 
 ## How many are wrong
 
-Thirteen names rest on one slot with a sister name or the code behind it. The lists
-that gave them were put on six other slots for each of 210 functions. Hits that come
-as early in their lists:
+Fifteen names rest on one slot and a clue that is not a second slot. The twenty
+pattern lists were put on six other slots for each of 210 functions. Hits that come as
+early in their lists:
 
-| expected chance hits up to the name | own slot | other slots |
-| :-- | --: | --: |
-| 0.01 | 7 | 2.0 |
-| 0.03 | 15 | 6.7 |
-| 0.05 | 21 | 10.7 |
+| expected chance hits up to the name | own slot | other slots | right, by the difference |
+| :-- | --: | --: | --: |
+| to 0.01 | 7 | 2.0 | 7 in 10 |
+| 0.01 to 0.03 | 8 | 4.7 | 4 in 10 |
+| 0.03 to 0.05 | 6 | 4.0 | 1 in 3 |
 
-So a hit at 0.01 is right about seven times in ten, and one between 0.01 and 0.05
-hardly more than one time in three. Of the second kind only names with a sister of the
-same words were taken (`DrawBanner` beside `DrawCustomLevelBanner`,
-`DoMonolithLogoCheat` beside `DoDevHeadsCheat`, `DeleteSelected` beside
-`DeletePathList`, `TermLevelResources` beside `TermLevel`). Expect two to four of the
-thirteen to be wrong, and at most one of the four of one pattern
-(`FillColorListBox`, `FillSkillListBox`, `FillInputListBox`, `GetDeviceString`).
+Ten of the fifteen have a place in such a list:
+
+| to 0.01 | 0.01 to 0.03 | 0.03 to 0.05 |
+| :-- | :-- | :-- |
+| `CheckAllWarpStones`, `FindAltPath`, `AddResourceItem` | `SetItemImage`, `TermLevelResources`, `DeleteSelected`, `SetProjectile`, `IsEnemyInDefendRadius` | `UpdateComboBox`, `SetImages` |
+
+By the slot alone five of these ten would be wrong. Each was taken only with a clue: a
+sister of the same words, or what the code does. That should lower the number, but the
+clues were not measured, so nobody can say by how much. The other five have no measured
+place: `DrawBanner`, `DoMonolithLogoCheat` and `FindFreeColor` were found beside a sister,
+`Stopped` was looked for in the one bucket left to it, and `CGruntzMgr::Init` after `Setup`
+was refuted. Count on up to eight wrong of the fifteen until a second fact turns up.
+
+`FillColorListBox`, `FillSkillListBox`, `FillInputListBox` and `GetDeviceString` are not
+among them: one pattern fits all four slots.
 
 ## The order inside the buckets, against the names we had
 
-- None of the names of round four stands on the wrong side of a proven one.
-- Four older names do. `CPathHazard::Pause` contradicted `InitLevel40`, which leaves one
-  bucket: `Stopped`. `CGruntzMgr::Setup` contradicted two names: `Init(CGameWnd*, const
-  char*)` fits. For `CGrunt::TurnToFace` (bucket 2024) and
-  `CGruntzStatusBar::ShredChip` (302) nothing was found: ours, not the original's.
-- `CMulti::SelectNetworkService` contradicts a class of the RTTI, and with it goes the
-  one clue for `CNetService`. The name had to be in bucket 3479.
-- `CMulti::DoDropPlayer` and `CGruntzMgr::DoShadowGruntz` exclude each other.
+- The names of `forced-names.md`: 92 rows give an address, and none of them stands on the
+  wrong side of a proven name. That is a weak test. It finds about one wrong name in five.
+- Three names of the fourth jump-table list (commit `2a209a90b`) are refuted, and nothing
+  was found in their place: `CGrunt::TurnToFace` (bucket 2024), `CGruntzStatusBar::ShredChip`
+  (302) and `CMulti::SelectNetworkService` (3479). The last contradicts a class of the RTTI,
+  and with it goes the one clue for the class name `CNetService`. The source keeps all
+  four as names of ours, and their verdicts say so.
+- Two names of the second list are refuted and replaced. `CPathHazard::Pause` contradicted
+  `InitLevel40`, which leaves one bucket: `Stopped`. `CGruntzMgr::Setup` contradicted two
+  names: `Init(CGameWnd*, const char*)` fits.
+- `CMulti::DoDropPlayer` and `CGruntzMgr::DoShadowGruntz` exclude each other. One of the
+  two is wrong; which one is open.
 - `CDroppedObject::ProcessState` and `CWarpStonePad::ProcessState` are both proven: the
   two vtables are mentioned in the other order in `SerialObjectFactory.cpp`, a matter of
   its type records.
