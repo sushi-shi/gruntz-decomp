@@ -2302,7 +2302,7 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, CPoint cell, b32 requireUnoccupie
                 cell = *tail;
             }
         }
-        POINT target = g_battlezClaimTarget;
+        CPoint target = g_battlezClaimTarget;
         unit->MoveToTile(
             target.x,
             target.y,
