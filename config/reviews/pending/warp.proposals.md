@@ -44,8 +44,14 @@ block, one block at a time, each of the 80 with 4 values fewer to 8 more:
   ours already, so I see no source for it;
 - 7 values more in the last block that starts a letter (b73).
 
-Through stores of a constant: two more in b73, or four in the first block, or four in one of the two blocks that
-look up the sound (b34, b38). These raise every constant of the block, see the last section; 0 gets 16 to 20 by it.
+Through stores of one constant, told to that constant alone:
+
+- of 0: **one** more at the end of the letter block (b18), two more in b11, b12 or b73, four more in the first block or
+  in one of the two that look up the sound (b34, b38). In b10 and b72, which only pass the 0, none helps;
+- of -1: one fewer in b18, but retail has that store;
+- of 0xdc, the `WARPLETTER_Y` of both arms: two more in b10 or in b19.
+
+The store in b18 and those of 0xdc are new, the tool hid them until now. No source was looked for.
 
 How a value can be there and leave no code:
 
@@ -65,17 +71,17 @@ Refuted with other code: a NULL test of the text in the helper 55 rows, a test o
 
 Compiled: 10 readings and 11 probes of the mechanism.
 
-## For the tools: a told reference to a constant hits all constants
+## For the tools: a told reference went to all constants
 
-`GRUNTZ_C2_USE`, and with it "one reference to N more" of `walls priorities`, finds the value by its operand number.
-Every constant has operand 0. So the number goes to **all** constants, each in the next block that names it:
+`o1.md` says it first: `GRUNTZ_C2_USE`, and with it "one reference to N more" of `walls priorities`, found a value by its
+operand number, and every constant has the number 0. So the number went to every constant, each in the next block
+that refers to it. Mended in lane `prio`:
 
-- told for 0 in b9, -2 units change 0 in b11, -1 in b18, -2 in b10 and 4 in b20. This leaves no row, but only because
-  -1 falls by 40 and 0 by 24. It is no hint for a source, and it is why I leave it out of the list above;
-- the two lines that the tool prints here, 0 in b73 and 4 in b72, are one finding: told in b72, 0 rises in b73.
+- a constant is found by its number, an address by the key of its name, and only in a block that refers to it;
+- here "0 in b73" and "4 in b72" were one finding. The second is gone. 0 in b11, b12 and b18 and 0xdc in b10 and b19
+  are new: before, the same number raised the -1 too;
+- so an older "nothing" of the tool may have missed a constant as well. Hints for ordinary values are the same:
+  12 of 12 in `SetCurrentDestination` 0x04c170.
 
-Older notes that name a reference to a constant may name the wrong one. A changed priority of one group
-(`weighed` in `walls/copies.py`) does not have this fault. I did not change the tool.
-
-Also: `walls priorities` counts a reference as two stores. A compare or a `push` of a constant adds nothing to its
-weight, a store adds the weight of the block once, and a block that it only passes takes that away.
+`walls priorities` counts a reference as two stores. A compare or a `push` of a constant adds nothing to its weight, a
+store adds the weight of the block once, and a block that it only passes takes that away.
