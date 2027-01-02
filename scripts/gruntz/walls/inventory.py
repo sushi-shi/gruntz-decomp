@@ -79,8 +79,8 @@ def report_scores() -> tuple[str, dict[tuple[str, str], float]]:
     raise SystemExit("[walls] no report.json - run `gruntz compare` first")
 
 
-EPS = 0.01   # the report's raw float vs the 4-decimal stored best: strict `<`
-#              flags pure quantization jitter (352 rows measured) as regression
+EPS = 0.00015   # the report's raw float vs the 4-decimal stored best: strict `<`
+#                 flags pure quantization jitter (352 rows measured) as regression
 
 
 def baseline_rows() -> dict[int, tuple[float, float, str]]:

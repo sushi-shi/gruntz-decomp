@@ -16,7 +16,8 @@ from gruntz.core.paths import CONFIG
 
 BASELINE = CONFIG / "match_baseline.tsv"
 
-EPS = 0.01      # ignore sub-0.01% jitter
+EPS = 0.00015   # the ledger's rounding, one step of its last decimal; one wrong call of
+#                 1705 instructions is 0.0028
 LEDGER_DP = 4   # the file stores percentages to this many decimals
 
 

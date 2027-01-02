@@ -2795,7 +2795,7 @@ class LedgerPrecisionControls(unittest.TestCase):
 
     The bank stores cur_pct to 4 decimals. While the regress test compared
     the raw float and the carried test the stored one, a row whose dip is
-    exactly EPS was regressed AND never-carried at once - banking could not
+    exactly the limit was regressed AND never-carried at once - banking could not
     clear it and the build gate stayed red forever (seen live on
     StepDiggerBehavior, best 68.1947 vs cur 68.18469).
     """
@@ -2803,7 +2803,7 @@ class LedgerPrecisionControls(unittest.TestCase):
     def test_raw_and_banked_readings_agree(self):
         from gruntz.verify.baseline import at_ledger_precision, below_best
         best = 68.1947
-        for raw in (68.18469, 68.1847, 68.18471, 68.0, 68.1947, 70.0):
+        for raw in (68.19449, 68.1945, 68.19455, 68.19465, 68.0, 68.1947, 70.0):
             self.assertEqual(
                 below_best(raw, best),
                 below_best(at_ledger_precision(raw), best),
@@ -2811,8 +2811,12 @@ class LedgerPrecisionControls(unittest.TestCase):
 
     def test_a_dip_the_ledger_cannot_see_is_not_a_regression(self):
         from gruntz.verify.baseline import below_best
-        self.assertFalse(below_best(68.18469, 68.1947))   # rounds to the edge
-        self.assertTrue(below_best(68.1840, 68.1947))     # genuinely below
+        self.assertFalse(below_best(68.19464, 68.1947))   # one step of the ledger
+        self.assertTrue(below_best(68.1944, 68.1947))     # genuinely below
+
+    def test_one_wrong_call_of_a_long_function_is_a_dip(self):
+        from gruntz.verify.baseline import below_best
+        self.assertTrue(below_best(99.9973, 100.0))       # one of 1705 instructions
 
     def test_a_real_dip_is_still_fresh_after_banking(self):
         from gruntz.verify.classify import currency
