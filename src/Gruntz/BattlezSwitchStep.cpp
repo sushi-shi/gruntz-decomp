@@ -14,7 +14,6 @@
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>
 
-// @early-stop
 RVA(0x00035f10, 0x155)
 b32 CCompConAI::RerouteSwitchSeeker(CGrunt* grunt) {
     if (static_cast<u32>(grunt->GetDwell()) <= static_cast<u32>(m_inactiveTargetRerouteDelay)) {
@@ -22,7 +21,7 @@ b32 CCompConAI::RerouteSwitchSeeker(CGrunt* grunt) {
     }
     i32 targetPlayerIndex = grunt->GetBattlezTargetPlayerIndex();
     b32 targetUnavailable = false;
-    if (targetPlayerIndex != IDX(PLAYER_SLOT_NONE)) {
+    if (grunt->GetBattlezTargetPlayerIndex() != IDX(PLAYER_SLOT_NONE)) {
         CPlayerSlot* targetPlayer = &m_game->GetPlayer(targetPlayerIndex);
         if (targetPlayer->IsEliminated()) {
             targetUnavailable = true;
