@@ -4,6 +4,8 @@
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/Grunt.h>
 
+// The text of CGrunt::GetEquippedToolType, where a helper is missing in front: with the getter the
+// inline budget of these callers is wrong.
 #define ACTIVE_OR_SAVED_TOOL(grunt)                                                                \
     ((grunt->GetActivePickupType() <= PICKUP_TOOLZ_LAST) ? grunt->GetActivePickupType()            \
                                                          : grunt->GetSavedToolType())
