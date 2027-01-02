@@ -1,0 +1,3 @@
+rva	unit	function	lost_max	cur	cause
+0x17f660	faderflat	?RenderFrame@CFaderFlat@@UAEXI@Z	99.2727	97.6145	the count: exact with 138 to 175 more names in front
+0x14b770	ddrawshadeblit	?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z	97.6336	95.1600	the size is one CSize, which makes BuildRle exact; the statements here are the same
