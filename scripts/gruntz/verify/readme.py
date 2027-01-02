@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 
 from gruntz.core.paths import REPO
+from gruntz.core.score import percent
 
 README = REPO / "README.md"
 RM_START = "<!-- match-score:start -->"
@@ -134,8 +135,8 @@ def render_block(mods: dict, started_fzw: float, started_code: int,
         a = mods[mod]
         fz = (a["fzw"] + a["cw"]) / a["tc"] if a["tc"] else 0.0
         rows.append([f"`{mod}`", f"{a['units']}",
-                     f"{a['mx']:,} / {a['tf']:,} ({_pct(a['mx'], a['tf']):.1f}%)",
-                     f"{fz:.1f}%"])
+                     f"{a['mx']:,} / {a['tf']:,} ({percent(_pct(a['mx'], a['tf']), 1)}%)",
+                     f"{percent(fz, 1)}%"])
     if eng["unmatched_fn"]:
         rows.append(["`(unmatched)`", "—",
                      f"0 / {eng['unmatched_fn']:,} (0.0%)", "0.0%"])
@@ -153,8 +154,8 @@ def render_block(mods: dict, started_fzw: float, started_code: int,
         "MAX (the best of each function's current source)._",
         "",
         f"**{tot['max']:,} / {tot_fn:,} functions exact "
-        f"({_pct(tot['max'], tot_fn):.2f}%) &middot; "
-        f"{fuzzy(tot['cw']):.2f}% fuzzy.**",
+        f"({percent(_pct(tot['max'], tot_fn))}%) &middot; "
+        f"{percent(fuzzy(tot['cw']))}% fuzzy.**",
         "",
         *([f"{told[0]:,} of them are exact only because the compiler is told how many "
            f"names stand in front of them, by {told[1]:,} numbers "
@@ -164,8 +165,8 @@ def render_block(mods: dict, started_fzw: float, started_code: int,
         *table,
         "",
         f"_CUR / MAX / HIST: {tot['cur']:,} / {tot['max']:,} / "
-        f"{tot['hist']:,} exact &middot; {fuzzy(0.0):.2f}% / "
-        f"{fuzzy(tot['cw']):.2f}% / {fuzzy(tot['hw']):.2f}% fuzzy "
+        f"{tot['hist']:,} exact &middot; {percent(fuzzy(0.0))}% / "
+        f"{percent(fuzzy(tot['cw']))}% / {percent(fuzzy(tot['hw']))}% fuzzy "
         "(defined in AGENTS.md). Totals cover every in-`.text` "
         "reconstruction target; generated and library code is excluded._",
         RM_END,

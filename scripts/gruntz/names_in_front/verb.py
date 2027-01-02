@@ -9,6 +9,7 @@ from pathlib import Path
 
 from gruntz import names_in_front
 from gruntz.core.paths import REPO
+from gruntz.core.score import percent
 from gruntz.names_in_front import search, table
 from gruntz.names_in_front.compiler import Count
 
@@ -86,11 +87,11 @@ def said(name: str, function: search.Function, row: table.Row | None) -> str:
     """One line for one function."""
     now = function.without()
     if row:
-        return f"{now:.2f}, 100 with {told_as(search.counts_of(function))}: {name}"
+        return f"{percent(now)}, 100 with {told_as(search.counts_of(function))}: {name}"
     if not function.changes():
-        return f"{now:.2f} with every count: {name}"
+        return f"{percent(now)} with every count: {name}"
     best, point = function.best()
-    return (f"{now:.2f}, never exact, at most {best:.2f}"
+    return (f"{percent(now)}, never exact, at most {percent(best)}"
             + (f" with {told_as(search.counts_of(function))}" if any(point) else " (as it is)")
             + f": {name}"
             + (f"\n        see it with --try '{table.told({name: search.counts_of(function)})}'"
@@ -295,7 +296,7 @@ def _checked(task: tuple[str, list[table.Row], dict]) -> tuple[list[Finding], Ow
             lines_.append((unit, GONE, name, f"{name} is "
                            + (f"{today[1]} of {today[0]} now" if today else "gone")))
         elif scores[name] < table.EXACT:
-            lines_.append((unit, WRONG, name, f"{scores[name]:.2f} and not exact with "
+            lines_.append((unit, WRONG, name, f"{percent(scores[name])} and not exact with "
                            f"{told_as(told[name])}: {name}"))
         elif without[name] >= table.EXACT:
             lines_.append((unit, SPARE, name, f"not needed, exact without the row: {name}"))
@@ -372,7 +373,7 @@ def show_counts(given: list[str], more: list[int], jobs: int) -> int:
             for kind in (*function.kinds, search.HEADERS):
                 scores = [function.scores.get(function.points[point], float("nan"))
                           for point in search.line(kind, search.OURS, more)]
-                print("    " + " ".join(f"{score:7.2f}" for score in scores)
+                print("    " + " ".join(f"{percent(score):>7}" for score in scores)
                       + f"  {Count._fields[kind]:<7} {name}")
     return 0
 
@@ -414,10 +415,10 @@ def regained(function: search.Function | None, score: float) -> tuple[str, str]:
         return "back", "back without a count"
     best, _point = function.best()
     if best >= score - ROUNDED and function.sayable:
-        return "told", f"{best:.2f} with {told_as(search.counts_of(function))}"
-    return "no", (f"lost {score:.2f}, {function.without():.2f} now, "
+        return "told", f"{percent(best)} with {told_as(search.counts_of(function))}"
+    return "no", (f"lost {percent(score)}, {percent(function.without())} now, "
                   + ("the same with every count" if not function.changes() else
-                     f"at most {best:.2f} with a count"))
+                     f"at most {percent(best)} with a count"))
 
 
 def state_drops(given: list[str], jobs: int) -> int:

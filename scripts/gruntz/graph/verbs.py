@@ -37,6 +37,7 @@ from pathlib import Path
 
 from gruntz import graph
 from gruntz.core.paths import REPO
+from gruntz.core.score import percent
 
 
 def toolchain_repinned() -> bool:
@@ -275,7 +276,7 @@ def print_changed(report: dict, units: list[str], *, functions: bool = True,
             print(f"{name:<32} {'(not in the report - no pairing)':>35}")
             continue
         m = u["measures"]
-        print(f"{name:<32} {_pct(m):>8.2f} {m.get('total_functions', 0):>6} "
+        print(f"{name:<32} {percent(_pct(m)):>8} {m.get('total_functions', 0):>6} "
               f"{m.get('matched_functions', 0):>8} {m.get('total_code', 0):>9}")
     if functions:
         rows = [(n, fn) for n in units for fn in by_name.get(n, {}).get("functions", [])
@@ -285,16 +286,16 @@ def print_changed(report: dict, units: list[str], *, functions: bool = True,
                   f"({len(rows)}) ---")
             print(f"{'unit':<28} {'symbol':<58} {'fuzzy%':>8}")
             for name, fn in sorted(rows, key=lambda r: _pct(r[1]))[:limit]:
-                print(f"{name:<28} {fn.get('name', ''):<58} {_pct(fn):>8.2f}")
+                print(f"{name:<28} {fn.get('name', ''):<58} {percent(_pct(fn)):>8}")
             if len(rows) > limit:
                 print(f"... and {len(rows) - limit} more")
     m = report.get("measures", {})
     print("-" * 68)
-    print(f"overall fuzzy {_pct(m):.5f}%  "
+    print(f"overall fuzzy {percent(_pct(m), 5)}%  "
           f"functions {m.get('matched_functions', 0)}/{m.get('total_functions', 0)} "
-          f"({_pct(m, 'matched_functions_percent'):.2f}%)  "
+          f"({percent(_pct(m, 'matched_functions_percent'))}%)  "
           f"code {m.get('matched_code', 0)}/{m.get('total_code', 0)} "
-          f"({_pct(m, 'matched_code_percent'):.2f}%)  "
+          f"({percent(_pct(m, 'matched_code_percent'))}%)  "
           f"units {m.get('total_units', 0)}")
 
 

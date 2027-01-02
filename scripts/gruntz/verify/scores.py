@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 
 from gruntz.core.paths import BUILD
+from gruntz.core.score import percent
 
 REPORTS = (BUILD / "objdiff/compare-new/report.json",
            BUILD / "objdiff/report.json")
@@ -169,6 +170,6 @@ def hard_failures(doc: dict) -> list[str]:
         fails.append(
             f"unit {u.get('name', '?')!r} has zero totals (code/functions/"
             f"data) yet reports "
-            f"{float(m.get('fuzzy_match_percent') or 0.0):.2f}% - a dummy.obj "
+            f"{percent(float(m.get('fuzzy_match_percent') or 0.0))}% - a dummy.obj "
             f"pairing, entirely unscored")
     return fails

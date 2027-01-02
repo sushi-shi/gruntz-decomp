@@ -38,6 +38,7 @@ from collections import Counter
 from pathlib import Path
 
 from gruntz.core.paths import BUILD, REPO
+from gruntz.core.score import percent
 from gruntz.walls.inline_model import SMALL_FREE
 
 OUT = BUILD / "inline-reach"
@@ -306,7 +307,7 @@ def main(argv=None) -> int:
         print()
         return 0
     print(f"[inline-reach] {report['function']}  [{report['unit']}]  rva {report['rva']}")
-    print(f"  score {report['baseline']:.2f} -> {report['score']:.2f}: {report['verdict']}")
+    print(f"  score {percent(report['baseline'])} -> {percent(report['score'])}: {report['verdict']}")
     groups: list[list[dict]] = []
     for rule in report["rules"]:
         key = (rule["action"], rule["callee"], rule["owner"], rule["depth"])
@@ -320,7 +321,7 @@ def main(argv=None) -> int:
         which = (f"#{rules[0]['occurrence']}" if len(rules) == 1 else
                  f"{len(rules)} sites #{rules[0]['occurrence']}..#{rules[-1]['occurrence']}")
         print(f"  {action} {callee} {which} (in {owner}, depth {depth}) -> "
-              f"{rules[-1]['score']:.2f}; {reason}")
+              f"{percent(rules[-1]['score'])}; {reason}")
     remaining = report.get("remaining") or {}
     for side, label in (("surplus", "ours only"), ("missing", "retail only")):
         counts = Counter(remaining.get(side, []))

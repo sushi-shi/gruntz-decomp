@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from gruntz import names_in_front
 from gruntz.core.paths import REPO
+from gruntz.core.score import percent
 from gruntz.names_in_front import search, table, trial, verb
 
 FILE = "docs/todos/names-in-front-findings.md"
@@ -132,7 +133,7 @@ def by_best(found: dict[str, dict[str, search.Function]], bank: dict[tuple[str, 
     for unit, functions in found.items():
         for name, function in functions.items():
             most, top = bank.get((unit, name), 0.0), function.best()[0]
-            line = [unit, f"`{name}`", f"{most:.2f}", f"{top:.2f}"]
+            line = [unit, f"`{name}`", percent(most), percent(top)]
             if most >= table.EXACT:
                 kinds["back" if (unit, name) in told else "not"].append([*line, *_orders(function)])
             elif (unit, name) in told:
@@ -160,13 +161,13 @@ def text(found: dict[str, dict[str, search.Function]], rows: list[table.Row],
     classes: dict[str, list[list[str]]] = {"exact": [], "change": [], "still": []}
     for unit, functions in found.items():
         for name, function in functions.items():
-            now, row = f"{function.score_now():.2f}", told.get((unit, name))
+            now, row = percent(function.score_now()), told.get((unit, name))
             if row:
                 classes["exact"].append([unit, f"`{name}`", now, moved(function),
                                          _number(row, told)])
             elif function.changes():
                 best, point = function.best()
-                classes["change"].append([unit, f"`{name}`", now, f"{best:.2f}",
+                classes["change"].append([unit, f"`{name}`", now, percent(best),
                                           table.told({"": search.counts_of(function)}).replace(
                                               "=", "", 1) if any(point) else "as it is",
                                           *_orders(function)])

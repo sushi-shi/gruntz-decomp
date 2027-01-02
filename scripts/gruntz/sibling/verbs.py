@@ -6,6 +6,7 @@ import sys
 from collections import Counter
 
 from gruntz.core.paths import BUILD, retail_exe
+from gruntz.core.score import percent
 from gruntz.sibling import builds as cfg
 from gruntz.sibling import functions as fns
 from gruntz.sibling import listing, search, shape, tables
@@ -145,7 +146,7 @@ def find(args) -> int:
     except LookupError as e:
         raise Unavailable(str(e)) from e
     pattern = tables.retail_pattern(ref, fn)
-    best = "-" if fn.best is None else f"{fn.best:.2f}"
+    best = "-" if fn.best is None else percent(fn.best)
     print(f"0x{fn.rva:x}  {fn.unit or '-'}  {fn.name or '-'}")
     compared = f"{pattern.fixed} bytes compared" if pattern.comparable else \
         f"too short to compare ({pattern.fixed} fixed bytes)"
@@ -408,7 +409,7 @@ def ours(args) -> int:
             continue
         told += any(same for _verdict, _keys, same in better)
         near += bool(better)
-        best = "-" if fn.best is None else f"{fn.best:.2f}"
+        best = "-" if fn.best is None else percent(fn.best)
         print(f"0x{fn.rva:x}  {fn.unit}  {fn.name}  MAX {best}")
         print(f"    retail: {_far(to_retail)} differ")
         for verdict, keys, same in (scored if args.functions else better):
@@ -456,7 +457,7 @@ def check(args) -> int:
     for fn in ours:
         entry = baseline.get((args.unit, fn.name)) or by_name.get(fn.name)
         rva = f"0x{entry['addr']:x}" if entry and entry["addr"] is not None else "-"
-        best = f"{entry['best']:.2f}" if entry else "-"
+        best = percent(entry['best']) if entry else "-"
         if fn.pattern.fixed < args.min_bytes:
             where = "short"
         else:

@@ -64,6 +64,13 @@ class Lines(unittest.TestCase):
         self.assertEqual(lines[-1], "  no MAX change")
         self.assertFalse(any(line.endswith("  b") for line in lines))
 
+    def test_one_wrong_stack_slot_never_reads_as_exact(self):
+        key = ("u", "a")
+        lines = self.report({key: 99.9973}, {key: 100.0}, {key: row(100.0)})
+        self.assertIn("      99.99  100.00  100.00  0x001000  a", lines)
+        tried = trial_lines("u", [("try1", "a.cpp", {"a": 99.9973})], {"a": 100.0}, {}, {})
+        self.assertIn("  *   99.99  100.00       -       -            a", tried)
+
     def test_the_structure_stands_below_its_function(self):
         key = ("u", "a")
         lines = self.report({key: 98.0}, {}, {key: row(98.0)}, apart={"a": "3 apart"})

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import sys
 
+from gruntz.core.score import percent
 from gruntz.sema import die, run
 from gruntz.sema.index import index, short_name, split_mangled
 from gruntz.sema.report import report
@@ -77,7 +78,7 @@ def describe(cls: str, want_members: bool = False) -> tuple[list[str], int]:
         out += ["", f"  members claimed for {cls} ({len(rows)}):"]
         for b in sorted(rows, key=lambda b: b.rva):
             scores = rep.fn_rows(b.name) if b.space == "text" else []
-            pct = f"  {scores[0][1]:6.2f}%" if scores else ""
+            pct = f"  {percent(scores[0][1]):>6}%" if scores else ""
             out.append(f"    0x{b.rva:08x} 0x{b.size:<5x} {b.space:<5} "
                        f"{short_name(b.name):<44} [{b.unit or '-'}]{pct}")
     else:

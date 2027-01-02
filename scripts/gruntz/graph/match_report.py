@@ -22,6 +22,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import NamedTuple
 
+from gruntz.core.score import percent
 from gruntz.verify.baseline import EPS
 
 EXACT = 100.0
@@ -119,7 +120,7 @@ def functions(unit: str, after: dict[Key, float], previous: Previous, bank: dict
 
 
 def _pct(value: float | None) -> str:
-    return f"{'-':>7}" if value is None else f"{value:7.2f}"
+    return f"{'-':>7}" if value is None else f"{percent(value):>7}"
 
 
 def _rva(value: int | None) -> str:
@@ -206,7 +207,7 @@ def trial_lines(unit: str, trials: list[tuple[str, str, dict[str, float]]],
     for values, name in sorted(shown, key=lambda r: ([v if v is not None else -1.0
                                                       for v in r[0]], r[1])):
         row = bank.get((unit, name)) or {}
-        differs = len({None if v is None else round(v, 2) for v in values}) > 1
+        differs = len({_pct(v) for v in values}) > 1
         lines.append(f"  {'*' if differs else ' '} "
                      + " ".join(_pct(v) for v in [*values, row.get("best"), row.get("hist")])
                      + f"  {_rva(rvas.get((unit, name)))}  {name}")

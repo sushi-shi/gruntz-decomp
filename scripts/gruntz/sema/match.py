@@ -17,6 +17,7 @@ from __future__ import annotations
 import sys
 
 from gruntz import manifest
+from gruntz.core.score import percent
 from gruntz.sema import run
 from gruntz.sema.index import index, short_name
 from gruntz.sema.report import REPORTS, report
@@ -35,13 +36,13 @@ def unit_table(name: str) -> tuple[list[str], int]:
                  + (" (it is in units.toml - build/compare it first)" if known
                     else " and is not in config/units.toml")], 1)
     m = u["measures"]
-    out = [f"unit {name}: {_pct(m):.2f}% fuzzy   "
+    out = [f"unit {name}: {percent(_pct(m))}% fuzzy   "
            f"{m.get('matched_functions', 0)}/{m.get('total_functions', 0)} "
            f"functions exact   code {m.get('matched_code', 0)}/"
            f"{m.get('total_code', 0)} B",
            f"{'fuzzy%':>8}  {'size':>6}  symbol"]
     for fn in sorted(u.get("functions", []), key=lambda f: (_pct(f), f["name"])):
-        out.append(f"{_pct(fn):>8.2f}  {int(fn.get('size') or 0):>6}  "
+        out.append(f"{percent(_pct(fn)):>8}  {int(fn.get('size') or 0):>6}  "
                    f"{short_name(fn['name'])}")
     return out, 0
 
@@ -68,14 +69,14 @@ def function_rows(token: str) -> tuple[list[str], int]:
         rc = 0
         for unit, pct in rows:
             where = "" if b is None or unit == b.unit else f"  [scored in {unit}]"
-            out.append(f"{pct:>8.2f}%  {short_name(name)}"
+            out.append(f"{percent(pct):>8}%  {short_name(name)}"
                        + (f"  0x{b.rva:08x}" if b is not None else "")
                        + f"  [{unit}]{where}"
                        + ("  (EXACT)" if pct >= 100.0 else ""))
             u = rep.unit(unit)
             if u is not None:
                 m = u["measures"]
-                out.append(f"           unit {unit}: {_pct(m):.2f}% fuzzy, "
+                out.append(f"           unit {unit}: {percent(_pct(m))}% fuzzy, "
                            f"{m.get('matched_functions', 0)}/"
                            f"{m.get('total_functions', 0)} exact")
     return out, rc
@@ -88,10 +89,10 @@ def worst(n: int) -> list[str]:
     out = [f"{'fuzzy%':>8}  {'fns':>4} {'exact':>5}  unit"]
     for u in units[:n]:
         m = u["measures"]
-        out.append(f"{_pct(m):>8.2f}  {m.get('total_functions', 0):>4} "
+        out.append(f"{percent(_pct(m)):>8}  {m.get('total_functions', 0):>4} "
                    f"{m.get('matched_functions', 0):>5}  {u['name']}")
     overall = rep.measures
-    out.append(f"[overall {_pct(overall):.2f}% fuzzy over "
+    out.append(f"[overall {percent(_pct(overall))}% fuzzy over "
                f"{len(units)} unit(s); {overall.get('matched_functions', 0)}/"
                f"{overall.get('total_functions', 0)} functions exact]")
     return out

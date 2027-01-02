@@ -65,6 +65,7 @@ import collections
 import re
 import sys
 
+from gruntz.core.score import percent
 from gruntz.delink.coffx import Obj
 from gruntz.manifest import unit_name
 from gruntz.walls import check_unit, pairscan
@@ -374,7 +375,7 @@ def _show(title, rows, only_global=False):
                 if any(r[4].get(pair) == "glob" for pair in r[3])]
     print(f"\n{title}: {len(rows)}")
     for pct, unit, sym, offs, prov in sorted(rows):
-        print(f"{pct:7.2f}  {unit:<22} {_label(offs, prov):<30} {sym}")
+        print(f"{percent(pct):>7}  {unit:<22} {_label(offs, prov):<30} {sym}")
 
 
 def main(argv=None) -> int:
@@ -441,7 +442,7 @@ def main(argv=None) -> int:
         print(f"\nLOCAL AGGREGATE COPY COUNT differs (frame offsets are not "
               f"comparable, the COUNT is): {len(counts)}")
         for pct, u, sym, be, te in sorted(counts):
-            print(f"{pct:7.2f}  {u:<22} base {be} vs target {te:<10} {sym}")
+            print(f"{percent(pct):>7}  {u:<22} base {be} vs target {te:<10} {sym}")
     return 0
 
 

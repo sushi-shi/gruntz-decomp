@@ -28,6 +28,7 @@ from pathlib import Path
 from gruntz.compare import project as project_mod
 from gruntz.compare.normalize import DATA_MANIFEST, normalize, units_with_a_target
 from gruntz.core.paths import BUILD
+from gruntz.core.score import percent
 from gruntz.tool import ToolError, objdiff
 
 BASE_DIR = BUILD / "objdiff/base"
@@ -75,18 +76,18 @@ def print_summary(report: dict, *, all_units: bool = False) -> None:
     print("-" * 68)
     for u in shown:
         um = u["measures"]
-        print(f"{u['name']:<32} {_pct(um):>8.2f} "
+        print(f"{u['name']:<32} {percent(_pct(um)):>8} "
               f"{um.get('total_functions', 0):>6} "
               f"{um.get('matched_functions', 0):>8} "
               f"{um.get('total_code', 0):>9}")
     if not all_units:
         print(f"... and {len(units) - len(shown)} unit(s) at 100.00%")
     print("-" * 68)
-    print(f"overall fuzzy {_pct(m):.5f}%  "
+    print(f"overall fuzzy {percent(_pct(m), 5)}%  "
           f"functions {m.get('matched_functions', 0)}/{m.get('total_functions', 0)} "
-          f"({_pct(m, 'matched_functions_percent'):.2f}%)  "
+          f"({percent(_pct(m, 'matched_functions_percent'))}%)  "
           f"code {m.get('matched_code', 0)}/{m.get('total_code', 0)} "
-          f"({_pct(m, 'matched_code_percent'):.2f}%)  "
+          f"({percent(_pct(m, 'matched_code_percent'))}%)  "
           f"units {m.get('total_units', 0)}")
 
 
@@ -95,7 +96,7 @@ def print_reference_diff(reference: dict, current: dict) -> dict:
     old, new = d["old"], d["new"]
     ref_m, cur_m = reference.get("measures", {}), current.get("measures", {})
     print("\n=== vs reference ===")
-    print(f"overall fuzzy   old {_pct(ref_m):.5f}%   new {_pct(cur_m):.5f}%   "
+    print(f"overall fuzzy   old {percent(_pct(ref_m), 5)}%   new {percent(_pct(cur_m), 5)}%   "
           f"delta {_pct(cur_m) - _pct(ref_m):+.5f}")
     print(f"functions       old {ref_m.get('total_functions', 0)}   "
           f"new {cur_m.get('total_functions', 0)}")
@@ -107,7 +108,7 @@ def print_reference_diff(reference: dict, current: dict) -> dict:
         print(f"{'unit':<28} {'symbol':<58} {'old%':>8} {'new%':>8} {'delta':>8}")
         for key in d["regressed"]:
             unit, symbol = key
-            print(f"{unit:<28} {symbol:<58} {old[key]:>8.2f} {new[key]:>8.2f} "
+            print(f"{unit:<28} {symbol:<58} {percent(old[key]):>8} {percent(new[key]):>8} "
                   f"{new[key] - old[key]:>+8.2f}")
     return d
 

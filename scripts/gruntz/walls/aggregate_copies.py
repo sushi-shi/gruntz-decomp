@@ -20,6 +20,7 @@ from __future__ import annotations
 import re
 import sys
 
+from gruntz.core.score import percent
 from gruntz.delink.coffx import Obj
 from gruntz.manifest import unit_name
 from gruntz.walls import pairscan
@@ -80,7 +81,7 @@ def main(argv=None) -> int:
     for d, unit, pct, nb, nt, name in hits:
         role = "retail has more surviving copy blocks" if d > 0 else \
                "base has more surviving copy blocks"
-        print(f"{d:+d}  {unit:<18} {pct:6.2f}  base {nb} / target {nt}  "
+        print(f"{d:+d}  {unit:<18} {percent(pct):>6}  base {nb} / target {nt}  "
               f"{role:<40}  {name[:64]}")
     print(f"aggregate-copy source/CFG leads: {len(hits)}")
     if a.max is not None and len(hits) > a.max:

@@ -76,6 +76,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 from gruntz.core.paths import BUILD, REPO
+from gruntz.core.score import percent
 from gruntz.manifest import unit_name, unit_names
 from gruntz.walls.pairscan import COMPGEN, DIR32, REL32, canon
 
@@ -570,7 +571,7 @@ def render_cc(result) -> None:
     print(f"== non-exact functions whose entry signature differs ({len(rows)}): "
           "pops / live-in argument registers, ours vs retail")
     for r in rows:
-        print(f"  [{r['weight']}] {r['rva']:>8} {r['unit']:22} MAX {r['max']:7.3f} "
+        print(f"  [{r['weight']}] {r['rva']:>8} {r['unit']:22} MAX {percent(r['max'], 3):>7} "
               f"{r['convention'] or '?':10} {r['function']}\n"
               f"        pops {r['ours_pops']} / {r['retail_pops']}; "
               f"live {r['ours_live']} / {r['retail_live']}"
@@ -583,7 +584,7 @@ def render_cc(result) -> None:
               + (f"  [explicit {r['explicit'][0]}]" if r["explicit"] else ""))
         for e in r["examples"]:
             print(f"        {e['rva']:>8} {e['unit']}:{e['function']} "
-                  f"(MAX {e['max']:.2f}) ours {e['ours']} retail {e['retail']}")
+                  f"(MAX {percent(e['max'])}) ours {e['ours']} retail {e['retail']}")
 
 
 # --- flags (x87) -------------------------------------------------------------------
@@ -661,7 +662,7 @@ def render_flags(result) -> None:
     for r in rows:
         keys = ", ".join(f"{k} {r['ours'].get(k, 0)}/{r['retail'].get(k, 0)}"
                          for k in r["differs"])
-        print(f"  {r['rva']:>8} {r['unit']:22} MAX {r['max']:7.3f} "
+        print(f"  {r['rva']:>8} {r['unit']:22} MAX {percent(r['max'], 3):>7} "
               f"{r['profile']:14} {r['function']}  [{keys}]")
 
 
@@ -804,9 +805,9 @@ def render_try(rows) -> None:
         if "error" in r:
             print(f"  {r['unit']}: compile failed\n{r['error']}")
             continue
-        b = "-" if r["before"] is None else f"{r['before']:.4f}"
-        m = "-" if r["max"] is None else f"{r['max']:.4f}"
-        print(f"  {r['rva']:>8} {r['unit']:22} {b:>9} -> {r['after']:8.4f} "
+        b = "-" if r["before"] is None else percent(r['before'], 4)
+        m = "-" if r["max"] is None else percent(r['max'], 4)
+        print(f"  {r['rva']:>8} {r['unit']:22} {b:>9} -> {percent(r['after'], 4):>8} "
               f"(MAX {m})  {r['function']}")
 
 
@@ -904,7 +905,7 @@ def render_inline(result) -> None:
     for r in rows:
         print(f"  {r['sites']:3} site(s)  ours {r['ours_callee']}  ->  retail {r['retail_callee']}")
         for c in r["callers"][:4]:
-            print(f"        {c['rva']:>8} {c['unit']}:{c['function']} (MAX {c['max']:.2f})")
+            print(f"        {c['rva']:>8} {c['unit']}:{c['function']} (MAX {percent(c['max'])})")
     print()
     rows = result["callees"]
     print(f"== callees whose call/expansion differs ({len(rows)}); "
@@ -914,7 +915,7 @@ def render_inline(result) -> None:
               f"both {r['both_call']:<4} {r['callee']}")
         for c in r["callers"]:
             print(f"        {c['rva']:>8} {c['unit']}:{c['function']} "
-                  f"(MAX {c['max']:.2f}) {c['delta']:+d}")
+                  f"(MAX {percent(c['max'])}) {c['delta']:+d}")
 
 
 # --- loops -----------------------------------------------------------------------
@@ -962,7 +963,7 @@ def render_loops(result) -> None:
           "jmp/jcc back, ours/retail")
     for r in rows:
         a, b = r["ours"], r["retail"]
-        print(f"  [{r['weight']}] {r['rva']:>8} {r['unit']:22} MAX {r['max']:7.3f} "
+        print(f"  [{r['weight']}] {r['rva']:>8} {r['unit']:22} MAX {percent(r['max'], 3):>7} "
               f"jmp {a.get('jmp_back', 0)}/{b.get('jmp_back', 0)} "
               f"jcc {a.get('jcc_back', 0)}/{b.get('jcc_back', 0)}  "
               f"{r['kind']}: {r['function']}")
@@ -1045,7 +1046,7 @@ def render_ctors(result) -> None:
     print(f"== non-exact functions with same-base stores in another order ({len(rows)}); "
           "share = reordered rows / differing rows")
     for r in rows:
-        print(f"  {r['rva']:>8} {r['unit']:22} MAX {r['max']:7.3f} share {r['share']:.2f} "
+        print(f"  {r['rva']:>8} {r['unit']:22} MAX {percent(r['max'], 3):>7} share {r['share']:.2f} "
               f"({r['reordered']}/{r['differing']})  {r['function']}")
         for block in r["blocks"][:2]:
             print(f"        ours   {' ; '.join(block['ours'])}\n"

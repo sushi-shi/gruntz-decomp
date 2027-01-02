@@ -55,6 +55,7 @@ from __future__ import annotations
 import json
 
 from gruntz.core.paths import BUILD, REPO
+from gruntz.core.score import percent
 from gruntz.manifest import unit_name
 from gruntz.verify.scores import is_eh_band
 
@@ -222,14 +223,14 @@ def main(argv=None) -> int:
     print(f"{'rva':>10}  {'hist':>6}  {'bank':>6}  {'cur':>6}  {'size':>7}  "
           f"unit/symbol")
     for r in rows[:a.limit]:
-        hist = f"{r['hist_max']:6.2f}" if r["hist_max"] is not None else "     ?"
-        bank = f"{r['bank']:6.2f}" if r["bank"] is not None else "     ?"
+        hist = f"{percent(r['hist_max']):>6}" if r["hist_max"] is not None else "     ?"
+        bank = f"{percent(r['bank']):>6}" if r["bank"] is not None else "     ?"
         flag = " L" if r["lost"] else (
             " R" if r["regressed"] else ("  " if not r["proven"] else " P"))
         review = ""
         if a.todo and r["review_status"]:
             review = f" [{r['review_status']}/{r['review_class']}]"
-        print(f"{r['rva']:>10}  {hist}  {bank}  {r['cur']:6.2f}  "
+        print(f"{r['rva']:>10}  {hist}  {bank}  {percent(r['cur']):>6}  "
               f"{r['size']:>7}{flag} {r['unit']}/{r['symbol'][:60]}{review}")
     if len(rows) > a.limit:
         print(f"  ... {len(rows) - a.limit} more (--limit)")

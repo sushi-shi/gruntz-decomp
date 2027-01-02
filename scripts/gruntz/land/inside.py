@@ -43,6 +43,7 @@ import time
 from pathlib import Path
 
 from gruntz.core.paths import REPO
+from gruntz.core.score import percent
 
 PENDING = "config/reviews/pending"
 STATE_DROPS = "docs/todos/state-drops.tsv"
@@ -290,9 +291,9 @@ def gates(accounted: set[tuple[str, str]], target: str) -> dict:
     for unit, name, pct, best in fresh:
         known = (unit, name) in accounted
         say(f"REGRESS {'(recorded)' if known else '(NOT RECORDED)'} {unit} {name} "
-            f"{best:.4f} -> {pct:.4f}")
+            f"{percent(best, 4)} -> {percent(pct, 4)}")
     for unit, name, _pct, best in lost:
-        say(f"LOST {unit} {name} (MAX {best:.4f})")
+        say(f"LOST {unit} {name} (MAX {percent(best, 4)})")
     open_rows = unexplained(fresh, accounted)
     if open_rows or lost:
         raise Stop("MAX gate", f"{len(open_rows)} regression(s) without a row in the "

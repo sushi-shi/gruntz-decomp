@@ -36,6 +36,7 @@ import re
 import sys
 from collections import Counter
 
+from gruntz.core.score import percent
 from gruntz.delink.coffx import Obj
 from gruntz.manifest import unit_name
 from gruntz.walls import pairscan
@@ -384,7 +385,7 @@ def main(argv=None):
         for r in d:
             print(f"{r['tgt_states'] - r['base_states']:+3d} states  "
                   f"{r['size']:5d} B  {r['rva']:<9} {r['unit']:<22} "
-                  f"{r['fuzzy']:6.2f}%  base={r['base_states']} "
+                  f"{percent(r['fuzzy']):>6}%  base={r['base_states']} "
                   f"tgt={r['tgt_states']}  {r['cause']:<14} {r['name']}")
             if a.detail and (r["extra_ctors"] or r["resited"]):
                 print("            ctor/dtor call delta: "
@@ -400,7 +401,7 @@ def main(argv=None):
     print()
     for r in hits:
         print(f"{r['verdict']:<11} {r['cause']:<14} {r['size']:5d} B  "
-              f"{r['rva']:<9} {r['unit']:<22} {r['fuzzy']:6.2f}%  "
+              f"{r['rva']:<9} {r['unit']:<22} {percent(r['fuzzy']):>6}%  "
               f"states={','.join(str(s) for s in r['states']) or '-':<10} "
               f"{r['name']}")
         if a.detail and r["first"] is not None:

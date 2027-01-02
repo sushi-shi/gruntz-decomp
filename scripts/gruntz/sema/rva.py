@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import sys
 
+from gruntz.core.score import percent
 from gruntz.sema import resolve_target, run
 from gruntz.sema.image import retail
 from gruntz.sema.index import index
@@ -66,7 +67,7 @@ def dossier(rva: int, refs: bool = False, depth: int = 0) -> tuple[list[str], in
         rows = rep.fn_rows(b.name) if b.name else []
         for unit, pct in rows:
             where = f"   [scored in {unit}]" if unit != b.unit else ""
-            out.append(f"  match     : {pct:.2f}% fuzzy"
+            out.append(f"  match     : {percent(pct)}% fuzzy"
                        + ("  (EXACT)" if pct >= 100.0 else "") + where)
         if not rows and b.unit and rep.exists:
             out.append("  match     : (no row in report.json for this symbol)")

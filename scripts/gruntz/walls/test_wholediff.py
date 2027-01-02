@@ -1,11 +1,13 @@
 """The aligned whole-function listing and its classes of difference."""
 
 import unittest
+from unittest.mock import patch
 
+from gruntz.walls import semdiff
 from gruntz.walls.semdiff import Line
-from gruntz.walls.wholediff import (Structure, against, against_lines, align, counts,
-                                    differing, instructions, listing, structural, structure,
-                                    summary, tally)
+from gruntz.walls.wholediff import (Structure, against, against_lines, align,
+                                    beside_the_score, counts, differing, instructions,
+                                    listing, structural, structure, summary, tally)
 
 ME = "?Fn@C@@QAEHXZ"
 
@@ -43,6 +45,16 @@ class Classes(unittest.TestCase):
         found = tally(align(ours, retail))
         self.assertEqual(found, (3, 2, 5))
         self.assertEqual(str(found), "3/5 aligned, 2 the same")
+
+    def test_beside_the_score_stands_how_many_differ(self):
+        ours, retail = ([Line(0, "push ebx", None), Line(4, f"mov eax,DWORD PTR [esp+{at}]", None),
+                         Line(8, "ret", None)] for at in ("0x8", "0xc"))
+        with patch.object(semdiff, "pair_objects"), \
+                patch.object(semdiff, "function_lines", return_value=(ours, retail)):
+            self.assertEqual(beside_the_score("u", {ME: 99.9973}), {
+                ME: "1 of 3 instruction(s) differ; structure: the same"})
+            self.assertEqual(beside_the_score("u", {ME: 1.0}), {
+                ME: "3/3 aligned, 2 the same; structure: the same"})
 
     def test_call_targets_and_other_referents(self):
         ours = side(("call 0x9", "?G@@YAXXZ"), ("push 0x0", "??_C@one"), "ret")

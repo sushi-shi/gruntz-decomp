@@ -75,8 +75,10 @@ sf: 4/5 at MAX 100, 1 below 100 now, 1 moved in this run
 
 - **below 100 now**: where the unit stands: the score of this compile, the
   banked MAX and the all-time peak (HIST). `--scores` lists every function.
-  A line below each function says how far its *structure* is from retail's, with
-  registers and stack slots masked
+  Here as everywhere a score is rounded down, so 99.997 reads 99.99 and only an
+  exact function reads 100.00; the files for programs keep their four decimals.
+  A line below each function says how many of its instructions differ, and how
+  far its *structure* is from retail's, with registers and stack slots masked
   ([the three numbers](tooling-map.md#structure)): a form of the source that
   brings these down is nearer also when its score is lower. Below 50 it begins
   with the instructions that stand beside one of retail's, of the longer side,

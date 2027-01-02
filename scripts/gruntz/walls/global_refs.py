@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import collections
 
+from gruntz.core.score import percent
 from gruntz.delink.coffx import Obj
 from gruntz.manifest import unit_name
 from gruntz.walls import pairscan
@@ -196,7 +197,7 @@ def main(argv=None) -> int:
           f"of those 100%-exact (FALSE POSITIVES): {len(exact)}"
           f"  [{100.0 * len(exact) / max(len(rows), 1):.1f}%]\n")
     for r in shown[:args.top]:
-        print(f"{r.pct:6.2f}%  {r.size:>6}B  rank {r.rank:>7}  {r.unit}  {r.sym}")
+        print(f"{percent(r.pct):>6}%  {r.size:>6}B  rank {r.rank:>7}  {r.unit}  {r.sym}")
         if r.over:
             print(f"        base UNDER-reads (we over-cached): {_fmt(r.over)}")
         if r.under:

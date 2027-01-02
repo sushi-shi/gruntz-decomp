@@ -296,8 +296,9 @@ def tally(rows: list[Row]) -> Tally:
 
 
 def beside_the_score(unit: str, scores: dict[str, float], pair=None) -> dict[str, str]:
-    """What `gruntz match` says beside the score of some functions of a unit: the
-    structure, and the tally of a hard one; nothing where a side lacks it."""
+    """What `gruntz match` says beside the score of some functions of a unit: how
+    many instructions differ, or the tally of a hard one, and the structure;
+    nothing where a side lacks it."""
     from gruntz.walls import semdiff
     out: dict[str, str] = {}
     try:
@@ -312,7 +313,9 @@ def beside_the_score(unit: str, scores: dict[str, float], pair=None) -> dict[str
         if ours and retail:
             rows = align(instructions(ours, name), instructions(retail, name))
             apart = structure(rows)
-            out[name] = f"{tally(rows)}; {apart}" if scores[name] < HARD else str(apart)
+            beside = tally(rows)
+            out[name] = (f"{beside}; {apart}" if scores[name] < HARD else
+                         f"{differences(rows)} of {beside.total} instruction(s) differ; {apart}")
     return out
 
 

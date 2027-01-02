@@ -28,6 +28,7 @@ from collections import Counter, defaultdict
 from typing import NamedTuple
 
 from gruntz.core.paths import REPO
+from gruntz.core.score import percent
 from gruntz.verify import baseline
 from gruntz.verify.baseline import EPS
 from gruntz.verify.fingerprints import EDITED, UNKNOWN, compare
@@ -181,7 +182,8 @@ def unit_lines(found: list[Moved], why: dict[str, list[str]]) -> list[str]:
         out.append(f"    {'before':>7} {'now':>7} {'max':>7}  {'rva':<8}  function")
         for m in rows:
             rva = f"0x{m.rva:06x}" if m.rva is not None else " " * 8
-            out.append(f"    {m.banked:7.2f} {m.now:7.2f} {m.best:7.2f}  {rva}  {m.name}"
+            scores = " ".join(f"{percent(pct):>7}" for pct in (m.banked, m.now, m.best))
+            out.append(f"    {scores}  {rva}  {m.name}"
                        + (f"  (was {m.was})" if m.was else "")
                        + ("  (no text of its own to compare)" if m.unknown else "")
                        + ("  [edited]" if m.edited else ""))

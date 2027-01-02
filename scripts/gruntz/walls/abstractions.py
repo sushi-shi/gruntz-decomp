@@ -42,6 +42,7 @@ from pathlib import Path
 import re
 
 from gruntz.core.paths import REPO
+from gruntz.core.score import percent
 from gruntz.manifest import unit_name
 from gruntz.verify.readme import unit_modules
 from gruntz.verify.scores import is_eh_band
@@ -424,10 +425,10 @@ def main(argv=None) -> int:
     print(f"{'rank':>4} {'rva':>10} {'hist':>7} {'bank':>7} {'cur':>8} "
           f"{'level':>10}  unit/symbol")
     for row in rows[:a.limit]:
-        hist = "?" if row["hist_max"] is None else f"{row['hist_max']:.2f}"
-        bank = "?" if row["bank"] is None else f"{row['bank']:.2f}"
+        hist = "?" if row["hist_max"] is None else percent(row['hist_max'])
+        bank = "?" if row["bank"] is None else percent(row['bank'])
         print(f"{row['rank']:4d} {row['rva']:>10} {hist:>7} {bank:>7} "
-              f"{row['cur']:8.3f} {row['level']:>10}  "
+              f"{percent(row['cur'], 3):>8} {row['level']:>10}  "
               f"{row['unit']}/{row['symbol'][:58]}")
         print(f"     evidence: {'; '.join(row['evidence'])[:180]}")
         print(f"     next: {row['next_action']}")

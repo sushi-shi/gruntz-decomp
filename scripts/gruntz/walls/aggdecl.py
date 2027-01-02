@@ -78,6 +78,8 @@ from __future__ import annotations
 
 import re
 import sys
+
+from gruntz.core.score import percent
 from collections import defaultdict
 
 from gruntz.delink.coffx import Obj
@@ -557,7 +559,7 @@ def main(argv=None) -> int:
                          .replace("wholes", "whole"), under)):
         print(f"\n{title}: {len(rows)}")
         for pct, u, sym, rva, disp, b, t in sorted(rows)[:a.limit or None]:
-            print(f"  {rva or '':8s} {u:22s} {pct:6.2f} +0x{disp:x}"
+            print(f"  {rva or '':8s} {u:22s} {percent(pct):>6} +0x{disp:x}"
                   f"  ours={b} retail={t}  {sym}")
     agree = sum(v for k, v in tally.items() if k[0] == k[1])
     print(f"\nagreeing keys {agree}/{n_keys}; the top classes:")

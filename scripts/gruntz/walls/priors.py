@@ -27,6 +27,7 @@ import re
 import sys
 
 from gruntz.core.paths import REPO
+from gruntz.core.score import percent
 from gruntz.manifest import unit_name
 
 ROOTS = ("src", "include")
@@ -161,9 +162,9 @@ def report(token: str, sites: dict, reviews: dict, fresh: set[int]) -> bool:
     cur = scores.get((b.unit, b.name))
     head = f"0x{b.rva:06x}  {b.unit}/{b.name}"
     if cur is not None:
-        head += f"   cur {cur:.2f}"
+        head += f"   cur {percent(cur)}"
     if bank:
-        head += f"  best {bank[0]:.2f}  hist {bank[1]:.2f}"
+        head += f"  best {percent(bank[0])}  hist {percent(bank[1])}"
     print(f"\n{head}")
 
     found = False

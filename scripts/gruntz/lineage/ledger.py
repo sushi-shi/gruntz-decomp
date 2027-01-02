@@ -16,6 +16,7 @@ import subprocess
 from pathlib import Path
 
 from gruntz.core.paths import CONFIG
+from gruntz.core.score import percent
 from gruntz.core.tsv import read, rint
 
 LEDGER = CONFIG / "lithtech_lineage.tsv"
@@ -279,7 +280,7 @@ def inventory_main(args) -> int:
     print(f"[lineage] {len(rows)} row(s), {pending} pending")
     print(f"{'wave':>4}  {'hist':>6}  {'decision':<13}  {'module':<10}  source -> Gruntz")
     for row in rows[: args.limit]:
-        hist = f"{row['hist']:6.2f}" if row["hist"] is not None else "     -"
+        hist = f"{percent(row['hist']):>6}" if row["hist"] is not None else "     -"
         target = row["gruntz_symbol"] or "-"
         print(
             f"{int(row['wave']):4d}  {hist}  {row['decision']:<13}  "

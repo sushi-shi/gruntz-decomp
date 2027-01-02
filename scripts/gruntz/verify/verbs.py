@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from gruntz.core.paths import REPO
+from gruntz.core.score import percent
 from gruntz.verify import baseline as bl
 from gruntz.verify import classify as cl
 from gruntz.verify import readme as rm
@@ -153,11 +154,11 @@ def _show(kind, rows, note=""):
 
     for u, f, p, b in sorted(rows, key=key):
         if p is None:
-            print(f"  {u:<18} {f}\n      MAX {b:.4f} (preserved)  now absent")
+            print(f"  {u:<18} {f}\n      MAX {percent(b, 4)} (preserved)  now absent")
         elif b is None:
-            print(f"  {u:<18} {f}   now {p:.4f}")
+            print(f"  {u:<18} {f}   now {percent(p, 4)}")
         else:
-            print(f"  {u:<18} {f}\n      MAX {b:.4f} (held) -> now {p:.4f}   "
+            print(f"  {u:<18} {f}\n      MAX {percent(b, 4)} (held) -> now {percent(p, 4)}   "
                   f"(delta {p - b:+.4f})")
 
 
@@ -184,7 +185,7 @@ def _report(args, gate: bool) -> int:
     exact = int(m.get("matched_functions") or 0)
     total = int(m.get("total_functions") or 0)
     print(f"scored {total} function(s) (EH band carved) - {exact} exact, "
-          f"overall fuzzy {float(m.get('fuzzy_match_percent') or 0.0):.2f}%")
+          f"overall fuzzy {percent(float(m.get('fuzzy_match_percent') or 0.0))}%")
     from gruntz import names_in_front
     for line in names_in_front.summary(cur):
         print(line)
@@ -459,7 +460,7 @@ def _reconcile(overall, mods, started_fzw, started_code, eng, cur,
               f"known full-tier finding; MAX preserved as state=absent)")
     for (u, fn), pct in sorted(cur.items()):
         if bl.EXACT <= pct < 100.0:
-            print(f"      -1 attributed: {u}/{fn} scores {pct:.4f} - within "
+            print(f"      -1 attributed: {u}/{fn} scores {percent(pct, 4)} - within "
                   f"the {bl.EXACT} EXACT slop the old pipeline counted, but "
                   f"below objdiff's ==100 matched_functions criterion")
     print(f"  unit re-homes:     {n_moved} bodies scored under a new unit "
@@ -481,14 +482,14 @@ def _reconcile(overall, mods, started_fzw, started_code, eng, cur,
     tot_code = eng["real_code"]
     new_fuzzy = started_fzw / tot_code if tot_code else 0.0
     if "fuzzy" in old:
-        print(f"  overall fuzzy:     {old['fuzzy']:.2f}% -> {new_fuzzy:.2f}% "
+        print(f"  overall fuzzy:     {percent(old['fuzzy'])}% -> {percent(new_fuzzy)}% "
               f"(denominator {old.get('engine_code', 0):,} -> {tot_code:,} "
               f"engine code B: the Model's derived extents span whole "
               f"contributions, trailing jump tables included)")
     md = scores.measure(overall, "matched_data_percent")
     if "matched_data_pct" in old and md is not None:
-        print(f"  objdiff matched_data: {old['matched_data_pct']:.2f}% -> "
-              f"{md:.2f}% (recovered DATA_COMPGEN identities move per-unit "
+        print(f"  objdiff matched_data: {percent(old['matched_data_pct'])}% -> "
+              f"{percent(md)}% (recovered DATA_COMPGEN identities move per-unit "
               f"data%)")
     print("  data coverage/fidelity table: the data-audit slice's product; "
           "not re-derived by verify - the new block carries objdiff's own "
