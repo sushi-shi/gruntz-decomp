@@ -38,8 +38,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// @early-stop
-// The rows of the guarded tile and of the own tile have each other's register.
 RVA(0x000f1c70, 0x620)
 b32 CGrunt::UpdateObjectGuard() {
     m_blockedMask |= IDX(CELL_FLAG_OBJECT);
@@ -85,8 +83,9 @@ b32 CGrunt::UpdateObjectGuard() {
                 break;
             }
             if (m_inCombat == false && TilePx() == GetFinalDestination()) {
-                CPoint guarded(m_defenderPx.x >> TILE_SHIFT_PX, m_defenderPx.y >> TILE_SHIFT_PX);
-                CPoint tile = ScreenTile(m_tilePx);
+                CPoint guarded(m_defenderPx.x, m_defenderPx.y);
+                ScreenTile(&guarded);
+                CPoint tile(m_tilePx.x >> TILE_SHIFT_PX, m_tilePx.y >> TILE_SHIFT_PX);
                 if (tile.x < guarded.x && tile.y < guarded.y) {
                     CPoint next = m_tilePx;
                     next.x += 2 * TILE_SIZE_PX;
