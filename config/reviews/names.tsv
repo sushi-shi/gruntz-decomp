@@ -3057,7 +3057,7 @@ method:CGrunt::GetActivePickupType	method	CGrunt::GetActivePickupType	include/Gr
 method:CGrunt::GetAiState	method	CGrunt::GetAiState	include/Gruntz/Grunt.h	29	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetAiType	method	CGrunt::GetAiType	include/Gruntz/Grunt.h	1	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetArrivalAction	method	CGrunt::GetArrivalAction	include/Gruntz/Grunt.h	2	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
-method:CGrunt::GetBattlezTargetPlayerIndex	method	CGrunt::GetBattlezTargetPlayerIndex	include/Gruntz/Grunt.h	5	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
+method:CGrunt::GetBattlezTargetPlayerIndex	method	CGrunt::GetBattlezTargetPlayerIndex	include/Gruntz/Grunt.h	6	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetBattlezTask	method	CGrunt::GetBattlezTask	include/Gruntz/Grunt.h	18	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::GetBlockedMask	method	CGrunt::GetBlockedMask	include/Gruntz/Grunt.h	51	ours			not judged: no retail address	dfc02efd0d2e	keep	goes with m_blockedMask (was GetArrivalFlags)
 method:CGrunt::GetBrickPickupType	method	CGrunt::GetBrickPickupType	include/Gruntz/Grunt.h	4	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again

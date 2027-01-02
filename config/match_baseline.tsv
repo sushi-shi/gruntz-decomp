@@ -58,7 +58,7 @@ battlezmapconfig	1	1
 battlezreserveplace	1	1
 battlezspawncheck	1	1
 battlezspystep	1	1
-battlezswitchstep	1	0
+battlezswitchstep	1	1
 bitarray	1	1
 blowfish	3	3
 bootystate	46	45
@@ -811,7 +811,7 @@ battlezmapconfig	?STUB_2d7e0@@YAXXZ	100.0000	100.0000	1	a0d376cffe95	0x2d7e0	100
 battlezreserveplace	?UpdateShovelzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	9	n1:935d1cb12e18	0x35550	100.0000	
 battlezspawncheck	?UpdateGauntletzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	25	n1:e00b680f5984	0x34c70	100.0000	
 battlezspystep	?UpdateSpyzGrunt@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	44	n1:b0de493de648	0x358a0	100.0000	
-battlezswitchstep	?RerouteSwitchSeeker@CCompConAI@@QAEHPAVCGrunt@@@Z	99.8992	99.8992	30	n1:b6a1a39612ed	0x35f10	99.8992	
+battlezswitchstep	?RerouteSwitchSeeker@CCompConAI@@QAEHPAVCGrunt@@@Z	100.0000	100.0000	31	n1:d8d4c890e9b0	0x35f10	100.0000	
 bitarray	?realloc@zBitSet@@AAEHI@Z	100.0000	100.0000	9	n1:457902816e8e	0x1936e0	100.0000	
 blowfish	?Blowfish_decipher@@YAXPAK0@Z	100.0000	100.0000	4	n1:5e725dd16444	0x16fc70	100.0000	
 blowfish	?Blowfish_encipher@@YAXPAK0@Z	100.0000	100.0000	4	n1:27a12565c487	0x16f7f0	100.0000	
