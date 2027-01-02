@@ -1,0 +1,11 @@
+LIBRARY mspdbfe
+EXPORTS
+    PDBExportValidateInterface = forward0
+    ?OpenEx@PDB@@SAHPAD0KJPAJQADPAPAU1@@Z = forward1
+    ?open@ILStore@@SAHPAUPDB@@HPAPAU1@@Z = forward2
+    ?open@NameMap@@SAHPAUPDB@@HPAPAU1@@Z = forward3
+    TypesQueryTiForCVRecordEx = forward4
+    ?FOpen@MREngine@@SGHPAPAU1@PAUMreToPdb@@HH@Z = forward5
+    TruncStFromSz = forward6
+    SigForPbCb = forward7
+    PDBQueryLastError = forward8

@@ -1,4 +1,4 @@
-# Inline trace and inline-wall solver
+# Inline trace, budget and inline-wall solver
 
 `gruntz walls inline-trace` records the decisions cl 5.0's inline pass makes in
 a unit; `gruntz walls inline-solve` replays them and searches for the source
@@ -15,6 +15,8 @@ gruntz walls inline-solve 0x101580 --what-if --cb 700 --add 12:2 --remove 7 \
 gruntz walls inline-trace grunt --try build/scratch/Grunt.cpp   # roots that decide otherwise
 gruntz walls inline-solve 0x101580 --try build/scratch/Bar.cpp  # the function as FILE has it
 gruntz walls inline-reach 0x11bee0                     # force retail's decisions, score
+gruntz walls inline-budget 0x102250                    # by how much each differing call misses, and the callee's cost by line
+gruntz walls inline-budget 0x102250 --cost             # the function's own cost by line
 gruntz walls inline-solve --check gruntzstatusbar         # replay == trace, per root
 gruntz walls inline-solve --check-all
 ```
@@ -31,6 +33,44 @@ the trial's own untraced object and is not cached. `inline-solve --try` takes
 retail's calls from the last build. Both print the names of the build, also for
 a function whose signature the trial changes; its `RVA()` label says which one
 it is, and the output says so.
+
+## The budget that a call misses
+
+`gruntz walls inline-budget <fn>` takes the calls that retail has and ours expands,
+or the reverse, one by one, and says by how much our budget misses retail's
+decision there and what the callee's cost is made of:
+
+```
+CSBI_RectOnly::CSBI_RectOnly, site #64 inside CSBI_Image::CSBI_Image: retail expands it, ours calls it
+  cost 61, budget there 60, 1 site(s) of this list left
+  misses by 1: 1 less spent in front of it expands it
+  turns with 64 more in the caller's own text, and 1 other site(s) with it
+  turns with 2 less in this function, and 2 other site(s) with it
+  its cost of 61, line by line:
+      42  SBI_Image.h:70  inline CSBI_RectOnly::CSBI_RectOnly() {
+              { { name name this member-call function called method { name name this constant member load ...
+       7  SBI_Image.h:71  m_kind = SBI_KIND_RECT_ONLY;
+              name this constant member constant = ;
+```
+
+*misses by* counts at the site. The two lines below it count in the source, by
+the replay of `inline-solve`: so much more or less cost in the caller's own text,
+or in the callee wherever it is called, turns this decision, and so many others
+with it. Where several calls of one function differ, which one it is follows
+from the order of the calls in the code.
+
+**The cost is a count, not an estimate.** The front end writes a function as a
+sequence of operators and counts them (`0x104c0aac` of `c1xx.dll`), and that number
+is the cost: 1 for each name, load, constant, member, operation, conversion,
+argument, label and jump, for the end of an expression statement (`;`) and for
+each end of a scope. So `m_kind = X` is 7, a pair of braces 2, `!x` nothing beside `x` in a
+condition (the jump turns), `x == 0` 2 more.
+`--cost` prints a function's own cost line by line, and
+`--cost TEXT` that of every function of the unit with TEXT in its decorated name.
+A body in the precompiled header is written when that is made and has no lines
+here. A private copy of `c1xx.dll` (`build/c1-shim/`, made from
+`scripts/gruntz/walls/c1shim/`) logs the operators; the traced compile has to make
+the same object.
 
 ## The traced back end
 

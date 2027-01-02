@@ -170,6 +170,11 @@ workers own other units and may be editing them right now.
   register in retail, whose priority is short by how much, and which block (by its
   lines) with one value or one reference more or less gives retail's choice. Look
   there in the source first.
+- `gruntz walls inline-budget <rva>` when a call is expanded on one side only: the
+  budget at the site, by how much it misses, how much more or less text in the
+  caller or the callee turns it, and the callee's cost line by line. `--cost`
+  prints the same of any function of the unit, so no bound needs working out by
+  hand ([the budget](../tooling/inline-solver.md#the-budget-that-a-call-misses)).
 - `gruntz build --moved` after a header edit lists what moved, split into
   units whose own source changed and units that only saw the header.
 - `gruntz sibling find <rva>` and `gruntz sibling diff <rva> <build>
