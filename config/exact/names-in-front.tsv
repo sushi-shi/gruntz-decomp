@@ -8,9 +8,6 @@
 # all names of both, own, made and in front, count by as much more as it is above ours
 # without  the function's score without the row. docs/tooling/names-in-front.md
 rva	unit	names	names_fit	made	made_fit	headers	together	without	function
-0x031610	battlezattackstep	68164	68159 to 68166	-	-	-	0x031610	99.9949	?PursueNearbyEnemy@CCompConAI@@QAEHPAVCGrunt@@@Z
-0x033520	battlezdefenderstep	64953	64945 to 64988	-	-	-	0x033520	98.7969	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z
-0x01d440	bootystate	71312	70612 to 71705	-	-	-	0x01d440	99.9583	?Init@CMultiBootyState@@UAEHPAVCGruntzMgr@@HH@Z
 0x1704c0	butemgr	37629	37628 to 37883	-	-	-	0x1704c0	99.6644	?ScanTok@CButeMgr@@AAE_NXZ
 0x153470	cimage	42267	42267	-	-	-	0x153470	99.9200	?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x1538c0	cimage	-	-	-	-	-	0x153470	99.9246	?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
@@ -21,14 +18,17 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x1544d0	cimage	-	-	-	-	-	0x153470	99.8277	?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x154750	cimage	44733	44726 to 44733	-	-	-	0x154750	99.9426	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x02ab80	compconai	70190	70190	-	-	-	0x02ab80	97.7232	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z
-0x14c9f0	ddrawshadeblit	40198	40198	-	-	-	0x14c9f0	93.0490	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z
-0x14d950	ddrawshadeblit	42787	42787 to 42789	-	-	-	0x14d950	97.5884	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z
+0x14c9f0	ddrawshadeblit	40326	40326	-	-	-	0x14c9f0	90.7646	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z
+0x14cfc0	ddrawshadeblit	-	-	-	-	-	0x14c9f0	99.0881	?ConvertRowMirrored@CDDrawShadeBlit@@QAEXPAE0H@Z
+0x14d5e0	ddrawshadeblit	-	-	-	-	-	0x14c9f0	97.0353	?ConvertRowDoubleForward@CDDrawShadeBlit@@QAEXPAE0HH@Z
+0x14d950	ddrawshadeblit	40325	40323 to 40325	-	-	-	0x14d950	97.5884	?ConvertRowDoubleMirrored@CDDrawShadeBlit@@QAEXPAE0HH@Z
 0x175b80	dib	30143	30137 to 30144	-	-	-	0x175b80	99.7312	?Init@CDib@@QAEHPAUHDC__@@PAV1@PAVCDibPal@@@Z
 0x175d50	dib	-	-	-	-	-	0x175b80	99.9677	?Fill@CDib@@QAEXE@Z
 0x175e00	dib	-	-	-	-	-	0x175b80	99.6154	?InitBmp@CDib@@QAEHPAEPAUHDC__@@K@Z
 0x176000	dib	-	-	-	-	-	0x175b80	99.9240	?InitPcx@CDib@@QAEHPAEPAUHDC__@@K@Z
 0x176da0	dib	-	-	-	-	-	0x175b80	66.4444	?FillRect@CDib@@QAEXHHPAUtagRECT@@K@Z
-0x1660f0	dotobject	40515	40515 to 40516	-	-	-	0x1660f0	99.8378	?Render@CDotObject@@UAEXPAVCVirtPage@@@Z
+0x1660f0	dotobject	42542	42542 to 42543	-	-	-	0x1660f0	99.8378	?Render@CDotObject@@UAEXPAVCVirtPage@@@Z
+0x1661d0	dotobject	-	-	-	-	-	0x1660f0	99.8064	?BltDirty@CDotObject@@UAEXPAVCVirtPage@@0@Z
 0x159f00	dynamicmgr	48562	48562 to 48563	-	-	-	0x159f00	99.7143	?CollideBroadcast@CDynamicMgr@@UAEXXZ
 0x15aaf0	dynamicmgr	48614	48600 to 48615	-	-	-	0x15aaf0	99.8518	?ComputeChecksum@CDynamicMgr@@QAEHXZ
 0x180640	faderlight	43038	43032 to 43043	-	-	-	0x180640	98.3118	?RenderFrame@CFaderLight@@UAEXI@Z
@@ -38,66 +38,57 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x179e70	fontrenderer	38552	38546 to 38552	-	-	-	0x179e70	94.4213	?DrawGlyphRun@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z
 0x17a460	fontrenderer	-	-	-	-	-	0x179e70	99.4530	?DrawWrapped@FontRenderer@@QAEXVCString@@PAVCDirectDrawSurface@@VCRect@@HHH@Z
 0x04d800	grunt	71301	71299 to 71306	-	-	-	0x04d800	99.7193	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z
-0x051c00	grunt	71807	71782 to 71809	-	-	-	0x051c00	88.3483	?SetRandomDestination@CGrunt@@QAEHXZ
-0x05d210	gruntbehavior	70341	70341	-	-	-	0x05d210	99.9871	?PreprocessState@CGrunt@@UAEXPAD@Z
-0x05f310	gruntbehavior	72031	72027 to 72040	-	-	-	0x05f310	97.6767	?Move@CGrunt@@UAEXXZ
-0x062110	gruntbehavior	-	-	-	-	-	0x05f310	98.2770	?SetUsingToy@CGrunt@@QAEHHH@Z
-0x067b00	gruntbehavior	-	-	-	-	-	0x05f310	99.9592	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z
-0x0ecc90	gruntbrickzstep	68719	68718 to 68722	-	-	-	0x0ecc90	99.9818	?UpdateBrickz@CGrunt@@QAEHXZ
+0x05d210	gruntbehavior	76135	76135	-	-	-	0x05d210	99.9988	?PreprocessState@CGrunt@@UAEXPAD@Z
+0x067b00	gruntbehavior	-	-	-	-	-	0x05d210	99.9592	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z
+0x0ecc90	gruntbrickzstep	72531	72530 to 72539	-	-	-	0x0ecc90	99.9818	?UpdateBrickz@CGrunt@@QAEHXZ
 0x0ed9f0	gruntcheapchaserstep	68720	68608 to 68863	-	-	-	0x0ed9f0	99.9375	?UpdateCheapChaser@CGrunt@@QAEHXZ
+0x059230	gruntcombat	73154	72955 to 73210	-	-	-	0x059230	97.5470	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z
 0x0ef6b0	gruntdumbchaserstep	68715	68608 to 68863	-	-	-	0x0ef6b0	99.9097	?UpdateDumbChaser@CGrunt@@QAEHXZ
 0x0f0130	gruntgauntletzstep	68720	68608 to 68863	-	-	-	0x0f0130	99.1091	?UpdateGauntletz@CGrunt@@QAEHXZ
 0x0f0e20	gruntgooberzstep	68406	68406	-	-	-	0x0f0e20	99.9835	?UpdateGooberz@CGrunt@@QAEHXZ
-0x07e9f0	gruntindicatorlogic	68742	68568 to 68763	-	-	-	0x07e9f0	81.8182	?Idle@CGruntSelectedSprite@@QAEHXZ
-0x07f180	gruntindicatorlogic	-	-	-	-	-	0x07e9f0	95.0725	?Idle@CGruntHealthSprite@@QAEHXZ
-0x07f960	gruntindicatorlogic	-	-	-	-	-	0x07e9f0	99.3000	?Idle@CGruntToySprite@@QAEHXZ
-0x080410	gruntindicatorlogic	-	-	-	-	-	0x07e9f0	89.8214	?Idle@CGruntPowerupSprite@@QAEHXZ
-0x06c130	gruntmgr	71071	71053 to 71078	-	-	-	0x06c130	97.9412	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z
-0x06d300	gruntmgr	71551	71551	-	-	-	0x06d300	94.7421	?StepOffTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z
-0x06dae0	gruntmgr	-	-	-	-	-	0x06d300	97.9802	?UseTool@CGruntMgr@@QAEHHHHH@Z
-0x078430	gruntmgr	-	-	-	-	-	0x06d300	99.3902	?DeselectAllGruntz@CGruntMgr@@QAEXXZ
-0x0788d0	gruntmgr	-	-	-	-	-	0x06d300	99.1379	?UpdateCameraTracking@CGruntMgr@@QAEHXZ
-0x0798d0	gruntmgr	-	-	-	-	-	0x06d300	99.8507	?OpenActionOptionsMenu@CGruntMgr@@QAEHHHHH@Z
-0x07b1b0	gruntmgr	-	-	-	-	-	0x06d300	95.7549	?CheckActionOptions@CGruntMgr@@QAEHHH@Z
-0x07cf40	gruntmgr	77032	77013 to 77044	-	-	-	0x07cf40	92.9646	?CenterOnGruntz@CGruntMgr@@QAEHH@Z
-0x07d450	gruntmgr	-	-	-	-	-	0x06d300	91.3976	?ToggleToolTargeting@CGruntMgr@@QAEHXZ
-0x07d5c0	gruntmgr	-	-	-	-	-	0x06d300	99.7297	?ToggleToyTargeting@CGruntMgr@@QAEHXZ
+0x06c130	gruntmgr	76338	76338 to 76339	-	-	-	0x06c130	97.9412	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z
+0x06dae0	gruntmgr	-	-	-	-	-	0x06c130	98.7648	?UseTool@CGruntMgr@@QAEHHHHH@Z
+0x078430	gruntmgr	-	-	-	-	-	0x06c130	99.3902	?DeselectAllGruntz@CGruntMgr@@QAEXXZ
+0x0788d0	gruntmgr	-	-	-	-	-	0x06c130	99.1379	?UpdateCameraTracking@CGruntMgr@@QAEHXZ
+0x0798d0	gruntmgr	78338	78238 to 78427	-	-	-	0x0798d0	99.8507	?OpenActionOptionsMenu@CGruntMgr@@QAEHVCPoint@@HH@Z
+0x07b1b0	gruntmgr	-	-	-	-	-	0x0798d0	95.7549	?CheckActionOptions@CGruntMgr@@QAEHHH@Z
+0x07cf40	gruntmgr	-	-	-	-	-	0x06c130	92.9646	?CenterOnGruntz@CGruntMgr@@QAEHH@Z
 0x0f2b20	gruntscrollzstep	68715	68608 to 68863	-	-	-	0x0f2b20	99.9185	?UpdateScrollz@CGrunt@@QAEHXZ
 0x0f42f0	gruntsmartchaserstep	68719	68672 to 68735	-	-	-	0x0f42f0	99.6252	?UpdateSmartChaser@CGrunt@@QAEHXZ
 0x0f8240	gruntwandzstep	68715	68608 to 68863	-	-	-	0x0f8240	99.9052	?UpdateWandz@CGrunt@@QAEHXZ
-0x083450	gruntzmgr	72354	72354	-	-	-	0x083450	99.7523	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z
-0x0862f0	gruntzmgr	73621	73621	-	-	-	0x0862f0	99.9585	?OnCommand@CGruntzMgr@@UAEHGIJ@Z
-0x0fe6b0	gruntzstatusbar	73823	73818 to 73825	-	-	-	0x0fe6b0	99.8947	?Draw@CGruntzStatusBar@@QAEHXZ
-0x102250	gruntzstatusbar	-	-	-	-	-	0x0fe6b0	99.9867	?AddSelectedTabItems@CGruntzStatusBar@@QAEHXZ
-0x10a0f0	gruntzstatusbar	-	-	-	-	-	0x0fe6b0	99.9841	?Update@CFlyingWarpStone@@QAEHK@Z
-0x0b1ee0	hazardlogic	68169	68169	-	-	-	0x0b1ee0	92.7191	?Stop@CSpotLight@@QAEHXZ
-0x0b4020	hazardlogic	-	-	-	-	-	0x0b1ee0	99.9899	?Moving@CPathHazard@@UAEHXZ
-0x1471d0	imagepolyclip	39565	39561 to 39567	-	-	-	0x1471d0	96.4748	?ProjectWallQuad@@YAHPAVCDirectDrawSurface@@HHHHHFUtagRECT@@@Z
+0x083450	gruntzmgr	77666	77666	-	-	-	0x083450	99.7523	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z
+0x0862f0	gruntzmgr	78877	78877	-	-	-	0x0862f0	99.9830	?OnCommand@CGruntzMgr@@UAEHGIJ@Z
+0x092250	gruntzmgr	-	-	-	-	-	0x083450	91.9480	?ScanObjectsInRect@CGruntzMgr@@QAEHHHPAUtagRECT@@HP6AHPAVCDynamic@@H@ZH@Z
+0x10a0f0	gruntzstatusbar	76839	76839 to 76846	-	-	-	0x10a0f0	99.9841	?Update@CFlyingWarpStone@@QAEHK@Z
+0x0b1af0	hazardlogic	73275	73275	-	-	-	0x0b1af0	86.0524	?Idle@CSpotLight@@QAEHXZ
+0x0b1ee0	hazardlogic	-	-	-	-	-	0x0b1af0	64.0449	?Stop@CSpotLight@@QAEHXZ
+0x0b4020	hazardlogic	-	-	-	-	-	0x0b1af0	99.9899	?Moving@CPathHazard@@UAEHXZ
+0x145f60	imagepolyclip	38575	38575 to 38581	-	-	-	0x145f60	99.9761	?ImageRotateBlit@@YAXHHPAHPAVCDirectDrawSurface@@1MMHH@Z
+0x1471d0	imagepolyclip	-	-	-	-	-	0x145f60	96.4748	?ProjectWallQuad@@YAHPAVCDirectDrawSurface@@HHHHHFUtagRECT@@@Z
 0x1523f0	imageset	40849	40848 to 40851	-	-	-	0x1523f0	99.9623	?GetMemoryUsage@CImageSet@@QAEHH@Z
-0x09b430	initlevel	61807	61695 to 61950	-	-	-	0x09b430	58.5000	?IsSameArea@CInitLevel@@QAEHH@Z
 0x09c0e0	leveltimer	69160	69160	-	-	-	0x09c0e0	99.8214	?AddTime@CLevelTimer@@QAEXKK@Z
-0x09f5d0	mapmgr	61343	61328 to 61343	-	-	-	0x09f5d0	99.9231	?DeleteClosed@CMapMgr@@IAEXXZ
-0x183b60	menupage	42310	42303 to 42352	-	-	-	0x183b60	99.9806	?Draw@CMenuPage@@QAEHPAVCVirtPage@@@Z
-0x183e50	menupage	-	-	-	-	-	0x183b60	99.9825	?DrawMultiColumn@CMenuPage@@QAEHPAVCVirtPage@@@Z
-0x0a3460	minimap	72055	72055	-	-	-	0x0a3460	97.8571	?Update@CMiniMap@@QAEHHH@Z
-0x0a3a20	minimap	71286	71286	-	-	-	0x0a3a20	87.4598	?DrawRect@CMiniMap@@AAEXPAUtagRECT@@PAEG@Z
-0x0a3b50	minimap	-	-	-	-	-	0x0a3460	88.0968	?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z
-0x0a4890	minimap	-	-	-	-	-	0x0a3460	99.3077	?SetTileSet2Colors@CMiniMap@@AAEHXZ
-0x0a67d0	minimap	-	-	-	-	-	0x0a3460	99.9659	?SetTileSet5Colors@CMiniMap@@AAEHXZ
-0x0a7260	minimap	-	-	-	-	-	0x0a3460	99.9337	?SetTileSet6Colors@CMiniMap@@AAEHXZ
-0x0a7d50	minimap	-	-	-	-	-	0x0a3460	99.9690	?SetTileSet7Colors@CMiniMap@@AAEHXZ
-0x0b5460	multi	72009	71470 to 73307	-	-	-	0x0b5460	99.9652	?Init@CMulti@@UAEHPAVCGruntzMgr@@HH@Z
-0x0c0590	multimgr	70426	70426	-	-	-	0x0c0590	99.9324	?CalcSyncCRC@CMultiMgr@@QAEKXZ
+0x09eca0	mapmgr	65203	65152 to 65215	-	-	-	0x09eca0	99.9545	?FindPath@CMapMgr@@UAEHVCPoint@@0PAVCPtrList@@HHH@Z
+0x0a3460	minimap	72887	72887	-	-	-	0x0a3460	99.9496	?Update@CMiniMap@@QAEHHH@Z
+0x0a3a20	minimap	74774	74774	-	-	-	0x0a3a20	96.8046	?DrawRect@CMiniMap@@AAEXPAUtagRECT@@PAEG@Z
+0x0a3b50	minimap	-	-	-	-	-	0x0a3460	67.5591	?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z
+0x0a3dc0	minimap	-	-	-	-	-	0x0a3460	97.7500	?SetTileSet1Colors@CMiniMap@@AAEHXZ
+0x0a4890	minimap	-	-	-	-	-	0x0a3460	97.3926	?SetTileSet2Colors@CMiniMap@@AAEHXZ
+0x0a5310	minimap	-	-	-	-	-	0x0a3460	97.8229	?SetTileSet3Colors@CMiniMap@@AAEHXZ
+0x0a5d90	minimap	-	-	-	-	-	0x0a3460	96.0569	?SetTileSet4Colors@CMiniMap@@AAEHXZ
+0x0a67d0	minimap	-	-	-	-	-	0x0a3460	97.6388	?SetTileSet5Colors@CMiniMap@@AAEHXZ
+0x0a7260	minimap	-	-	-	-	-	0x0a3460	97.9081	?SetTileSet6Colors@CMiniMap@@AAEHXZ
+0x0a7d50	minimap	-	-	-	-	-	0x0a3460	99.9154	?SetTileSet7Colors@CMiniMap@@AAEHXZ
+0x0a8900	minimap	-	-	-	-	-	0x0a3460	99.4785	?SetTileSet8Colors@CMiniMap@@AAEHXZ
 0x0c4230	multistartdlg	70802	70802	-	-	-	0x0c4230	99.9865	?UpdatePlayers@CMultiStartDlg@@QAEHH@Z
 0x162010	plane	48889	48889	-	-	-	0x162010	99.2935	?Draw@CPlane@@QAEXPAVCVirtPage@@@Z
 0x163300	plane	-	-	-	-	-	0x162010	99.9286	?ActivateVisibleObjects@CPlane@@QAEHXZ
-0x163370	plane	-	-	-	-	-	0x162010	99.9286	?DeactivateDistantObjects@CPlane@@QAEHXZ
 0x163780	plane	-	-	-	-	-	0x162010	99.9833	?Save@CPlane@@QAEHPAVCArchiver@@@Z
-0x1638c0	plane	-	-	-	-	-	0x162010	99.9841	?Load@CPlane@@QAEHPAVCArchiver@@@Z
-0x0cdb10	play	72920	72920	-	-	-	0x0cdb10	99.4845	?OnLButtonDown@CPlay@@UAEHGHH@Z
-0x0d0b30	play	-	-	-	-	-	0x0cdb10	99.9755	?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z
+0x0cdb10	play	78958	78958	-	-	-	0x0cdb10	99.4845	?OnLButtonDown@CPlay@@UAEHGHH@Z
+0x0d12b0	play	-	-	-	-	-	0x0cdb10	99.8750	?LoadScrollSpeedOptions@CPlay@@QAEHXZ
 0x0d9290	play	-	-	-	-	-	0x0cdb10	99.8477	?RandomizePlayerAssignments@CPlay@@QAEHXZ
 0x0dfd00	projectile	68764	68736 to 68767	-	-	-	0x0dfd00	99.9957	?Move@CProjectile@@UAEXXZ
+0x0e5410	savemgr	72872	72692 to 72934	-	-	-	0x0e5410	83.7083	?Encode@CSaveMgr@@QAEHPAX@Z
+0x0e5460	savemgr	-	-	-	-	-	0x0e5410	83.7600	?Decode@CSaveMgr@@QAEHPAX@Z
 0x0e5c10	sbi_flashingimageset	68703	68702 to 68705	-	-	-	0x0e5c10	77.1515	?Draw@CSBI_FlashingImageSet@@UAEHXZ
 0x0e6dd0	sbi_image	69070	69065 to 69071	-	-	-	0x0e6dd0	74.0714	?Draw@CSBI_Image@@UAEHXZ
 0x0e7440	sbi_imageset	66784	66781 to 66784	-	-	-	0x0e7440	87.8421	?Draw@CSBI_ImageSet@@UAEHXZ
@@ -107,13 +98,13 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x14e9f0	shadetablecache	-	-	-	-	-	0x14e540	99.2571	?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z
 0x14eef0	shadetablecache	-	-	-	-	-	0x14e540	83.5227	?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ
 0x14f080	shadetablecache	-	-	-	-	-	0x14e540	94.9121	?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z
-0x0e2df0	spriteref	67756	67756	-	-	-	0x0e2df0	85.4642	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z
-0x10f6a0	tiletrigger	69234	69224 to 69351	-	-	-	0x10f6a0	98.3602	?Unset@CCheckpointTrigger@@QAEHXZ
-0x164180	virtpage	40699	40620 to 40703	-	-	-	0x164180	99.8356	?DrawCross@CVirtPage@@QAEXHH@Z
-0x15fe40	worldmgr	48817	48817 to 48821	-	-	-	0x15fe40	99.9730	?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z
-0x15ff20	worldmgr	-	-	-	-	-	0x15fe40	99.9767	?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z
-0x160080	worldmgr	-	-	-	-	-	0x15fe40	99.9863	?IsOnGround@CWorldMgr@@QAEHPAVCDynamic@@H@Z
-0x160210	worldmgr	-	-	-	-	-	0x15fe40	99.9903	?IsOnFloor@CWorldMgr@@QAEHPAVCDynamic@@H@Z
-0x160450	worldmgr	-	-	-	-	-	0x15fe40	99.9770	?IsSolidAbove@CWorldMgr@@QAEHPAVCDynamic@@H@Z
-0x161590	worldmgr	-	-	-	-	-	0x15fe40	99.5000	?GetRecordSize@CPixelTileImageSet@@UAEHXZ
+0x0e2df0	spriteref	71697	71697 to 71698	-	-	64249=?g_dwLeftShiftG@@3HA 64248=?g_dwLeftShiftR@@3HA 64252=?g_dwRightShiftG@@3HA 64251=?g_dwRightShiftR@@3HA	-	96.4676	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z
+0x15f610	worldmgr	52767	52763 to 52770	-	-	-	0x15f610	98.5915	?ClimbUp@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z
+0x15fe40	worldmgr	-	-	-	-	-	0x15f610	99.9730	?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z
+0x15ff20	worldmgr	-	-	-	-	-	0x15f610	99.9767	?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z
+0x160080	worldmgr	-	-	-	-	-	0x15f610	99.9863	?IsOnGround@CWorldMgr@@QAEHPAVCDynamic@@H@Z
+0x160210	worldmgr	-	-	-	-	-	0x15f610	99.9903	?IsOnFloor@CWorldMgr@@QAEHPAVCDynamic@@H@Z
+0x160450	worldmgr	-	-	-	-	-	0x15f610	99.9770	?IsSolidAbove@CWorldMgr@@QAEHPAVCDynamic@@H@Z
+0x161590	worldmgr	-	-	-	-	-	0x15f610	99.5000	?GetRecordSize@CPixelTileImageSet@@UAEHXZ
+0x167ea0	worldmgrmove	51590	51589 to 51591	-	-	-	0x167ea0	99.8209	?BroadPhase@CWorldMgr@@AAEHPAVCDynamic@@HH@Z
 0x16e100	zbitsetfixup	30110	29952 to 30207	-	-	-	0x16e100	95.2128	?fixup@zBitSet@@AAEHI@Z
