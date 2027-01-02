@@ -32,14 +32,14 @@ Five order rows went with the place of a body alone. Each place is read from wha
 | `compconai` `GetPos`, `GetNext` | `CGrunt::GetPos` stands in front of `IsAtSavedScreenPos`; more than 16,493 bytes are in front of `CGrunt` |
 | `gruntmgr` `CPoint::CPoint(int, int)` | `GruntMgr.cpp` reads `GruntzMgr.h` first: 52,021 is between `CGrunt::GetFinalDestination` and `CMapMgr::CellFlagsAt` |
 | `compconai` `zDArray<CString>::operator[]` | `CPlane::Align` is an inline member in the prelude. It is called one call down, through `CWorldMgr::Align`: 72 is left there for its cost of 107, so cl calls it. At the top of `TrySpawnGrunt` 1,652 is left and it would vanish |
-| `serialobjectfactory` `CGruntDirectionData` | the constructors of `CGrunt` are declared at the top of the class, in front of `~CGrunt`, so the implicit constructor is made before the destructor |
+| `serialobjectfactory` `CGrunt::CDirectionInfo` | the constructors of `CGrunt` are declared at the top of the class, in front of `~CGrunt`, so the implicit constructor is made before the destructor |
 
-New members, 154 with the accessors. Each has a caller outside its class (counted by reference, not by name):
+New members, 152 with the accessors (two more are on main by the lane of the declarations). Each has a caller outside its class (counted by reference, not by name):
 
 | owner | members | places |
 | :-- | :-- | --: |
 | `CGruntzStatusBar` | `ShowTab`, `GrabChip` | 6 |
-| `CLevelTimer` | `SetPosition`, `GetElapsedMs` | 5 |
+| `CLevelTimer` | `SetPosition`, `GetElapsedMs` (found by the lane of the declarations too, by the size of the class; its text stands) | 5 |
 | `CPlay` | `DrawMiniMap` (`Play.cpp` and `Multi.cpp`) | 2 |
 | `CState` | `IsFrontPageLost` | 6 |
 | `CGruntzMgr` | `GetTitleNumber`, `FindGrunt` | 11 |
@@ -68,11 +68,12 @@ Each was compiled with the accessor and lost its code; they stay raw.
 | `CGruntMgr::MoveUnitTo`, `CheckExitLevel`, `GruntUsingItem`, `FindDetourStep` | `m_coordRetryCount`, `m_statsMgr`, `m_pendingTrigger`, the two masks |
 | `CRollingBall`, `CObjectDropper` | `m_direction`, `m_rollingballWanted` |
 | `CCompConAI::AdvanceToEnemyBase` | `m_routeBlockedMask` |
+| `CMultiMgr::CalcSyncCRC` | the manager and the four flags of the grunt: with the accessors no count makes it exact (99.98 at most), with the members one does |
 
 ### Tried and refused
 
 - **A `PostCommand` for the 41 places that post a command to the game's window.** As a member of `CGruntzMgr` it breaks
-  four functions that go through `g_gameReg` (`CGruntzStatusBar::OnLButtonDown` 99.71 to 92.92, `CGrunt::Exit`, `Load_OnCommand`,
+  four functions that go through `g_pGruntzMgr` (`CGruntzStatusBar::OnLButtonDown` 99.71 to 92.92, `CGrunt::Exit`, `Load_OnCommand`,
   `ShowHelpMessage`) and `CMulti::ProcessMessage`: retail pushes the arguments before it loads the manager. The other places in the
   states keep their code, but `State.h` is read in front of `CGruntzMgr`, so `CState` cannot hold it. Perhaps a macro.
 - **`CVirtPage::Copy` is an inline member of the prelude**, and `CCreditsState::OnUpdate` holds `FlipFrontAndRestoreOverlay`
@@ -110,9 +111,8 @@ Offsets of the first function that retail wants behind a body of the prelude, an
 
 ## For the refresh of the counts
 
-- Six edited functions wait for their count (the state drops of this lane). Five are exact at some count; `CalcSyncCRC` reaches 99.93, its best so far.
-- The rows of `gruntmgr` in `config/exact/names-in-front.tsv` still name `StepOnTile` with `Coord`, so they tell nothing since `CPoint`.
-- The five step functions of the first set (`UpdateGauntletz`, `StepHitAndRunnerBehavior`, `UpdateScrollz`, `UpdateSmartChaser`, `UpdateWandz`) are exact again without a row.
+Six edited functions wait for their count (the state drops of this lane). `gruntz walls keys` finds each exact at some count: one order of two
+operands decides, and only the hash of a name decides that.
 
 ## For `docs/todos/rule-exceptions.tsv`
 

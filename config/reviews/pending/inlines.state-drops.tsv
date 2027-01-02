@@ -1,7 +1,7 @@
 rva	unit	function	lost_max	cur	cause
-0x07e9f0	gruntindicatorlogic	?Idle@CGruntSelectedSprite@@QAEHXZ	100.0000	81.8182	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 256 to 480 more names made in front
-0x080410	gruntindicatorlogic	?Idle@CGruntPowerupSprite@@QAEHXZ	100.0000	89.8214	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 256 to 480 more names made in front
-0x07f960	gruntindicatorlogic	?Idle@CGruntToySprite@@QAEHXZ	100.0000	99.3000	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 224 to 352 more names made in front
-0x041aa0	fortresslogic	?Idle@CTeleporter@@QAEHXZ	100.0000	98.9103	the count: for the refresh lane; accessors in place of members; exact with 64 to 288 more names made in front
-0x06c130	gruntmgr	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z	100.0000	97.9412	the count: for the refresh lane; accessors in place of members; its row has the old name with Coord, so nothing is told; exact with 64, 96, 192, 224, 320, 352, 448 and 480 more names
-0x0c0590	multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	99.9189	98.5743	the count: for the refresh lane; accessors in place of members; 99.93 with 1 or 3 more names made in front, as far as it was before; not exact at any of 21 counts
+0x07e9f0	gruntindicatorlogic	?Idle@CGruntSelectedSprite@@QAEHXZ	100.0000	81.8182	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 238 to 248 more names made
+0x080410	gruntindicatorlogic	?Idle@CGruntPowerupSprite@@QAEHXZ	100.0000	89.8214	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 256 to 264 more names made
+0x041aa0	fortresslogic	?Idle@CTeleporter@@QAEHXZ	100.0000	98.9103	the count: for the refresh lane; accessors in place of members; exact with 168 to 176 more names made
+0x0cdb10	play	?OnLButtonDown@CPlay@@UAEHGHH@Z	100.0000	99.4845	the count: for the refresh lane; accessors in place of members; exact with 11 to 24 more names made than its row tells
+0x0d9290	play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	the count: for the refresh lane; CLogic::GetDispatch in place of the member, which changes nothing; exact without the row it shares with OnLButtonDown
+0x10a0f0	gruntzstatusbar	?Update@CFlyingWarpStone@@QAEHK@Z	100.0000	99.9841	the count: for the refresh lane; CGruntzStatusBar::SetLayoutLocked in place of the member; exact with 8 to 15 more names
