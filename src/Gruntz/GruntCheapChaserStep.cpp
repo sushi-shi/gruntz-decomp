@@ -83,7 +83,7 @@ b32 CGrunt::UpdateCheapChaser() {
                 if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                     CPoint targetTile = enemy->GetLocation();
                     ScreenTile(&targetTile);
-                    if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+                    if (MoveToTile(targetTile, 0, GetBlockedMask(), true, 0)) {
                         StopGrunt(true, true);
                         CPoint targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
@@ -101,7 +101,7 @@ b32 CGrunt::UpdateCheapChaser() {
                     i32 spanY;
                     CPoint destination = RandomExtentPoint(spanX, spanY);
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
-                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
+                        MoveToTile(destination, 0, GetBlockedMask(), true, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
@@ -199,7 +199,7 @@ b32 CGrunt::UpdateCheapChaser() {
                 }
                 if (clearOfTarget != false
                     && g_pGruntzMgr->GetMapMgr()->IsValidTile(retreatX, retreatY)) {
-                    MoveToTile(retreatX, retreatY, 0, GetBlockedMask(), true, 0);
+                    MoveToTile(CPoint(retreatX, retreatY), 0, GetBlockedMask(), true, 0);
                 }
             }
             break;

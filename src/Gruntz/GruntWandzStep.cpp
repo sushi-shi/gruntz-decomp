@@ -59,7 +59,7 @@ b32 CGrunt::UpdateWandz() {
                     i32 spanY;
                     CPoint destination = RandomExtentPoint(spanX, spanY);
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
-                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
+                        MoveToTile(destination, 0, GetBlockedMask(), true, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {

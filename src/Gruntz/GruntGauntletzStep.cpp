@@ -89,8 +89,7 @@ b32 CGrunt::UpdateGauntletz() {
                     CPoint targetTile = enemy->GetLocation();
                     ScreenTile(&targetTile);
                     if (MoveToTile(
-                            targetTile.x,
-                            targetTile.y,
+                            targetTile,
                             0,
                             GetBlockedMask(),
                             false,
@@ -113,7 +112,7 @@ b32 CGrunt::UpdateGauntletz() {
                     i32 spanY;
                     CPoint destination = RandomExtentPoint(spanX, spanY);
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
-                        MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
+                        MoveToTile(destination, 0, GetBlockedMask(), true, 0);
                     }
                     i32 routeLength = CoordCount();
                     if (routeLength != 0 && routeLength > Max(spanX, spanY)) {

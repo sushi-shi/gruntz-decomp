@@ -42,7 +42,7 @@ b32 CGrunt::UpdateBombz() {
     if (enemy != NULL && IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         if (static_cast<u32>(GetDwell()) > DWELL_BOMBER_REPATH_MS) {
             CPoint targetTile = enemy->GetScreenTile();
-            if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+            if (MoveToTile(targetTile, 0, GetBlockedMask(), true, 0)) {
                 CDynamic* object = enemy->GetSpriteObject();
                 if (m_gruntMgr
                         ->UseTool(m_playerIndex, m_unitIndex, object->m_screenX, object->m_screenY)
@@ -67,7 +67,7 @@ b32 CGrunt::UpdateBombz() {
             i32 spanX;
             i32 spanY;
             CPoint destination = RandomExtentPoint(spanX, spanY);
-            MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
+            MoveToTile(destination, 0, GetBlockedMask(), true, 0);
             i32 routeLength = CoordCount();
             if (routeLength != 0 && routeLength > Max(spanX, spanY)) {
                 StopGrunt(true, true);

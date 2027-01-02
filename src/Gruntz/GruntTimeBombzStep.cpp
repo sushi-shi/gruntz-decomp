@@ -72,10 +72,10 @@ b32 CGrunt::UpdateTimeBombz() {
                 } else if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                     if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                         CPoint targetTile = enemy->GetScreenTile();
-                        if (!MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+                        if (!MoveToTile(targetTile, 0, GetBlockedMask(), true, 0)) {
                             m_passableMask |= IDX(CELL_FLAG_BRICKZ) | IDX(CELL_FLAG_BREAKABLE);
                             CPoint retryTile = enemy->GetScreenTile();
-                            MoveToTile(retryTile.x, retryTile.y, 0, GetBlockedMask(), true, 0);
+                            MoveToTile(retryTile, 0, GetBlockedMask(), true, 0);
                             m_passableMask &= ~(IDX(CELL_FLAG_BRICKZ) | IDX(CELL_FLAG_BREAKABLE));
                         }
                         ResetDwell();
@@ -129,7 +129,7 @@ b32 CGrunt::UpdateTimeBombz() {
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(col, row)) {
                         i32 flags = grid->CellFlagsAt(col, row);
                         if ((flags & BLOCKED_MASK_TERRAIN) == 0) {
-                            if (MoveToTile(col, row, 0, GetBlockedMask(), true, 0)) {
+                            if (MoveToTile(CPoint(col, row), 0, GetBlockedMask(), true, 0)) {
                                 m_aiState = AISTATE_COOLDOWN;
                                 ResetDwell();
                                 g_pGruntzMgr->GetMapMgr()->SetClipRect(NULL);

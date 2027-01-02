@@ -120,7 +120,7 @@ b32 CGrunt::UpdateGooberz() {
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
             CPoint targetTile = enemy->GetLocation();
             ScreenTile(&targetTile);
-            if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+            if (MoveToTile(targetTile, 0, GetBlockedMask(), true, 0)) {
                 if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_enemyDetectVoicePending = false;
@@ -184,7 +184,7 @@ b32 CGrunt::UpdateGooberz() {
                 );
                 StopGrunt(true, true);
             } else {
-                MoveToTile(bestTile.x, bestTile.y, 0, GetBlockedMask(), true, 0);
+                MoveToTile(bestTile, 0, GetBlockedMask(), true, 0);
             }
         }
         grid->SetClipRect(NULL);

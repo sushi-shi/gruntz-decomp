@@ -32,8 +32,7 @@ b32 CCompConAI::UpdateGauntletzGrunt(CGrunt* unit) {
             return true;
         }
         if (unit->MoveToTile(
-                unit->m_arrivalCell.x,
-                unit->m_arrivalCell.y,
+                unit->m_arrivalCell,
                 0,
                 BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                 false,

@@ -82,7 +82,7 @@ b32 CGrunt::UpdateDumbChaser() {
             if (enemy != NULL && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                 if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
                     CPoint targetTile = enemy->GetScreenTile();
-                    if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+                    if (MoveToTile(targetTile, 0, GetBlockedMask(), true, 0)) {
                         StopGrunt(true, true);
                         CPoint targetId(enemy->GetPlayerIndex(), enemy->GetUnitIndex());
                         m_arrivalCell = targetId;
@@ -100,7 +100,7 @@ b32 CGrunt::UpdateDumbChaser() {
                 CPoint destination = RandomExtentPoint(spanX, spanY);
                 if (static_cast<u32>(destination.x) < g_pGruntzMgr->GetMapMgr()->GetWidth()
                     && static_cast<u32>(destination.y) < g_pGruntzMgr->GetMapMgr()->GetHeight()) {
-                    MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
+                    MoveToTile(destination, 0, GetBlockedMask(), true, 0);
                 }
                 i32 routeLength = CoordCount();
                 if (routeLength != 0 && routeLength > Max(spanX, spanY)) {

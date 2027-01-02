@@ -107,7 +107,7 @@ b32 CGrunt::UpdateBrickz() {
         }
         if (m_inCombat == false) {
             CPoint targetTile = enemy->GetCurLocation();
-            if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+            if (MoveToTile(targetTile, 0, GetBlockedMask(), true, 0)) {
                 if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_enemyDetectVoicePending = false;
@@ -158,7 +158,7 @@ b32 CGrunt::UpdateBrickz() {
                     );
                     StopGrunt(true, true);
                 } else {
-                    MoveToTile(bestTile.x, bestTile.y, 0, GetBlockedMask(), true, 0);
+                    MoveToTile(bestTile, 0, GetBlockedMask(), true, 0);
                 }
             }
             grid->SetClipRect(NULL);

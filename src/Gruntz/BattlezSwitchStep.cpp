@@ -47,8 +47,7 @@ b32 CCompConAI::RerouteSwitchSeeker(CGrunt* grunt) {
                 i32 flags = m_mapMgr->CellFlagsAt(col, row);
                 if ((flags & BLOCKED_MASK_TERRAIN) == 0 && (flags & IDX(CELL_FLAG_DEATH)) == 0) {
                     grunt->MoveToTile(
-                        col,
-                        row,
+                        CPoint(col, row),
                         0,
                         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                         false,

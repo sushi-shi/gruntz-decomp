@@ -50,8 +50,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                 // at the end of the way, and nothing blocks the way itself. The calls below have
                 // it in the right place.
                 if (unit->MoveToTile(
-                        targetTile.x,
-                        targetTile.y,
+                        targetTile,
                         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                         0,
                         true,
@@ -68,14 +67,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
             if (static_cast<u32>(unit->GetDwell()) > static_cast<u32>(m_idleRerouteDelay)) {
                 CPoint currentTile = unit->GetLocation();
                 ScreenTile(&currentTile);
-                RerouteIdleUnit(
-                    unit,
-                    currentTile.x,
-                    currentTile.y,
-                    m_idleWanderRangeX,
-                    m_idleWanderRangeY,
-                    -1
-                );
+                RerouteIdleUnit(unit, currentTile, m_idleWanderRangeX, m_idleWanderRangeY, -1);
                 if (unit->CoordCount() > m_idleRouteLimitX + m_idleRouteLimitY) {
                     unit->DeletePathList();
                 }
@@ -95,8 +87,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
         unit->SetAiAttackTarget(candidateTarget);
         CPoint tile = ScreenTile(candidateTarget->GetSpriteObject());
         if (!unit->MoveToTile(
-                tile.x,
-                tile.y,
+                tile,
                 0,
                 BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                 false,
@@ -132,8 +123,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
             unit->DeletePathList();
             CPoint tile = ScreenTile(target->GetSpriteObject());
             if (!unit->MoveToTile(
-                    tile.x,
-                    tile.y,
+                    tile,
                     0,
                     BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_SPIKEZ),
                     false,
@@ -175,7 +165,7 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
             i32 flags = unit->GetRouteBlockedMask();
             unit->SetRoutePassableMask(BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED_BRICKZ);
             CPoint tile = target->GetScreenTile();
-            unit->MoveToTile(tile.x, tile.y, 0, flags, false, unit->GetRoutePassableMask());
+            unit->MoveToTile(tile, 0, flags, false, unit->GetRoutePassableMask());
             unit->ResetDwell();
         }
         return true;
@@ -272,14 +262,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                 i32 blockedMask = unit->GetRouteBlockedMask();
                 i32 passableMask = unit->GetRoutePassableMask();
                 ADD_BATTLEZ_TRAVERSAL_FLAGS(unit, passableMask);
-                if (unit->MoveToTile(
-                        unit->m_defenderPx.x,
-                        unit->m_defenderPx.y,
-                        0,
-                        blockedMask,
-                        false,
-                        passableMask
-                    )
+                if (unit->MoveToTile(unit->m_defenderPx, 0, blockedMask, false, passableMask)
                     == false) {
                     i32 previousMask = unit->GetRoutePassableMask();
                     if (previousMask == g_battlezRoutePassableMask) {

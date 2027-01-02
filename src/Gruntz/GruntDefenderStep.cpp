@@ -154,7 +154,7 @@ b32 CGrunt::UpdateDefender() {
                     }
                 }
 
-                MoveToTile(enemyTile.x, enemyTile.y, 0, GetBlockedMask(), true, 0);
+                MoveToTile(enemyTile, 0, GetBlockedMask(), true, 0);
 
                 i32 saved = 0;
                 for (i32 restoreY = searchBounds.top; restoreY < searchBounds.bottom + 1;
@@ -207,7 +207,7 @@ b32 CGrunt::UpdateDefender() {
                 } else {
                     CPoint tile = GetScreenTile();
                     if (tile != postTile) {
-                        MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), true, 0);
+                        MoveToTile(postTile, 0, GetBlockedMask(), true, 0);
                     }
                     ResetDwell();
                 }
@@ -215,14 +215,14 @@ b32 CGrunt::UpdateDefender() {
         } else {
             CPoint tile = GetScreenTile();
             if (tile != postTile) {
-                MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), true, 0);
+                MoveToTile(postTile, 0, GetBlockedMask(), true, 0);
             }
         }
         ResetDwell();
     } else if (enemy == NULL && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
         CPoint tile = GetScreenTile();
         if (tile != postTile) {
-            MoveToTile(postTile.x, postTile.y, 0, GetBlockedMask(), true, 0);
+            MoveToTile(postTile, 0, GetBlockedMask(), true, 0);
         }
     }
 

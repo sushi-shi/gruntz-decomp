@@ -114,7 +114,7 @@ b32 CGrunt::UpdateToolThief() {
             }
             if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                 CPoint targetTile = enemy->GetScreenTile();
-                if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+                if (MoveToTile(targetTile, 0, GetBlockedMask(), true, 0)) {
                     if (m_enemyDetectVoicePending != false) {
                         PlayVoiceInView(VOICE_ENEMYDETECT);
                         m_enemyDetectVoicePending = false;
@@ -162,7 +162,7 @@ b32 CGrunt::UpdateToolThief() {
                 CPoint targetTile = ScreenTile(g_pGruntzMgr->GetGruntMgr()
                                                    ->UnitAt(IDX(PLAYER_SLOT_0), bestUnit)
                                                    ->GetSpriteObject());
-                if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
+                if (MoveToTile(targetTile, 0, GetBlockedMask(), true, 0)) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                 }
             }
@@ -172,7 +172,7 @@ b32 CGrunt::UpdateToolThief() {
         CPoint targetTile = g_pGruntzMgr->GetGruntMgr()
                                 ->UnitAt(IDX(PLAYER_SLOT_0), m_arrivalCell.x)
                                 ->GetCurLocation();
-        MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0);
+        MoveToTile(targetTile, 0, GetBlockedMask(), true, 0);
         ResetDwell();
     }
     return true;

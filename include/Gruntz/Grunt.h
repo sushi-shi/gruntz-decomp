@@ -598,15 +598,13 @@ public:
 
     RVA(0x000343f0, 0x47)
     void DeletePathList() {
-        if (CoordsEmpty()) {
+        if (CoordsEmpty())
             return;
-        }
         POSITION n = CoordHead();
-        while (n != NULL) {
-            CPoint* coord = static_cast<CPoint*>(m_coordList.GetNext(n));
-            if (coord != NULL) {
+        while (n) {
+            void* coord = m_coordList.GetNext(n);
+            if (coord)
                 g_coordPool.Push(coord);
-            }
         }
         m_coordList.RemoveAll();
     }
@@ -1187,29 +1185,12 @@ public:
     );
 
     b32 MoveToTile(
-        i32 col,
-        i32 row,
-        i32 arrivalAction,
-        i32 blockedMask,
-        b32 clearEndpointFlags,
-        i32 extraPassableMask
-    );
-    b32 MoveToTile(
         CPoint tile,
         i32 arrivalAction,
         i32 blockedMask,
         b32 clearEndpointFlags,
         i32 extraPassableMask
-    ) {
-        return MoveToTile(
-            tile.x,
-            tile.y,
-            arrivalAction,
-            blockedMask,
-            clearEndpointFlags,
-            extraPassableMask
-        );
-    }
+    );
     i32 GetSquaredTileDistance(CGrunt* other) {
         CPoint from = GetCurLocation();
         CPoint to = other->GetCurLocation();

@@ -117,7 +117,7 @@ public:
     b32 Update();
     b32 GiveRandomResource(CGrunt* unit);
 
-    void RerouteIdleUnit(CGrunt* unit, i32 col, i32 row, i32 rangeX, i32 rangeY, i32 unused);
+    void RerouteIdleUnit(CGrunt* unit, CPoint tile, i32 rangeX, i32 rangeY, i32 unused);
 
     b32 ValidateUnitPath(CGrunt* unit);
 

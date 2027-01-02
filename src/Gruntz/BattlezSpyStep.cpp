@@ -61,8 +61,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
                     goal = *waypoint;
                 }
                 if (unit->MoveToTile(
-                        goal.x,
-                        goal.y,
+                        goal,
                         0,
                         BATTLEZ_BLOCKED_TERRAIN
                             | IDX(CELL_FLAG_SWITCH | CELL_FLAG_PYRAMID_OR_BRIDGE | CELL_FLAG_HOLE),
@@ -86,8 +85,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
         }
         const CPoint& base = target->GetBaseTile();
         unit->MoveToTile(
-            base.x,
-            base.y,
+            base,
             0,
             BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH),
             false,

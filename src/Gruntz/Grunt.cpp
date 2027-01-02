@@ -557,15 +557,14 @@ void CGrunt::Deselect() {
 
 RVA(0x0004b320, 0x34)
 b32 CGrunt::MoveToTile(
-    i32 col,
-    i32 row,
+    CPoint tile,
     i32 arrivalAction,
     i32 blockedMask,
     b32 clearEndpointFlags,
     i32 extraPassableMask
 ) {
     return SetFinalDestination(
-        CPoint((col << TILE_SHIFT_PX) + TILE_HALF_PX, (row << TILE_SHIFT_PX) + TILE_HALF_PX),
+        CPoint((tile.x << TILE_SHIFT_PX) + TILE_HALF_PX, (tile.y << TILE_SHIFT_PX) + TILE_HALF_PX),
         arrivalAction,
         blockedMask,
         clearEndpointFlags,

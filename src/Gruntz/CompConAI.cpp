@@ -982,10 +982,10 @@ b32 CCompConAI::UpdateAllGruntz() {
                     return true;
                 }
                 CPoint goal = *unit->GetTailCoord();
-                unit->SetDestinationPx(
+                unit->SetDestinationPx(CPoint(
                     (goal.x << TILE_SHIFT_PX) + TILE_HALF_PX,
                     (goal.y << TILE_SHIFT_PX) + TILE_HALF_PX
-                );
+                ));
                 unit->SetMoving();
                 return true;
             } else {
@@ -999,10 +999,10 @@ b32 CCompConAI::UpdateAllGruntz() {
                     continue;
                 }
                 CPoint goal = *unit->GetTailCoord();
-                unit->SetDestinationPx(
+                unit->SetDestinationPx(CPoint(
                     (goal.x << TILE_SHIFT_PX) + TILE_HALF_PX,
                     (goal.y << TILE_SHIFT_PX) + TILE_HALF_PX
-                );
+                ));
                 unit->SetMoving();
                 return true;
             }
@@ -1012,14 +1012,7 @@ b32 CCompConAI::UpdateAllGruntz() {
 }
 
 RVA(0x00029af0, 0x3b)
-void CCompConAI::RerouteIdleUnit(
-    CGrunt* unit,
-    i32 col,
-    i32 row,
-    i32 rangeX,
-    i32 rangeY,
-    i32 unused
-) {
+void CCompConAI::RerouteIdleUnit(CGrunt* unit, CPoint tile, i32 rangeX, i32 rangeY, i32 unused) {
     // Retail bug: the two numbers drawn here are thrown away. The grunt is sent to the tile itself
     // and not to one around it within the two ranges.
     if (rangeX) {
@@ -1029,8 +1022,7 @@ void CCompConAI::RerouteIdleUnit(
         rand();
     }
     unit->MoveToTile(
-        col,
-        row,
+        tile,
         0,
         BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH | CELL_FLAG_HOLE),
         false,
@@ -2121,7 +2113,13 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
         if (c0 & IDX(CELL_FLAG_OCCUPIED)) {
             return true;
         }
-        g->MoveToTile(col, row, 0, BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH), true, 0);
+        g->MoveToTile(
+            CPoint(col, row),
+            0,
+            BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_SWITCH),
+            true,
+            0
+        );
     }
     return true;
 }
@@ -2303,14 +2301,7 @@ b32 CCompConAI::ResolveTileClaim(CGrunt* unit, CPoint cell, b32 requireUnoccupie
             }
         }
         CPoint target = g_battlezClaimTarget;
-        unit->MoveToTile(
-            target.x,
-            target.y,
-            0,
-            BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_HOLE),
-            true,
-            0
-        );
+        unit->MoveToTile(target, 0, BATTLEZ_BLOCKED_TERRAIN | IDX(CELL_FLAG_HOLE), true, 0);
         if (restoreEntrance) {
             unit->SetDestinationPx(cell);
         }

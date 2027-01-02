@@ -61,7 +61,7 @@ b32 CGrunt::UpdateToyThief() {
     } else if (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
         if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
             CPoint targetTile = enemy->GetCurLocation();
-            MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0);
+            MoveToTile(targetTile, 0, GetBlockedMask(), true, 0);
             ResetDwell();
             if (m_enemyDetectVoicePending != false) {
                 PlayVoiceInView(VOICE_ENEMYDETECT);
