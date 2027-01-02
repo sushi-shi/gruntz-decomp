@@ -132,7 +132,6 @@ void CMultiMgr::Reset() {
     }
 }
 
-// @early-stop
 RVA(0x000bf1d0, 0x2a4)
 void CMultiMgr::DisplayDebugInfo() {
     char szLine[0x100] = "";

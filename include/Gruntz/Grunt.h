@@ -238,11 +238,10 @@ public:
         return pickup;
     }
     PickupType GetEquippedToolType() const {
-        PickupType pickup = m_activePickupType;
-        if (pickup > PICKUP_TOOLZ_LAST) {
-            pickup = m_savedToolType;
+        if (m_activePickupType > PICKUP_TOOLZ_LAST) {
+            return m_savedToolType;
         }
-        return pickup;
+        return m_activePickupType;
     }
     inline void CancelToolAnimationEffects();
     inline void UnregisterFromBoard(b32 exitedLevel);
