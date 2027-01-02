@@ -12,7 +12,6 @@
 #include <Font/FontSel.h>
 #include <Globals.h>
 #include <Gruntz/ActNames.h>
-#include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/BattleStatRow.h>
@@ -65,6 +64,7 @@
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/ScreenGeometry.h>
+#include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/PageMgrInline.h>
