@@ -78,6 +78,24 @@ def _obj_strings(obj: Obj) -> dict[str, bytes]:
     return out
 
 
+_FILE_STATIC = re.compile(r"^_(\w+)\$S[0-9]*$")
+_LABELLED_COPY = re.compile(r"^\?(\w+)_([0-9a-f]+)@@3")
+
+
+def copies_of_units(rows) -> dict[str, dict[str | None, int]]:
+    """{static: {unit: rva}} for the header statics of which each unit has its
+    own copy. `rows` are (rva, name, unit); a copy is labelled with its address
+    (`?N_2448d8@@3...`), or with the bare name cl gives it (`_N$S`)."""
+    out: dict[str, dict[str | None, int]] = {}
+    for rva, name, unit in rows:
+        labelled, bare = _LABELLED_COPY.match(name), _FILE_STATIC.match(name)
+        if labelled and int(labelled[2], 16) == rva:
+            out.setdefault(labelled[1], {})[unit] = rva
+        elif bare:
+            out.setdefault(bare[1], {})[unit] = rva
+    return out
+
+
 class Resolver:
     def __init__(self):
         from gruntz.model import resolve
@@ -92,6 +110,7 @@ class Resolver:
             for a in b.aliases:
                 if a.name:
                     names.setdefault(canon(a.name), set()).add(b.rva)
+        self.copies = copies_of_units((b.rva, b.name, b.unit) for b in m.data if b.name)
         # underscore-tolerant lookups for C-decorated spellings
         self.names = names
         self.fn_extent = {b.rva: b.size for b in m.functions}
@@ -110,7 +129,11 @@ class Resolver:
             depth += 1
         return rva
 
-    def rva_of(self, name: str) -> set[int]:
+    def rva_of(self, name: str, unit: str | None = None) -> set[int]:
+        static = _FILE_STATIC.match(name)
+        if unit and static and static[1] in self.copies:
+            own = self.copies[static[1]].get(unit)
+            return set() if own is None else {own}
         c = canon(name)
         hits = self.names.get(c)
         if hits:
@@ -121,8 +144,9 @@ class Resolver:
                 return hits
         return self.names.get("_" + c, set())
 
-    def resolve_base(self, name: str, typ: int, addend: int) -> set[int]:
-        rvas = self.rva_of(name)
+    def resolve_base(self, name: str, typ: int, addend: int,
+                     unit: str | None = None) -> set[int]:
+        rvas = self.rva_of(name, unit)
         if not rvas:
             return set()
         if typ == REL32:
@@ -230,7 +254,7 @@ def audit(unit_filter=None, review_rva=None):
                                      f"defined nowhere (base obj, Model, "
                                      f".LIBs) - an unresolved external"))
                     continue
-                cands = resolver.resolve_base(rname, typ, addend)
+                cands = resolver.resolve_base(rname, typ, addend, unit)
                 if not cands:
                     if rname in strs:
                         unresolved_strings[strs[rname]] += 1
@@ -276,7 +300,7 @@ def audit(unit_filter=None, review_rva=None):
                     continue
                 # ambiguous multi-candidate names: cleared if ANY candidate
                 # is retail-referenced
-                cands = resolver.rva_of(bs_name)
+                cands = resolver.rva_of(bs_name, unit)
                 if len(cands) > 1 and any(tvas.get(c, 0) for c in cands):
                     continue
                 findings.append((unit, name,
