@@ -2,9 +2,10 @@
 
 #include <rva.h>
 
+#include <Menu/MenuPage.h>
+
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/MenuPage.h>
 #include <Gruntz/MenuTree.h>
 #include <Gruntz/Sprite.h>
 #include <Image/CImage.h>

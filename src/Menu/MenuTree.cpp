@@ -6,11 +6,11 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/MenuPage.h>
 #include <Gruntz/MenuTree.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Image/CImage.h>
+#include <Menu/MenuPage.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Wap/ImageSet.h>
