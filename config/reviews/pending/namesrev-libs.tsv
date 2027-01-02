@@ -1,0 +1,16 @@
+list	key	verdict	note
+names	file:FortressLogic.h	keep	named as its .cpp: the one header of that logic unit, which the sizes of the type records measure (lane decls)
+names	file:GruntIndicatorLogic.h	keep	named as its .cpp: the one header of that logic unit, which the sizes of the type records measure (lane decls)
+names	file:HazardConstants.h	keep	ours: the constants of the hazard, effect and explosion logics
+names	file:HazardLogic.h	keep	named as its .cpp: the one header of that logic unit, which the sizes of the type records measure (lane decls)
+names	file:InGameIconConstants.h	keep	ours: the constants of InGameIcon.cpp
+names	file:SBI_FlashingImageSet.cpp	keep	inferred: named after its class CSBI_FlashingImageSet (jump table) without the C, and inside the window of the link order, SaveMgr to SBI_Image
+names	file:SBI_FlashingImageSet.h	keep	named for its class CSBI_FlashingImageSet (jump table)
+names	file:VisualAndMarkerLogic.h	keep	named as its .cpp: the one header of that logic unit, which the sizes of the type records measure (lane decls)
+names	function:LogicAttack	proven	of the registered dispatchers, 74 of 74 carry their name; this one is registered as "LogicAttack"
+names	function:LogicBump	proven	of the registered dispatchers, 74 of 74 carry their name; this one is registered as "LogicBump"
+names	function:LogicHit	proven	of the registered dispatchers, 74 of 74 carry their name; this one is registered as "LogicHit"
+names	method:CUserLogic::GetPoints	keep	returns the object's m_points, the level editors' Points
+names	method:CUserLogic::GetScore	keep	returns the object's m_score, the level editors' Score
+names	method:CUserLogic::GetSmarts	keep	returns the object's m_smarts, the level editors' Smarts
+names	method:CUserLogic::SetScore	keep	sets the object's m_score, the level editors' Score
