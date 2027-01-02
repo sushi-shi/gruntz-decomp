@@ -4918,7 +4918,7 @@ b32 CPlay::OnStatusBarMove(i32 dock, i32) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000d5c10, 0x10d)
-b32 CState::DrawScreenTextImage(const char* name) {
+b32 CPlay::DrawScreenTextImage(const char* name) {
     char path[64];
     sprintf(path, "\\SCREENZ\\%sTEXT", name);
     CRezItm* item = StateResources()->GetRezFromPath(path, IMGTAG_DIP);
@@ -5110,7 +5110,7 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
             loadedAssetGroups[ASSETGROUP_REAPER] = true;
         }
         CString assetGroup("WARLORDZ_NAPOLEAN");
-        if (!SetAssetGroupLoaded(assetGroup, true, false, multiplayerSession)) {
+        if (!LoadGrunt(assetGroup, true, false, multiplayerSession)) {
             return false;
         }
         if (loadedAssetGroups[ASSETGROUP_NAPOLEAN] == false) {
@@ -5118,7 +5118,7 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
             loadedAssetGroups[ASSETGROUP_NAPOLEAN] = true;
         }
         assetGroup = "WARLORDZ_VIKING";
-        if (!SetAssetGroupLoaded(assetGroup, true, false, multiplayerSession)) {
+        if (!LoadGrunt(assetGroup, true, false, multiplayerSession)) {
             return false;
         }
         if (loadedAssetGroups[ASSETGROUP_VIKING] == false) {
@@ -5126,7 +5126,7 @@ b32 CPlay::LoadRequiredCharacterAssets(CMulti* multiplayerSession, b32* loadedAs
             loadedAssetGroups[ASSETGROUP_VIKING] = true;
         }
         assetGroup = "WARLORDZ_PATTON";
-        if (!SetAssetGroupLoaded(assetGroup, true, false, multiplayerSession)) {
+        if (!LoadGrunt(assetGroup, true, false, multiplayerSession)) {
             return false;
         }
         if (loadedAssetGroups[ASSETGROUP_PATTON] == false) {

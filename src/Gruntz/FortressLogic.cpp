@@ -1079,7 +1079,7 @@ CWarlord::CWarlord(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
             return;
     }
 
-    g_pGruntzMgr->GetCurrentState()->SetAssetGroupLoaded(m_warlordName, 1, 0, NULL);
+    static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->LoadGrunt(m_warlordName, 1, 0, NULL);
 
     m_idleAnims[0] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE1");
     m_idleAnims[1] = FindAnimation("GRUNTZ_" + m_warlordName + "_IDLE2");

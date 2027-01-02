@@ -331,6 +331,7 @@ protected:
 
 public:
     b32 SetViewCenter(i32 worldX, i32 worldY);
+    b32 DrawScreenTextImage(const char* name);
 
     b32 OnStatusBarMove(i32 dock, i32 unused);
 
@@ -530,6 +531,12 @@ public:
     b32 SetCursor(i32 cursorId, b32 targetValid);
     b32 LoadScrollSpeedOptions();
     i32 LoadGrunt(i32 gruntType, i32 loadAssets, i32 showLoadingText, CMulti* multiplayerSession);
+    i32 LoadGrunt(
+        CString& resourceGroup,
+        i32 loadAssets,
+        i32 showLoadingText,
+        CMulti* multiplayerSession
+    );
 
     b32 LoadTriggers();
     b32 RandomizePlayerAssignments();

@@ -143,7 +143,6 @@ public:
         b32 useOverlay
     );
 
-    b32 DrawScreenTextImage(const char* name);
     b32
     DisplayScreen(const char* unusedTitleName, i32 unused1, i32 unused2, i32 unused3, i32 unused4);
     b32
@@ -195,12 +194,6 @@ public:
     LevelArea GetLevelArea() const {
         return m_levelArea;
     }
-    b32 SetAssetGroupLoaded(
-        const CString& resourceGroup,
-        b32 loadAssets,
-        b32 showLoadingText,
-        class CMulti* multiplayerSession
-    );
 
     CGruntzMgr* m_mgr;
 

@@ -2054,7 +2054,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         if (pickupType == PICKUP_TOOB) {
             play->LoadGrunt(PICKUP_TOOB, true, true, NULL);
         } else {
-            play->SetAssetGroupLoaded(m_animSetName, true, true, NULL);
+            play->LoadGrunt(m_animSetName, true, true, NULL);
         }
     }
     m_activePickupType = static_cast<PickupType>(pickupType);
@@ -2112,7 +2112,8 @@ b32 CGrunt::SetToobWaterMode(b32 isWater) {
     } else {
         m_animSetName = "TOOBGRUNT";
     }
-    g_pGruntzMgr->GetCurrentState()->SetAssetGroupLoaded(m_animSetName, true, true, NULL);
+    static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())
+        ->LoadGrunt(m_animSetName, true, true, NULL);
     SetAttributes();
     SetImages(false, false);
     SetAnis(false, false);
@@ -2189,7 +2190,7 @@ b32 CGrunt::AcquireToy(i32 toyType) {
             break;
     }
 
-    g_pGruntzMgr->GetCurrentState()->SetAssetGroupLoaded(name, true, true, NULL);
+    static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState())->LoadGrunt(name, true, true, NULL);
 
     TileCollisionKind tileKind = g_pGruntzMgr->GetMapMgr()->CellTypeAt(
         m_tilePx.x >> TILE_SHIFT_PX,

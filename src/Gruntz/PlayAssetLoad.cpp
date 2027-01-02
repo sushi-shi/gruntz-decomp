@@ -559,17 +559,11 @@ i32 CPlay::LoadGrunt(
             break;
         case GRUNT_TOOB:
             resourceGroup = "TOOBGRUNT";
-            if (SetAssetGroupLoaded(resourceGroup, loadAssets, showLoadingText, multiplayerSession)
-                == 0) {
+            if (LoadGrunt(resourceGroup, loadAssets, showLoadingText, multiplayerSession) == 0) {
                 return 0;
             }
             resourceGroup = "TOOBWATERGRUNT";
-            return SetAssetGroupLoaded(
-                resourceGroup,
-                loadAssets,
-                showLoadingText,
-                multiplayerSession
-            );
+            return LoadGrunt(resourceGroup, loadAssets, showLoadingText, multiplayerSession);
         case GRUNT_WAND:
             resourceGroup = "WANDGRUNT";
             break;
@@ -619,12 +613,12 @@ i32 CPlay::LoadGrunt(
             resourceGroup = "REAPERGRUNT";
             break;
     }
-    return SetAssetGroupLoaded(resourceGroup, loadAssets, showLoadingText, multiplayerSession);
+    return LoadGrunt(resourceGroup, loadAssets, showLoadingText, multiplayerSession);
 }
 
 RVA(0x000dca70, 0x4a4)
-i32 CState::SetAssetGroupLoaded(
-    const CString& resourceGroup,
+i32 CPlay::LoadGrunt(
+    CString& resourceGroup,
     i32 loadAssets,
     i32 showLoadingText,
     CMulti* multiplayerSession
@@ -699,31 +693,31 @@ RVA(0x000dd050, 0x24b)
 i32 CPlay::LoadGruntz(CMulti* multiplayerSession) {
     CString s;
     s = "NORMALGRUNT";
-    if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
         return 0;
     }
     s = "DEATHZ";
-    if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
         return 0;
     }
     s = "ENTRANCEZ";
-    if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
         return 0;
     }
     s = "EXITZ";
-    if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
         return 0;
     }
     s = "GRUNTPUDDLE";
-    if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
         return 0;
     }
     s = "PICKUPS";
-    if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
         return 0;
     }
     s = "BOMBGRUNT";
-    if (!SetAssetGroupLoaded(s, 1, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 1, 0, multiplayerSession)) {
         return 0;
     }
     return 1;
@@ -743,15 +737,15 @@ i32 CPlay::UnloadGruntz(CMulti* multiplayerSession) {
         return 0;
     }
     CString s("WARLORDZ_NAPOLEAN");
-    if (!SetAssetGroupLoaded(s, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 0, 0, multiplayerSession)) {
         return 0;
     }
     s = "WARLORDZ_VIKING";
-    if (!SetAssetGroupLoaded(s, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 0, 0, multiplayerSession)) {
         return 0;
     }
     s = "WARLORDZ_PATTON";
-    if (!SetAssetGroupLoaded(s, 0, 0, multiplayerSession)) {
+    if (!LoadGrunt(s, 0, 0, multiplayerSession)) {
         return 0;
     }
     return 1;
