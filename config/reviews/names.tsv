@@ -2601,7 +2601,7 @@ method:CFlyingWarpStone::Update	method	CFlyingWarpStone::Update	include/Gruntz/F
 file:Fonts.h	file	Fonts.h	include/Gruntz/Fonts.h	2	ours				e0d8ff293e32	keep	ours: declares the setup of the fonts in Tools.cpp
 function:Tools_Init	function	Tools_Init	include/Gruntz/Fonts.h	1	ours			fits	d4fb83533f39	keep	inferred: jump table, 0.20% of names fit this slot by chance: pair with Tools_Term; prefix of the file (was InitializeFonts)
 function:Tools_Term	function	Tools_Term	include/Gruntz/Fonts.h	1	ours			fits	d4fb83533f39	keep	inferred: jump table, 0.05% of names fit this slot by chance: see Tools_Init (was FreeFontsMemory)
-file:FortressLogic.h	file	FortressLogic.h	include/Gruntz/FortressLogic.h	32	ours				a73bb23958bb	pending	
+file:FortressLogic.h	file	FortressLogic.h	include/Gruntz/FortressLogic.h	32	ours				a73bb23958bb	keep	named as its .cpp: the one header of that logic unit, which the sizes of the type records measure (lane decls)
 class:CExitTrigger	class	CExitTrigger	include/Gruntz/FortressLogic.h	10	rtti	RTTI class CExitTrigger		fits	768e7ba60e5c	auto:rtti	
 class:CFortressFlag	class	CFortressFlag	include/Gruntz/FortressLogic.h	10	rtti	RTTI class CFortressFlag		fits	768e7ba60e5c	auto:rtti	
 class:CGruntCreationPoint	class	CGruntCreationPoint	include/Gruntz/FortressLogic.h	10	rtti	RTTI class CGruntCreationPoint		fits	768e7ba60e5c	auto:rtti	
@@ -3385,7 +3385,7 @@ field:GruntIdentity::m_unitIndex	field	GruntIdentity::m_unitIndex	include/Gruntz
 method:GruntIdentity::UnpackPlayerIndex	method	GruntIdentity::UnpackPlayerIndex	include/Gruntz/GruntIdentity.h	9	ours			not judged: no retail address	e25f1f974c33	keep	ours; a player index and a unit index, packed as player * 256 + unit in the cells
 method:GruntIdentity::UnpackUnitIndex	method	GruntIdentity::UnpackUnitIndex	include/Gruntz/GruntIdentity.h	8	ours			not judged: no retail address	e25f1f974c33	keep	ours; a player index and a unit index, packed as player * 256 + unit in the cells
 struct:GruntIdentity	struct	GruntIdentity	include/Gruntz/GruntIdentity.h	21	ours			not judged: no destructor or default constructor has a jump	8a96b956516a	keep	ours; a player index and a unit index, packed as player * 256 + unit in the cells
-file:GruntIndicatorLogic.h	file	GruntIndicatorLogic.h	include/Gruntz/GruntIndicatorLogic.h	5	ours				9234d57ef226	pending	
+file:GruntIndicatorLogic.h	file	GruntIndicatorLogic.h	include/Gruntz/GruntIndicatorLogic.h	5	ours				9234d57ef226	keep	named as its .cpp: the one header of that logic unit, which the sizes of the type records measure (lane decls)
 class:CGruntHealthSprite	class	CGruntHealthSprite	include/Gruntz/GruntIndicatorLogic.h	30	rtti	RTTI class CGruntHealthSprite		fits	860b08bd6806	auto:rtti	
 class:CGruntPowerupSprite	class	CGruntPowerupSprite	include/Gruntz/GruntIndicatorLogic.h	14	rtti	RTTI class CGruntPowerupSprite		fits	860b08bd6806	auto:rtti	
 class:CGruntSelectedSprite	class	CGruntSelectedSprite	include/Gruntz/GruntIndicatorLogic.h	14	rtti	RTTI class CGruntSelectedSprite		fits	860b08bd6806	auto:rtti	
@@ -4546,7 +4546,7 @@ method:CGruntzWnd::OnRButtonDblClick	method	CGruntzWnd::OnRButtonDblClick	includ
 method:CGruntzWnd::OnRButtonDown	method	CGruntzWnd::OnRButtonDown	include/Gruntz/GruntzWnd.h	0	ours			fits	35a266d708b4	proven	jump table: 2 of 2 windows
 method:CGruntzWnd::OnRButtonUp	method	CGruntzWnd::OnRButtonUp	include/Gruntz/GruntzWnd.h	0	ours			fits	35a266d708b4	proven	jump table: 2 of 2 windows
 method:CGruntzWnd::Term	method	CGruntzWnd::Term	include/Gruntz/GruntzWnd.h	1	ours			fits	35a266d708b4	proven	jump table: 2 of 2 with CGruntzApp::Term (was Destroy)
-file:HazardConstants.h	file	HazardConstants.h	include/Gruntz/HazardConstants.h	3	ours				5bab3782d1c9	pending	
+file:HazardConstants.h	file	HazardConstants.h	include/Gruntz/HazardConstants.h	3	ours				5bab3782d1c9	keep	ours: the constants of the hazard, effect and explosion logics
 enumerator:EXPLOSION_HITS_AREA	enumerator	EXPLOSION_HITS_AREA	include/Gruntz/HazardConstants.h	1	ours				bef6d0ab08a4	pending	
 enumerator:HAZARD_AREA_HALF_PX	enumerator	HAZARD_AREA_HALF_PX	include/Gruntz/HazardConstants.h	4	ours				bef6d0ab08a4	pending	
 enumerator:HAZARD_CONTACT_INSET_PX	enumerator	HAZARD_CONTACT_INSET_PX	include/Gruntz/HazardConstants.h	4	ours				bef6d0ab08a4	pending	
@@ -4559,7 +4559,7 @@ enumerator:SPOTLIGHT_COUNTERCLOCKWISE	enumerator	SPOTLIGHT_COUNTERCLOCKWISE	incl
 enumerator:SPOTLIGHT_OF_UFO	enumerator	SPOTLIGHT_OF_UFO	include/Gruntz/HazardConstants.h	3	ours				bef6d0ab08a4	pending	
 enumerator:UFO_ALPHA	enumerator	UFO_ALPHA	include/Gruntz/HazardConstants.h	2	ours				bef6d0ab08a4	pending	
 enumerator:UFO_SPOTLIGHT_COUNT	enumerator	UFO_SPOTLIGHT_COUNT	include/Gruntz/HazardConstants.h	1	ours				bef6d0ab08a4	pending	
-file:HazardLogic.h	file	HazardLogic.h	include/Gruntz/HazardLogic.h	4	ours				f6d6226e5f52	pending	
+file:HazardLogic.h	file	HazardLogic.h	include/Gruntz/HazardLogic.h	4	ours				f6d6226e5f52	keep	named as its .cpp: the one header of that logic unit, which the sizes of the type records measure (lane decls)
 class:CKitchenSlime	class	CKitchenSlime	include/Gruntz/HazardLogic.h	12	rtti	RTTI class CKitchenSlime		fits	76de8645deae	auto:rtti	
 class:CPathHazard	class	CPathHazard	include/Gruntz/HazardLogic.h	28	rtti	RTTI class CPathHazard		fits	76de8645deae	auto:rtti	
 class:CRainCloud	class	CRainCloud	include/Gruntz/HazardLogic.h	6	rtti	RTTI class CRainCloud		fits	76de8645deae	auto:rtti	
@@ -4766,7 +4766,7 @@ method:CToyPeek::BuildStateMap	method	CToyPeek::BuildStateMap	include/Gruntz/InG
 method:CToyPeek::GetUserClassType	method	CToyPeek::GetUserClassType	include/Gruntz/InGameIcon.h	0	ours			fits	726b95140001	pending	reopened (was proven; changed: owner) jump table: 70 of 70 (was GetTypeTag)
 method:CToyPeek::Idle	method	CToyPeek::Idle	include/Gruntz/InGameIcon.h	1	ours			fits	726b95140001	pending	reopened (was proven; changed: owner) jump table: state "A", as the third list says (was Update)
 method:CToyPeek::ProcessState	method	CToyPeek::ProcessState	include/Gruntz/InGameIcon.h	0	ours			fits	726b95140001	pending	reopened (was proven; changed: owner) jump table: 52 of 52 logics (was FireActivation)
-file:InGameIconConstants.h	file	InGameIconConstants.h	include/Gruntz/InGameIconConstants.h	1	ours				c7ab337a485f	pending	
+file:InGameIconConstants.h	file	InGameIconConstants.h	include/Gruntz/InGameIconConstants.h	1	ours				c7ab337a485f	keep	ours: the constants of InGameIcon.cpp
 enum:InGameIconGlitter	enum	InGameIconGlitter	include/Gruntz/InGameIconConstants.h	1	ours				d508b4b824d7	pending	reopened (was keep; changed: owner) which glitter sprite the constructor puts on an icon
 enum:InGameTextVisibility	enum	InGameTextVisibility	include/Gruntz/InGameIconConstants.h	2	ours				d508b4b824d7	pending	reopened (was keep; changed: owner) domain of the Health field of an InGameText object; its place is InGameText.h, see the proposals
 enumerator:InGameIconGlitter::ICON_GLITTER_CURSE_GREEN	enumerator	InGameIconGlitter::ICON_GLITTER_CURSE_GREEN	include/Gruntz/InGameIconConstants.h	5	ours				4551abc8a9f2	pending	reopened (was keep; changed: owner) GAME_GLITTERGREEN, the four curses
@@ -6488,7 +6488,7 @@ enumerator:ROCKADJ_LEFT	enumerator	ROCKADJ_LEFT	include/Gruntz/RockNeighborMask.
 enumerator:ROCKADJ_NONE	enumerator	ROCKADJ_NONE	include/Gruntz/RockNeighborMask.h	4	ours				8970b6874035	keep	names its value at every use in the lane's files
 enumerator:ROCKADJ_RIGHT	enumerator	ROCKADJ_RIGHT	include/Gruntz/RockNeighborMask.h	6	ours				8970b6874035	keep	names its value at every use in the lane's files
 typedef:RockNeighborMask	typedef	RockNeighborMask	include/Gruntz/RockNeighborMask.h	1	ours				d23423f33b48	keep	names its type
-file:SBI_FlashingImageSet.h	file	SBI_FlashingImageSet.h	include/Gruntz/SBI_FlashingImageSet.h	1	ours				43d3a60f7535	pending	
+file:SBI_FlashingImageSet.h	file	SBI_FlashingImageSet.h	include/Gruntz/SBI_FlashingImageSet.h	1	ours				43d3a60f7535	keep	named for its class CSBI_FlashingImageSet (jump table)
 class:CSBI_FlashingImageSet	class	CSBI_FlashingImageSet	include/Gruntz/SBI_FlashingImageSet.h	4	ours		no-rtti	not judged: no destructor or default constructor has a jump	3d54c04c61b4	proven	proven: the four virtuals of its base CSBI_ImageSetAni fit four slots at once, 1 in 10^13 (was CAniPlayer)
 field:CSBI_FlashingImageSet::m_toggleTimer	field	CSBI_FlashingImageSet::m_toggleTimer	include/Gruntz/SBI_FlashingImageSet.h	4	ours				ed6d82f19e5d	pending	renamed from CAniPlayer::m_toggleTimer. reopened (was keep; changed: owner) ours; the time of one frame; toggles which frame is drawn
 method:CSBI_FlashingImageSet::Archive	method	CSBI_FlashingImageSet::Archive	include/Gruntz/SBI_FlashingImageSet.h	0	ours			fits	4e2823a49dd6	proven	proven: jump table, 0.02% of names fit this slot by chance: see CSBI_FlashingImageSet::Init (was CAniPlayer::Serialize)
@@ -7701,7 +7701,7 @@ enum:ViewportResizeMode	enum	ViewportResizeMode	include/Gruntz/ViewportResizeMod
 enumerator:ViewportResizeMode::VIEW_RESIZE_EXPAND	enumerator	ViewportResizeMode::VIEW_RESIZE_EXPAND	include/Gruntz/ViewportResizeMode.h	1	ours				f34b3b186f82	keep	fits every use
 enumerator:ViewportResizeMode::VIEW_RESIZE_IDLE	enumerator	ViewportResizeMode::VIEW_RESIZE_IDLE	include/Gruntz/ViewportResizeMode.h	4	ours				f34b3b186f82	keep	fits every use
 enumerator:ViewportResizeMode::VIEW_RESIZE_SHRINK	enumerator	ViewportResizeMode::VIEW_RESIZE_SHRINK	include/Gruntz/ViewportResizeMode.h	2	ours				f34b3b186f82	keep	fits every use
-file:VisualAndMarkerLogic.h	file	VisualAndMarkerLogic.h	include/Gruntz/VisualAndMarkerLogic.h	5	ours				0d650377ea3d	pending	
+file:VisualAndMarkerLogic.h	file	VisualAndMarkerLogic.h	include/Gruntz/VisualAndMarkerLogic.h	5	ours				0d650377ea3d	keep	named as its .cpp: the one header of that logic unit, which the sizes of the type records measure (lane decls)
 class:CAniCycle	class	CAniCycle	include/Gruntz/VisualAndMarkerLogic.h	9	rtti	RTTI class CAniCycle		fits	d690a6168ac8	auto:rtti	
 class:CBehindCandy	class	CBehindCandy	include/Gruntz/VisualAndMarkerLogic.h	3	rtti	RTTI class CBehindCandy		fits	d690a6168ac8	auto:rtti	
 class:CBehindCandyAni	class	CBehindCandyAni	include/Gruntz/VisualAndMarkerLogic.h	9	rtti	RTTI class CBehindCandyAni		fits	d690a6168ac8	auto:rtti	
@@ -8308,9 +8308,9 @@ method:CVirtBaseListItem::Prev	method	CVirtBaseListItem::Prev	include/Lith/virtl
 method:CVirtBaseListItem::VirtualFoo	method	CVirtBaseListItem::VirtualFoo	include/Lith/virtlist.h	0	lineage	avp2-lith-virtlist-h		not judged: no retail address	9cc11f3ecb96	auto:lineage	
 file:LogicEventDispatch.h	file	LogicEventDispatch.h	include/Logic/LogicEventDispatch.h	128	ours				7e480214bafe	keep	ours: the header of LogicEventDispatch.cpp
 function:DispatchLogicEvent	function	DispatchLogicEvent	include/Logic/LogicEventDispatch.h	68	ours			not judged: library object	b712011f1265	keep	ours; runs PreprocessState, ProcessState and PostprocessState for the event code of the record; library object
-function:LogicAttack	function	LogicAttack	include/Logic/LogicEventDispatch.h	1	string	word in: LogicAttack		not judged: library object	f41850368c4d	pending	reopened (was keep; changed: owner) renamed from DispatchLogicAttack. proven by the string "LogicAttack" it is registered under, as LogicHit and LogicBump beside it: every registered dispatcher carries its name
-function:LogicBump	function	LogicBump	include/Logic/LogicEventDispatch.h	1	string	word in: LogicBump		not judged: library object	f41850368c4d	pending	reopened (was proven; changed: owner) jump table: 74 of 74 dispatchers carry the registered name (was DispatchLogicBump)
-function:LogicHit	function	LogicHit	include/Logic/LogicEventDispatch.h	1	string	word in: LogicHit		not judged: library object	f41850368c4d	pending	reopened (was proven; changed: owner) jump table: 74 of 74 dispatchers carry the registered name (was DispatchLogicHit)
+function:LogicAttack	function	LogicAttack	include/Logic/LogicEventDispatch.h	1	string	word in: LogicAttack		not judged: library object	f41850368c4d	proven	of the registered dispatchers, 74 of 74 carry their name; this one is registered as "LogicAttack"
+function:LogicBump	function	LogicBump	include/Logic/LogicEventDispatch.h	1	string	word in: LogicBump		not judged: library object	f41850368c4d	proven	of the registered dispatchers, 74 of 74 carry their name; this one is registered as "LogicBump"
+function:LogicHit	function	LogicHit	include/Logic/LogicEventDispatch.h	1	string	word in: LogicHit		not judged: library object	f41850368c4d	proven	of the registered dispatchers, 74 of 74 carry their name; this one is registered as "LogicHit"
 file:MovingLogic.h	file	MovingLogic.h	include/Logic/MovingLogic.h	129	ours				3fa822f582e0	keep	named for its class CMovingLogic (RTTI)
 class:CMovingLogic	class	CMovingLogic	include/Logic/MovingLogic.h	11	rtti	RTTI class CMovingLogic		fits	2c4275bda43c	auto:rtti	
 field:CMovingLogic::m_collisionFlags	field	CMovingLogic::m_collisionFlags	include/Logic/MovingLogic.h	8	ours				182385d04a16	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
@@ -8374,11 +8374,11 @@ method:CUserLogic::Create	method	CUserLogic::Create	include/Logic/UserLogic.h	68
 method:CUserLogic::Deactivate	method	CUserLogic::Deactivate	include/Logic/UserLogic.h	68	ours			fits	8cd747b7efcb	proven	jump table: 1 slot (was OnLeaveActiveRegion)
 method:CUserLogic::GetAnimationActName	method	CUserLogic::GetAnimationActName	include/Logic/UserLogic.h	55	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
 method:CUserLogic::GetOwnObject	method	CUserLogic::GetOwnObject	include/Logic/UserLogic.h	15	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
-method:CUserLogic::GetPoints	method	CUserLogic::GetPoints	include/Logic/UserLogic.h	6	ours			not judged: no retail address	8cd747b7efcb	pending	
-method:CUserLogic::GetScore	method	CUserLogic::GetScore	include/Logic/UserLogic.h	2	ours			not judged: no retail address	8cd747b7efcb	pending	
+method:CUserLogic::GetPoints	method	CUserLogic::GetPoints	include/Logic/UserLogic.h	6	ours			not judged: no retail address	8cd747b7efcb	keep	returns the object's m_points, the level editors' Points
+method:CUserLogic::GetScore	method	CUserLogic::GetScore	include/Logic/UserLogic.h	2	ours			not judged: no retail address	8cd747b7efcb	keep	returns the object's m_score, the level editors' Score
 method:CUserLogic::GetScreenPos	method	CUserLogic::GetScreenPos	include/Logic/UserLogic.h	3	ours			not judged: no retail address	8cd747b7efcb	keep	renamed from CUserLogic::GetPos. inferred: jump table, 0.10% of names fit this slot by chance, as CPoint GetPos(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
 method:CUserLogic::GetScreenTile	method	CUserLogic::GetScreenTile	include/Logic/UserLogic.h	1	ours			not judged: no retail address	8cd747b7efcb	keep	renamed from CUserLogic::GetCurLocation. inferred: jump table, 0.05% of names fit this slot by chance, as CPoint GetCurLocation(): the source has that signature; its cost to expand gives retail's calls in every function of the computer player
-method:CUserLogic::GetSmarts	method	CUserLogic::GetSmarts	include/Logic/UserLogic.h	10	ours			not judged: no retail address	8cd747b7efcb	pending	
+method:CUserLogic::GetSmarts	method	CUserLogic::GetSmarts	include/Logic/UserLogic.h	10	ours			not judged: no retail address	8cd747b7efcb	keep	returns the object's m_smarts, the level editors' Smarts
 method:CUserLogic::GetSpriteObject	method	CUserLogic::GetSpriteObject	include/Logic/UserLogic.h	180	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
 method:CUserLogic::GetTileX	method	CUserLogic::GetTileX	include/Logic/UserLogic.h	4	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
 method:CUserLogic::GetTileY	method	CUserLogic::GetTileY	include/Logic/UserLogic.h	3	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
@@ -8389,7 +8389,7 @@ method:CUserLogic::IsNotAnimationAct	method	CUserLogic::IsNotAnimationAct	includ
 method:CUserLogic::PostprocessState	method	CUserLogic::PostprocessState	include/Logic/UserLogic.h	2	ours			fits	8cd747b7efcb	keep	inferred: jump table, 0.07% of names fit this slot by chance: see PreprocessState (was CUserLogic::FinalizeStep)
 method:CUserLogic::PreprocessState	method	CUserLogic::PreprocessState	include/Logic/UserLogic.h	1	ours			fits	8cd747b7efcb	keep	inferred: jump table, 0.20% of names fit this slot by chance: pair with PostprocessState; five slots of three classes at once; the state functions are called between them (was CUserLogic::StepBehavior)
 method:CUserLogic::ProcessState	method	CUserLogic::ProcessState	include/Logic/UserLogic.h	1	ours			fits	8cd747b7efcb	proven	jump table: 52 of 52 logics (was FireActivation)
-method:CUserLogic::SetScore	method	CUserLogic::SetScore	include/Logic/UserLogic.h	4	ours			not judged: no retail address	8cd747b7efcb	pending	
+method:CUserLogic::SetScore	method	CUserLogic::SetScore	include/Logic/UserLogic.h	4	ours			not judged: no retail address	8cd747b7efcb	keep	sets the object's m_score, the level editors' Score
 method:CUserLogic::Term	method	CUserLogic::Term	include/Logic/UserLogic.h	68	ours			fits	8cd747b7efcb	proven	jump table: 2 of 2 (was OnObjectRemoved)
 method:CWapX::Archive	method	CWapX::Archive	include/Logic/UserLogic.h	57	ours			fits	8cd747b7efcb	proven	jump table: the family Archive, fits its slot (was SerializeAnimationState)
 method:CWapX::FindAnimation	method	CWapX::FindAnimation	include/Logic/UserLogic.h	127	ours			not judged: no retail address	8cd747b7efcb	keep	ours; says what its body does; callers sampled, not every one read
@@ -11757,7 +11757,7 @@ file:PreviewState.cpp	file	PreviewState.cpp	src/Gruntz/PreviewState.cpp	1	ours		
 global:g_previewCancelQuits@PreviewState.cpp	global	g_previewCancelQuits	src/Gruntz/PreviewState.cpp	1	ours				37e87f32260d	keep	renamed from global:g_previewCancelQuits@LevelPreview.cpp. fits the .bss order of its unit; read by Cancel only and never written
 file:Projectile.cpp	file	Projectile.cpp	src/Gruntz/Projectile.cpp	1	ours				804e43c147bd	keep	holds CProjectile, CBoomerang and CTimeBomb; one retail object
 macro:SET_FLIGHT_ANIMATION@Projectile.cpp	macro	SET_FLIGHT_ANIMATION	src/Gruntz/Projectile.cpp	5	ours				3d6e92b68dca	keep	ours; says what it expands to; sites sampled, not every one read
-file:SBI_FlashingImageSet.cpp	file	SBI_FlashingImageSet.cpp	src/Gruntz/SBI_FlashingImageSet.cpp	1	ours				373c0a5ac738	pending	
+file:SBI_FlashingImageSet.cpp	file	SBI_FlashingImageSet.cpp	src/Gruntz/SBI_FlashingImageSet.cpp	1	ours				373c0a5ac738	keep	inferred: named after its class CSBI_FlashingImageSet (jump table) without the C, and inside the window of the link order, SaveMgr to SBI_Image
 file:SBI_GruntMachine.cpp	file	SBI_GruntMachine.cpp	src/Gruntz/SBI_GruntMachine.cpp	1	ours				0094b9456a88	keep	named for its one class (RTTI)
 file:SBI_Image.cpp	file	SBI_Image.cpp	src/Gruntz/SBI_Image.cpp	1	ours				321db8bd1aa9	keep	named for its one class (RTTI)
 file:SBI_ImageSet.cpp	file	SBI_ImageSet.cpp	src/Gruntz/SBI_ImageSet.cpp	1	ours				aaf87b0a0022	keep	named for its one class (RTTI)
