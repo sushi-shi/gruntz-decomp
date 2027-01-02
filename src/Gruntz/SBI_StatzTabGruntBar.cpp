@@ -6,7 +6,6 @@
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntMgr.h>
-#include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
