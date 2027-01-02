@@ -453,7 +453,7 @@ RVA(0x0000c840, 0x13d)
 i32 AmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
-    if (record->EventCode() == AMBIENT_SOUND_UNPLACED) {
+    if (record->GetState() == AMBIENT_SOUND_UNPLACED) {
         obj->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_NO_HIT));
         obj->Hide();
         if (record->GetDispatch() == GlobalAmbientSound) {
@@ -522,7 +522,7 @@ RVA(0x0000ca00, 0xf0)
 i32 SpotAmbientSound(CDynamic* obj) {
     CLogic* record = obj->GetLogicRecord();
     CSprite* sprite = static_cast<CSprite*>(obj);
-    switch (record->EventCode()) {
+    switch (record->GetState()) {
         case AMBIENT_SOUND_UNPLACED: {
             obj->Hide();
             obj->AddFlags(

@@ -114,11 +114,11 @@ public:
     void SetPositionedSound(CAmbientPosSound* positionedSound) {
         m_positionedSound = positionedSound;
     }
-    i32 GetSparkleDelay() const {
-        return m_sparkleDelay;
+    i32 GetCountdown() const {
+        return m_countdown;
     }
-    void SetSparkleDelay(i32 sparkleDelay) {
-        m_sparkleDelay = sparkleDelay;
+    void SetCountdown(i32 countdown) {
+        m_countdown = countdown;
     }
     void SetTimeDelay(u32 timeDelay) {
         m_timeDelay = timeDelay;

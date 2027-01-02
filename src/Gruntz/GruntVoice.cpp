@@ -180,7 +180,7 @@ i32 CGruntVoice::BeginPlayback(
     m_stream = stream;
     m_playbackTiming.Start(stream->GetDurationMs());
     m_priority = priority;
-    m_previousAnimationActId = m_logicRecord->EventCode();
+    m_previousAnimationActId = m_logicRecord->GetState();
     m_logicRecord->SetState(ActFindId("B"));
     return 1;
 }

@@ -349,7 +349,7 @@ CMenuSparkle::CMenuSparkle(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     SetImageSetByName("MENU_SPARKLE");
     SwitchAnimationByName("MENU_FORWARD100", 0);
     SET_ANIMATION_ACT("A");
-    m_logicRecord->SetSparkleDelay(GetRandom(s_minSparkleDelayMs, s_maxSparkleDelayMs));
+    m_logicRecord->SetCountdown(GetRandom(s_minSparkleDelayMs, s_maxSparkleDelayMs));
 }
 
 RVA_DYNINIT(0x000addc0, 0xa, CMenuSparkle::m_stateMap)
@@ -397,12 +397,12 @@ b32 CMenuSparkle::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
 RVA(0x000ae2a0, 0x8e)
 i32 CMenuSparkle::Wait() {
     u32 delta = g_frameDelta;
-    if (delta >= m_logicRecord->GetSparkleDelay()) {
-        m_logicRecord->SetSparkleDelay(0);
+    if (delta >= m_logicRecord->GetCountdown()) {
+        m_logicRecord->SetCountdown(0);
     } else {
         m_logicRecord->m_countdown -= delta;
     }
-    if (m_logicRecord->GetSparkleDelay() == 0) {
+    if (m_logicRecord->GetCountdown() == 0) {
         m_wwdObject->GetAnimationCursor().Advance(g_engineFrameDelta);
     }
     if (m_wwdObject->GetAnimationCursor().IsComplete()) {

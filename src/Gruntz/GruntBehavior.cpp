@@ -2079,11 +2079,11 @@ i32 CGrunt::SetStruck(
         return 0;
     }
 
-    if (g_actNames[m_logicRecord->EventCode()] == "F" && m_entranceCommitted != false) {
+    if (g_actNames[m_logicRecord->GetState()] == "F" && m_entranceCommitted != false) {
         return 0;
     }
     m_busy = true;
-    if (g_actNames[m_logicRecord->EventCode()] != "O") {
+    if (g_actNames[m_logicRecord->GetState()] != "O") {
         SET_ANIMATION_ACT("H");
         CGrunt* attacker = m_gruntMgr->UnitAt(srcPlayerIndex, srcUnitIndex);
         if (attacker != NULL) {
