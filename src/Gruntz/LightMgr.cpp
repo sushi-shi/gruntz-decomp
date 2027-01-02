@@ -7,6 +7,7 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
+#include <ShadeBlit/DDrawShadeBlit.h>
 #include <ShadeTable/ShadeTableCache.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
@@ -73,7 +74,7 @@ i32 CLightMgr::Init(CGruntzMgr* gameMgr, unsigned long flags) {
     if (!m_tables[9]) {
         return 0;
     }
-    SetDefaultShadeTable(m_greyTable, SHADE_RGB444_TABLE);
+    CDDrawShadeBlit::SetDefaultShadeTable(m_greyTable, SHADE_RGB444_TABLE);
     return 1;
 }
 

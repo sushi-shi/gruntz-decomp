@@ -61,6 +61,7 @@ public:
     b32 BlitAt(CDirectDrawSurface* dstSurf, i32 x, i32 y, b32 mirror, b32 flip);
     b32 Blit(RECT* dst, CDirectDrawSurface* surf, RECT* clip, b32 mirror, b32 flip);
 
+    static void SetDefaultShadeTable(CShadeTable* v, ShadeMode mode);
     void Select(ShadeMode mode, CShadeTable* descr);
 
     inline void CopyRow(u8* dst, u8* src, i32 bytes);
