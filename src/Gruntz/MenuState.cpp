@@ -21,7 +21,6 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/MainMenuBuilder.h>
-#include <Gruntz/MenuTree.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sound.h>
@@ -35,6 +34,7 @@
 #include <Gruntz/WwdGameReg.h>
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
+#include <Menu/MenuTree.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>

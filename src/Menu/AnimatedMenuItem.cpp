@@ -5,10 +5,10 @@
 #include <Menu/AnimatedMenuItem.h>
 
 #include <Enums.h>
-#include <Gruntz/MenuTree.h>
 #include <Image/CImage.h>
 #include <Menu/MenuItemState.h>
 #include <Menu/MenuPage.h>
+#include <Menu/MenuTree.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>

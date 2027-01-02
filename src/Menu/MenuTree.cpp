@@ -2,11 +2,12 @@
 
 #include <rva.h>
 
+#include <Menu/MenuTree.h>
+
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/MenuTree.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>
 #include <Image/CImage.h>
