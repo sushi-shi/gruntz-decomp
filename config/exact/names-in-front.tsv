@@ -9,14 +9,14 @@
 # without  the function's score without the row. docs/tooling/names-in-front.md
 rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x1704c0	butemgr	37629	37628 to 37883	-	-	-	0x1704c0	99.6644	?ScanTok@CButeMgr@@AAE_NXZ
-0x153470	cimage	42267	42267	-	-	-	0x153470	99.9200	?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z
-0x1538c0	cimage	-	-	-	-	-	0x153470	99.9246	?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
+0x153470	cimage	41755	41755	-	-	-	0x153470	98.0233	?RenderImage@CImage@@UAEXPAVCRenderState@@PAVCVirtPage@@@Z
+0x1538c0	cimage	-	-	-	-	-	0x153470	99.8744	?BlitMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x153b20	cimage	-	-	-	-	-	0x153470	99.8841	?BlitMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
-0x153d90	cimage	-	-	-	-	-	0x153470	99.2090	?BlitInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
-0x153ff0	cimage	-	-	-	-	-	0x153470	97.1972	?BlitShade@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
-0x154270	cimage	-	-	-	-	-	0x153470	99.8325	?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
-0x1544d0	cimage	-	-	-	-	-	0x153470	99.8277	?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
-0x154750	cimage	44733	44726 to 44733	-	-	-	0x154750	99.9426	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
+0x153d90	cimage	-	-	-	-	-	0x153470	99.8806	?BlitInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
+0x153ff0	cimage	-	-	-	-	-	0x153470	99.8638	?BlitShade@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
+0x154270	cimage	-	-	-	-	-	0x153470	99.8522	?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
+0x1544d0	cimage	-	-	-	-	-	0x153470	99.2297	?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
+0x154750	cimage	42682	42678 to 42685	-	-	-	0x154750	99.3254	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x02ab80	compconai	70190	70190	-	-	-	0x02ab80	97.7232	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z
 0x039a60	creditsstate	73103	73103	-	-	-	0x039a60	99.9206	?SetupTitle@CCreditsState@@QAEHXZ
 0x14c9f0	ddrawshadeblit	39302	39302	-	-	-	0x14c9f0	90.7646	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z
@@ -67,9 +67,9 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x1471d0	imagepolyclip	-	-	-	-	-	0x145f60	96.4748	?ProjectWallQuad@@YAHPAVCDirectDrawSurface@@HHHHHFUtagRECT@@@Z
 0x1523f0	imageset	40849	40848 to 40851	-	-	-	0x1523f0	99.9623	?GetMemoryUsage@CImageSet@@QAEHH@Z
 0x09eca0	mapmgr	65203	65152 to 65215	-	-	-	0x09eca0	99.9545	?FindPath@CMapMgr@@UAEHVCPoint@@0PAVCPtrList@@HHH@Z
-0x0a3460	minimap	74054	74054	-	-	-	0x0a3460	99.9496	?Update@CMiniMap@@QAEHHH@Z
+0x0a3460	minimap	74166	74166	-	-	-	0x0a3460	99.9496	?Update@CMiniMap@@QAEHHH@Z
 0x0a3a20	minimap	-	-	-	-	-	0x0a3460	86.2069	?DrawRect@CMiniMap@@AAEXPAUtagRECT@@PAEG@Z
-0x0a3b50	minimap	73301	73301	-	-	-	0x0a3b50	88.0968	?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z
+0x0a3b50	minimap	-	-	-	-	-	0x0a3460	67.5591	?DrawBorder@CMiniMap@@QAEXPAUtagRECT@@PAVCVirtPage@@G@Z
 0x0a3dc0	minimap	-	-	-	-	-	0x0a3460	97.7500	?SetTileSet1Colors@CMiniMap@@AAEHXZ
 0x0a4890	minimap	-	-	-	-	-	0x0a3460	97.3926	?SetTileSet2Colors@CMiniMap@@AAEHXZ
 0x0a5310	minimap	-	-	-	-	-	0x0a3460	97.8229	?SetTileSet3Colors@CMiniMap@@AAEHXZ
@@ -87,10 +87,8 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x0dfd00	projectile	68764	68736 to 68767	-	-	-	0x0dfd00	99.9957	?Move@CProjectile@@UAEXXZ
 0x0e5410	savemgr	72872	72692 to 72934	-	-	-	0x0e5410	83.7083	?Encode@CSaveMgr@@QAEHPAX@Z
 0x0e5460	savemgr	-	-	-	-	-	0x0e5410	83.7600	?Decode@CSaveMgr@@QAEHPAX@Z
-0x14e540	shadetablecache	32904	32904	-	-	-	0x14e540	87.5275	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z
-0x14e9f0	shadetablecache	-	-	-	-	-	0x14e540	99.2571	?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z
-0x14eef0	shadetablecache	-	-	-	-	-	0x14e540	83.5227	?Rgb444Table@CShadeTableCache@@QAEPAUCShadeTable@@XZ
-0x14f080	shadetablecache	-	-	-	-	-	0x14e540	94.9121	?BrightenTable@CShadeTableCache@@QAEPAUCShadeTable@@M@Z
+0x14e540	shadetablecache	32824	32824 to 32825	-	-	-	0x14e540	87.5275	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z
+0x14e9f0	shadetablecache	-	-	-	-	-	0x14e540	94.3143	?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z
 0x0e2df0	gruntpalette	71697	71697 to 71698	-	-	64249=?g_dwLeftShiftG@@3HA 64248=?g_dwLeftShiftR@@3HA 64252=?g_dwRightShiftG@@3HA 64251=?g_dwRightShiftR@@3HA	-	96.4676	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z
 0x15f610	worldmgr	52767	52763 to 52770	-	-	-	0x15f610	98.5915	?ClimbUp@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z
 0x15fe40	worldmgr	-	-	-	-	-	0x15f610	99.9730	?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z

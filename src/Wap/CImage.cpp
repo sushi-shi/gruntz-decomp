@@ -8,12 +8,10 @@
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/State.h>
 #include <Image/FileImageParse.h>
 #include <Image/ImageClipMacros.h>
 #include <RectMacros.h>
 #include <RezMgr/rezmgr.h>
-#include <RezMgr/RezTypeTag.h>
 #include <ShadeBlit/DDrawShadeBlit.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
@@ -21,10 +19,8 @@
 #include <Wwd/RenderState.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WorldMgr.h>
-#include <Wwd/WwdFile.h>
 
 #include <ddraw.h>
-#include <stdio.h>
 
 DATA(0x002bf318)
 DDBLTFX g_bltFx = {0};

@@ -258,15 +258,16 @@ void CMiniMap::DrawBorder(RECT* rect, CVirtPage* target, u16 color) {
 
     u16* topPixels =
         Pix16(pixels + rect->top * surface->m_ddsd.lPitch + rect->left * surface->m_bytesPerPixel);
-    for (i32 topX = 0; topX < width; topX++) {
-        topPixels[topX] = color;
+    i32 x;
+    for (x = 0; x < width; x++) {
+        topPixels[x] = color;
     }
 
     u16* bottomPixels = Pix16(
         pixels + rect->bottom * surface->m_ddsd.lPitch + rect->left * surface->m_bytesPerPixel
     );
-    for (i32 bottomX = 0; bottomX < width; bottomX++) {
-        bottomPixels[bottomX] = color;
+    for (x = 0; x < width; x++) {
+        bottomPixels[x] = color;
     }
 
     i32 height = rect->bottom - rect->top + 1;

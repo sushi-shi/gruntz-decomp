@@ -13,7 +13,6 @@
 #include <Enums.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
-#include <Pix16.h>
 
 #include <math.h>
 #include <stdlib.h>
