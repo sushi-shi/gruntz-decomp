@@ -14,6 +14,8 @@
     gruntz walls keys <fn>        the orders of two operands that are not
                                   retail's, their sort keys, and whether a count
                                   of names or other temporaries would turn them
+    gruntz walls priorities <fn>  the registers that are not retail's, and which
+                                  value's priority is short by how much
     gruntz walls inline-model     the cl 5.0 inline-budget model. `--gap <rva>`
                                   names the call-set delta and reports the base
                                   obj's candidacy evidence. A defined COMDAT
@@ -75,8 +77,8 @@
                                   the comment above the RVA() pin AND the
                                   review ledger row - screened before any A/B
 
-diagnose, diff, keys, semdiff, eh, register-trace, stack-trace, inline-trace
-and inline-solve take `--try [PLACE=]FILE`: the same answer for another source of
+diagnose, diff, keys, priorities, semdiff, eh, register-trace, stack-trace,
+inline-trace and inline-solve take `--try [PLACE=]FILE`: the same answer for another source of
 the unit, or another header, with the tree and the build left as they are; and
 `--count N`: as it compiles with N names more in front.
 
@@ -112,6 +114,7 @@ _SUBS = {"inventory": "gruntz.walls.inventory",
          "global-refs": "gruntz.walls.global_refs",
          "diff": "gruntz.walls.wholediff",
          "keys": "gruntz.walls.operand_keys",
+         "priorities": "gruntz.walls.priorities",
          "semdiff": "gruntz.walls.semdiff",
          "semsweep": "gruntz.walls.semdiff",
          "emission": "gruntz.walls.emission",

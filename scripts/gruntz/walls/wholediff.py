@@ -270,6 +270,11 @@ def differing(rows: list[Row]) -> list[Row]:
     return [row for row in rows if row.mark != SAME]
 
 
+def differences(rows: list[Row]) -> int:
+    """How many instructions differ, a moved one once."""
+    return sum(counts(rows).values())
+
+
 class Tally(NamedTuple):
     """How much of a function stands beside its counterpart. It still moves
     where objdiff gives two versions of a hard function the same 0.00."""

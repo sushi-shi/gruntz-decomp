@@ -70,8 +70,9 @@ def overlay(told: dict | None = None) -> Path:
     """The traced back end: c2.exe, the real mspdb50 as mspdb50r.dll and the
     stand-in mspdb50.dll, side by side. Returns the c2.exe path; for a unit
     with told counts (gruntz.names_in_front) that of a told copy beside it."""
+    from gruntz.names_in_front.compiler import place
     from gruntz.tool import ToolError
-    from gruntz.tool.wine import era_tool, run
+    from gruntz.tool.wine import boot, era_tool, run
 
     OVERLAY.mkdir(parents=True, exist_ok=True)
     for name, target in (("c2.exe", "c2.exe"), ("mspdb50.dll", "mspdb50r.dll")):
@@ -89,12 +90,13 @@ def overlay(told: dict | None = None) -> Path:
     work.mkdir()
     for source in sources:
         shutil.copyfile(source, work / source.name)
+    boot()
     output, _rc = run(["wine", str(era_tool("cl.exe")), "/nologo", "/O1", "/MT", "/LD",
                        "c2trace.c", "/link", "/DEF:mspdb50.def", "/OUT:mspdb50.dll"],
                       cwd=work, success=work / "mspdb50.dll")
     if not (work / "mspdb50.dll").is_file():
         raise ToolError("c2 shim build failed:\n" + output[-2000:])
-    shutil.copyfile(work / "mspdb50.dll", dll)
+    place(dll, (work / "mspdb50.dll").read_bytes())        # another tool may be reading it
     stamp.write_text(want + "\n")
     return _told_overlay(told) if told else OVERLAY / "c2.exe"
 
@@ -107,9 +109,19 @@ def _told_overlay(told: dict) -> Path:
     return copy
 
 
-#: What the shim reads.
-SETTINGS = ("GRUNTZ_C2_TRACE", "GRUNTZ_C2_FORCE", "GRUNTZ_C2_REGISTERS", "GRUNTZ_C2_STACK",
-            "GRUNTZ_C2_COLORS", "GRUNTZ_C2_ORDER", "GRUNTZ_C2_KEYS", "GRUNTZ_C2_TURN")
+#: What the shim reads: the log, what goes into it, and files with decisions of
+#: the back end that are made otherwise.
+RECORDS = ("registers", "colors", "stack", "order", "keys")
+SETTINGS = ("GRUNTZ_C2_TRACE", "GRUNTZ_C2_FUNCTION", "GRUNTZ_C2_FORCE", "GRUNTZ_C2_TURN",
+            "GRUNTZ_C2_ASSIGN", "GRUNTZ_C2_WEIGH", "GRUNTZ_C2_BLOCK", "GRUNTZ_C2_USE",
+            *(f"GRUNTZ_C2_{kind.upper()}" for kind in RECORDS))
+
+
+def settings_for(**records: bool) -> dict[str, str]:
+    """The settings that record these kinds of `RECORDS`."""
+    if unknown := records.keys() - set(RECORDS):
+        raise ValueError(f"the shim records no {', '.join(sorted(unknown))}")
+    return {f"GRUNTZ_C2_{kind.upper()}": "1" for kind, wanted in records.items() if wanted}
 
 
 @contextmanager
@@ -127,45 +139,45 @@ def settings(env: dict[str, str]):
                 os.environ[key] = value
 
 
-def turn_lines(turns: list[tuple]) -> str:
-    return "".join(f"{copy} {one:x} {other:x}\n" for copy, one, other in turns)
+def decided(place: Path, **decisions: list[tuple]) -> dict[str, str]:
+    """The settings that make decisions of one function otherwise, written below
+    `place`: `turn`, `assign`, `weigh`, `block` and `use` are rows of (which
+    compile of it, a number, another), as the shim describes them."""
+    from gruntz.tool.wine import winepath
+    env = {}
+    for kind, rows in decisions.items():
+        if rows:
+            path = place / f"{kind}.decisions"
+            path.write_text("".join(f"{copy} {one:x} {other & 0xFFFFFFFF:x}\n"
+                                    for copy, one, other in rows))
+            env[f"GRUNTZ_C2_{kind.upper()}"] = winepath(path)
+    return env
 
 
 def compile_traced(src: Path, flags: list[str], out: Path,
-                   rules: list[str] | None = None, *, registers: bool = False,
-                   stack: bool = False, colors: bool = False,
-                   order: bool = False, told: dict | None = None,
-                   keys: str | None = None, turns: list[tuple] | None = None) -> str:
+                   rules: list[str] | None = None, *, told: dict | None = None,
+                   function: str | None = None, changed: dict[str, str] | None = None,
+                   **records: bool) -> str:
     """Compile `src` through the traced back end, which is told the counts of
-    `told`; returns the trace text.
+    `told`; returns the trace text, with what `records` (of RECORDS) asks for,
+    of every function or of `function` alone.
 
     `rules` (shim rule lines: root, owner, callee, occurrence, E|K) force
-    those inline decisions. Register and stack traces observe a normal compile.
-    `keys` names the function whose operand orders are recorded, `turns` those
-    that are turned in it instead: (which compile of it, a key, another)."""
+    those inline decisions, `changed` (of `decided`) others of `function`. Every
+    other trace observes a normal compile."""
     from gruntz.tool import cl
     from gruntz.tool.wine import winepath
 
-    if rules is not None and (registers or stack or colors):
+    if rules is not None and any(records.values()):
         raise ValueError("allocation tracing requires an unmodified inline pass")
     c2 = overlay(told)
     log = out.with_suffix(".trace")
     log.unlink(missing_ok=True)
-    env = {"GRUNTZ_C2_TRACE": winepath(log)}
-    if keys is not None:
-        env["GRUNTZ_C2_KEYS"] = keys
-    if turns is not None:
-        turn_file = out.with_suffix(".turns")
-        turn_file.write_text(turn_lines(turns))
-        env["GRUNTZ_C2_TURN"] = winepath(turn_file)
-    if registers or colors:
-        env["GRUNTZ_C2_REGISTERS"] = "1"
-    if colors:
-        env["GRUNTZ_C2_COLORS"] = "1"
-    if stack:
-        env["GRUNTZ_C2_STACK"] = "1"
-    if order:
-        env["GRUNTZ_C2_ORDER"] = "1"
+    if records.get("colors"):
+        records["registers"] = True             # they close the record of a function
+    env = {"GRUNTZ_C2_TRACE": winepath(log), **settings_for(**records), **(changed or {})}
+    if function is not None:
+        env["GRUNTZ_C2_FUNCTION"] = function
     if rules is not None:
         rule_file = out.with_suffix(".rules")
         rule_file.write_text("".join(f"{line}\n" for line in rules))
@@ -206,7 +218,7 @@ def parse(text: str) -> dict:
             words = rest.split()
             fields = _fields(words[1:])
             cb = int(fields["cb"])
-            root = dict(symbol=names[words[0]], cb=cb,
+            root = dict(symbol=names[words[0]], cb=cb, key=int(fields.get("key", "0"), 16),
                         initial_budget=min(35000, max(1000, 2 * cb)), sites=[])
             roots.append(root)
             site = None
@@ -218,7 +230,8 @@ def parse(text: str) -> dict:
             site = dict(symbol=names[fields["callee"]], owner=names[fields["owner"]],
                         depth=int(fields["depth"]), allow=int(fields["allow"]),
                         budget=budget, remaining=int(fields["remain"]), cb=cb,
-                        running=int(fields["running"]),
+                        running=int(fields["running"]), key=int(fields.get("key", "0"), 16),
+                        line=int(fields.get("line", 0)),
                         budget_allows=cb <= FREE or budget >= cb,
                         args_match=False, admitted=False, charged=False, expanded=False)
             root["sites"].append(site)

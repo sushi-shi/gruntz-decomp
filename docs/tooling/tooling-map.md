@@ -127,6 +127,7 @@ certification (trading one cross-jump for another) raised it.
 | `gruntz walls diagnose <fn> --source` | `gruntz.walls.source` | first differing byte or relocation beside verified candidate source lines. Add `--asm` for the whole pair |
 | `gruntz walls diff <fn> [-C N] [--summary] [--structure]` | `gruntz.walls.wholediff` | the whole function, ours and retail's aligned, every differing instruction marked with its class, the count of each class, and how far the structure is apart with registers and stack slots masked ([below](#the-whole-function)) |
 | `gruntz walls keys <fn> [--all]` | `gruntz.walls.operand_keys` | the orders of two operands that are not retail's, the compiler's sort key of each operand, and whether the count of names or the numbers of temporaries would give retail's ([below](#the-order-of-operands)) |
+| `gruntz walls priorities <fn> [--all]` | `gruntz.walls.priorities` | the registers that are not retail's: which value has which one in retail, whose priority is short or too high by how much, and which block with a value or a reference more or less gives it ([below](#register-priorities)) |
 | `gruntz walls switchmap <fn>` | `gruntz.walls.switchmap` | switch jump tables: cases whose arm mapping differs from retail (`--all`: every sub-100 row) |
 | `gruntz walls inline-model` | `gruntz.walls.inline_model` | the cl 5.0 inline-budget model (`--gap`, `--measure-cb`) |
 | `gruntz walls register-trace <unit> --root <name>` | `gruntz.walls.register_trace` | observe VC5 scratch requests and add `--colors` or `--blocks` for global allocation in the same verified compile |
@@ -166,7 +167,7 @@ and cannot establish the spelling or line numbers of the original source.
 ### Trials
 
 `diff`, `diagnose` (with `--asm` and `--source`), `semdiff`, `register-trace`,
-`stack-trace`, `keys`, `inline-trace` and `inline-solve` take the `--try` of
+`stack-trace`, `keys`, `priorities`, `inline-trace` and `inline-solve` take the `--try` of
 [`gruntz match`](build-system.md#the-matching-loop-gruntz-match-unit): another
 source of the unit, or another header, compiled beside the tree. None of them
 needs the file to be put into the tree first, and nothing of the tree or the
@@ -350,22 +351,71 @@ the target's last use is in the configuration passed to `Add`. The source
 is still needed for the copy after `ActiveWait`.
 
 `--colors` reports the allocation queue in order. Each row gives the group,
-the variable name when retained, priority, tie key, weight, chosen register
+the value (a name, `t12` for a temporary with the number that `walls keys`
+shows, a constant or an address), priority, tie key, weight, chosen register
 and signed costs at assignment. Names are from the current source. A dash
 means the group left the queue without a register on that visit. A split
-can put it back on the queue later. In JSON, `candidates` is the set when
-the group left the queue and `costs` covers the registers still eligible
-at assignment.
+can put it back on the queue later. The lines `round N, split` and `no register`
+end a round and name the values that it split or left in memory; `24 of 26` is
+the priority of a part and that of the whole range before the first split. In
+JSON, `candidates` is the set when the group left the queue, `costs` covers the
+registers still eligible at assignment, and `near` has the groups that live
+beside it and had no register yet.
 
-`--blocks` includes the global choices and shows the contributions to each
-priority. Block numbers follow first appearance in the compiler's walk of
-this function. Multiply the block factor by the reference count, using
-−1 when a value is carried through a block without a use. A reference can
-count twice. A split can change the priority without a new block walk.
-The report withholds any breakdown that does not reproduce the priority.
-The trace reads VC5's queue and signed costs at the sites identified in
-HoMM3's `od_colors`, then ties them to the enclosing function at the reset
-of the local cursor. Both kinds of register decisions are observational.
+#### Register priorities
+
+`--blocks` shows what each priority is made of (read in `c2.exe` at `0x40ee1d`):
+
+- **A block weighs as much as the number of different values that it refers
+  to**, four times that in a loop. Temporaries and shared expressions that the
+  allocator sees count too, so a statement more is usually one value more.
+- **Each read and each assignment of a value adds twice the weight of its
+  block** to the value's priority.
+- **A block that a value is only carried through takes its weight away once.**
+- The value with the highest priority chooses first, of equal ones the one
+  with the larger tie key. It takes the cheapest register that is free
+  over its whole range; of equally cheap ones ESI, EDI, EBX, EBP in this order,
+  behind EAX, ECX and EDX where no call is in the range.
+- When a value has no register left, the round ends, that value and all others
+  without a register are split or stay in memory, and everything is weighed
+  again.
+
+A row `b4=20*2` is block 4 with the weight 20 and references of 2. `taken before`
+says which value took which register from this one in the round. The last line
+has each block's lines, counted from the function's opening brace, its number
+of values and its loop factor (`b4=12-15:4x5` in a loop of factor 5). The
+report withholds any breakdown that does not reproduce the priority. Block
+numbers follow first appearance in the compiler's walk of this function.
+
+`gruntz walls priorities <fn>` compares with retail. It gives each value
+another register that it could have taken, in a traced compile of the function,
+one at a time, keeps the choice that brings the code nearest to retail's, and
+goes on from there. For each such choice it moves the priority of the value
+past those that live beside it, and says which move gives the same code. Then it
+weighs every block as if it referred to one value more or less, and every value as
+if a block had one reference to it more or less:
+
+```
+?UpdateMapControls@CMultiStartDlg@@QAEHXZ  0x0c1aa0  [multistartdlg]
+  30 values in 5 round(s); 5 difference(s) from retail; 180 other allocations compiled
+
+mapEdit (group 8, priority 32): ebp in retail, ebx in ours. With ebp 0 difference(s) are left
+    it chose among ebx 0, ebp 0 (the cheapest, of equal ones the first of esi, edi, ebx, ebp)
+    no single priority moved past another gives that
+
+differences left when one block weighs otherwise:
+       0 with one value less in b5, MultiStartDlg.cpp:122 (it has 2: 0, helpButton)
+```
+
+Only the registers that differing instructions show are tried (`--all`: every one),
+and at most 512 compiles at each step (`--limit N`); the output says what was left
+out. A function of some thousand instructions has more blocks than that.
+
+The numbers are measured in the code that comes out. They name a place and a kind of
+difference, not the source: a value more in a block can be a local, an accessor's
+parameter, or an expression that is written twice. Like a turned order of
+`walls keys`, such a compile is a diagnostic and never goes into the tree. Use it
+when `walls diff` shows a structure that is the same and only registers.
 
 ### Stack storage
 

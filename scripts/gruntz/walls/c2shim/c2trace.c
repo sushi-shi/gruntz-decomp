@@ -13,11 +13,25 @@
    compiled from: where its body begins in the front end's stream, which
    orders the list, and its flags (bit 0: the stream of the precompiled
    header).
-   GRUNTZ_C2_KEYS names one function (`*`: each) and records every comparison
-   of operands by their sort keys in it: the operation, the keys, the operands.
-   GRUNTZ_C2_TURN records nothing and names a file of lines `copy key key`: in
-   the copy-th compile of that function (from 1), two operands with these keys,
-   in hex, stand the other way round.
+   GRUNTZ_C2_FUNCTION names one function (`*`: each) for what follows; the
+   records of GRUNTZ_C2_COLORS are then of this one alone.
+   GRUNTZ_C2_KEYS records every comparison of operands by their sort keys in
+   it: the operation, the keys, the operands.
+   GRUNTZ_C2_TURN names a file of lines `copy key key`: in the copy-th compile of
+   the function (from 1), two operands with these keys, in hex, stand the other
+   way round.
+   GRUNTZ_C2_ASSIGN names a file of lines `copy group register`: there the group
+   gets this register, if it is among those the group can still take.
+   GRUNTZ_C2_WEIGH names a file of lines `copy group number`: there so much is
+   added to the group's priority, each time that a round puts it into the queue.
+   GRUNTZ_C2_BLOCK names a file of lines `copy block number`: there the block
+   is weighed as if it referred to so many values more; the blocks count from 1
+   in the order they are weighed in.
+   GRUNTZ_C2_USE names a file of lines `copy place number`: there the references
+   of a value in a block weigh so much more; the place is the block times 10000h
+   and the number of the value's operand.
+   All but the copy are in hex. With GRUNTZ_C2_FUNCTION only the first
+   compile of the function is recorded.
 
    GRUNTZ_C2_FORCE (tracing only) names a rule file that overrides chosen
    inline decisions at the budget compare, one rule per line:
@@ -33,6 +47,7 @@
 /* c2.exe function record fields (FUN_0042491e / FUN_004249cb). */
 #define RECORD_NAME 0x18
 #define RECORD_HANDLE 0x24
+#define RECORD_KEY 0x28
 #define RECORD_PLACE 0x56
 #define RECORD_CB 0x64
 #define RECORD_FLAGS 0x6a
@@ -50,6 +65,14 @@ static FILE *g_log;
 static const unsigned char *g_root;
 
 #define MAX_RULES 64
+#define MAX_TURNS 4096
+
+/* A line of GRUNTZ_C2_TURN or GRUNTZ_C2_ASSIGN. */
+struct Turn {
+    long copy;
+    unsigned long one;
+    unsigned long other;
+};
 
 struct Rule {
     char root[512];
@@ -86,7 +109,26 @@ static void logSymbol(const unsigned char *record)
     fprintf(g_log, "sym %08lx %s\n", (unsigned long)record, recordName(record));
 }
 
-static void beginKeys(void);
+/* The function of GRUNTZ_C2_FUNCTION, and which compile of it this is. */
+static char g_function[2048];
+static long g_copy;
+static int g_inFunction;
+static int g_blockCount;
+
+static void beginFunction(void)
+{
+    g_inFunction = *g_function
+        && (!strcmp(g_function, "*") || !strcmp(g_function, recordName(g_root)));
+    g_blockCount = 0;
+    if (g_inFunction)
+        fprintf(g_log, "function %ld %s\n", ++g_copy, recordName(g_root));
+}
+
+/* Whether the function in work is recorded. */
+static int recorded(void)
+{
+    return !*g_function || g_inFunction && (g_copy == 1 || *g_function == '*');
+}
 
 static void __cdecl logRoot(const unsigned char *const *function)
 {
@@ -94,12 +136,13 @@ static void __cdecl logRoot(const unsigned char *const *function)
     g_root = *function;
     for (i = 0; i < g_ruleCount; i++)
         g_rules[i].seen = 0;
-    beginKeys();
+    beginFunction();
     logSymbol(g_root);
-    fprintf(g_log, "main %08lx cb=%d handle=%lx flags=%lx\n", (unsigned long)g_root,
+    fprintf(g_log, "main %08lx cb=%d handle=%lx flags=%lx key=%lx\n", (unsigned long)g_root,
             *(const short *)(g_root + RECORD_CB),
             *(const unsigned long *)(g_root + RECORD_HANDLE),
-            *(const unsigned long *)(g_root + RECORD_FLAGS));
+            *(const unsigned long *)(g_root + RECORD_FLAGS),
+            *(const unsigned long *)(g_root + RECORD_KEY));
 }
 
 static void __cdecl logSite(const unsigned char *callee, const unsigned char *tuple,
@@ -110,13 +153,15 @@ static void __cdecl logSite(const unsigned char *callee, const unsigned char *tu
     logSymbol(callee);
     logSymbol(owner);
     fprintf(g_log, "site root=%08lx owner=%08lx callee=%08lx tuple=%08lx depth=%ld "
-            "allow=%d budget=%ld remain=%ld cb=%d running=%ld handle=%lx flags=%lx\n",
+            "allow=%d budget=%ld remain=%ld cb=%d running=%ld handle=%lx flags=%lx key=%lx line=%u\n",
             (unsigned long)g_root, (unsigned long)owner, (unsigned long)callee,
             (unsigned long)tuple, *(const long *)(frame + FRAME_DEPTH), node[8],
             *(const long *)(frame + FRAME_BUDGET), *(const long *)(frame + FRAME_REMAINING),
             *(const short *)(callee + RECORD_CB), RUNNING_SIZE,
             *(const unsigned long *)(callee + RECORD_HANDLE),
-            *(const unsigned long *)(callee + RECORD_FLAGS));
+            *(const unsigned long *)(callee + RECORD_FLAGS),
+            *(const unsigned long *)(callee + RECORD_KEY),
+            *(const unsigned short *)(tuple + 0x10));
 }
 
 static void __cdecl logArgs(long actual, long formal)
@@ -350,6 +395,8 @@ static unsigned long cursor(void)
 
 static void __cdecl logPass(const unsigned char *const *function)
 {
+    if (!recorded())
+        return;
     fprintf(g_log, "regs %s\n", recordName(*function));
 }
 
@@ -358,6 +405,8 @@ static void __cdecl logRequest(const unsigned long *operand, const unsigned long
     const unsigned long *group = (const unsigned long *)operand[6];
     unsigned long kind = 0;
     long disp = 0;
+    if (!recorded())
+        return;
     if (ins[1] == 1) {
         const unsigned long *src = (const unsigned long *)ins[6];
         kind = src[1];
@@ -370,6 +419,8 @@ static void __cdecl logRequest(const unsigned long *operand, const unsigned long
 
 static void __cdecl logBind(unsigned long reg, const unsigned long *group)
 {
+    if (!recorded())
+        return;
     fprintf(g_log, "bind %08lx %lu %lu\n", (unsigned long)group, reg, cursor());
 }
 
@@ -521,30 +572,13 @@ static unsigned long g_resumePriority = 0x40f5fa;
 static unsigned long g_resumePop = 0x417202;
 static unsigned long g_resumeColor = 0x41b902;
 
-static void logTerms(const unsigned long *group, int live)
-{
-    while (group) {
-        if (live || !group[4]) {
-            long refs = live && !(group[1] & 0x100000) ? -1 : (long)group[6];
-            fprintf(g_log, " %08lx,%ld,%ld", (unsigned long)group, group[3], refs);
-        }
-        group = (const unsigned long *)group[5];
-    }
-}
+#define MAX_SEEN 4096
+static const unsigned long *g_seen[MAX_SEEN];
+static int g_seenCount;
 
-/* At 0x40f5f5 EDI * ESI is this block's priority factor. The EBX
-   list uses 0x40f70d. On the ECX list bit 0x10 in byte 6 chooses
-   between a weighted reference (0x40f742) and a penalty (0x40f72c). */
-static void __cdecl logPriority(const unsigned long *block, long factor,
-                                const unsigned long *used, const unsigned long *live)
-{
-    DWORD saved = GetLastError();
-    fprintf(g_log, "priority %lu %08lx %ld", g_priorityRound, (unsigned long)block, factor);
-    logTerms(used, 0);
-    logTerms(live, 1);
-    fputc('\n', g_log);
-    SetLastError(saved);
-}
+static void logOperand(const unsigned char *node);
+static int isBad(const unsigned char *node);
+static int g_nodes;
 
 /* A group points to its operand (0x417057). For a named variable,
    follow the symbol only if it points back to the same operand. */
@@ -559,6 +593,134 @@ static const char *groupName(const unsigned long *group)
     return "?";
 }
 
+/* A value the first time that a round weighs it: its number, its operand's kind
+   and number, the name of a local (4), a parameter (5) or a global (7, 8), and
+   what a value without one stands for (kind 13, +28h). */
+static void logValue(const unsigned long *group)
+{
+    const unsigned char *op = (const unsigned char *)*group;
+    const unsigned char *symbol = NULL;
+    int i;
+    for (i = 0; i < g_seenCount; i++)
+        if (g_seen[i] == group)
+            return;
+    if (g_seenCount < MAX_SEEN)
+        g_seen[g_seenCount++] = group;
+    fprintf(g_log, "value %lu %lu ", g_priorityRound, group[7]);
+    if (isBad(op))
+        fputs("0 0 ?\t", g_log);
+    else {
+        if (op[4] == 4 || op[4] == 5 || op[4] == 7 || op[4] == 8)
+            symbol = *(const unsigned char *const *)op;
+        fprintf(g_log, "%d %lu %s\t", op[4], *(const unsigned long *)(op + 0x1c),
+                symbol && !isBad(symbol) ? recordName(symbol) : "?");
+    }
+    if (!isBad(op) && op[4] == 13) {
+        g_nodes = 0;
+        logOperand(*(const unsigned char *const *)(op + 0x28));
+    }
+    fputc('\n', g_log);
+}
+
+static void logTerms(const unsigned long *group, int live)
+{
+    while (group) {
+        if (live || !group[4]) {
+            long refs = live && !(group[1] & 0x100000) ? -1 : (long)group[6];
+            fprintf(g_log, " %lu,%ld,%ld", group[7], group[3], refs);
+        }
+        group = (const unsigned long *)group[5];
+    }
+}
+
+/* GRUNTZ_C2_BLOCK and GRUNTZ_C2_USE. At 0x40f5f5 ESI is the number of different
+   values that the block refers to, EDI the factor of its loop, and a group's +18h
+   the weight of its references there. */
+static struct Turn g_wider[MAX_TURNS], g_uses[MAX_TURNS];
+static int g_widerCount, g_useCount;
+static const unsigned long *g_blocks[MAX_SEEN];
+static long g_count;
+
+static unsigned long blockNumber(const unsigned long *block)
+{
+    int i;
+    for (i = 0; i < g_blockCount; i++)
+        if (g_blocks[i] == block)
+            return i + 1;
+    if (g_blockCount < MAX_SEEN)
+        g_blocks[g_blockCount++] = block;
+    return g_blockCount;
+}
+
+static void addUse(unsigned long *group, unsigned long block)
+{
+    int i;
+    for (; group; group = (unsigned long *)group[5])
+        for (i = 0; i < g_useCount; i++)
+            if (!group[4] && g_uses[i].copy == g_copy && g_uses[i].one >> 16 == block
+                && !isBad((const unsigned char *)*group)
+                && (g_uses[i].one & 0xffff) == ((const unsigned long *)*group)[7])
+                group[6] += g_uses[i].other;
+}
+
+static void __cdecl countValues(const unsigned long *block, long count,
+                                    unsigned long *used, unsigned long *live)
+{
+    unsigned long number;
+    int i;
+    g_count = count;
+    if (!g_inFunction)
+        return;
+    number = blockNumber(block);
+    for (i = 0; i < g_widerCount; i++)
+        if (g_wider[i].copy == g_copy && g_wider[i].one == number)
+            g_count += g_wider[i].other;
+    addUse(used, number);
+    addUse(live, number);
+}
+
+static void logValues(const unsigned long *group)
+{
+    for (; group; group = (const unsigned long *)group[5])
+        logValue(group);
+}
+
+/* At 0x40f5f5 EDI * ESI is this block's priority factor. The EBX
+   list uses 0x40f70d. On the ECX list bit 0x10 in byte 6 chooses
+   between a weighted reference (0x40f742) and a penalty (0x40f72c). */
+static void __cdecl logPriority(const unsigned long *block, long factor, long values,
+                                const unsigned long *used, const unsigned long *live)
+{
+    DWORD saved = GetLastError();
+    const unsigned long *at;
+    unsigned line, first = 0, last = 0;
+    if (recorded()) {
+        /* the block's instructions (+1ch to +20h); each has its line at +10h */
+        for (at = (const unsigned long *)block[7]; at && at != (const unsigned long *)block[8];
+             at = (const unsigned long *)*at) {
+            line = *(const unsigned short *)(at + 4);
+            if (line && (!first || line < first))
+                first = line;
+            if (line > last)
+                last = line;
+        }
+        logValues(used);
+        logValues(live);
+        fprintf(g_log, "priority %lu %08lx %ld %ld %u %u", g_priorityRound,
+                (unsigned long)block, factor, values, first, last);
+        logTerms(used, 0);
+        logTerms(live, 1);
+        fputc('\n', g_log);
+    }
+    SetLastError(saved);
+}
+
+static void __cdecl beginRound(void)
+{
+    g_priorityRound++;
+    g_seenCount = 0;
+}
+
 /* 0x4171fd removes a group from the priority queue. Only a group
    with an assignment reaches 0x41b8fb, where EDI is the selected
    register and 0x4931d8 still holds the signed costs. */
@@ -569,6 +731,8 @@ static void __cdecl logColor(const unsigned long *group, unsigned long reg)
     const unsigned long *set = (const unsigned long *)group[8];
     const unsigned long *node;
     const long *cost = (const long *)0x4931d8;
+    if (!recorded())
+        return;
     fprintf(g_log, "color %08lx %lu %lu %ld %lu %ld %lx", (unsigned long)group,
             reg, group[7], group[3], group[16], group[15], group[1]);
     if (set) {
@@ -585,10 +749,175 @@ static void __cdecl logColor(const unsigned long *group, unsigned long reg)
     SetLastError(saved);
 }
 
+/* GRUNTZ_C2_ASSIGN: the register for a group that is about to get one. */
+static struct Turn g_assigned[MAX_TURNS];
+static int g_assignedCount;
+static unsigned long g_chosen;
+
+static void __cdecl chooseColor(const unsigned long *group, unsigned long reg)
+{
+    const unsigned long *set = (const unsigned long *)group[8];
+    const unsigned long *node;
+    int i;
+    g_chosen = reg;
+    if (!g_inFunction)
+        return;
+    for (i = 0; i < g_assignedCount; i++)
+        if (g_assigned[i].copy == g_copy && g_assigned[i].one == group[7])
+            for (node = set ? (const unsigned long *)*set : 0; node;
+                 node = (const unsigned long *)node[1])
+                if (g_assigned[i].other - node[0] < 32
+                    && node[2] & (1ul << (g_assigned[i].other - node[0])))
+                    g_chosen = g_assigned[i].other;
+}
+
+/* GRUNTZ_C2_WEIGH: 0x41b6fa puts a group into the queue by its priority (+0ch),
+   which every round counts anew. */
+static struct Turn g_weighed[MAX_TURNS];
+static int g_weighedCount;
+static unsigned long g_weighedRound[MAX_TURNS];
+static unsigned long g_resumeQueue = 0x41b700;
+
+static void __cdecl weigh(unsigned long *group)
+{
+    int i;
+    if (!g_inFunction)
+        return;
+    for (i = 0; i < g_weighedCount; i++)
+        if (g_weighed[i].copy == g_copy && g_weighed[i].one == group[7]
+            && g_weighedRound[i] != g_priorityRound) {
+            g_weighedRound[i] = g_priorityRound;
+            group[3] += g_weighed[i].other;
+        }
+}
+
+static __declspec(naked) void hookQueue(void)
+{
+    __asm {
+        pushad
+        pushfd
+        push ecx
+        call weigh
+        add esp, 4
+        popfd
+        popad
+        push ebx
+        mov bl, [ecx + 5]
+        mov eax, edx
+        jmp dword ptr [g_resumeQueue]
+    }
+}
+
+/* 0x41b785 colours a group; the set is that of the groups without a register
+   that are live where it is. 0x437e67 splits the groups of a set, 0x439385 one
+   group, 0x4375fe gives one its place in memory. Each of these ends a round. */
+static unsigned long g_resumeNear = 0x41b78a;
+static unsigned long g_resumeSplit = 0x437e6c;
+static unsigned long g_resumeCut = 0x43938a;
+static unsigned long g_resumeSpill = 0x437603;
+
+static void listStackSet(const unsigned long *set);
+
+static void __cdecl logSet(const char *what, const unsigned long *group, const unsigned long *set)
+{
+    DWORD saved = GetLastError();
+    if (recorded()) {
+        fputs(what, g_log);
+        if (group)
+            fprintf(g_log, " %lu", group[7]);
+        if (set)
+            listStackSet(set);
+        fputc('\n', g_log);
+    }
+    SetLastError(saved);
+}
+
+static const char g_near[] = "near", g_split[] = "split", g_cut[] = "cut", g_spill[] = "spill";
+
+static __declspec(naked) void hookNear(void)
+{
+    __asm {
+        pushad
+        pushfd
+        push dword ptr [esp + 28h]
+        push ecx
+        push offset g_near
+        call logSet
+        add esp, 12
+        popfd
+        popad
+        sub esp, 8
+        push ebx
+        push ebp
+        jmp dword ptr [g_resumeNear]
+    }
+}
+
+static __declspec(naked) void hookSplit(void)
+{
+    __asm {
+        pushad
+        pushfd
+        push edx
+        push 0
+        push offset g_split
+        call logSet
+        add esp, 12
+        popfd
+        popad
+        sub esp, 14h
+        push ebx
+        push ebp
+        jmp dword ptr [g_resumeSplit]
+    }
+}
+
+static __declspec(naked) void hookCut(void)
+{
+    __asm {
+        pushad
+        pushfd
+        push 0
+        push ecx
+        push offset g_cut
+        call logSet
+        add esp, 12
+        popfd
+        popad
+        sub esp, 1ch
+        push ebx
+        push ebp
+        jmp dword ptr [g_resumeCut]
+    }
+}
+
+static __declspec(naked) void hookSpill(void)
+{
+    __asm {
+        pushad
+        pushfd
+        push 0
+        push edx
+        push offset g_spill
+        call logSet
+        add esp, 12
+        popfd
+        popad
+        sub esp, 20h
+        push ebx
+        push ebp
+        jmp dword ptr [g_resumeSpill]
+    }
+}
+
 static __declspec(naked) void hookRound(void)
 {
     __asm {
-        inc dword ptr [g_priorityRound]
+        pushad
+        pushfd
+        call beginRound
+        popfd
+        popad
         sub esp, 2ch
         push ebx
         push ebp
@@ -599,6 +928,18 @@ static __declspec(naked) void hookRound(void)
 static __declspec(naked) void hookPriority(void)
 {
     __asm {
+        pushad
+        pushfd
+        mov eax, [esp + 44h]
+        push ecx
+        push ebx
+        push esi
+        push eax
+        call countValues
+        add esp, 16
+        popfd
+        popad
+        mov esi, g_count
         imul edi, esi
         cmp ebx, ebp
         pushad
@@ -606,10 +947,11 @@ static __declspec(naked) void hookPriority(void)
         mov eax, [esp + 44h]
         push ecx
         push ebx
+        push esi
         push edi
         push eax
         call logPriority
-        add esp, 16
+        add esp, 20
         popfd
         popad
         jmp dword ptr [g_resumePriority]
@@ -637,15 +979,19 @@ static __declspec(naked) void hookColor(void)
 {
     __asm {
         mov esi, [esp + 10h]
-        lea edx, [edi + edi*4]
         pushad
         pushfd
         push edi
         push esi
+        call chooseColor
+        push g_chosen
+        push esi
         call logColor
-        add esp, 8
+        add esp, 16
         popfd
         popad
+        mov edi, g_chosen
+        lea edx, [edi + edi*4]
         jmp dword ptr [g_resumeColor]
     }
 }
@@ -704,6 +1050,14 @@ static const struct Hook g_colorHooks[] = {
     { 0x40f5f5, "\x0f\xaf\xfe\x3b\xdd", 5, hookPriority },
     { 0x4171fd, "\x8b\xf1\x8b\x4d\x00", 5, hookPop },
     { 0x41b8fb, "\x8b\x74\x24\x10\x8d\x14\xbf", 7, hookColor },
+    { 0x41b785, "\x83\xec\x08\x53\x55", 5, hookNear },
+    { 0x437e67, "\x83\xec\x14\x53\x55", 5, hookSplit },
+    { 0x439385, "\x83\xec\x1c\x53\x55", 5, hookCut },
+    { 0x4375fe, "\x83\xec\x20\x53\x55", 5, hookSpill },
+};
+
+static const struct Hook g_queueHooks[] = {
+    { 0x41b6fa, "\x53\x8a\x59\x05\x8b\xc2", 6, hookQueue },
 };
 
 static const struct Hook g_stackHooks[] = {
@@ -721,32 +1075,13 @@ static const struct Hook g_stackHooks[] = {
 #define KIND(node) ((node)[8])
 #define FIELD(node, at) (*(const unsigned char *const *)((node) + (at)))
 #define COMPARE 0x408d58
-#define MAX_TURNS 4096
 #define MAX_NODES 3000
 
-struct Turn {
-    long copy;
-    unsigned long one;
-    unsigned long other;
-};
-
-static char g_keysOf[2048];
-static long g_keysCopy;
-static int g_keysOn;
 static struct Turn g_turns[MAX_TURNS];
 static int g_turnCount;
-static int g_turning;
-static int g_nodes;
+static int g_logKeys;
 static long g_order;
 static unsigned long g_resumeSort = 0x40922f;
-
-static void beginKeys(void)
-{
-    g_keysOn = *g_keysOf
-        && (!strcmp(g_keysOf, "*") || !strcmp(g_keysOf, recordName(g_root)));
-    if (g_keysOn)
-        fprintf(g_log, "keys %ld %s\n", ++g_keysCopy, recordName(g_root));
-}
 
 static int isBad(const unsigned char *node)
 {
@@ -851,7 +1186,7 @@ static void __cdecl logSort(const unsigned long *saved)
     DWORD error = GetLastError();
     const unsigned char *node = (const unsigned char *)saved[7];
     unsigned long from = saved[9];
-    if (g_keysOn && !g_turning && saved[6] == COMPARE && node) {
+    if (recorded() && g_logKeys && saved[6] == COMPARE && node) {
         logOrdered("sort", (const unsigned char *)(from == 0x4052f9 ? saved[5]
                             : from == 0x407303 ? saved[2] : saved[3]));
         for (; node; node = FIELD(node, 0))
@@ -867,9 +1202,9 @@ static void __cdecl compareKeys(const unsigned long *saved)
     unsigned long from = saved[9], a = KEY(one), b = KEY(other);
     int i;
     g_order = a > b ? -1 : a < b;
-    if (!g_keysOn)
+    if (!g_inFunction)
         return;
-    if (!g_turning && (from == 0x4058e1 || from == 0x465ef2)) {
+    if (recorded() && g_logKeys && (from == 0x4058e1 || from == 0x465ef2)) {
         DWORD error = GetLastError();
         logOrdered("pair", (const unsigned char *)saved[5]);
         logKey(one);
@@ -877,7 +1212,7 @@ static void __cdecl compareKeys(const unsigned long *saved)
         SetLastError(error);
     }
     for (i = 0; i < g_turnCount; i++)
-        if (g_turns[i].copy == g_keysCopy
+        if (g_turns[i].copy == g_copy
             && (g_turns[i].one == a && g_turns[i].other == b
                 || g_turns[i].one == b && g_turns[i].other == a)) {
             g_order = -g_order;
@@ -885,17 +1220,16 @@ static void __cdecl compareKeys(const unsigned long *saved)
         }
 }
 
-static int loadTurns(const char *path)
+/* Lines `copy one other`, the last two in hex. */
+static int loadTurns(const char *path, struct Turn *turn, int *count)
 {
     FILE *file = fopen(path, "r");
-    struct Turn *turn = g_turns;
     if (!file)
         return 0;
-    g_turning = 1;
-    while (g_turnCount < MAX_TURNS
+    while (*count < MAX_TURNS
            && fscanf(file, "%ld %lx %lx", &turn->copy, &turn->one, &turn->other) == 3) {
         turn++;
-        g_turnCount++;
+        ++*count;
     }
     fclose(file);
     return 1;
@@ -1032,15 +1366,26 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
             fclose(g_log);
             return FALSE;
         }
-        GetEnvironmentVariable("GRUNTZ_C2_KEYS", g_keysOf, sizeof g_keysOf);
-        if (GetEnvironmentVariable("GRUNTZ_C2_TURN", path, sizeof path) && !loadTurns(path)) {
-            fprintf(g_log, "refused unreadable list of turned operands\n");
+        GetEnvironmentVariable("GRUNTZ_C2_FUNCTION", g_function, sizeof g_function);
+        if (GetEnvironmentVariable("GRUNTZ_C2_TURN", path, sizeof path)
+                && !loadTurns(path, g_turns, &g_turnCount)
+            || GetEnvironmentVariable("GRUNTZ_C2_ASSIGN", path, sizeof path)
+                && !loadTurns(path, g_assigned, &g_assignedCount)
+            || GetEnvironmentVariable("GRUNTZ_C2_WEIGH", path, sizeof path)
+                && !loadTurns(path, g_weighed, &g_weighedCount)
+            || GetEnvironmentVariable("GRUNTZ_C2_BLOCK", path, sizeof path)
+                && !loadTurns(path, g_wider, &g_widerCount)
+            || GetEnvironmentVariable("GRUNTZ_C2_USE", path, sizeof path)
+                && !loadTurns(path, g_uses, &g_useCount)) {
+            fprintf(g_log, "refused unreadable list of changed decisions\n");
             fclose(g_log);
             return FALSE;
         }
+        g_logKeys = GetEnvironmentVariable("GRUNTZ_C2_KEYS", path, sizeof path);
         if (!INSTALL(g_hooks)
-            || (*g_keysOf && !INSTALL(g_keyHooks))
-            || (GetEnvironmentVariable("GRUNTZ_C2_COLORS", path, sizeof path)
+            || ((g_logKeys || g_turnCount) && !INSTALL(g_keyHooks))
+            || (g_weighedCount && !INSTALL(g_queueHooks))
+            || ((g_assignedCount || g_weighedCount || g_widerCount || g_useCount || GetEnvironmentVariable("GRUNTZ_C2_COLORS", path, sizeof path))
                 && !INSTALL(g_colorHooks))
             || (GetEnvironmentVariable("GRUNTZ_C2_REGISTERS", path, sizeof path)
                 && !INSTALL(g_registerHooks))

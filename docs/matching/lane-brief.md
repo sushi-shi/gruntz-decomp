@@ -43,10 +43,12 @@ workers own other units and may be editing them right now.
   constructor, a macro that was a call. Where retail expands and ours calls,
   ours has too much. `gruntz walls inline-trace` and `inline-solve` model it,
   and take `--try`.
-- Measured costs: a pair of braces around one statement in an inline body 2;
-  `x == false` 2 more than `!x`; `(a & b) != 0` 2 more than `(a & b)`; a local
-  that is assigned 5 to 6; an accessor in place of a member 2. So the spelling
-  of an inline body is evidence, and the formatter inserts no braces.
+- **The cost is the number of operators in the text**: a name, load, constant,
+  member, operation, argument, `;` and each brace 1. So a pair of braces around one
+  statement is 2; `x == false` 2 more than `!x`; `(a & b) != 0` 2 more than `(a & b)`;
+  a local that is assigned 5 to 6; `m_x = 0` in a method 7. The spelling of an
+  inline body is evidence, and the formatter inserts no braces. `gruntz walls
+  inline-budget` prints the cost by line, and by how much a call misses (Tools).
 - The engine libraries (`Wap`, `Wwd`) are compiled with `/Ob2`: small members
   that are not marked inline are expanded and their bodies still kept. A body
   nobody calls in retail is such a member. Settings per project:
@@ -118,10 +120,12 @@ workers own other units and may be editing them right now.
 - **`x = a; if (a == M) x = b;` is not `x = a == M ? b : a`.**
 - **The pool tells literals from named constants:** literals lie in the order
   of their first use behind the named ones.
-- **Register priorities can be computed** from `register-trace --blocks`: a
-  statement counts 1 (times 4 in a loop), an assignment or a use 2, a block the
-  value only passes through -1. The distance between two values says how many
-  references or statements are missing.
+- **Register priorities can be computed** from `register-trace --blocks`: a block
+  weighs as many as the different values it refers to (times 4 in a loop), an
+  assignment or a use adds twice that to its value, a block the value only passes
+  through takes it away once
+  ([the rule](../tooling/tooling-map.md#register-priorities)). `gruntz walls
+  priorities` measures which value is short by how much (Tools).
 - **The order of scratch-register requests gives the source's statement
   order**, even where the scheduler moved the stores.
 - **Operand order** of `+ * | &` comes from a sort key (depth, leaves, a hash
@@ -162,6 +166,10 @@ workers own other units and may be editing them right now.
   differences no order of operands by a hash explains
   ([the order of operands](../tooling/tooling-map.md#the-order-of-operands)). Run
   it first when `walls diff` shows only registers, order or base and index.
+- `gruntz walls priorities <rva>` when only registers differ: which value has which
+  register in retail, whose priority is short by how much, and which block (by its
+  lines) with one value or one reference more or less gives retail's choice. Look
+  there in the source first.
 - `gruntz build --moved` after a header edit lists what moved, split into
   units whose own source changed and units that only saw the header.
 - `gruntz sibling find <rva>` and `gruntz sibling diff <rva> <build>

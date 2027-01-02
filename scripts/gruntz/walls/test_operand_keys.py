@@ -9,7 +9,7 @@ from gruntz.walls import operand_keys as keys
 
 TRACE = """begin
 main 00ebb580 cb=27 handle=af flags=2a
-keys 1 ?Fn@@YAHHH@Z
+function 1 ?Fn@@YAHHH@Z
 sort 141 1004 4 280 7 12
 operand 000101db 1004 [$0 t249]
 operand 000100f8 1004 t248
@@ -78,6 +78,12 @@ class Operands(unittest.TestCase):
                 ("(14b t64 $5)", "(t64 >> 5)")):
             self.assertEqual(keys.spelled(text), want)
 
+    def test_a_string_literal_is_shown_as_its_text(self):
+        self.assertEqual(keys.readable("??_C@_03BLNN@abc?$AA@"), '"abc"')
+        self.assertEqual(keys.readable("??_C@_0BA@KCMP@x?3?5?$CFd?0?5y?6?$AA@"), '"x: %d, y\\n"')
+        self.assertEqual(keys.readable("??_C@_0CA@KCMP@" + "a" * 30 + "?$AA@"),
+                         '"' + "a" * 24 + '..."')
+
     def test_text_that_does_not_parse_is_shown_as_it_is(self):
         self.assertEqual(keys.spelled("(141 ?"), "(141 ?")
 
@@ -125,7 +131,7 @@ class Orders(unittest.TestCase):
 
         from gruntz.names_in_front.compiler import Count
         from gruntz.walls.wholediff import Row
-        work = SimpleNamespace(own=Count(100, 900), counts={}, name="f")
+        work = SimpleNamespace(own=Count(100, 900), told={}, name="f")
 
         def code(own):                  # `made` alone is right from 114 to 124
             if own.names == 100 and 114 <= own.made - 900 <= 124:
@@ -135,7 +141,7 @@ class Orders(unittest.TestCase):
         def each(copies, do):
             codes = [code(copy.own) for copy in copies]
             rows = {"right": 1, "turned": 9, "plain": None}
-            return codes if do is keys._digests else [
+            return codes if do is keys.digests else [
                 rows[name] and [Row("R", None, None)] * rows[name] for name, _apart in codes]
         found = {way.name: way for way in keys.counted_ways(work, each, 30)}
         self.assertEqual(found["`made` alone"][1:4], (114, 124, 1))
@@ -176,15 +182,16 @@ class TracedBackEnd(unittest.TestCase):
             inline_trace.compile_traced(source, flags, plain)
             traced = Path(work) / "traced.obj"
             found = keys.parse(inline_trace.compile_traced(
-                source, flags, traced, keys="?Fn@@YAHPAH00@Z"))
+                source, flags, traced, function="?Fn@@YAHPAH00@Z", keys=True))
             self.assertEqual(inline_trace._comparable(plain.read_bytes()),
                              inline_trace._comparable(traced.read_bytes()))
             order = next(order for order in keys.told_apart(found)
                          if {keys.spelled(o.text) for o in order} == {"[p + 4]", "[r + 4]"})
             self.assertEqual(keys.decides(order), "name")
             turned = Path(work) / "turned.obj"
-            inline_trace.compile_traced(source, flags, turned, keys="?Fn@@YAHPAH00@Z", turns=[
-                (1, *pair) for pair in keys.turned(order, order[::-1])])
+            inline_trace.compile_traced(
+                source, flags, turned, function="?Fn@@YAHPAH00@Z", changed=inline_trace.decided(
+                    Path(work), turn=[(1, *pair) for pair in keys.turned(order, order[::-1])]))
             self.assertNotEqual(inline_trace._comparable(plain.read_bytes()),
                                 inline_trace._comparable(turned.read_bytes()))
 

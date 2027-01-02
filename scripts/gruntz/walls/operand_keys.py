@@ -39,22 +39,16 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
-import os
 import re
-import shutil
 import sys
-from concurrent.futures import ProcessPoolExecutor
-from contextlib import contextmanager
 from pathlib import Path
 from typing import NamedTuple
 
-from gruntz.core.paths import BUILD, REPO
 from gruntz.walls import wholediff
+from gruntz.walls.copies import (Copy, Work, against_retail, compared, digests, prepared,
+                                 runner, traced)
+from gruntz.walls.wholediff import differences
 
-FOLDER = BUILD / "operand-keys"
-#: Copies of a function in one object, at least and at most, and compiles at a
-#: time: each compiles the rest of the unit too.
-FEWEST, COPIES, JOBS = 12, 48, 8
 #: Of more operands than this not every order is tried.
 MOST = 4
 #: So many rows that the hash does not decide are shown.
@@ -177,11 +171,27 @@ def leaves(text: str, numbering: Numbering = Numbering()) -> tuple[Leaf, ...]:
     return tuple(leaf for leaf, odd in found.items() if odd)
 
 
+#: How a string literal's name spells what no name can hold.
+_STRING = re.compile(r"\?\$([A-P])([A-P])|\?([0-9])")
+_SIGNS = ",/\\:. \n\t'-"
+
+
+def literal(name: str) -> str | None:
+    """The text of a string literal's name (`??_C@_03ABCD@abc?$AA@`)."""
+    match = re.match(r"\?\?_C@_\w+?@(?:[A-P]+@)?(.*?)@?$", name)
+    if match is None:
+        return None
+    text = _STRING.sub(lambda m: _SIGNS[int(m[3])] if m[3] else
+                       chr((ord(m[1]) - 65) * 16 + ord(m[2]) - 65), match[1])
+    text = text.partition("\0")[0].encode("unicode_escape").decode()
+    return f'"{text[:24]}..."' if len(text) > 24 else f'"{text}"'
+
+
 def readable(name: str) -> str:
     """A name as the source has it, as far as its decoration says."""
     name = name.lstrip("&")
-    if match := re.match(r"\?\?_C@_\w+@(.*)$", name):
-        return f'"{match[1]}"'
+    if text := literal(name):
+        return text
     if match := re.match(r"\?(\w+)@(\w*)", name):
         return f"{match[2]}::{match[1]}" if match[2] else match[1]
     return "?" if name.startswith("?") else re.sub(r"^_(?=\w)", "", name)
@@ -339,90 +349,6 @@ def shifts(wanted: list[Order], right: list[Order]) -> list[Shift]:
 # --------------------------------------------------------------------------- #
 # the compiler
 # --------------------------------------------------------------------------- #
-class Work(NamedTuple):
-    """What a run of the traced back end needs."""
-    front: object                 # gruntz.names_in_front.trial.Front
-    beside: dict[str, Path]
-    counts: dict                  # {function: its told counts} of the unit
-    name: str                     # the function, as the object has it
-    own: object                   # its counts as the build has them, absolute
-    numbering: Numbering
-    retail: list                  # its instructions in retail
-    spelling: dict                # {a name of our object: the normalized pair's, or None}
-    copies: int                   # so many fit into one object
-    code: bytes                   # retail's, with nothing where a relocation stands
-
-
-class Copy(NamedTuple):
-    """How one copy of the function is compiled."""
-    turned: tuple = ()            # pairs of keys that stand the other way round
-    own: object = None            # other counts than the function's
-
-
-def _run(work: Work, copies: list[Copy], log: Path | None = None) -> bytes:
-    """The object with these copies of the function; with `log` the trace of it
-    is written there, and nothing can be turned."""
-    from gruntz.names_in_front import trial
-    from gruntz.tool.wine import winepath
-    from gruntz.walls import inline_trace
-    place = work.front.folder / f"{os.getpid():08d}"
-    place.mkdir(exist_ok=True)
-    log_, turns = log or place / "turned.trace", place / "turns"
-    log_.unlink(missing_ok=True)
-    turns.write_text(inline_trace.turn_lines([(number, *pair) for number, copy
-                                              in enumerate(copies, 1) for pair in copy.turned]))
-    env = {"GRUNTZ_C2_TRACE": winepath(log_), "GRUNTZ_C2_KEYS": work.name}
-    with inline_trace.settings(env if log else {**env, "GRUNTZ_C2_TURN": winepath(turns)}):
-        counts = {name: [count] for name, count in work.counts.items()}
-        data, _output = trial.compiled(
-            work.front, {**counts, work.name: [copy.own or work.own for copy in copies]},
-            search=True,
-            beside=work.beside)
-    return data
-
-
-def _instructions(work: Work, body: tuple) -> list[wholediff.Insn]:
-    from gruntz.walls.semdiff import _decode
-    lines = _decode(*body, work.name)
-    for line in lines:
-        line.ref = work.spelling.get(line.ref, line.ref)
-    return wholediff.instructions(lines, work.name)
-
-
-def _compared(task: tuple[Work, list[Copy], str]) -> list[list | None]:
-    """The differing rows of each copy; None for the code that the function has
-    as it is, whose digest is the last of `task`."""
-    from gruntz.names_in_front import objects
-    work, copies, plain = task
-    data = _run(work, copies)
-    seen: dict[str, list | None] = {plain: None}
-    out, found_ = [], objects.copies(data, [work.name]).get(work.name, [])
-    if len(found_) != len(copies):
-        raise RuntimeError(f"{len(found_)} copies of {work.name} for {len(copies)}")
-    for copy, body in zip(found_, objects.bodies(data, work.name)):
-        if copy.digest not in seen:
-            seen[copy.digest] = differing(wholediff.align(_instructions(work, body), work.retail))
-        out.append(seen[copy.digest])
-    return out
-
-
-def _digests(task: tuple[Work, list[Copy], str]) -> list[tuple[str, int]]:
-    """(digest, in how many bytes it differs from retail's) of each copy."""
-    from gruntz.names_in_front import objects
-    work, copies, _plain = task
-    return [(copy.digest, objects.apart(copy.code, work.code)) for copy in
-            objects.copies(_run(work, copies), [work.name])[work.name]]
-
-
-def differing(rows: list[wholediff.Row]) -> list[wholediff.Row]:
-    return [row for row in rows if row.mark != wholediff.SAME]
-
-
-def counted(rows: list[wholediff.Row]) -> int:
-    """Differing instructions, a moved one once."""
-    return sum(wholediff.counts(rows).values())
-
-
 class Trial(NamedTuple):
     """One order turned alone."""
     was: Order
@@ -454,104 +380,44 @@ class Found(NamedTuple):
                 or not row.retail and row.mark == wholediff.OURS]
 
 
-def _absolute(front, told: dict, name: str):
-    """The counts that the function has in the build, each said by itself: the
-    back end counts on from copy to copy."""
-    from gruntz.names_in_front.compiler import Count
-    own, count = front.counts[name], told.get(name, Count())
-    if count.group:
-        lead = next(key for key, one in told.items() if one.group == count.group and one.names)
-        by = told[lead].names - front.counts[lead].names
-        return Count(own.names and own.names + by, own.made + by, count.headers, by)
-    return Count(count.names or own.names, count.made or own.made, count.headers, count.shift)
-
-
-@contextmanager
-def _work(made, name: str, ours: list, retail: list):
-    """A `Work` for a unit that `gruntz.graph.trial` has just built; `ours` and
-    `retail` are the function's lines of the normalized pair."""
-    from gruntz import graph
-    from gruntz.compare.normalize import target_object
-    from gruntz.names_in_front import objects, trial
-    from gruntz.tool import ToolError
-    from gruntz.tool.wine import era_tool
-    from gruntz.walls import inline_trace
-    from gruntz.walls.semdiff import _decode
-    folder = FOLDER / f"{made.unit}.{os.getpid()}"
-    shutil.rmtree(folder, ignore_errors=True)
-    folder.mkdir(parents=True)
-    traced = inline_trace.overlay()
-    beside = {"mspdb50.dll": traced.with_name("mspdb50.dll"),
-              "mspdb50r.dll": era_tool("mspdb50.dll")}
-    here = next((mine for mine, theirs in made.names.items() if theirs == name), name)
-    try:
-        front = trial.Front(made.unit, folder, trial.streams(
-            made.unit, folder, made.source, made.flags, made.pch), {}, {}, {})
-        _data, output = trial.compiled(front, {}, search=True)
-        front = front._replace(counts=trial.logged(output))
-        if here not in front.counts:
-            raise ToolError(f"{made.unit} does not compile {here}")
-        built = objects.bodies(made.object.read_bytes(), here)
-        raw = _decode(*built[0], here)
-        plain, own = front.counts[here], _absolute(front, made.told, here)
-        numbering = Numbering(plain.names, plain.made, (
-            own.shift, own.names - plain.names if plain.names else 0, own.made - plain.made),
-            own.headers)
-        if len(raw) != len(ours):
-            raise ToolError("the normalized pair has other instructions than the object")
-        spelling = {line.ref: normal.ref for line, normal in zip(raw, ours) if line.ref}
-        yield Work(front, beside, made.told, here, own, numbering,
-                   wholediff.instructions(retail, name), {**spelling, here: name},
-                   min(COPIES, trial.RELOCATIONS // (len(built[0][1]) or 1)),
-                   objects.retail(target_object(REPO / graph.TARGET_DIR, made.unit).read_bytes())
-                   [name])
-    finally:
-        shutil.rmtree(folder, ignore_errors=True)
+def _numbering(work: Work) -> Numbering:
+    plain, own = work.plain, work.own
+    return Numbering(plain.names, plain.made, (
+        own.shift, own.names - plain.names if plain.names else 0, own.made - plain.made),
+        own.headers)
 
 
 def found(made, name: str, ours: list, retail: list, quick: bool = False,
           say=lambda text: None) -> Found:
     """Turn every order that only a hash decides, alone; then those that help,
     together."""
-    from gruntz.names_in_front import objects
-    from gruntz.tool import ToolError
-    with _work(made, name, ours, retail) as work:
-        log = work.front.folder / "keys.trace"
-        plain = _run(work, [Copy()], log)
-        digest = objects.copies(plain, [work.name])[work.name][0].digest
-        if digest != objects.copies(made.object.read_bytes(), [work.name])[work.name][0].digest:
-            raise ToolError(f"the traced code of {name} is not the build's")
-        comparisons = parse(log.read_text(encoding="latin1"), work.numbering)
+    with prepared(made, name, ours, retail) as work, runner(work) as each:
+        data, log = traced(work, keys=True)
+        comparisons = parse(log, _numbering(work))
         orders = told_apart(comparisons)
-        before = differing(wholediff.align(
-            _instructions(work, objects.bodies(plain, work.name)[0]), work.retail))
+        before = against_retail(work, data)
         turns = [(order, now) for order in orders for now in others(order)]
         say(f"{len(orders)} orders that only a hash decides; {len(turns)} compiles of the function")
-        with ProcessPoolExecutor(JOBS) as pool:
-            def each(copies: list[Copy], do=_compared) -> list:
-                size = min(work.copies, max(FEWEST, -(-len(copies) // JOBS)))
-                tasks = [(work, copies[at:at + size], digest)
-                         for at in range(0, len(copies), size)]
-                return [found_ for part in pool.map(do, tasks) for found_ in part]
-            trials = [Trial(was, now, rows) for (was, now), rows in
-                      zip(turns, each([Copy(turned(was, now)) for was, now in turns]))]
-            better, left = [], counted(before)
-            for trial in sorted((t for t in trials if t.rows is not None
-                                 and counted(t.rows) < left), key=lambda t: counted(t.rows)):
-                if trial.was not in [one.was for one in better]:
-                    better.append(trial)
-            sets = [better[:n] for n in range(1, len(better) + 1)]
-            say(f"{len(better)} of them help")
-            rows = each([Copy([pair for one in some for pair in turned(one.was, one.now)])
-                         for some in sets]) if len(better) > 1 else [one.rows for one in better]
-            at = min(range(len(sets)), default=0,
-                     key=lambda n: counted(before if rows[n] is None else rows[n]))
-            wrong, after = (sets[at], rows[at]) if sets else ([], before)
-            found_ways = []
-            if not quick and any(decides(trial.now) == NAME for trial in wrong):
-                say("the counts of names")
-                found_ways = counted_ways(work, each, counted(before))
-        return Found(comparisons, orders, before, trials, wrong, after, found_ways)
+        trials = [Trial(was, now, rows) for (was, now), rows in
+                  zip(turns, each([Copy(turned(was, now)) for was, now in turns]))]
+        better, left = [], differences(before)
+        for trial in sorted((t for t in trials if t.rows is not None
+                             and differences(t.rows) < left), key=lambda t: differences(t.rows)):
+            if trial.was not in [one.was for one in better]:
+                better.append(trial)
+        sets = [better[:n] for n in range(1, len(better) + 1)]
+        say(f"{len(better)} of them help")
+        rows = each([Copy([pair for one in some for pair in turned(one.was, one.now)])
+                     for some in sets]) if len(better) > 1 else [one.rows for one in better]
+        at = min(range(len(sets)), default=0,
+                 key=lambda n: differences(before if rows[n] is None else rows[n]))
+        wrong = sets[at] if sets else []
+        after = rows[at] if sets and rows[at] is not None else before
+        found_ways = []
+        if not quick and any(decides(trial.now) == NAME for trial in wrong):
+            say("the counts of names")
+            found_ways = counted_ways(work, each, differences(before))
+    return Found(comparisons, orders, before, trials, wrong, after, found_ways)
 
 
 def counted_ways(work: Work, each, now: int) -> list[Way]:
@@ -561,7 +427,7 @@ def counted_ways(work: Work, each, now: int) -> list[Way]:
         return dict(zip(points, each([Copy(own=more(work.own, dict(WAYS)[name], by))
                                       for name, by in points], do)))
     points = [(name, by) for name, _of in WAYS for by in range(STEP, NAMES, STEP)]
-    codes = compiled(points, _digests)
+    codes = compiled(points, digests)
     near: dict[str, tuple[str, int]] = {}               # a code: one point that has it
     for point, (digest, _apart) in codes.items():
         near.setdefault(digest, point)
@@ -572,8 +438,8 @@ def counted_ways(work: Work, each, now: int) -> list[Way]:
         kept.append(min((codes[point] for point in points if point[0] == name),
                         key=lambda code: code[1])[0])
     kept = list(dict.fromkeys(kept))
-    rows = compiled([near[digest] for digest in kept], _compared)
-    differ = {digest: now if rows[near[digest]] is None else counted(rows[near[digest]])
+    rows = compiled([near[digest] for digest in kept], compared)
+    differ = {digest: now if rows[near[digest]] is None else differences(rows[near[digest]])
               for digest in kept}
     best = {}
     for name, _of in WAYS:
@@ -582,7 +448,7 @@ def counted_ways(work: Work, each, now: int) -> list[Way]:
                          key=lambda point: (differ[codes[point][0]], point[1]))
     around = [(name, by) for name, (_name, at) in best.items()
               for by in range(max(1, at - STEP + 1), at + STEP) if by != at]
-    codes.update(compiled(around, _digests))
+    codes.update(compiled(around, digests))
     out = []
     for name, of in WAYS:
         digest = codes[best[name]][0]
@@ -600,7 +466,7 @@ def _seen(work: Work, of: tuple[str, ...], by: int) -> str:
     counted from the unit's own number, which a function with a row has not."""
     from gruntz.names_in_front.table import told
     if FRONT in of:
-        return "" if work.name in work.counts else f"--count {by}"
+        return "" if work.name in work.told else f"--count {by}"
     return f"--try '{told({work.name: more(work.own, of, by)._replace(shift=0)})}'"
 
 
@@ -698,9 +564,9 @@ def verdicts(wrong: list[Trial], right: list[Order], comparisons: list[Compariso
     if names:
         out.append(f"a name decides {len(names)} of them, so a count of names can give "
                    + ("it. " if len(names) == 1 else "them. ") + f"Compiled with up to {NAMES - 1} "
-                   f"names more than now, of {counted(before)} difference(s) are left at best:")
+                   f"names more than now, of {differences(before)} difference(s) are left at best:")
         out += [f"    {way.name:<22}  " + (
-            "none of them helps" if way.differ >= counted(before) else
+            "none of them helps" if way.differ >= differences(before) else
             f"{way.differ:>4} with " + (str(way.first) if way.first == way.last else
                                         f"{way.first} to {way.last}")
             + " more" + (f"   {way.see}" if way.see else "")) for way in found_ways]
@@ -736,7 +602,7 @@ def report(result: Found, source: tuple | None, every: bool) -> list[str]:
     out = [f"  {len(result.comparisons)} comparisons of sort keys; {len(result.orders)} orders that "
            f"only a hash decides, {len({trial.was for trial in changing})} of them change the "
            "code when turned"]
-    differ = counted(result.before)
+    differ = differences(result.before)
     if not differ:
         out.append("  no difference from retail")
     elif not result.wrong:
@@ -745,7 +611,7 @@ def report(result: Found, source: tuple | None, every: bool) -> list[str]:
     else:
         kinds = [decides(trial.now) for trial in result.wrong]
         out.append(f"  {differ} difference(s) from retail; {len(result.wrong)} order(s) turned "
-                   f"leave {counted(result.after)}. " + ", ".join(
+                   f"leave {differences(result.after)}. " + ", ".join(
                        f"{kinds.count(kind)} by {words}" for kind, words in
                        ((NAME, "a name"), (TEMPORARY, "temporaries only")) if kind in kinds))
         for trial in result.wrong:
@@ -757,7 +623,7 @@ def report(result: Found, source: tuple | None, every: bool) -> list[str]:
                     "repairs them", *wholediff.listing(rest)[:LISTED]]
     if every:
         out += ["", "every order that changes the code when turned, and the differences then:"]
-        out += [f"  {counted(trial.rows):>4}  {decides(trial.now):<9}  "
+        out += [f"  {differences(trial.rows):>4}  {decides(trial.now):<9}  "
                 + _shortened(" | ".join(spelled(o.text) for o in trial.now), 110)
                 for trial in changing]
     return out
@@ -782,11 +648,11 @@ def data(binding, result: Found) -> dict:
         return dict(key=operand.key, expression=spelled(operand.text),
                     numbers=[leaf._asdict() for leaf in operand.leaves])
     return dict(function=binding.name, rva=binding.rva, unit=binding.unit,
-                differs=counted(result.before), left=counted(result.after),
+                differs=differences(result.before), left=differences(result.after),
                 counts=[way._asdict() for way in result.ways],
                 orders=[dict(ours=[one(o) for o in trial.was], turned=[one(o) for o in trial.now],
                              decides=decides(trial.now), wrong=trial in result.wrong,
-                             differs=None if trial.rows is None else counted(trial.rows))
+                             differs=None if trial.rows is None else differences(trial.rows))
                         for trial in result.trials])
 
 
