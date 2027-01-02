@@ -2615,7 +2615,7 @@ class:CGruntStartingPoint	class	CGruntStartingPoint	include/Gruntz/FortressLogic
 class:CSecretLevelTrigger	class	CSecretLevelTrigger	include/Gruntz/FortressLogic.h	9	rtti	RTTI class CSecretLevelTrigger		fits	768e7ba60e5c	auto:rtti	
 class:CSecretTeleporterTrigger	class	CSecretTeleporterTrigger	include/Gruntz/FortressLogic.h	9	rtti	RTTI class CSecretTeleporterTrigger		fits	768e7ba60e5c	auto:rtti	
 class:CTeleporter	class	CTeleporter	include/Gruntz/FortressLogic.h	15	rtti	RTTI class CTeleporter		fits	768e7ba60e5c	auto:rtti	
-class:CWarlord	class	CWarlord	include/Gruntz/FortressLogic.h	46	rtti	RTTI class CWarlord		fits	768e7ba60e5c	auto:rtti	
+class:CWarlord	class	CWarlord	include/Gruntz/FortressLogic.h	45	rtti	RTTI class CWarlord		fits	768e7ba60e5c	auto:rtti	
 class:CWormhole	class	CWormhole	include/Gruntz/FortressLogic.h	10	rtti	RTTI class CWormhole		fits	768e7ba60e5c	auto:rtti	
 enum:TeleporterKind	enum	TeleporterKind	include/Gruntz/FortressLogic.h	4	ours				9a13b922ebba	keep	domain of the Smarts field, two values from the help file; only its header changed
 enumerator:TeleporterKind::TELEPORTER_NORMAL	enumerator	TeleporterKind::TELEPORTER_NORMAL	include/Gruntz/FortressLogic.h	0	editor	level-editor-labels.md			9ff2de2460d0	auto:editor	
@@ -2985,7 +2985,7 @@ field:CGrunt::m_stamina	field	CGrunt::m_stamina	include/Gruntz/Grunt.h	64	ours		
 field:CGrunt::m_staminaSprite	field	CGrunt::m_staminaSprite	include/Gruntz/Grunt.h	18	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_startingItemId	field	CGrunt::m_startingItemId	include/Gruntz/Grunt.h	5	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_tileMoveCommitted	field	CGrunt::m_tileMoveCommitted	include/Gruntz/Grunt.h	14	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_tilePx	field	CGrunt::m_tilePx	include/Gruntz/Grunt.h	227	ours				ec113c272ff9	keep	renamed from CGrunt::m_lastTilePx. pixel centre of the tile the grunt occupies in the cell map
+field:CGrunt::m_tilePx	field	CGrunt::m_tilePx	include/Gruntz/Grunt.h	226	ours				ec113c272ff9	keep	renamed from CGrunt::m_lastTilePx. pixel centre of the tile the grunt occupies in the cell map
 field:CGrunt::m_timePerTile	field	CGrunt::m_timePerTile	include/Gruntz/Grunt.h	9	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_toobWaterMode	field	CGrunt::m_toobWaterMode	include/Gruntz/Grunt.h	21	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_toolAA	field	CGrunt::m_toolAA	include/Gruntz/Grunt.h	40	ours				ec113c272ff9	keep	renamed from CGrunt::m_reachRect. read from the attributes key ToolAA
@@ -3276,7 +3276,7 @@ method:CGrunt::Struck	method	CGrunt::Struck	include/Gruntz/Grunt.h	1	ours			fits
 method:CGrunt::Teleport	method	CGrunt::Teleport	include/Gruntz/Grunt.h	3	ours			fits	dfc02efd0d2e	keep	inferred: jump table: likely (was TryTeleportToCell)
 method:CGrunt::Term	method	CGrunt::Term	include/Gruntz/Grunt.h	1	ours			fits	dfc02efd0d2e	proven	jump table: 2 of 2 (was OnObjectRemoved)
 method:CGrunt::ThrowProjectile	method	CGrunt::ThrowProjectile	include/Gruntz/Grunt.h	4	ours			fits	dfc02efd0d2e	keep	inferred: jump table, 0.12% of names fit this slot by chance: throws the object of the tool at a tile (was CGrunt::BeginAttack)
-method:CGrunt::TilePx	method	CGrunt::TilePx	include/Gruntz/Grunt.h	67	ours			not judged: no retail address	dfc02efd0d2e	keep	renamed from CGrunt::LastTilePx. with its member
+method:CGrunt::TilePx	method	CGrunt::TilePx	include/Gruntz/Grunt.h	68	ours			not judged: no retail address	dfc02efd0d2e	keep	renamed from CGrunt::LastTilePx. with its member
 method:CGrunt::ToolTargetTile	method	CGrunt::ToolTargetTile	include/Gruntz/Grunt.h	3	ours			not judged: no retail address	dfc02efd0d2e	keep	says what the body does; callers in other files not read again
 method:CGrunt::TryAttackRememberedTarget	method	CGrunt::TryAttackRememberedTarget	include/Gruntz/Grunt.h	13	ours			out	dfc02efd0d2e	todo	retype: b32 requireTargetAtTile (only 0 and 1 are passed)
 method:CGrunt::TurnToFace	method	CGrunt::TurnToFace	include/Gruntz/Grunt.h	6	ours			fits	dfc02efd0d2e	keep	ours: refuted as the original name by the order inside its bucket (CImage's deleting destructor, CPlayerSlot::Archive and three more); the name had to be in bucket 2024
@@ -3516,7 +3516,7 @@ field:CGruntMgr::m_gruntzExitedByPlayer	field	CGruntMgr::m_gruntzExitedByPlayer	
 field:CGruntMgr::m_gruntzLostByPlayer	field	CGruntMgr::m_gruntzLostByPlayer	include/Gruntz/GruntMgr.h	9	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_lastRecalledGroup	field	CGruntMgr::m_lastRecalledGroup	include/Gruntz/GruntMgr.h	12	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_levelWarpStoneCollected	field	CGruntMgr::m_levelWarpStoneCollected	include/Gruntz/GruntMgr.h	8	ours				0becc27e0095	keep	read every reader and writer; the name fits
-field:CGruntMgr::m_localWarlord	field	CGruntMgr::m_localWarlord	include/Gruntz/GruntMgr.h	13	ours				0becc27e0095	keep	read every reader and writer; the name fits
+field:CGruntMgr::m_localWarlord	field	CGruntMgr::m_localWarlord	include/Gruntz/GruntMgr.h	14	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_playerControlEnabled	field	CGruntMgr::m_playerControlEnabled	include/Gruntz/GruntMgr.h	14	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_puddles	field	CGruntMgr::m_puddles	include/Gruntz/GruntMgr.h	10	ours				0becc27e0095	keep	read every reader and writer; the name fits
 field:CGruntMgr::m_resourceTimer	field	CGruntMgr::m_resourceTimer	include/Gruntz/GruntMgr.h	4	ours				0becc27e0095	keep	the attribute key is TimePerResource

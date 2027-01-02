@@ -148,7 +148,7 @@ gruntdumbchaserstep	1	1
 gruntgauntletzstep	1	1
 gruntgooberzstep	2	2
 gruntindicatorlogic	38	36
-gruntmgr	79	70
+gruntmgr	79	71
 gruntobjectguardstep	1	1
 gruntpostguardstep	1	1
 gruntpuddle	1	1
@@ -2230,7 +2230,7 @@ gruntindicatorlogic	?ProcessState@CGruntToySprite@@UAEXI@Z	100.0000	100.0000	4	n
 gruntmgr	??0CPoint@@QAE@HH@Z	100.0000	100.0000	2	n1:76f0974716f6	0x75a10	100.0000	
 gruntmgr	?ActionOptionsOff@CGruntMgr@@QAEXXZ	100.0000	100.0000	4	n1:d6612503182b	0x78a30	100.0000	
 gruntmgr	?AddCameraSprite@CGruntMgr@@QAEHXZ	100.0000	100.0000	15	n1:03a5a6308a5f	0x78960	100.0000	
-gruntmgr	?AddGrunt@CGruntMgr@@QAEHHHHHHHHHHHHHPAUtagRECT@@@Z	100.0000	100.0000	40	n1:891c9825f0c6	0x6b6d0	100.0000	
+gruntmgr	?AddGrunt@CGruntMgr@@QAEHHHHHHHHHHHHHPAUtagRECT@@@Z	100.0000	100.0000	41	n1:4686ad1e8352	0x6b6d0	100.0000	
 gruntmgr	?AddGruntPuddle@CGruntMgr@@QAEHHHHHHH@Z	100.0000	100.0000	18	n1:46e17d1b5521	0x7a180	100.0000	
 gruntmgr	?AddGruntPuddle@CGruntMgr@@QAEHPAVCDynamic@@H@Z	100.0000	100.0000	17	n1:8350bef0bfe7	0x7a240	100.0000	
 gruntmgr	?AddInGameIcon@CGruntMgr@@QAEHHHHKHH@Z	100.0000	100.0000	25	n1:95eca2e35aec	0x7c620	100.0000	
@@ -2243,7 +2243,7 @@ gruntmgr	?CheckActionOptions@CGruntMgr@@QAEHHH@Z	100.0000	100.0000	55	n1:25210a6
 gruntmgr	?CheckExitLevel@CGruntMgr@@QAEXHHPBUtagRECT@@@Z	100.0000	100.0000	23	n1:e48ec153b4a5	0x6ea00	100.0000	
 gruntmgr	?ClearPlayerDefender@CGruntMgr@@QAEXHH@Z	100.0000	100.0000	7	n1:9c58406ce544	0x6daa0	100.0000	
 gruntmgr	?ComputeCellFlags@CMapMgr@@QAEXHHH@Z	100.0000	100.0000	23	n1:43650043bedd	0x77790	100.0000	
-gruntmgr	?ConvertGrunt@CGruntMgr@@QAEHHHHH@Z	100.0000	100.0000	27	n1:fb4add5db797	0x7c110	100.0000	
+gruntmgr	?ConvertGrunt@CGruntMgr@@QAEHHHHH@Z	100.0000	100.0000	28	n1:0ff5f509f47a	0x7c110	100.0000	
 gruntmgr	?DeleteSelected@CGruntMgr@@QAEXXZ	100.0000	100.0000	5	n1:f2475b605a0c	0x78880	100.0000	
 gruntmgr	?DeselectAllGruntz@CGruntMgr@@QAEXXZ	100.0000	99.3902	10	n1:a5388637acda	0x78430	100.0000	
 gruntmgr	?DeselectGrunt@CGruntMgr@@QAEHHHH@Z	100.0000	99.6800	17	n1:e03ca5381106	0x78260	100.0000	
@@ -2301,7 +2301,7 @@ gruntmgr	?StopSelectedGruntz@CGruntMgr@@QAEHXZ	100.0000	100.0000	14	n1:8c4eb92ec
 gruntmgr	?Term@CGruntMgr@@QAEXXZ	100.0000	100.0000	7	n1:9e3d5069ea48	0x6b680	100.0000	
 gruntmgr	?ToggleToolTargeting@CGruntMgr@@QAEHXZ	100.0000	100.0000	16	n1:ace1615a2b26	0x7d450	100.0000	
 gruntmgr	?ToggleToyTargeting@CGruntMgr@@QAEHXZ	100.0000	100.0000	18	n1:e12b575c0c93	0x7d5c0	100.0000	
-gruntmgr	?UnregisterUnit@CGruntMgr@@QAEXHHH@Z	99.8039	99.8039	21	n1:f02ff9d23147	0x79fb0	99.8039	
+gruntmgr	?UnregisterUnit@CGruntMgr@@QAEXHHH@Z	100.0000	100.0000	22	n1:1c120b5538b9	0x79fb0	100.0000	
 gruntmgr	?Update@CGruntMgr@@QAEHK@Z	100.0000	100.0000	70	n1:b7c99341788f	0x6eb80	100.0000	
 gruntmgr	?UpdateCameraTracking@CGruntMgr@@QAEHXZ	99.1379	99.1379	13	n1:b5e10c8c75e0	0x788d0	100.0000	
 gruntmgr	?UseTool@CGruntMgr@@QAEHHHHH@Z	100.0000	100.0000	41	n1:48719d9f0e3a	0x6dae0	100.0000	
