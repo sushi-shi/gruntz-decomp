@@ -42,8 +42,20 @@
   only by a row of the exact link's table.
 - **Claw and Get Medieval read members of the engine that Gruntz leaves alone.** A
   script that follows a pointer loaded from one offset through each function and lists
-  what is read through it named fifteen members of `CLogic` and two of `CDynamic`.
+  what is read through it gave a dozen members of `CLogic` and two of `CDynamic`.
   `CState`, `CWapObj`, `CImage`, `CSprite` and the sound classes have not been asked.
   As a verb: `gruntz sibling members BUILD --through 0x6c --range 0x1c:0x180`.
-- **`CState::BltToSurface`** (`State.cpp`) stays a file's inline: as a member of `CPage`
-  it compiles the same, but the arm that its callers drop is a guess.
+- **`BltToSurface`** (`State.cpp`) is still a file's inline. `cleanup-states.md` calls it a
+  member of `CPage`; the arm that its callers drop is a guess, so it keeps its marker.
+- **The folder `include/Io`** holds `GameSave.h` only, which the game alone includes.
+- **`GAMESTATE_RESERVED_0F`** is a state that no class of Gruntz returns; `CGruntzMgr::OnCommand`
+  tests it where the help is asked for. The other number left in a name.
+
+## For the lane that refreshes the told counts
+
+- The moved headers and the removed declarations changed the count in most units. Exact
+  by a row before and not now: `fileimage` (`SaveBmp16`, `DecodePcx`), `gruntzmgr`
+  (`Setup`). Below 100 without a row: `dirsurf` `Blit1624`, `fadershape`
+  `RenderPartialRoll`, `grunt` `Init`, `gruntshovelzstep` `UpdateShovelz`, `minimap`
+  `SetTileSet1Colors`, `3`, `4` and `8`. Exact without a row now: `compconai`
+  `FindClosestGrunt`, `gruntbehavior` `SetUsingToy`.

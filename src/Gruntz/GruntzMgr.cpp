@@ -3793,7 +3793,7 @@ b32 CGruntzMgr::OnPaint() {
 }
 
 // @identity-TODO: our name, for its place by the music controls. It is empty, nothing calls
-// it in any build, and the jump table says that the original name is another one.
+// it in any build, and the jump table neither proves the name nor excludes it.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00091570, 0x1)
