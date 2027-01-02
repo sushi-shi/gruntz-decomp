@@ -2156,7 +2156,7 @@ b32 CGruntMgr::GruntUsingItem(
                 if (puddle->GetTileX() == tileX && puddle->GetTileY() == tileY) {
                     if (cue == ANIM_EVENT_NO_ANIMATION) {
                         puddle->Show();
-                        puddle->SetBute("B");
+                        puddle->SetState("B");
                         puddle->m_placed = true;
                         puddle->m_pending = false;
                         puddle->SwitchAnimationByName("GRUNTZ_GRUNTPUDDLE_GRUNTPUDDLE2", 0);

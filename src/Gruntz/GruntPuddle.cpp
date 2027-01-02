@@ -5,6 +5,6 @@
 #include <Gruntz/FortressLogic.h>
 
 RVA(0x0007d810, 0x25)
-void CGruntPuddle::SetBute(char* key) {
+void CGruntPuddle::SetState(char* key) {
     SET_ANIMATION_ACT(key);
 }

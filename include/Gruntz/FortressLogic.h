@@ -238,7 +238,7 @@ public:
     i32 Wait();
     b32 Init(i32 playerIndex, i32 colorIndex, b32 animatePlacement, i32 gaugePoints);
     i32 Idle();
-    void SetBute(char* key);
+    void SetState(char* key);
 
     virtual void ProcessState(u32 id) OVERRIDE;
     static CActReg m_stateMap;
