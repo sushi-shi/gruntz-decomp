@@ -881,8 +881,9 @@ b32 CGrunt::SetFinalDestination(
 }
 
 // @early-stop
-// The blocks and the exits stand as in retail. The row of the detour's first tile, the
-// four coordinates of the spring's step and the flags are kept in other registers.
+// The blocks and the exits stand as in retail. The coordinates of the spring's step are kept in
+// other registers: retail stores the target's row at once and reads it again at the bounds test.
+// Two addresses of the vacated cell add their registers in the other order.
 RVA(0x0004c170, 0xbe7)
 b32 CGrunt::SetCurrentDestination() {
     CPoint destination = GetFinalDestination();
@@ -963,8 +964,13 @@ b32 CGrunt::SetCurrentDestination() {
                             current.x = m_object->m_screenX >> TILE_SHIFT_PX;
                             current.y = m_object->m_screenY >> TILE_SHIFT_PX;
                             direction = MovementDirection(current, *head);
-                            if (g_pGruntzMgr->GetMapMgr()->CellFlagsAtUnchecked(head->x, head->y)
-                                & IDX(CELL_FLAG_OCCUPIED)) {
+                            // Not recovered text: the condition and the words of this TRACE are ours.
+                            // Retail reads the row in another block than the cell.
+                            MapCell* row = g_pGruntzMgr->GetMapMgr()->m_rows[head->y];
+                            if (row == NULL) {
+                                TRACE("no row %d\n", head->y);
+                            }
+                            if (row[head->x].m_flags & IDX(CELL_FLAG_OCCUPIED)) {
                                 SetDirection(1000, direction);
                                 StopGrunt(true, false);
                                 return false;
