@@ -574,9 +574,9 @@ b32 CGrunt::MoveToTile(
 }
 
 // @early-stop
-// With its count one address takes its row as the index where retail takes it as the
-// base: the numbers of its two temporaries have to be 47 to 78 higher, so some forty
-// locals or parameters of inline calls are missing in front of it.
+// One address takes its row as the index where retail takes it as the base: the numbers
+// of its two temporaries have to be 51 to 82 higher, so some forty names are missing in
+// front of it. Two reloads behind it stand in the other order.
 RVA(0x0004b370, 0xb30)
 b32 CGrunt::SetFinalDestination(
     POINT targetPx,
