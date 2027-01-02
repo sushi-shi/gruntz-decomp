@@ -2,8 +2,9 @@
 
 #include <rva.h>
 
+#include <Menu/MenuItem.h>
+
 #include <Enums.h>
-#include <Gruntz/MenuItem.h>
 #include <Gruntz/MenuItemState.h>
 #include <Gruntz/MenuPage.h>
 #include <Gruntz/MenuTree.h>

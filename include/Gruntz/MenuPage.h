@@ -5,9 +5,9 @@
 
 #include <Enums.h>
 #include <Gruntz/AnimatedMenuItem.h>
-#include <Gruntz/MenuItem.h>
 #include <Gruntz/MenuItemState.h>
 #include <Ints.h>
+#include <Menu/MenuItem.h>
 
 class CWap;
 class CImageSet;
