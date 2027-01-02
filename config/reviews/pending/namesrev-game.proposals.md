@@ -4,10 +4,11 @@
 file names. 838 are decided; the 15 left are macros that nothing uses, which the
 lane `leftovers` has.
 
-How far the reading went: the declaration of every row, and the first two to five
+How far the reading went: the declaration of every row and the first two to five
 places that use it, found by the compiler's own references. Bodies were read only
-where a name looked wrong. A `keep` whose note says "sampled" rests on that and
-not on every use.
+where a name looked wrong. For the 174 fields whose note says "what is assigned to
+it", the assignments were read too. A note that says "sampled" means that not
+every use was read.
 
 ## Proven, and from where
 
@@ -126,3 +127,10 @@ Macros that nothing uses (rows left pending): `APPLY_NAME_INLINE`,
 `GRUNT_SCREEN_Y_NOT_AT_SAVED_POS`, `PIXEL_PAIR_NOT_AT_POSITION`,
 `RECYCLE_GRUNT_COORDS_VIA_NEXTDATA`, `GS_IDXREF`, `GS_NAMEREF`,
 `MAP_CELL_FLAGS_AT_UNCHECKED`, `SET_SORT_KEY_IF_CHANGED`.
+
+## A mistake of the original game
+
+- `CCompConAI::Init` (0x25020) sets `m_idleWanderRangeY` from `GetWidth() / 3`, as
+  it does `m_idleWanderRangeX`, where the height is meant. Retail does it: both
+  divisions, at 0x25474 and 0x25487, read the member at 0xc. The line wants a
+  `Retail bug:` comment; the body is another lane's, so none was added.
