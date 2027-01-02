@@ -1,2 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x078a50	gruntmgr	?OnMouseMove@CGruntMgr@@QAEHHH@Z	99.2952	99.2387	the count: asks the one getter GetEquippedToolType for the tool; eight orders go with the count, one store stays open
