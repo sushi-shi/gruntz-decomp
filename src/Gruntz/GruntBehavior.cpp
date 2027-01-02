@@ -800,7 +800,7 @@ void CGrunt::Move() {
             return;
         }
     }
-    if (GRUNT_AT_SAVED_SCREEN_POS(this)) {
+    if (m_object->m_screenX == m_tilePx.x && m_object->m_screenY == m_tilePx.y) {
         if (m_betweenTiles) {
             m_gruntMgr->StepOnTile(this, m_tilePx);
             m_betweenTiles = false;
@@ -2069,7 +2069,7 @@ i32 CGrunt::SetStruck(
     }
     ShowHealthSprite();
     ArmCombatTimeout();
-    if (GRUNT_NOT_AT_SAVED_SCREEN_POS(this)) {
+    if (!IsAtSavedScreenPos()) {
         SnapGrunt(true);
     }
     if (OnStruck(
@@ -3223,7 +3223,7 @@ i32 CGrunt::SetFreeze() {
     m_object->SetSortKey(m_object->m_screenY + SORTKEY_SCREEN_Y_BASE);
     SwitchAnimationByName("GRUNTZ_DEATHZ_FREEZE", false);
     DECLARE_FIRST_ANIMATION_FRAME(frame, desc, elem)
-    SET_IMAGE_FRAME_BY_NAME("GRUNTZ_DEATHZ_FREEZE", frame);
+    m_wwdObject->SetImageFrameByName("GRUNTZ_DEATHZ_FREEZE", frame);
     m_freezeDelayDone = true;
     m_freezeUnfrozen = false;
     return 0;

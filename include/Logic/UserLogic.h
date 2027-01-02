@@ -189,8 +189,6 @@ typedef i32 (CUserLogic::*CActHandler)();
     m_previousAnimationActId = m_logicRecord->m_state;                                             \
     m_logicRecord->m_state = ActFindId(key)
 
-#define SET_IMAGE_FRAME_BY_NAME(name, frame) m_wwdObject->SetImageFrameByName(name, frame)
-
 #define ADVANCE_CURRENT_ANIMATION_CURSOR(cursor, elapsed)                                          \
     m_wwdObject->GetAnimationCursor().Advance(elapsed);                                            \
     CAniAdvanceCursor* cursor = &m_wwdObject->GetAnimationCursor();
@@ -200,8 +198,6 @@ typedef i32 (CUserLogic::*CActHandler)();
     CAniFrameRecord* record = animation->RecordAt(0);                                              \
     i32 frame = record->m_frameParameter;
 
-#define ADD_OBJECT_FLAGS(bits) m_wwdObject->AddFlags(bits)
-
 #define INITIALIZE_DEFAULT_CYCLE_ANIMATION                                                         \
     SET_ANIMATION_ACT("A");                                                                        \
     if (m_wwdObject->GetAnimationCursor().GetAnimation() == NULL) {                                \
@@ -210,13 +206,13 @@ typedef i32 (CUserLogic::*CActHandler)();
 
 #define DELETE_OBJECT_IF(condition)                                                                \
     if (condition) {                                                                               \
-        ADD_OBJECT_FLAGS(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));                                \
+        m_wwdObject->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));                           \
     }
 
 #define APPLY_FIRST_ANIMATION_FRAME_SPRITE(name, animation, record)                                \
     CAni* animation = m_wwdObject->m_animationCursor.GetAnimation();                               \
     CAniFrameRecord* record = animation->RecordAt(0);                                              \
-    SET_IMAGE_FRAME_BY_NAME(name, record->m_frameParameter);
+    m_wwdObject->SetImageFrameByName(name, record->m_frameParameter);
 
 #define SET_HIT_RECT(value)                                                                        \
     m_object->m_hitRect.left = value;                                                              \

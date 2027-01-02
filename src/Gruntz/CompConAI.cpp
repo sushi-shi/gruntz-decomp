@@ -390,8 +390,7 @@ b32 CCompConAI::Update() {
                 if (unit == NULL) {
                     continue;
                 }
-                CDynamic* lvl = unit->GetSpriteObject();
-                if (!(GRUNT_OBJECT_AT_SAVED_SCREEN_POS(lvl, unit))) {
+                if (!unit->IsAtSavedScreenPos()) {
                     continue;
                 }
                 if (unit->IsEntranceCommitted() == false) {
@@ -444,15 +443,11 @@ b32 CCompConAI::Update() {
 
                 switch (mode) {
                     case PICKUP_WINGZ: {
-                        if (!unit->CoordsEmpty()) {
-                            DELETE_GRUNT_PATH_LIST(unit)
-                        }
+                        unit->DeletePathList();
                         break;
                     }
                     case PICKUP_TOOB: {
-                        if (!unit->CoordsEmpty()) {
-                            DELETE_GRUNT_PATH_LIST(unit)
-                        }
+                        unit->DeletePathList();
                         break;
                     }
                 }
