@@ -1,2 +1,0 @@
-rva	unit	function	lost_max	cur	cause
-0x083450	gruntzmgr	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z	100.0000	99.7523	the count: for the refresh lane (exact by a row before; the edit writes 0 for the NULL passed as the flags of CLightMgr::Init)

@@ -53,9 +53,12 @@
 
 ## For the lane that refreshes the told counts
 
-- The moved headers and the removed declarations changed the count in most units. Exact
-  by a row before and not now: `fileimage` (`SaveBmp16`, `DecodePcx`), `gruntzmgr`
-  (`Setup`). Below 100 without a row: `dirsurf` `Blit1624`, `fadershape`
-  `RenderPartialRoll`, `grunt` `Init`, `gruntshovelzstep` `UpdateShovelz`, `minimap`
-  `SetTileSet1Colors`, `3`, `4` and `8`, `compconai` `FindClosestGrunt`. Exact without a
-  row now: `gruntbehavior` `SetUsingToy`.
+- The moved headers and the removed declarations changed the count in most units. No
+  function with its best at 100 has lost it. Below 100 now and exact on main before:
+  `dirsurf` `Blit1624`, `fadershape` `RenderPartialRoll`, `fileimage` `DecodePcx` and
+  `SaveBmp16`, `grunt` `Init`, `gruntshovelzstep` `UpdateShovelz`, `hazardlogic`
+  `CSpotLight::Idle`, `minimap` `SetTileSet1Colors`, `3`, `4` and `8`, `projectile`
+  `CBoomerang::Move`, `sbi_gruntmachine` `Draw`. Exact again: `compconai`
+  `FindClosestGrunt`, `gruntzstatusbar` `CFlyingWarpStone::Update`, `leveltimer`
+  `AddTime`, `mapmgr` `DeleteClosed`, `multistartdlg` `UpdatePlayers`, `sbi_image`
+  `Draw`.
