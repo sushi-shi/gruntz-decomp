@@ -246,7 +246,8 @@ b32 CSoundMgr::PlaySpatializedSound(
     if (level != NULL && level->m_mainPlane != NULL && !m_silentMode) {
         CSound* cue = GetSound(key);
         if (cue != NULL) {
-            return cue->PlaySpatialized(sourceX, -1, maxPanOffsetPx, fullPanOffsetPx);
+            return cue
+                ->PlaySpatialized(sourceX, SPATIALIZE_NO_LISTENER, maxPanOffsetPx, fullPanOffsetPx);
         }
     }
     return false;

@@ -184,15 +184,15 @@ b32 CActionOptions::Draw() {
     CGruntzMgr* game = g_pGruntzMgr;
     CVirtPage* ctx = game->World()->GetPageMgr()->GetBackPage();
     LevelCoordRect r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
-    m_menuBarImage->RenderFrameClipped(ctx, sx, sy, &r, 0);
+    m_menuBarImage->RenderFrameClipped(ctx, sx, sy, &r, IDX(SPRITE_STATE_NONE));
 
     if (m_buttonFrame[0]) {
         r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
-        m_buttonFrame[0]->RenderFrameClipped(ctx, sx - 0xc, sy + 2, &r, 0);
+        m_buttonFrame[0]->RenderFrameClipped(ctx, sx - 0xc, sy + 2, &r, IDX(SPRITE_STATE_NONE));
     }
     if (m_buttonFrame[1]) {
         r = g_pGruntzMgr->World()->GetLevel()->GetViewportRect();
-        m_buttonFrame[1]->RenderFrameClipped(ctx, sx + 0x10, sy + 2, &r, 0);
+        m_buttonFrame[1]->RenderFrameClipped(ctx, sx + 0x10, sy + 2, &r, IDX(SPRITE_STATE_NONE));
     }
     return true;
 }

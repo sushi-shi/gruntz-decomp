@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <Dsndmgr/DirectSoundBuffer.h>
+#include <Enums.h>
 #include <Gruntz/FrameClock.h>
 #include <Ints.h>
 #include <Utils/MapTyped.h>
@@ -14,6 +15,12 @@
 
 class CRezItm;
 struct RiffWaveHeader;
+
+// PlaySpatialized takes the view and the screen for what is not given.
+GZ_ENUM_CONST_BEGIN(SpatializeArgument)
+    SPATIALIZE_NO_LISTENER = -1,
+    SPATIALIZE_DEFAULT = 0
+GZ_ENUM_CONST_END(SpatializeArgument)
 
 class CSound : public CWapObj {
 public:

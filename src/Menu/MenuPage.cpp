@@ -6,6 +6,7 @@
 
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
+#include <Gruntz/SpriteStateFlags.h>
 #include <Menu/MenuItemState.h>
 #include <Menu/MenuTree.h>
 #include <Wap/CImage.h>
@@ -264,7 +265,7 @@ b32 CMenuPage::Draw(CVirtPage* target) {
             IMAGE_SET_FRAME_AT_UNCHECKED(m_headerFrames, m_headerFrames->GetMinIndex());
         if (headerFrame) {
             drawY += headerFrame->GetAnchorY();
-            headerFrame->RenderFrame(target, centerX, drawY, 0);
+            headerFrame->RenderFrame(target, centerX, drawY, IDX(SPRITE_STATE_NONE));
             drawY += headerFrame->GetAnchorY() + m_headerGap;
         }
     }
@@ -431,7 +432,7 @@ b32 CMenuPage::DrawMultiColumn(CVirtPage* target) {
             IMAGE_SET_FRAME_AT_UNCHECKED(m_headerFrames, m_headerFrames->GetMinIndex());
         if (headerFrame) {
             drawY += headerFrame->GetAnchorY();
-            headerFrame->RenderFrame(target, centerX, drawY, 0);
+            headerFrame->RenderFrame(target, centerX, drawY, IDX(SPRITE_STATE_NONE));
             drawY += headerFrame->GetAnchorY() + m_headerGap;
         }
     }

@@ -26,6 +26,7 @@
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/Archiver.h>
+#include <Wwd/WwdFlags.h>
 
 #include <dsound.h>
 #include <string.h>
@@ -102,7 +103,7 @@ b32 CWap::Init(HWND hWnd, i32 w, i32 h, ColorDepth bpp, i32 flags) {
         return false;
     }
     if (HAS(flags, WAP_DIRECT_OBJECT_MOVEMENT)) {
-        m_level->AddFlags(4);
+        m_level->AddFlags(IDX(WWD_FLAG_NO_GRAVITY));
     }
     if (!m_pageMgr->Init(w, h, bpp, flags)) {
         SetInitError(WORLDERR_PAGE_MGR);

@@ -87,7 +87,7 @@ void CFaderMesh::RenderFrame(u32 frame) {
     if (m_backgroundSurface != NULL) {
         m_targetSurface->Blt(m_backgroundSurface);
     } else {
-        m_targetSurface->Clear(0);
+        m_targetSurface->Clear(false);
     }
     for (i32 i = 0; i < m_tiles.GetSize(); i++) {
         FaderMeshTile tile = m_tiles[i];

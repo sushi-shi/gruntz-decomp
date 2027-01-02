@@ -8,6 +8,7 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
+#include <Gruntz/SpriteStateFlags.h>
 #include <Menu/MenuPage.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
@@ -286,11 +287,11 @@ b32 CMenuTree::DrawFocusCursors(CVirtPage* target, CMenuItem* item, i32 centerX,
     }
     if (m_leftCursorFrame) {
         i32 cursorX = -(item->GetFrameWidth() / 2) - m_leftCursorOffsetX + centerX;
-        m_leftCursorFrame->RenderFrame(target, cursorX, centerY, 0);
+        m_leftCursorFrame->RenderFrame(target, cursorX, centerY, IDX(SPRITE_STATE_NONE));
     }
     if (m_rightCursorFrame) {
         i32 cursorX = centerX + item->GetFrameWidth() / 2 + m_rightCursorOffsetX;
-        m_rightCursorFrame->RenderFrame(target, cursorX, centerY, 0);
+        m_rightCursorFrame->RenderFrame(target, cursorX, centerY, IDX(SPRITE_STATE_NONE));
     }
     return true;
 }

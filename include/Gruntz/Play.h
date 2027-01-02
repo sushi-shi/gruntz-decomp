@@ -24,6 +24,7 @@
 #include <Gruntz/UnsetCoord.h>
 #include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
+#include <Gruntz/WarpStonePiece.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
@@ -466,7 +467,7 @@ public:
 
     CPtrArray m_startMarkers;
 
-    POINT m_warpStonePositions[4];
+    POINT m_warpStonePositions[WARPSTONE_PIECE_COUNT];
 
     CPtrArray m_placedObjectCells[4];
     CLevelTimer* m_levelTimer;

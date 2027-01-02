@@ -67,7 +67,7 @@ public:
     void PlayCueAt(i32 x) {
         CSound* cue = PickCue();
         if (cue != NULL) {
-            cue->PlaySpatialized(x, 0, 0, 0);
+            cue->PlaySpatialized(x, SPATIALIZE_DEFAULT, SPATIALIZE_DEFAULT, SPATIALIZE_DEFAULT);
         }
     }
 

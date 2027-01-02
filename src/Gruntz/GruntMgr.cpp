@@ -2149,7 +2149,7 @@ b32 CGruntMgr::GruntUsingItem(
             if (cue != ANIM_EVENT_TOOL_APPLIES && cue != ANIM_EVENT_NO_ANIMATION) {
                 return true;
             }
-            i32 gaugePoints = 25;
+            i32 gaugePoints = GRUNTPUDDLE_GAUGE_POINTS;
             POSITION pos = GetPuddleHeadPosition();
             b32 removed = false;
             while (removed == false && pos != NULL) {
@@ -3340,7 +3340,8 @@ b32 CGruntMgr::PlaceWarpStone(i32 x, i32 y, i32 anchorIndex) {
     } else {
         CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
         i32 idx = anchorIndex - 1;
-        POINT* rec = (idx < 0 || idx >= 4) ? NULL : &play->m_warpStonePositions[idx];
+        POINT* rec =
+            (idx < 0 || idx >= WARPSTONE_PIECE_COUNT) ? NULL : &play->m_warpStonePositions[idx];
         if (rec != NULL) {
             this->AddInGameIcon(PICKUP_WARPSTONE, rec->x, rec->y, 0, anchorIndex, 0);
         }
@@ -3422,7 +3423,7 @@ b32 CGruntMgr::AddGruntPuddle(CDynamic* sprite, b32 animatePlacement) {
     CGruntPuddle* puddle = static_cast<CGruntPuddle*>(sprite->GetLogicRecord()->UserLogic());
     i32 gaugePoints = sprite->GetPoints();
     if (gaugePoints == 0) {
-        gaugePoints = 0x19;
+        gaugePoints = GRUNTPUDDLE_GAUGE_POINTS;
     }
     if (puddle->Init(sprite->GetSmarts(), sprite->GetScore(), animatePlacement, gaugePoints)
         == false) {
@@ -3840,7 +3841,7 @@ b32 CGruntMgr::MakeExplosion(i32 x, i32 y, i32 killerPlayerIndex, i32 animationV
     CSprite* spr =
         children->CreateSprite(0, x, y, 0, "Explosion", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
     if (spr) {
-        if (animationVariant == 0) {
+        if (animationVariant == EXPLOSION_ANIM_ANY) {
             animationVariant = GetRandom(1, 1);
         }
         CString key;

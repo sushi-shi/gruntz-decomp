@@ -110,7 +110,7 @@ b32 CSBI_WellGoo::Draw() {
     }
 
     CVirtPage* target = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
-    m_bottomImage->RenderFrame(target, m_centerX, m_rect.bottom + 3, 0);
+    m_bottomImage->RenderFrame(target, m_centerX, m_rect.bottom + 3, IDX(SPRITE_STATE_NONE));
 
     double fillHeight =
         static_cast<float>(m_rect.bottom - m_rect.top) * m_fillPercent * 0.01f - 3.0f;
@@ -128,7 +128,7 @@ b32 CSBI_WellGoo::Draw() {
     m_fillSourceRect.right--;
     m_fillSourceRect.bottom--;
 
-    m_topImage->RenderFrame(target, m_centerX, m_fillDestRect.top - 2, 0);
+    m_topImage->RenderFrame(target, m_centerX, m_fillDestRect.top - 2, IDX(SPRITE_STATE_NONE));
     return true;
 }
 

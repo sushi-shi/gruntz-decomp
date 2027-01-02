@@ -64,7 +64,7 @@ public:
     i32 SetAllLightLevels(i32 value);
     ShadeMode GetFirstFrameShadeMode();
     i32 GetFirstFrameLightLevel();
-    i32 GetMemoryUsage(i32 raw);
+    i32 GetMemoryUsage(b32 raw);
     b32 FindFrame(CImage* frame, char* outName, i32* outIndex);
 
     const char* GetName() const {

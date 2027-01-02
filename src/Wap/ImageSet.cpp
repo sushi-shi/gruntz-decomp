@@ -201,7 +201,7 @@ b32 CImageSet::ReloadFrame(CRezItm* rec, i32 n, b32 keyed) {
 }
 
 RVA(0x001523f0, 0x82)
-i32 CImageSet::GetMemoryUsage(i32 raw) {
+i32 CImageSet::GetMemoryUsage(b32 raw) {
     i32 sum = 0;
     for (i32 i = m_minIndex; i <= m_maxIndex; i++) {
         CImage* frame = GetAt(i);
@@ -216,7 +216,7 @@ i32 CImageSet::GetMemoryUsage(i32 raw) {
             if (frame->GetShadeBlitter()) {
                 size = frame->GetShadeBlitter()->m_rleLen;
             }
-            if (raw == 0) {
+            if (raw == false) {
                 size += 0x34;
             }
             sum += size;

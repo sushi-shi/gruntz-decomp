@@ -91,7 +91,7 @@ b32 CSBI_GruntMachine::Draw() {
                 target,
                 m_rect.left + image->GetAnchorX(),
                 m_rect.top + image->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
         image = m_rightFrame;
@@ -100,7 +100,7 @@ b32 CSBI_GruntMachine::Draw() {
                 target,
                 m_rect.left + image->GetAnchorX() + 44,
                 m_rect.top + image->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
         image = m_leftFrame;
@@ -109,7 +109,7 @@ b32 CSBI_GruntMachine::Draw() {
                 target,
                 m_rect.left + image->GetAnchorX(),
                 m_rect.top + image->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
     }

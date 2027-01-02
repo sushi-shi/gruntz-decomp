@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
 #include <Wap32/Object.h>
 
@@ -25,7 +26,7 @@ public:
         m_looping = false;
         m_ownerWindow = NULL;
         m_tempoPct = 100;
-        m_volumePct = 100;
+        m_volumePct = VOLUME_PCT_MAX;
         m_sequenceHandle = NULL;
         m_ownedData = NULL;
     }

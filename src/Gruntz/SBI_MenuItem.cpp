@@ -96,7 +96,7 @@ b32 CSBI_MenuItem::Draw() {
                 g_pGruntzMgr->World()->GetPageMgr()->GetBackPage(),
                 m_rect.left + image->GetAnchorX(),
                 m_rect.top + image->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
     }

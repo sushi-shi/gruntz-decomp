@@ -826,7 +826,7 @@ public:
     }
 
     CDirectionInfo* DirectionInfo(CDirection direction) {
-        return &m_directionInfo[3 * direction.m_row + direction.m_column];
+        return &m_directionInfo[GRUNT_DIRECTION_GRID_WIDTH * direction.m_row + direction.m_column];
     }
     CDirectionInfo* FacingInfo() {
         return DirectionInfo(m_facing);

@@ -2393,7 +2393,7 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
         }
     }
     if (best != NULL) {
-        if (static_cast<u32>(unit->GetDwell()) > 100) {
+        if (static_cast<u32>(unit->GetDwell()) > DWELL_NEARBY_ENEMY_MS) {
             m_mapMgr->SetClipRect(&box);
 
             i32 flags = 0;

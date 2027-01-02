@@ -96,6 +96,7 @@
 #include <Wwd/VirtPage.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
+#include <Wwd/WwdFlags.h>
 
 #include <ddraw.h>
 #include <new>
@@ -359,7 +360,7 @@ b32 CPlay::LoadWorld(i32 unused) {
         }
     }
     m_world->GetLevel()->ResolveFillColors();
-    m_world->GetLevel()->AddFlags(4);
+    m_world->GetLevel()->AddFlags(IDX(WWD_FLAG_NO_GRAVITY));
     g_backView = m_world->GetLevel()->FindPlaneByName("BACK");
     return true;
 }

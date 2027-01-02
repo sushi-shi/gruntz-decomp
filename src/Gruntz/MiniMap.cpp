@@ -89,7 +89,7 @@ b32 CMiniMap::CreateSurface() {
     if (m_surface == NULL) {
         return false;
     }
-    m_surface->Clear(0);
+    m_surface->Clear(false);
     return true;
 }
 

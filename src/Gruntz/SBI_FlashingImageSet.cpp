@@ -81,7 +81,7 @@ b32 CSBI_FlashingImageSet::Draw() {
             surfaceCtx,
             cel->GetAnchorX() + m_rect.left,
             cel->GetAnchorY() + m_rect.top,
-            0
+            IDX(SPRITE_STATE_NONE)
         );
     }
     return true;

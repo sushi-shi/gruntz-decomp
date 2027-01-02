@@ -131,7 +131,7 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     if (timePerTile == 0) {
         timePerTile = g_ButeMgr.GetDword("Hazardz", "RollingBallTimePerTile", 1000);
     }
-    if (g_pGruntzMgr->IsEasyMode() && m_object->GetSmarts() != 1) {
+    if (g_pGruntzMgr->IsEasyMode() && m_object->GetSmarts() != ROLLINGBALL_EASY_SAME) {
         timePerTile += 1000;
     }
     m_lifeTimer.Start(m_object->GetPoints());
@@ -1300,7 +1300,7 @@ CUFO::CUFO(CDynamic* obj) : CPathHazard(obj) {
             light->SetScore(SPOTLIGHT_OF_UFO);
             light->SetDirection(SPOTLIGHT_COUNTERCLOCKWISE);
             light->SetSmarts(2);
-            light->SetPowerup(0);
+            light->SetPowerup(LMCT_LIGHT);
             light->SetPoints(i);
             light->SetDamage(m_object->GetFaceDirection());
             record->Dispatch(light);

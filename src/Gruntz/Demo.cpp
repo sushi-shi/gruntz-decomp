@@ -28,6 +28,7 @@
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicState.h>
 #include <Wwd/WorldMgr.h>
+#include <Wwd/WwdFlags.h>
 
 #include <fstream.h>
 #include <stdlib.h>
@@ -78,7 +79,7 @@ b32 CDemo::LoadWorld(b32 reload) {
         return false;
     }
     m_world->GetLevel()->ResolveFillColors();
-    m_world->GetLevel()->AddFlags(4);
+    m_world->GetLevel()->AddFlags(IDX(WWD_FLAG_NO_GRAVITY));
     return true;
 }
 

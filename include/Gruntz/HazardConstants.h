@@ -34,4 +34,15 @@ GZ_ENUM_CONST_BEGIN(ExplosionScore)
     EXPLOSION_HITS_AREA = 1
 GZ_ENUM_CONST_END(ExplosionScore)
 
+// The number of a GAME_EXPLOSION animation; none given draws one.
+GZ_ENUM_CONST_BEGIN(ExplosionAnimation)
+    EXPLOSION_ANIM_ANY = 0
+GZ_ENUM_CONST_END(ExplosionAnimation)
+
+// The smarts of a rolling ball: its speed in the easy mode.
+GZ_ENUM_CONST_BEGIN(RollingBallEasyMode)
+    ROLLINGBALL_EASY_SLOWER = 0,
+    ROLLINGBALL_EASY_SAME = 1
+GZ_ENUM_CONST_END(RollingBallEasyMode)
+
 #endif // GRUNTZ_GRUNTZ_HAZARDCONSTANTS_H

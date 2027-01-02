@@ -80,7 +80,7 @@ void CFaderRadial::Term() {
 RVA(0x0017fc60, 0x136)
 void CFaderRadial::RenderFrame(u32 frame) {
     u8* scratch = new u8[m_targetSurface->GetWidth()];
-    m_targetSurface->Clear(0);
+    m_targetSurface->Clear(false);
     m_sourceSurface->Lock(NULL);
     u8* targetBits = static_cast<u8*>(m_targetSurface->Lock(NULL));
     if (m_shadeTable->GetData() == NULL) {

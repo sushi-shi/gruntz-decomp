@@ -44,6 +44,7 @@
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
+#include <Gruntz/HazardConstants.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/ImageSets.h>
 #include <Gruntz/InGameIcon.h>
@@ -1932,7 +1933,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         }
         case PICKUP_REACTIVEARMOR: {
             m_powerupType = PICKUP_REACTIVEARMOR;
-            CreatePowerupSprite(3);
+            CreatePowerupSprite(LMCT_BLUE);
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "ReactiveArmorTime", 20000);
             }
@@ -1944,7 +1945,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         }
         case PICKUP_ROIDZ: {
             m_powerupType = PICKUP_ROIDZ;
-            CreatePowerupSprite(1);
+            CreatePowerupSprite(LMCT_RED);
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "RoidzTime", 20000);
             }
@@ -1956,7 +1957,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
         }
         case PICKUP_SUPERSPEED: {
             m_powerupType = PICKUP_SUPERSPEED;
-            CreatePowerupSprite(2);
+            CreatePowerupSprite(LMCT_GREEN);
             if (m_powerupDuration == 0) {
                 m_powerupDuration = g_ButeMgr.GetDword("Powerupz", "SuperSpeedTime", 20000);
             }
@@ -3444,7 +3445,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             northBallLogic->SetSpeed(
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
             );
-            northBall->SetSmarts(0);
+            northBall->SetSmarts(ROLLINGBALL_EASY_SLOWER);
             northBall->SetPoints(
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
@@ -3462,7 +3463,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             eastBallLogic->SetSpeed(
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
             );
-            eastBall->SetSmarts(0);
+            eastBall->SetSmarts(ROLLINGBALL_EASY_SLOWER);
             eastBall->SetPoints(
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
@@ -3480,7 +3481,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             southBallLogic->SetSpeed(
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
             );
-            southBall->SetSmarts(0);
+            southBall->SetSmarts(ROLLINGBALL_EASY_SLOWER);
             southBall->SetPoints(
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );
@@ -3498,7 +3499,7 @@ b32 CGrunt::CastRandomSpell(i32 spellOverride) {
             westBallLogic->SetSpeed(
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzSpeed", 1000))
             );
-            westBall->SetSmarts(0);
+            westBall->SetSmarts(ROLLINGBALL_EASY_SLOWER);
             westBall->SetPoints(
                 static_cast<i32>(g_ButeMgr.GetDword("Spellz", "RollingBallzTime", 1000))
             );

@@ -8,6 +8,7 @@
 #include <DinMgr2/DirectInputMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundStream.h>
+#include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
@@ -96,7 +97,7 @@ b32 CAttract::OnEnter(i32 previousState) {
     m_titleCue = cue;
     if (cue != NULL && m_titleCueEnabled != false) {
         if (g_soundEnabled) {
-            m_titleCue->GetSound()->ApplyAndPlay(100, 0, 0, false);
+            m_titleCue->GetSound()->ApplyAndPlay(VOLUME_PCT_MAX, 0, 0, false);
         }
         m_titleCountdownMs = m_titleCue->GetSound()->GetDurationMs() + 10000;
     } else {

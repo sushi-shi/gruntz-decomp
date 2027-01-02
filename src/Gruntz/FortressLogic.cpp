@@ -386,7 +386,7 @@ i32 CExitTrigger::Idle() {
                 g_pGruntzMgr->GetChatMgr()->AddString(
                     loser->GetName() + " was conquered by " + winner->GetName() + "!",
                     GAME_TEXT_FLAGS_NONE,
-                    0x11
+                    GAME_TEXT_NO_TINT
                 );
                 loser->SetEliminated(true);
             }
@@ -1421,7 +1421,7 @@ b32 CWarlord::SetPanic() {
                             g_ButeMgr.GetString("Warlordz", "NotifyString", s_alert)
                         ),
                         GAME_TEXT_FLAGS_NONE,
-                        0x11
+                        GAME_TEXT_NO_TINT
                     );
                     m_notifyTimer.Start(g_ButeMgr.GetInt("Warlordz", "NotifyTimer", 6000));
                 }

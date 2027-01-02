@@ -307,7 +307,7 @@ b32 CGruntzStatusBar::Draw() {
                         displayBuffers->GetBackPage(),
                         mainBarImage->GetAnchorX() + m_barRect.left,
                         mainBarImage->GetAnchorY() + m_barRect.top,
-                        0
+                        IDX(SPRITE_STATE_NONE)
                     );
                 }
             }
@@ -2078,7 +2078,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                         "GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ",
                         m_multiplayerPlayerIndex,
                         i,
-                        0
+                        false
                     )) {
                     delete gruntBar;
                     return false;
@@ -2156,7 +2156,7 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                         "GAME_STATUSBAR_TABZ_STATZTAB_SMALLICONZ",
                         g_curPlayer,
                         i,
-                        1
+                        true
                     )) {
                     delete gruntBar;
                     return false;
@@ -3842,7 +3842,7 @@ b32 CFlyingWarpStone::Draw() {
         g_pGruntzMgr->World()->GetPageMgr()->GetBackPage(),
         static_cast<i32>(m_currentX),
         static_cast<i32>(m_currentY),
-        0
+        IDX(SPRITE_STATE_NONE)
     );
     return true;
 }

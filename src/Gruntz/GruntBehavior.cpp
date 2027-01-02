@@ -38,6 +38,7 @@
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
+#include <Gruntz/HazardConstants.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelArea.h>
@@ -1199,7 +1200,7 @@ i32 CGrunt::Death() {
                 m_playerIndex,
                 IDX(m_colorIndex),
                 m_deathType != DEATH_MELT,
-                25
+                GRUNTPUDDLE_GAUGE_POINTS
             );
         }
     }
@@ -3027,8 +3028,12 @@ i32 CGrunt::StartBombGruntRun() {
     SnapForward(true);
     StopGrunt(true, true);
     if (GiveItem(PICKUP_BOMB, true, 0, true) == false) {
-        m_gruntMgr
-            ->MakeExplosion(m_object->m_screenX, m_object->m_screenY, IDX(PLAYER_SLOT_NONE), 0);
+        m_gruntMgr->MakeExplosion(
+            m_object->m_screenX,
+            m_object->m_screenY,
+            IDX(PLAYER_SLOT_NONE),
+            EXPLOSION_ANIM_ANY
+        );
         return 0;
     }
     i32 tileX = rand() % 3 - 1;

@@ -837,13 +837,13 @@ b32 CPlay::SetLevel(i32 level, i32) {
     m_mgr->DefVideoResolution(false);
 
     if (g_pGruntzMgr->GetGameMode() != GAMEMODE_MULTIPLAYER) {
-        g_curPlayer = 0;
+        g_curPlayer = IDX(PLAYER_SLOT_0);
         if (g_pGruntzMgr->IsPaused() != false) {
             g_pGruntzMgr->Pause(g_pGruntzMgr->TogglePause(), true);
         }
     }
 
-    for (i32 anchor = 0; anchor < 4; anchor++) {
+    for (i32 anchor = 0; anchor < WARPSTONE_PIECE_COUNT; anchor++) {
         m_warpStonePositions[anchor].x = COORD_NONE;
         m_warpStonePositions[anchor].y = COORD_NONE;
     }
@@ -1979,7 +1979,14 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             if (::PtInRect(&viewport, m_cursorX, m_cursorY)) {
                 CPoint point =
                     m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
-                m_mgr->GetGruntMgr()->AddGruntPuddle(point.x, point.y, 0, 0, true, 25);
+                m_mgr->GetGruntMgr()->AddGruntPuddle(
+                    point.x,
+                    point.y,
+                    IDX(PLAYER_SLOT_0),
+                    IDX(TINT_ORANGE),
+                    true,
+                    GRUNTPUDDLE_GAUGE_POINTS
+                );
             }
         }
 
@@ -3016,7 +3023,12 @@ b32 CPlay::ShowPauseScreen() {
     if (backBuffer == NULL) {
         return false;
     }
-    message->RenderFrame(backBuffer, backBuffer->m_width / 2, backBuffer->m_height / 2, 0);
+    message->RenderFrame(
+        backBuffer,
+        backBuffer->m_width / 2,
+        backBuffer->m_height / 2,
+        IDX(SPRITE_STATE_NONE)
+    );
     m_world->GetPageMgr()->GetFrontPage()->GetSurface()->Flip(NULL);
     return true;
 }
@@ -3411,7 +3423,7 @@ b32 CPlay::DrawCursor(CVirtPage* page) {
         );
     }
 
-    m_cursorImage->RenderFrame(page, x, y, 0);
+    m_cursorImage->RenderFrame(page, x, y, IDX(SPRITE_STATE_NONE));
 
     if (!SurfaceCaps(surface, DDSCAPS_SYSTEMMEMORY)) {
         m_cursorBufferIndex = m_cursorBufferIndex == 0;
@@ -5086,7 +5098,7 @@ b32 CPlay::DrawScreenTextImage(const char* name) {
     if (!image.Resolve(item, true)) {
         return false;
     }
-    image.RenderFrame(backBuffer, SCREEN_HALF_W_PX, 344, 0);
+    image.RenderFrame(backBuffer, SCREEN_HALF_W_PX, 344, IDX(SPRITE_STATE_NONE));
     return true;
 }
 
@@ -5761,7 +5773,7 @@ b32 CPlay::Save(CArchiver* ar) {
         ar->Write(StartMarkerAt(marker), sizeof(CPoint));
     }
 
-    for (i32 anchor = 0; anchor < 4; anchor++) {
+    for (i32 anchor = 0; anchor < WARPSTONE_PIECE_COUNT; anchor++) {
         ar->Write(&m_warpStonePositions[anchor], sizeof(m_warpStonePositions[anchor]));
     }
 
@@ -5871,7 +5883,7 @@ b32 CPlay::Load(CArchiver* ar) {
         m_startMarkers.Add(node);
     }
 
-    for (i32 anchor = 0; anchor < 4; anchor++) {
+    for (i32 anchor = 0; anchor < WARPSTONE_PIECE_COUNT; anchor++) {
         ar->Read(&m_warpStonePositions[anchor], sizeof(m_warpStonePositions[anchor]));
     }
 

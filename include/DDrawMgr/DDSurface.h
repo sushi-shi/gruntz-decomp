@@ -148,7 +148,7 @@ public:
 
     i32 SaveFile(char* buf, FileImageFormat type, CDDPalette* pal, i32 flag);
     b32 SaveBmp(char* path, CDDPalette* pal, b32 append);
-    void Clear(i32 white);
+    void Clear(b32 white);
 
     b32 SaveBmp8(const char* path, CDDPalette* pal, b32 append);
     b32 SaveBmp16(char* path, CDDPalette* pal, b32 append);

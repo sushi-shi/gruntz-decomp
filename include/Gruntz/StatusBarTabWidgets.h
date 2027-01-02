@@ -114,7 +114,7 @@ public:
         const char* iconSetName,
         i32 playerIndex,
         i32 unitIndex,
-        i32 showSelectionGroup
+        b32 showSelectionGroup
     );
 
     i32 SetImages();

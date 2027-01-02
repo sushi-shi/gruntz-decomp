@@ -5,6 +5,7 @@
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/Grunt.h>
+#include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/PlayerSlot.h>
@@ -80,7 +81,7 @@ b32 CCompConAI::UpdateSpyzGrunt(CGrunt* unit) {
         if (target == NULL) {
             return true;
         }
-        if (static_cast<u32>(unit->GetDwell()) <= 2000u) {
+        if (static_cast<u32>(unit->GetDwell()) <= DWELL_SPY_REPATH_MS) {
             return true;
         }
         const CPoint& base = target->GetBaseTile();

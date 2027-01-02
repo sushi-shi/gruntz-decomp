@@ -5,6 +5,7 @@
 #include <Menu/AnimatedMenuItem.h>
 
 #include <Enums.h>
+#include <Gruntz/SpriteStateFlags.h>
 #include <Menu/MenuItemState.h>
 #include <Menu/MenuPage.h>
 #include <Menu/MenuTree.h>
@@ -89,7 +90,7 @@ b32 CAnimatedMenuItem::DrawAt(CVirtPage* target, i32 centerX, i32 centerY) {
     if (!frame) {
         return false;
     }
-    frame->RenderFrame(target, centerX, centerY, 0);
+    frame->RenderFrame(target, centerX, centerY, IDX(SPRITE_STATE_NONE));
     m_hitRect.left = centerX - frame->GetAnchorX();
     m_hitRect.right = centerX + frame->GetAnchorX();
     m_hitRect.top = centerY - frame->GetAnchorY();

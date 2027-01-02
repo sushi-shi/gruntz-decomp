@@ -125,8 +125,14 @@ RVA(0x000e99c0, 0x4c)
 b32 CSBI_SideTab::Draw() {
     if (m_hasSample) {
         CVirtPage* target = g_pGruntzMgr->World()->GetPageMgr()->GetBackPage();
-        m_backgroundImage->RenderFrame(target, m_drawPosition.x, m_drawPosition.y, 0);
-        m_iconImage->RenderFrame(target, m_drawPosition.x + m_iconOffsetX, m_drawPosition.y, 0);
+        m_backgroundImage
+            ->RenderFrame(target, m_drawPosition.x, m_drawPosition.y, IDX(SPRITE_STATE_NONE));
+        m_iconImage->RenderFrame(
+            target,
+            m_drawPosition.x + m_iconOffsetX,
+            m_drawPosition.y,
+            IDX(SPRITE_STATE_NONE)
+        );
     }
     return true;
 }

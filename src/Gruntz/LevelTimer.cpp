@@ -179,19 +179,19 @@ b32 CLevelTimer::Draw(CVirtPage* target, b32 forceVisible) {
         return true;
     }
     if (m_frameMinTens) {
-        m_frameMinTens->RenderFrame(target, m_baseX - 0x22, m_baseY, 0);
+        m_frameMinTens->RenderFrame(target, m_baseX - 0x22, m_baseY, IDX(SPRITE_STATE_NONE));
     }
     if (m_frameMinOnes) {
-        m_frameMinOnes->RenderFrame(target, m_baseX - 0x10, m_baseY, 0);
+        m_frameMinOnes->RenderFrame(target, m_baseX - 0x10, m_baseY, IDX(SPRITE_STATE_NONE));
     }
     if (m_frameColon) {
-        m_frameColon->RenderFrame(target, m_baseX, m_baseY, 0);
+        m_frameColon->RenderFrame(target, m_baseX, m_baseY, IDX(SPRITE_STATE_NONE));
     }
     if (m_frameSecTens) {
-        m_frameSecTens->RenderFrame(target, m_baseX + 0x10, m_baseY, 0);
+        m_frameSecTens->RenderFrame(target, m_baseX + 0x10, m_baseY, IDX(SPRITE_STATE_NONE));
     }
     if (m_frameSecOnes) {
-        m_frameSecOnes->RenderFrame(target, m_baseX + 0x22, m_baseY, 0);
+        m_frameSecOnes->RenderFrame(target, m_baseX + 0x22, m_baseY, IDX(SPRITE_STATE_NONE));
     }
     return true;
 }

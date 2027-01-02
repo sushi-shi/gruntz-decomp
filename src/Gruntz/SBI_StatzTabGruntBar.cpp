@@ -121,26 +121,26 @@ b32 CSBI_StatzTabGruntBar::Draw() {
             target,
             m_rect.left + m_healthBackgroundImage->GetAnchorX(),
             m_rect.top + m_healthBackgroundImage->GetAnchorY(),
-            0
+            IDX(SPRITE_STATE_NONE)
         );
         m_toolBackgroundImage->RenderFrame(
             target,
             m_rect.left + m_toolBackgroundImage->GetAnchorX() + 20,
             m_rect.top + m_toolBackgroundImage->GetAnchorY(),
-            0
+            IDX(SPRITE_STATE_NONE)
         );
         m_toyBackgroundImage->RenderFrame(
             target,
             m_rect.left + m_toyBackgroundImage->GetAnchorX() + 40,
             m_rect.top + m_toyBackgroundImage->GetAnchorY(),
-            0
+            IDX(SPRITE_STATE_NONE)
         );
         if (m_groupBackgroundImage != NULL) {
             m_groupBackgroundImage->RenderFrame(
                 target,
                 m_rect.left + m_groupBackgroundImage->GetAnchorX() + 60,
                 m_rect.top + m_groupBackgroundImage->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
         if (m_healthIconImage != NULL) {
@@ -148,7 +148,7 @@ b32 CSBI_StatzTabGruntBar::Draw() {
                 target,
                 m_rect.left + m_healthBackgroundImage->GetAnchorX() + 1,
                 m_rect.top + m_healthBackgroundImage->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
         if (m_toolIconImage != NULL) {
@@ -156,7 +156,7 @@ b32 CSBI_StatzTabGruntBar::Draw() {
                 target,
                 m_rect.left + m_toolBackgroundImage->GetAnchorX() + 20,
                 m_rect.top + m_toolBackgroundImage->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
         i32 toyIconOffsetX = -1;
@@ -168,7 +168,7 @@ b32 CSBI_StatzTabGruntBar::Draw() {
                 target,
                 m_rect.left + m_toyBackgroundImage->GetAnchorX() + 40 + toyIconOffsetX,
                 m_rect.top + m_toyBackgroundImage->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
         if (m_groupIconImage != NULL) {
@@ -176,7 +176,7 @@ b32 CSBI_StatzTabGruntBar::Draw() {
                 target,
                 m_rect.left + m_groupBackgroundImage->GetAnchorX() + 59,
                 m_rect.top + m_groupBackgroundImage->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
     }
@@ -185,7 +185,7 @@ b32 CSBI_StatzTabGruntBar::Draw() {
             target,
             m_rect.left + m_selectionImage->GetAnchorX(),
             m_rect.top + m_selectionImage->GetAnchorY(),
-            0
+            IDX(SPRITE_STATE_NONE)
         );
     }
     return true;

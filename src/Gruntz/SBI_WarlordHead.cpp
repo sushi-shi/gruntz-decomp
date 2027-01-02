@@ -94,7 +94,7 @@ b32 CSBI_WarlordHead::Draw() {
                 target,
                 m_rect.left + background->GetAnchorX(),
                 m_rect.top + background->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
 
@@ -105,7 +105,7 @@ b32 CSBI_WarlordHead::Draw() {
                 target,
                 m_rect.left + head->GetAnchorX(),
                 m_rect.top + head->GetAnchorY(),
-                0
+                IDX(SPRITE_STATE_NONE)
             );
         }
     }

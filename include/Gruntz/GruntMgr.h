@@ -50,6 +50,11 @@ GZ_ENUM_CONST_BEGIN(SelectionGroupConstants)
     SELECTION_GROUP_MARKER_MULTIPLE = 10
 GZ_ENUM_CONST_END(SelectionGroupConstants)
 
+// What the puddle of a dead grunt puts into the goo well.
+GZ_ENUM_CONST_BEGIN(GruntPuddleGoo)
+    GRUNTPUDDLE_GAUGE_POINTS = 25
+GZ_ENUM_CONST_END(GruntPuddleGoo)
+
 extern i32 g_curPlayer;
 
 class CGruntMgr {
@@ -346,7 +351,7 @@ public:
     b32 StepOnTile(CGrunt* g, CPoint px);
 
     CGruntMgr() {
-        g_curPlayer = 0;
+        g_curPlayer = IDX(PLAYER_SLOT_0);
         memset(m_units, 0, sizeof(m_units));
         memset(m_unitCountByPlayer, 0, sizeof(m_unitCountByPlayer));
         memset(m_unitExited, 0, sizeof(m_unitExited));

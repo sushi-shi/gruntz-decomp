@@ -157,13 +157,13 @@ b32 CGruntzChatBox::Draw(CVirtPage* target) {
         if (!frame) {
             return false;
         }
-        frame->RenderFrame(target, m_originX + 320, m_originY + 32, 0);
+        frame->RenderFrame(target, m_originX + 320, m_originY + 32, IDX(SPRITE_STATE_NONE));
     } else {
         CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, imageSet->GetMinIndex());
         if (!frame) {
             return false;
         }
-        frame->RenderFrame(target, m_originX + 240, m_originY + 32, 0);
+        frame->RenderFrame(target, m_originX + 240, m_originY + 32, IDX(SPRITE_STATE_NONE));
     }
 
     HDC hdc = NULL;
