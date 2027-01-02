@@ -211,8 +211,8 @@ b32 CGrunt::HandleCombatContact(
 
 // @early-stop
 // Retail computes the row of the new tile in front of the map and leaves it on the stack at once;
-// ours computes it behind the map. Retail has the first test of the powerup and the test for
-// a health of zero without a register for the number.
+// ours computes it behind the map. Retail tests the health of the welder's target for zero
+// without a register for the number.
 RVA(0x000597a0, 0x13c0)
 b32 CGrunt::OnStruck(
     i32 attackKind,
@@ -224,7 +224,7 @@ b32 CGrunt::OnStruck(
     b32 fromProjectile,
     i32 attackerPowerupType
 ) {
-    if (GetPowerupType() == PICKUP_INVULNERABILITY && GetActivePickupType() != PICKUP_BOMB) {
+    if (m_powerupType == PICKUP_INVULNERABILITY && m_activePickupType != PICKUP_BOMB) {
         return true;
     }
 
@@ -610,8 +610,9 @@ b32 CGrunt::OnStruck(
     if (m_betweenTiles == false) {
         m_gruntMgr->StepOffTile(this, m_tilePx);
     }
-    CPoint oldTile = ScreenTile(TilePx());
-    g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldTile.x, oldTile.y);
+    i32 oldY = m_tilePx.y >> TILE_SHIFT_PX;
+    i32 oldX = m_tilePx.x >> TILE_SHIFT_PX;
+    g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
     g_pGruntzMgr->GetMapMgr()->AcquireCellOccupancy(
         newPos.x >> TILE_SHIFT_PX,
         newPos.y >> TILE_SHIFT_PX,

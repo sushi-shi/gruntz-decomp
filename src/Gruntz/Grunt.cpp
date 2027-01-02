@@ -1044,10 +1044,12 @@ b32 CGrunt::SetCurrentDestination() {
                         return false;
                     }
                 }
-                CPoint from = ScreenTile(TilePx());
-                CPoint to(target.x >> TILE_SHIFT_PX, target.y >> TILE_SHIFT_PX);
+                i32 fromX = m_tilePx.x >> TILE_SHIFT_PX;
+                i32 fromY = m_tilePx.y >> TILE_SHIFT_PX;
+                i32 toX = target.x >> TILE_SHIFT_PX;
+                i32 toY = target.y >> TILE_SHIFT_PX;
                 if (g_pGruntzMgr->GetMapMgr()
-                        ->CanStepBetween(from.x, from.y, to.x, to.y, m_blockedMask, m_passableMask)
+                        ->CanStepBetween(fromX, fromY, toX, toY, m_blockedMask, m_passableMask)
                     == false) {
                     SetDirection(1000, direction);
                     StopGrunt(true, true);
