@@ -1547,7 +1547,6 @@ b32 CPlay::OnChar(i32 charCode, long keyData) {
     return false;
 }
 
-// @early-stop
 RVA(0x000cbcc0, 0x17c0)
 b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     if (m_inputBlocked) {
@@ -1562,640 +1561,638 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
     if (m_helpMessageActive) {
         return true;
     }
-    if (m_mgr->IsPaused()) {
-        return true;
-    }
-
-    if (GetStatusBar()->IsDialogActive() != false
-        || GetStatusBar()->IsQuitDialogActive() != false) {
-        if (GetStatusBar()->IsQuitDialogActive() != false) {
-            if (vk == 'Y' || vk == VK_RETURN) {
-                if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
-                    m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-                    if (g_pGruntzMgr->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
-                        g_pGruntzMgr->UpdateStats();
+    if (m_mgr->IsPaused() == false) {
+        if (GetStatusBar()->IsDialogActive() != false
+            || GetStatusBar()->IsQuitDialogActive() != false) {
+            if (GetStatusBar()->IsQuitDialogActive() != false) {
+                if (vk == 'Y' || vk == VK_RETURN) {
+                    if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
+                        m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+                        if (g_pGruntzMgr->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                            g_pGruntzMgr->UpdateStats();
+                        }
+                        PostMessageA(
+                            m_mgr->GetGameWindow()->GetHwnd(),
+                            WM_COMMAND,
+                            IDX(CMD_MAIN_MENU),
+                            0
+                        );
+                    } else {
+                        m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+                        m_mgr->FinalizeLevelAndShowResults();
                     }
-                    PostMessageA(
-                        m_mgr->GetGameWindow()->GetHwnd(),
-                        WM_COMMAND,
-                        IDX(CMD_MAIN_MENU),
-                        0
-                    );
-                } else {
+                    return true;
+                }
+                if (vk == 'N' || vk == VK_ESCAPE) {
+                    m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+                    CloseLevelOverlay(0);
+                    return true;
+                }
+            } else {
+                if (vk == 'Q') {
+                    if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
+                        m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+                        if (g_pGruntzMgr->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                            g_pGruntzMgr->UpdateStats();
+                        }
+                        PostMessageA(
+                            m_mgr->GetGameWindow()->GetHwnd(),
+                            WM_COMMAND,
+                            IDX(CMD_MAIN_MENU),
+                            0
+                        );
+                    }
+                    return true;
+                }
+                if (vk == 'S' && g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
                     m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
                     m_mgr->FinalizeLevelAndShowResults();
                 }
-                return true;
-            }
-            if (vk == 'N' || vk == VK_ESCAPE) {
-                m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-                CloseLevelOverlay(0);
-                return true;
-            }
-        } else {
-            if (vk == 'Q') {
-                if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
-                    m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-                    if (g_pGruntzMgr->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
-                        g_pGruntzMgr->UpdateStats();
+                if (vk == 'R') {
+                    if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ
+                        && g_pGruntzMgr->GetGruntMgr()->GetFinishState() != FINISH_STATE_VICTORY) {
+                        g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+                        PostMessageA(
+                            g_pGruntzMgr->GetGameWindow()->GetHwnd(),
+                            WM_COMMAND,
+                            IDX(CMD_RELOAD_LEVEL),
+                            0
+                        );
                     }
-                    PostMessageA(
-                        m_mgr->GetGameWindow()->GetHwnd(),
-                        WM_COMMAND,
-                        IDX(CMD_MAIN_MENU),
-                        0
-                    );
+                    return true;
                 }
-                return true;
-            }
-            if (vk == 'S' && g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
-                m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-                m_mgr->FinalizeLevelAndShowResults();
-            }
-            if (vk == 'R') {
-                if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ
-                    && g_pGruntzMgr->GetGruntMgr()->GetFinishState() != FINISH_STATE_VICTORY) {
-                    g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-                    PostMessageA(
-                        g_pGruntzMgr->GetGameWindow()->GetHwnd(),
-                        WM_COMMAND,
-                        IDX(CMD_RELOAD_LEVEL),
-                        0
-                    );
+                if (vk == 'N') {
+                    if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ
+                        && g_pGruntzMgr->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
+                        g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+                        g_pGruntzMgr->FinalizeLevelAndShowResults();
+                    }
+                    return true;
                 }
-                return true;
-            }
-            if (vk == 'N') {
-                if (m_mgr->GetGameMode() == GAMEMODE_QUESTZ
-                    && g_pGruntzMgr->GetGruntMgr()->GetFinishState() == FINISH_STATE_VICTORY) {
-                    g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-                    g_pGruntzMgr->FinalizeLevelAndShowResults();
+                if (vk == 'O') {
+                    if (m_mgr->GetGameMode() != GAMEMODE_QUESTZ
+                        && GetStatusBar()->IsObserveAvailable() != false) {
+                        g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+                        CloseLevelOverlay(0);
+                    }
+                    return true;
                 }
-                return true;
-            }
-            if (vk == 'O') {
-                if (m_mgr->GetGameMode() != GAMEMODE_QUESTZ
-                    && GetStatusBar()->IsObserveAvailable() != false) {
-                    g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-                    CloseLevelOverlay(0);
-                }
-                return true;
             }
         }
-    }
 
-    if (vk == VK_RETURN) {
-        CGruntzChatBox* chatBox = m_chatBox;
-        if (chatBox->IsInputActive() != false) {
-            chatBox->OnChar('\r', lparam);
-        } else {
-            chatBox->m_gameText->EndInput();
-            chatBox->SetInputActive(true);
-            m_chatBox->OnChar('\r', lparam);
-        }
-        return true;
-    }
-
-    if (vk == VK_ESCAPE) {
-        m_mgr->GetGruntMgr()->StopCameraTracking();
-        if (m_chatBox->IsInputActive() != false) {
-            ResetCursor();
+        if (vk == VK_RETURN) {
             CGruntzChatBox* chatBox = m_chatBox;
-            chatBox->m_gameText->EndInput();
-            chatBox->SetInputActive(false);
+            if (chatBox->IsInputActive() != false) {
+                chatBox->OnChar('\r', lparam);
+            } else {
+                chatBox->m_gameText->EndInput();
+                chatBox->SetInputActive(true);
+                m_chatBox->OnChar('\r', lparam);
+            }
             return true;
         }
-        if (!ResetCursor()) {
-            g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-            if (g_pGruntzMgr->IsPaused() != false) {
-                g_pGruntzMgr->Pause(g_pGruntzMgr->TogglePause(), true);
-            }
-            OpenLevelOverlay(true);
-        }
-        return true;
-    }
 
-    if (m_chatBox->IsInputActive() != false) {
-        return true;
-    }
-    if (g_pGruntzMgr->GetGruntMgr()->IsPlayerControlEnabled() == false) {
-        return true;
-    }
-
-    if (vk == VK_TAB) {
-        i32 next;
-        CPlayerSlot* player;
-        if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0)) {
-            next = m_focusPlayerIndex - 1;
-            if (next < 0) {
-                next = PLAYER_SLOT_COUNT - 1;
+        if (vk == VK_ESCAPE) {
+            m_mgr->GetGruntMgr()->StopCameraTracking();
+            if (m_chatBox->IsInputActive() != false) {
+                ResetCursor();
+                CGruntzChatBox* chatBox = m_chatBox;
+                chatBox->m_gameText->EndInput();
+                chatBox->SetInputActive(false);
+                return true;
             }
-            player = &g_pGruntzMgr->GetPlayer(next);
-            while (next != m_focusPlayerIndex) {
-                if (player->HasJoinedRound() != false && player->HasDropped() == false
-                    && player->IsEliminated() == false) {
-                    break;
+            if (!ResetCursor()) {
+                g_pGruntzMgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+                if (g_pGruntzMgr->IsPaused() != false) {
+                    g_pGruntzMgr->Pause(g_pGruntzMgr->TogglePause(), true);
                 }
-                next--;
+                OpenLevelOverlay(true);
+            }
+            return true;
+        }
+
+        if (m_chatBox->IsInputActive() != false) {
+            return true;
+        }
+        if (g_pGruntzMgr->GetGruntMgr()->IsPlayerControlEnabled() == false) {
+            return true;
+        }
+
+        if (vk == VK_TAB) {
+            i32 next;
+            CPlayerSlot* player;
+            if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0)) {
+                next = m_focusPlayerIndex - 1;
                 if (next < 0) {
                     next = PLAYER_SLOT_COUNT - 1;
                 }
                 player = &g_pGruntzMgr->GetPlayer(next);
-            }
-        } else {
-            next = m_focusPlayerIndex + 1;
-            if (next >= PLAYER_SLOT_COUNT) {
-                next = 0;
-            }
-            player = &g_pGruntzMgr->GetPlayer(next);
-            while (next != m_focusPlayerIndex) {
-                if (player->HasJoinedRound() != false && player->HasDropped() == false
-                    && player->IsEliminated() == false) {
-                    break;
+                while (next != m_focusPlayerIndex) {
+                    if (player->HasJoinedRound() != false && player->HasDropped() == false
+                        && player->IsEliminated() == false) {
+                        break;
+                    }
+                    next--;
+                    if (next < 0) {
+                        next = PLAYER_SLOT_COUNT - 1;
+                    }
+                    player = &g_pGruntzMgr->GetPlayer(next);
                 }
-                next++;
+            } else {
+                next = m_focusPlayerIndex + 1;
                 if (next >= PLAYER_SLOT_COUNT) {
                     next = 0;
                 }
                 player = &g_pGruntzMgr->GetPlayer(next);
-            }
-        }
-        if (player->HasJoinedRound() != false && player->HasDropped() == false
-            && player->IsEliminated() == false) {
-            m_focusPlayerIndex = next;
-            SetViewCenter(player->GetFocusX(), player->GetFocusY());
-        }
-    }
-
-    if (vk == 'H') {
-        CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(g_curPlayer);
-        if (player == NULL) {
-            return true;
-        }
-        SetViewCenter(player->GetFocusX(), player->GetFocusY());
-        return true;
-    }
-
-    if (vk == 'Q') {
-        if ((g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) == 0) {
-            return true;
-        }
-        if (m_mgr->IsPaused() != false) {
-            m_mgr->Pause(m_mgr->TogglePause(), true);
-        }
-        m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        OpenLevelOverlay(true);
-        return true;
-    }
-
-    if (vk == 'Z') {
-        g_pGruntzMgr->GetGruntMgr()->StopSelectedGruntz();
-        return true;
-    }
-
-    if (vk == 'C') {
-        g_pGruntzMgr->GetGruntMgr()->CenterOnGruntz(
-            g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)
-        );
-        return true;
-    }
-
-    if (vk == 'T') {
-        ResetCursor();
-        g_pGruntzMgr->GetGruntMgr()->ToggleToolTargeting();
-        return true;
-    }
-
-    if (vk == 'Y') {
-        ResetCursor();
-        g_pGruntzMgr->GetGruntMgr()->ToggleToyTargeting();
-        return true;
-    }
-
-    if (vk == VK_SPACE) {
-        if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {
-            CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
-            i32 scrollX = mainPlane->GetScrollPixelX();
-            i32 scrollY = mainPlane->GetScrollPixelY();
-            CPoint* bookmark;
-            if (CameraBookmarkCount() < MAX_CAMERA_BOOKMARKS) {
-                bookmark = g_coordPool.Pop();
-            } else {
-                bookmark = CameraBookmarkAt(0);
-                m_cameraBookmarks.RemoveAt(0);
-                if (--m_cameraBookmarkIndex < 0) {
-                    m_cameraBookmarkIndex = CameraBookmarkCount() - 1;
+                while (next != m_focusPlayerIndex) {
+                    if (player->HasJoinedRound() != false && player->HasDropped() == false
+                        && player->IsEliminated() == false) {
+                        break;
+                    }
+                    next++;
+                    if (next >= PLAYER_SLOT_COUNT) {
+                        next = 0;
+                    }
+                    player = &g_pGruntzMgr->GetPlayer(next);
                 }
             }
-            bookmark->x = scrollX;
-            bookmark->y = scrollY;
-            if (m_cameraBookmarkIndex == CameraBookmarkCount() - 1) {
-                m_cameraBookmarks.Add(bookmark);
-                m_cameraBookmarkIndex++;
-            } else {
-                m_cameraBookmarks.InsertAt(m_cameraBookmarkIndex + 1, bookmark);
-                m_cameraBookmarkIndex++;
-            }
-            return true;
-        }
-        if (CameraBookmarkCount() == 0) {
-            return true;
-        }
-        if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0)) {
-            if (--m_cameraBookmarkIndex < 0) {
-                m_cameraBookmarkIndex = CameraBookmarkCount() - 1;
-            }
-        } else {
-            if (++m_cameraBookmarkIndex >= CameraBookmarkCount()) {
-                m_cameraBookmarkIndex = 0;
+            if (player->HasJoinedRound() != false && player->HasDropped() == false
+                && player->IsEliminated() == false) {
+                m_focusPlayerIndex = next;
+                SetViewCenter(player->GetFocusX(), player->GetFocusY());
             }
         }
-        CPoint* bookmark = CameraBookmarkAt(m_cameraBookmarkIndex);
-        SetViewCenter(bookmark->x, bookmark->y);
-        return true;
-    }
 
-    if (vk == VK_BACK) {
-        if (CameraBookmarkCount() <= 0) {
-            return true;
-        }
-        i32 index = m_cameraBookmarkIndex;
-        if (index < 0) {
-            return true;
-        }
-        CPoint* bookmark = CameraBookmarkAt(index);
-        m_cameraBookmarks.RemoveAt(index);
-        g_coordPool.Push(bookmark);
-        if (--m_cameraBookmarkIndex != CAMERA_BOOKMARK_NONE) {
-            return true;
-        }
-        if (CameraBookmarkCount() == 0) {
-            return true;
-        }
-        m_cameraBookmarkIndex = CameraBookmarkCount() - 1;
-        return true;
-    }
-
-    if (vk == 'M' && (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5))) {
-        g_pGruntzMgr->SetMusic(g_pGruntzMgr->IsMusicEnabled() == false);
-        return true;
-    }
-
-    if (vk == 'V' && (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5))) {
-        g_pGruntzMgr->SetVoiceEnabled(g_pGruntzMgr->IsVoiceEnabled() == false);
-        return true;
-    }
-
-    if (vk == 'A') {
-        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
-            return true;
-        }
-        m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        m_statusBar->ShowTab(TAB_GRUNTZ, SBICMD_TAB_GRUNTZ);
-        return true;
-    }
-
-    if (vk == 'S') {
-        if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {
-            g_pGruntzMgr->SetSound(g_pGruntzMgr->IsSoundEnabled() == false);
-            return true;
-        }
-        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
-            return true;
-        }
-        m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        m_statusBar->ShowTab(TAB_RESOURCE, SBICMD_TAB_RESOURCE);
-        return true;
-    }
-
-    if (vk == 'D') {
-        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
-            return true;
-        }
-        m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        m_statusBar->ShowTab(TAB_STATZ, SBICMD_TAB_STATZ);
-        return true;
-    }
-
-    if (vk == 'F') {
-        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
-            return true;
-        }
-        if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
-            return true;
-        }
-        m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        GetStatusBar()->CycleMultiplayerPlayer(
-            g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0)
-        );
-        return true;
-    }
-
-    if (vk == 'G') {
-        if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
-            return true;
-        }
-        m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
-        CGruntzStatusBar* statusBar = m_statusBar;
-        if (statusBar->IsLayoutLocked() != false) {
-            return true;
-        }
-        if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
-            statusBar->Restore();
-        }
-        if (statusBar->GetActiveTab() != TAB_GAME) {
-            statusBar->SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
-        }
-        statusBar->SetGameTabContent(GAME_TAB_MENU, true);
-        statusBar->Redraw();
-        return true;
-    }
-
-    if (lparam & (KF_EXTENDED << 16)) {
-        if (vk == VK_LEFT) {
-            m_scrollKeysHeld |= SCROLL_EDGE_LEFT;
-            return true;
-        }
-        if (vk == VK_RIGHT) {
-            m_scrollKeysHeld |= SCROLL_EDGE_RIGHT;
-            return true;
-        }
-        if (vk == VK_UP) {
-            m_scrollKeysHeld |= SCROLL_EDGE_TOP;
-            return true;
-        }
-        if (vk == VK_DOWN) {
-            m_scrollKeysHeld |= SCROLL_EDGE_BOTTOM;
-            return true;
-        }
-        if (vk == VK_INSERT || vk == VK_DELETE || vk == VK_HOME || vk == VK_END || vk == VK_PRIOR
-            || vk == VK_NEXT) {
-            return true;
-        }
-    }
-
-    if (vk != VK_NUMPAD1 && vk != VK_NUMPAD2 && vk != VK_NUMPAD3 && vk != VK_NUMPAD4
-        && vk != VK_NUMPAD5 && vk != VK_NUMPAD6 && vk != VK_NUMPAD7 && vk != VK_NUMPAD8
-        && vk != VK_NUMPAD9 && vk != VK_NUMLOCK && vk != VK_DIVIDE && vk != VK_MULTIPLY
-        && vk != VK_HOME && vk != VK_END && vk != VK_PRIOR && vk != VK_NEXT && vk != VK_CLEAR
-        && vk != VK_UP && vk != VK_DOWN && vk != VK_LEFT && vk != VK_RIGHT && vk != VK_INSERT
-        && vk != VK_DELETE && vk != VK_DECIMAL) {
-        if (vk == 'I') {
-            if (g_gruntCreation == false) {
-                return true;
-            }
-            i32 playerIndex = g_curPlayer;
-            CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(playerIndex);
+        if (vk == 'H') {
+            CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(g_curPlayer);
             if (player == NULL) {
                 return true;
             }
-            if (g_pGruntzMgr->GetGruntMgr()->m_unitCountByPlayer[playerIndex]
-                >= player->GetMaxGruntz()) {
-                return true;
-            }
-            LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
-            if (!::PtInRect(&viewport, m_cursorX, m_cursorY)) {
-                return true;
-            }
-            m_mgr->GetCommandMgr()->AddCommand(true, playerIndex, m_cursorX, m_cursorY, 0);
+            SetViewCenter(player->GetFocusX(), player->GetFocusY());
             return true;
         }
 
-        if (vk == 'P') {
-            if (g_gooPuddlez == false) {
+        if (vk == 'Q') {
+            if ((g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) == 0) {
                 return true;
             }
-            if (g_pGruntzMgr->GetGameMode() == GAMEMODE_MULTIPLAYER) {
-                return true;
+            if (m_mgr->IsPaused() != false) {
+                m_mgr->Pause(m_mgr->TogglePause(), true);
             }
-            LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
-            if (::PtInRect(&viewport, m_cursorX, m_cursorY)) {
-                CPoint point =
-                    m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
-                m_mgr->GetGruntMgr()->AddGruntPuddle(
-                    point.x,
-                    point.y,
-                    IDX(PLAYER_SLOT_0),
-                    IDX(TINT_ORANGE),
-                    true,
-                    GRUNTPUDDLE_GAUGE_POINTS
-                );
-            }
+            m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+            OpenLevelOverlay(true);
+            return true;
         }
 
-        if (vk == VK_F9) {
-            if (g_explosionz == false) {
-                return true;
-            }
-            CPoint point =
-                m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
-            g_pGruntzMgr->GetGruntMgr()->MakeExplosion(
-                (point.x & ~TILE_MASK_PX) + TILE_HALF_PX,
-                (point.y & ~TILE_MASK_PX) + TILE_HALF_PX,
-                IDX(PLAYER_SLOT_NONE),
-                1
+        if (vk == 'Z') {
+            g_pGruntzMgr->GetGruntMgr()->StopSelectedGruntz();
+            return true;
+        }
+
+        if (vk == 'C') {
+            g_pGruntzMgr->GetGruntMgr()->CenterOnGruntz(
+                g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)
             );
             return true;
         }
 
-        if (vk == 'K') {
-            if (g_gruntDestruction == false) {
+        if (vk == 'T') {
+            ResetCursor();
+            g_pGruntzMgr->GetGruntMgr()->ToggleToolTargeting();
+            return true;
+        }
+
+        if (vk == 'Y') {
+            ResetCursor();
+            g_pGruntzMgr->GetGruntMgr()->ToggleToyTargeting();
+            return true;
+        }
+
+        if (vk == VK_SPACE) {
+            if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {
+                CPlane* mainPlane = m_world->GetLevel()->m_mainPlane;
+                i32 scrollX = mainPlane->GetScrollPixelX();
+                i32 scrollY = mainPlane->GetScrollPixelY();
+                CPoint* bookmark;
+                if (CameraBookmarkCount() < MAX_CAMERA_BOOKMARKS) {
+                    bookmark = g_coordPool.Pop();
+                } else {
+                    bookmark = CameraBookmarkAt(0);
+                    m_cameraBookmarks.RemoveAt(0);
+                    if (--m_cameraBookmarkIndex < 0) {
+                        m_cameraBookmarkIndex = CameraBookmarkCount() - 1;
+                    }
+                }
+                bookmark->x = scrollX;
+                bookmark->y = scrollY;
+                if (m_cameraBookmarkIndex == CameraBookmarkCount() - 1) {
+                    m_cameraBookmarks.Add(bookmark);
+                    m_cameraBookmarkIndex++;
+                } else {
+                    m_cameraBookmarks.InsertAt(m_cameraBookmarkIndex + 1, bookmark);
+                    m_cameraBookmarkIndex++;
+                }
                 return true;
             }
-            i32 playerIndex;
-            i32 unitIndex;
-            if (m_mgr->GetGruntMgr()->PickGruntAtScreenPoint(
-                    m_cursorX,
-                    m_cursorY,
-                    &playerIndex,
-                    &unitIndex,
-                    PLAYER_SLOT_ALL
-                )
-                == NULL) {
+            if (CameraBookmarkCount() == 0) {
                 return true;
             }
-            m_mgr->GetGruntMgr()
-                ->RemoveGrunt(playerIndex, unitIndex, DEATH_REMOVE, IDX(PLAYER_SLOT_NONE));
+            if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0)) {
+                if (--m_cameraBookmarkIndex < 0) {
+                    m_cameraBookmarkIndex = CameraBookmarkCount() - 1;
+                }
+            } else {
+                if (++m_cameraBookmarkIndex >= CameraBookmarkCount()) {
+                    m_cameraBookmarkIndex = 0;
+                }
+            }
+            CPoint* bookmark = CameraBookmarkAt(m_cameraBookmarkIndex);
+            SetViewCenter(bookmark->x, bookmark->y);
             return true;
         }
 
-        if (vk == '1') {
-            SELECTION_GROUP_KEY(1)
+        if (vk == VK_BACK) {
+            if (CameraBookmarkCount() <= 0) {
+                return true;
+            }
+            i32 index = m_cameraBookmarkIndex;
+            if (index < 0) {
+                return true;
+            }
+            CPoint* bookmark = CameraBookmarkAt(index);
+            m_cameraBookmarks.RemoveAt(index);
+            g_coordPool.Push(bookmark);
+            if (--m_cameraBookmarkIndex != CAMERA_BOOKMARK_NONE) {
+                return true;
+            }
+            if (CameraBookmarkCount() == 0) {
+                return true;
+            }
+            m_cameraBookmarkIndex = CameraBookmarkCount() - 1;
             return true;
         }
-        if (vk == '2') {
-            SELECTION_GROUP_KEY(2)
-            return true;
-        }
-        if (vk == '3') {
-            SELECTION_GROUP_KEY(3)
-            return true;
-        }
-        if (vk == '4') {
-            SELECTION_GROUP_KEY(4)
-            return true;
-        }
-        if (vk == '5') {
-            SELECTION_GROUP_KEY(5)
-            return true;
-        }
-        if (vk == '6') {
-            SELECTION_GROUP_KEY(6)
-            return true;
-        }
-        if (vk == '7') {
-            SELECTION_GROUP_KEY(7)
-            return true;
-        }
-        if (vk == '8') {
-            SELECTION_GROUP_KEY(8)
-            return true;
-        }
-        if (vk == '9') {
-            SELECTION_GROUP_KEY(9)
-            return true;
-        }
-        return true;
-    }
 
-    if (m_playerCommandPending != false) {
-        return true;
-    }
-    if (m_gruntPlacementActive != false) {
-        m_gruntPlacementActive = false;
-        GetStatusBar()->FinishGruntPlacement(false);
-        SelectCursor(IDX(CURSOR_POINTER));
-        if (vk == VK_INSERT) {
+        if (vk == 'M' && (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5))) {
+            g_pGruntzMgr->SetMusic(g_pGruntzMgr->IsMusicEnabled() == false);
             return true;
         }
-    } else if (m_pickupPlacementActive != false) {
-        i32 pickup = m_selectedCursorId;
-        ResourceSlotRow row = GetStatusBar()->GetSelectedResourceRow();
-        i32 column;
-        if (pickup >= IDX(PICKUP_BRICKZ_FIRST)) {
-            column = 2;
+
+        if (vk == 'V' && (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5))) {
+            g_pGruntzMgr->SetVoiceEnabled(g_pGruntzMgr->IsVoiceEnabled() == false);
+            return true;
+        }
+
+        if (vk == 'A') {
+            if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
+                return true;
+            }
+            m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+            m_statusBar->ShowTab(TAB_GRUNTZ, SBICMD_TAB_GRUNTZ);
+            return true;
+        }
+
+        if (vk == 'S') {
+            if (g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON5)) {
+                g_pGruntzMgr->SetSound(g_pGruntzMgr->IsSoundEnabled() == false);
+                return true;
+            }
+            if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
+                return true;
+            }
+            m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+            m_statusBar->ShowTab(TAB_RESOURCE, SBICMD_TAB_RESOURCE);
+            return true;
+        }
+
+        if (vk == 'D') {
+            if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
+                return true;
+            }
+            m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+            m_statusBar->ShowTab(TAB_STATZ, SBICMD_TAB_STATZ);
+            return true;
+        }
+
+        if (vk == 'F') {
+            if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
+                return true;
+            }
+            if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
+                return true;
+            }
+            m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+            GetStatusBar()->CycleMultiplayerPlayer(
+                g_gameplayInput->GetHeldButtons() & IDX(INPUT_BUTTON0)
+            );
+            return true;
+        }
+
+        if (vk == 'G') {
+            if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
+                return true;
+            }
+            m_mgr->World()->GetSoundMgr()->PlaySound("GAME_TABHIGHLIGHT1");
+            CGruntzStatusBar* statusBar = m_statusBar;
+            if (statusBar->IsLayoutLocked() != false) {
+                return true;
+            }
+            if (statusBar->GetPos() == STATUSBAR_HIDDEN) {
+                statusBar->Restore();
+            }
+            if (statusBar->GetActiveTab() != TAB_GAME) {
+                statusBar->SetMenuItemState(SBICMD_TAB_GAME, MENUITEM_SELECTED);
+            }
+            statusBar->SetGameTabContent(GAME_TAB_MENU, true);
+            statusBar->Redraw();
+            return true;
+        }
+
+        if (lparam & (KF_EXTENDED << 16)) {
+            if (vk == VK_LEFT) {
+                m_scrollKeysHeld |= SCROLL_EDGE_LEFT;
+                return true;
+            }
+            if (vk == VK_RIGHT) {
+                m_scrollKeysHeld |= SCROLL_EDGE_RIGHT;
+                return true;
+            }
+            if (vk == VK_UP) {
+                m_scrollKeysHeld |= SCROLL_EDGE_TOP;
+                return true;
+            }
+            if (vk == VK_DOWN) {
+                m_scrollKeysHeld |= SCROLL_EDGE_BOTTOM;
+                return true;
+            }
+            if (vk == VK_INSERT || vk == VK_DELETE || vk == VK_HOME || vk == VK_END
+                || vk == VK_PRIOR || vk == VK_NEXT) {
+                return true;
+            }
+        }
+
+        if (vk != VK_NUMPAD1 && vk != VK_NUMPAD2 && vk != VK_NUMPAD3 && vk != VK_NUMPAD4
+            && vk != VK_NUMPAD5 && vk != VK_NUMPAD6 && vk != VK_NUMPAD7 && vk != VK_NUMPAD8
+            && vk != VK_NUMPAD9 && vk != VK_NUMLOCK && vk != VK_DIVIDE && vk != VK_MULTIPLY
+            && vk != VK_HOME && vk != VK_END && vk != VK_PRIOR && vk != VK_NEXT && vk != VK_CLEAR
+            && vk != VK_UP && vk != VK_DOWN && vk != VK_LEFT && vk != VK_RIGHT && vk != VK_INSERT
+            && vk != VK_DELETE && vk != VK_DECIMAL) {
+            if (vk == 'I') {
+                if (g_gruntCreation == false) {
+                    return true;
+                }
+                i32 playerIndex = g_curPlayer;
+                CPlayerSlot* player = &g_pGruntzMgr->GetPlayer(playerIndex);
+                if (player == NULL) {
+                    return true;
+                }
+                if (g_pGruntzMgr->GetGruntMgr()->m_unitCountByPlayer[playerIndex]
+                    >= player->GetMaxGruntz()) {
+                    return true;
+                }
+                LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
+                if (!::PtInRect(&viewport, m_cursorX, m_cursorY)) {
+                    return true;
+                }
+                m_mgr->GetCommandMgr()->AddCommand(true, playerIndex, m_cursorX, m_cursorY, 0);
+                return true;
+            }
+
+            if (vk == 'P') {
+                if (g_gooPuddlez == false) {
+                    return true;
+                }
+                if (g_pGruntzMgr->GetGameMode() == GAMEMODE_MULTIPLAYER) {
+                    return true;
+                }
+                LevelCoordRect viewport = m_mgr->World()->GetLevel()->GetViewportRect();
+                if (::PtInRect(&viewport, m_cursorX, m_cursorY)) {
+                    CPoint point =
+                        m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
+                    m_mgr->GetGruntMgr()->AddGruntPuddle(
+                        point.x,
+                        point.y,
+                        IDX(PLAYER_SLOT_0),
+                        IDX(TINT_ORANGE),
+                        true,
+                        GRUNTPUDDLE_GAUGE_POINTS
+                    );
+                }
+            }
+
+            if (vk == VK_F9) {
+                if (g_explosionz == false) {
+                    return true;
+                }
+                CPoint point =
+                    m_mgr->World()->GetLevel()->ViewportToWorld(CPoint(m_cursorX, m_cursorY));
+                g_pGruntzMgr->GetGruntMgr()->MakeExplosion(
+                    (point.x & ~TILE_MASK_PX) + TILE_HALF_PX,
+                    (point.y & ~TILE_MASK_PX) + TILE_HALF_PX,
+                    IDX(PLAYER_SLOT_NONE),
+                    1
+                );
+                return true;
+            }
+
+            if (vk == 'K') {
+                if (g_gruntDestruction == false) {
+                    return true;
+                }
+                i32 playerIndex;
+                i32 unitIndex;
+                if (m_mgr->GetGruntMgr()->PickGruntAtScreenPoint(
+                        m_cursorX,
+                        m_cursorY,
+                        &playerIndex,
+                        &unitIndex,
+                        PLAYER_SLOT_ALL
+                    )
+                    == NULL) {
+                    return true;
+                }
+                m_mgr->GetGruntMgr()
+                    ->RemoveGrunt(playerIndex, unitIndex, DEATH_REMOVE, IDX(PLAYER_SLOT_NONE));
+                return true;
+            }
+
+            if (vk == '1') {
+                SELECTION_GROUP_KEY(1)
+                return true;
+            }
+            if (vk == '2') {
+                SELECTION_GROUP_KEY(2)
+                return true;
+            }
+            if (vk == '3') {
+                SELECTION_GROUP_KEY(3)
+                return true;
+            }
+            if (vk == '4') {
+                SELECTION_GROUP_KEY(4)
+                return true;
+            }
+            if (vk == '5') {
+                SELECTION_GROUP_KEY(5)
+                return true;
+            }
+            if (vk == '6') {
+                SELECTION_GROUP_KEY(6)
+                return true;
+            }
+            if (vk == '7') {
+                SELECTION_GROUP_KEY(7)
+                return true;
+            }
+            if (vk == '8') {
+                SELECTION_GROUP_KEY(8)
+                return true;
+            }
+            if (vk == '9') {
+                SELECTION_GROUP_KEY(9)
+                return true;
+            }
         } else {
-            column = pickup >= IDX(PICKUP_TOYZ_FIRST);
-        }
-        m_pickupPlacementActive = false;
-        if (vk == VK_DELETE || vk == VK_DECIMAL) {
-            GetStatusBar()->ShredItem(pickup);
-            SelectCursor(IDX(CURSOR_POINTER));
-            return true;
-        }
-        GetStatusBar()->FinishResourcePlacement(false, pickup);
-        SelectCursor(IDX(CURSOR_POINTER));
-        if (column == 0) {
-            if (row == RESOURCE_ROW_TOP) {
-                if (vk == VK_NUMLOCK) {
+            if (m_playerCommandPending != false) {
+                return true;
+            }
+            if (m_gruntPlacementActive != false) {
+                m_gruntPlacementActive = false;
+                GetStatusBar()->FinishGruntPlacement(false);
+                SelectCursor(IDX(CURSOR_POINTER));
+                if (vk == VK_INSERT) {
                     return true;
                 }
-            } else if (row == RESOURCE_ROW_UPPER_MIDDLE) {
-                if (vk == VK_NUMPAD7 || vk == VK_HOME) {
+            } else if (m_pickupPlacementActive != false) {
+                i32 pickup = m_selectedCursorId;
+                ResourceSlotRow row = GetStatusBar()->GetSelectedResourceRow();
+                i32 column;
+                if (pickup >= IDX(PICKUP_BRICKZ_FIRST)) {
+                    column = 2;
+                } else {
+                    column = pickup >= IDX(PICKUP_TOYZ_FIRST);
+                }
+                m_pickupPlacementActive = false;
+                if (vk == VK_DELETE || vk == VK_DECIMAL) {
+                    GetStatusBar()->ShredItem(pickup);
+                    SelectCursor(IDX(CURSOR_POINTER));
                     return true;
                 }
-            } else if (row == RESOURCE_ROW_LOWER_MIDDLE) {
-                if (vk == VK_NUMPAD4 || vk == VK_LEFT) {
-                    return true;
-                }
-            } else {
-                if (vk == VK_NUMPAD1 || vk == VK_END) {
-                    return true;
+                GetStatusBar()->FinishResourcePlacement(false, pickup);
+                SelectCursor(IDX(CURSOR_POINTER));
+                if (column == 0) {
+                    if (row == RESOURCE_ROW_TOP) {
+                        if (vk == VK_NUMLOCK) {
+                            return true;
+                        }
+                    } else if (row == RESOURCE_ROW_UPPER_MIDDLE) {
+                        if (vk == VK_NUMPAD7 || vk == VK_HOME) {
+                            return true;
+                        }
+                    } else if (row == RESOURCE_ROW_LOWER_MIDDLE) {
+                        if (vk == VK_NUMPAD4 || vk == VK_LEFT) {
+                            return true;
+                        }
+                    } else {
+                        if (vk == VK_NUMPAD1 || vk == VK_END) {
+                            return true;
+                        }
+                    }
+                } else if (column == 1) {
+                    if (row == RESOURCE_ROW_TOP) {
+                        if (vk == VK_DIVIDE) {
+                            return true;
+                        }
+                    } else if (row == RESOURCE_ROW_UPPER_MIDDLE) {
+                        if (vk == VK_NUMPAD8 || vk == VK_UP) {
+                            return true;
+                        }
+                    } else if (row == RESOURCE_ROW_LOWER_MIDDLE) {
+                        if (vk == VK_CLEAR) {
+                            return true;
+                        }
+                    } else {
+                        if (vk == VK_NUMPAD2 || vk == VK_DOWN) {
+                            return true;
+                        }
+                    }
+                } else {
+                    if (row == RESOURCE_ROW_TOP) {
+                        if (vk == VK_MULTIPLY) {
+                            return true;
+                        }
+                    } else if (row == RESOURCE_ROW_UPPER_MIDDLE) {
+                        if (vk == VK_NUMPAD9 || vk == VK_PRIOR) {
+                            return true;
+                        }
+                    } else if (row == RESOURCE_ROW_LOWER_MIDDLE) {
+                        if (vk == VK_NUMPAD6 || vk == VK_RIGHT) {
+                            return true;
+                        }
+                    } else {
+                        if (vk == VK_NUMPAD3 || vk == VK_NEXT) {
+                            return true;
+                        }
+                    }
                 }
             }
-        } else if (column == 1) {
-            if (row == RESOURCE_ROW_TOP) {
-                if (vk == VK_DIVIDE) {
-                    return true;
-                }
-            } else if (row == RESOURCE_ROW_UPPER_MIDDLE) {
-                if (vk == VK_NUMPAD8 || vk == VK_UP) {
-                    return true;
-                }
-            } else if (row == RESOURCE_ROW_LOWER_MIDDLE) {
-                if (vk == VK_CLEAR) {
-                    return true;
-                }
-            } else {
-                if (vk == VK_NUMPAD2 || vk == VK_DOWN) {
-                    return true;
-                }
-            }
-        } else {
-            if (row == RESOURCE_ROW_TOP) {
-                if (vk == VK_MULTIPLY) {
-                    return true;
-                }
-            } else if (row == RESOURCE_ROW_UPPER_MIDDLE) {
-                if (vk == VK_NUMPAD9 || vk == VK_PRIOR) {
-                    return true;
-                }
-            } else if (row == RESOURCE_ROW_LOWER_MIDDLE) {
-                if (vk == VK_NUMPAD6 || vk == VK_RIGHT) {
-                    return true;
-                }
-            } else {
-                if (vk == VK_NUMPAD3 || vk == VK_NEXT) {
-                    return true;
-                }
-            }
-        }
-    }
 
-    g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(IDX(CURSOR_POINTER));
-    SetCursor(IDX(CURSOR_POINTER), false);
-    if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
-        return true;
-    }
-    switch (vk) {
-        case VK_END:
-        case VK_NUMPAD1:
-            GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_BOTTOM));
+            g_pGruntzMgr->GetGruntMgr()->SetTargetingCursorId(IDX(CURSOR_POINTER));
+            SetCursor(IDX(CURSOR_POINTER), false);
+            if (GetStatusBar()->AreGameplayControlsDisabled() != false) {
+                return true;
+            }
+            switch (vk) {
+                case VK_END:
+                case VK_NUMPAD1:
+                    GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_BOTTOM));
+                    return true;
+                case VK_DOWN:
+                case VK_NUMPAD2:
+                    GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_BOTTOM));
+                    return true;
+                case VK_NEXT:
+                case VK_NUMPAD3:
+                    GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_BOTTOM));
+                    return true;
+                case VK_LEFT:
+                case VK_NUMPAD4:
+                    GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
+                    return true;
+                case VK_CLEAR:
+                case VK_NUMPAD5:
+                    GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
+                    return true;
+                case VK_RIGHT:
+                case VK_NUMPAD6:
+                    GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
+                    return true;
+                case VK_HOME:
+                case VK_NUMPAD7:
+                    GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
+                    return true;
+                case VK_UP:
+                case VK_NUMPAD8:
+                    GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
+                    return true;
+                case VK_PRIOR:
+                case VK_NUMPAD9:
+                    GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
+                    return true;
+                case VK_NUMLOCK:
+                    GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_TOP));
+                    return true;
+                case VK_DIVIDE:
+                    GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_TOP));
+                    return true;
+                case VK_MULTIPLY:
+                    GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_TOP));
+                    return true;
+                case VK_INSERT:
+                    GetStatusBar()->GrabGrunt(GRUNT_OVEN_ANY_READY);
+                    return true;
+            }
             return true;
-        case VK_DOWN:
-        case VK_NUMPAD2:
-            GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_BOTTOM));
-            return true;
-        case VK_NEXT:
-        case VK_NUMPAD3:
-            GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_BOTTOM));
-            return true;
-        case VK_LEFT:
-        case VK_NUMPAD4:
-            GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
-            return true;
-        case VK_CLEAR:
-        case VK_NUMPAD5:
-            GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
-            return true;
-        case VK_RIGHT:
-        case VK_NUMPAD6:
-            GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_LOWER_MIDDLE));
-            return true;
-        case VK_HOME:
-        case VK_NUMPAD7:
-            GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
-            return true;
-        case VK_UP:
-        case VK_NUMPAD8:
-            GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
-            return true;
-        case VK_PRIOR:
-        case VK_NUMPAD9:
-            GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_UPPER_MIDDLE));
-            return true;
-        case VK_NUMLOCK:
-            GetStatusBar()->GrabToolChip(IDX(RESOURCE_ROW_TOP));
-            return true;
-        case VK_DIVIDE:
-            GetStatusBar()->GrabToyChip(IDX(RESOURCE_ROW_TOP));
-            return true;
-        case VK_MULTIPLY:
-            GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_TOP));
-            return true;
-        case VK_INSERT:
-            GetStatusBar()->GrabGrunt(GRUNT_OVEN_ANY_READY);
-            break;
+        }
     }
     return true;
 }
