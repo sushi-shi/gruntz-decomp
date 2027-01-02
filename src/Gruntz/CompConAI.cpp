@@ -487,12 +487,10 @@ b32 CCompConAI::Update() {
 RVA(0x00026470, 0x29d)
 b32 CCompConAI::TrySpawnGrunt(b32 allowReserved) {
     i32 occupied = 0;
-    CGrunt** units = m_gruntMgr->PlayerUnits(m_playerIndex);
-    for (i32 unitsRemaining = TM_UNITS_PER_PLAYER; unitsRemaining != 0; unitsRemaining--) {
-        if (*units != NULL) {
+    for (i32 j = 0; j < TM_UNITS_PER_PLAYER; j++) {
+        if (m_gruntMgr->UnitAt(m_playerIndex, j) != NULL) {
             occupied++;
         }
-        units++;
     }
     if (occupied >= m_game->GetPlayer(m_playerIndex).GetMaxGruntz()) {
         return true;
@@ -572,13 +570,11 @@ candidateFound:
 
     i32 roll = GetRandom(0, 99);
     i32 freeCount = 0;
-    CGrunt** r2 = m_gruntMgr->PlayerUnits(m_playerIndex);
-    for (i32 k = TM_UNITS_PER_PLAYER; k != 0; k--) {
-        CGrunt* g = *r2;
+    for (i32 k = 0; k < TM_UNITS_PER_PLAYER; k++) {
+        CGrunt* g = m_gruntMgr->UnitAt(m_playerIndex, k);
         if (g != NULL && g->GetBattlezTask() == BZTASK_DEFEND) {
             freeCount++;
         }
-        r2++;
     }
     i32 budget =
         static_cast<i32>(m_game->GetPlayer(m_playerIndex).GetMaxGruntz() * (m_gruntRatio * 0.01f));
