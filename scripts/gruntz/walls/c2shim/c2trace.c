@@ -1150,7 +1150,7 @@ static void logOperand(const unsigned char *node)
         fprintf(g_log, "!%d", kind);
     } else {
         fprintf(g_log, "(%lx", *(const unsigned long *)(node + 4));
-        for (at = FIELD(node, 0x18); at && !isBad(at); at = FIELD(at, 0)) {
+        for (at = FIELD(node, 0x18); at && g_nodes <= MAX_NODES && !isBad(at); at = FIELD(at, 0)) {
             fputc(' ', g_log);
             logOperand(at);
         }

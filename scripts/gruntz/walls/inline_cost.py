@@ -144,24 +144,23 @@ def compile_costs(src: Path, flags: list[str], out: Path) -> dict[int, Cost]:
     """Compile `src` with the traced front end: {key: cost} of every function."""
     import os
 
-    from gruntz.tool import cl
+    from gruntz.tool import cl, limits
     from gruntz.tool.wine import winepath
+    from gruntz.walls.inline_trace import whole
     front, log = overlay(), out.with_suffix(".front")
-    log.unlink(missing_ok=True)
     env = {"GRUNTZ_C1_TRACE": winepath(log), "WINEPATH": winepath(front.parent)}
     before = {key: os.environ.get(key) for key in env}
     os.environ.update(env)
     try:
-        cl.compile(src, out, [*flags, f"/Bx{winepath(front)}"])
+        with limits.trace(log) as bounded:
+            cl.compile(src, out, [*flags, f"/Bx{winepath(front)}"], log=bounded)
+            return parse(whole(log))
     finally:
         for key, value in before.items():
             if value is None:
                 os.environ.pop(key, None)
             else:
                 os.environ[key] = value
-    if not log.is_file():
-        raise ValueError("the traced c1xx.dll wrote no log")
-    return parse(log.read_text(encoding="latin1"))
 
 
 def costs(made) -> dict[int, Cost]:
@@ -392,6 +391,8 @@ def main(argv=None) -> int:
                          "with TEXT in their decorated name")
     ap.add_argument("--json", action="store_true")
     from gruntz.graph import trial
+    from gruntz.tool import limits
+    limits.options(ap)
     trial.option(ap, "read the function as a trial has it")
     args = trial.parse(ap, argv)
     from gruntz.walls.diagnose import _locate

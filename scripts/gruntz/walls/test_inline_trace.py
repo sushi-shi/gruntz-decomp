@@ -91,6 +91,20 @@ class Parse(unittest.TestCase):
             inline_trace.parse(broken)
 
 
+class Whole(unittest.TestCase):
+    def test_a_trace_that_is_cut_off_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder, "unit.trace")
+            with self.assertRaisesRegex(ValueError, "no log"):
+                inline_trace.whole(log)
+            for text in ("", "begin\n", "begin\nregs ?f@@YAXXZ\nrequ", "begin\nend"):
+                log.write_text(text)
+                with self.subTest(text=text), self.assertRaisesRegex(ValueError, "truncated"):
+                    inline_trace.whole(log)
+            log.write_bytes(b"begin\r\nend\r\n")
+            self.assertEqual(inline_trace.whole(log), "begin\nend\n")
+
+
 @unittest.skipUnless(os.environ.get("MSVC_DIR"), "requires the pinned VC5 environment")
 class TracedBackEnd(unittest.TestCase):
     def test_traced_compile_emits_the_plain_object(self):

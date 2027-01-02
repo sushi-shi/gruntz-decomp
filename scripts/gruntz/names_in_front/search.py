@@ -48,6 +48,7 @@ from dataclasses import dataclass, field
 from gruntz.names_in_front import table
 from gruntz.names_in_front.compiler import Count
 from gruntz.names_in_front.table import EXACT, PERIOD, WINDOWS
+from gruntz.tool import limits
 
 Point = tuple[int, int, int]
 NAMES, MADE, HEADERS = range(3)
@@ -436,14 +437,15 @@ class Search:
     def __init__(self, jobs: int, tell=lambda line: None, marks: Marks | None = None,
                  keep: bool = False):
         self.jobs, self.tell, self.marks, self.keep = jobs, tell, marks or {}, keep
-        self.pool: ProcessPoolExecutor | None = None
+        self.workers = self.pool = None
 
     def __enter__(self) -> "Search":
-        self.pool = ProcessPoolExecutor(self.jobs)
+        self.workers = limits.pool(self.jobs)
+        self.pool: ProcessPoolExecutor = self.workers.__enter__()
         return self
 
-    def __exit__(self, *_exc) -> None:
-        self.pool.shutdown(cancel_futures=True)
+    def __exit__(self, *exc) -> None:
+        self.workers.__exit__(*exc)
 
     def unit(self, unit: str, more: dict[str, list[Point]] | None = None) -> dict[str, Function]:
         """Every function of the unit that is below 100 without a row, tried

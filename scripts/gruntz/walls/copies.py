@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import os
 import shutil
-from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 from enum import Enum
 from pathlib import Path
@@ -63,12 +62,12 @@ def run(work: Work, copies: list[Copy], log: Path | None = None, **records: bool
     """The object with these copies of the function. `records` are the kinds of
     `gruntz.walls.inline_trace.settings_for` that the trace `log` gets."""
     from gruntz.names_in_front import trial
+    from gruntz.tool import limits
     from gruntz.tool.wine import winepath
     from gruntz.walls import inline_trace
     place = work.front.folder / f"{os.getpid():08d}"
     place.mkdir(exist_ok=True)
     log = log or place / "copies.trace"
-    log.unlink(missing_ok=True)
     env = {"GRUNTZ_C2_TRACE": winepath(log), "GRUNTZ_C2_FUNCTION": work.name,
            **inline_trace.settings_for(**records), **inline_trace.decided(place, **{
                kind: [(number, *row) for number, copy in enumerate(copies, 1)
@@ -77,10 +76,10 @@ def run(work: Work, copies: list[Copy], log: Path | None = None, **records: bool
                                    ("weigh", "weighed"), ("block", "wider"),
                                    ("use", "uses"))})}
     counts = {name: [count] for name, count in work.told.items()}
-    with inline_trace.settings(env):
+    with limits.trace(log) as bounded, inline_trace.settings(env):
         data, _output = trial.compiled(
             work.front, {**counts, work.name: [copy.own or work.own for copy in copies]},
-            search=True, beside=work.beside)
+            search=True, beside=work.beside, log=bounded)
     return data
 
 
@@ -124,9 +123,12 @@ def survived(task: tuple[Work, list[Copy]], do=compared) -> list:
     copy that ends it is `Lost.CRASHED`, and the others of its run are compiled
     without it."""
     from gruntz.tool import ToolError
+    from gruntz.tool.wine import Stopped
     work, copies = task
     try:
         return do(task)
+    except Stopped:                # a limit says nothing about the decisions
+        raise
     except ToolError:
         if len(copies) == 1:
             return [Lost.CRASHED]
@@ -147,7 +149,8 @@ def digests(task: tuple[Work, list[Copy]]) -> list[tuple[str, int]]:
 def runner(work: Work):
     """`each(copies)` gives what `compared`, or another such function, says of
     every copy, in order."""
-    with ProcessPoolExecutor(JOBS) as pool:
+    from gruntz.tool import limits
+    with limits.pool(JOBS) as pool:
         def each(copies: list[Copy], do=compared) -> list:
             size = min(work.most, max(FEWEST, -(-len(copies) // JOBS)))
             tasks = [(work, copies[at:at + size]) for at in range(0, len(copies), size)]
@@ -217,9 +220,10 @@ def traced(work: Work, copies: list[Copy] = [Copy()], **records: bool) -> tuple[
     code of the build."""
     from gruntz.names_in_front import objects
     from gruntz.tool import ToolError
+    from gruntz.walls.inline_trace import whole
     log = work.front.folder / "first.trace"
     data = run(work, copies, log, **records)
     if copies[0] == Copy() and objects.copies(
             data, [work.name])[work.name][0].digest != work.digest:
         raise ToolError(f"the traced code of {work.name} is not the build's")
-    return data, log.read_text(encoding="latin1")
+    return data, whole(log)

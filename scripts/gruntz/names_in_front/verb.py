@@ -182,8 +182,8 @@ def _own_counts(unit: str) -> Own:
 
 
 def own_counts(units: set[str], jobs: int) -> Own:
-    from concurrent.futures import ProcessPoolExecutor
-    with ProcessPoolExecutor(jobs) as pool:
+    from gruntz.tool import limits
+    with limits.pool(jobs) as pool:
         return {key: names for found in pool.map(_own_counts, sorted(units))
                 for key, names in found.items()}
 
@@ -306,12 +306,12 @@ def _checked(task: tuple[str, list[table.Row], dict]) -> tuple[list[Finding], Ow
 
 
 def all_checked(rows: list[table.Row], jobs: int) -> tuple[list[Finding], Own]:
-    from concurrent.futures import ProcessPoolExecutor
+    from gruntz.tool import limits
     here = {rva: key for key, rva in addresses().items()}
     by_unit: dict[str, list[table.Row]] = {}
     for row in rows:
         by_unit.setdefault(row.unit, []).append(row)
-    with ProcessPoolExecutor(jobs) as pool:
+    with limits.pool(jobs) as pool:
         done = list(pool.map(_checked, [(unit, own, here) for unit, own in by_unit.items()]))
     return ([one for found, _ours in done for one in found],
             {key: names for _found, ours in done for key, names in ours.items()})
@@ -441,6 +441,24 @@ def state_drops(given: list[str], jobs: int) -> int:
     return 0
 
 
+def _asked(args) -> int:
+    if args.counts:
+        return show_counts(args.unit, args.counts, args.jobs)
+    if args.write:
+        return write(args.unit, args.units_from, args.jobs)
+    if args.refresh:
+        return refresh(args.unit, args.jobs)
+    if args.state_drops:
+        return state_drops(args.unit, args.jobs)
+    if args.findings:
+        from gruntz.names_in_front import findings
+        return findings.write(args.jobs)
+    if args.prove:
+        from gruntz.names_in_front import prove
+        return prove.main(asked_units(args.unit), args.jobs)
+    return show(args.unit, args.jobs) if args.unit else check(args.jobs)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="gruntz names-in-front", description=names_in_front.__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -465,6 +483,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--units-from", metavar="FILE",
                         help="with --write: the units of this file, one a line or several")
     parser.add_argument("-j", "--jobs", type=int, default=JOBS, help=f"compiles at a time (default {JOBS})")
+    from gruntz.tool import limits, wine
+    limits.options(parser, traces=False, seconds=limits.COUNTS_TIME)
     args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     if args.jobs < 1:
         parser.error("--jobs must be positive")
@@ -473,21 +493,11 @@ def main(argv: list[str] | None = None) -> int:
     if (args.counts or args.prove) and not args.unit:
         parser.error("--counts and --prove go with units")
     try:
-        if args.counts:
-            return show_counts(args.unit, args.counts, args.jobs)
-        if args.write:
-            return write(args.unit, args.units_from, args.jobs)
-        if args.refresh:
-            return refresh(args.unit, args.jobs)
-        if args.state_drops:
-            return state_drops(args.unit, args.jobs)
-        if args.findings:
-            from gruntz.names_in_front import findings
-            return findings.write(args.jobs)
-        if args.prove:
-            from gruntz.names_in_front import prove
-            return prove.main(asked_units(args.unit), args.jobs)
-        return show(args.unit, args.jobs) if args.unit else check(args.jobs)
+        with limits.ended_by_signals():
+            return _asked(args)
+    except wine.Stopped as error:
+        print(f"{TAG} {error}", file=sys.stderr)
+        return 1
     except KeyboardInterrupt:
         print(f"{TAG} stopped. What was tried is kept; the same command goes on from there",
               file=sys.stderr)

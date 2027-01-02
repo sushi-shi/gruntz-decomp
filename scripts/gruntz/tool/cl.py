@@ -30,7 +30,7 @@ from pathlib import Path
 
 from gruntz.core.paths import INCLUDE, VENDOR
 from gruntz.tool import ToolError
-from gruntz.tool.wine import boot, era_tool, frozen_clock, run, winepath
+from gruntz.tool.wine import Log, boot, era_tool, frozen_clock, run, winepath
 
 #: Where cl's clock stands: the second in the PE header of retail's
 #: GRUNTZ.EXE, 1998-12-05 00:26:55 UTC.
@@ -69,8 +69,10 @@ def clocked(argv: list[str]) -> list[str]:
 
 
 def compile(src: Path | str, out: Path | str, flags: list[str], *,
-            extra_includes: list[Path] = (), timeout: float | None = None) -> str:
-    """Compile one TU; return cl's output. Raises ToolError without an .obj."""
+            extra_includes: list[Path] = (), timeout: float | None = None,
+            log: Log | None = None) -> str:
+    """Compile one TU; return cl's output. Raises ToolError without an .obj.
+    `log` is what a traced compiler writes (gruntz.tool.limits)."""
     src, out = Path(src).resolve(), Path(out).resolve()
     if not src.exists():
         raise ToolError(f"source missing: {src}")
@@ -81,7 +83,7 @@ def compile(src: Path | str, out: Path | str, flags: list[str], *,
     # shell sets it. A prefix's own setting may be anything.
     argv = command(src, out, flags, extra_includes=extra_includes)
     boot()
-    output, rc = run(argv, cwd=out.parent, timeout=timeout, success=out)
+    output, rc = run(argv, cwd=out.parent, timeout=timeout, success=out, log=log)
     if not out.exists():
         tail = "\n".join(output.strip().splitlines()[-12:]) or "(cl said nothing)"
         if not re.search(r"\b(error|fatal)\b", output, re.I):

@@ -135,9 +135,11 @@ def unit(name: str, pool: ProcessPoolExecutor) -> tuple[list[str], int, int, int
 
 def main(units: list[str], jobs: int) -> int:
     import shutil
+
+    from gruntz.tool import limits
     wrong, functions, compared, moved = [], 0, 0, 0
     try:
-        with ProcessPoolExecutor(jobs) as pool:
+        with limits.pool(jobs) as pool:
             for name in units:
                 found, *numbers = unit(name, pool)
                 wrong += found

@@ -333,6 +333,8 @@ def main(argv=None) -> int:
     ap.add_argument("--json", action="store_true",
                     help="with every value, its priority, neighbours and blocks")
     from gruntz.graph import trial
+    from gruntz.tool import limits
+    limits.options(ap)
     trial.option(ap, "read the function as a trial has it")
     args = trial.parse(ap, argv)
     from gruntz.walls.diagnose import _locate

@@ -83,12 +83,13 @@ def streams(unit: str, folder: Path, source: Path, flags: list[str],
 
 
 def compiled(front: Front, counts: dict, search: bool = False, ask: bool = False,
-             beside: dict[str, Path] | None = None) -> tuple[bytes, str]:
+             beside: dict[str, Path] | None = None, log=None) -> tuple[bytes, str]:
     """(the unit's object with these counts told, what the back end printed).
     With `search` a function has a list of counts and is compiled with each;
     with `ask` the back end prints the names in front whose keys it reads.
     `beside` is what the back end finds beside itself, {name: file}, in place of
-    its library (gruntz.walls.inline_trace has one that traces)."""
+    its library (gruntz.walls.inline_trace has one that traces), and `log` what
+    that one writes (gruntz.tool.limits)."""
     from gruntz.core import slots
     from gruntz.graph.cc import coff_defect, stabilise
     from gruntz.tool import ToolError, cl
@@ -108,7 +109,7 @@ def compiled(front: Front, counts: dict, search: bool = False, ask: bool = False
     line = [f"-Fo{winepath(out)}" if word.startswith("-Fo") else word for word in line]
     with slots.hold():
         boot()                  # the server may have gone while this one waited
-        output, rc = run(cl.clocked(line), cwd=place, success=out)
+        output, rc = run(cl.clocked(line), cwd=place, log=log)
     data = stabilise(out.read_bytes()) if out.is_file() else b""
     if defect := coff_defect(data):
         raise ToolError(f"{front.unit}: the told c2.exe made no object ({defect}, rc={rc}):\n"

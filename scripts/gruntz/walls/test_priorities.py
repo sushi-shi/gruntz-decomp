@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from gruntz.tool import ToolError
+from gruntz.tool.wine import Stopped
 from gruntz.walls import inline_trace, priorities, register_trace
 from gruntz.walls.copies import Copy, Lost, survived
 from gruntz.walls.semdiff import Line
@@ -93,6 +94,15 @@ class Crashes(unittest.TestCase):
 
     def test_a_run_without_a_crash_is_made_once(self):
         survived((None, [Copy(own=number) for number in range(16)]), self.runs(set()))
+        self.assertEqual(self.sizes, [16])
+
+    def test_a_limit_is_no_crash(self):
+        def stopped(task):
+            self.sizes.append(len(task[1]))
+            raise Stopped("the time limit")
+        self.sizes = []
+        with self.assertRaises(Stopped):
+            survived((None, [Copy(own=number) for number in range(16)]), stopped)
         self.assertEqual(self.sizes, [16])
 
     def test_what_crashed_is_never_the_nearest(self):

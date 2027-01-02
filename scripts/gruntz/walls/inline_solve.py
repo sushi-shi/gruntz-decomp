@@ -863,6 +863,8 @@ def main(argv=None) -> int:
     ap.add_argument("--cost", action="append", default=[], metavar="TEXT:CB")
     ap.add_argument("--json", action="store_true")
     from gruntz.graph import trial
+    from gruntz.tool import limits
+    limits.options(ap)
     trial.option(ap, "solve the function as a trial has it")
     args = trial.parse(ap, argv)
     if args.tries and (args.check or args.check_all or args.refresh):

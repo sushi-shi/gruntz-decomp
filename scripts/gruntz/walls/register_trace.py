@@ -308,6 +308,8 @@ def main(argv=None) -> int:
                     help="also show each block's contribution to priority (implies --colors)")
     ap.add_argument("--json", action="store_true")
     from gruntz.graph import trial
+    from gruntz.tool import limits
+    limits.options(ap)
     trial.option(ap, "trace a trial")
     args = trial.parse(ap, argv)
     colors = args.colors or args.blocks

@@ -203,6 +203,19 @@ own files, checked against the trial's object, and the traces are checked
 against it too. `diagnose` leaves the `prior:` line out: a review is of the
 tree's body.
 
+### Limits of a traced compile
+
+`register-trace`, `stack-trace`, `inline-trace`, `inline-budget`, `inline-solve`,
+`inline-reach`, `keys` and `priorities` stop a compile whose trace reaches
+256 MB (`--trace-limit MB`) or that runs for 300 seconds (`--time-limit SECONDS`);
+`gruntz names-in-front`, which traces nothing, one that runs for 1,200. The
+largest trace of a unit has 7 MB. The message names the limit that was reached,
+and nothing of the trace is shown. Ctrl-C, SIGTERM, SIGHUP or an error ends the
+compilers that the command started and removes their traces. After a SIGKILL
+the kernel's own limits end the compiler, but its trace, of at most 64 MB more
+than the limit, stays in `build/`. All of this holds for a script of your own
+that traces through `gruntz.walls.inline_trace` too.
+
 ### The whole function
 
 `gruntz walls diff <fn>` lists every instruction of both sides, aligned, from

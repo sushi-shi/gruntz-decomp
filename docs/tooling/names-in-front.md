@@ -93,8 +93,9 @@ on functions that were below 100 before.
   kept in `build/told/trial/<unit>.json` and used again as long as the unit's
   source, the headers it reads, its flags and its retail object are the same.
   The table is written when the last unit is done. `-j N` sets how many
-  compiles run at a time.
-  Nothing else stays on the disk.
+  compiles run at a time. Nothing else stays on the disk.
+- **One compile has 1,200 seconds.** One that takes longer is stopped and the command ends
+  with a message; `--time-limit SECONDS` raises it.
 
 `--state-drops` reads `docs/todos/state-drops.tsv` and
 `docs/todos/syntactic-recovery.tsv` and says for each function whether a count

@@ -20,7 +20,8 @@ GRUNTZ_C2_TRACE is set. The hooks re-execute the instructions they
 displace, so the traced compile must emit the unit's build object byte for
 byte, up to the TimeDateStamp and the per-compile number in anonymous-namespace
 names (compared structurally, without file offsets); a trace whose object
-differs is refused.
+differs is refused. So is one that its limits cut off: `--trace-limit` and
+`--time-limit` raise them (gruntz.tool.limits).
 
 Per root (every function the pass visits, in compile order) the trace
 records its front-end cost `cb` and, per candidate call site in tuple order,
@@ -154,6 +155,16 @@ def decided(place: Path, **decisions: list[tuple]) -> dict[str, str]:
     return env
 
 
+def whole(log: Path) -> str:
+    """The text of a trace that the shim has written to its end."""
+    if not log.is_file():
+        raise ValueError("the traced compiler wrote no log")
+    text = log.read_text(encoding="latin1")
+    if not text.endswith("end\n"):
+        raise ValueError(f"the trace {log.name} is truncated: it has no end record")
+    return text
+
+
 def compile_traced(src: Path, flags: list[str], out: Path,
                    rules: list[str] | None = None, *, told: dict | None = None,
                    function: str | None = None, changed: dict[str, str] | None = None,
@@ -165,14 +176,13 @@ def compile_traced(src: Path, flags: list[str], out: Path,
     `rules` (shim rule lines: root, owner, callee, occurrence, E|K) force
     those inline decisions, `changed` (of `decided`) others of `function`. Every
     other trace observes a normal compile."""
-    from gruntz.tool import cl
+    from gruntz.tool import cl, limits
     from gruntz.tool.wine import winepath
 
     if rules is not None and any(records.values()):
         raise ValueError("allocation tracing requires an unmodified inline pass")
     c2 = overlay(told)
     log = out.with_suffix(".trace")
-    log.unlink(missing_ok=True)
     if records.get("colors"):
         records["registers"] = True             # they close the record of a function
     env = {"GRUNTZ_C2_TRACE": winepath(log), **settings_for(**records), **(changed or {})}
@@ -182,11 +192,9 @@ def compile_traced(src: Path, flags: list[str], out: Path,
         rule_file = out.with_suffix(".rules")
         rule_file.write_text("".join(f"{line}\n" for line in rules))
         env["GRUNTZ_C2_FORCE"] = winepath(rule_file)
-    with settings(env):
-        cl.compile(src, out, [*flags, f"/B2{winepath(c2)}"])
-    if not log.is_file():
-        raise ValueError("the traced c2.exe wrote no log")
-    return log.read_text(encoding="latin1")
+    with limits.trace(log) as bounded, settings(env):
+        cl.compile(src, out, [*flags, f"/B2{winepath(c2)}"], log=bounded)
+        return whole(log)
 
 
 def _fields(words: list[str]) -> dict[str, str]:
@@ -511,6 +519,8 @@ def main(argv=None) -> int:
                     help="the list of functions by the place of their bodies, "
                          "which decides their order in the object")
     from gruntz.graph import trial
+    from gruntz.tool import limits
+    limits.options(ap)
     trial.option(ap, "trace a trial (without --root, the roots that decide "
                      "otherwise than the tree's)")
     args = trial.parse(ap, argv)

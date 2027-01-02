@@ -132,6 +132,8 @@ def main(argv=None) -> int:
     ap.add_argument("--root", help="only functions whose mangled name contains TEXT")
     ap.add_argument("--json", action="store_true", help="include slot interference sets")
     from gruntz.graph import trial
+    from gruntz.tool import limits
+    limits.options(ap)
     trial.option(ap, "trace a trial")
     args = trial.parse(ap, argv)
 

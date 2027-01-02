@@ -10,13 +10,16 @@ Callers above tool/ never see wine.
 
 from __future__ import annotations
 
+import contextlib
 import os
 import shutil
 import signal
 import struct
 import subprocess
 import tempfile
+import time
 from pathlib import Path
+from typing import Callable, NamedTuple
 
 from gruntz.core.paths import dxsdk_dir, msvc_dir
 from gruntz.tool import ToolError
@@ -179,9 +182,96 @@ def shutdown_wineserver() -> None:
         subprocess.run([ws, "-k"], check=False)
 
 
+class Stopped(ToolError):
+    """A program was ended at a limit: what it made is not whole."""
+
+
+class Log(NamedTuple):
+    """A file that a program writes as long as it runs, and its limit in bytes."""
+    path: Path
+    most: int
+
+    def full(self) -> bool:
+        return self.path.is_file() and self.path.stat().st_size >= self.most
+
+
+#: Between two looks at the size of a log, in seconds.
+PAUSE = 0.25
+#: What the kernel lets a program with a log have more than the limits here: bytes
+#: of a file, which can be the object too, and seconds of the processor. It ends
+#: one whose Python was killed and looks at nothing any more.
+MORE_BYTES, MORE_SECONDS = 64 << 20, 30
+
+#: {process group: its log} of every program that was started here and has not
+#: been seen to end. The first process of a group gives it its number.
+_running: dict[int, Log | None] = {}
+_starting = False
+_asked: Callable[[], None] | None = None
+
+
+def when_started(do: Callable[[], None]) -> None:
+    """`do` now or, while a program is being started, as soon as `_end` can end
+    it. For a handler of signals."""
+    global _asked
+    if _starting:
+        _asked = do
+    else:
+        do()
+
+
+def _started() -> None:
+    global _asked, _starting
+    _starting = False
+    do, _asked = _asked, None
+    if do:
+        do()
+
+
+def _end(group: int) -> None:
+    """End a program with every process that it started, CL.EXE and c2.exe too:
+    Wine leaves them in its process group. Returns when none of them runs."""
+    for _ in range(250):
+        try:
+            os.killpg(group, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            return
+        with contextlib.suppress(ChildProcessError):
+            os.waitpid(group, os.WNOHANG)
+        time.sleep(0.02)
+
+
+def end_started() -> None:
+    """End every program that this process is running, and remove their logs."""
+    for group, log in list(_running.items()):
+        _end(group)
+        if log is not None:
+            log.path.unlink(missing_ok=True)
+
+
+def _bounded(argv: list[str], log: Log, timeout: float) -> list[str]:
+    """`argv` under limits that the kernel keeps. A limit of the caller that is
+    lower stays. `ulimit -f` counts in 512 bytes."""
+    script = ('ulimit -f "$1" 2>/dev/null; ulimit -t "$2" 2>/dev/null; '
+              'shift 2; exec "$@"')
+    return ["sh", "-c", script, "bounded",
+            str((log.most + MORE_BYTES) // 512), str(int(timeout) + MORE_SECONDS), *argv]
+
+
+def _wait(proc: subprocess.Popen, timeout: float, log: Log | None) -> bool:
+    """Whether the program ended by itself, before a limit."""
+    last = time.monotonic() + timeout
+    while proc.poll() is None:
+        left = last - time.monotonic()
+        if left <= 0 or log is not None and log.full():
+            return False
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            proc.wait(left if log is None else min(left, PAUSE))
+    return True
+
+
 def run(argv: list[str], *, cwd: Path | None = None,
         timeout: float | None = None,
-        success: Path | None = None) -> tuple[str, int]:
+        success: Path | None = None, log: Log | None = None) -> tuple[str, int]:
     """Run one wine tool hang-proof; return (combined output, returncode).
 
     Wine intermittently leaves a finished-but-unreaped grandchild
@@ -190,30 +280,55 @@ def run(argv: list[str], *, cwd: Path | None = None,
     temp FILE, the tool in its own process group, a bounded wait; on a stall
     SIGKILL the group and let `success` (the artifact the caller expects)
     decide the verdict.
+
+    `Stopped` when the time is over without `success`, or when `log`, a file
+    that the tool keeps, reaches its limit. With a `log` no artifact decides:
+    c2.exe opens its object long before it ends. Whatever ends this function
+    early ends the tool and all that it started.
     """
+    global _starting
     os.environ.setdefault("WINEDEBUG", "fixme-all,err-kerberos")
     ensure_wineserver()
     if timeout is None:
         timeout = float(os.environ.get("GRUNTZ_WINE_TIMEOUT", "300"))
+    proc = None
     with tempfile.TemporaryFile() as logf:
         try:
-            proc = subprocess.Popen(argv, cwd=str(cwd) if cwd else None,
-                                    stdin=subprocess.DEVNULL, stdout=logf,
-                                    stderr=subprocess.STDOUT,
-                                    start_new_session=True)
-        except FileNotFoundError as e:
-            raise ToolError(f"{argv[0]} not found on PATH - run inside "
-                            "`nix develop`") from e
-        try:
-            proc.wait(timeout=timeout)
-            rc = proc.returncode
-        except subprocess.TimeoutExpired:
+            _starting = True
             try:
-                os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
-            except (ProcessLookupError, PermissionError):
-                pass
-            proc.wait()
-            rc = 0 if success is not None and success.exists() else 1
+                proc = subprocess.Popen(argv if log is None else _bounded(argv, log, timeout),
+                                        cwd=str(cwd) if cwd else None,
+                                        stdin=subprocess.DEVNULL, stdout=logf,
+                                        stderr=subprocess.STDOUT,
+                                        start_new_session=True)
+                _running[proc.pid] = log
+            except FileNotFoundError as e:
+                raise ToolError(f"{argv[0]} not found on PATH - run inside "
+                                "`nix develop`") from e
+            finally:
+                _started()
+            if _wait(proc, timeout, log):
+                rc = proc.returncode
+            else:
+                _end(proc.pid)
+                proc.wait()
+                done = log is None and success is not None and success.exists()
+                rc = 0 if done else None
+        except BaseException:
+            if proc is not None:
+                _end(proc.pid)
+            raise
+        finally:
+            if proc is not None:
+                _running.pop(proc.pid, None)
+        if log is not None and log.full():
+            raise Stopped(f"{log.path.name} reached the limit of {log.most / 2**20:.3g} MB and the "
+                          "compile was stopped: a trace that is cut off answers nothing. "
+                          "`--trace-limit MB` or GRUNTZ_TRACE_LIMIT raises the limit")
+        if rc is None:
+            raise Stopped(f"stopped after {timeout:g} s, the time limit of one compile. "
+                          "`--time-limit SECONDS` of a command that has it, or "
+                          "GRUNTZ_WINE_TIMEOUT, raises the limit")
         logf.seek(0)
         return logf.read().decode("utf-8", "replace"), rc
 

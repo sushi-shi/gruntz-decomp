@@ -161,4 +161,13 @@ def main(argv=None) -> int:
     mod = importlib.import_module(_SUBS[argv[0]])
     sys.argv = [f"gruntz walls {argv[0]}", *argv[1:]]
     entry = mod.sweep_main if argv[0] == "semsweep" else mod.main
-    return entry(argv[1:])
+    from gruntz.tool import limits, wine
+    try:
+        with limits.ended_by_signals():
+            return entry(argv[1:])
+    except wine.Stopped as error:
+        print(f"[{argv[0]}] {error}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        print(f"[{argv[0]}] stopped", file=sys.stderr)
+        return 130

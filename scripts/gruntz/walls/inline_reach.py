@@ -260,8 +260,8 @@ def _reach_row(job: tuple[str, int, int]) -> dict:
 
 def reach_all(jobs: int, max_rules: int, width: int) -> int:
     """`reach` over every claimed function whose MAX is below 100."""
-    from concurrent.futures import ProcessPoolExecutor
     from gruntz.core.paths import CONFIG
+    from gruntz.tool import limits
 
     rows = []
     for line in (CONFIG / "match_baseline.tsv").read_text().splitlines():
@@ -273,7 +273,7 @@ def reach_all(jobs: int, max_rules: int, width: int) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / "all.jsonl"
     verdicts: Counter = Counter()
-    with out.open("w") as sink, ProcessPoolExecutor(jobs) as pool:
+    with out.open("w") as sink, limits.pool(jobs) as pool:
         for report in pool.map(_reach_row, [(rva, max_rules, width) for rva in rows]):
             sink.write(json.dumps(report) + "\n")
             sink.flush()
@@ -293,6 +293,8 @@ def main(argv=None) -> int:
     ap.add_argument("--max-rules", type=int, default=24)
     ap.add_argument("--width", type=int, default=8, help="candidate rules compiled per round")
     ap.add_argument("--json", action="store_true")
+    from gruntz.tool import limits
+    limits.options(ap)
     args = ap.parse_args(argv)
     if args.all:
         return reach_all(args.jobs, args.max_rules, args.width)
