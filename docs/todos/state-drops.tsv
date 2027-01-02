@@ -144,7 +144,7 @@ rva	unit	function	lost_max	cur	cause
 0x02ab80	compconai	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z	100.0000	97.7232	the count: GetCurLocation() for the tile; exact with an odd number of names more (1, 3, 5, 7, 9)
 0x0d0b30	play	?DrawCursor@CPlay@@IAEHPAVCVirtPage@@@Z	100.0000	99.9755	the score it had; exact with 32 names in front
 0x077df0	gruntmgr	?GetClosestEnemyGrunt@CGruntMgr@@QAEPAVCGrunt@@PAV2@@Z	100.0000	99.9806	the score it had; exact with 8 names in front
-0x04b370	grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	99.9293	0.0000	the count: for the refresh lane. The unedited function reads 0.00 on main too since the globals landing (ec427bc69) moved declarations in front of it; on the tree before, the edited form read 99.9623 and the old one 99.9293
+0x04b370	grunt	?SetFinalDestination@CGrunt@@QAEHUtagPOINT@@HHHH@Z	99.9623	99.9458	the count of names: 0.00 on main 6dd7808a9, 99.9458 with the two CPoint by value on top of it; its peak is 99.9623; abs(deltaX) > abs(deltaY) is ordered by a hash of the two names
 0x07e9f0	gruntindicatorlogic	?Idle@CGruntSelectedSprite@@QAEHXZ	100.0000	81.8182	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 238 to 248 more names made
 0x080410	gruntindicatorlogic	?Idle@CGruntPowerupSprite@@QAEHXZ	100.0000	89.8214	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 256 to 264 more names made
 0x0d9290	play	?RandomizePlayerAssignments@CPlay@@QAEHXZ	100.0000	99.8477	the count: for the refresh lane; CLogic::GetDispatch in place of the member, which changes nothing; exact without the row it shares with OnLButtonDown
