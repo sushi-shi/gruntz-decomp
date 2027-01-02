@@ -331,6 +331,6 @@ def main(argv=None) -> int:
     if args.json:
         print(json.dumps(dict(unit=args.unit, roots=roots), indent=1))
         return 0
-    print(f"{args.unit}  verified against the build object")
+    print(f"{args.unit}  verified against an untraced compile")
     _print(roots, args.blocks)
     return 0

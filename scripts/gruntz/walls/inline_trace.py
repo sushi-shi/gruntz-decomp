@@ -343,21 +343,31 @@ def _input_key(src: Path) -> str:
 def verified_compile(unit: str, out: Path, *,
                      registers: bool = False, stack: bool = False,
                      colors: bool = False) -> tuple[str, Path, list[str], Path]:
-    """Return a trace and its inputs only when the build object is reproduced."""
+    """(the trace, the source, its flags, the object it was compared with): the
+    traced compile has to make the object of the build, or, where the tree is
+    newer than that, what an untraced compile of the tree makes."""
     from gruntz import graph, names_in_front
+    from gruntz.names_in_front.compiler import flag
+    from gruntz.tool import cl
 
     src, flags = unit_source(unit)
     expected = REPO / graph.BASE_DIR / f"{unit}.obj"
     command = "stack-trace" if stack else "register-trace" if registers or colors else "inline-trace"
-    if not expected.is_file():
-        raise SystemExit(f"{command}: {expected} missing - run `gruntz build` first")
     out.parent.mkdir(parents=True, exist_ok=True)
+    told = names_in_front.told(unit)
     text = compile_traced(src, flags, out, registers=registers, stack=stack, colors=colors,
-                          told=names_in_front.told(unit))
-    if _comparable(out.read_bytes()) != _comparable(expected.read_bytes()):
-        raise SystemExit(f"{command}: the traced object differs from {expected}. "
-                         f"Rebuild with `gruntz match {unit}` before tracing.")
-    return text, src, flags, expected
+                          told=told)
+    made = _comparable(out.read_bytes())
+    if expected.is_file() and made == _comparable(expected.read_bytes()):
+        return text, src, flags, expected
+    plain = out.with_suffix(".plain.obj")
+    cl.compile(src, plain, [*flags, *flag(told)])
+    if made != _comparable(plain.read_bytes()):
+        raise SystemExit(f"{command}: the traced object differs from an untraced compile of "
+                         f"{src.name}")
+    print(f"[{command}] {unit} or a header of it is newer than the build; this is the tree "
+          "as it stands", file=sys.stderr)
+    return text, src, flags, plain
 
 
 def trace_unit(unit: str) -> dict:

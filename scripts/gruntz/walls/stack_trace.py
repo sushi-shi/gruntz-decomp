@@ -157,7 +157,7 @@ def main(argv=None) -> int:
     if args.json:
         print(json.dumps(dict(unit=args.unit, roots=roots), indent=1))
     else:
-        print(f"{args.unit}  verified against the build object")
+        print(f"{args.unit}  verified against an untraced compile")
         for root in roots:
             _print(root)
     return 0

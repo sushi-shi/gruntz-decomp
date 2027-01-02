@@ -8,6 +8,8 @@ A trial (`--try`) replaces files of the tree, for this compile only:
     include/A/B.h=FILE         a header, in any unit that includes it
     src/A/B.cpp=FILE,include/A/B.h=FILE
                                several at once
+    FOLDER                     every file below its include/ and src/ that is not
+                               the tree's, such as another worktree
     51421:53236=FUNCTION       the unit as it is, with other counts of names told
                                for one function (docs/tooling/names-in-front.md)
 
@@ -40,6 +42,8 @@ from typing import NamedTuple
 from gruntz import graph
 from gruntz.core.paths import BUILD, REPO
 
+#: What a folder can replace.
+SOURCES = (".h", ".hpp", ".inl", ".cpp", ".c")
 #: Scratch of `--try`; a run removes its own.
 SCRATCH = BUILD / "try"
 
@@ -70,6 +74,9 @@ def variant(text: str) -> Variant:
         if sep and place.replace(":", "", 1).isdigit():
             told.update(parsed(part))
             continue
+        if not sep and place and Path(place).is_dir():
+            files.update(differing(Path(place)))
+            continue
         if not sep:
             if source or not place:
                 raise ValueError(f"{text!r} names two sources for one unit")
@@ -87,6 +94,23 @@ def variant(text: str) -> Variant:
                              "tree under include/ or src/")
         files[where.as_posix()] = Path(path)
     return Variant(text, source, files, told)
+
+
+def differing(folder: Path) -> dict[str, Path]:
+    """{path in the tree: the file of `folder`} for every source and header below
+    its include/ and src/ that the tree has otherwise or not at all."""
+    import filecmp
+    found = {}
+    for top in ("include", "src"):
+        for path in sorted((folder / top).rglob("*")):
+            place = path.relative_to(folder)
+            ours = REPO / place
+            if path.suffix.lower() in SOURCES and path.is_file() and not (
+                    ours.is_file() and filecmp.cmp(path, ours, shallow=False)):
+                found[place.as_posix()] = path
+    if not found:
+        raise ValueError(f"{folder} has no file below include/ or src/ that is not the tree's")
+    return found
 
 
 class Built(NamedTuple):
@@ -280,7 +304,8 @@ def _argument(text: str) -> Variant:
 #: The text of every verb's `--try`.
 HELP = ("compile FILE in place of the unit's source, or PLACE=FILE (such as "
         "include/Gruntz/Foo.h=/tmp/Foo.h) in place of a file of the tree; a comma "
-        "joins several files into one trial. NAMES:MADE=FUNCTION tells the "
+        "joins several files into one trial. FOLDER stands for every file below its "
+        "include/ and src/ that is not the tree's, such as another worktree. NAMES:MADE=FUNCTION tells the "
         "compiler other counts of names for one function. Neither the tree nor "
         "the build changes. Repeat it to compare trials")
 

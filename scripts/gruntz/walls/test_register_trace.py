@@ -139,18 +139,33 @@ class Requests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 register_trace.parse(text)
 
-    def test_refuses_different_object_before_returning_trace(self):
+    def verified(self, traced: bytes, built: bytes, untraced: bytes):
+        """What `verified_compile` answers for these three objects."""
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
-            (directory / "sample.obj").write_bytes(b"built")
-            traced = directory / "traced.obj"
-            traced.write_bytes(b"changed")
+            (directory / "sample.obj").write_bytes(built)
+            out = directory / "traced.obj"
+            out.write_bytes(traced)
             with patch("gruntz.graph.BASE_DIR", directory), \
                     patch.object(inline_trace, "unit_source", return_value=(Path("s.cpp"), [])), \
                     patch.object(inline_trace, "compile_traced", return_value=SAMPLE), \
-                    patch.object(inline_trace, "_comparable", side_effect=lambda obj: obj):
-                with self.assertRaisesRegex(SystemExit, "traced object differs"):
-                    inline_trace.verified_compile("sample", traced, registers=True)
+                    patch("gruntz.tool.cl.compile",
+                          lambda _src, place, _flags: place.write_bytes(untraced)), \
+                    patch.object(inline_trace, "_comparable", side_effect=lambda obj: obj), \
+                    contextlib.redirect_stderr(io.StringIO()) as said:
+                _text, _src, _flags, against = inline_trace.verified_compile(
+                    "sample", out, registers=True)
+                return against.name, said.getvalue()
+
+    def test_refuses_different_object_before_returning_trace(self):
+        with self.assertRaisesRegex(SystemExit, "traced object differs"):
+            self.verified(b"changed", b"built", b"plain")
+
+    def test_a_tree_newer_than_the_build_is_compared_with_an_untraced_compile(self):
+        self.assertEqual(self.verified(b"new", b"new", b"unused"), ("sample.obj", ""))
+        name, said = self.verified(b"new", b"old", b"new")
+        self.assertEqual(name, "traced.plain.obj")
+        self.assertIn("newer than the build", said)
 
 
 @unittest.skipUnless(os.environ.get("MSVC_DIR"), "requires the pinned VC5 environment")

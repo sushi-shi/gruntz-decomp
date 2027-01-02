@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import io
 import json
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -38,6 +39,24 @@ class Options(unittest.TestCase):
     def test_a_count_is_a_number(self):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             parsed("--count", "-4")
+
+
+class Folders(unittest.TestCase):
+    def test_every_file_that_is_not_the_trees(self):
+        with tempfile.TemporaryDirectory() as work:
+            tree, other = Path(work) / "tree", Path(work) / "other"
+            for root, files in ((tree, {"include/A.h": "a", "src/B.cpp": "b"}),
+                                (other, {"include/A.h": "a", "include/New.h": "n",
+                                         "src/B.cpp": "b2", "src/notes.txt": "x"})):
+                for place, text in files.items():
+                    (root / place).parent.mkdir(parents=True, exist_ok=True)
+                    (root / place).write_text(text)
+            with mock.patch.object(trial, "REPO", tree):
+                found = trial.variant(str(other))
+                self.assertEqual(found.files, {
+                    "include/New.h": other / "include/New.h", "src/B.cpp": other / "src/B.cpp"})
+                with self.assertRaisesRegex(ValueError, "no file"):
+                    trial.variant(str(tree))
 
 
 class Counts(unittest.TestCase):
