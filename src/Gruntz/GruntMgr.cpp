@@ -1675,10 +1675,8 @@ done:
 RVA(0x0006f2f0, 0x5248)
 CDirection CGruntMgr::FindDetourStep(
     CGrunt* grunt,
-    i32 goalX,
-    i32 goalY,
-    i32 unusedX,
-    i32 unusedY,
+    CPoint goal,
+    CPoint unused,
     GruntDirection dir,
     CPoint* pCell,
     i32* pFlags
@@ -1686,7 +1684,7 @@ CDirection CGruntMgr::FindDetourStep(
     CPoint ySide;
     CPoint xSide;
     i32 sideY;
-    if (grunt->GetFinalDestination() == CPoint(goalX, goalY)) {
+    if (grunt->GetFinalDestination() == goal) {
         return None;
     }
     i32 blockedMask = grunt->m_blockedMask | IDX(CELL_FLAG_OCCUPIED);
@@ -1695,13 +1693,13 @@ CDirection CGruntMgr::FindDetourStep(
     i32 passableMask = grunt->m_passableMask;
     switch (dir) {
         case DIR_NORTH:
-            if (grunt->GetFinalDestination().x < goalX) {
+            if (grunt->GetFinalDestination().x < goal.x) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
                 TRY_DETOUR_STEP(lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 return None;
-            } else if (grunt->GetFinalDestination().x > goalX) {
+            } else if (grunt->GetFinalDestination().x > goal.x) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1716,13 +1714,13 @@ CDirection CGruntMgr::FindDetourStep(
             }
             break;
         case DIR_SOUTH:
-            if (grunt->GetFinalDestination().x < goalX) {
+            if (grunt->GetFinalDestination().x < goal.x) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX - TILE_SIZE_PX, lastY, W);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 return None;
-            } else if (grunt->GetFinalDestination().x > goalX) {
+            } else if (grunt->GetFinalDestination().x > goal.x) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX + TILE_SIZE_PX, lastY, E);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
@@ -1737,13 +1735,13 @@ CDirection CGruntMgr::FindDetourStep(
             }
             break;
         case DIR_EAST:
-            if (grunt->GetFinalDestination().y < goalY) {
+            if (grunt->GetFinalDestination().y < goal.y) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 return None;
-            } else if (grunt->GetFinalDestination().y > goalY) {
+            } else if (grunt->GetFinalDestination().y > goal.y) {
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
@@ -1758,13 +1756,13 @@ CDirection CGruntMgr::FindDetourStep(
             }
             break;
         case DIR_WEST:
-            if (grunt->GetFinalDestination().y < goalY) {
+            if (grunt->GetFinalDestination().y < goal.y) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 return None;
-            } else if (grunt->GetFinalDestination().y > goalY) {
+            } else if (grunt->GetFinalDestination().y > goal.y) {
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1779,8 +1777,8 @@ CDirection CGruntMgr::FindDetourStep(
             }
             break;
         case DIR_NORTHEAST: {
-            i32 deltaY = goalY - grunt->GetFinalDestination().y;
-            i32 deltaX = grunt->GetFinalDestination().x - goalX;
+            i32 deltaY = goal.y - grunt->GetFinalDestination().y;
+            i32 deltaX = grunt->GetFinalDestination().x - goal.x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY - TILE_SIZE_PX, NW);
@@ -1803,8 +1801,8 @@ CDirection CGruntMgr::FindDetourStep(
             break;
         }
         case DIR_SOUTHEAST: {
-            i32 deltaY = grunt->GetFinalDestination().y - goalY;
-            i32 deltaX = grunt->GetFinalDestination().x - goalX;
+            i32 deltaY = grunt->GetFinalDestination().y - goal.y;
+            i32 deltaX = grunt->GetFinalDestination().x - goal.x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX - TILE_SIZE_PX, lastY + TILE_SIZE_PX, SW);
@@ -1827,8 +1825,8 @@ CDirection CGruntMgr::FindDetourStep(
             break;
         }
         case DIR_NORTHWEST: {
-            i32 deltaY = goalY - grunt->GetFinalDestination().y;
-            i32 deltaX = goalX - grunt->GetFinalDestination().x;
+            i32 deltaY = goal.y - grunt->GetFinalDestination().y;
+            i32 deltaX = goal.x - grunt->GetFinalDestination().x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY - TILE_SIZE_PX, N);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY - TILE_SIZE_PX, NE);
@@ -1851,8 +1849,8 @@ CDirection CGruntMgr::FindDetourStep(
             break;
         }
         case DIR_SOUTHWEST: {
-            i32 deltaY = grunt->GetFinalDestination().y - goalY;
-            i32 deltaX = goalX - grunt->GetFinalDestination().x;
+            i32 deltaY = grunt->GetFinalDestination().y - goal.y;
+            i32 deltaX = goal.x - grunt->GetFinalDestination().x;
             if (deltaX < deltaY) {
                 TRY_DETOUR_STEP(lastX, lastY + TILE_SIZE_PX, S);
                 TRY_DETOUR_DIAGONAL(lastX + TILE_SIZE_PX, lastY + TILE_SIZE_PX, SE);

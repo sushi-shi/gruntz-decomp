@@ -92,7 +92,7 @@ thunk	gruntmgr	0x06bea0	?PickGruntAtWorldPoint@CGruntMgr@@QAEPAVCGrunt@@HHPAH0H@
 thunk	gruntmgr	0x06c130	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z	-	-	$at$V2iLKu6Z	the original name
 thunk	gruntmgr	0x06d300	?StepOffTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z	-	-	$at$mh4idc71	the original name
 thunk	gruntmgr	0x06e800	?MoveUnitTo@CGruntMgr@@QAEHHHHHH@Z	-	-	$at$EwPHB4aB	the original name
-thunk	gruntmgr	0x06f2f0	?FindDetourStep@CGruntMgr@@QAE?AVCDirection@@PAVCGrunt@@HHHHW4GruntDirection@@PAVCPoint@@PAH@Z	-	-	$at$30PgN50Y	the original name
+thunk	gruntmgr	0x06f2f0	?FindDetourStep@CGruntMgr@@QAE?AVCDirection@@PAVCGrunt@@VCPoint@@1W4GruntDirection@@PAV4@PAH@Z	-	-	$at$30PgN50Y	the original name
 thunk	gruntmgr	0x075a40	?CellFlagsAt@CMapMgr@@QAEHHH@Z	-	-	$at$30PgN50u	the original name
 thunk	gruntmgr	0x075a90	?IsCellPassable@@YAHHHH@Z	-	-	$at$w83NMc9w	the original name
 thunk	gruntmgr	0x075af0	?FindGruntAtPoint@CGruntMgr@@QAEPAVCGrunt@@HHPAH0H@Z	-	-	$at$5bggFB02	the original name

@@ -250,10 +250,8 @@ public:
 
     CDirection FindDetourStep(
         CGrunt* grunt,
-        i32 goalX,
-        i32 goalY,
-        i32 unusedX,
-        i32 unusedY,
+        CPoint goal,
+        CPoint unused,
         GruntDirection dir,
         CPoint* pCell,
         i32* pFlags

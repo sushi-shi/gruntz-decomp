@@ -33,7 +33,7 @@ rva	unit	function	before	after	member	verdict	evidence
 0x046850	effectlogic	?Particlez@@YAHPAVCDynamic@@@Z	-	CParticlez	-	refuted	the free form fits its slot of the jump table (chance 1.26%), a logic function that SerialObjectFactory registers
 0x046990	effectlogic	?Explosion@@YAHPAVCDynamic@@@Z	-	CParticlez	-	refuted	the free form fits its slot of the jump table (chance 0.40%), a logic function that SerialObjectFactory registers
 0x05baf0	gruntbehavior	?Grunt@@YAHPAVCDynamic@@@Z	-	CGrunt	-	refuted	the free form fits its slot of the jump table (chance 0.57%), a logic function that SerialObjectFactory registers
-0x06f2f0	gruntmgr	?FindDetourStep@CGruntMgr@@QAE?AVCDirection@@PAVCGrunt@@HHHHW4GruntDirection@@PAVCPoint@@PAH@Z	CGruntMgr	CGrunt	CGruntMgr::FindDetourStep	proven	landed by lane a5: retail has none of the delays cl gives a __stdcall body
+0x06f2f0	gruntmgr	?FindDetourStep@CGruntMgr@@QAE?AVCDirection@@PAVCGrunt@@VCPoint@@1W4GruntDirection@@PAV4@PAH@Z	CGruntMgr	CGrunt	CGruntMgr::FindDetourStep	proven	landed by lane a5: retail has none of the delays cl gives a __stdcall body
 0x075a90	gruntmgr	?IsCellPassable@@YAHHHH@Z	CMapMgr	CGruntzMgr	-	open	cdecl inline of a header, called from FindDetourStep alone: free or static; 320 names with four signatures, free and in four classes, give nothing that reads well
 0x07db20	gruntindicatorlogic	?GruntSelectedSprite@@YAHPAVCDynamic@@@Z	-	CGruntSelectedSprite	-	refuted	the free form fits its slot of the jump table (chance 0.89%), a logic function that SerialObjectFactory registers
 0x07dc60	gruntindicatorlogic	?GruntHealthSprite@@YAHPAVCDynamic@@@Z	-	CGruntSelectedSprite	-	refuted	the free form fits its slot of the jump table (chance 0.30%), a logic function that SerialObjectFactory registers
