@@ -61,6 +61,7 @@
   `CMiniMap::Update` (`GRUNT_IDENTITY_NONE`), `CGrunt::UpdateBrickz` and
   `CGrunt::UpdateShovelz` (`true`), `CGrunt::SetFinalDestination`
   (`BLOCKED_MASK_OWN` for the `-1` it compares), and `CActionOptions::Refresh`,
+  `CGruntzMapMgr::IsDirectPath`,
   `CActionOptions::OnMouseMove`, `CGruntPalette::Build` and
   `CGruntzStatusBar::AddSelectedTabItems` (`false` and `true`).
 - `constants --fix` writes `NULL` for an index 0 that is part of a macro's
