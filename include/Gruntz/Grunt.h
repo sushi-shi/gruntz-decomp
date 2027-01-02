@@ -578,7 +578,7 @@ public:
         m_arrivalCell = cell;
     }
 
-    POINT ToolTargetTile() {
+    CPoint ToolTargetTile() {
         return m_toolTargetTile;
     }
 
@@ -711,7 +711,7 @@ public:
     CSprite* m_wingzTimeSprite;
     CSprite* m_powerupSprite;
     b32 m_selected;
-    POINT m_unusedPx;
+    CPoint m_unusedPx;
     b32 m_busy;
     b32 m_betweenTiles;
     i32 m_playerIndex;
@@ -751,7 +751,7 @@ public:
 
     CTimer m_selectionClickResetTimer;
     CTimer m_holdTiming;
-    POINT m_arrivalTargetPx;
+    CPoint m_arrivalTargetPx;
 
     RECT m_toolAA;
     RECT m_toolAAHole;
@@ -887,7 +887,7 @@ public:
 
     CAni* m_pickupAnimation;
     i32 m_unusedSavedPair[2];
-    POINT m_toolTargetTile;
+    CPoint m_toolTargetTile;
     i32 m_health;
     i32 m_stamina;
     i32 m_toyTime;
@@ -918,7 +918,7 @@ public:
         m_arrivalAction = ARRIVAL_ACTION_NONE;
     }
     b32 m_pendingTrigger;
-    POINT m_pendingTriggerPx;
+    CPoint m_pendingTriggerPx;
     b32 m_lowStaminaCued;
     b32 m_guardCommandPending;
 
