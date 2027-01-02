@@ -97,9 +97,9 @@ class _Pass:
                 raise ValueError("inconsistent C2 block priority")
             uses.append(dict(block=index, factor=int(factor), refs=refs))
             self.terms[group] = (epoch, prior + int(factor) * refs, uses)
-            (_kind, operand), label = self.values.get(group, ((None, None), f"group {group}"))
+            (kind, operand), label = self.values.get(group, ((0, None), f"group {group}"))
             self.rounds[-1]["weighed"][group] = dict(
-                group=group, label=label, operand=operand, priority=self.terms[group][1],
+                group=group, label=label, kind=kind, operand=operand, priority=self.terms[group][1],
                 tie=None, blocks=self.terms[group][2])
             if len(self.rounds) == 1 and group in self.values:
                 self.whole[self.values[group][0]] = self.terms[group][1]

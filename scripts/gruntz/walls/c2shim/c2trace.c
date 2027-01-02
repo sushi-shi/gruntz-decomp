@@ -27,9 +27,9 @@
    GRUNTZ_C2_BLOCK names a file of lines `copy block number`: there the block
    is weighed as if it referred to so many values more; the blocks count from 1
    in the order they are weighed in.
-   GRUNTZ_C2_USE names a file of lines `copy place number`: there the references
-   of a value in a block weigh so much more; the place is the block times 10000h
-   and the number of the value's operand.
+   GRUNTZ_C2_USE names a file of lines `copy block number kind operand`: there the
+   references of a value in a block that refers to it weigh so much more; kind and
+   operand are those of its `value` record.
    All but the copy are in hex. With GRUNTZ_C2_FUNCTION only the first
    compile of the function is recorded.
 
@@ -67,11 +67,18 @@ static const unsigned char *g_root;
 #define MAX_RULES 64
 #define MAX_TURNS 4096
 
-/* A line of GRUNTZ_C2_TURN or GRUNTZ_C2_ASSIGN. */
+/* What tells a value from others (valueOf). */
+struct Value {
+    unsigned long kind;
+    unsigned long number;
+};
+
+/* A line of GRUNTZ_C2_TURN or GRUNTZ_C2_ASSIGN; one of GRUNTZ_C2_USE has a value. */
 struct Turn {
     long copy;
     unsigned long one;
     unsigned long other;
+    struct Value value;
 };
 
 struct Rule {
@@ -578,7 +585,11 @@ static int g_seenCount;
 
 static void logOperand(const unsigned char *node);
 static int isBad(const unsigned char *node);
+static const unsigned char *nameOf(const unsigned char *node);
 static int g_nodes;
+/* Of an operand's expression: its kind, and a pointer in it. */
+#define KIND(node) ((node)[8])
+#define FIELD(node, at) (*(const unsigned char *const *)((node) + (at)))
 
 /* A group points to its operand (0x417057). For a named variable,
    follow the symbol only if it points back to the same operand. */
@@ -593,13 +604,43 @@ static const char *groupName(const unsigned long *group)
     return "?";
 }
 
-/* A value the first time that a round weighs it: its number, its operand's kind
-   and number, the name of a local (4), a parameter (5) or a global (7, 8), and
-   what a value without one stands for (kind 13, +28h). */
+/* What tells a value from the others of its function in every round: its operand's
+   kind and number. All operands of kind 13 have the number 0. There it is the
+   constant that the operand stands for (+28h), or as kind 14 the key of the name
+   whose address it is. Kind 0: nothing tells it. */
+static struct Value valueOf(const unsigned long *group)
+{
+    const unsigned char *op = (const unsigned char *)*group;
+    const unsigned char *node;
+    struct Value value = { 0, 0 };
+    if (isBad(op))
+        return value;
+    value.kind = op[4];
+    value.number = *(const unsigned long *)(op + 0x1c);
+    if (op[4] != 13)
+        return value;
+    node = FIELD(op, 0x28);
+    value.kind = 0;
+    if (isBad(node))
+        return value;
+    if (KIND(node) == 7) {
+        value.kind = 13;
+        value.number = *(const unsigned long *)(node + 0x18);
+    } else if (KIND(node) <= 4 && (node = nameOf(node)) != NULL) {
+        value.kind = 14;
+        value.number = *(const unsigned long *)(node + 0x28);
+    }
+    return value;
+}
+
+/* A value the first time that a round weighs it: its group's number, what tells it
+   from others (valueOf), the name of a local (4), a parameter (5) or a global
+   (7, 8), and what a value without one stands for (kind 13, +28h). */
 static void logValue(const unsigned long *group)
 {
     const unsigned char *op = (const unsigned char *)*group;
     const unsigned char *symbol = NULL;
+    struct Value value = valueOf(group);
     int i;
     for (i = 0; i < g_seenCount; i++)
         if (g_seen[i] == group)
@@ -612,7 +653,7 @@ static void logValue(const unsigned long *group)
     else {
         if (op[4] == 4 || op[4] == 5 || op[4] == 7 || op[4] == 8)
             symbol = *(const unsigned char *const *)op;
-        fprintf(g_log, "%d %lu %s\t", op[4], *(const unsigned long *)(op + 0x1c),
+        fprintf(g_log, "%lu %lu %s\t", value.kind, value.number,
                 symbol && !isBad(symbol) ? recordName(symbol) : "?");
     }
     if (!isBad(op) && op[4] == 13) {
@@ -652,15 +693,23 @@ static unsigned long blockNumber(const unsigned long *block)
     return g_blockCount;
 }
 
-static void addUse(unsigned long *group, unsigned long block)
+/* A block that a value only passes leaves its +18h as it is, for the next block that
+   refers to it (logPriority): nothing is added there. */
+static void addUse(unsigned long *group, unsigned long block, int live)
 {
+    struct Value value;
     int i;
-    for (; group; group = (unsigned long *)group[5])
+    if (!g_useCount)
+        return;
+    for (; group; group = (unsigned long *)group[5]) {
+        if (group[4] || live && !(group[1] & 0x100000))
+            continue;
+        value = valueOf(group);
         for (i = 0; i < g_useCount; i++)
-            if (!group[4] && g_uses[i].copy == g_copy && g_uses[i].one >> 16 == block
-                && !isBad((const unsigned char *)*group)
-                && (g_uses[i].one & 0xffff) == ((const unsigned long *)*group)[7])
+            if (g_uses[i].copy == g_copy && g_uses[i].one == block && value.kind
+                && g_uses[i].value.kind == value.kind && g_uses[i].value.number == value.number)
                 group[6] += g_uses[i].other;
+    }
 }
 
 static void __cdecl countValues(const unsigned long *block, long count,
@@ -675,8 +724,8 @@ static void __cdecl countValues(const unsigned long *block, long count,
     for (i = 0; i < g_widerCount; i++)
         if (g_wider[i].copy == g_copy && g_wider[i].one == number)
             g_count += g_wider[i].other;
-    addUse(used, number);
-    addUse(live, number);
+    addUse(used, number, 0);
+    addUse(live, number, 1);
 }
 
 static void logValues(const unsigned long *group)
@@ -1072,8 +1121,6 @@ static const struct Hook g_stackHooks[] = {
    the depth, the number of leaves, sixteen bits of a hash. The hash of a
    temporary is its number (+0x1c), and that of a name its key (+0x28). */
 #define KEY(node) (*(const unsigned long *)((node) + 0xc))
-#define KIND(node) ((node)[8])
-#define FIELD(node, at) (*(const unsigned char *const *)((node) + (at)))
 #define COMPARE 0x408d58
 #define MAX_NODES 3000
 
@@ -1086,6 +1133,20 @@ static unsigned long g_resumeSort = 0x40922f;
 static int isBad(const unsigned char *node)
 {
     return (unsigned long)node < 0x10000 || IsBadReadPtr(node, 0x30);
+}
+
+/* The record of the name that an expression of kind 1 to 4 is, or NULL. */
+static const unsigned char *nameOf(const unsigned char *node)
+{
+    const unsigned char *at = FIELD(node, 0x14);
+    if (KIND(node) != 4) {
+        if (isBad(at) || at[4] == 3)
+            return NULL;
+        at = FIELD(at, 8);
+        if (!isBad(at))
+            at = FIELD(at, 0);
+    }
+    return isBad(at) ? NULL : at;
 }
 
 /* A variable: a temporary with its number, or a name with its key. */
@@ -1220,14 +1281,16 @@ static void __cdecl compareKeys(const unsigned long *saved)
         }
 }
 
-/* Lines `copy one other`, the last two in hex. */
-static int loadTurns(const char *path, struct Turn *turn, int *count)
+/* Lines `copy one other`, or `copy one other kind number`; all but the copy in hex. */
+static int loadTurns(const char *path, struct Turn *turn, int *count, int valued)
 {
     FILE *file = fopen(path, "r");
     if (!file)
         return 0;
     while (*count < MAX_TURNS
-           && fscanf(file, "%ld %lx %lx", &turn->copy, &turn->one, &turn->other) == 3) {
+           && fscanf(file, "%ld %lx %lx", &turn->copy, &turn->one, &turn->other) == 3
+           && (!valued
+               || fscanf(file, "%lx %lx", &turn->value.kind, &turn->value.number) == 2)) {
         turn++;
         ++*count;
     }
@@ -1368,15 +1431,15 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
         }
         GetEnvironmentVariable("GRUNTZ_C2_FUNCTION", g_function, sizeof g_function);
         if (GetEnvironmentVariable("GRUNTZ_C2_TURN", path, sizeof path)
-                && !loadTurns(path, g_turns, &g_turnCount)
+                && !loadTurns(path, g_turns, &g_turnCount, 0)
             || GetEnvironmentVariable("GRUNTZ_C2_ASSIGN", path, sizeof path)
-                && !loadTurns(path, g_assigned, &g_assignedCount)
+                && !loadTurns(path, g_assigned, &g_assignedCount, 0)
             || GetEnvironmentVariable("GRUNTZ_C2_WEIGH", path, sizeof path)
-                && !loadTurns(path, g_weighed, &g_weighedCount)
+                && !loadTurns(path, g_weighed, &g_weighedCount, 0)
             || GetEnvironmentVariable("GRUNTZ_C2_BLOCK", path, sizeof path)
-                && !loadTurns(path, g_wider, &g_widerCount)
+                && !loadTurns(path, g_wider, &g_widerCount, 0)
             || GetEnvironmentVariable("GRUNTZ_C2_USE", path, sizeof path)
-                && !loadTurns(path, g_uses, &g_useCount)) {
+                && !loadTurns(path, g_uses, &g_useCount, 1)) {
             fprintf(g_log, "refused unreadable list of changed decisions\n");
             fclose(g_log);
             return FALSE;

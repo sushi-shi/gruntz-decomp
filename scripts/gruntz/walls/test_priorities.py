@@ -14,7 +14,7 @@ from gruntz.walls.wholediff import align, instructions
 
 
 def value(group, priority, tie=0, **more):
-    return dict(dict(group=group, label=f"v{group}", operand=100 + group, priority=priority,
+    return dict(dict(group=group, label=f"v{group}", kind=4, operand=100 + group, priority=priority,
                      tie=tie, round=1, near=[], chosen="esi", costs={"esi": 0, "edi": 0},
                      blocks=[]), **more)
 
@@ -67,7 +67,24 @@ class Moves(unittest.TestCase):
         self.assertEqual([(b["block"], v and v["group"], by) for b, v, by in found],
                          [(1, None, 1), (2, None, 1), (2, None, -1), (1, 1, 1)])
         self.assertEqual(priorities._copy_of(blocks[1], None, -1).wider, ((2, -1),))
-        self.assertEqual(priorities._copy_of(blocks[0], weighed[1], 1).uses, ((1 << 16 | 101, 2),))
+        self.assertEqual(priorities._copy_of(blocks[0], weighed[1], 1).uses, ((1, 2, 4, 101),))
+
+    def test_no_reference_to_a_constant_that_nothing_tells_from_another(self):
+        def found(*constants):
+            weighed = {group: value(group, 8, kind=kind, operand=number, label=label, blocks=[
+                dict(block=block, factor=1, refs=0)])
+                for group, (kind, number, label, block) in enumerate(constants, 1)}
+            allocation = dict(rounds=[dict(weighed=weighed)], blocks=[
+                dict(block=block, values=2, loop=1, lines=[2, 2]) for block in (1, 2)])
+            return ([v["label"] for _b, v, _by in priorities.weights(allocation) if v],
+                    priorities.untold(allocation))
+        self.assertEqual(found((13, 0, "0", 1), (13, 5, "5", 1), (14, 5, "g_x", 1)),
+                         (["0", "5", "g_x"], {}))
+        self.assertEqual(found((14, 7, "g_x", 1), (14, 7, "g_x", 2)), (["g_x", "g_x"], {}))
+        self.assertEqual(found((14, 7, "g_x", 1), (14, 7, "g_x", 1), (13, 1, "1", 1)),
+                         (["1"], {(14, 7): {"g_x"}}))
+        self.assertEqual(found((14, 7, "g_x", 1), (14, 7, "g_y", 2)), ([], {(14, 7): {"g_x", "g_y"}}))
+        self.assertEqual(found((0, 0, "?", 1)), ([], {(0, 0): {"?"}}))
 
 
 @unittest.skipUnless(os.environ.get("MSVC_DIR"), "requires the pinned VC5 environment")
@@ -119,11 +136,10 @@ int Fn(int a, int b, int c) {
 }
 """
 
-    def trace(self, work, name, **decisions):
-        name_ = "?Fn@@YAHHHH@Z"
+    def trace(self, work, name, function="?Fn@@YAHHHH@Z", **decisions):
         text = inline_trace.compile_traced(
             work / "a.cpp", ["/nologo", "/c", "/O2", "/MT"], work / f"{name}.obj",
-            function=name_, colors=True,
+            function=function, colors=True,
             changed=inline_trace.decided(work, **decisions))
         return register_trace.function_report(text)
 
@@ -148,12 +164,49 @@ int Fn(int a, int b, int c) {
             wider = self.trace(work, "wider", block=[(1, block["block"], 1)])
             self.assertEqual(next(b for b in wider["blocks"] if b["block"] == block["block"]),
                              dict(block, values=block["values"] + 1))
-            use = self.trace(work, "use", use=[(
-                1, block["block"] << 16 | plain["rounds"][0]["weighed"][first["group"]]["operand"],
-                2)])
+            use = self.trace(work, "use", use=[
+                (1, *row) for row in priorities._copy_of(
+                    block, plain["rounds"][0]["weighed"][first["group"]], 1).uses])
             row = next(c for c in use["colors"] if c["label"] == "s")
             self.assertEqual(row["priority"], first["priority"]
                              + 2 * block["values"] * block["loop"])
+
+    def test_a_reference_goes_to_one_constant_of_the_block_that_is_named(self):
+        with tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            (work / "a.cpp").write_text("""extern int emit(int, int);
+extern int seen[];
+void Fn(int* p, int n) {
+    for (int i = 0; i < n; i++) {
+        p[0] = p[1] = 0;
+        p[2] = p[3] = 77777;
+        if (emit(n, i)) p = seen;
+        p[4] = 0;
+        p[5] = 77777;
+        emit(i, n);
+    }
+}
+""")
+
+            def references(name, **decisions):
+                traced = self.trace(work, name, function="?Fn@@YAXPAHH@Z", **decisions)
+                values = {v["label"]: v for v in traced["rounds"][0]["weighed"].values()}
+                return traced, values, {(label, row["block"]): row["refs"]
+                                        for label, v in values.items() for row in v["blocks"]}
+            plain, values, before = references("plain")
+            zero, other = values["0"], values[hex(77777)]
+            used = next(b for b in plain["blocks"] if b["loop"] > 1 and min(
+                before["0", b["block"]], before[other["label"], b["block"]]) >= 0)
+            passed = next(b for b in plain["blocks"] if b["loop"] > 1 and
+                          before["0", b["block"]] < 0)
+            for value in zero, other:
+                _traced, _values, after = references("one", use=[
+                    (1, *row) for row in priorities._copy_of(used, value, 1).uses])
+                place = value["label"], used["block"]
+                self.assertEqual(after, {**before, place: before[place] + priorities.REFERENCE})
+            _traced, _values, after = references("none", use=[
+                (1, *row) for row in priorities._copy_of(passed, zero, 1).uses])
+            self.assertEqual(after, before)
 
 
 if __name__ == "__main__":

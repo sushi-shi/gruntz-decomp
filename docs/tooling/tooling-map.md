@@ -412,7 +412,8 @@ one at a time, keeps the choice that brings the code nearest to retail's, and
 goes on from there. For each such choice it moves the priority of the value
 past those that live beside it, and says which move gives the same code. Then it
 weighs every block as if it referred to one value more or less, and every value as
-if a block had one reference to it more or less:
+if a block had one reference to it more or less. A reference to a constant goes to that
+number or address alone, and one that nothing tells from another is listed, not tried:
 
 ```
 ?UpdateMapControls@CMultiStartDlg@@QAEHXZ  0x0c1aa0  [multistartdlg]

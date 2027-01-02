@@ -39,7 +39,7 @@ class Copy(NamedTuple):
     assigned: tuple = ()          # (group, register number) that a value gets
     weighed: tuple = ()           # (group, what is added to its priority)
     wider: tuple = ()             # (block, so many values more that it refers to)
-    uses: tuple = ()              # (block << 16 | operand, so much more weight there)
+    uses: tuple = ()              # (block, so much more weight there, a value's kind, operand)
     own: object = None            # other counts of names than the function's
 
 

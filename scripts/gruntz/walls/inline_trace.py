@@ -142,15 +142,17 @@ def settings(env: dict[str, str]):
 
 def decided(place: Path, **decisions: list[tuple]) -> dict[str, str]:
     """The settings that make decisions of one function otherwise, written below
-    `place`: `turn`, `assign`, `weigh`, `block` and `use` are rows of (which
-    compile of it, a number, another), as the shim describes them."""
+    `place`: `turn`, `assign`, `weigh` and `block` are rows of (which compile of
+    it, a number, another), `use` of these and a value's kind and operand, as the
+    shim describes them."""
     from gruntz.tool.wine import winepath
     env = {}
     for kind, rows in decisions.items():
         if rows:
             path = place / f"{kind}.decisions"
-            path.write_text("".join(f"{copy} {one:x} {other & 0xFFFFFFFF:x}\n"
-                                    for copy, one, other in rows))
+            path.write_text("".join(
+                f"{copy} " + " ".join(f"{number & 0xFFFFFFFF:x}" for number in numbers) + "\n"
+                for copy, *numbers in rows))
             env[f"GRUNTZ_C2_{kind.upper()}"] = winepath(path)
     return env
 

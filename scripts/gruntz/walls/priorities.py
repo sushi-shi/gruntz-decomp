@@ -45,6 +45,9 @@ from gruntz.walls.operand_keys import _line, opening
 ROUNDS, LAST, RIVALS = 6, 512, 16
 #: What one reference to a value weighs (0x429f49, 0x40ed6c); times the block's.
 REFERENCE = 2
+#: The kinds of a number, of an address, and of a constant that is neither; the
+#: compiler numbers the values of every other kind.
+CONSTANTS = 13, 14, 0
 #: So many blocks and references that help are listed.
 LISTED = 6
 _NUMBERS = {name: number for number, name in register_trace._REGS.items()}
@@ -81,6 +84,7 @@ class Found(NamedTuple):
     tried: int
     untried: int                  # of these, for want of room
     unassigned: int               # choices of a register that were not tried
+    untold: list[str]             # constants that nothing tells from another
     crashed: int = 0              # of those tried: the compiler made no object
 
 
@@ -129,9 +133,34 @@ def rivals(allocation: dict, value: dict) -> list[dict]:
     return sorted(beside, key=lambda other: abs(value["priority"] - other["priority"]))[:RIVALS]
 
 
+def _told(value: dict) -> tuple[int, int]:
+    """What tells the value from the others in every round."""
+    return value["kind"], value["operand"]
+
+
+def untold(allocation: dict) -> dict[tuple[int, int], set[str]]:
+    """The constants that nothing tells from another: {what they have: their
+    labels}. In the first round nothing is split, so a second one of a block that
+    has the same is another constant."""
+    labels: dict[tuple[int, int], set[str]] = {}
+    places, alike = set(), set()
+    for value in allocation["rounds"][0]["weighed"].values() if allocation["rounds"] else ():
+        told = _told(value)
+        if told[0] not in CONSTANTS:
+            continue
+        labels.setdefault(told, set()).add(value["label"])
+        here = {(told, row["block"]) for row in value["blocks"] if row["refs"] >= 0}
+        if not told[0] or len(labels[told]) > 1 or here & places:
+            alike.add(told)
+        places |= here
+    return {told: labels[told] for told in alike}
+
+
 def weights(allocation: dict) -> list[tuple[dict, dict | None, int]]:
     """(block, value or None, one more or less): a value more or less in each
-    block, and a reference more or less to each value in each block that has one."""
+    block, and a reference more or less to each value in each block that has one.
+    A constant of `untold` gets none: it would go to the others as well."""
+    alike = untold(allocation)
     blocks = {block["block"]: block for block in allocation["blocks"]}
     out = [(block, None, by) for block in blocks.values() for by in (1, -1)
            if block["values"] + by > 0]
@@ -139,8 +168,8 @@ def weights(allocation: dict) -> list[tuple[dict, dict | None, int]]:
     for round_ in allocation["rounds"]:
         for value in round_["weighed"].values():
             for row in value["blocks"]:
-                place = row["block"], value["operand"]
-                if row["refs"] >= 0 and place not in seen:
+                place = row["block"], _told(value)
+                if row["refs"] >= 0 and place not in seen and value["kind"] and place[1] not in alike:
                     seen.add(place)
                     out += [(blocks[row["block"]], value, by) for by in (1, -1)
                             if row["refs"] + by * REFERENCE >= 0]
@@ -150,7 +179,7 @@ def weights(allocation: dict) -> list[tuple[dict, dict | None, int]]:
 def _copy_of(block: dict, value: dict | None, by: int) -> Copy:
     if value is None:
         return Copy(wider=((block["block"], by),))
-    return Copy(uses=((block["block"] << 16 | value["operand"], by * REFERENCE),))
+    return Copy(uses=((block["block"], by * REFERENCE, *_told(value)),))
 
 
 def _weighed(moves) -> tuple:
@@ -228,7 +257,8 @@ def found(made, name: str, ours: list, retail: list, every: bool = False, limit:
                     helpful.append(Weight(block, value, by, left(rows, before)))
     helpful.sort(key=lambda weight: (weight.left, weight.value is not None))
     return Found(first, before, choices, helpful, tried + min(len(moves), limit),
-                 max(0, len(moves) - limit), untried, crashed)
+                 max(0, len(moves) - limit), untried,
+                 sorted(set().union(*untold(first).values())), crashed)
 
 
 # --------------------------------------------------------------------------- #
@@ -285,6 +315,10 @@ def report(result: Found, source: tuple | None = None) -> list[str]:
             out.append(f"    and {len(result.weights) - LISTED} more that help less")
     elif differ:
         out += ["", "no value or reference more or less in one block brings the code nearer"]
+    if result.untold:
+        out.append("    no reference to these constants was tried, nothing tells them from "
+                   f"another: {', '.join(result.untold[:LISTED])}"
+                   + (", ..." if len(result.untold) > LISTED else ""))
     if result.untried:
         out.append(f"    {result.untried} more blocks and references were not tried (--limit)")
     if differ and not result.choices:
