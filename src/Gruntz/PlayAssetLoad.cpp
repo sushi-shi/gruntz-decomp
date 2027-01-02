@@ -11,7 +11,6 @@
 #include <Enums.h>
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/AmbientSoundMgr.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CBrickz.h>
@@ -82,6 +81,7 @@
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>

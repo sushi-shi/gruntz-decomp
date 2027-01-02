@@ -14,7 +14,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/Brickz.h>
@@ -101,6 +100,7 @@
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>

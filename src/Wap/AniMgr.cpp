@@ -2,7 +2,8 @@
 
 #include <rva.h>
 
-#include <Gruntz/AniMgr.h>
+#include <Wap/AniMgr.h>
+
 #include <Gruntz/SoundMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>

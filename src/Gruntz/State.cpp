@@ -8,7 +8,6 @@
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDSurface.h>
 #include <Enums.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/Fader.h>
 #include <Gruntz/FaderInit.h>
@@ -32,6 +31,7 @@
 #include <Io/FileMem.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
+#include <Wap/AniMgr.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>

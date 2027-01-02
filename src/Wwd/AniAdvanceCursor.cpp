@@ -8,7 +8,7 @@
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/Logic.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
-#include <Gruntz/AniMgr.h>
+#include <Wap/AniMgr.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SerialArchive.h>

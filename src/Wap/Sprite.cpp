@@ -3,7 +3,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDSurface.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sound.h>
@@ -13,6 +12,7 @@
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>

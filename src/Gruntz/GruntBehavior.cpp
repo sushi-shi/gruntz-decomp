@@ -13,7 +13,6 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
@@ -85,6 +84,7 @@
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
+#include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap/ImageSet.h>
 #include <Wap/Wap.h>

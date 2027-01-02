@@ -7,13 +7,13 @@
 #include <DDrawMgr/Logic.h>
 #include <Enums.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WwdGridIter.h>
+#include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>

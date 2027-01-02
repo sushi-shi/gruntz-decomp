@@ -12,7 +12,6 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/ColorTint.h>
@@ -69,6 +68,7 @@
 #include <Image/CImage.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>

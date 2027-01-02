@@ -14,7 +14,6 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/Boomerang.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CoordPool.h>
@@ -58,6 +57,7 @@
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
 #include <Utils/Square.h>
+#include <Wap/AniMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>

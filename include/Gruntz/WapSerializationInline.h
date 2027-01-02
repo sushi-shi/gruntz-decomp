@@ -3,13 +3,13 @@
 
 #include <rva.h>
 
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/UserLogic.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap/Wap.h>
 
 #include <string.h>

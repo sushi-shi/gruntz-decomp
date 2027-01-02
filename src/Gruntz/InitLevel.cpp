@@ -5,7 +5,6 @@
 #include <Gruntz/InitLevel.h>
 
 #include <Enums.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SetList.h>
@@ -13,6 +12,7 @@
 #include <Image/CImage.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 

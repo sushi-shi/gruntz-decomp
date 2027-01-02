@@ -9,7 +9,6 @@
 #include <DinMgr2/DirectInputMgr.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/Attract.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/ErrorStringId.h>
@@ -31,6 +30,7 @@
 #include <MidiMgr/MidiMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
+#include <Wap/AniMgr.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>

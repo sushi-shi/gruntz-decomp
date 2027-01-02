@@ -10,7 +10,7 @@
 #include <DDrawMgr/LogicMgr.h>
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
-#include <Gruntz/AniMgr.h>
+#include <Wap/AniMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>

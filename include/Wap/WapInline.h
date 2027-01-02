@@ -6,12 +6,12 @@
 #include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/LogicMgr.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/SoundMgr.h>
 #include <Image/CImage.h>
 #include <Ints.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap/DynamicInline.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>

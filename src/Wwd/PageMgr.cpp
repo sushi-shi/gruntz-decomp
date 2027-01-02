@@ -16,7 +16,6 @@
 #include <Dsndmgr/SoundStream.h>
 #include <Enums.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sound.h>
@@ -31,6 +30,7 @@
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>

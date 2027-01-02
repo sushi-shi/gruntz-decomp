@@ -12,7 +12,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/FrameClock.h>
@@ -49,6 +48,7 @@
 #include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
 #include <Wwd/DynamicMgrLookupInline.h>

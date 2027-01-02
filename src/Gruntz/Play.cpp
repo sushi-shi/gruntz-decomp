@@ -16,7 +16,7 @@
 #include <Globals.h>
 #include <Gruntz/ActionOptions.h>
 #include <Gruntz/AmbientSoundMgr.h>
-#include <Gruntz/AniMgr.h>
+#include <Wap/AniMgr.h>
 #include <Gruntz/BankMgr.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/BrickTileId.h>

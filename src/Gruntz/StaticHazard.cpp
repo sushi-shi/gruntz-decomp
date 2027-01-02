@@ -12,7 +12,6 @@
 #include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursor.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
-#include <Gruntz/AniMgr.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
@@ -32,6 +31,7 @@
 #include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
+#include <Wap/AniMgr.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
 #include <Wwd/AniInline.h>
