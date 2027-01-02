@@ -102,6 +102,9 @@ where 2.8 are expected by chance.
 
 - The type of a save slot: 65,000 natural names and 18 million pairs of words, plain and
   nested in `CSaveMgr`, `CGruntzMgr` and `CPlay`, on 16 functions: none fits more than four.
+- `StatusBarResourceSlot`: its constructor (0xc86d0) stands in two buckets and holds
+  nothing but the class. 1,886 names of this game's words (Resource, Item, Chip, Belt,
+  Slot and the like, also nested in `CGruntzStatusBar`) gave none; one was expected by chance.
 - The net frame: 205,000 natural type names, four nestings, on five functions.
 - `.bss`: nothing was taken. The narrow windows are 1.7 to 5% and the lists that are sure
   to hold the name hold many that fit: `g_nAttractScreens` is one of two of 176.
