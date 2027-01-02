@@ -7,6 +7,7 @@
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CompConAI.h>
+#include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 
