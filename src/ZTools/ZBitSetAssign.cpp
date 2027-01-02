@@ -2,8 +2,7 @@
 
 #include <rva.h>
 
-#include <Utils/BitArrayWord.h>
-#include <ZTools/BitSet.h>
+#include <ZTools/ztools.h>
 
 #include <stdlib.h>
 #include <string.h>

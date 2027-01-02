@@ -26,8 +26,7 @@
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/LogicState.h>
 #include <Wwd/RenderStateInline.h>
-#include <ZTools/BitSet.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <stddef.h>
 

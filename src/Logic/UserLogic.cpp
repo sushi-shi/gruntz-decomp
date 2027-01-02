@@ -10,8 +10,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Wap/Dynamic.h>
 #include <Wwd/Archiver.h>
-#include <ZTools/PTree.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <strstrea.h>
 

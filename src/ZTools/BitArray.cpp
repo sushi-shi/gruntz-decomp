@@ -2,9 +2,7 @@
 
 #include <rva.h>
 
-#include <Utils/BitArrayWord.h>
-#include <ZTools/BitSet.h>
-#include <ZTools/Error.h>
+#include <ZTools/ztools.h>
 
 #include <errno.h>
 #include <stdlib.h>
@@ -27,7 +25,7 @@ i32 zBitSet::realloc(u32 nbits) {
             goto fail;
         }
         memset(nbuf, 0, ndwords * sizeof(*nbuf));
-        memmove(nbuf, &m_inline, sizeof(m_inline));
+        memmove(nbuf, &_body, sizeof(_body));
     }
     _body = nbuf;
     max = ndwords * UPB;

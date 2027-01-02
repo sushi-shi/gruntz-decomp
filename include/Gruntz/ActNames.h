@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <Gruntz/ActId.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 extern zDArray<CString> g_actNames;
 

@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <ZTools/Error.h>
+#include <ZTools/ztools.h>
 
 DATA(0x002bf420)
 erf_t zMinErr::ef = NULL;

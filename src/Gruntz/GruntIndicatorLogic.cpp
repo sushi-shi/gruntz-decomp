@@ -32,7 +32,7 @@
 #include <Wwd/Archiver.h>
 #include <Wwd/LogicState.h>
 #include <Wwd/RenderStateInline.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <stddef.h>
 

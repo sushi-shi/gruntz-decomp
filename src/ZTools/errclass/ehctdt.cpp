@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <ZTools/Error.h>
+#include <ZTools/ztools.h>
 
 RVA_DYNINIT(0x0016e180, 0x5, zErrHandler::dl)
 RVA_DYNINIT(0x0016e190, 0x1, zErrHandler::dl)

@@ -29,7 +29,7 @@
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/WorldMgr.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <limits.h>
 #include <new>

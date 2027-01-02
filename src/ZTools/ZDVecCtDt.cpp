@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <ZTools/ZVec.h>
+#include <ZTools/ztools.h>
 
 RVA(0x0016dda0, 0x3c)
 _zdvec::_zdvec(size_t s, i32 l, i32 h, void* overflow) : _zvec(s, l, h, overflow) {

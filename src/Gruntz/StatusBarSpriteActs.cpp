@@ -13,7 +13,7 @@
 #include <Gruntz/TileTrigger.h>
 #include <Logic/UserLogic.h>
 #include <Wwd/LogicState.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <stddef.h>
 

@@ -93,7 +93,7 @@
 #include <Wwd/LogicState.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <math.h>
 #include <new>

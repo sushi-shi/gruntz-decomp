@@ -7,7 +7,7 @@
 #include <Gruntz/ActId.h>
 #include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 struct CString;
 

@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <ZTools/BitSet.h>
+#include <ZTools/ztools.h>
 
 #include <ctype.h>
 #include <iostream.h>

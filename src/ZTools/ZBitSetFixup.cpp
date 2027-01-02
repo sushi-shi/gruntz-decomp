@@ -2,8 +2,7 @@
 
 #include <rva.h>
 
-#include <Utils/BitArrayWord.h>
-#include <ZTools/BitSet.h>
+#include <ZTools/ztools.h>
 
 #include <stdlib.h>
 #include <string.h>
@@ -20,7 +19,7 @@ i32 zBitSet::fixup(u32 nbits) {
         max *= UPB;
         return 1;
     }
-    m_inline = 0;
+    _body = NULL;
     max = UPB;
     return 1;
 }

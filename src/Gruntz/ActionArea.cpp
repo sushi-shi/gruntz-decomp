@@ -20,8 +20,7 @@
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wwd/Archiver.h>
-#include <ZTools/BitSet.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 GZ_ENUM_CONST_BEGIN(ActionAreaPulse)
     ACTION_AREA_PULSE_MS = 500,

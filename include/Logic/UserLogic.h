@@ -18,7 +18,7 @@
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/Logic.h>
 #include <Wwd/WwdGameObjectFlags.h>
-#include <ZTools/BitSet.h>
+#include <ZTools/ztools.h>
 
 template<class T> class zDArray;
 class CDynamic;

@@ -2,8 +2,7 @@
 
 #include <rva.h>
 
-#include <Utils/BitArrayWord.h>
-#include <ZTools/BitSet.h>
+#include <ZTools/ztools.h>
 
 RVA(0x00193640, 0x40)
 zBitSet& zBitSet::extend(u32 idx) {

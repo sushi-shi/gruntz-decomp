@@ -2,7 +2,7 @@
 #define GRUNTZ_GRUNTZ_ACTID_H
 
 #include <Ints.h>
-#include <ZTools/PTree.h>
+#include <ZTools/ztools.h>
 
 extern zSymTab<i32> g_actIds;
 

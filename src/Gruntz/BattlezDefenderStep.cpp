@@ -20,7 +20,7 @@
 #include <Ints.h>
 #include <Lith/BDefs.h>
 #include <Wap32/TileGeometry.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <math.h>
 #include <stdlib.h>

@@ -15,7 +15,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Wap32/TileGeometry.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <stddef.h>
 

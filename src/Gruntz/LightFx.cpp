@@ -24,7 +24,7 @@
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/Archiver.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <stddef.h>
 

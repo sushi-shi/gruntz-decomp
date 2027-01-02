@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <ZTools/Error.h>
+#include <ZTools/ztools.h>
 
 #include <stdlib.h>
 

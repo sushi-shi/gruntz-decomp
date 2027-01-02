@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <ZTools/Error.h>
+#include <ZTools/ztools.h>
 
 RVA(0x0016e1d0, 0x4b)
 i32 zErrHandler::srch(void* o) {

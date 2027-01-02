@@ -110,8 +110,7 @@
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdObjectType.h>
-#include <ZTools/BitSet.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <math.h>
 #include <new>

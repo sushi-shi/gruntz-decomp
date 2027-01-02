@@ -2,8 +2,7 @@
 
 #include <rva.h>
 
-#include <Utils/BitArrayWord.h>
-#include <ZTools/BitSet.h>
+#include <ZTools/ztools.h>
 
 DATA(0x0021ad28)
 u32 zBitSet::defcap = UPB;

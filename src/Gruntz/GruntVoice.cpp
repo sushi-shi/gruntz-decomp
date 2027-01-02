@@ -31,8 +31,7 @@
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/LogicState.h>
 #include <Wwd/WorldMgr.h>
-#include <ZTools/BitSet.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 RVA_DYNINIT(0x00119350, 0x5, N)
 RVA_DYNINIT(0x00119370, 0x1a, N)

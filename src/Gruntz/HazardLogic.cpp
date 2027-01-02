@@ -53,8 +53,7 @@
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>
-#include <ZTools/BitSet.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <math.h>
 #include <stddef.h>

@@ -6,7 +6,7 @@
 #include <Enums.h>
 #include <Gruntz/ActId.h>
 #include <Logic/UserLogic.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 GZ_ENUM_CONST_BEGIN(ActIdRange)
     ACT_ID_FIRST = 2000,

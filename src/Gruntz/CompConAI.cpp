@@ -65,8 +65,7 @@
 #include <Wwd/Plane.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
-#include <ZTools/BitSet.h>
-#include <ZTools/ZDArray.h>
+#include <ZTools/ztools.h>
 
 #include <limits.h>
 #include <math.h>

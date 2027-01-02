@@ -8,8 +8,7 @@
 #include <CryptMgr/CryptMgr.h>
 #include <Enums.h>
 #include <RezMgr/rezmgr.h>
-#include <ZTools/Error.h>
-#include <ZTools/PTree.h>
+#include <ZTools/ztools.h>
 
 #include <float.h>
 #include <fstream.h>
