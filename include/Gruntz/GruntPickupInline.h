@@ -14,15 +14,4 @@
     ((grunt->GetActivePickupType() > PICKUP_TOOLZ_LAST) ? grunt->GetSavedToolType()                \
                                                         : grunt->GetActivePickupType())
 
-#define ADD_BATTLEZ_TRAVERSAL_FLAGS(grunt, flags)                                                  \
-    {                                                                                              \
-        if ((grunt)->GetEquippedToolType() == PICKUP_TOOB) {                                       \
-            (flags) |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;                                               \
-        } else if ((grunt)->GetEquippedToolType() == PICKUP_SPRING) {                              \
-            (flags) |= BATTLEZ_ROUTE_SPRING_TRAVERSAL;                                             \
-        } else if ((grunt)->GetEquippedToolType() == PICKUP_WINGZ) {                               \
-            (flags) |= BATTLEZ_ROUTE_WINGZ_TRAVERSAL;                                              \
-        }                                                                                          \
-    }
-
 #endif // GRUNTZ_GRUNTPICKUPINLINE_H

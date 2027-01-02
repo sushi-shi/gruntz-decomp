@@ -10,7 +10,6 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementInline.h>
-#include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/PlayerSlot.h>
@@ -174,6 +173,27 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
     RESUME_GRUNT_BATTLEZ_ADVANCE(unit);
     return true;
 }
+
+// CGrunt has one getter for the tool; why this route alone needs two other forms is not explained.
+static inline PickupType ToolOverActive(CGrunt* unit, PickupType active) {
+    PickupType tool = active;
+    if (active > PICKUP_TOOLZ_LAST) {
+        tool = unit->GetSavedToolType();
+    }
+    return tool;
+}
+
+#define ADD_BATTLEZ_TRAVERSAL_FLAGS(grunt, flags)                                                  \
+    {                                                                                              \
+        PickupType active = (grunt)->GetActivePickupType();                                        \
+        if ((active <= PICKUP_TOOLZ_LAST ? active : (grunt)->GetSavedToolType()) == PICKUP_TOOB) { \
+            (flags) |= BATTLEZ_ROUTE_TOOB_TRAVERSAL;                                               \
+        } else if (ToolOverActive((grunt), active) == PICKUP_SPRING) {                             \
+            (flags) |= BATTLEZ_ROUTE_SPRING_TRAVERSAL;                                             \
+        } else if (ToolOverActive((grunt), active) == PICKUP_WINGZ) {                              \
+            (flags) |= BATTLEZ_ROUTE_WINGZ_TRAVERSAL;                                              \
+        }                                                                                          \
+    }
 
 RVA(0x00032060, 0x7bd)
 b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
