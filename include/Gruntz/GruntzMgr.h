@@ -71,7 +71,7 @@ class CRegMgr;
 class CPlay;
 class CStatsMgr;
 
-extern i32 g_attractStateCount;
+extern i32 g_nAttractScreens;
 
 class CGruntzMgr : public CGameMgr {
 public:
@@ -423,7 +423,7 @@ public:
         return m_ambientSoundMgr;
     }
     i32 GetTitleNumber() const {
-        return m_numRuns % g_attractStateCount + 1;
+        return m_numRuns % g_nAttractScreens + 1;
     }
     CRegMgr* GetSettings() const {
         return m_settings;

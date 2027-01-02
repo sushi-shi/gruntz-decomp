@@ -25,13 +25,12 @@ Bytes are those of the front end's stream of bodies. The names of helpers are ou
 
 ## Second set: places, and members that callers wrote out
 
-Five order rows went with the place of a body alone. Each place is read from what retail keeps side by side.
+Four order rows went with the place of a body alone. Each place is read from what retail keeps side by side.
 
 | row | what settles it |
 | :-- | :-- |
-| `compconai` `GetPos`, `GetNext` | `CGrunt::GetPos` stands in front of `IsAtSavedScreenPos`; `CompConAI.cpp` reads `GruntzMgr.h` first, as more than 16,493 bytes are in front of `CGrunt` |
+| `compconai` `GetPos`, `GetNext` | `CGrunt::GetPos` stands in front of `IsAtSavedScreenPos`; more than 16,493 bytes are in front of `CGrunt` |
 | `compconai` `zDArray<CString>::operator[]` | `CPlane::Align` is an inline member in the prelude. It is called one call down, through `CWorldMgr::Align`: 72 is left there for its cost of 107, so cl calls it. At the top of `TrySpawnGrunt` 1,652 is left and it would vanish |
-| `gruntmgr` `CPoint::CPoint(int, int)` | `GruntMgr.cpp` reads `GruntzMgr.h` first: 52,021 is between `CGrunt::GetFinalDestination` and `CMapMgr::CellFlagsAt` |
 | `serialobjectfactory` `CGruntDirectionData` | the constructors of `CGrunt` are declared at the top of the class, in front of `~CGrunt`, so the implicit constructor is made before the destructor |
 
 New members, 154 with the accessors. Each has a caller outside its class (counted by reference, not by name):

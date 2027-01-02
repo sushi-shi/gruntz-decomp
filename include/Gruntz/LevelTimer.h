@@ -62,7 +62,7 @@ public:
     }
 
     u32 GetElapsedMs() const {
-        return m_stamp.Elapsed();
+        return m_elapsedTimer.Elapsed();
     }
 
     void Start() {
