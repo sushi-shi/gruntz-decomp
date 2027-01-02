@@ -396,7 +396,8 @@ public:
     RVA(0x00031c70, 0x1d)
     CPoint GetCurLocation() {
         CPoint location = GetPos();
-        ScreenTile(&location);
+        location.x >>= TILE_SHIFT_PX;
+        location.y >>= TILE_SHIFT_PX;
         return location;
     }
 
@@ -497,11 +498,6 @@ public:
     void ResetToSeek() {
         SetAiState(AISTATE_SEEK);
         UNSET_COORD(m_arrivalCell);
-    }
-    void SetAiAttackTarget(CGrunt* target) {
-        SetArrivalCell(CPoint(target->GetPlayerIndex(), target->GetUnitIndex()));
-        SetAiState(AISTATE_ATTACK);
-        ResetDwell();
     }
     void ResetBlockedMask() {
         if (m_aiType == AI_NONE) {

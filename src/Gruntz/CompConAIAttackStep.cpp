@@ -58,7 +58,11 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                     == false) {
                     return true;
                 }
-                unit->SetAiAttackTarget(candidateTarget);
+                unit->SetArrivalCell(
+                    CPoint(candidateTarget->GetPlayerIndex(), candidateTarget->GetUnitIndex())
+                );
+                unit->SetAiState(AISTATE_ATTACK);
+                unit->ResetDwell();
                 ReturnTrue(unit);
                 return true;
             }
@@ -83,7 +87,11 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
 
     if (target != NULL && candidateTarget != NULL && target != candidateTarget) {
         unit->DeletePathList();
-        unit->SetAiAttackTarget(candidateTarget);
+        unit->SetArrivalCell(
+            CPoint(candidateTarget->GetPlayerIndex(), candidateTarget->GetUnitIndex())
+        );
+        unit->SetAiState(AISTATE_ATTACK);
+        unit->ResetDwell();
         CPoint tile = ScreenTile(candidateTarget->GetSpriteObject());
         if (!unit->MoveToTile(
                 tile,

@@ -2345,15 +2345,16 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                 continue;
             }
             if (u->IsEntranceCommitted() == false || u->IsDeathAnimationStarted() != false
-                || u->IsBusy() != false || u->IsInCombat() != false || !u->IsNotAnimationAct("C")
-                || !u->IsNotAnimationAct("R") || !u->IsNotAnimationAct("J")
-                || !u->IsNotAnimationAct("G") || !u->IsNotAnimationAct("L")) {
+                || u->IsBusy() != false || u->IsInCombat() != false
+                || u->IsNotAnimationAct("C") == false || u->IsNotAnimationAct("R") == false
+                || u->IsNotAnimationAct("J") == false || u->IsNotAnimationAct("G") == false
+                || u->IsNotAnimationAct("L") == false) {
                 continue;
             }
             if (u->GetPowerupType() == PICKUP_GHOST) {
                 continue;
             }
-            if (!box.PtInRect(u->GetCurLocation())) {
+            if (box.PtInRect(u->GetCurLocation()) == false) {
                 continue;
             }
             i32 dx = abs(unit->GetCurLocation().x - u->GetCurLocation().x);
@@ -2390,12 +2391,14 @@ b32 CCompConAI::RouteToNearbyEnemy(CGrunt* unit) {
                         ),
                     flags,
                     1
-                )) {
+                )
+                != false) {
                 if (unit->GetAiState() != AISTATE_RETURN) {
                     unit->SetAiState(AISTATE_SEEK);
                     unit->SetRoutePassableMask(0);
                 }
-                if (unit->IsEnemyDetectVoicePending() && m_blockedVoiceTiming.Expired()) {
+                if (unit->IsEnemyDetectVoicePending() != false
+                    && m_blockedVoiceTiming.Expired() != false) {
                     unit->SetEnemyDetectVoicePending(false);
                     unit->PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_blockedVoiceTiming.Clear();

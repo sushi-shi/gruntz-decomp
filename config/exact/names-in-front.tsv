@@ -17,7 +17,7 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x154270	cimage	-	-	-	-	-	0x153470	99.8522	?BlitShadeMirrorInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x1544d0	cimage	-	-	-	-	-	0x153470	99.2297	?BlitShadeMirror@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
 0x154750	cimage	42682	42678 to 42685	-	-	-	0x154750	99.3254	?BlitShadeInvert@CImage@@QAEXPAVCRenderState@@PAVCVirtPage@@@Z
-0x02ab80	compconai	70190	70190	-	-	-	0x02ab80	97.7232	?FindClosestGrunt@CCompConAI@@QAEPAVCGrunt@@VCPoint@@HH@Z
+0x033520	compconaidefenderstep	67464	67431 to 67468	-	-	-	0x033520	99.5068	?StepDefenderUnit@CCompConAI@@QAEHPAVCGrunt@@@Z
 0x039a60	creditsstate	73103	73103	-	-	-	0x039a60	99.9206	?SetupTitle@CCreditsState@@QAEHXZ
 0x14b770	ddrawshadeblit	39258	39256 to 39262	-	-	-	0x14b770	98.1901	?BlitShadedMirrored@CDDrawShadeBlit@@QAEXPAUtagRECT@@PAVCDirectDrawSurface@@0H@Z
 0x14c9f0	ddrawshadeblit	40759	40758 to 40765	-	-	-	0x14c9f0	90.7834	?ConvertRow@CDDrawShadeBlit@@QAEXPAE0H@Z
@@ -44,17 +44,19 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x04d800	grunt	-	-	-	-	-	0x04b370	99.7193	?Init@CGrunt@@QAEHPAVCGruntMgr@@HHHHHHHHHPAUtagRECT@@H@Z
 0x05d210	gruntbehavior	76135	76135	-	-	-	0x05d210	99.9988	?PreprocessState@CGrunt@@UAEXPAD@Z
 0x067b00	gruntbehavior	-	-	-	-	-	0x05d210	99.9592	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z
+0x0ecc90	gruntbrickzstep	72525	72525 to 72529	-	-	-	0x0ecc90	99.9818	?UpdateBrickz@CGrunt@@QAEHXZ
 0x0ed9f0	gruntcheapchaserstep	68720	68608 to 68863	-	-	-	0x0ed9f0	99.9375	?UpdateCheapChaser@CGrunt@@QAEHXZ
 0x059230	gruntcombat	73154	72955 to 73210	-	-	-	0x059230	97.5470	?HandleCombatContact@CGrunt@@QAEHHHHHH@Z
 0x0ee800	gruntdefenderstep	72526	72512 to 72575	-	-	-	0x0ee800	99.9973	?UpdateDefender@CGrunt@@QAEHXZ
 0x0ef6b0	gruntdumbchaserstep	68715	68608 to 68863	-	-	-	0x0ef6b0	99.9097	?UpdateDumbChaser@CGrunt@@QAEHXZ
 0x0f0130	gruntgauntletzstep	68720	68608 to 68863	-	-	-	0x0f0130	99.1091	?UpdateGauntletz@CGrunt@@QAEHXZ
-0x0f0e20	gruntgooberzstep	74362	74360 to 74366	-	-	-	0x0f0e20	99.9835	?UpdateGooberz@CGrunt@@QAEHXZ
+0x0f0e20	gruntgooberzstep	72540	72538 to 72540	-	-	-	0x0f0e20	99.9835	?UpdateGooberz@CGrunt@@QAEHXZ
 0x06d300	gruntmgr	77612	77567 to 77614	-	-	-	0x06d300	94.7421	?StepOffTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z
 0x078430	gruntmgr	-	-	-	-	-	0x06d300	99.3902	?DeselectAllGruntz@CGruntMgr@@QAEXXZ
 0x0788d0	gruntmgr	-	-	-	-	-	0x06d300	99.1379	?UpdateCameraTracking@CGruntMgr@@QAEHXZ
 0x0798d0	gruntmgr	78235	78173 to 78424	-	-	-	0x0798d0	99.8507	?OpenActionOptionsMenu@CGruntMgr@@QAEHVCPoint@@HH@Z
 0x07cf40	gruntmgr	-	-	-	-	-	0x06d300	92.9646	?CenterOnGruntz@CGruntMgr@@QAEHH@Z
+0x0e2df0	gruntpalette	71697	71697 to 71698	-	-	64249=?g_dwLeftShiftG@@3HA 64248=?g_dwLeftShiftR@@3HA 64252=?g_dwRightShiftG@@3HA 64251=?g_dwRightShiftR@@3HA	-	96.4676	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z
 0x0f2b20	gruntscrollzstep	68715	68608 to 68863	-	-	-	0x0f2b20	99.9185	?UpdateScrollz@CGrunt@@QAEHXZ
 0x0f36a0	gruntshovelzstep	72529	72523 to 72550	-	-	-	0x0f36a0	99.9800	?UpdateShovelz@CGrunt@@QAEHXZ
 0x0f42f0	gruntsmartchaserstep	68719	68672 to 68735	-	-	-	0x0f42f0	99.6252	?UpdateSmartChaser@CGrunt@@QAEHXZ
@@ -91,7 +93,6 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x0e5460	savemgr	-	-	-	-	-	0x0e5410	83.7600	?Decode@CSaveMgr@@QAEHPAX@Z
 0x14e540	shadetablecache	32824	32824 to 32825	-	-	-	0x14e540	87.5275	?BrightRampTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HHHH@Z
 0x14e9f0	shadetablecache	-	-	-	-	-	0x14e540	94.3143	?BlendTable@CShadeTableCache@@QAEPAUCShadeTable@@PAUtagPALETTEENTRY@@HH@Z
-0x0e2df0	gruntpalette	71697	71697 to 71698	-	-	64249=?g_dwLeftShiftG@@3HA 64248=?g_dwLeftShiftR@@3HA 64252=?g_dwRightShiftG@@3HA 64251=?g_dwRightShiftR@@3HA	-	96.4676	?Build@CGruntPalette@@QAEHPAVCShadeTableCache@@PAUCShadeTable@@W4ColorTint@@@Z
 0x15f610	worldmgr	52767	52763 to 52770	-	-	-	0x15f610	98.5915	?ClimbUp@CWorldMgr@@AAEHPAVCDynamic@@HHH@Z
 0x15fe40	worldmgr	-	-	-	-	-	0x15f610	99.9730	?CanLandOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHPAHH@Z
 0x15ff20	worldmgr	-	-	-	-	-	0x15f610	99.9767	?IsOnPlatform@CWorldMgr@@AAEHPAVCDynamic@@0HHH@Z

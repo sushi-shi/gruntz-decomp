@@ -26,10 +26,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-static inline void SetAssignedEnemy(CGrunt* unit, CGrunt* target) {
-    unit->SetArrivalCell(CPoint(target->GetPlayerIndex(), target->GetUnitIndex()));
-}
-
 RVA(0x00033520, 0xbc3)
 b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
     GruntAiState state = defender->GetAiState();
@@ -64,7 +60,9 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                 ScreenTile(&targetTile);
                 if (defender->MoveToTile(targetTile, 0, blockedMask, false, 0)) {
                     defender->SetAiState(AISTATE_ATTACK);
-                    SetAssignedEnemy(defender, target);
+                    defender->SetArrivalCell(
+                        CPoint(target->GetPlayerIndex(), target->GetUnitIndex())
+                    );
                     defender->ResetDwell();
                 }
             }

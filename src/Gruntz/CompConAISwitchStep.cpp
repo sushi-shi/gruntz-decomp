@@ -52,7 +52,7 @@ b32 CCompConAI::RerouteSwitchSeeker(CGrunt* grunt) {
                         false,
                         0
                     );
-                    grunt->ResetDwell();
+                    grunt->m_dwell = 0;
                     return true;
                 }
             }

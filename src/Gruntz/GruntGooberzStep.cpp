@@ -57,7 +57,7 @@ b32 IsPuddleAt(i32 tileX, i32 tileY) {
 
 RVA(0x000f0e20, 0x928)
 b32 CGrunt::UpdateGooberz() {
-    if (IsAnimationAct("I")) {
+    if (IsAnimationAct("I") != false) {
         return true;
     }
     m_defenderPx = m_tilePx;
@@ -107,20 +107,21 @@ b32 CGrunt::UpdateGooberz() {
         m_enemyDetectVoicePending = false;
     }
 
-    if (enemy == NULL || !IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
+    if (enemy == NULL
+        || IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex()) == false) {
         m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
         if (m_stamina >= STAMINA_FULL && enemy->IsAtSavedScreenPos()
             && IsPtInToolAA(
-                enemy->GetSpriteObject()->m_screenX,
-                enemy->GetSpriteObject()->m_screenY
-            )) {
+                   enemy->GetSpriteObject()->m_screenX,
+                   enemy->GetSpriteObject()->m_screenY
+               ) != false) {
             ATTACK_GRUNT(enemy);
         }
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
             CPoint targetTile = enemy->GetLocation();
             ScreenTile(&targetTile);
-            if (MoveToTile(targetTile, 0, GetBlockedMask(), true, 0)) {
+            if (MoveToTile(targetTile, 0, GetBlockedMask(), true, 0) != false) {
                 if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                     m_enemyDetectVoicePending = false;
