@@ -164,6 +164,43 @@ workers own other units and may be editing them right now.
   in front of the call, a `ret N` without being a callback, or the member form
   of the name fitting its jump-table slot shows it; a one-use private helper is
   the exception.
+- **A pair of numbers in a signature may be one `CPoint` or `SIZE` by value.** The
+  call then copies a block, and the callee reads both halves from one object.
+  `POINT` and `CPoint` are not the same here: which locals share a stack slot, and
+  whether stores to it wait for other memory operations, follows from the type
+  and from whether its address is taken. Test both, over all callers; where exact
+  callers lose retail's code the two numbers were two numbers.
+- **A getter that returns a point by value leaves stores that nothing reads** when
+  a call follows in the same statement, and none when the statement ends before
+  the next call. So a dead store that only retail has says: the point is built
+  inside the argument of the call. One that only ours has, or an 8-byte temporary
+  in another slot, says: the point has a statement of its own.
+- **One getter, not two.** Where a helper fits some users and a variant of it the
+  others, turn the order of its arms before keeping both: a `return` from each
+  arm, the arm in use first, and a local with one `return` at the end count
+  differently in every caller. A local of ours that only holds a getter's answer
+  is a sign of the wrong form.
+- **Guards nest.** `if (ok) { ...the rest... }` with one shared last `return`, and a
+  later block as the `else` of an earlier guard, differ from early returns. Two
+  such nestings can be needed together, each alone scoring worse. The demo shows
+  which exits share a return.
+- **A named `float` or `double` result can turn two independent instructions**: cl
+  schedules once more before it gives out registers, but only when a floating
+  local is still a variable in the back end. Look for `sched pre=1` in the dump
+  of the trial; a name that the front end folds away changes nothing. A value
+  that is stored into a `double` may have been a `float` local first.
+- **One comparison that a hash orders can look like hundreds of wrong
+  instructions**, because every register behind it changes. Run `gruntz walls keys
+  --try` before rewriting such a function.
+- **Arms of a `switch` stand in the order of the source**; Claw's version of the
+  function usually has the same one.
+- **A call that retail keeps and ours expands** can be the longer spelling of the
+  same value, such as the free helper over the object's getter in place of the
+  member.
+- **A surviving header is taken whole.** Its unused names count too; a header that
+  we carry only in part changes functions in every unit it reaches.
+- **The score is printed rounded.** A function is exact when `gruntz match` no longer
+  lists it below 100, not when it prints 100.00.
 - **Exception tables are not scored.** A function at 100 can still have wrong
   ones (`gruntz walls eh`). They number the objects, temporaries and `new`s in
   the order of the source, so a state too few names a missing object below 100
