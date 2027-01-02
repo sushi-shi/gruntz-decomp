@@ -129,6 +129,7 @@ return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//
 return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[0]//[1]	return	return BlendChannel(u8, i32, u8) via CXX_STATIC_CAST_EXPR/+[0]//[1]	u8	256	1	include/Font/FontBlendInline.h	1		0	57d2c8b81c89	arithmetic	8-bit weights: cover and 255 - cover over 256
 return:c:FontBlendInline.h@F@BlendChannel#c#I#c#/via:CXX_STATIC_CAST_EXPR/+[1]//[1]	return	return BlendChannel(u8, i32, u8) via CXX_STATIC_CAST_EXPR/+[1]//[1]	u8	256	1	include/Font/FontBlendInline.h	1		0	45cad813e6f5	arithmetic	8-bit weights: cover and 255 - cover over 256
 unparsed:ActNameRegistry.h	unparsed	include/Gruntz/ActNameRegistry.h		0	1	include/Gruntz/ActNameRegistry.h	1		0	927e631673a2	pending	
+preprocessor:ActionArea.h	preprocessor	include/Gruntz/ActionArea.h		1059	1	include/Gruntz/ActionArea.h	1		0	58496172eca3	pending	
 extent:c:@S@CActionOptions@FI@m_buttonFrame	extent	extent CActionOptions::m_buttonFrame	CImage *[2]	2	1	include/Gruntz/ActionOptions.h	1		0	c8eea908ca51	pending	
 extent:c:@S@CActionOptions@FI@m_buttonIcon	extent	extent CActionOptions::m_buttonIcon	PickupType[2]	2	1	include/Gruntz/ActionOptions.h	1		0	01a52e6b1894	pending	
 extent:c:@S@CActionOptions@FI@m_buttonState	extent	extent CActionOptions::m_buttonState	ActionOptionButtonState[2]	2	1	include/Gruntz/ActionOptions.h	1		0	11c56a7011c9	pending	
@@ -218,9 +219,15 @@ value:c:@S@CCreditsState@FI@m_scrollOffset	value	value CCreditsState::m_scrollOf
 value:c:@S@CCreditsState@FI@m_scrollSpeed	value	value CCreditsState::m_scrollSpeed	double	0	1	include/Gruntz/CreditsState.h	1		0	0c49cd58e78c	pending	
 value:c:@S@CCreditsState@FI@m_scrollTime	value	value CCreditsState::m_scrollTime	i32	0	1	include/Gruntz/CreditsState.h	1		0	6b200157bb20	pending	
 value:c:@S@CCreditsState@FI@m_unusedPhase	value	value CCreditsState::m_unusedPhase	i32	1,2	2	include/Gruntz/CreditsState.h	2		0	82c2ee1f41e0	pending	
+preprocessor:CursorSnapSprite.h	preprocessor	include/Gruntz/CursorSnapSprite.h		1021	1	include/Gruntz/CursorSnapSprite.h	1		0	1f8a2cd63f6f	pending	
 call:c:@S@CBattlezDlg@F@GetType#I#:argument:1	call	call CBattlezDlg::GetType(i32):argument:1	i32	1,2,3	3	include/Gruntz/Dialogs.h	1		0	56e9af59f5d2	pending	reopened (was keep; changed: sites) renamed from call CBattlezDlg::GetPlayerTypeSelection(i32):argument:1. the player slot
 extent:c:@S@CBattlezDlg@FI@m_unused	extent	extent CBattlezDlg::m_unused	char[8]	8	1	include/Gruntz/Dialogs.h	1		0	15e1518db393	keep	renamed from extent CBattlezDlg::m_pad60. size of an unidentified gap
 extent:c:@S@CMultiStartDlg@FI@m_unused	extent	extent CMultiStartDlg::m_unused	char[8]	8	1	include/Gruntz/Dialogs.h	1		0	3dcb6f130954	keep	renamed from extent CMultiStartDlg::m_pad64. size of an unidentified gap
+preprocessor:EffectLogic.h	preprocessor	include/Gruntz/EffectLogic.h		1051,1052	2	include/Gruntz/EffectLogic.h	1		0	43a2e672b403	pending	
+value:c:EffectLogic.h@F@CreateParticlez#*$@S@CDynamicMgr#I#I#*1C#S2_#@sprite	value	value CreateParticlez::sprite	CSprite *	0	1	include/Gruntz/EffectLogic.h	1	NULL=0	3	1ad0bda65113	keep	renamed from value:c:Particlez.h@F@CreateParticlez#*$@S@CDynamicMgr#I#I#*1C#S2_#@sprite. CreateSprite: object id 0 lets the group assign one
+extent:c:@S@CWarlord@FI@m_battlecryAnims	extent	extent CWarlord::m_battlecryAnims	CAni *[3]	3	1	include/Gruntz/FortressLogic.h	1		0	09e3a86b5b00	count/size	number of animations of the kind
+extent:c:@S@CWarlord@FI@m_idleAnims	extent	extent CWarlord::m_idleAnims	CAni *[4]	4	1	include/Gruntz/FortressLogic.h	1		0	7eb478a97099	count/size	number of animations of the kind
+preprocessor:FortressLogic.h	preprocessor	include/Gruntz/FortressLogic.h		1014,1015,1016,1018,1019,1020,1054,1058,1063,1068	10	include/Gruntz/FortressLogic.h	1		0	96568dcae5ee	pending	
 value:c:FrameCountdown.h@FT@>1#TCountDown#&t0.0#&1i#v#@remaining	value	value CountDown::remaining	T &	0	1	include/Gruntz/FrameCountdown.h	1		0	37a39afda6be	pending	
 extent:c:@S@CUserBody@FI@m_location	extent	extent CUserBody::m_location	char[130]	130	1	include/Gruntz/GameInfo.h	1		0	c6b66f0a4331	pending	
 extent:c:@S@CUserBody@FI@m_name	extent	extent CUserBody::m_name	char[34]	34	1	include/Gruntz/GameInfo.h	1		0	26a3d8890fff	pending	
@@ -245,6 +252,7 @@ extent:c:@S@CGrunt@FI@m_unusedSavedPair	extent	extent CGrunt::m_unusedSavedPair	
 extent:c:@S@CGruntDirectionData@FI@m_rects	extent	extent CGruntDirectionData::m_rects	RECT[3]	3	1	include/Gruntz/Grunt.h	1		0	e7bbd23d79c5	count/size	three rectangles that only Save and Load touch
 extent:c:@S@GruntOrder@FI@m_arguments	extent	extent GruntOrder::m_arguments	i32[10]	10	1	include/Gruntz/Grunt.h	1		0	d59b8ad9a4fd	pending	
 index:c:@S@CGrunt@FI@m_directionData/via:+[0]/*[0]	index	index CGrunt::m_directionData via +[0]/*[0]		3	1	include/Gruntz/Grunt.h	1	GRUNT_DIRECTION_GRID_WIDTH=3	1	9246a4474cd6	keep	row * 3 + column inside an inline body many files expand; the .cpp files use GRUNT_DIRECTION_GRID_WIDTH
+preprocessor:Grunt.h	preprocessor	include/Gruntz/Grunt.h		1000	1	include/Gruntz/Grunt.h	1		0	940cbd8c7588	pending	
 value:c:@S@CGrunt@FI@m_dwell	value	value CGrunt::m_dwell	i32	0	2	include/Gruntz/Grunt.h	2		0	f0b3b2b9e069	pending	reopened (was keep; changed: sites) a timer in ms set back to zero; ResetDwell() is the same statement
 value:c:@S@CPtrList@F@GetCount#1	value	value CPtrList::GetCount()	int	0,1	4	include/Gruntz/Grunt.h	3		0	372a8a1a7e71	pending	reopened (was count/size; changed: sites) exactly one unit selected; a list count
 value:c:Grunt.h@S@CGrunt@F@SetToyBreakPose#@name	value	value SetToyBreakPose::name	char *	0	1	include/Gruntz/Grunt.h	1		0	800b99817005	pending	
@@ -260,6 +268,7 @@ value:c:GruntDirStatics.h@S	value	value S	CDirection	1,2	2	include/Gruntz/GruntD
 value:c:GruntDirStatics.h@SE	value	value SE	CDirection	2	2	include/Gruntz/GruntDirStatics.h	1		1	8119b1fb2a38	pending	
 value:c:GruntDirStatics.h@SW	value	value SW	CDirection	0,2	2	include/Gruntz/GruntDirStatics.h	1		1	ecc664ee5e52	pending	
 value:c:GruntDirStatics.h@W	value	value W	CDirection	0,1	2	include/Gruntz/GruntDirStatics.h	1		1	341eecfcb90a	pending	
+preprocessor:GruntIndicatorLogic.h	preprocessor	include/Gruntz/GruntIndicatorLogic.h		1,21,1034,1035,1036,1040,1041,1047,1050	9	include/Gruntz/GruntIndicatorLogic.h	1		0	c22f4e548e5b	pending	
 call:c:@S@CGruntMgr@F@DeselectGrunt#I#I#I#:argument:3	call	call CGruntMgr::DeselectGrunt(i32, i32, b32):argument:3	b32	1	1	include/Gruntz/GruntMgr.h	1		0	e3ef990f0085	auto:proven-replacement	
 extent:c:@S@CGruntMgr@FI@m_unusedSaved	extent	extent CGruntMgr::m_unusedSaved	char[16]	16	1	include/Gruntz/GruntMgr.h	1		0	46ae73635c3a	count/size	renamed from extent CGruntMgr::m_reserved274. 16 save-streamed bytes nothing reads; the member keeps its @identity-TODO
 value:c:@g_curPlayer	value	value g_curPlayer	i32	0	2	include/Gruntz/GruntMgr.h	2		0	565f976570fd	keep	the first player slot as the start value of g_curPlayer; PLAYER_SLOT_0 would need its PlayerSlot type, see the CurPlayer.h owner
@@ -295,6 +304,7 @@ value:c:@S@CGruntzStatusBar@FI@m_redrawFrames	value	value CGruntzStatusBar::m_re
 value:c:@S@CGruntzStatusBar@FI@m_unusedOne	value	value CGruntzStatusBar::m_unusedOne	i32	1	1	include/Gruntz/GruntzStatusBar.h	1		0	97561f2e12e3	keep	renamed from value CGruntzStatusBar::m_reserved544. unread word, 1 as retail stores it
 value:c:GruntzStatusBar.h@S@CGruntzStatusBar@F@ClearRewardQueue#@i	value	value ClearRewardQueue::i	i32	0	1	include/Gruntz/GruntzStatusBar.h	1		0	9a80da7f4a64	auto:loop-counter	
 call:c:@S@CPlay@F@SelectCursor#I#:argument:1	call	call CPlay::SelectCursor(i32):argument:1	i32	102	1	include/Gruntz/GruntzStatusBarInline.h	1		37	0fae7df5cf22	pending	reopened (was enum:PickupType; changed: sites) done here: the GIVE_ITEM sites pass PICKUP_ names; cursors 1 to 38 are the pickups
+preprocessor:HazardLogic.h	preprocessor	include/Gruntz/HazardLogic.h		13,1001,1053,1055,1060,1061,1062	7	include/Gruntz/HazardLogic.h	1		0	17f8a70b5255	pending	
 return:c:@S@CRectTileImageSet@F@GetRecordSize#/via:+[1]/*[0]	return	return CRectTileImageSet::GetRecordSize() via +[1]/*[0]	i32	6	1	include/Gruntz/ImageSets.h	1		0	18998d810451	auto:sizeof-arithmetic	
 return:c:@S@CUniformTileImageSet@F@ScanDown#I#I#*I#S0_#/via:-[1]	return	return CUniformTileImageSet::ScanDown(i32, i32, i32 *, i32 *) via -[1]	i32	1	1	include/Gruntz/ImageSets.h	1		0	f1f826755c0b	pending	
 return:c:@S@CUniformTileImageSet@F@ScanDownForValue#I#I#I#*I#	return	return CUniformTileImageSet::ScanDownForValue(i32, i32, i32, i32 *)	i32	0	1	include/Gruntz/ImageSets.h	1		0	cf48d26b9d1e	pending	
@@ -305,15 +315,18 @@ return:c:@S@CUniformTileImageSet@F@ScanRightForValue#I#I#I#*I#	return	return CUn
 return:c:@S@CUniformTileImageSet@F@ScanUp#I#I#*I#S0_#	return	return CUniformTileImageSet::ScanUp(i32, i32, i32 *, i32 *)	i32	0	1	include/Gruntz/ImageSets.h	1		0	a638eba7f3ef	pending	
 return:c:@S@CUniformTileImageSet@F@ScanUpForValue#I#I#I#*I#	return	return CUniformTileImageSet::ScanUpForValue(i32, i32, i32, i32 *)	i32	0	1	include/Gruntz/ImageSets.h	1		0	7f84fdaa0317	pending	
 value:c:@S@CTileImageSet@FI@m_width	value	value CTileImageSet::m_width	i32	0	3	include/Gruntz/ImageSets.h	1		0	87fe71895c55	pending	
+preprocessor:InGameIcon.h	preprocessor	include/Gruntz/InGameIcon.h		1031,1032,1064	3	include/Gruntz/InGameIcon.h	1		0	e3175ca72dc8	pending	
 value:c:@S@CInitLevel@FI@m_currentLevelIndex	value	value CInitLevel::m_currentLevelIndex	i32	0	2	include/Gruntz/InitLevel.h	2		0	ec6185022c69	keep	zero is the number: an empty count, mask, clock or result test
 return:c:@F@LevelAreaForLevel#I#/via:CXX_STATIC_CAST_EXPR/+[0]//[0]/%[0]/-[1]	return	return LevelAreaForLevel(i32) via CXX_STATIC_CAST_EXPR/+[0]//[0]/%[0]/-[1]	LevelArea	1	1	include/Gruntz/LevelArea.h	1	AREA_ROCKY_ROADZ=1	0	baff406847a8	pending	
 return:c:@F@LevelAreaForLevel#I#/via:CXX_STATIC_CAST_EXPR/+[0]//[0]/%[1]	return	return LevelAreaForLevel(i32) via CXX_STATIC_CAST_EXPR/+[0]//[0]/%[1]	LevelArea	36	1	include/Gruntz/LevelArea.h	1		0	1bbdabf61a97	pending	
 return:c:@F@LevelAreaForLevel#I#/via:CXX_STATIC_CAST_EXPR/+[0]//[1]	return	return LevelAreaForLevel(i32) via CXX_STATIC_CAST_EXPR/+[0]//[1]	LevelArea	4	1	include/Gruntz/LevelArea.h	1	AREA_HIGH_ON_SWEETZ=4;AREA_TILESET_A_LAST=4	0	9f1ceb85188f	pending	
 return:c:@F@LevelAreaForLevel#I#/via:CXX_STATIC_CAST_EXPR/+[1]	return	return LevelAreaForLevel(i32) via CXX_STATIC_CAST_EXPR/+[1]	LevelArea	1	1	include/Gruntz/LevelArea.h	1	AREA_ROCKY_ROADZ=1	0	265e29d30281	pending	
-value:c:@S@CLevelTimer@F@GetRemainingMs#1	value	value CLevelTimer::GetRemainingMs()	u32	0	1	include/Gruntz/LevelTimer.h	1		0	f32e3bd7ebc1	auto:zero-count-compare	
-value:c:@S@CLevelTimer@FI@m_remainingMs	value	value CLevelTimer::m_remainingMs	u32	0	2	include/Gruntz/LevelTimer.h	2		0	ec811dc66be1	pending	
+preprocessor:LevelTimer.h	preprocessor	include/Gruntz/LevelTimer.h		1022	1	include/Gruntz/LevelTimer.h	1		0	895614df4b1a	pending	
+value:c:@S@CLevelTimer@F@GetRemainingMs#1	value	value CLevelTimer::GetRemainingMs()	u32	0	2	include/Gruntz/LevelTimer.h	2		0	f81a07e974e1	auto:zero-count-compare	
+value:c:@S@CLevelTimer@FI@m_remainingMs	value	value CLevelTimer::m_remainingMs	u32	0	1	include/Gruntz/LevelTimer.h	1		0	a2a0fd2507de	pending	
 value:c:@S@CTimer@Ua@Sa@FI@m_intervalHi	value	value (anonymous struct at include/Gruntz/Timer.h)::m_intervalHi	i32	0	3	include/Gruntz/LevelTimer.h	2		0	5569eccb4f97	pending	reopened (was keep; changed: sites) reset of a 64-bit interval; proposed as CTimer::Stop
 value:c:@S@CTimer@Ua@Sa@FI@m_intervalLo	value	value (anonymous struct at include/Gruntz/Timer.h)::m_intervalLo	i32	0	3	include/Gruntz/LevelTimer.h	2		0	3ad90ceba601	keep	reset of a 64-bit interval; proposed as CTimer::Stop
+preprocessor:LightFx.h	preprocessor	include/Gruntz/LightFx.h		1037	1	include/Gruntz/LightFx.h	1		0	dbacff97e8c0	pending	
 value:c:LightFx.h@F@CreateLightFx#*$@S@CDynamicMgr#I#I#I#*1C#S2_#I#I#@sprite	value	value CreateLightFx::sprite	CSprite *	0	1	include/Gruntz/LightFx.h	1		1	67aa068619c5	pending	
 extent:c:@S@CLightMgr@FI@m_tables	extent	extent CLightMgr::m_tables	CShadeTable *[10]	10	1	include/Gruntz/LightMgr.h	1		0	b411be4906ac	pending	
 unparsed:LogicRecordHandler.h	unparsed	include/Gruntz/LogicRecordHandler.h		1	1	include/Gruntz/LogicRecordHandler.h	1		0	85abdff7e49f	pending	
@@ -339,7 +352,7 @@ extent:c:@S@NetDropMsg@FI@m_payload/via:-[1]/*[0]	extent	extent NetDropMsg::m_pa
 extent:c:@S@NetNormalMsg@FI@m_payload/via:-[0]/-[1]/*[0]	extent	extent NetNormalMsg::m_payload via -[0]/-[1]/*[0]	u8[1010]	3	1	include/Gruntz/NetPackets.h	1		0	810ae727ba55	auto:sizeof-arithmetic	
 extent:c:@S@NetNormalMsg@FI@m_payload/via:-[1]/*[0]	extent	extent NetNormalMsg::m_payload via -[1]/*[0]	u8[1010]	2	1	include/Gruntz/NetPackets.h	1		0	f285528ef2d1	auto:sizeof-arithmetic	
 preprocessor:NetPackets.h	preprocessor	include/Gruntz/NetPackets.h		1	1	include/Gruntz/NetPackets.h	1		0	a82666c9ffd9	keep	#pragma pack(1): the two command messages go over the wire unpadded; moved from MultiPlayer.h
-value:c:Particlez.h@F@CreateParticlez#*$@S@CDynamicMgr#I#I#*1C#S2_#@sprite	value	value CreateParticlez::sprite	CSprite *	0	1	include/Gruntz/Particlez.h	1	NULL=0	3	fe3acc5eb53e	keep	CreateSprite: object id 0 lets the group assign one
+preprocessor:ObjectDropper.h	preprocessor	include/Gruntz/ObjectDropper.h		1039,1044,1045	3	include/Gruntz/ObjectDropper.h	1		0	86295a34407f	pending	
 extent:c:@S@CPlay@FI@m_placedObjectCells	extent	extent CPlay::m_placedObjectCells	CPtrArray[4]	4	1	include/Gruntz/Play.h	1		0	602ccb38518f	count/size	the four warp stone pieces; the four groups of placed objects
 extent:c:@S@CPlay@FI@m_warpStonePositions	extent	extent CPlay::m_warpStonePositions	POINT[4]	4	1	include/Gruntz/Play.h	1		0	aff57e2221a8	count/size	renamed from extent CPlay::m_anchors. the four warp stone pieces; the four groups of placed objects
 return:c:@S@CPlay@F@GetGameFrameNumber#	return	return CPlay::GetGameFrameNumber()	i32	0	1	include/Gruntz/Play.h	1		0	773e7c4e2cc5	keep	the base class has nothing to report
@@ -356,6 +369,7 @@ extent:c:PlayInline.h@S@CPlay@F@UpdateAmbientMusic#@sequenceName	extent	extent U
 value:c:@S@PlayerLatency@FI@m_averageRoundTripMs	value	value PlayerLatency::m_averageRoundTripMs	i32	0	2	include/Gruntz/PlayerSlot.h	1		0	12d0a38fd8e7	keep	no samples
 value:c:@S@PlayerLatency@FI@m_averageRoundTripMs/via:/[1]/+[1]	value	value PlayerLatency::m_averageRoundTripMs via /[1]/+[1]	i32	1	1	include/Gruntz/PlayerSlot.h	1		0	2c056c0d41d0	pending	
 value:c:@S@PlayerLatency@FI@m_sampleCount	value	value PlayerLatency::m_sampleCount	i32	0	2	include/Gruntz/PlayerSlot.h	1		0	54d4a4c7dc9f	keep	no samples
+preprocessor:Projectile.h	preprocessor	include/Gruntz/Projectile.h		5,6,7,1042,1043,1049	6	include/Gruntz/Projectile.h	1		0	eb1b6a165614	pending	
 value:c:@S@CSBI_ImageSetAni@FI@m_frameDelayMs	value	value CSBI_ImageSetAni::m_frameDelayMs	u32	100	1	include/Gruntz/SBI_ImageSetAni.h	1		0	0b6bdd811e5a	keep	default of 100 milliseconds a frame, now decimal
 extent:c:@S@SaveSlot@FI@m_levelName	extent	extent SaveSlot::m_levelName	char[131]	131	1	include/Gruntz/SaveMgr.h	1		0	10391a4df1ae	count/size	text field of the save slot; the slot is 0x100 bytes on disk
 extent:c:@S@SaveSlot@FI@m_name	extent	extent SaveSlot::m_name	char[33]	33	1	include/Gruntz/SaveMgr.h	1		0	581e7cb9d680	count/size	32 characters and the terminator
@@ -383,6 +397,7 @@ value:c:@S@CState@FI@m_cursorX	value	value CState::m_cursorX	i32	0	1	include/Gru
 value:c:@S@CState@FI@m_cursorY	value	value CState::m_cursorY	i32	0	1	include/Gruntz/State.h	1		0	6c4eec5ab3cb	keep	the corner of the screen
 value:c:@S@CState@FI@m_unusedFlag	value	value CState::m_unusedFlag	i32	0	1	include/Gruntz/State.h	1		0	30ee0d6a9793	keep	renamed from value CState::m_reserved38. nothing reads it
 value:c:@S@tagRECT@FI@bottom	value	value tagRECT::bottom	LONG	0,1,115,284,470,479	16	include/Gruntz/State.h	11	CLEAR_HIT_RECT=0	3	127f8922952e	pending	reopened (was keep; changed: sites) coordinates; the 64 of the cursor is CURSOR_SAVE_SIZE now
+preprocessor:StaticHazard.h	preprocessor	include/Gruntz/StaticHazard.h		1046	1	include/Gruntz/StaticHazard.h	1		0	b1bb2b777b53	pending	
 value:c:StatsMgr.h@S@CStatsMgr@F@GetCursePickupCount#I#1@i	value	value GetCursePickupCount::i	i32	0	1	include/Gruntz/StatsMgr.h	1		0	780491b8e77c	auto:loop-counter	
 value:c:StatsMgr.h@S@CStatsMgr@F@GetCursePickupCount#I#1@sum	value	value GetCursePickupCount::sum	i32	0	1	include/Gruntz/StatsMgr.h	1		0	b137cb599697	auto:local-zero-init	
 value:c:StatsMgr.h@S@CStatsMgr@F@GetMostCollectedCurse#I#1@best/via:UNARY_OPERATOR	value	value GetMostCollectedCurse::best via UNARY_OPERATOR	i32	-1	1	include/Gruntz/StatsMgr.h	1		0	a3997f3a74b2	keep	below every count; for SetLastPicked no pick yet
@@ -404,11 +419,13 @@ value:c:StatsMgr.h@S@CStatsMgr@F@GetToolPickupCount#I#1@sum	value	value GetToolP
 value:c:StatsMgr.h@S@CStatsMgr@F@GetToyPickupCount#I#1@i	value	value GetToyPickupCount::i	i32	0	1	include/Gruntz/StatsMgr.h	1		0	8d6e87fc9a3b	auto:loop-counter	
 value:c:StatsMgr.h@S@CStatsMgr@F@GetToyPickupCount#I#1@sum	value	value GetToyPickupCount::sum	i32	0	1	include/Gruntz/StatsMgr.h	1		0	12649bcd1868	auto:local-zero-init	
 value:c:@S@CStatusBarItem@FI@m_redrawFrames	value	value CStatusBarItem::m_redrawFrames	i32	0	9	include/Gruntz/StatusBarItem.h	9		1	a82cb71537bd	named	2 is SBI_REDRAW_FRAMES, one draw for each display buffer; 0 is an empty count
+preprocessor:StatusBarSprite.h	preprocessor	include/Gruntz/StatusBarSprite.h		1023	1	include/Gruntz/StatusBarSprite.h	1		0	d14549c22661	pending	
 value:c:@S@CSBI_StatzTabGruntBar@FI@m_groupMarker	value	value CSBI_StatzTabGruntBar::m_groupMarker	i32	0	2	include/Gruntz/StatusBarTabWidgets.h	2		0	709f1291e3d2	pending	
 value:c:@S@CSBI_StatzTabGruntBar@FI@m_healthIconIndex/via:UNARY_OPERATOR	value	value CSBI_StatzTabGruntBar::m_healthIconIndex via UNARY_OPERATOR	i32	-1	1	include/Gruntz/StatusBarTabWidgets.h	1		0	f982175689ba	pending	
 value:c:@S@CSBI_StatzTabGruntBar@FI@m_selectionFrameIndex/via:UNARY_OPERATOR	value	value CSBI_StatzTabGruntBar::m_selectionFrameIndex via UNARY_OPERATOR	i32	-1	1	include/Gruntz/StatusBarTabWidgets.h	1		0	d20964515bf0	pending	
 value:c:@S@CSBI_StatzTabGruntBar@FI@m_toolIconIndex/via:UNARY_OPERATOR	value	value CSBI_StatzTabGruntBar::m_toolIconIndex via UNARY_OPERATOR	i32	-1	1	include/Gruntz/StatusBarTabWidgets.h	1		0	17713ddeca99	pending	
 value:c:@S@CSBI_StatzTabGruntBar@FI@m_toyIconIndex/via:UNARY_OPERATOR	value	value CSBI_StatzTabGruntBar::m_toyIconIndex via UNARY_OPERATOR	i32	-1	1	include/Gruntz/StatusBarTabWidgets.h	1		0	ac0c0ef147ab	pending	
+preprocessor:TileTrigger.h	preprocessor	include/Gruntz/TileTrigger.h		15,1024,1025,1026,1027,1028,1029,1030,1033,1065	10	include/Gruntz/TileTrigger.h	1		0	723ff0349ac3	pending	
 unparsed:TileTriggerErrorMacros.h	unparsed	include/Gruntz/TileTriggerErrorMacros.h		0	1	include/Gruntz/TileTriggerErrorMacros.h	1		0	0237241da1d8	keep	the 0 of do { } while (0) in REPORT_TILE_TRIGGER_ERROR
 extent:c:@S@CGiantRockLogic@FI@m_replacementTiles	extent	extent CGiantRockLogic::m_replacementTiles	i32[9]	9	1	include/Gruntz/TileTriggerLogic.h	1		0	b64d85aa5309	count/size	the 3 by 3 tiles of a giant rock
 value:c:@S@CTileTriggerLogic@FI@m_dutyOffSpan	value	value CTileTriggerLogic::m_dutyOffSpan	u32	0	2	include/Gruntz/TileTriggerLogic.h	1		0	04f625ff9bad	keep	milliseconds, 0 for none
@@ -423,11 +440,12 @@ return:c:@S@CTimer@F@Elapsed#1/via:CONDITIONAL_OPERATOR	return	return CTimer::El
 return:c:@S@CTimer@F@Remaining#1/via:CONDITIONAL_OPERATOR	return	return CTimer::Remaining() via CONDITIONAL_OPERATOR	u32	0	1	include/Gruntz/Timer.h	1		0	3a51c7db5e63	pending	
 value:c:@S@CTimer@Ua@FI@m_interval	value	value (anonymous union at include/Gruntz/Timer.h)::m_interval	i64	0	4	include/Gruntz/Timer.h	2		0	ff020c7e439a	pending	
 value:c:@S@CTimer@Ua@FI@m_start	value	value (anonymous union at include/Gruntz/Timer.h)::m_start	i64	0	2	include/Gruntz/Timer.h	1		0	c1bb7fee4f74	pending	
+preprocessor:ToobSpikez.h	preprocessor	include/Gruntz/ToobSpikez.h		1048	1	include/Gruntz/ToobSpikez.h	1		0	acec11272e39	pending	
 return:c:TriggerMgr.h@F@CellKey#I#I#/via:+[0]/*[1]	return	return CellKey(i32, i32) via +[0]/*[1]	i32	256	1	include/Gruntz/TriggerMgr.h	1		0	1ab6dc5643cf	pending	
 value:c:Utils.h@F@ExistProcess#*1C#I#**v#@thresh	value	value ExistProcess::thresh	int	0	1	include/Gruntz/Utils.h	1		0	a20ead6d3be8	pending	
+preprocessor:VisualAndMarkerLogic.h	preprocessor	include/Gruntz/VisualAndMarkerLogic.h		1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012,1013,+3	15	include/Gruntz/VisualAndMarkerLogic.h	1		0	58d744fa440f	pending	
+preprocessor:VoiceTrigger.h	preprocessor	include/Gruntz/VoiceTrigger.h		1067	1	include/Gruntz/VoiceTrigger.h	1		0	846b222569c9	pending	
 unparsed:WapSerializationInline.h	unparsed	include/Gruntz/WapSerializationInline.h		0	4	include/Gruntz/WapSerializationInline.h	1		0	1222f92cc8ed	keep	new key; bodies of the two reference macros: id 0 is no object, while (0) closes the macro
-extent:c:@S@CWarlord@FI@m_battlecryAnims	extent	extent CWarlord::m_battlecryAnims	CAni *[3]	3	1	include/Gruntz/Warlord.h	1		0	09e3a86b5b00	count/size	number of animations of the kind
-extent:c:@S@CWarlord@FI@m_idleAnims	extent	extent CWarlord::m_idleAnims	CAni *[4]	4	1	include/Gruntz/Warlord.h	1		0	7eb478a97099	count/size	number of animations of the kind
 unparsed:ByteRunEncoding.h	unparsed	include/Image/ByteRunEncoding.h		0	5	include/Image/ByteRunEncoding.h	1		0	35a3ec68959c	pending	
 unparsed:FileImageParse.h	unparsed	include/Image/FileImageParse.h		0	2	include/Image/FileImageParse.h	1		0	b93f75f8dcec	keep	return 0 of a function that returns b32, and a null test written NULL
 extent:c:@S@Bmp256Info@FI@colors	extent	extent Bmp256Info::colors	RGBQUAD[256]	256	1	include/Image/FileImageRecords.h	1		0	23010a8bbd19	count/size	renamed from extent Bmp256Info::m_bmiColors. 256 palette entries
