@@ -53,8 +53,8 @@ rva	unit	names	names_fit	made	made_fit	headers	together	without	function
 0x07cf40	gruntmgr	-	-	-	-	-	0x06c130	94.7345	?CenterOnGruntz@CGruntMgr@@QAEHH@Z
 0x07d450	gruntmgr	-	-	-	-	-	0x06c130	91.3976	?ToggleToolTargeting@CGruntMgr@@QAEHXZ
 0x07d5c0	gruntmgr	-	-	-	-	-	0x06c130	99.7297	?ToggleToyTargeting@CGruntMgr@@QAEHXZ
-0x083450	gruntzmgr	72825	72825 to 72826	-	-	-	0x083450	99.7523	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z
-0x0862f0	gruntzmgr	-	-	-	-	-	0x083450	99.9585	?OnCommand@CGruntzMgr@@UAEHGIJ@Z
+0x083450	gruntzmgr	72354	72354	-	-	-	0x083450	99.7523	?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z
+0x0862f0	gruntzmgr	73621	73621	-	-	-	0x0862f0	99.9585	?OnCommand@CGruntzMgr@@UAEHGIJ@Z
 0x0b1ee0	hazardlogic	68169	68169	-	-	-	0x0b1ee0	92.7191	?Stop@CSpotLight@@QAEHXZ
 0x0b4020	hazardlogic	-	-	-	-	-	0x0b1ee0	99.9899	?Moving@CPathHazard@@UAEHXZ
 0x1471d0	imagepolyclip	39565	39561 to 39567	-	-	-	0x1471d0	96.4748	?ProjectWallQuad@@YAHPAVCDirectDrawSurface@@HHHHHFUtagRECT@@@Z
