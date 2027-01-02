@@ -1,6 +1,8 @@
 #ifndef BASELIST_H
 #define BASELIST_H
 
+#include <Lith/lithtypes.h>
+
 // User must derive all list elements from this class.
 class CBaseListItem {
 public:

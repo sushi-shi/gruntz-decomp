@@ -16,6 +16,7 @@ src/Lith/dprintf.cpp	src-libs-lith-dprintf-cpp
 include/Lith/baselist.h	avp2-lith-baselist-h
 include/Lith/basehash.h	avp2-lith-basehash-h
 include/Lith/virtlist.h	avp2-lith-virtlist-h
+include/Lith/baselistcounter.h	avp2-lith-baselistcounter-h
 include/Lith/dprintf.h	avp2-lith-dprintf-h
 include/Lith/lith.h	avp2-lith-lith-h
 include/Lith/lithtypes.h	avp2-lith-lithtypes-h

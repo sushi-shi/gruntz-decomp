@@ -14,3 +14,6 @@ src/Gruntz/Play.cpp	retail 0xc8640-0xc8980: ~CTriggerMgr stands in front of the 
 src/Wwd/WorldMgr.cpp	retail 0x161190-0x161590: the inline members of CWorldMgr stand in front of those of the three tile image sets
 src/Wap/Wap.cpp	retail 0x156cb0-0x157a70: the inline members of CArchiver and CFileArchiver stand behind those of every manager that CWap makes
 src/Wwd/AniAdvanceCursor.cpp	retail 0x15cbe0-0x15cc30: CAniFrameRecord's inline member stands in front of CImageSet's
+include/Lith/lith.h	the order of LT2/lithshared/lith/lith.h (Aliens versus Predator 2), which survives
+include/Lith/basehash.h	the order of LT2/lithshared/lith/basehash.h (Aliens versus Predator 2), which survives
+include/Lith/baselistcounter.h	the order of LT2/lithshared/lith/baselistcounter.h (Aliens versus Predator 2), which survives

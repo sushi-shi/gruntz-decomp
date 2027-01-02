@@ -3,9 +3,11 @@
 
 // Includes...
 
-#include <Lith/basehash.h>
+#include <Lith/lithtypes.h>
 #include <Lith/baselist.h>
-#include <Lith/dprintf.h>
+#include <Lith/basehash.h>
 #include <Lith/virtlist.h>
+#include <Lith/baselistcounter.h>
+#include <Lith/dprintf.h>
 
 #endif

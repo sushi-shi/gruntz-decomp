@@ -1,6 +1,7 @@
 #ifndef BASEHASH_H
 #define BASEHASH_H
 
+#include <Lith/lithtypes.h>
 #include <Lith/baselist.h>
 
 class CBaseHashItem;

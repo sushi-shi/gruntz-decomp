@@ -1,6 +1,8 @@
 #ifndef VIRTBASELIST_H
 #define VIRTBASELIST_H
 
+#include <Lith/lithtypes.h>
+
 // User must derive all list elements from this class.
 class CVirtBaseListItem {
 public:
