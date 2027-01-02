@@ -1,4 +1,3 @@
 rva	unit	function	lost_max	cur	cause
-0x0b5460	multi	?Init@CMulti@@UAEHPAVCGruntzMgr@@HH@Z	100.0000	99.9652	the count: only the name of a call changed, ResetPlayerColorAvailability to CPlayerSlot::ResetColorAvail
-0x083450	gruntzmgr	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z	100.0000	99.7523	the count: for the refresh lane. Its row in names-in-front.tsv still has the old name ?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z, and rows are found by name; 99.7523 is the score that row gives without a told count
-0x067b00	gruntbehavior	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z	100.0000	99.9592	the count: for the refresh lane. Its row in names-in-front.tsv still has the old name ?GruntInRadius@CGrunt@@QAEHHH@Z; the best score is held
+0x083450	gruntzmgr	?Init@CGruntzMgr@@UAEHPAVCGameWnd@@PBD@Z	100.0000	99.7523	the count: for the refresh lane. Its row in names-in-front.tsv has the old name ?Setup@CGruntzMgr@@UAEHPAVCGameWnd@@PAD@Z, and rows are found by name. Compiled with the same 72354 under the new name, no byte outside the relocations differs from retail
+0x067b00	gruntbehavior	?IsEnemyInDefendRadius@CGrunt@@QAEHHH@Z	100.0000	99.9592	the count: for the refresh lane. Its row in names-in-front.tsv has the old name ?GruntInRadius@CGrunt@@QAEHHH@Z. Compiled with the same 71190 under the new name, no byte differs from retail; the best score is held
