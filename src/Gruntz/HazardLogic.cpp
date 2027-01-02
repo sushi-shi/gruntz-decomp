@@ -136,7 +136,7 @@ CRollingBall::CRollingBall(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     m_lifeTimer.Start(m_object->GetPoints());
     m_target = CPoint(snapX, snapY);
     m_isEnding = false;
-    m_fallLatch = false;
+    m_gruntContactDisabled = false;
     m_speed = 32.0 / static_cast<double>(static_cast<u32>(timePerTile));
     CLEAR_HIT_RECT
     m_overshoot = 0.0;
@@ -183,7 +183,7 @@ i32 CRollingBall::Idle() {
         }
     }
 
-    if (m_fallLatch == false) {
+    if (m_gruntContactDisabled == false) {
         if (::PtInRect(g_pGruntzMgr->GetViewBounds(), m_object->m_screenX, m_object->m_screenY)) {
             g_pGruntzMgr->GetGruntMgr()->m_rollingballWanted = true;
         }
@@ -498,7 +498,7 @@ b32 CRollingBall::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Write(&m_stepDirY, sizeof(m_stepDirY));
             ar->Write(&m_target, sizeof(m_target));
             ar->Write(&m_isEnding, sizeof(m_isEnding));
-            ar->Write(&m_fallLatch, sizeof(m_fallLatch));
+            ar->Write(&m_gruntContactDisabled, sizeof(m_gruntContactDisabled));
             ar->Write(&m_overshoot, sizeof(m_overshoot));
             break;
         case SERIAL_LOAD:
@@ -509,7 +509,7 @@ b32 CRollingBall::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             ar->Read(&m_stepDirY, sizeof(m_stepDirY));
             ar->Read(&m_target, sizeof(m_target));
             ar->Read(&m_isEnding, sizeof(m_isEnding));
-            ar->Read(&m_fallLatch, sizeof(m_fallLatch));
+            ar->Read(&m_gruntContactDisabled, sizeof(m_gruntContactDisabled));
             ar->Read(&m_overshoot, sizeof(m_overshoot));
             break;
     }

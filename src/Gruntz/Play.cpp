@@ -2658,12 +2658,12 @@ b32 CPlay::OnRButtonUp(u16, i32, i32) {
     return true;
 }
 
-// @identity-TODO: our name, for its place behind OnRButtonUp. It is empty, nothing calls it
+// @identity-TODO: our name. It stands behind OnRButtonUp, is empty, nothing calls it
 // in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000cee50, 0x1)
-void CPlay::ResetRightClickState() {}
+void CPlay::MouseNoOp() {}
 
 RVA(0x000cee70, 0x5)
 b32 CPlay::ForwardReady() {
@@ -2795,7 +2795,7 @@ void CPlay::DisplayDebugInfo() {
     }
     if (HAS(g_debugDisplayFlags, DEBUG_DISPLAY_FRAME_RATE_LIMIT)) {
         char text[32];
-        sprintf(text, " FpsLimit = %i ", m_mgr->GetTargetFps());
+        sprintf(text, " FpsLimit = %i ", m_mgr->GetFpsLimit());
         strcat(line, text);
     }
 
@@ -5720,7 +5720,7 @@ b32 CPlay::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
         }
     }
 
-    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_syncTiming);
+    SerializeClockPair(ar, static_cast<SerialMode>(mode), &m_unusedTimer);
     if (!m_statusBar->Archive(ar, mode, typeId, payload)) {
         return false;
     }

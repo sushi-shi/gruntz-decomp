@@ -110,9 +110,9 @@ u32 CFaderFlat::GetFrameCount() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017f980, 0x1)
-void CFaderFlat::PrepareFrame() {}
+void CFaderFlat::NoOp() {}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0017f990, 0x1)
-void CFaderFlat::FinishFrame() {}
+void CFaderFlat::NoOpNext() {}

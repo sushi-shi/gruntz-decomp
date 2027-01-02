@@ -167,7 +167,7 @@ public:
     void RegisterSurface(CDirectDrawSurface* item);
     void RegisterPalette(CDDPalette* item);
     void RemoveSurface(CDirectDrawSurface* item);
-    void NoOpSurfacePoolHook();
+    void NoOp();
     void RemovePalette(CDDPalette* item);
     CDirectDrawSurface* CreateSurfaceFromDesc(const DDSURFACEDESC* desc);
 

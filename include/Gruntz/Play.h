@@ -356,7 +356,7 @@ public:
     b32 InitProgressBar();
 
     b32 ForwardReady();
-    void ResetRightClickState();
+    void MouseNoOp();
 
     b32 DoGameOver();
 
@@ -458,7 +458,7 @@ public:
 
     CTimer m_introMusicTimer;
     b32 m_introMusicComplete;
-    CTimer m_syncTiming;
+    CTimer m_unusedTimer;
     CPoint m_tileClick;
     b32 m_gruntPlacementActive;
     b32 m_pickupPlacementActive;

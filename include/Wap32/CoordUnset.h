@@ -5,7 +5,7 @@
 
 GZ_ENUM_CONST_BEGIN(CoordSentinel)
     COORD_UNSET = 0x80000000,
-    UNINIT_FILL = 0xeeeeeeee
+    MENU_COORD_UNSET = 0xeeeeeeee
 GZ_ENUM_CONST_END(CoordSentinel)
 
 #endif // WAP32_COORDUNSET_H

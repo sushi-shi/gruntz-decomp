@@ -100,7 +100,7 @@ public:
 
     b32 SetupNetworkConnection();
     b32 SetupLobbyConnection();
-    void Close();
+    void ConnectionNoOp();
 
 private:
     CNetService* SelectNetworkService();
@@ -325,7 +325,7 @@ public:
     void OpenLogFile(char* path);
     void CloseLogFile();
     void OpenGruntzLog();
-    b32 IsLoggingEnabled();
+    b32 ReturnFalse();
     void WriteTag(const char*);
 
 private:

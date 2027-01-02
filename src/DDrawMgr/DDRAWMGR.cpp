@@ -192,7 +192,7 @@ void CDirectDrawMgr::RemoveSurface(CDirectDrawSurface* item) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00142190, 0x1)
-void CDirectDrawMgr::NoOpSurfacePoolHook() {}
+void CDirectDrawMgr::NoOp() {}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.

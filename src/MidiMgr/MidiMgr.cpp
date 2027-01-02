@@ -17,15 +17,15 @@ b32 CMidiMgr::Init(HINSTANCE instanceHandle, HWND ownerWindow, b32 disableMidi) 
     m_instanceHandle = instanceHandle;
     m_ownerWindow = ownerWindow;
     m_currentSequence = NULL;
-    m_midiAvailable = true;
+    m_enabled = true;
     SetMidiResourceModule(instanceHandle);
     if (disableMidi) {
-        m_midiAvailable = false;
+        m_enabled = false;
     } else {
         AIL_startup();
         if (AIL_midiOutOpen(&g_ailMidiDriver, NULL, static_cast<i32>(MIDI_MAPPER)) != AIL_NO_ERROR
             || g_ailMidiDriver == NULL) {
-            m_midiAvailable = false;
+            m_enabled = false;
         }
     }
     return true;
@@ -64,7 +64,7 @@ void CMidiMgr::ClearSequences() {
 
 RVA(0x001385e0, 0x85)
 CMidi* CMidiMgr::LoadFile(const char* path, const char* name) {
-    if (!m_midiAvailable) {
+    if (!m_enabled) {
         return NULL;
     }
     CMidi* sequence = new CMidi();
@@ -78,7 +78,7 @@ CMidi* CMidiMgr::LoadFile(const char* path, const char* name) {
 
 RVA(0x00138670, 0x8a)
 CMidi* CMidiMgr::LoadBuffer(const void* data, u32 dataBytes, const char* name) {
-    if (!m_midiAvailable) {
+    if (!m_enabled) {
         return NULL;
     }
     CMidi* sequence = new CMidi();
@@ -95,7 +95,7 @@ void CMidiMgr::RegisterSequence(CMidi* sequence) {
     if (sequence == NULL) {
         return;
     }
-    if (!m_midiAvailable) {
+    if (!m_enabled) {
         return;
     }
     m_sequences.SetAt(sequence->GetName(), sequence);
@@ -123,7 +123,7 @@ CMidi* CMidiMgr::FindSequence(const char* name) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00138780, 0x5b)
 b32 CMidiMgr::LoadAndPlayFile(const char* path, b32 looping, const char* name) {
-    if (!m_midiAvailable) {
+    if (!m_enabled) {
         return false;
     }
     CMidi* sequence = LoadFile(path, name);
@@ -142,7 +142,7 @@ b32 CMidiMgr::LoadAndPlayFile(const char* path, b32 looping, const char* name) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001387e0, 0x60)
 b32 CMidiMgr::LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, const char* name) {
-    if (!m_midiAvailable) {
+    if (!m_enabled) {
         return false;
     }
     CMidi* sequence = LoadBuffer(data, dataBytes, name);
@@ -159,7 +159,7 @@ b32 CMidiMgr::LoadAndPlayBuffer(const void* data, u32 dataBytes, b32 looping, co
 
 RVA(0x00138840, 0x56)
 b32 CMidiMgr::PlaySequence(const char* name, b32 looping) {
-    if (!m_midiAvailable) {
+    if (!m_enabled) {
         return false;
     }
     CMidi* sequence = FindSequence(name);

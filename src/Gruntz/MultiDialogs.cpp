@@ -338,7 +338,7 @@ void Multi_Dlg_OnSend(HWND hDlg, CMulti* multi) {
 RVA(0x000be490, 0x84)
 void Multi_Dlg_OnTimer(HWND hDlg, CMulti* multi) {
     if (hDlg && multi) {
-        NetLobby::g_sessionFlag = 0;
+        NetLobby::g_unusedByte = 0;
         multi->ReceiveMessages();
         if (multi->IsWaitDialogReplyReceived()) {
             KillTimer(hDlg, NET_DIALOG_TIMER);
@@ -348,7 +348,7 @@ void Multi_Dlg_OnTimer(HWND hDlg, CMulti* multi) {
             multi->DisplayError("The game session has been terminated", 0);
             EndDialog(hDlg, IDX(IDC_NET_ABORT));
         } else {
-            NetLobby::g_sessionFlag = 0;
+            NetLobby::g_unusedByte = 0;
         }
     }
 }

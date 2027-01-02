@@ -63,7 +63,7 @@ public:
     }
 
     b32 HasFixedCenter() {
-        return m_fixedCenter.x != UNINIT_FILL;
+        return m_fixedCenter.x != MENU_COORD_UNSET;
     }
     CPoint GetFixedCenter() {
         return m_fixedCenter;
@@ -130,8 +130,8 @@ inline void CMenuItem::Reset() {
     m_stateFrames = NULL;
     m_world = NULL;
     m_listPosition = NULL;
-    m_hitRect.left = UNINIT_FILL;
-    m_fixedCenter.x = UNINIT_FILL;
+    m_hitRect.left = MENU_COORD_UNSET;
+    m_fixedCenter.x = MENU_COORD_UNSET;
     m_leftItemName.Empty();
     m_rightItemName.Empty();
     m_upItemName.Empty();

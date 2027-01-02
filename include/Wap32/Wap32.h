@@ -129,8 +129,8 @@ public:
     i32 GetFps() const {
         return m_fps;
     }
-    i32 GetTargetFps() const {
-        return m_targetFps;
+    i32 GetFpsLimit() const {
+        return m_fpsLimit;
     }
 
     const b32& IsSoundEnabled() const {
@@ -161,7 +161,7 @@ public:
     b32 m_musicEnabled;
     i32 m_fps;
 
-    i32 m_targetFps;
+    i32 m_fpsLimit;
 
     u32 m_fpsSampleFrameCount;
 

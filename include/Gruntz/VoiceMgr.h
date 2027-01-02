@@ -96,7 +96,7 @@ public:
     i32 ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId);
 
     CRezItm* SelectVoiceVariant(i32 voiceGroup, i32 variantIndex);
-    b32 UnusedVoiceQuery(i32 unused);
+    b32 ReturnFalse(i32 unused);
 
 private:
     b32 AddSetLists();

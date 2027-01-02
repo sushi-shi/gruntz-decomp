@@ -43,7 +43,7 @@ public:
     i32 m_stepDirY;
     CPoint m_target;
     b32 m_isEnding;
-    b32 m_fallLatch;
+    b32 m_gruntContactDisabled;
 
     CTimer m_lifeTimer;
     double m_overshoot;

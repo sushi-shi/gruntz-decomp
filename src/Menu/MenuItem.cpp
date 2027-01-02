@@ -152,7 +152,7 @@ b32 CMenuItem::Activate() {
 
 RVA(0x00185700, 0x4b)
 b32 CMenuItem::HitTest(i32 screenX, i32 screenY) {
-    if (m_hitRect.left == UNINIT_FILL) {
+    if (m_hitRect.left == MENU_COORD_UNSET) {
         return false;
     }
     if (screenX < m_hitRect.left) {

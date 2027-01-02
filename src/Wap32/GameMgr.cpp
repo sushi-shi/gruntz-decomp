@@ -25,7 +25,7 @@ CGameMgr::CGameMgr() {
     m_gameWnd = NULL;
     m_owner = NULL;
     m_paused = false;
-    m_targetFps = 0;
+    m_fpsLimit = 0;
     ResetFpsSampleWindow(true);
     ResetFrameTiming();
 }
@@ -41,7 +41,7 @@ b32 CGameMgr::Init(CGameWnd* pGameWnd, const char* szCmdLine) {
 
     m_gameWnd = pGameWnd;
     m_owner = pGameWnd->m_owner;
-    m_targetFps = 0;
+    m_fpsLimit = 0;
     ResetFpsSampleWindow(true);
     ResetFrameTiming();
     g_gameAppTimerPeriodMs = GAMEAPP_PERIODIC_TIMER_MS;
@@ -69,7 +69,7 @@ b32 CGameMgr::OnUpdate() {
         g_gameAppTimerRemainingMs -= delta;
     }
 
-    if (m_targetFps > 0) {
+    if (m_fpsLimit > 0) {
         if (g_framePacingEpochMs > 0) {
             u32 elapsed = timeGetTime() - g_framePacingEpochMs;
             if (elapsed < m_frameBudgetMs) {
@@ -114,7 +114,7 @@ void CGameMgr::SpinWaitForMs(u32 ms) {
 
 RVA(0x0013dee0, 0x1b)
 void CGameMgr::SetFrameRate(i32 fps) {
-    m_targetFps = fps;
+    m_fpsLimit = fps;
     if (fps > 0) {
         m_frameBudgetMs = MILLIS_PER_SECOND / fps;
     }
@@ -124,7 +124,7 @@ void CGameMgr::SetFrameRate(i32 fps) {
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0013df00, 0x25)
 b32 CGameMgr::TrySetFrameRate(i32 fps) {
-    if (m_targetFps > 0) {
+    if (m_fpsLimit > 0) {
         SetFrameRate(0);
         return false;
     }

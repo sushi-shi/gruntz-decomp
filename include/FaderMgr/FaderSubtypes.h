@@ -96,8 +96,8 @@ public:
     virtual u32 GetFrameCount() OVERRIDE;
 
     b32 Init(CFaderInit* pInit);
-    void PrepareFrame();
-    void FinishFrame();
+    void NoOp();
+    void NoOpNext();
 
     CDirectDrawSurface* m_targetSurface;
     CDirectDrawSurface* m_sourceSurface;

@@ -24,10 +24,10 @@ public:
 
     b32 SetMasterVolume(i32 volumePct);
     void SetEnabled(b32 enabled) {
-        m_midiAvailable = enabled;
+        m_enabled = enabled;
     }
     b32 IsEnabled() const {
-        return m_midiAvailable;
+        return m_enabled;
     }
     CMidi* GetCurrentSequence() const {
         return m_currentSequence;
@@ -76,7 +76,7 @@ public:
     CMidi* m_currentSequence;
     HWND m_ownerWindow;
     HINSTANCE m_instanceHandle;
-    b32 m_midiAvailable;
+    b32 m_enabled;
 };
 
 #endif // MIDIMGR_MIDIMGR_H

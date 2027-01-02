@@ -238,7 +238,7 @@ DATA(0x00245540)
 FreeNodePool<CPoint> g_coordPool;
 
 DATA(0x00245550)
-i32 g_cfgWord;
+i32 g_unusedVersionWord;
 
 DATA(0x002452d8)
 char g_szMsg[256];
@@ -1452,7 +1452,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
             }
             return true;
         }
-        case CMD_NO_OP80_8:
+        case CMD_NO_OP:
             return true;
         case CMD_MULTI_LOAD_LEVEL:
             if (m_curState && m_curState->GetType() == GAMESTATE_MULTI) {
@@ -1780,7 +1780,7 @@ b32 CGruntzMgr::OnCommand(u16 notifyCode, u32 nID, long lParam) {
         case CMD_HELP: {
             if (m_curState->GetType() == GAMESTATE_HELP
                 || m_curState->GetType() == GAMESTATE_BOOTY_OVER_CURRENT
-                || m_curState->GetType() == GAMESTATE_RESERVED_0F
+                || m_curState->GetType() == GAMESTATE_UNUSED
                 || m_curState->GetType() == GAMESTATE_SPLASH
                 || m_curState->GetType() == GAMESTATE_CREDITS
                 || m_curState->GetType() == GAMESTATE_BOOTY
@@ -3787,26 +3787,26 @@ b32 CGruntzMgr::OnPaint() {
     return m_curState->OnPaint() != false;
 }
 
-// @identity-TODO: our name, for its place by the music controls. It is empty, nothing calls
+// @identity-TODO: our name. It stands by the music controls, is empty, nothing calls
 // it in any build, and the jump table neither proves the name nor excludes it.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00091570, 0x1)
-void CGruntzMgr::OnMusicMuteBegin() {}
+void CGruntzMgr::MusicNoOp() {}
 
-// @identity-TODO: our name, for its place by the music controls. It is empty, nothing calls
+// @identity-TODO: our name. It stands by the music controls, is empty, nothing calls
 // it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00091590, 0x1)
-void CGruntzMgr::OnMusicMuteEnd() {}
+void CGruntzMgr::MusicNoOpNext() {}
 
-// @identity-TODO: our name, for its place by the music controls. It is empty, nothing calls
+// @identity-TODO: our name. It stands by the music controls, is empty, nothing calls
 // it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000915b0, 0x3)
-void CGruntzMgr::OnMusicFadeStep(i32 value) {}
+void CGruntzMgr::MusicNoOpArg(i32 value) {}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
@@ -3978,12 +3978,12 @@ b32 CGruntzMgr::SetDepth(i32 depth) {
     return true;
 }
 
-// @identity-TODO: our name, for its place behind ReinitializeWorldForColorDepth. It is empty,
+// @identity-TODO: our name. It stands behind ReinitializeWorldForColorDepth, is empty,
 // nothing calls it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00091e00, 0x3)
-void CGruntzMgr::OnWorldModeLoaded(ColorDepth mode) {}
+void CGruntzMgr::ColorDepthNoOp(ColorDepth mode) {}
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.

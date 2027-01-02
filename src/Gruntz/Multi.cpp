@@ -114,7 +114,7 @@ namespace NetLobby {
     // a text, and nothing reads it. Retail keeps 0x500 bytes from here to the next variable; how
     // many of them are its own is not known.
     DATA(0x002487e0)
-    char g_sessionFlag;
+    char g_unusedByte;
 } // namespace NetLobby
 
 DATA(0x00248ce0)
@@ -757,12 +757,12 @@ b32 CMulti::SetupNetworkConnection() {
     return true;
 }
 
-// @identity-TODO: our name, for its place behind SetupNetworkConnection. It is empty, nothing
+// @identity-TODO: our name. It stands behind SetupNetworkConnection, is empty, nothing
 // calls it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000b7890, 0x1)
-void CMulti::Close() {}
+void CMulti::ConnectionNoOp() {}
 
 RVA(0x000b78b0, 0x17f)
 CNetService* CMulti::SelectNetworkService() {
@@ -3004,7 +3004,7 @@ void CMulti::SendVersionInfo(CPlayer* recipient) {
     memset(&packet, 0, sizeof(packet));
 
     packet.m_flags |= NET_PACKET_APPLICATION;
-    packet.m_cfgWord = g_cfgWord;
+    packet.m_unusedVersionWord = g_unusedVersionWord;
     packet.m_gameVersion = g_gameVersion;
     packet.m_buteChecksum = g_ButeMgr.GetChecksum();
     packet.m_rezSync = g_rezSync;
@@ -3059,12 +3059,12 @@ void CMulti::OpenGruntzLog() {
     OpenLogFile("c:\\gruntz.log");
 }
 
-// @identity-TODO: our name, for its place among the functions of the log file. Nothing calls
+// @identity-TODO: our name. It stands among the functions of the log file. Nothing calls
 // it in any build, and the jump table says that the original name is another one.
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x000bd480, 0x3)
-b32 CMulti::IsLoggingEnabled() {
+b32 CMulti::ReturnFalse() {
     return false;
 }
 

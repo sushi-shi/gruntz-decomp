@@ -474,7 +474,7 @@ i32 CVoiceMgr::ResolveGruntVoiceGroup(CGrunt* grunt, i32 cueId) {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x0011bec0, 0x5)
-b32 CVoiceMgr::UnusedVoiceQuery(i32 unused) {
+b32 CVoiceMgr::ReturnFalse(i32 unused) {
     return false;
 }
 

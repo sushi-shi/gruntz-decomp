@@ -42,7 +42,7 @@ struct CNetVersionPacket {
     GZ_ENUM_STORAGE(NetPacketFlags, u8) m_flags;
     NetMsgId m_messageId;
     i32 m_buteChecksum;
-    i32 m_cfgWord;
+    i32 m_unusedVersionWord;
     char m_reserved[8];
     i32 m_gameVersion;
     i32 m_rezSync;

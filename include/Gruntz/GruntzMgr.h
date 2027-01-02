@@ -200,7 +200,7 @@ public:
     i32 ScanObjectsInRect(i32 offX, i32 offY, RECT* rect, WwdObjectType mask, ScanCb cb, i32 user);
     b32 ConfigureSurfaceColorKey(ColorDepth depth);
     b32 SetDepth(i32 depth);
-    void OnWorldModeLoaded(ColorDepth mode);
+    void ColorDepthNoOp(ColorDepth mode);
     b32 ToggleColorDepth();
     void PauseMusicIfEnabled();
     void ResumeMusicIfEnabled();
@@ -357,9 +357,9 @@ public:
     void SetSound(b32 enabled);
     b32 RestoreVideoResolution();
     b32 OnPaint();
-    void OnMusicMuteBegin();
-    void OnMusicMuteEnd();
-    void OnMusicFadeStep(i32 value);
+    void MusicNoOp();
+    void MusicNoOpNext();
+    void MusicNoOpArg(i32 value);
     b32 PlayLogoMovie();
 
     CPlay* FindPlayState();
@@ -669,7 +669,7 @@ extern GruntDeathType g_nHazardDeath;
 
 extern i32 g_rezSync;
 extern i32 g_gameVersion;
-extern i32 g_cfgWord;
+extern i32 g_unusedVersionWord;
 extern GUID g_dplayAppGuid;
 
 extern b32 g_disableAudio;
