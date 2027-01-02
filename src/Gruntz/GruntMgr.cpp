@@ -323,7 +323,7 @@ i32 CGruntMgr::AddGrunt(
             }
 
             m_units[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = logic;
-            m_unitCountByPlayer[playerIndex] += 1;
+            m_unitCountByPlayer[playerIndex]++;
             m_unitExited[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = false;
             g_pGruntzMgr->GetStatsMgr()->IncreaseSpawnedGruntz(playerIndex);
             return unitIndex;
@@ -3348,7 +3348,6 @@ b32 CGruntMgr::PlaceWarpStone(i32 x, i32 y, i32 anchorIndex) {
     return true;
 }
 
-// @early-stop
 RVA(0x00079fb0, 0x169)
 void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) {
     CGrunt* grunt = UnitAt(playerIndex, unitIndex);
@@ -3359,23 +3358,22 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
         return;
     }
     if (grunt->IsBetweenTiles() == false) {
-        this->StepOffTile(grunt, grunt->m_tilePx);
+        StepOffTile(grunt, grunt->TilePx());
     }
     g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(
         grunt->TilePx().x >> TILE_SHIFT_PX,
         grunt->TilePx().y >> TILE_SHIFT_PX
     );
     m_units[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = NULL;
-    m_unitCountByPlayer[playerIndex] -= 1;
+    m_unitCountByPlayer[playerIndex]--;
 
     if (exitedLevel != false) {
         m_unitExited[playerIndex * TM_UNITS_PER_PLAYER + unitIndex] = true;
-        m_gruntzExitedByPlayer[playerIndex] += 1;
+        m_gruntzExitedByPlayer[playerIndex]++;
         if (grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
             if (g_pGruntzMgr->GetGameMode() == GAMEMODE_QUESTZ) {
-                CWarlord* warlord = m_localWarlord;
-                if (warlord != NULL) {
-                    warlord->SetJoy();
+                if (m_localWarlord != NULL) {
+                    m_localWarlord->SetJoy();
                 }
             }
             this->BeginLevelFinish(FINISH_REASON_WARPSTONE_PIECE_RECOVERED);
@@ -3384,7 +3382,7 @@ void CGruntMgr::UnregisterUnit(i32 playerIndex, i32 unitIndex, b32 exitedLevel) 
         if (grunt->GetEquippedToolType() == PICKUP_WARPSTONE) {
             this->LostWarpStone();
         }
-        m_gruntzLostByPlayer[playerIndex] += 1;
+        m_gruntzLostByPlayer[playerIndex]++;
     }
     grunt->MarkUnregisteredFromBoard();
 }
@@ -4263,7 +4261,7 @@ b32 CGruntMgr::ConvertGrunt(
         return false;
     }
     m_units[dstBaseIndex + freeUnitIndex] = convertedGrunt;
-    m_unitCountByPlayer[dstPlayerIndex] += 1;
+    m_unitCountByPlayer[dstPlayerIndex]++;
     m_unitExited[dstBaseIndex + freeUnitIndex] = false;
     return true;
 }
