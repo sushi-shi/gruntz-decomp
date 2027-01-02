@@ -2433,7 +2433,7 @@ b32 CGruntzMgr::IncVideoResolution() {
         World()->GetDirectDrawMgr()->FindNextResolution(m_modeSize.cx, m_modeSize.cy, m_colorDepth);
     i32 width = resolution.m_width;
     i32 height = resolution.m_height;
-    if (width > 1300 || width == -1 || height == -1) {
+    if (width > 1300 || width == RESOLUTION_NONE || height == RESOLUTION_NONE) {
         return true;
     }
     if (SetVideoResolution(width, height, true)) {
@@ -2459,7 +2459,8 @@ b32 CGruntzMgr::DecVideoResolution() {
     );
     i32 width = resolution.m_width;
     i32 height = resolution.m_height;
-    if (width == -1 || height == -1 || width < SCREEN_HALF_W_PX || height < 200) {
+    if (width == RESOLUTION_NONE || height == RESOLUTION_NONE || width < SCREEN_HALF_W_PX
+        || height < 200) {
         return true;
     }
     if (SetVideoResolution(width, height, true)) {
@@ -3131,7 +3132,7 @@ b32 CGruntzMgr::AddChatText(const char* msg) {
     if (log == NULL) {
         return false;
     }
-    return log->AddString(msg, GAME_TEXT_FLAGS_NONE, 17);
+    return log->AddString(msg, GAME_TEXT_FLAGS_NONE, GAME_TEXT_NO_TINT);
 }
 
 RVA(0x0008f9f0, 0x3e)
@@ -4255,7 +4256,8 @@ b32 CGruntzMgr::DoQuickSave() {
         DisplayMessage("ERROR - Cannot Save Game.");
         return true;
     }
-    GetChatMgr()->AddString("Game Quicksaved successfully.", GAME_TEXT_FLAGS_NONE, 17);
+    GetChatMgr()
+        ->AddString("Game Quicksaved successfully.", GAME_TEXT_FLAGS_NONE, GAME_TEXT_NO_TINT);
     return true;
 }
 
@@ -4274,7 +4276,8 @@ b32 CGruntzMgr::DoQuickLoad() {
         PostMessageA(m_gameWnd->GetHwnd(), WM_COMMAND, IDX(CMD_LOAD_SAVED_GAME), 0);
         // Retail bug: the game is loaded only when the message posted above arrives, so this is
         // shown before it and also when it fails.
-        GetChatMgr()->AddString("Game Quickloaded successfully.", GAME_TEXT_FLAGS_NONE, 17);
+        GetChatMgr()
+            ->AddString("Game Quickloaded successfully.", GAME_TEXT_FLAGS_NONE, GAME_TEXT_NO_TINT);
         return true;
     }
     return DoLoadDialog();

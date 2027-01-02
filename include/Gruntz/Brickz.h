@@ -316,7 +316,7 @@ inline void CMapMgr::ComputeCellFlags(i32 x, i32 y, i32 tileId) {
             cell->m_flags = IDX(CELL_FLAG_SPIKEZ);
             break;
         default:
-            cell->m_flags = (tileId == -1) ? IDX(CELL_FLAG_DEATH) : 0;
+            cell->m_flags = (tileId == s_tileInvisible) ? IDX(CELL_FLAG_DEATH) : 0;
             break;
     }
     if (edgeBit != 0) {

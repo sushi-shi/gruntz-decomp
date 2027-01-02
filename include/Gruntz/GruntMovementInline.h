@@ -5,6 +5,7 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/AnimationEventCode.h>
@@ -23,10 +24,10 @@ inline CGrunt* FindAssignedEnemy(CGruntMgr* mgr, CGrunt* unit) {
 
 #define RESUME_GRUNT_BATTLEZ_ADVANCE(grunt)                                                        \
     do {                                                                                           \
-        (grunt)->SetArrivalCell(CPoint(-1, -1));                                                   \
+        (grunt)->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));                                   \
         (grunt)->SetAiState(AISTATE_SEEK);                                                         \
         (grunt)->SetBattlezTask(BZTASK_ADVANCE);                                                   \
-        (grunt)->SetDefenderPosition(CPoint(-1, -1));                                              \
+        (grunt)->SetDefenderPosition(CPoint(COORD_NONE, COORD_NONE));                              \
         (grunt)->DeletePathList();                                                                 \
     } while (0)
 

@@ -45,6 +45,7 @@ GZ_ENUM_CONST_BEGIN(UnitActionResult)
 GZ_ENUM_CONST_END(UnitActionResult)
 
 GZ_ENUM_CONST_BEGIN(SelectionGroupConstants)
+    SELECTION_GROUP_NONE = -1,
     SELECTION_GROUP_COUNT = 10,
     SELECTION_GROUP_MARKER_MULTIPLE = 10
 GZ_ENUM_CONST_END(SelectionGroupConstants)
@@ -351,7 +352,7 @@ public:
         memset(m_unitExited, 0, sizeof(m_unitExited));
         memset(m_gruntzExitedByPlayer, 0, sizeof(m_gruntzExitedByPlayer));
         memset(m_gruntzLostByPlayer, 0, sizeof(m_gruntzLostByPlayer));
-        m_lastRecalledGroup = -1;
+        m_lastRecalledGroup = SELECTION_GROUP_NONE;
         m_cameraSprite = NULL;
         m_actionOptionsMenu = NULL;
         m_world = NULL;

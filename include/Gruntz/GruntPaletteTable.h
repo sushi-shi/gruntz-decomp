@@ -73,7 +73,7 @@ public:
 
     CGruntPalette* GetToy(i32 colorId);
 
-    CShadeTable* GetShadeTable(i32 colorIndex, i32 usingToy);
+    CShadeTable* GetShadeTable(i32 colorIndex, b32 usingToy);
 
     CGruntPalette* Add(char* szName, ColorTint kind);
 

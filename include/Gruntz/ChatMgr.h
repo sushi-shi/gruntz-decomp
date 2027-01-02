@@ -15,6 +15,11 @@ GZ_ENUM_FLAGS_BEGIN(GameTextFlags, i32)
 GZ_ENUM_FLAGS_END(GameTextFlags, i32)
 GZ_ENUM_FLAGS_OPS(GameTextFlags)
 
+// The tint argument of a text without GAME_TEXT_COLORED.
+GZ_ENUM_CONST_BEGIN(GameTextTint)
+    GAME_TEXT_NO_TINT = 17
+GZ_ENUM_CONST_END(GameTextTint)
+
 class CChatMgr {
 public:
     CChatMgr() {

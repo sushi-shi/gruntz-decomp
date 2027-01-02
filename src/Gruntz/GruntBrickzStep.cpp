@@ -131,7 +131,7 @@ b32 CGrunt::UpdateBrickz() {
             }
 
             i32 best = INT_MAX;
-            CPoint bestTile(-1, -1);
+            CPoint bestTile(COORD_NONE, COORD_NONE);
             grid->SetClipRect(&search);
             for (i32 row = search.top; row < search.bottom; row++) {
                 MapCell* cell = &grid->m_rows[row][search.left];

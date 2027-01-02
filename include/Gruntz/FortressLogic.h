@@ -130,6 +130,11 @@ public:
 
 #define LOGIC_WORMHOLE 1018
 
+// The smarts of a wormhole are its light table, or this for the one of the attributes file.
+GZ_ENUM_CONST_BEGIN(WormholeColor)
+    WORMHOLE_ENTRANCE_COLOR = -1
+GZ_ENUM_CONST_END(WormholeColor)
+
 class CWormhole : public CUserLogic, public CWapX {
 public:
     static void BuildStateMap();

@@ -24,12 +24,6 @@
 #include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 
-GZ_ENUM_CONST_BEGIN(SelectedBarFrame)
-    SELECTED_BAR_NONE = -1,
-    SELECTED_BAR_FIRST = 1,
-    SELECTED_BAR_LAST = 10
-GZ_ENUM_CONST_END(SelectedBarFrame)
-
 RVA(0x000ea1f0, 0x1fa)
 b32 CSBI_StatzTabGruntBar::Init(
     CGruntzStatusBar* owner,

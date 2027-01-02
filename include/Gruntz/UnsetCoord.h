@@ -1,6 +1,12 @@
 #ifndef GRUNTZ_GRUNTZ_UNSETCOORD_H
 #define GRUNTZ_GRUNTZ_UNSETCOORD_H
 
-#define UNSET_COORD(dst) (dst) = CPoint(-1, -1)
+#include <Enums.h>
+
+GZ_ENUM_CONST_BEGIN(UnsetCoord)
+    COORD_NONE = -1
+GZ_ENUM_CONST_END(UnsetCoord)
+
+#define UNSET_COORD(dst) (dst) = CPoint(COORD_NONE, COORD_NONE)
 
 #endif // GRUNTZ_GRUNTZ_UNSETCOORD_H

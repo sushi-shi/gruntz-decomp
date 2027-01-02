@@ -736,7 +736,7 @@ b32 CGrunt::ThrowProjectile(i32 targetPxX, i32 targetPxY) {
 
 RVA(0x0005b6f0, 0xb5)
 CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
-    if (m_attackTarget.x == -1 || m_attackTarget.y == -1) {
+    if (m_attackTarget.x == IDX(PLAYER_SLOT_NONE) || m_attackTarget.y == TM_UNIT_NONE) {
         return NULL;
     }
 

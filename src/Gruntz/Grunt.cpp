@@ -168,8 +168,8 @@ CGrunt::CGrunt(CDynamic* owner) : CMovingLogic(owner), CWapX(owner) {
     m_wwdObject->m_attackTypeMask = WWD_OBJECT_TYPE_GENERIC;
     m_playerIndex = IDX(PLAYER_SLOT_NONE);
     m_unitIndex = TM_UNIT_NONE;
-    m_attackTarget.x = -1;
-    m_attackTarget.y = -1;
+    m_attackTarget.x = IDX(PLAYER_SLOT_NONE);
+    m_attackTarget.y = TM_UNIT_NONE;
     m_warpstoneAnchorIndex = 0;
     m_activePickupType = PICKUP_NONE;
     m_carriedToyType = PICKUP_NONE;
@@ -1339,10 +1339,10 @@ b32 CGrunt::Init(
             m_blockedMask = BLOCKED_MASK_PLAYER_QUESTZ;
         }
     }
-    m_arrivalTargetPx.x = -1;
-    m_arrivalTargetPx.y = -1;
-    m_defenderPx.x = -1;
-    m_defenderPx.y = -1;
+    m_arrivalTargetPx.x = COORD_NONE;
+    m_arrivalTargetPx.y = COORD_NONE;
+    m_defenderPx.x = COORD_NONE;
+    m_defenderPx.y = COORD_NONE;
     m_powerupDuration = 0;
     m_enemyDetectVoicePending = true;
     m_selectionClickCount = 0;
@@ -1358,8 +1358,8 @@ b32 CGrunt::Init(
     m_unitIndex = unitIndex;
     m_aiType = static_cast<EnemyAiType>(aiType);
     m_defenderQueuePosition = defenderQueuePosition;
-    m_arrivalCell.x = -1;
-    m_arrivalCell.y = -1;
+    m_arrivalCell.x = COORD_NONE;
+    m_arrivalCell.y = COORD_NONE;
     m_defenderPickupType = static_cast<PickupType>(defenderPickupType);
     m_defenderRadius = defenderRadiusMinusOne + 1;
     m_arrivalRerollTiming.Clear();
@@ -2778,8 +2778,8 @@ b32 CGrunt::Teleport(i32 tileX, i32 tileY, b32 useSecretColor, b32 spawnWormhole
         i32 oldX = m_tilePx.x >> TILE_SHIFT_PX;
         i32 oldY = m_tilePx.y >> TILE_SHIFT_PX;
         g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldX, oldY);
-        m_tilePx.x = -1;
-        m_tilePx.y = -1;
+        m_tilePx.x = COORD_NONE;
+        m_tilePx.y = COORD_NONE;
         StopGrunt(true, true);
         DeletePathList();
         if (m_aiType == AI_BATTLEZ_PATH) {

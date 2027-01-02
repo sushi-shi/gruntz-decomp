@@ -61,6 +61,7 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TileSnapMacros.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
@@ -2955,7 +2956,7 @@ i32 CGrunt::Enter() {
         i32 newTileX = newPxX >> TILE_SHIFT_PX;
         i32 newTileY = newPxY >> TILE_SHIFT_PX;
 
-        if (oldPxX != -1 && m_tilePx.y != -1) {
+        if (oldPxX != COORD_NONE && m_tilePx.y != COORD_NONE) {
             g_pGruntzMgr->GetMapMgr()->ReleaseCellOccupancy(oldTileX, oldTileY);
         }
         g_pGruntzMgr->GetMapMgr()
@@ -3407,7 +3408,7 @@ b32 CGrunt::SetMovingDeath() {
         i32 oldTy = m_tilePx.y >> TILE_SHIFT_PX;                                                   \
         i32 newTx = newX >> TILE_SHIFT_PX;                                                         \
         i32 newTy = newY >> TILE_SHIFT_PX;                                                         \
-        if (oldTx != -1 && oldTy != -1) {                                                          \
+        if (oldTx != COORD_NONE && oldTy != COORD_NONE) {                                          \
             CGruntzMapMgr* oldGrid = g_pGruntzMgr->GetMapMgr();                                    \
             oldGrid->ReleaseCellOccupancy(oldTx, oldTy);                                           \
         }                                                                                          \

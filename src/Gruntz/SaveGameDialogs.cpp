@@ -28,8 +28,10 @@
 static const i32 s_previewBmpBytes = sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFO)
                                      + SCREEN_HALF_W_PX * SCREEN_HALF_H_PX * sizeof(RGBTRIPLE);
 
+static const i32 s_noSlotCommand = -1;
+
 DATA(0x00213a9c)
-i32 g_focusedSlotCommand = -1;
+i32 g_focusedSlotCommand = s_noSlotCommand;
 
 DATA(0x0024c814)
 CDibMgr* g_pDibMgr;
@@ -45,7 +47,7 @@ BOOL CALLBACK SaveMgr_SaveDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam)
     switch (msg) {
         case WM_INITDIALOG:
             g_saveDlgSaveGame = g_pGruntzMgr->GetSaveMgr();
-            g_focusedSlotCommand = -1;
+            g_focusedSlotCommand = s_noSlotCommand;
             Save_InitDialog(hDlg, g_saveDlgSaveGame);
             return true;
 
@@ -308,7 +310,7 @@ RVA(0x000e3f40, 0x478)
 b32 Save_OnCommand(HWND hDlg, u32 command, CSaveMgr* saveGame) {
     if (command == IDOK) {
         command = g_focusedSlotCommand;
-        if (command == -1) {
+        if (command == s_noSlotCommand) {
             return false;
         }
     }

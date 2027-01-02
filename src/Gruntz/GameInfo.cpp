@@ -72,50 +72,50 @@ void CUser::Reset() {
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x001181d0, 0x70)
-i32 CUser::UpdateBestScore(i32 score, i32 timeMs, i32 gameType) {
+b32 CUser::UpdateBestScore(i32 score, i32 timeMs, i32 gameType) {
     if (score == 0) {
-        return 0;
+        return false;
     }
     if (timeMs == 0) {
-        return 0;
+        return false;
     }
     CUserScore* best = &m_body.m_bestScore;
     if (best == NULL) {
-        return 0;
+        return false;
     }
     if (best->m_score > score) {
-        return 0;
+        return false;
     }
     if (best->m_score == score && best->m_timeMs < timeMs) {
-        return 0;
+        return false;
     }
     best->m_score = score;
     best->m_timeMs = timeMs;
     BuildGameDate(best);
     m_body.m_type = gameType;
-    return 1;
+    return true;
 }
 
 // @dead-code
 // Zero-ref: retail has no caller or address-taking reference.
 RVA(0x00118260, 0x63)
-i32 CUser::CopyIfLarger(CUserScore* src, i32 type) {
+b32 CUser::CopyIfLarger(CUserScore* src, i32 type) {
     if (src == NULL) {
-        return 0;
+        return false;
     }
     CUserScore* best = &m_body.m_bestScore;
     if (best == NULL) {
-        return 0;
+        return false;
     }
     if (best->m_score > src->m_score) {
-        return 0;
+        return false;
     }
     if (best->m_score == src->m_score && best->m_timeMs < src->m_timeMs) {
-        return 0;
+        return false;
     }
     *best = *src;
     m_body.m_type = type;
-    return 1;
+    return true;
 }
 
 DATA(0x0024ebf8)
@@ -124,12 +124,12 @@ DATA(0x0024ecf8)
 char g_infoMaster[0x2000] = {0};
 
 RVA(0x001182f0, 0xc)
-i32 CUser::Validate() {
+b32 CUser::Validate() {
     return m_body.m_version == 1;
 }
 
 RVA(0x00118310, 0xc)
-i32 ValidateGameTime(CUserScore* t) {
+b32 ValidateGameTime(CUserScore* t) {
     return t != NULL;
 }
 

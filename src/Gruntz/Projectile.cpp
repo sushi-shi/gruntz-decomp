@@ -717,7 +717,7 @@ CTimeBomb::CTimeBomb(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
     CPoint tileCoord(m_object->m_screenX, m_object->m_screenY);
     ScreenTile(&tileCoord);
     g_pGruntzMgr->GetMapMgr()->SetCellFlags(tileCoord.x, tileCoord.y, IDX(CELL_FLAG_TIME_BOMB));
-    m_object->m_smarts = -1;
+    m_object->m_smarts = IDX(PLAYER_SLOT_NONE);
 }
 
 RVA(0x000e1e60, 0x1ac)

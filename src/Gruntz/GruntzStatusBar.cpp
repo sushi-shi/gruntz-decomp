@@ -1637,10 +1637,11 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 m_gruntOvenImages[i] = ovenImage;
                 CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
                     IDX(g_pGruntzMgr->m_players[g_curPlayer].GetColor()),
-                    0
+                    false
                 );
                 if (shadeTable == NULL) {
-                    shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+                    shadeTable =
+                        g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
                 }
                 m_gruntOvenImages[i]->GetFrameSet()->SetAllShadeModes(SHADE_PAL_16);
                 m_gruntOvenImages[i]->GetFrameSet()->SetAllShadeTables(shadeTable);
@@ -2045,13 +2046,16 @@ b32 CGruntzStatusBar::AddSelectedTabItems() {
                 CPlayerSlot* player = &g_pGruntzMgr->m_players[playerIndex];
                 CShadeTable* shadeTable;
                 if (player->HasJoinedRound() != false && player->HasDropped() == false) {
-                    shadeTable =
-                        g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(player->GetColor()), 0);
+                    shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
+                        IDX(player->GetColor()),
+                        false
+                    );
                     if (playerIndex == m_multiplayerPlayerIndex) {
                         m_warlordHeads[playerIndex]->SetState(IDX(WARLORD_HEAD_VIEWED));
                     }
                 } else {
-                    shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+                    shadeTable =
+                        g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
                     m_warlordHeads[playerIndex]->SetState(IDX(WARLORD_HEAD_OUT));
                 }
 

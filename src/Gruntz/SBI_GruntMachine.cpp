@@ -53,10 +53,10 @@ b32 CSBI_GruntMachine::Init(
     }
     CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(
         IDX(g_pGruntzMgr->GetPlayer(g_curPlayer).GetColor()),
-        0
+        false
     );
     if (shadeTable == NULL) {
-        shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+        shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
     }
     m_machineFrames->SetAllShadeModes(SHADE_PAL_16);
     m_machineFrames->SetAllShadeTables(shadeTable);

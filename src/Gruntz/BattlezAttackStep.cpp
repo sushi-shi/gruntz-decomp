@@ -113,7 +113,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                 target->GetSpriteObject()->m_screenY
             )) {
             unit->DeletePathList();
-            unit->SetArrivalCell(CPoint(-1, -1));
+            unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
             HandleUnitContact(unit, target);
             unit->SetAiState(AISTATE_SEEK);
             return true;
@@ -126,7 +126,7 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
             static_cast<i32>(sqrt(static_cast<double>(unit->GetSquaredTileDistance(target))));
         if (distance > m_assignedTargetMaxDistance) {
             unit->DeletePathList();
-            unit->SetArrivalCell(CPoint(-1, -1));
+            unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
             unit->SetAiState(AISTATE_SEEK);
         } else {
             unit->DeletePathList();
@@ -139,21 +139,21 @@ b32 CCompConAI::PursueNearbyEnemy(CGrunt* unit) {
                     false,
                     0
                 )) {
-                unit->SetArrivalCell(CPoint(-1, -1));
+                unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
                 unit->SetAiState(AISTATE_SEEK);
             }
         }
         unit->ResetDwell();
     } else {
         unit->SetAiState(AISTATE_SEEK);
-        unit->SetArrivalCell(CPoint(-1, -1));
+        unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
     }
     return true;
 }
 
 RVA(0x00031ca0, 0x2f2)
 b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
-    if (unit->ArrivalCell().x == -1 || unit->ArrivalCell().y == -1) {
+    if (unit->ArrivalCell().x == COORD_NONE || unit->ArrivalCell().y == COORD_NONE) {
         RESUME_GRUNT_BATTLEZ_ADVANCE(unit);
         return true;
     }
@@ -165,7 +165,7 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
             )
             != false) {
             unit->DeletePathList();
-            unit->SetArrivalCell(CPoint(-1, -1));
+            unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
             HandleUnitContact(unit, target);
             return true;
         }
@@ -202,14 +202,14 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
             return true;
         }
         unit->SetBattlezTargetPlayerIndex(targetPlayerIndex);
-        unit->SetDefenderPosition(CPoint(-1, -1));
+        unit->SetDefenderPosition(CPoint(COORD_NONE, COORD_NONE));
     } else {
         CPlayerSlot* slot = &m_game->GetPlayer(targetPlayerIndex);
         if (slot->IsEliminated() != false || slot->IsActive() == false) {
             unit->DeletePathList();
-            unit->SetArrivalCell(CPoint(-1, -1));
+            unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
             unit->SetBattlezTargetPlayerIndex(IDX(PLAYER_SLOT_NONE));
-            unit->SetDefenderPosition(CPoint(-1, -1));
+            unit->SetDefenderPosition(CPoint(COORD_NONE, COORD_NONE));
             unit->SetAiState(AISTATE_SEEK);
             unit->SetRouteBlockedMask(g_battlezRouteBlockedMask);
             unit->SetRoutePassableMask(g_battlezRoutePassableMask);
@@ -226,7 +226,7 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                 unit->SetRoutePassableMask(g_battlezRoutePassableMask);
                 CPoint goal = baseTile;
                 CPoint currentScreenPos = unit->DefenderPosition();
-                if (currentScreenPos.x == -1) {
+                if (currentScreenPos.x == COORD_NONE) {
                     if (opponent->GetAttackWaypointCount() != 0) {
                         goal = GetRandomWaypoint(unit, targetPlayerIndex);
                     }
@@ -255,10 +255,10 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     return true;
                 }
                 CPoint defender = unit->DefenderPosition();
-                if (defender.x == -1 || defender.y == -1) {
+                if (defender.x == COORD_NONE || defender.y == COORD_NONE) {
                     unit->SetAiState(AISTATE_SEEK);
                     unit->DeletePathList();
-                    unit->SetDefenderPosition(CPoint(-1, -1));
+                    unit->SetDefenderPosition(CPoint(COORD_NONE, COORD_NONE));
                     return true;
                 }
                 i32 dx = abs(defender.x - ScreenTile(unit).x);
@@ -333,10 +333,10 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
         return true;
     }
     CPoint defender = unit->DefenderPosition();
-    if (defender.x == -1 || defender.y == -1) {
+    if (defender.x == COORD_NONE || defender.y == COORD_NONE) {
         unit->SetAiState(AISTATE_SEEK);
         unit->DeletePathList();
-        unit->SetDefenderPosition(CPoint(-1, -1));
+        unit->SetDefenderPosition(CPoint(COORD_NONE, COORD_NONE));
         return true;
     }
     i32 dx = abs(defender.x - ScreenTile(unit).x);

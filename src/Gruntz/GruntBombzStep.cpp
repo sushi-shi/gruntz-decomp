@@ -42,7 +42,7 @@ b32 CGrunt::UpdateBombz() {
     CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
     m_defenderPx = m_tilePx;
     if (enemy != NULL && IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-        if (static_cast<u32>(GetDwell()) > 250) {
+        if (static_cast<u32>(GetDwell()) > DWELL_BOMBER_REPATH_MS) {
             CPoint targetTile = ScreenTile(enemy);
             if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                 CDynamic* object = enemy->GetSpriteObject();

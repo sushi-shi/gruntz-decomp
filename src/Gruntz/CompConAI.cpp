@@ -649,7 +649,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                     m_mapMgr->CellFlagsAt(unit->GetCurLocation().x, unit->GetCurLocation().y);
                 if (!(flags & IDX(CELL_FLAG_SWITCH))) {
                     unit->SetBattlezTask(BZTASK_ADVANCE);
-                    unit->SetArrivalCell(CPoint(-1, -1));
+                    unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
                     unit->DeletePathList();
                     unit->SetRoutePassableMask(0);
                     unit->SetAiState(AISTATE_SEEK);
@@ -658,7 +658,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (unit->GetEquippedToolType() != PICKUP_SPY
                 && unit->GetBattlezTask() == BZTASK_CARRY_SPY) {
                 unit->SetBattlezTask(BZTASK_ADVANCE);
-                unit->SetArrivalCell(CPoint(-1, -1));
+                unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
                 unit->DeletePathList();
                 unit->SetRoutePassableMask(0);
                 unit->SetAiState(AISTATE_SEEK);
@@ -668,7 +668,7 @@ b32 CCompConAI::UpdateAllGruntz() {
                 BattlezTask battleTask = unit->GetBattlezTask();
                 if (battleTask != BZTASK_CARRY_GOOBER && battleTask != BZTASK_ASSIGNED_TARGET) {
                     unit->DeletePathList();
-                    unit->SetArrivalCell(CPoint(-1, -1));
+                    unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
                     unit->SetBattlezTask(BZTASK_CARRY_GOOBER);
                 }
             }
@@ -676,7 +676,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (unit->GetEquippedToolType() != PICKUP_GOOBER
                 && unit->GetBattlezTask() == BZTASK_CARRY_GOOBER) {
                 unit->SetBattlezTask(BZTASK_ADVANCE);
-                unit->SetArrivalCell(CPoint(-1, -1));
+                unit->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
                 unit->DeletePathList();
                 unit->SetRoutePassableMask(0);
                 unit->SetAiState(AISTATE_SEEK);
@@ -2926,7 +2926,7 @@ b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) 
     }
     if (intruder->GetBattlezTask() == BZTASK_ADVANCE) {
         // Retail bug: a grunt that advances keeps the player it goes for in its target player
-        // index, and its arrival cell is (-1, -1). So it never alarms anyone. The index should be
+        // index, and its arrival cell is (COORD_NONE, COORD_NONE). So it never alarms anyone. The index should be
         // compared.
         if (intruder->ArrivalCell().x != m_playerIndex) {
             return false;

@@ -20,6 +20,7 @@
 #include <Gruntz/State.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/Timer.h>
+#include <Gruntz/ToolCursorId.h>
 #include <Gruntz/UnsetCoord.h>
 #include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
@@ -72,7 +73,13 @@ GZ_ENUM_CONST_BEGIN(AssetGroupIndex)
     ASSETGROUP_PATTON = 37
 GZ_ENUM_CONST_END(AssetGroupIndex)
 
+// A warp position or level that is not in the settings.
+GZ_ENUM_CONST_BEGIN(WarpSetting)
+    WARP_UNSET = -1
+GZ_ENUM_CONST_END(WarpSetting)
+
 GZ_ENUM_CONST_BEGIN(CameraBookmarkLimit)
+    CAMERA_BOOKMARK_NONE = -1,
     MAX_CAMERA_BOOKMARKS = 4
 GZ_ENUM_CONST_END(CameraBookmarkLimit)
 
@@ -566,8 +573,8 @@ inline CPlay::CPlay() {
     m_unusedSaved = 0;
     m_packetsRcvd = 0;
     m_packetsSent = 0;
-    m_selectedCursorId = 0;
-    m_cursorId = -1;
+    m_selectedCursorId = IDX(CURSOR_POINTER);
+    m_cursorId = IDX(CURSOR_NONE);
     m_minimap = NULL;
     m_cursorUsesPlayerTint = false;
     m_defeatCountdownActive = false;

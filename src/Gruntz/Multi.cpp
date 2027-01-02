@@ -57,6 +57,7 @@
 #include <RegMgr/RegMgr.h>
 #include <RezMgr/rezmgr.h>
 #include <SafeDelete.h>
+#include <Utils/AsyncKeyState.h>
 #include <Utils/MapTyped.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Sound.h>
@@ -163,7 +164,7 @@ b32 CMulti::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_monitorCurseActive = false;
     m_viewportResizeMode = VIEW_RESIZE_IDLE;
     m_inputBlocked = true;
-    m_cameraBookmarkIndex = -1;
+    m_cameraBookmarkIndex = CAMERA_BOOKMARK_NONE;
     m_defeatCountdownActive = false;
     m_scrollEdgeActive = 0;
     m_scrollKeysHeld = 0;
@@ -1142,7 +1143,12 @@ CSession* CMulti::CreateSession() {
     CPlayerSlot* hostPlayer = m_mgr->m_players;
     ColorTint hostColor = hostPlayer->GetColor();
 
-    if (!RegisterLocalPlayer(hostPlayer->GetName(), hostColor, -1, m_localPlayerId)) {
+    if (!RegisterLocalPlayer(
+            hostPlayer->GetName(),
+            hostColor,
+            IDX(PLAYER_SLOT_NONE),
+            m_localPlayerId
+        )) {
         return NULL;
     }
     return session;
@@ -1719,7 +1725,7 @@ b32 CMulti::ProcessMessage(unsigned long senderId, void* packet, unsigned long p
             if (g_netMessageEditHwnd != NULL) {
                 AppendEditLine(g_netMessageEditHwnd, result);
             } else {
-                m_mgr->GetChatMgr()->AddString(result, GAME_TEXT_FLAGS_NONE, 17);
+                m_mgr->GetChatMgr()->AddString(result, GAME_TEXT_FLAGS_NONE, GAME_TEXT_NO_TINT);
             }
             break;
         }
@@ -1790,7 +1796,7 @@ b32 CMulti::RemovePlayer(unsigned long playerId) {
     CPlayerSlot::SetColorAvail(IDX(slot->GetColor()), true);
 
     CString line = slot->GetName() + " has left the game.";
-    m_mgr->GetChatMgr()->AddString(line, GAME_TEXT_SHADOW, 17);
+    m_mgr->GetChatMgr()->AddString(line, GAME_TEXT_SHADOW, GAME_TEXT_NO_TINT);
 
     if (player != NULL) {
         m_netMgr->RemovePlayer(player);
@@ -2390,7 +2396,7 @@ b32 CMulti::WaitForOtherPlayers() {
                 u32 start = timeGetTime();
                 Sleep(MULTI_POLL_SLEEP_MS);
                 ReceiveMessages();
-                if (GetAsyncKeyState(VK_ESCAPE) & 0x80000000) {
+                if (IsKeyDown(VK_ESCAPE)) {
                     return false;
                 }
                 u32 elapsed = timeGetTime() - start;
@@ -2723,7 +2729,12 @@ b32 CMulti::HostLobbySession() {
     m_localPlayerId = playerId;
     ColorTint hostColor = hostPlayer->GetColor();
 
-    if (!RegisterLocalPlayer(hostPlayer->GetName(), hostColor, -1, m_localPlayerId)) {
+    if (!RegisterLocalPlayer(
+            hostPlayer->GetName(),
+            hostColor,
+            IDX(PLAYER_SLOT_NONE),
+            m_localPlayerId
+        )) {
         return false;
     }
     return true;
@@ -2788,7 +2799,7 @@ b32 CMulti::CreateHostPlayer(
         return false;
     }
     m_localPlayerId = m_localPlayer->GetPlayerId();
-    return RegisterLocalPlayer(name, color, -1, m_localPlayerId) != false;
+    return RegisterLocalPlayer(name, color, IDX(PLAYER_SLOT_NONE), m_localPlayerId) != false;
 }
 
 RVA(0x000bca50, 0x155)
@@ -2806,7 +2817,7 @@ b32 CMulti::GetGameSettingsFromHost() {
     u32 deadline = timeGetTime() + MULTI_SETTINGS_TIMEOUT_MS;
 
     while (m_gameSettingsUpdated == false) {
-        if (timeGetTime() > deadline || (GetAsyncKeyState(VK_ESCAPE) & 0x80000000)) {
+        if (timeGetTime() > deadline || IsKeyDown(VK_ESCAPE)) {
             DisplayError(IDS_CANT_GET_GAME_SETTINGS, 0);
             return false;
         }

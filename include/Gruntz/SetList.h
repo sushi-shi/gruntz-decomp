@@ -20,11 +20,15 @@ public:
     i32 m_data;
 };
 
+GZ_ENUM_CONST_BEGIN(SetListIndex)
+    SET_INDEX_NONE = -1
+GZ_ENUM_CONST_END(SetListIndex)
+
 class CSetList {
 public:
     CSetList() {
         m_cursor = NULL;
-        m_lastPicked = -1;
+        m_lastPicked = SET_INDEX_NONE;
     }
     ~CSetList();
     void UnMarkSets();

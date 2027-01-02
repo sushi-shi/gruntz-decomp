@@ -14,6 +14,7 @@
 #include <Gruntz/NetMsgId.h>
 #include <Gruntz/Utils.h>
 #include <Ints.h>
+#include <Utils/AsyncKeyState.h>
 #include <Wap32/Wap32.h>
 
 #include <stdio.h>
@@ -59,7 +60,7 @@ BOOL CALLBACK Multi_PauseDlg(HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam) 
             }
             break;
         case WM_TIMER:
-            if (GetAsyncKeyState(VK_PAUSE) & 0x80000001) {
+            if (WisKeyDown(VK_PAUSE)) {
                 PostMessageA(hDlg, WM_COMMAND, IDX(IDC_NET_RESUME), 0);
                 return true;
             }

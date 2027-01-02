@@ -16,6 +16,7 @@
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/ScanGridMacros.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
 #include <Wap32/TileGeometry.h>
@@ -77,7 +78,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
             CDynamic* targetSprite = target->GetSpriteObject();
             if (defender->IsPtInToolAA(targetSprite->m_screenX, targetSprite->m_screenY)) {
                 defender->DeletePathList();
-                defender->SetArrivalCell(CPoint(-1, -1));
+                defender->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
                 if (IsGruntIdle(defender)) {
                     HandleUnitContact(defender, target);
                 }
@@ -100,7 +101,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                         );
                     }
                     defender->ResetDwell();
-                    defender->SetArrivalCell(CPoint(-1, -1));
+                    defender->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
                     // Retail bug: with this goes the way back to a guard post that has just been
                     // found above. The defender stays where the chase has ended.
                     defender->SetAiState(AISTATE_SEEK);
@@ -133,7 +134,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                                 false,
                                 0
                             )) {
-                            defender->SetArrivalCell(CPoint(-1, -1));
+                            defender->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
                             defender->SetAiState(AISTATE_SEEK);
                         }
                     }
@@ -144,7 +145,7 @@ b32 CCompConAI::StepDefenderUnit(CGrunt* defender) {
                 defender->ResetDwell();
             }
         } else {
-            defender->SetArrivalCell(CPoint(-1, -1));
+            defender->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));
             defender->SetAiState(AISTATE_SEEK);
             defender->DeletePathList();
         }

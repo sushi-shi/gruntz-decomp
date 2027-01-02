@@ -470,7 +470,7 @@ RVA(0x000c2900, 0x2a)
 i32 CMultiStartDlg::GetType(i32 slot) {
     CComboBox* control = GetTypeComboBox(slot);
     if (control == NULL) {
-        return -1;
+        return CB_ERR;
     }
     return control->GetCurSel();
 }

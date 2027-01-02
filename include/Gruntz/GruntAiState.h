@@ -4,6 +4,7 @@
 #include <Enums.h>
 
 GZ_ENUM_CONST_BEGIN(GruntDwellMs)
+    DWELL_BOMBER_REPATH_MS = 0xfa,
     DWELL_REPATH_MS = 0x1f4,
     DWELL_SEEK_PATH_MS = 0x3e8,
     DWELL_WANDER_MS = 0xbb8,

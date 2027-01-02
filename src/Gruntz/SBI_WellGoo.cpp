@@ -9,6 +9,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntzMgr.h>
+#include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
@@ -56,9 +57,9 @@ b32 CSBI_WellGoo::Init(
         return false;
     }
     i32 colorIndex = IDX(g_pGruntzMgr->GetPlayer(g_curPlayer).GetColor());
-    CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, 0);
+    CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, false);
     if (shadeTable == NULL) {
-        shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+        shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
     }
 
     SetFrame(m_world->FindFrame(key, WELL_GOO_FRAME_FILL));
@@ -104,7 +105,7 @@ b32 CSBI_WellGoo::Draw() {
         return true;
     }
     m_redrawFrames--;
-    if (m_fillPercent == 0) {
+    if (m_fillPercent == GRUNT_WELL_EMPTY) {
         return true;
     }
 
@@ -171,9 +172,10 @@ b32 CSBI_WellGoo::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
                 return false;
             }
             i32 colorIndex = IDX(g_pGruntzMgr->GetPlayer(g_curPlayer).GetColor());
-            CShadeTable* shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, 0);
+            CShadeTable* shadeTable =
+                g_pGruntzMgr->GruntPalettes()->GetShadeTable(colorIndex, false);
             if (shadeTable == NULL) {
-                shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+                shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
             }
             SetImageShadeMode(m_frame, SHADE_PAL_16);
             SetImageShadeTable(m_frame, shadeTable);

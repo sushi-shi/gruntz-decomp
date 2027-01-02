@@ -67,6 +67,12 @@ public:
     i32 m_displayState;
 };
 
+GZ_ENUM_CONST_BEGIN(SelectedBarFrame)
+    SELECTED_BAR_NONE = -1,
+    SELECTED_BAR_FIRST = 1,
+    SELECTED_BAR_LAST = 10
+GZ_ENUM_CONST_END(SelectedBarFrame)
+
 class CSBI_StatzTabGruntBar : public CStatusBarItem {
 public:
     CSBI_StatzTabGruntBar() {
@@ -85,7 +91,7 @@ public:
         m_healthIconIndex = SMALLICON_NONE;
         m_groupMarker = 0;
         m_selectionFrames = NULL;
-        m_selectionFrameIndex = -1;
+        m_selectionFrameIndex = SELECTED_BAR_NONE;
         m_selectionImage = NULL;
     }
 

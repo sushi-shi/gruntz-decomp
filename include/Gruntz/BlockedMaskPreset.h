@@ -8,6 +8,7 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/MapCellFlags.h>
+#include <Gruntz/UnsetCoord.h>
 #include <RectMacros.h>
 
 #define BEGIN_GUARD(grunt)                                                                         \
@@ -33,7 +34,7 @@
         }                                                                                          \
         (grunt)->SetAiType(AI_DEFENDER);                                                           \
         (grunt)->SetAiState(AISTATE_SEEK);                                                         \
-        (grunt)->SetArrivalCell(CPoint(-1, -1));                                                   \
+        (grunt)->SetArrivalCell(CPoint(COORD_NONE, COORD_NONE));                                   \
         (grunt)->ClearGruntActionTarget();                                                         \
         (grunt)->SetBlockedMask((grunt)->GetBlockedMask() | BLOCKED_MASK_GUARD);                   \
         SET_RECT_XY_EXTENTS((grunt)->GetSpriteObject()->m_moveRect, 0, 0, 0, 0);                   \

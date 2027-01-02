@@ -4571,7 +4571,7 @@ b32 CGruntMgr::GroupSelectedGruntz(i32 idx) {
         *dst = *src;
         m_selectionGroups[idx].AddTail(dst);
     }
-    m_lastRecalledGroup = -1;
+    m_lastRecalledGroup = SELECTION_GROUP_NONE;
     return true;
 }
 
@@ -4584,7 +4584,7 @@ b32 CGruntMgr::SelectGroup(i32 slot) {
     }
     POSITION pos = m_selectionGroups[slot].GetHeadPosition();
     if (pos == NULL) {
-        m_lastRecalledGroup = -1;
+        m_lastRecalledGroup = SELECTION_GROUP_NONE;
         return false;
     }
 
@@ -4620,7 +4620,7 @@ b32 CGruntMgr::SelectGroup(i32 slot) {
                 bbox.left + (bbox.right - bbox.left) / 2,
                 bbox.top + (bbox.bottom - bbox.top) / 2
             );
-        m_lastRecalledGroup = -1;
+        m_lastRecalledGroup = SELECTION_GROUP_NONE;
         return true;
     }
     m_lastRecalledGroup = slot;
@@ -4682,7 +4682,7 @@ void CGruntMgr::RemoveAllGroups() {
         }
         m_selectionGroups[groupIndex].RemoveAll();
     }
-    m_lastRecalledGroup = -1;
+    m_lastRecalledGroup = SELECTION_GROUP_NONE;
 }
 
 RVA(0x0007d140, 0x61)

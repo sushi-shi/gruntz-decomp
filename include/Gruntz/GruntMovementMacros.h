@@ -34,7 +34,7 @@
 
 #define FIND_CLOSEST_ENEMY(grunt, inToolArea)                                                      \
     CGrunt* grunt = m_gruntMgr->GetClosestEnemyGrunt(this);                                        \
-    i32 inToolArea = 0;                                                                            \
+    b32 inToolArea = false;                                                                        \
     MARK_ENEMY_IN_TOOL_AREA(grunt, inToolArea)
 
 #define FIND_NEAREST_ENEMY_AT_TARGET_WITH_FLAG(grunt, inToolArea)                                  \
@@ -47,8 +47,8 @@
             && IsPtInToolAA(                                                                       \
                    grunt->GetSpriteObject()->m_screenX,                                            \
                    grunt->GetSpriteObject()->m_screenY                                             \
-               ) != 0) {                                                                           \
-            inToolArea = 1;                                                                        \
+               ) != false) {                                                                       \
+            inToolArea = true;                                                                     \
         }                                                                                          \
     }
 

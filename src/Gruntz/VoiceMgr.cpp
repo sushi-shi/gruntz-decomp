@@ -651,7 +651,7 @@ void CVoiceMgr::Reset() {
     for (i32 i = 0; i < m_voiceGroups.GetSize(); i++) {
         CSetList* group = GetVoiceGroup(i);
         if (group != NULL) {
-            group->SetLastPicked(-1);
+            group->SetLastPicked(SET_INDEX_NONE);
         }
     }
 }

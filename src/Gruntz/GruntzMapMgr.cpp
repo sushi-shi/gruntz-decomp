@@ -60,13 +60,13 @@ b32 CGruntzMapMgr::Init(unsigned long width, unsigned long height) {
     for (u32 tileY = 0; tileY < m_height; tileY++) {
         for (u32 tileX = 0; tileX < m_width; tileX++, cell++) {
             i32 tileId = grid->GetValue(tileX, tileY);
-            if (tileId != -1) {
+            if (tileId != s_tileInvisible) {
                 tileId &= 0xffff;
             }
             cell->m_flags = 0;
             cell->m_occupantId = GRUNT_IDENTITY_NONE;
             cell->m_objectId = 0;
-            cell->m_tileId = -1;
+            cell->m_tileId = s_tileInvisible;
 
             if (g_pGruntzMgr->IsEasyMode()) {
                 BridgeTileId bridgeTile = static_cast<BridgeTileId>(tileId);

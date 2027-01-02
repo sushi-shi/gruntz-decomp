@@ -4,7 +4,12 @@
 #include <Enums.h>
 
 GZ_ENUM_CONST_BEGIN(AsyncKeyStateMask)
-    ASYNC_KEYSTATE_DOWN = 0x80000000
+    ASYNC_KEYSTATE_DOWN = 0x80000000,
+    ASYNC_KEYSTATE_DOWN_SHORT = 0x8000,
+    ASYNC_KEYSTATE_WAS_PRESSED = 0x1
 GZ_ENUM_CONST_END(AsyncKeyStateMask)
+
+#define IsKeyDown(key) (GetAsyncKeyState(key) & ASYNC_KEYSTATE_DOWN)
+#define WisKeyDown(key) (GetAsyncKeyState(key) & (ASYNC_KEYSTATE_DOWN | ASYNC_KEYSTATE_WAS_PRESSED))
 
 #endif // UTILS_ASYNCKEYSTATE_H

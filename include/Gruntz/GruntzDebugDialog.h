@@ -25,11 +25,6 @@ GZ_ENUM_CONST_BEGIN(DebugDialogCtrlId)
     IDC_GRUNTTYPE_RADIUS = 1257
 GZ_ENUM_CONST_END(DebugDialogCtrlId)
 
-// A warp position or level that is not in the settings.
-GZ_ENUM_CONST_BEGIN(WarpSetting)
-    WARP_UNSET = -1
-GZ_ENUM_CONST_END(WarpSetting)
-
 BOOL CALLBACK Debug_GruntTypeDlg(HWND, UINT, WPARAM, LPARAM);
 
 #endif // GRUNTZ_GRUNTZ_GRUNTZDEBUGDIALOG_H

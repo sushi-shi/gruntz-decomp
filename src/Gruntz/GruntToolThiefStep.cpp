@@ -42,14 +42,15 @@
 RVA(0x000f71c0, 0x721)
 b32 CGrunt::UpdateToolThief() {
     m_defenderPx = m_tilePx;
-    if (!CoordsEmpty() && g_pGruntzMgr->GetGruntMgr()->UnitAt(0, m_arrivalCell.x) == NULL) {
+    if (!CoordsEmpty()
+        && g_pGruntzMgr->GetGruntMgr()->UnitAt(IDX(PLAYER_SLOT_0), m_arrivalCell.x) == NULL) {
         DeletePathList();
         m_arrivalCell.x = 0;
     }
 
     if (GetEquippedToolType() == PICKUP_NONE && m_arrivalCell.x >= 0
         && m_arrivalCell.x < TM_UNITS_PER_PLAYER) {
-        CGrunt* target = g_pGruntzMgr->GetGruntMgr()->UnitAt(0, m_arrivalCell.x);
+        CGrunt* target = g_pGruntzMgr->GetGruntMgr()->UnitAt(IDX(PLAYER_SLOT_0), m_arrivalCell.x);
         if (target != NULL && target->IsEntranceCommitted() != false) {
             i32 dx = abs(target->GetCurLocation().x - GetCurLocation().x);
             i32 dy = abs(target->GetCurLocation().y - GetCurLocation().y);
@@ -68,7 +69,7 @@ b32 CGrunt::UpdateToolThief() {
             }
         } else {
             DeletePathList();
-            m_arrivalCell.x = -1;
+            m_arrivalCell.x = TM_UNIT_NONE;
             return true;
         }
     }
@@ -132,7 +133,7 @@ b32 CGrunt::UpdateToolThief() {
             i32 best = INT_MAX;
             i32 bestUnit = TM_UNIT_NONE;
             for (i32 unit = 0; unit < TM_UNITS_PER_PLAYER; unit++) {
-                CGrunt* candidate = g_pGruntzMgr->GetGruntMgr()->UnitAt(0, unit);
+                CGrunt* candidate = g_pGruntzMgr->GetGruntMgr()->UnitAt(IDX(PLAYER_SLOT_0), unit);
                 if (candidate != NULL && candidate->IsEntranceCommitted() != false) {
                     PickupType active = candidate->GetActivePickupType();
                     if (ACTIVE_OR_SAVED_TOOL_OF(candidate, active) != PICKUP_NONE
@@ -160,7 +161,8 @@ b32 CGrunt::UpdateToolThief() {
             }
             if (bestUnit != TM_UNIT_NONE) {
                 m_arrivalCell.x = bestUnit;
-                CPoint targetTile = ScreenTile(g_pGruntzMgr->GetGruntMgr()->UnitAt(0, bestUnit));
+                CPoint targetTile =
+                    ScreenTile(g_pGruntzMgr->GetGruntMgr()->UnitAt(IDX(PLAYER_SLOT_0), bestUnit));
                 if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                 }
@@ -168,8 +170,9 @@ b32 CGrunt::UpdateToolThief() {
             ResetDwell();
         }
     } else if (m_aiState == AISTATE_SEEK && static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
-        CPoint targetTile =
-            g_pGruntzMgr->GetGruntMgr()->UnitAt(0, m_arrivalCell.x)->GetCurLocation();
+        CPoint targetTile = g_pGruntzMgr->GetGruntMgr()
+                                ->UnitAt(IDX(PLAYER_SLOT_0), m_arrivalCell.x)
+                                ->GetCurLocation();
         MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0);
         ResetDwell();
     }

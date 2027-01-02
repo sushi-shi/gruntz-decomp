@@ -14,6 +14,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <RectMacros.h>
+#include <Utils/AsyncKeyState.h>
 
 #include <string.h>
 
@@ -331,7 +332,7 @@ b32 CChatMgr::RenderInputText(HDC hdc, i32 maxWidth, RECT* rect) {
         return false;
     }
     CString text(m_inputText);
-    if (GetAsyncKeyState(VK_CONTROL) & 0x8000) {
+    if (GetAsyncKeyState(VK_CONTROL) & ASYNC_KEYSTATE_DOWN_SHORT) {
         for (i32 i = 0; i < text.GetLength(); i++) {
             text.SetAt(i, '*');
         }

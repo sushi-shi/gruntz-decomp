@@ -78,7 +78,7 @@ CGruntPalette* CGruntPaletteTable::GetToy(i32 colorId) {
 }
 
 RVA(0x000e23c0, 0x2d)
-CShadeTable* CGruntPaletteTable::GetShadeTable(i32 colorIndex, i32 usingToy) {
+CShadeTable* CGruntPaletteTable::GetShadeTable(i32 colorIndex, b32 usingToy) {
     if (static_cast<u32>(colorIndex) >= TINT_COUNT) {
         return NULL;
     }

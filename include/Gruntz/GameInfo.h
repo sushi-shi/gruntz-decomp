@@ -32,15 +32,15 @@ public:
     b32 Init(const char* name, const char* location, unsigned long unused);
     b32 CopyBody(char* body);
     void Reset();
-    i32 UpdateBestScore(i32 score, i32 timeMs, i32 gameType);
-    i32 CopyIfLarger(CUserScore* src, i32 type);
-    i32 Validate();
+    b32 UpdateBestScore(i32 score, i32 timeMs, i32 gameType);
+    b32 CopyIfLarger(CUserScore* src, i32 type);
+    b32 Validate();
     b32 FormatGameInfoString();
 
     CUserBody m_body;
 };
 
-i32 ValidateGameTime(CUserScore* t);
+b32 ValidateGameTime(CUserScore* t);
 b32 BuildGameDate(CUserScore* out);
 
 #endif // GRUNTZ_GAMEINFO_H

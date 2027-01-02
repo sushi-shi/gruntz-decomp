@@ -4,6 +4,7 @@
 #include <Enums.h>
 
 GZ_ENUM_BEGIN(ToolCursorId)
+    CURSOR_NONE = -1,
     CURSOR_POINTER = 0,
     CURSOR_CHIP_FIRST = 1,
     CURSOR_CHIP_LAST = 38,

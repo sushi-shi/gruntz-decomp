@@ -144,9 +144,9 @@ GZ_ENUM_CONST_BEGIN(EdgeScrollLayout)
 GZ_ENUM_CONST_END(EdgeScrollLayout)
 
 DATA(0x00212610)
-i32 g_warpX = -1;
+i32 g_warpX = WARP_UNSET;
 DATA(0x00212614)
-i32 g_warpY = -1;
+i32 g_warpY = WARP_UNSET;
 DATA(0x00212618)
 static i32 s_lastLevelIndex = -1;
 
@@ -177,7 +177,7 @@ b32 CPlay::Init(CGruntzMgr* gameManager, i32 levelIndex, i32 previousStateId) {
     m_randomColorsCurseActive = false;
     m_viewportResizeMode = VIEW_RESIZE_IDLE;
     m_inputBlocked = true;
-    m_cameraBookmarkIndex = -1;
+    m_cameraBookmarkIndex = CAMERA_BOOKMARK_NONE;
     m_defeatCountdownActive = false;
     m_scrollEdgeActive = 0;
     m_scrollKeysHeld = 0;
@@ -278,7 +278,7 @@ void CPlay::Term() {
             g_coordPool.Push(bookmark);
         }
     }
-    m_cameraBookmarkIndex = -1;
+    m_cameraBookmarkIndex = CAMERA_BOOKMARK_NONE;
     m_cameraBookmarks.RemoveAll();
     CState::Term();
 }
@@ -844,8 +844,8 @@ b32 CPlay::SetLevel(i32 level, i32) {
     }
 
     for (i32 anchor = 0; anchor < 4; anchor++) {
-        m_warpStonePositions[anchor].x = -1;
-        m_warpStonePositions[anchor].y = -1;
+        m_warpStonePositions[anchor].x = COORD_NONE;
+        m_warpStonePositions[anchor].y = COORD_NONE;
     }
 
     g_engineTimeMs = g_gameClockMs;
@@ -1394,7 +1394,7 @@ void CPlay::ClearLevelState() {
         m_mgr->GetPlayer(i).GetCompConAI()->Term();
         m_mgr->GetPlayer(i).GetCompConAI()->Deactivate();
     }
-    m_cameraBookmarkIndex = -1;
+    m_cameraBookmarkIndex = CAMERA_BOOKMARK_NONE;
 }
 
 RVA(0x000cb740, 0x8f)
@@ -1833,7 +1833,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
         CPoint* bookmark = CameraBookmarkAt(index);
         m_cameraBookmarks.RemoveAt(index);
         g_coordPool.Push(bookmark);
-        if (--m_cameraBookmarkIndex != -1) {
+        if (--m_cameraBookmarkIndex != CAMERA_BOOKMARK_NONE) {
             return true;
         }
         if (CameraBookmarkCount() == 0) {
@@ -2194,7 +2194,7 @@ b32 CPlay::OnKeyDown(i32 vk, long lparam) {
             GetStatusBar()->GrabBrickChip(IDX(RESOURCE_ROW_TOP));
             return true;
         case VK_INSERT:
-            GetStatusBar()->GrabGrunt(-1);
+            GetStatusBar()->GrabGrunt(GRUNT_OVEN_ANY_READY);
             break;
     }
     return true;
@@ -3308,10 +3308,12 @@ b32 CPlay::SetCursorImages(
     }
     m_cursorUsesPlayerTint = tintForPlayer;
     if (tintForPlayer != false) {
-        CShadeTable* shadeTable =
-            m_mgr->GruntPalettes()->GetShadeTable(IDX(m_mgr->GetPlayer(g_curPlayer).GetColor()), 0);
+        CShadeTable* shadeTable = m_mgr->GruntPalettes()->GetShadeTable(
+            IDX(m_mgr->GetPlayer(g_curPlayer).GetColor()),
+            false
+        );
         if (shadeTable == NULL) {
-            shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+            shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
         }
         m_cursorSprite->SetAllShadeModes(SHADE_PAL_16);
         m_cursorSprite->SetAllShadeTables(shadeTable);
@@ -5691,10 +5693,11 @@ b32 CPlay::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             if (m_cursorUsesPlayerTint) {
                 CShadeTable* shadeTable = m_mgr->GruntPalettes()->GetShadeTable(
                     IDX(m_mgr->GetPlayer(g_curPlayer).GetColor()),
-                    0
+                    false
                 );
                 if (shadeTable == NULL) {
-                    shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), 0);
+                    shadeTable =
+                        g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
                 }
                 m_cursorSprite->SetAllShadeModes(SHADE_PAL_16);
                 m_cursorSprite->SetAllShadeTables(shadeTable);
