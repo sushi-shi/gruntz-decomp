@@ -2,9 +2,10 @@
 
 #include <rva.h>
 
+#include <Wwd/DDrawPaletteResource.h>
+
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawPaletteResource.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <Ints.h>

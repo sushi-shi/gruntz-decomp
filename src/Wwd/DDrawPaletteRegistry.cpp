@@ -4,12 +4,12 @@
 
 #include <Wwd/DDrawPaletteRegistry.h>
 
-#include <DDrawMgr/DDrawPaletteResource.h>
 #include <Gruntz/MapStringToOb.h>
 #include <RezMgr/rezmgr.h>
 #include <RezMgr/RezTypeTag.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Wap.h>
+#include <Wwd/DDrawPaletteResource.h>
 
 #include <string.h>
 

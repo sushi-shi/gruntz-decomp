@@ -3,11 +3,11 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawPaletteResource.h>
 #include <Gruntz/MapStringToOb.h>
 #include <Ints.h>
 #include <RezMgr/rezmgr.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/DDrawPaletteResource.h>
 
 #include <stddef.h>
 
