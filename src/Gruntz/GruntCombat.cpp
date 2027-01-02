@@ -211,8 +211,9 @@ b32 CGrunt::HandleCombatContact(
 }
 
 // @early-stop
-// The map of the knock-back test has ecx and its blocked mask ebp in retail; the
-// row of the new tile waits on the stack there.
+// Retail computes the row of the new tile in front of the map and leaves it on the stack at once;
+// ours computes it behind the map. Retail has the first test of the powerup and the test for
+// a health of zero without a register for the number.
 RVA(0x000597a0, 0x13c0)
 b32 CGrunt::OnStruck(
     i32 attackKind,
@@ -591,6 +592,11 @@ b32 CGrunt::OnStruck(
         }
     }
 
+    // Nothing reads these flags. Retail still stores the map that this look-up asks.
+    i32 cellFlags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(
+        newPos.x >> TILE_SHIFT_PX,
+        newPos.y >> TILE_SHIFT_PX
+    );
     if (!g_pGruntzMgr->GetMapMgr()->CanStepBetween(
             m_tilePx.x >> TILE_SHIFT_PX,
             m_tilePx.y >> TILE_SHIFT_PX,
