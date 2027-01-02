@@ -12,7 +12,6 @@
 #include <Gruntz/CustomMapSelection.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>

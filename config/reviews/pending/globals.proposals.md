@@ -41,9 +41,6 @@ class without its `C`. By that habit:
 | `g_multi` | `CMulti` | `g_pMulti` | both fit (296 and 324 in 87..385) |
 | `g_currentMulti` | `CMulti` | | `g_pMulti`, `g_pCurMulti` and `g_pCurrentMulti` do not fit; ours does |
 
-`GameRegMfcPtr.h` declares the one pointer `g_pGruntzMgr` and is named for the
-name it had; `GruntzMgrPtr.h` would say what it holds.
-
 ## Linkage
 
 - The number of external symbols asks for no more statics
@@ -51,12 +48,19 @@ name it had; `GruntzMgrPtr.h` would say what it holds.
   the jump table is right, some 20 are missing. The 24 statics of `SF.cpp`
   compile alike as globals; nothing says that they were.
 
-## Declarations
+## Headers that cease to exist
 
-- `FindAvailablePlayerColor`, `SetPlayerColorAvailable`, `IsPlayerColorAvailable`,
-  `ResetPlayerColorAvailability`, `GetColorName` and `GetDifficultyName` are
-  defined in `PlayerSlot.cpp` and declared in `Play.h`. They belong in
-  `PlayerSlot.h`.
-- `RezSync.h`, `TraitorMode.h` and `CurPlayer.h` are headers of ours for globals
-  of `GruntzMgr.cpp` and `GruntMgr.cpp`. Their contents belong in the owners'
-  headers.
+Five headers only declared globals that another file defines. They are gone, and
+what they held stands in the header of the file that defines it. Every source
+file that included one of them included the owner's header already.
+
+| header | its contents |
+| :-- | :-- |
+| `GameRegMfcPtr.h` | the pointer to the `CGruntzMgr`, in `GruntzMgr.h` behind the class |
+| `RezSync.h` | 16 globals in `GruntzMgr.h`; `DisplayMessage` in `Utils.h` |
+| `TraitorMode.h` | `g_traitorMode`, in `GruntzMgr.h` beside the other switches |
+| `GameText.h` | the area names, `theApp` and the eight debug lines, in `GruntzMgr.h` |
+| `CurPlayer.h` | `g_curPlayer`, in `GruntMgr.h` |
+
+`BlendTable.h` and `NetGuids.h` are tables of a library, and `TypeKeyColl.h` and
+`ActRegistry.h` hold or serve inline functions: they stay.

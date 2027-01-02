@@ -20,7 +20,6 @@
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
@@ -57,7 +56,6 @@
 #include <Gruntz/SpellId.h>
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/TileCoordMacros.h>
-#include <Gruntz/TraitorMode.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>

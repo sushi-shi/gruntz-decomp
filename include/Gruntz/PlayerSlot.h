@@ -160,4 +160,12 @@ public:
     PlayerLatency m_latency;
 };
 
+CString GetColorName(i32 colorIdx, b32 upper);
+CString GetDifficultyName(i32 diffIdx, b32 upper);
+
+void ResetPlayerColorAvailability();
+ColorTint FindAvailablePlayerColor();
+void SetPlayerColorAvailable(ColorTint color, b32 available);
+i32 IsPlayerColorAvailable(ColorTint color);
+
 #endif // GRUNTZ_PLAYERSLOT_H

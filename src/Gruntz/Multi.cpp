@@ -18,14 +18,12 @@
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CommandMgr.h>
 #include <Gruntz/CompConAI.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
@@ -44,7 +42,6 @@
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/PlayInline.h>
 #include <Gruntz/PlayStringId.h>
-#include <Gruntz/RezSync.h>
 #include <Gruntz/ScreenPos.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>

@@ -8,7 +8,6 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntMgr.h>
-#include <Gruntz/TraitorMode.h>
 #include <Ints.h>
 
 enum {

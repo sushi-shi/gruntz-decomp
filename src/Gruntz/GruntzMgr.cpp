@@ -30,7 +30,6 @@
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FaderMgr.h>
@@ -43,9 +42,7 @@
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GameText.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzApp.h>
@@ -72,7 +69,6 @@
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Resolution.h>
-#include <Gruntz/RezSync.h>
 #include <Gruntz/Tools.h>
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/SerialArchive.h>
@@ -87,7 +83,6 @@
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
-#include <Gruntz/TraitorMode.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/Config_Audio.h>

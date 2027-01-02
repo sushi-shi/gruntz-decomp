@@ -16,7 +16,6 @@
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>

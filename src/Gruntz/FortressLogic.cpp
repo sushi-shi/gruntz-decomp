@@ -17,7 +17,6 @@
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/ExitTrigger.h>
 #include <Gruntz/FortressFlag.h>
@@ -26,7 +25,6 @@
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCreationPoint.h>
 #include <Gruntz/GruntDeathType.h>

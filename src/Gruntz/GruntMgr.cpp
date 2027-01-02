@@ -21,14 +21,12 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CommandMgr.h>
 #include <Gruntz/CompConAI.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntDeathType.h>

@@ -7,8 +7,6 @@
 #include <Enums.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
-#include <Gruntz/GameRegMfcPtr.h>
-#include <Gruntz/GameText.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Play.h>

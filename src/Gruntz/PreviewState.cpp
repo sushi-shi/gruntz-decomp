@@ -14,7 +14,6 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/RezSync.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>

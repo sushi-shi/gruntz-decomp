@@ -17,14 +17,12 @@
 #include <Gruntz/FrameCountdown.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/String.h>

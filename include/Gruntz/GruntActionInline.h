@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_GRUNTACTIONINLINE_H
 #define GRUNTZ_GRUNTACTIONINLINE_H
 
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntMgr.h>

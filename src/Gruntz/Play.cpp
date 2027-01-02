@@ -30,7 +30,6 @@
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/DrawDebugStats.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/ErrorStringId.h>
@@ -39,9 +38,7 @@
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GameText.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntDeathType.h>

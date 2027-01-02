@@ -2,7 +2,6 @@
 #define GRUNTZ_GRUNTZ_GRUNTZSTATUSBARINLINE_H
 
 #include <Dsndmgr/DirectSoundBuffer.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>

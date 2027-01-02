@@ -5,7 +5,6 @@
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntPickupInline.h>

@@ -5,9 +5,7 @@
 
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/LogicFnTable.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>

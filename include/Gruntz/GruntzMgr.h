@@ -7,7 +7,6 @@
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/DebugDisplayFlags.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/LogicTypeId.h>
@@ -554,6 +553,20 @@ public:
     CPlayerSlot m_players[4];
 };
 
+extern CGruntzMgr* g_gameReg;
+extern CWinApp theApp;
+
+extern CString g_strAreaNames[8];
+
+extern CString g_sDebug1;
+extern CString g_sDebug2;
+extern CString g_sDebug3;
+extern CString g_sDebug4;
+extern CString g_sDebug5;
+extern CString g_sDebug6;
+extern CString g_sDebug7;
+extern CString g_sDebug8;
+
 inline void CGrunt::PlayVoiceInView(i32 tag) {
     CGruntzMgr* reg = g_gameReg;
     if (::PtInRect(
@@ -593,12 +606,32 @@ b32 RestoreGameGraphics();
 extern GruntDeathType g_areaPitDeath;
 extern GruntDeathType g_nHazardDeath;
 
+extern i32 g_nAttractScreens;
+
+extern i32 g_rezSync;
+extern i32 g_gameVersion;
+extern i32 g_cfgWord;
+extern GUID g_dplayAppGuid;
+
+extern b32 g_disableAudio;
+extern b32 g_disableSound;
+extern b32 g_disableMusic;
+extern b32 g_disableJoystick;
+extern b32 g_disableSoundFonts;
+extern b32 g_disableDirectVideo;
+extern b32 g_enableHqMovie;
+extern b32 g_enableTriple;
+extern b32 g_enableHiColor;
+extern b32 g_enableTrueColor;
+extern b32 g_enableEmulation;
+
 extern b32 g_isSecretLevel;
 extern i32 g_battlezTurnPlayerIndex;
 
 extern b32 g_gruntDestruction;
 extern b32 g_gruntCreation;
 extern b32 g_gooPuddlez;
+extern b32 g_traitorMode;
 extern b32 g_explosionz;
 
 extern DebugDisplayFlags g_debugDisplayFlags;

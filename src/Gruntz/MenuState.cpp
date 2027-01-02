@@ -15,7 +15,6 @@
 #include <Gruntz/Fader.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -24,7 +23,6 @@
 #include <Gruntz/MainMenuBuilder.h>
 #include <Gruntz/MenuTree.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/RezSync.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>

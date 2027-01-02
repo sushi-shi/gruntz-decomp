@@ -19,7 +19,6 @@
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GiantRock.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCellInline.h>

@@ -4,7 +4,6 @@
 
 #include <Gruntz/StatusBarItem.h>
 
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>

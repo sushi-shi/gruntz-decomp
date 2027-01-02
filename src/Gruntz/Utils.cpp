@@ -8,7 +8,6 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/RezSync.h>
 
 #include <malloc.h>
 #include <stdio.h>

@@ -4,7 +4,6 @@
 
 #include <Enums.h>
 #include <Gruntz/Dialogs.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Ints.h>

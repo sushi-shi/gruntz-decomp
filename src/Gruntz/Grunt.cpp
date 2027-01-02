@@ -21,14 +21,12 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntActionInline.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntConfigMacros.h>
@@ -90,7 +88,6 @@
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
-#include <Gruntz/TraitorMode.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceGroupId.h>

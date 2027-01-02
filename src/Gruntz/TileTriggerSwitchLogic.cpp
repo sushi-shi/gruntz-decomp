@@ -12,11 +12,9 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/BrickzLogic.h>
 #include <Gruntz/BridgeTileId.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntDirStatics.h>

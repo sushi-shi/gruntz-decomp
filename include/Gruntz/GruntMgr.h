@@ -10,7 +10,6 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/FinishLevelReason.h>
 #include <Gruntz/GruntAreaEffectKind.h>
 #include <Gruntz/GruntDeathType.h>
@@ -48,6 +47,8 @@ GZ_ENUM_CONST_BEGIN(SelectionGroupConstants)
     SELECTION_GROUP_COUNT = 10,
     SELECTION_GROUP_MARKER_MULTIPLE = 10
 GZ_ENUM_CONST_END(SelectionGroupConstants)
+
+extern i32 g_curPlayer;
 
 class CGruntMgr {
 public:

@@ -5,14 +5,12 @@
 #include <Gruntz/Config_Audio.h>
 
 #include <Dsndmgr/DirectSoundBuffer.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Multi.h>
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/Resolution.h>
-#include <Gruntz/RezSync.h>
 #include <Gruntz/Sound.h>
 #include <Gruntz/SoundMgr.h>
 #include <Gruntz/SoundState.h>

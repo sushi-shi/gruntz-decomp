@@ -2,7 +2,6 @@
 #define GRUNTZ_GRUNTZ_GRUNTVOICEINLINE_H
 
 #include <DDrawMgr/DynamicMgr.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntVoice.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SerialRefLookup.h>

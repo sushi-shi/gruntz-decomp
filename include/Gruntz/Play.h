@@ -522,20 +522,12 @@ public:
     b32 RandomizePlayerAssignments();
 };
 
-ColorTint FindAvailablePlayerColor();
-void SetPlayerColorAvailable(ColorTint color, b32 available);
-i32 IsPlayerColorAvailable(ColorTint color);
-void ResetPlayerColorAvailability();
-
 extern i32 g_warpX;
 extern i32 g_warpY;
 
 GZ_ENUM_CONST_BEGIN(SecretLevel)
     SECRET_LEVEL_OFFSET = 100
 GZ_ENUM_CONST_END(SecretLevel)
-
-CString GetColorName(i32 colorIdx, b32 upper);
-CString GetDifficultyName(i32 diffIdx, b32 upper);
 
 i32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b32 useColorKey);
 i32 InitLevel(i32 levelIndex);

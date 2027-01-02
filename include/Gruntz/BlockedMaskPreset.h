@@ -5,7 +5,6 @@
 #include <Enums.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/MapCellFlags.h>

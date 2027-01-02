@@ -116,7 +116,7 @@ globals	0x002446fc	ok	function static with one user, its text is the default of 
 globals	0x00244700	ok	carried out. public class static of the logic; only this name puts all 34 neighbouring pairs of the act tables in 10 units in retail .bss order; retail refers to it from this unit only
 globals	0x0024ebf8	ok	the pieces FormatGameInfoString prints, 256 bytes; one definition, used by this file only; zero-initialised, so the order tests no name. External stays: our number of external symbols is in the range retail's table held, and no instruction asks for a static
 globals	0x0024ecf8	ok	the whole line FormatGameInfoString puts together, 8,192 bytes; one definition, used by this file only; zero-initialised, so the order tests no name. External stays: our number of external symbols is in the range retail's table held, and no instruction asks for a static
-globals	0x00244c54	ok	defined once in GruntMgr.cpp, between whose header statics retail has it, and declared in CurPlayer.h; five units refer to it. The name is ours and does not fit (proposals)
+globals	0x00244c54	ok	defined once in GruntMgr.cpp, between whose header statics retail has it, and declared in GruntMgr.h; five units refer to it. The name is ours and does not fit (proposals)
 globals	0x00244ea0	ok	char[256] of ReportError, used by this file only; uninitialised, for it stands between two header statics. The name is ours and does not fit (proposals)
 globals	0x0020fa78	ok	carried out. g_nDvdMovieNumbers: done; no reader in retail
 globals	0x002451a4	ok	the label of the dialog DEBUG_GRUNTTYPE behind g_nG; the eight stand in order; one definition, used by this file only, no declaration in a header
@@ -132,7 +132,7 @@ globals	0x0024556c	rename	g_gruntzMgr or g_pGruntzMgr: RTTI proves the class CGr
 globals	0x002455a4	ok	a switch that a cheat turns, named by the text it prints; zero initialiser, in definition order behind g_gruntzMgr; declared in GruntzMgr.h, read by Play.cpp
 globals	0x002455a8	ok	a switch that a cheat turns, named by the text it prints; zero initialiser, in definition order behind g_gruntzMgr; declared in GruntzMgr.h, read by Play.cpp
 globals	0x002455ac	ok	a switch that a cheat turns, named by the text it prints; zero initialiser, in definition order behind g_gruntzMgr; declared in GruntzMgr.h, read by Play.cpp
-globals	0x002455b0	ok	carried out. in GruntzMgr.cpp between g_gooPuddlez and g_disableAudio, its place in retail's zero-initialised tail; declared in TraitorMode.h for GruntMgr.cpp and GruntCombat.cpp
+globals	0x002455b0	ok	carried out. in GruntzMgr.cpp between g_gooPuddlez and g_disableAudio, its place in retail's zero-initialised tail; declared in GruntzMgr.h; GruntMgr.cpp and GruntCombat.cpp refer to it too
 globals	0x002455f8	ok	a switch that a cheat turns, named by the text it prints; zero initialiser, in definition order behind g_gruntzMgr; declared in GruntzMgr.h, read by Play.cpp
 globals	0x00245600	ok	one definition, used by this file only, so its declaration in GruntzMgr.h is gone; zero initialiser, last of the unit. Retail only tests and clears it in front of the message "Resolution is now", nothing sets it
 globals	0x002856f8	ok	file static, used by this file only; a whole number of ClipVtx that fills the room retail leaves it; zero-initialised, so the order tests no name

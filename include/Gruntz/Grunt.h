@@ -9,7 +9,6 @@
 #include <Gruntz/ActReg.h>
 #include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/DoubleVector.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FrameClock.h>

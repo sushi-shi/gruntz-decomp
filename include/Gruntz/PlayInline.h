@@ -6,7 +6,6 @@
 #include <Gruntz/ControlMgr.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelTimer.h>

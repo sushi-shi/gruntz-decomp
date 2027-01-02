@@ -13,11 +13,9 @@
 #include <Gruntz/ChatBox.h>
 #include <Gruntz/ConveyorBeltState.h>
 #include <Gruntz/CoordPool.h>
-#include <Gruntz/CurPlayer.h>
 #include <Gruntz/FlyingWarpStone.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMachineState.h>

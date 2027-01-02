@@ -4,7 +4,6 @@
 
 #include <Gruntz/Config_Display.h>
 
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 

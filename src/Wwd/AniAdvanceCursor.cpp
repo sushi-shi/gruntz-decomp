@@ -10,7 +10,6 @@
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/AniMgr.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sound.h>

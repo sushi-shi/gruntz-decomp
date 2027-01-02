@@ -7,7 +7,6 @@
 #include <Globals.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Io/GameSave.h>

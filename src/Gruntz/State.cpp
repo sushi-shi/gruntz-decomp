@@ -16,7 +16,6 @@
 #include <Gruntz/FaderSettings.h>
 #include <Gruntz/FaderType.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GameRegMfcPtr.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
