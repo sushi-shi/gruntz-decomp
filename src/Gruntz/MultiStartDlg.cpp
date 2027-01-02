@@ -101,7 +101,6 @@ static LRESULT CALLBACK MultiMapComboEditProc(HWND hWnd, UINT msg, WPARAM wParam
     return CallWindowProcA(g_savedMultiMapEditProc, hWnd, msg, wParam, lParam);
 }
 
-// @early-stop
 RVA(0x000c1aa0, 0x2f8)
 b32 CMultiStartDlg::UpdateMapControls() {
     if (g_multi->m_isHost) {
@@ -126,38 +125,38 @@ b32 CMultiStartDlg::UpdateMapControls() {
         mapList->EnableWindow(!ready);
         customButton->EnableWindow(!ready);
         helpButton->EnableWindow(false);
-        return true;
-    }
-    CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MAPLIST));
-    CWnd* mapEdit = GetDlgItem(IDC_MAPLIST)->GetWindow(GW_CHILD);
-    CWnd* customButton = GetDlgItem(IDC_LOAD_CUSTOM);
-    CWnd* helpButton = GetDlgItem(IDC_MULTIHELP);
-    if (!mapEdit) {
-        return false;
-    }
-    if (!mapList) {
-        return false;
-    }
-    if (!customButton) {
-        return false;
-    }
-    if (!helpButton) {
-        return false;
-    }
-    mapList->SetCurSel(-1);
-    m_usesCustomMap = g_multi->m_usesCustomLevel;
-    if (m_usesCustomMap) {
-        mapEdit->SetWindowTextA(g_multi->GetCustomLevelName());
     } else {
-        CString currentName;
-        mapEdit->GetWindowTextA(currentName);
-        if (currentName.Compare(g_multi->GetLevelName())) {
-            mapEdit->SetWindowTextA(g_multi->GetLevelName());
+        CComboBox* mapList = static_cast<CComboBox*>(GetDlgItem(IDC_MAPLIST));
+        CWnd* mapEdit = GetDlgItem(IDC_MAPLIST)->GetWindow(GW_CHILD);
+        CWnd* customButton = GetDlgItem(IDC_LOAD_CUSTOM);
+        CWnd* helpButton = GetDlgItem(IDC_MULTIHELP);
+        if (!mapEdit) {
+            return false;
         }
+        if (!mapList) {
+            return false;
+        }
+        if (!customButton) {
+            return false;
+        }
+        if (!helpButton) {
+            return false;
+        }
+        mapList->SetCurSel(-1);
+        m_usesCustomMap = g_multi->m_usesCustomLevel;
+        if (m_usesCustomMap) {
+            mapEdit->SetWindowTextA(g_multi->GetCustomLevelName());
+        } else {
+            CString currentName;
+            mapEdit->GetWindowTextA(currentName);
+            if (currentName.Compare(g_multi->GetLevelName())) {
+                mapEdit->SetWindowTextA(g_multi->GetLevelName());
+            }
+        }
+        mapList->EnableWindow(false);
+        customButton->EnableWindow(false);
+        helpButton->EnableWindow(false);
     }
-    mapList->EnableWindow(false);
-    customButton->EnableWindow(false);
-    helpButton->EnableWindow(false);
     return true;
 }
 
