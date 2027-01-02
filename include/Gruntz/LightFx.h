@@ -57,8 +57,10 @@ inline void CreateLightFx(
     CSprite* sprite =
         group->CreateSprite(0, x, y, sortKey, "LightFx", WWD_GAME_OBJECT_FLAGS_WORLD_SPRITE);
     sprite->GetLogicRecord()->Dispatch(sprite);
-    static_cast<CLightFx*>(sprite->GetLogicRecord()->UserLogic())
-        ->Init(imageSetName, animationName, shadeTableIndex, deleteWhenComplete);
+
+    CUserLogic* userLogic = sprite->GetLogicRecord()->UserLogic();
+    CLightFx* logic = static_cast<CLightFx*>(userLogic);
+    logic->Init(imageSetName, animationName, shadeTableIndex, deleteWhenComplete);
 }
 
 #endif // GRUNTZ_GRUNTZ_CLIGHTFX_H

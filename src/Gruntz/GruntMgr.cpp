@@ -1987,7 +1987,6 @@ CGrunt* CGruntMgr::FindGruntInArea(
     return NULL;
 }
 
-// @early-stop
 RVA(0x00075e90, 0x1400)
 i32 CGruntMgr::GruntUsingItem(
     i32 playerIndex,
