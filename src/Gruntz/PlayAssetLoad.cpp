@@ -68,7 +68,6 @@
 #include <Gruntz/View.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
-#include <Gruntz/WorldMgr.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
@@ -95,6 +94,7 @@
 #include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <ddraw.h>

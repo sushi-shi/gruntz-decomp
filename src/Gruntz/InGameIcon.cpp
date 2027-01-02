@@ -41,7 +41,6 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/WapSerializationInline.h>
 #include <Gruntz/WarpStoneFragment.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
@@ -54,6 +53,7 @@
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
+#include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

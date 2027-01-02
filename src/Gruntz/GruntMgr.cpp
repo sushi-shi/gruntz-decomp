@@ -79,7 +79,6 @@
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <RectMacros.h>
@@ -92,6 +91,7 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgrLookupInline.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <limits.h>

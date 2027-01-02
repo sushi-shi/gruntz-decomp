@@ -30,7 +30,6 @@
 #include <Gruntz/Teleporter.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/Warlord.h>
-#include <Gruntz/WorldMgr.h>
 #include <Gruntz/Wormhole.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
@@ -38,6 +37,7 @@
 #include <RezMgr/RezTypeTag.h>
 #include <Wap/Wap.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/WorldMgr.h>
 
 #include <fstream.h>
 #include <stdlib.h>

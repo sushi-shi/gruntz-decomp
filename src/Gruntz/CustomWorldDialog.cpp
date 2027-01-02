@@ -11,8 +11,8 @@
 #include <Gruntz/NetLobby.h>
 #include <Gruntz/PortalPath.h>
 #include <Gruntz/Utils.h>
-#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <direct.h>

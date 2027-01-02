@@ -39,10 +39,10 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 #include <ZTools/BitSet.h>
 

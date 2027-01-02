@@ -5,7 +5,6 @@
 #include <Wap/Sound.h>
 
 #include <Dsndmgr/VolumeScale.h>
-#include <Gruntz/WorldMgr.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
 #include <Wap/SoundMgr.h>
@@ -13,6 +12,7 @@
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 
 #include <dsound.h>
 

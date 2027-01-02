@@ -4,7 +4,6 @@
 
 #include <DDrawMgr/DynamicMgr.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/WorldMgr.h>
 #include <RectMacros.h>
 #include <Wap/Wap.h>
 #include <Wap/WwdGrid.h>
@@ -13,6 +12,7 @@
 #include <Wwd/MoveFlags.h>
 #include <Wwd/MoveMode.h>
 #include <Wwd/ObjectActivationGrid.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdSpatialMgr.h>
 
 RVA(0x00167130, 0x83)

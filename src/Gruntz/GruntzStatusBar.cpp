@@ -55,7 +55,6 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/WarlordHeadState.h>
-#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <MakeRect.h>
@@ -76,6 +75,7 @@
 #include <Wap32/TileGeometry.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 
 #include <limits.h>
 #include <math.h>

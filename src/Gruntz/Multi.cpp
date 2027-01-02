@@ -50,7 +50,6 @@
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/Utils.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/WorldMgr.h>
 #include <MidiMgr/MidiMgr.h>
 #include <MsgParam.h>
 #include <NetMgr/NetMgr.h>
@@ -69,6 +68,7 @@
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <ddraw.h>

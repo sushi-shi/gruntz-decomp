@@ -14,13 +14,13 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 
 #include <new>
 

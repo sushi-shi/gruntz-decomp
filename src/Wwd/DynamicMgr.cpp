@@ -16,7 +16,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CallbackObject.h>
@@ -34,6 +33,7 @@
 #include <Wwd/Plane.h>
 #include <Wwd/RenderState.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <new>

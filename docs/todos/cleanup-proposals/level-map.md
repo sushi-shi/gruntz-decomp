@@ -34,7 +34,7 @@ Measured here, then taken back because the file is not this lane's:
 - give the unit `cpp-ob2`;
 - delete the four `Backtrack*` copies and their declarations in `WorldMgr.h`
   and call the `Resolve*` functions;
-- include `<Gruntz/WorldMgrInline.h>`, call `GetTileAttribute` where `PROBE_TILE`
+- include `<Wwd/WorldMgrInline.h>`, call `GetTileAttribute` where `PROBE_TILE`
   stands, and use `ScreenX`, `ScreenY`, `SetScreenX` and `SetScreenY` for the
   object's position (the accessor calls decide which probes are expanded).
 

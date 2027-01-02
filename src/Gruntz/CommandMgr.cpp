@@ -12,10 +12,10 @@
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/State.h>
-#include <Gruntz/WorldMgr.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Io/FileMem.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/WorldMgr.h>
 
 #include <string.h>
 

@@ -5,7 +5,6 @@
 #include <DDrawMgr/DDSurface.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Utils/MapTyped.h>
@@ -20,6 +19,7 @@
 #include <Wwd/PageInline.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 
 #include <ddraw.h>
 #include <string.h>

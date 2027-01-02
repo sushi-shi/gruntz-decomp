@@ -53,7 +53,6 @@
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
@@ -70,6 +69,7 @@
 #include <Wwd/Ani.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
+#include <Wwd/WorldMgr.h>
 
 #include <math.h>
 #include <stdlib.h>

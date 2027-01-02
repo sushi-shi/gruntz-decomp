@@ -8,9 +8,9 @@
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/TileCollisionKind.h>
-#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Wap/Wap.h>
+#include <Wwd/WorldMgr.h>
 
 #include <string.h>
 

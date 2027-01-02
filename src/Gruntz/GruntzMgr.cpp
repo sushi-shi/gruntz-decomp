@@ -37,7 +37,7 @@
 #include <Gruntz/Fonts.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/FrameCountdown.h>
-#include <Gruntz/WorldMgr.h>
+#include <Wwd/WorldMgr.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/GameObjectLogicTypes.h>
 #include <Gruntz/GameRand.h>

@@ -86,7 +86,6 @@
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WapSerializationInline.h>
-#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Lith/BDefs.h>
@@ -112,6 +111,7 @@
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/MoveMode.h>
 #include <Wwd/RenderStateInline.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 #include <Wwd/WwdObjectType.h>
 #include <ZTools/BitSet.h>

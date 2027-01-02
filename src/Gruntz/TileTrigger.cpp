@@ -42,7 +42,6 @@
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WarpStonePad.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Wap/CImage.h>
 #include <Wap/Sound.h>
@@ -56,6 +55,7 @@
 #include <Wwd/AniInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/Plane.h>
+#include <Wwd/WorldMgr.h>
 #include <ZTools/ZDArray.h>
 
 #include <string.h>

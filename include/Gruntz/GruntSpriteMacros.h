@@ -4,7 +4,7 @@
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/WorldMgr.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdGameObjectFlags.h>
 
 #define LOAD_POSE(dst, sfx) ((dst) = FindAnimation("GRUNTZ_" + m_animSetName + (sfx)))

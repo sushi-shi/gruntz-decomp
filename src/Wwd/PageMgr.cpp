@@ -18,7 +18,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Sprite.h>
 #include <Gruntz/StateId.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Pix16.h>
 #include <RezMgr/rezmgr.h>
@@ -42,6 +41,7 @@
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/TransientItems.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 
 #include <new>
 #include <stdio.h>

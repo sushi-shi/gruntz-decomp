@@ -31,7 +31,7 @@
 #include <Wwd/AniInline.h>
 #include <Wap/Wap.h>
 #include <Wwd/VirtPage.h>
-#include <Gruntz/WorldMgr.h>
+#include <Wwd/WorldMgr.h>
 #include <Wap/Dynamic.h>
 #include <DDrawMgr/DynamicMgrScanInline.h>
 #include <Gruntz/MotionMgr.h>

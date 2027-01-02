@@ -15,7 +15,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Wap/SoundMgr.h>
-#include <Gruntz/WorldMgr.h>
+#include <Wwd/WorldMgr.h>
 #include <SafeDelete.h>
 #include <Wap/Dynamic.h>
 #include <Wap/ImageSetMgr.h>

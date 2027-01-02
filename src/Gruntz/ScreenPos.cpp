@@ -14,13 +14,13 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/Timer.h>
-#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/PageMgr.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <stddef.h>

@@ -11,11 +11,11 @@
 #include <Gruntz/LevelTimer.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
-#include <Gruntz/WorldMgr.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
+#include <Wwd/WorldMgr.h>
 
 #include <string.h>
 

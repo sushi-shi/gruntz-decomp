@@ -30,11 +30,11 @@
 #include <Gruntz/Ufo.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/VoiceTrigger.h>
-#include <Gruntz/WorldMgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/LogicRecordEvent.h>
+#include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

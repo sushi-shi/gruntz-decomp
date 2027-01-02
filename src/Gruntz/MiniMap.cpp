@@ -21,11 +21,11 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteTeamColorVariant.h>
-#include <Gruntz/WorldMgr.h>
 #include <Pix16.h>
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 
 #include <ddraw.h>
 

@@ -24,12 +24,12 @@
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Io/FileMem.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Plane.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <stddef.h>

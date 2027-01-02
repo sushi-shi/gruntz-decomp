@@ -60,7 +60,6 @@
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
 #include <Gruntz/WarlordOwner.h>
-#include <Gruntz/WorldMgr.h>
 #include <Gruntz/Wormhole.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Io/FileMem.h>
@@ -77,6 +76,7 @@
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/RenderStateInline.h>
+#include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

@@ -29,7 +29,6 @@
 #include <Gruntz/ToggleTileId.h>
 #include <Gruntz/TriggerMgr.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
@@ -38,6 +37,7 @@
 #include <Wap/SoundState.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <string.h>

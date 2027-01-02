@@ -23,10 +23,10 @@
 #include <Gruntz/Timer.h>
 #include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
-#include <Gruntz/WorldMgr.h>
 #include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdObjectType.h>
 
 #include <string.h>

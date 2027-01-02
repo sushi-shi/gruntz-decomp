@@ -24,7 +24,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
   `SetAnimationByName`, delete the macro header. Check each `SetAnimation`
   call in `Grunt.cpp` afterwards: some may be calls in retail.
 - **One tile probe and one set of resolvers in `CWorldMgr`.** `PROBE_TILE`
-  (`include/Gruntz/WorldMgr.h`), `CWorldMgr::GetTileAttribute` (`WorldMgr.cpp`)
+  (`include/Wwd/WorldMgr.h`), `CWorldMgr::GetTileAttribute` (`WorldMgr.cpp`)
   and the inline `BacktrackRightX`/`LeftX`/`BottomY`/`TopY`
   (`WorldMgrMove.cpp`) restate `ResolveRightX`/`LeftX`/`BottomY`/`TopY`
   (0x167a20..0x167d80, no caller). One model gives both sets of bytes: the
@@ -102,7 +102,7 @@ to change, where, and on what evidence. Addresses are retail RVAs.
     `RestartAnimation(resetElapsedTime)`.
   - `include/DDrawMgr/LogicRecord.h`: results of `Init` and `Consume`.
   - `include/Image/ImageSet.h`: results of `FindFrame` and `ReloadFrame`.
-  - `include/Gruntz/WorldMgr.h`: result of `BroadPhase`.
+  - `include/Wwd/WorldMgr.h`: result of `BroadPhase`.
   - Overrides of `CWapObj::IsLoaded`/`IsReady`, `CGameObject::Setup`/
     `Archive`, the `CGameWnd` handlers, `CGameMgr::Run`/
     `PerFrameTick`/`IsActive`/`HandleCommand` and `CGameApp::Init`/

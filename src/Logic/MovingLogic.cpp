@@ -8,10 +8,10 @@
 #include <Gruntz/MovingLogic.h>
 #include <Gruntz/MovingLogicSerial.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <Wap/Wap.h>
 #include <Wwd/MoveFlags.h>
+#include <Wwd/WorldMgr.h>
 
 #include <math.h>
 #include <stddef.h>

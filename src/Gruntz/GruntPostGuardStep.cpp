@@ -24,9 +24,9 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Gruntz/WorldMgr.h>
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/WorldMgr.h>
 #include <ZTools/ZDArray.h>
 
 #include <limits.h>

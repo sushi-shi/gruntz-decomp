@@ -95,7 +95,7 @@
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/Warlord.h>
-#include <Gruntz/WorldMgr.h>
+#include <Wwd/WorldMgr.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Wap/CImage.h>
 #include <Ints.h>

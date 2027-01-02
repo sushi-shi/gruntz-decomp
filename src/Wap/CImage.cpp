@@ -10,7 +10,6 @@
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/State.h>
-#include <Gruntz/WorldMgr.h>
 #include <Image/FileImageParse.h>
 #include <Image/ImageClipMacros.h>
 #include <RectMacros.h>
@@ -21,6 +20,7 @@
 #include <Wwd/PageMgr.h>
 #include <Wwd/RenderState.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 
 #include <ddraw.h>

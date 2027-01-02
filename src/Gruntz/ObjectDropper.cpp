@@ -39,13 +39,13 @@
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/UserLogic.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <RectMacros.h>
 #include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/RenderStateInline.h>
+#include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

@@ -15,7 +15,6 @@
 #include <Globals.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/WorldMgr.h>
 #include <Io/FileMem.h>
 #include <MakeRect.h>
 #include <RectMacros.h>
@@ -32,6 +31,7 @@
 #include <Wwd/PlaneDrawMacros.h>
 #include <Wwd/PlaneInline.h>
 #include <Wwd/VirtPage.h>
+#include <Wwd/WorldMgr.h>
 #include <Wwd/WwdSpatialMgr.h>
 
 #include <stddef.h>

@@ -26,7 +26,7 @@ GZ_ENUM_FORWARD(MovieId);
 
 class CDialog;
 
-#include <Gruntz/WorldMgr.h>
+#include <Wwd/WorldMgr.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SpriteRefTable.h>
