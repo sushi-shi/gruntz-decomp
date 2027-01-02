@@ -245,9 +245,11 @@ def saved(unit: str) -> dict | None:
     """What a search saved of the unit, or None."""
     import json
     try:
-        return json.loads((FOLDER / f"{unit}.json").read_text())
+        data = json.loads((FOLDER / f"{unit}.json").read_text())
     except (OSError, ValueError):
         return None
+    # a file of an older form, or one that is not a search's, is no memory
+    return data if isinstance(data, dict) and isinstance(data.get("functions"), dict) else None
 
 
 def save(unit: str, data: dict) -> None:

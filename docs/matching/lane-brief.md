@@ -125,6 +125,14 @@ workers own other units and may be editing them right now.
   of the leaves). With a name in the key the count decides; with only
   temporaries in it no count helps, and an expression or local earlier in the
   function is missing or surplus.
+- **A release `TRACE` leaves no instruction but leaves signs:** a block
+  boundary where none is visible (a value stored although the next statement
+  could use the register), 12 of the inline budget, an unwind state without an
+  action when its argument builds a `CString`, a count kept up to date that
+  nothing reads. Where a residue is exactly one of these, a removed `TRACE` at
+  that place is an accepted reading: apply it, say in one line of comment that
+  its condition and words are ours, and give the row for
+  `docs/todos/rule-exceptions.tsv`. Find the sign first; do not try places.
 - **Exception tables are not scored.** A function at 100 can still have wrong
   ones (`gruntz walls eh`). They number the objects, temporaries and `new`s in
   the order of the source, so a state too few names a missing object below 100
