@@ -4,7 +4,6 @@
 
 #include <Gruntz/SpriteRefTable.h>
 
-#include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDrawPaletteResource.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/ShadeTableCache.h>
@@ -13,6 +12,7 @@
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
 #include <Wap/Wap.h>
+#include <Wwd/DDrawPaletteRegistry.h>
 
 #include <stdio.h>
 

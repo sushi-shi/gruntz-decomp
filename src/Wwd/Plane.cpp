@@ -4,7 +4,6 @@
 
 #include <Wwd/Plane.h>
 
-#include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
@@ -27,6 +26,7 @@
 #include <Wap/WapFindInline.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/PlaneDrawMacros.h>
 #include <Wwd/PlaneInline.h>

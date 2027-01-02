@@ -2,7 +2,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDrawPaletteRegistry.h>
+#include <Wwd/DDrawPaletteRegistry.h>
+
 #include <DDrawMgr/DDrawPaletteResource.h>
 #include <Gruntz/MapStringToOb.h>
 #include <RezMgr/rezmgr.h>

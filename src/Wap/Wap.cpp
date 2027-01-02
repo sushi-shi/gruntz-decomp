@@ -5,7 +5,7 @@
 #include <Wap/Wap.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawPaletteRegistry.h>
+#include <Wwd/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/LogicMgr.h>
 #include <Dsndmgr/SoundStream.h>

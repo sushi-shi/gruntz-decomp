@@ -6,7 +6,6 @@
 
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DDrawPaletteRegistry.h>
 #include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DynamicMgr.h>
 #include <DDrawMgr/LogicMgr.h>
@@ -37,6 +36,7 @@
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvance.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/TransientItems.h>
