@@ -651,8 +651,6 @@ b32 RestoreGameGraphics();
 extern GruntDeathType g_areaPitDeath;
 extern GruntDeathType g_nHazardDeath;
 
-extern i32 g_nAttractScreens;
-
 extern i32 g_rezSync;
 extern i32 g_gameVersion;
 extern i32 g_cfgWord;
