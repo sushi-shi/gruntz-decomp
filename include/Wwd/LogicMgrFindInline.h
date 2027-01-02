@@ -3,7 +3,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/LogicMgr.h>
+#include <Wwd/LogicMgr.h>
 
 RVA(0x0009cab0, 0x23)
 inline CLogic* CLogicMgr::GetLogic(const char* key) {

@@ -2,7 +2,8 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/LogicMgr.h>
+#include <Wwd/LogicMgr.h>
+
 #include <Gruntz/MapStringToOb.h>
 #include <Utils/MapTyped.h>
 #include <Wwd/Logic.h>

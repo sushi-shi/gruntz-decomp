@@ -4,8 +4,6 @@
 
 #include <Wap/Dynamic.h>
 
-#include <DDrawMgr/LogicMgr.h>
-#include <DDrawMgr/LogicMgrFindInline.h>
 #include <Enums.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
@@ -21,6 +19,8 @@
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/Logic.h>
+#include <Wwd/LogicMgr.h>
+#include <Wwd/LogicMgrFindInline.h>
 #include <Wwd/LogicRecordEvent.h>
 
 #include <string.h>

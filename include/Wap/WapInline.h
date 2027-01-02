@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/LogicMgr.h>
 #include <Ints.h>
 #include <RezMgr/rezmgr.h>
 #include <Utils/MapTyped.h>
@@ -17,6 +16,7 @@
 #include <Wap32/WapObjInline.h>
 #include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/LogicMgr.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/TransientItems.h>

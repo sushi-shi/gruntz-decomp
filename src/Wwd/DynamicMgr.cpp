@@ -6,8 +6,6 @@
 
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
-#include <DDrawMgr/LogicMgr.h>
-#include <DDrawMgr/LogicMgrFindInline.h>
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/FrameClock.h>
@@ -29,6 +27,8 @@
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/DynamicMgrMacros.h>
 #include <Wwd/Logic.h>
+#include <Wwd/LogicMgr.h>
+#include <Wwd/LogicMgrFindInline.h>
 #include <Wwd/LogicRecordEvent.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/Plane.h>

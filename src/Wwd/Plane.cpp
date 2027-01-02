@@ -6,8 +6,6 @@
 
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DirectDrawMgr.h>
-#include <DDrawMgr/LogicMgr.h>
-#include <DDrawMgr/LogicMgrFindInline.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Enums.h>
 #include <Globals.h>
@@ -27,6 +25,8 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
+#include <Wwd/LogicMgr.h>
+#include <Wwd/LogicMgrFindInline.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/PlaneDrawMacros.h>
 #include <Wwd/PlaneInline.h>
