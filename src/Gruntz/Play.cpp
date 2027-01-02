@@ -4105,7 +4105,7 @@ b32 CPlay::ProcessGruntzCommand(
             if (grunt->IsGuarding() != false) {
                 END_GUARD(grunt);
             }
-            break;
+            return true;
         }
     }
 
