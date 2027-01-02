@@ -180,6 +180,8 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
 
     switch (difficulty) {
         case BZDIFF_EASY: {
+            // Retail bug: the value is read and thrown away. It should scale the two creation times, as
+            // the values of the other grades do.
             g_ButeMgr.GetInt("Battlez", "EasyDifficulty", 100);
             g_battlezWandUseChanceDenominator = 20;
             break;
@@ -212,6 +214,7 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
     m_idleRouteLimitY = 6;
     m_defenderTargetMaxDistance = 8;
     m_idleWanderRangeX = m_mapMgr->GetWidth() / 3;
+    // Retail bug: the vertical range is a third of the map's width. It should be of its height.
     m_idleWanderRangeY = m_mapMgr->GetWidth() / 3;
     m_assignedTargetMaxDistance = m_mapMgr->GetWidth() >> 2;
     m_roundRobinTick = 0;
@@ -709,6 +712,8 @@ b32 CCompConAI::UpdateAllGruntz() {
             if (unit->GetAiState() == AISTATE_RETREAT && PathCrossesSwitch(unit) == false) {
                 unit->SetAiState(AISTATE_SEEK);
             }
+            // Retail bug: the action "C" is tested twice. One of the two should be "I", as in the other
+            // lists of actions.
             if (unit->GetAnimationActName() != "C" && unit->GetAnimationActName() != "R"
                 && unit->GetAnimationActName() != "C" && unit->GetAnimationActName() != "G"
                 && unit->GetAnimationActName() != "L" && unit->GetAnimationActName() != "P"
@@ -1898,8 +1903,10 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
             // Byte-evidenced: one rectangle, copied member by member.
             static_cast<RECT&>(scan) = m_mapMgr->GetSearchBounds();
 
+            // Retail bug: the grunt is sent to the distance between two tiles, taken as a tile. It
+            // should be sent to a tile.
             if (g->MoveToTile(
-                    g->GetCurLocation().x - first.x,
+                    (g->GetLocation().x >> TILE_SHIFT_PX) - first.x,
                     g->GetCurLocation().y - first.y,
                     0,
                     BATTLEZ_BLOCKED_TERRAIN | BRICKZ_CELL_OCCUPIED,
@@ -1911,6 +1918,8 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                     BrickzCell* rowCell = &m_mapMgr->CellAtUnchecked(scan.left, scan.top);
                     for (i32 scanCol = scan.left; scanCol < scan.right; scanCol++) {
                         CPtrList path(10);
+                        // Retail bug: the cell is not moved on with the column, so each column asks for the
+                        // first cell of its row. It should ask for its own.
                         if (!(rowCell->m_flags & BRICKZ_CELL_OCCUPIED)) {
                             if (m_mapMgr->FindPathWithEndpointOverrides(
                                     g->GetScreenTileX(),
@@ -2020,6 +2029,8 @@ b32 CCompConAI::ResolveArrival(CGrunt* g) {
                                 != 0) {
                                 UseToolAt(g, CPoint(col, row));
                             }
+                            // Retail bug: this leaves with the first tile of the map, so the other eight are
+                            // never looked at. It should leave only when the bomb was used.
                             return true;
                         }
                     }
@@ -2923,6 +2934,9 @@ b32 CCompConAI::AlertToIntruder(i32 intruderPlayer, i32 intruderUnit, i32, i32) 
         return false;
     }
     if (intruder->GetBattlezTask() == BZTASK_ADVANCE) {
+        // Retail bug: a grunt that advances keeps the player it goes for in its target player
+        // index, and its arrival cell is (-1, -1). So it never alarms anyone. The index should be
+        // compared.
         if (intruder->ArrivalCell().x != m_playerIndex) {
             return false;
         }
