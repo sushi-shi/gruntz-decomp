@@ -18,7 +18,7 @@ from pathlib import Path
 
 from gruntz.core import tsv
 from gruntz.core.paths import BUILD, REPO, RETAIL
-from gruntz.delink import data_manifest, pdb_synth
+from gruntz.delink import data_manifest, pdb_synth, shapes
 from gruntz.model import BINDINGS, Model, resolve
 from gruntz.tool import ToolError
 
@@ -38,9 +38,11 @@ def labels_digest() -> str:
     return digest.hexdigest()
 
 
-def up_to_date() -> bool:
-    """Whether the target objects carry the labels of bindings.tsv."""
-    return LABELS.is_file() and LABELS.read_text().strip() == labels_digest()
+def up_to_date(units=()) -> bool:
+    """Whether the target objects carry the labels of bindings.tsv, and were
+    made with the constants of these units' objects as they are now."""
+    return LABELS.is_file() and LABELS.read_text().strip() == labels_digest() \
+        and shapes.taken(units)
 
 
 _ABSENT = "relocation alias owner is absent: "
@@ -86,6 +88,7 @@ def run(model: Model | None = None, target_dir: Path = TARGET_DIR,
     its pair."""
     model = model or resolve()
     labels = labels_digest() if target_dir.resolve() == TARGET_DIR.resolve() else None
+    taken = shapes.text(shapes.every()) if labels else ""
     if labels:
         LABELS.unlink(missing_ok=True)
 
@@ -131,6 +134,7 @@ def run(model: Model | None = None, target_dir: Path = TARGET_DIR,
     if missing:
         print(f"[delink]   no named functions yet for: {', '.join(missing)}")
     if labels:
+        shapes.TAKEN.write_text(taken)
         LABELS.write_text(labels + "\n")
     return {"collected": collected, "missing": missing}
 

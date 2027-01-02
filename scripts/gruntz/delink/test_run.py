@@ -27,6 +27,11 @@ class Labels(unittest.TestCase):
         for name, value in (("BINDINGS", self.bindings), ("RELOC_ALIASES", self.aliases),
                             ("LABELS", root / ".labels"), ("TARGET_DIR", self.target)):
             self.enterContext(mock.patch.object(delink, name, value))
+        self.now = {"u": "one"}
+        self.enterContext(mock.patch.object(delink.shapes, "TAKEN", root / ".shapes"))
+        self.enterContext(mock.patch.object(delink.shapes, "every", lambda: dict(self.now)))
+        self.enterContext(mock.patch.object(
+            delink.shapes, "shapes", lambda units: {unit: self.now[unit] for unit in units}))
         self.model = SimpleNamespace(
             functions=[], data=[SimpleNamespace(rva=0x2000, name="_s_rows$S"),
                                 SimpleNamespace(rva=0x5000, name="_s_codes$S")])
@@ -60,6 +65,15 @@ class Labels(unittest.TestCase):
         self.assertTrue(delink.up_to_date())
         self.aliases.write_text(TABLE + "\n")
         self.assertFalse(delink.up_to_date())
+
+    def test_a_constant_that_changed_asks_for_another_delink(self):
+        self.run_delink()
+        self.assertTrue(delink.up_to_date(["u"]))
+        self.now["u"] = "two"
+        self.assertFalse(delink.up_to_date(["u"]))
+        self.assertTrue(delink.up_to_date())                # no unit asked about
+        self.run_delink()
+        self.assertTrue(delink.up_to_date(["u"]))
 
     def test_a_failed_delink_forgets_the_labels_it_had(self):
         self.run_delink()

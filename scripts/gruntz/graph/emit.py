@@ -74,6 +74,8 @@ RETAIL_EXE = "build/exe/GRUNTZ.EXE"
 COMPDB = "build/clangd/compile_commands.json"
 RELOC_REFERENTS = "config/retail/reloc_referents.tsv"
 DATA_MANIFEST = "build/gen/delink_data_manifest.tsv"
+#: What the delink takes from the base objects (gruntz.delink.shapes).
+BASE_SHAPES = "build/gen/base_shapes.tsv"
 
 #: The census + provider tables gruntz.model joins the claims against. Named
 #: rather than globbed: reloc_referents.tsv is a DELINKER input and belongs on
@@ -122,6 +124,7 @@ MODEL_MODS = _mods("model.py", "retail_labels/", "core/tsv.py", "core/paths.py",
                    "core/msvc_names.py")
 DELINK_MODS = _mods("delink/", "tool/delinker.py", "core/pe.py",
                     "core/coff.py", "core/msvc_names.py", "model.py") + TOOL_MODS
+SHAPES_MODS = _mods("delink/shapes.py", "exact/copy.py", "names_in_front/objects.py")
 NORMALIZE_MODS = _mods("compare/normalize.py", "compare/canonicalize.py",
                        "compare/data_boundaries.py", "compare/function_sizes.py",
                        "delink/eh_band.py", "core/coff.py", "core/msvc_names.py",
@@ -534,17 +537,24 @@ def emit(out: Path | None = None) -> tuple[int, int]:
         # reaches here. The declared output is a STAMP - units with no claim
         # produce no object, so declaring all of them would leave the edge
         # perpetually unbuilt and re-run the whole delink on every build.
-        # NOT declared, and known: gruntz.delink.{pdb_synth,data_manifest} also
-        # read build/objdiff/base/*.obj (cl's own string/vtable/RTTI COMDATs),
-        # so a code edit that moves those without moving a CLAIM does not
-        # re-delink; and vostok-delinker itself is environment, not a file.
+        # gruntz.delink.{pdb_synth,data_manifest} also read the base objects:
+        # cl's own strings, vtables and RTTI, and the references that place its
+        # FP constants. `shapes` digests just that, if-changed, so a code edit
+        # that touches none of it stops there. NOT declared, and known:
+        # vostok-delinker itself is environment, not a file.
+        w.rule("shapes", command="$py -m gruntz.delink.shapes",
+               description="what the delink takes from the base objs", restat=True)
+        w.build(BASE_SHAPES, "shapes", inputs=base_objs, implicit=SHAPES_MODS)
         w.rule("delink",
                command=(f"$py -m gruntz.delink.run --target-dir {graph.TARGET_DIR} "
                         f"--delink-dir {graph.DELINK_RAW} && touch $out"),
-               description="delink GRUNTZ.EXE -> target objs")
+               description="delink GRUNTZ.EXE -> target objs",
+               # the manifest is written if-changed, so it can stay older than
+               # what it was made from
+               restat=True)
         w.build(graph.DELINK_STAMP, "delink",
                 inputs=[graph.BINDINGS, RETAIL_EXE],
-                implicit=[RELOC_REFERENTS, *DELINK_MODS, graph.TOOLCHAIN_ID],
+                implicit=[RELOC_REFERENTS, BASE_SHAPES, *DELINK_MODS, graph.TOOLCHAIN_ID],
                 implicit_outputs=[DATA_MANIFEST])
         w.newline()
 

@@ -328,7 +328,7 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool,
     missing = [u for u in units if not (target_dir / f"{u}.c.obj").exists()]
     # asked of the last delink that finished, not of whether the labels changed
     # in this run: an earlier run may have changed them and failed
-    relabelled = not delink.up_to_date()
+    relabelled = not delink.up_to_date(units)
     if relabelled or missing:
         from contextlib import redirect_stderr, redirect_stdout
         from io import StringIO
@@ -348,7 +348,7 @@ def match_units(units: list[str], *, jobs: int | None, verbose: bool,
     print_unit_functions(units, after, previous, every=every, record=record)
     print_unit_gates(units)
     print(f"\n[match] {', '.join(units)} in {time.monotonic() - started:.1f}s"
-          + (" (labels changed: delinked)" if relabelled else ""))
+          + (" (labels or constants changed: delinked)" if relabelled else ""))
     return 0
 
 
