@@ -68,7 +68,7 @@ Each was compiled with the accessor and lost its code; they stay raw.
 | `CGruntMgr::MoveUnitTo`, `CheckExitLevel`, `GruntUsingItem`, `FindDetourStep` | `m_coordRetryCount`, `m_statsMgr`, `m_pendingTrigger`, the two masks |
 | `CRollingBall`, `CObjectDropper` | `m_direction`, `m_rollingballWanted` |
 | `CCompConAI::AdvanceToEnemyBase` | `m_routeBlockedMask` |
-| `CMultiMgr::CalcSyncCRC` | the manager and the four flags of the grunt: with the accessors no count makes it exact (99.98 at most), with the members one does |
+| `CMultiMgr::CalcSyncCRC` | settled: the manager and the flags go through their accessors, the tool is written out, `m_object` is a member access; exact with one count (`h3.md`) |
 
 ### Tried and refused
 

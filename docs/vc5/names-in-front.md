@@ -75,6 +75,10 @@ their own and get the next free block of the function when it is used up. So a
 local more moves the temporaries behind it by nothing, or by 32 where it opens a
 block; a temporary more moves those behind it in its block by one.
 
+**A freed number is used again.** `c2.exe` puts the number of a temporary that is done on a
+list (`0x48e2b4`) and takes the next one from there first. So it is not how many temporaries
+a function makes that opens the next block, but how many live at once.
+
 **Temporaries have numbers of their own.** A value that the compiler shares by
 itself is numbered as the function needs it, beginning anew in each function. Where
 two operands hold only temporaries, no count moves their order. Another number of

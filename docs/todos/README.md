@@ -36,7 +36,7 @@ and unchanged, but whose compiled code moved because something in front of
 them in the translation unit changed: a rename, a header, a merged or split
 file. The source stays as it is. Nobody hunts a spelling for these rows; the
 compiler-state tooling takes them, and a row is removed when the function is
-back at `lost_max`. Only functions whose best score fell are listed; a dip of an unedited
+back at `lost_max` without a told count (`config/exact/names-in-front.tsv`). Only functions whose best score fell are listed; a dip of an unedited
 function below a best score it keeps is already in `config/match_baseline.tsv`.
 
 | column | meaning |
