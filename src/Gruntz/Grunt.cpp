@@ -941,17 +941,18 @@ b32 CGrunt::SetCurrentDestination() {
                             ->CellFlagsAt(m_tilePx.x >> TILE_SHIFT_PX, m_tilePx.y >> TILE_SHIFT_PX)
                         & IDX(CELL_FLAG_ARROW)
                     )) {
-                    if (m_aiType == AI_BATTLEZ_PATH) {
+                    if (m_aiType != AI_BATTLEZ_PATH) {
+                        if (CoordsEmpty()) {
+                            SetDirection(1000, direction);
+                            StopGrunt(true, true);
+                            return false;
+                        }
+                    } else {
                         SetDirection(1000, direction);
                         StopGrunt(true, true);
                         return false;
                     }
-                    if (CoordsEmpty()) {
-                        SetDirection(1000, direction);
-                        StopGrunt(true, true);
-                        return false;
-                    }
-                    if (!CAN_ENTER_CELL(flags, m_blockedMask, m_passableMask)) {
+                    if (!IsCellPassable(flags, m_blockedMask, m_passableMask)) {
                         SetDirection(1000, direction);
                         StopGrunt(true, true);
                         return false;
