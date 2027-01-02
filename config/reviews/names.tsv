@@ -2850,7 +2850,7 @@ field:CGrunt::CDirectionInfo::m_motion	field	CGrunt::CDirectionInfo::m_motion	in
 field:CGrunt::CDirectionInfo::m_names	field	CGrunt::CDirectionInfo::m_names	include/Gruntz/Grunt.h	10	ours				ec113c272ff9	pending	
 field:CGrunt::CDirectionInfo::m_rects	field	CGrunt::CDirectionInfo::m_rects	include/Gruntz/Grunt.h	12	ours				ec113c272ff9	pending	
 field:CGrunt::m_actionTargetsGrunt	field	CGrunt::m_actionTargetsGrunt	include/Gruntz/Grunt.h	12	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
-field:CGrunt::m_activePickupType	field	CGrunt::m_activePickupType	include/Gruntz/Grunt.h	79	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
+field:CGrunt::m_activePickupType	field	CGrunt::m_activePickupType	include/Gruntz/Grunt.h	80	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_activeSpell	field	CGrunt::m_activeSpell	include/Gruntz/Grunt.h	14	ours				ec113c272ff9	keep	now of the type SpellId
 field:CGrunt::m_aiState	field	CGrunt::m_aiState	include/Gruntz/Grunt.h	81	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
 field:CGrunt::m_aiType	field	CGrunt::m_aiType	include/Gruntz/Grunt.h	38	ours				ec113c272ff9	keep	fits every use in Grunt.cpp and Grunt.h; uses in other files not read again
@@ -5819,7 +5819,7 @@ file:PathBuffer.h	file	PathBuffer.h	include/Gruntz/PathBuffer.h	3	ours				3c818d
 enumerator:GRUNTZ_PATH_BUFFER_MAX_CHARS	enumerator	GRUNTZ_PATH_BUFFER_MAX_CHARS	include/Gruntz/PathBuffer.h	4	ours				c77eded84238	keep	ours; fits every use
 enumerator:GRUNTZ_PATH_BUFFER_SIZE	enumerator	GRUNTZ_PATH_BUFFER_SIZE	include/Gruntz/PathBuffer.h	9	ours				c77eded84238	keep	ours; fits every use
 file:PickupType.h	file	PickupType.h	include/Gruntz/PickupType.h	109	ours				91cf8eeb7889	keep	holds the enum of that name
-enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	158	ours				6e310f54722a	keep	ours; "pickup" is the word of the keys GRUNTZ_PICKUPS_*; the number of the help's appendix B
+enum:PickupType	enum	PickupType	include/Gruntz/PickupType.h	157	ours				6e310f54722a	keep	ours; "pickup" is the word of the keys GRUNTZ_PICKUPS_*; the number of the help's appendix B
 enumerator:PickupType::PICKUP_A	enumerator	PickupType::PICKUP_A	include/Gruntz/PickupType.h	4	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BABYWALKER	enumerator	PickupType::PICKUP_BABYWALKER	include/Gruntz/PickupType.h	16	editor	level-editor-labels.md			742035ffb2cf	auto:editor	
 enumerator:PickupType::PICKUP_BARE_HANDS_ICON	enumerator	PickupType::PICKUP_BARE_HANDS_ICON	include/Gruntz/PickupType.h	1	ours				a97daf280bc3	keep	ours; the icon of a grunt without a tool (PICKUP_NONE) in the action options
