@@ -225,7 +225,7 @@ b32 CLogic::ResolveTarget(void* context) {
         return false;
     }
     if (m_targetId != 0) {
-        m_target = LookupObjectById(m_world->GetDynamicMgr()->m_objectsById, m_targetId);
+        m_target = m_world->GetDynamicMgr()->GetObjectById(m_targetId);
     }
     return true;
 }

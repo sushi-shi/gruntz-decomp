@@ -3,7 +3,6 @@
 
 #include <Gruntz/GruntVoice.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
@@ -13,10 +12,7 @@
 #include <Wwd/DynamicMgr.h>
 
 inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {
-    CDynamic* resolved = LookupSpriteObjectById(
-        g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
-        m_sourceObjectId
-    );
+    CDynamic* resolved = g_pGruntzMgr->World()->GetDynamicMgr()->GetSpriteById(m_sourceObjectId);
     if (resolved == NULL) {
         return false;
     }
@@ -31,10 +27,7 @@ inline b32 CGruntVoice::PositionIndicatorAtLogicObject() {
 }
 
 inline b32 CGruntVoice::PositionIndicatorAtSourceObject() {
-    CDynamic* resolved = LookupSpriteObjectById(
-        g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
-        m_sourceObjectId
-    );
+    CDynamic* resolved = g_pGruntzMgr->World()->GetDynamicMgr()->GetSpriteById(m_sourceObjectId);
 
     if (resolved != NULL) {
         m_object->Show();

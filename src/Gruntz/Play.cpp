@@ -79,7 +79,6 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecordMacros.h>
 #include <Gruntz/SerialRecords.h>
-#include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SerialRefMacros.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundMgr.h>
@@ -516,10 +515,8 @@ b32 CPlay::OnUpdate() {
 
                 i32 warlordId = g_pGruntzMgr->m_players[0].m_warlordObjectId;
                 if (warlordId != 0) {
-                    CDynamic* warlord = LookupObjectById(
-                        g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
-                        warlordId
-                    );
+                    CDynamic* warlord =
+                        g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(warlordId);
                     if (warlord != NULL && warlord->m_logicRecord->UserLogic() != NULL) {
                         static_cast<CWarlord*>(warlord->m_logicRecord->UserLogic())->SetDeath();
                     }
@@ -5753,8 +5750,7 @@ b32 CPlay::Load(CArchiver* ar) {
     {
         i32 objectId;
         ar->Read(&objectId, sizeof(objectId));
-        m_cursorSnapSprite =
-            LookupSpriteObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
+        m_cursorSnapSprite = world->GetDynamicMgr()->GetSpriteById(objectId);
         if (m_cursorSnapSprite == NULL && objectId != 0) {
             return false;
         }
@@ -6354,10 +6350,8 @@ i32 CPlay::CheckAllWarpStones() {
                 CPoint* cell = PlacedObjectCellAt(group, i);
                 i32 occupantId = g_pGruntzMgr->GetMapMgr()->ObjectIdAt(cell->x, cell->y);
                 if (occupantId != 0) {
-                    CDynamic* occupant = LookupObjectById(
-                        g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
-                        occupantId
-                    );
+                    CDynamic* occupant =
+                        g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(occupantId);
                     if (occupant == NULL) {
                         g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(cell->x, cell->y, 0);
                         m_placedObjectCells[group].RemoveAt(i);

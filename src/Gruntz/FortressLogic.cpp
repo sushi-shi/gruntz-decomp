@@ -303,7 +303,7 @@ b32 CExitTrigger::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             arc->Read(&m_active, sizeof(m_active));
             arc->Read(&key, sizeof(key));
             if (key != 0) {
-                CDynamic* obj = LookupObjectById(holder->GetDynamicMgr()->m_objectsById, key);
+                CDynamic* obj = holder->GetDynamicMgr()->GetObjectById(key);
                 m_warlordLogic = static_cast<CWarlord*>(obj->GetLogicRecord()->UserLogic());
                 if (m_warlordLogic == NULL) {
                     return false;
@@ -399,8 +399,7 @@ i32 CExitTrigger::Idle() {
             }
             CPlayerSlot* claimed = &g_pGruntzMgr->GetPlayer(hitPlayerIndex);
             if (claimed != NULL) {
-                CDynamic* warlordObj = LookupObjectById(
-                    g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
+                CDynamic* warlordObj = g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(
                     claimed->GetWarlordObjectId()
                 );
                 CWarlord* wl = static_cast<CWarlord*>(warlordObj->GetLogicRecord()->UserLogic());

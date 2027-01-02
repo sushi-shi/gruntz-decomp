@@ -19,17 +19,6 @@ static inline void PlaceObjectRect(RECT& rc, CDynamic* obj, const RECT& objectRe
     rc.bottom = objectRect.bottom + obj->m_screenY;
 }
 
-static inline CDynamic* LookupObjectById(CMapPtrToPtr& byId, i32 id) {
-    CDynamic* found = NULL;
-    if (MapLookupById(byId, id, found) == false) {
-        return NULL;
-    }
-    if (found == NULL) {
-        return NULL;
-    }
-    return found;
-}
-
 inline CDynamic* LookupActiveObject(CMapPtrToPtr& map, void* key) {
     CDynamic* found = NULL;
     if (MapLookup(map, key, found) == false) {

@@ -35,7 +35,6 @@
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
-#include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Lith/BDefs.h>
@@ -705,8 +704,7 @@ b32 CSpotLight::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {
             {
                 i32 id;
                 ar->Read(&id, sizeof(id));
-                m_orbitCenterObject =
-                    LookupSpriteObjectById(world->GetDynamicMgr()->m_objectsById, id);
+                m_orbitCenterObject = world->GetDynamicMgr()->GetSpriteById(id);
                 if (m_orbitCenterObject == NULL && id != 0) {
                     return false;
                 }

@@ -370,7 +370,7 @@ b32 CDynamic::ResolveCarrier(CArchiver* ar) {
         return false;
     }
     if (m_carrierId != 0) {
-        m_carrier = LookupObjectById(GetWorld()->GetDynamicMgr()->m_objectsById, m_carrierId);
+        m_carrier = GetWorld()->GetDynamicMgr()->GetObjectById(m_carrierId);
     } else {
         m_carrier = NULL;
     }

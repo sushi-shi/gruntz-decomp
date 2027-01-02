@@ -62,7 +62,6 @@
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
-#include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StatsMgr.h>
@@ -1528,8 +1527,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                         if (slot && slot->HasJoinedRound() && !slot->HasDropped()
                             && !slot->IsEliminated()) {
                             slot->SetEliminated(true);
-                            CDynamic* out = LookupObjectById(
-                                g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
+                            CDynamic* out = g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(
                                 slot->GetWarlordObjectId()
                             );
                             if (out) {
@@ -1548,8 +1546,7 @@ i32 CGruntMgr::Update(unsigned long deltaMs) {
                         }
                         if (lastSlot && lastSlot->HasJoinedRound() && !lastSlot->HasDropped()
                             && !lastSlot->IsEliminated()) {
-                            CDynamic* out = LookupObjectById(
-                                g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
+                            CDynamic* out = g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(
                                 lastSlot->GetWarlordObjectId()
                             );
                             if (out) {
@@ -2190,10 +2187,8 @@ i32 CGruntMgr::GruntUsingItem(
 
                     i32 objectId = g_pGruntzMgr->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CDynamic* mapped = LookupObjectById(
-                            g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
-                            objectId
-                        );
+                        CDynamic* mapped =
+                            g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(objectId);
                         if (mapped == NULL) {
                             // Retail bug: this clears the cell the spy stands on. The object that
                             // is gone was read from (x, y), and that is the cell to clear.
@@ -2249,10 +2244,8 @@ i32 CGruntMgr::GruntUsingItem(
                     dx++;
                     objectId = g_pGruntzMgr->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CDynamic* mapped = LookupObjectById(
-                            g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
-                            objectId
-                        );
+                        CDynamic* mapped =
+                            g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(objectId);
                         if (mapped == NULL) {
                             // Retail bug: this clears the cell the spy stands on. The object that
                             // is gone was read from (x, y), and that is the cell to clear.
@@ -2311,10 +2304,8 @@ i32 CGruntMgr::GruntUsingItem(
 
                     i32 objectId = g_pGruntzMgr->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CDynamic* mapped = LookupObjectById(
-                            g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
-                            objectId
-                        );
+                        CDynamic* mapped =
+                            g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(objectId);
                         if (mapped == NULL) {
                             // Retail bug: this clears the cell the spy stands on. The object that
                             // is gone was read from (x, y), and that is the cell to clear.
@@ -2370,10 +2361,8 @@ i32 CGruntMgr::GruntUsingItem(
                     dy++;
                     objectId = g_pGruntzMgr->GetMapMgr()->ObjectIdAt(x, y);
                     if (objectId != 0) {
-                        CDynamic* mapped = LookupObjectById(
-                            g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
-                            objectId
-                        );
+                        CDynamic* mapped =
+                            g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(objectId);
                         if (mapped == NULL) {
                             // Retail bug: this clears the cell the spy stands on. The object that
                             // is gone was read from (x, y), and that is the cell to clear.
@@ -2970,10 +2959,8 @@ b32 CGruntMgr::OnMouseMove(i32 x, i32 y) {
                 }
                 i32 occupantId = grid->ObjectIdAt(tx, ty);
                 if (occupantId != 0) {
-                    CDynamic* occupant = LookupObjectById(
-                        g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById,
-                        occupantId
-                    );
+                    CDynamic* occupant =
+                        g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(occupantId);
                     if (occupant != NULL) {
                         CInGameIcon* icon =
                             static_cast<CInGameIcon*>(occupant->GetLogicRecord()->UserLogic());
@@ -3566,7 +3553,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             i32 id = 0;
             if (grunt != NULL) {
                 id = grunt->GetSpriteObject()->GetObjectId();
-                LookupObjectById(world->GetDynamicMgr()->m_objectsById, id);
+                world->GetDynamicMgr()->GetObjectById(id);
             }
             ar->Write(&id, sizeof(id));
         }
@@ -3618,7 +3605,7 @@ b32 CGruntMgr::Save(CArchiver* ar) {
             return false;
         }
         objId = obj->GetSpriteObject()->GetObjectId();
-        LookupObjectById(world->GetDynamicMgr()->m_objectsById, objId);
+        world->GetDynamicMgr()->GetObjectById(objId);
         ar->Write(&objId, sizeof(objId));
     }
     hasOv = m_actionOptionsMenu != NULL;
@@ -3662,7 +3649,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
             ar->Read(&objectId, sizeof(objectId));
             CGrunt* grunt = NULL;
             if (objectId != 0) {
-                CDynamic* found = LookupObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
+                CDynamic* found = world->GetDynamicMgr()->GetObjectById(objectId);
                 if (found == NULL) {
                     return false;
                 }
@@ -3709,7 +3696,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 
     ar->Read(&objectId, sizeof(objectId));
     if (objectId != 0) {
-        CSprite* obj = LookupSpriteObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
+        CSprite* obj = world->GetDynamicMgr()->GetSpriteById(objectId);
         m_cameraSprite = obj;
         if (obj == NULL) {
             return false;
@@ -3718,7 +3705,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 
     ar->Read(&objectId, sizeof(objectId));
     if (objectId != 0) {
-        CDynamic* found = LookupObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
+        CDynamic* found = world->GetDynamicMgr()->GetObjectById(objectId);
         if (found == NULL) {
             return false;
         }
@@ -3739,7 +3726,7 @@ b32 CGruntMgr::Load(CArchiver* ar) {
         if (objectId == 0) {
             return false;
         }
-        CDynamic* found = LookupObjectById(world->GetDynamicMgr()->m_objectsById, objectId);
+        CDynamic* found = world->GetDynamicMgr()->GetObjectById(objectId);
         if (found == NULL) {
             return false;
         }

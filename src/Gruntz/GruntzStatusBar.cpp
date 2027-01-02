@@ -41,7 +41,6 @@
 #include <Gruntz/SerialImageRefMacros.h>
 #include <Gruntz/SerialRecordMacros.h>
 #include <Gruntz/SerialRecords.h>
-#include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StatusBarDock.h>

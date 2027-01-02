@@ -1,14 +1,12 @@
 #ifndef GRUNTZ_GRUNTZ_SERIALRECORDMACROS_H
 #define GRUNTZ_GRUNTZ_SERIALRECORDMACROS_H
 
-#include <Gruntz/SerialRefLookup.h>
-
-#define SERIAL_READ_OBJECT(field)                                                                  \
+#define SERIAL_READ_OBJECT(field)                                                                           \
     do {                                                                                           \
         i32 id;                                                                                    \
         ++g_syncCount;                                                                             \
         ar->Read(&id, sizeof(id));                                                                 \
-        CSprite* r = LookupSpriteObjectById(dir->GetDynamicMgr()->m_objectsById, id);              \
+        CSprite* r = dir->GetDynamicMgr()->GetSpriteById(id);                                      \
         (field) = r;                                                                               \
         if (r == NULL && id != 0) {                                                                \
             return 0;                                                                              \

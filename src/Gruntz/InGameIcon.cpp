@@ -30,7 +30,6 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRecords.h>
-#include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpellId.h>
 #include <Gruntz/SpriteStateFlags.h>
@@ -587,8 +586,7 @@ i32 CInGameIcon::WaitingToRespawn() {
         i32 tileY = m_object->m_screenY >> TILE_SHIFT_PX;
         i32 occupantId = g_pGruntzMgr->GetMapMgr()->ObjectIdAt(tileX, tileY);
         if (occupantId != 0) {
-            CDynamic* occupant =
-                LookupObjectById(g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById, occupantId);
+            CDynamic* occupant = g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(occupantId);
             if (occupant != NULL) {
                 occupant->AddFlags(IDX(WWD_GAME_OBJECT_FLAG_PENDING_DELETE));
             }

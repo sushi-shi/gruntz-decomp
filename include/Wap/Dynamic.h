@@ -479,6 +479,16 @@ public:
 inline CDynamic* CDynamicMgr::GetNextObject(POSITION& pos) {
     return static_cast<CDynamic*>(m_list.GetNext(pos));
 }
+inline CSprite* CDynamicMgr::GetSpriteById(i32 objectId) {
+    CDynamic* found = NULL;
+    if (MapLookupById(m_objectsById, objectId, found) == false) {
+        return NULL;
+    }
+    if (found == NULL) {
+        return NULL;
+    }
+    return found->GetType() == CLASSID_WWD_SPRITE_OBJECT ? static_cast<CSprite*>(found) : NULL;
+}
 inline CDynamic* CDynamicMgr::HeadChild() const {
     return static_cast<CDynamic*>(m_list.GetHead());
 }

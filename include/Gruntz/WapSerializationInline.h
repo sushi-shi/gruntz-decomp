@@ -5,7 +5,6 @@
 
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
-#include <Gruntz/SerialRefLookup.h>
 #include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
@@ -19,7 +18,7 @@
         g_syncCount++;                                                                             \
         i32 id;                                                                                    \
         (ar)->Read(&id, sizeof(id));                                                               \
-        (field) = LookupSpriteObjectById((world)->GetDynamicMgr()->m_objectsById, id);             \
+        (field) = (world)->GetDynamicMgr()->GetSpriteById(id);                                     \
         if ((field) == NULL && id != 0) {                                                          \
             return false;                                                                          \
         }                                                                                          \

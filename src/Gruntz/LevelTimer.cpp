@@ -113,8 +113,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
         }
         i32 key = g_pGruntzMgr->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
-            CDynamic* hit =
-                LookupObjectById(g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById, key);
+            CDynamic* hit = g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(key);
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
                 static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->SetDeath();
             }
@@ -125,8 +124,7 @@ i32 CLevelTimer::Update(unsigned long elapsedMs) {
     if (static_cast<u32>(v) < 0xea60) {
         i32 key = g_pGruntzMgr->GetPlayer(0).GetWarlordObjectId();
         if (key != 0) {
-            CDynamic* hit =
-                LookupObjectById(g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById, key);
+            CDynamic* hit = g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(key);
             if (hit != NULL && hit->GetLogicRecord()->UserLogic() != NULL) {
                 static_cast<CWarlord*>(hit->GetLogicRecord()->UserLogic())->SetPanic();
             }

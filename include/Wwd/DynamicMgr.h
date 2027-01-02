@@ -117,6 +117,18 @@ public:
         return MapLookupById(m_objectsById, objectId, object);
     }
 
+    CDynamic* GetObjectById(i32 objectId) {
+        CDynamic* found = NULL;
+        if (MapLookupById(m_objectsById, objectId, found) == false) {
+            return NULL;
+        }
+        if (found == NULL) {
+            return NULL;
+        }
+        return found;
+    }
+    CSprite* GetSpriteById(i32 objectId);
+
     CDynamic* FindByObjectId(i32 objectId);
     CDynamic* FindSpriteByObjectId(i32 objectId);
     b32 IsIdUnique(i32 id);

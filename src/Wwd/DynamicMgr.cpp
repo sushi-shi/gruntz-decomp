@@ -878,7 +878,7 @@ b32 CDynamicMgr::LoadObjects(CArchiver* ar, u32 count, u32 flags) {
         ar->Read(&desc, sizeof(desc));
 
         CDynamic* object = NULL;
-        if (LookupObjectById(m_objectsById, desc.m_objectId) != NULL) {
+        if (GetObjectById(desc.m_objectId) != NULL) {
             return false;
         }
 
@@ -1006,7 +1006,7 @@ b32 CDynamicMgr::DeserializeObjects(CArchiver* ar, u32 count, u32 flags) {
         if (objectId == 0) {
             return false;
         }
-        CDynamic* obj = LookupObjectById(m_objectsById, objectId);
+        CDynamic* obj = GetObjectById(objectId);
         if (obj == NULL) {
             return false;
         }

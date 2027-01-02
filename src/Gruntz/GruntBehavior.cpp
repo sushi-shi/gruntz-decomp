@@ -284,8 +284,7 @@ void CGrunt::PreprocessState(char*) {
         i32 tileY = m_tilePx.y >> TILE_SHIFT_PX;
         i32 objectId = grid->ObjectIdAt(tileX, tileY);
         if (objectId != 0) {
-            CDynamic* object =
-                LookupObjectById(reg->World()->GetDynamicMgr()->m_objectsById, objectId);
+            CDynamic* object = reg->World()->GetDynamicMgr()->GetObjectById(objectId);
             if (object == NULL) {
                 g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
             } else {
@@ -2322,8 +2321,7 @@ i32 CGrunt::FinishToobMoveAnimation() {
     }
     i32 objectId = g_pGruntzMgr->GetMapMgr()->ObjectIdAt(tileX, tileY);
     if (objectId != 0) {
-        CDynamic* object =
-            LookupObjectById(g_pGruntzMgr->World()->GetDynamicMgr()->m_objectsById, objectId);
+        CDynamic* object = g_pGruntzMgr->World()->GetDynamicMgr()->GetObjectById(objectId);
         if (object == NULL) {
             g_pGruntzMgr->GetMapMgr()->SetObjectIdAt(tileX, tileY, 0);
         } else {
