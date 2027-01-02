@@ -4,4 +4,4 @@ rva	unit	function	lost_max	cur	cause
 0x07f960	gruntindicatorlogic	?Idle@CGruntToySprite@@QAEHXZ	100.0000	99.3000	the count: for the refresh lane; its grunt is found through CGruntzMgr::FindGrunt; exact with 224 to 352 more names made in front
 0x041aa0	fortresslogic	?Idle@CTeleporter@@QAEHXZ	100.0000	98.9103	the count: for the refresh lane; accessors in place of members; exact with 64 to 288 more names made in front
 0x06c130	gruntmgr	?StepOnTile@CGruntMgr@@QAEHPAVCGrunt@@VCPoint@@@Z	100.0000	97.9412	the count: for the refresh lane; accessors in place of members; its row has the old name with Coord, so nothing is told; exact with 64, 96, 192, 224, 320, 352, 448 and 480 more names
-0x0c0590	multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	99.9189	98.5405	the count: for the refresh lane; accessors in place of members; 99.93 with 1 or 3 more names made in front, as far as it was before; not exact at any of 21 counts
+0x0c0590	multimgr	?CalcSyncCRC@CMultiMgr@@QAEKXZ	99.9189	98.5743	the count: for the refresh lane; accessors in place of members; 99.93 with 1 or 3 more names made in front, as far as it was before; not exact at any of 21 counts
