@@ -6429,7 +6429,7 @@ method:CSBI_FlashingImageSet::Update	method	CSBI_FlashingImageSet::Update	includ
 file:SBI_Image.h	file	SBI_Image.h	include/Gruntz/SBI_Image.h	15	ours				2cebfcc72951	keep	named for CSBI_Image (RTTI); also holds its base CSBI_RectOnly
 class:CSBI_Image	class	CSBI_Image	include/Gruntz/SBI_Image.h	34	rtti	RTTI class CSBI_Image		fits	20f2447fd258	auto:rtti	
 class:CSBI_RectOnly	class	CSBI_RectOnly	include/Gruntz/SBI_Image.h	12	rtti	RTTI class CSBI_RectOnly		fits	20f2447fd258	auto:rtti	
-field:CSBI_Image::m_frame	field	CSBI_Image::m_frame	include/Gruntz/SBI_Image.h	16	ours				cc3d431d53e9	keep	the CImage it draws
+field:CSBI_Image::m_frame	field	CSBI_Image::m_frame	include/Gruntz/SBI_Image.h	38	ours				cc3d431d53e9	keep	the CImage it draws
 method:CSBI_Image::Archive	method	CSBI_Image::Archive	include/Gruntz/SBI_Image.h	3	ours			fits	6631c86ebc38	proven	jump table: the family Archive, fits its slot (was SerializeFields)
 method:CSBI_Image::Draw	method	CSBI_Image::Draw	include/Gruntz/SBI_Image.h	0	ours			fits	6631c86ebc38	proven	jump table: 10 of 10 status bar items (was Render)
 method:CSBI_Image::Init	method	CSBI_Image::Init	include/Gruntz/SBI_Image.h	19	ours			fits	6631c86ebc38	proven	jump table: 7 of 7 (was SetupImage)
@@ -7138,11 +7138,11 @@ class:CSBI_WellGoo	class	CSBI_WellGoo	include/Gruntz/StatusBarTabWidgets.h	9	rtt
 enumerator:SELECTED_BAR_FIRST	enumerator	SELECTED_BAR_FIRST	include/Gruntz/StatusBarTabWidgets.h	2	ours				f406122bd07b	pending	renamed from enumerator:SELECTED_BAR_FIRST@SBI_StatzTabGruntBar.cpp. reopened (was keep; changed: owner) new key; named after the art of the set (GRUNTDEM.REZ, SELECTEDBAR, frames 1 to 10)
 enumerator:SELECTED_BAR_LAST	enumerator	SELECTED_BAR_LAST	include/Gruntz/StatusBarTabWidgets.h	1	ours				f406122bd07b	pending	renamed from enumerator:SELECTED_BAR_LAST@SBI_StatzTabGruntBar.cpp. reopened (was keep; changed: owner) new key; named after the art of the set (GRUNTDEM.REZ, SELECTEDBAR, frames 1 to 10)
 enumerator:SELECTED_BAR_NONE	enumerator	SELECTED_BAR_NONE	include/Gruntz/StatusBarTabWidgets.h	4	ours				f406122bd07b	pending	renamed from enumerator:SELECTED_BAR_NONE@SBI_StatzTabGruntBar.cpp. reopened (was keep; changed: owner) new key; no selection drawn; moves to StatusBarTabWidgets.h with the constructor's -1
-field:CSBI_GruntMachine::m_backgroundImage	field	CSBI_GruntMachine::m_backgroundImage	include/Gruntz/StatusBarTabWidgets.h	6	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
-field:CSBI_GruntMachine::m_leftFrame	field	CSBI_GruntMachine::m_leftFrame	include/Gruntz/StatusBarTabWidgets.h	8	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
+field:CSBI_GruntMachine::m_backgroundImage	field	CSBI_GruntMachine::m_backgroundImage	include/Gruntz/StatusBarTabWidgets.h	9	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
+field:CSBI_GruntMachine::m_leftFrame	field	CSBI_GruntMachine::m_leftFrame	include/Gruntz/StatusBarTabWidgets.h	11	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:CSBI_GruntMachine::m_leftFrameIndex	field	CSBI_GruntMachine::m_leftFrameIndex	include/Gruntz/StatusBarTabWidgets.h	7	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:CSBI_GruntMachine::m_machineFrames	field	CSBI_GruntMachine::m_machineFrames	include/Gruntz/StatusBarTabWidgets.h	12	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
-field:CSBI_GruntMachine::m_rightFrame	field	CSBI_GruntMachine::m_rightFrame	include/Gruntz/StatusBarTabWidgets.h	8	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
+field:CSBI_GruntMachine::m_rightFrame	field	CSBI_GruntMachine::m_rightFrame	include/Gruntz/StatusBarTabWidgets.h	11	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:CSBI_GruntMachine::m_rightFrameIndex	field	CSBI_GruntMachine::m_rightFrameIndex	include/Gruntz/StatusBarTabWidgets.h	8	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:CSBI_StatzTabGruntBar::m_groupBackgroundImage	field	CSBI_StatzTabGruntBar::m_groupBackgroundImage	include/Gruntz/StatusBarTabWidgets.h	14	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:CSBI_StatzTabGruntBar::m_groupIconImage	field	CSBI_StatzTabGruntBar::m_groupIconImage	include/Gruntz/StatusBarTabWidgets.h	8	ours				28bba37f5773	keep	ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
@@ -9558,7 +9558,7 @@ method:CAniMgr::RemoveAnimation	method	CAniMgr::RemoveAnimation	include/Wap/AniM
 method:CAniMgr::RemoveWithPrefix	method	CAniMgr::RemoveWithPrefix	include/Wap/AniMgr.h	3	ours			not judged: library object	ceb191154d0f	keep	ours: takes out every animation whose key starts with prefix and separator
 method:CAniMgr::Term	method	CAniMgr::Term	include/Wap/AniMgr.h	1	ours			not judged: library object	ceb191154d0f	keep	renamed from CAniMgr::Unload. the override of CWapObj::Unload (inferred: Term)
 file:CImage.h	file	CImage.h	include/Wap/CImage.h	153	ours				421c744cf600	keep	named for its class, which RTTI proves
-class:CImage	class	CImage	include/Wap/CImage.h	178	rtti	RTTI class CImage		fits	4346059bdc2e	auto:rtti	
+class:CImage	class	CImage	include/Wap/CImage.h	171	rtti	RTTI class CImage		fits	4346059bdc2e	auto:rtti	
 field:CImage::m_anchorX	field	CImage::m_anchorX	include/Wap/CImage.h	13	ours				eb3ee97e6927	keep	half the size: the centre, which the position names
 field:CImage::m_anchorY	field	CImage::m_anchorY	include/Wap/CImage.h	13	ours				eb3ee97e6927	keep	half the size: the centre, which the position names
 field:CImage::m_bltFastFlags	field	CImage::m_bltFastFlags	include/Wap/CImage.h	13	ours				eb3ee97e6927	keep	fits every reader and writer
