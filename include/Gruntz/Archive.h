@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_ARCHIVE_H
 #define GRUNTZ_GRUNTZ_ARCHIVE_H
 
-#include <rva.h>
-
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>

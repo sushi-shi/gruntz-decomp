@@ -3,20 +3,15 @@
 
 #include <DinMgr2/DirectInputMgr.h>
 #include <Gruntz/ControlMgr.h>
-#include <Gruntz/CoordPool.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
-#include <Gruntz/LevelTimer.h>
 #include <Gruntz/MiniMap.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/PlayerSlot.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Wap/Wap.h>
-#include <Wwd/DynamicMgr.h>
 #include <Wwd/PageMgr.h>
-#include <Wwd/TransientDrawList.h>
 #include <Wwd/WorldMgr.h>
 
 #include <string.h>

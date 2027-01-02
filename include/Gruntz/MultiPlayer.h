@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_NET_MULTIPLAYER_H
 #define GRUNTZ_NET_MULTIPLAYER_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Ints.h>

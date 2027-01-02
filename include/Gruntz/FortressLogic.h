@@ -3,13 +3,10 @@
 
 #include <rva.h>
 
-#include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Timer.h>
-#include <Gruntz/UnsetCoord.h>
 #include <Logic/UserLogic.h>
 
 #define LOGIC_GRUNTSTARTINGPOINT 1014

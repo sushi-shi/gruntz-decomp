@@ -1,10 +1,7 @@
 #ifndef GRUNTZ_GRUNTZ_ACTREG_H
 #define GRUNTZ_GRUNTZ_ACTREG_H
 
-#include <rva.h>
-
 #include <Enums.h>
-#include <Gruntz/ActId.h>
 #include <Logic/UserLogic.h>
 #include <ZTools/ztools.h>
 

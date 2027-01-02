@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_GRUNTDIRECTIONINLINE_H
 #define GRUNTZ_GRUNTDIRECTIONINLINE_H
 
-#include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
 
 inline CDirection MovementDirection(const CPoint& from, const CPoint& to) {

@@ -1,9 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_GRUNTPALETTETABLE_H
 #define GRUNTZ_GRUNTZ_GRUNTPALETTETABLE_H
 
-#include <rva.h>
-
-#include <Enums.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/SpriteTeamColorVariant.h>
 #include <Ints.h>

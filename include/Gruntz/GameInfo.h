@@ -1,9 +1,6 @@
 #ifndef GRUNTZ_GAMEINFO_H
 #define GRUNTZ_GAMEINFO_H
 
-#include <rva.h>
-
-#include <Enums.h>
 #include <Ints.h>
 
 struct CUserScore {

@@ -1,10 +1,7 @@
 #ifndef GRUNTZ_MULTIDIALOGS_H
 #define GRUNTZ_MULTIDIALOGS_H
 
-#include <rva.h>
-
 #include <Enums.h>
-#include <Ints.h>
 
 GZ_ENUM_CONST_BEGIN(NetDialogCtrlId)
     IDC_NET_TITLE = 0x44b,

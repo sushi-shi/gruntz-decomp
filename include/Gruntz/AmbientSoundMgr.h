@@ -1,9 +1,6 @@
 #ifndef GRUNTZ_CAMBIENTSOUNDMGR_H
 #define GRUNTZ_CAMBIENTSOUNDMGR_H
 
-#include <rva.h>
-
-#include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/VolumeScale.h>
 #include <Enums.h>
 #include <Wap/SoundMgr.h>

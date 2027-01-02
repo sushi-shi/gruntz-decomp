@@ -1,13 +1,8 @@
 #ifndef GRUNTZ_ACTNAMEREGISTRY_H
 #define GRUNTZ_ACTNAMEREGISTRY_H
 
-#include <rva.h>
-
-#include <ButeMgr/ButeMgr.h>
 #include <Gruntz/ActId.h>
 #include <Gruntz/ActNames.h>
-#include <Gruntz/ActReg.h>
-#include <ZTools/ztools.h>
 
 struct CString;
 

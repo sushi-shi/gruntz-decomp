@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Gruntz/GruntzCommand.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerCommandKind.h>
 #include <Gruntz/SerialArchive.h>

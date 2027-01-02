@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_CHATBOX_H
 #define GRUNTZ_CHATBOX_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Ints.h>
 

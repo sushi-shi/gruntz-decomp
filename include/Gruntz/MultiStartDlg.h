@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_MULTISTARTDLG_H
 #define GRUNTZ_GRUNTZ_MULTISTARTDLG_H
 
-#include <rva.h>
-
 #include <Enums.h>
 
 GZ_ENUM_BEGIN(PlayerType)

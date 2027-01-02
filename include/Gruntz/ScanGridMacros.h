@@ -1,9 +1,6 @@
 #ifndef INCLUDE_GRUNTZ_SCANGRIDMACROS_H
 #define INCLUDE_GRUNTZ_SCANGRIDMACROS_H
 
-#include <Gruntz/CoordPool.h>
-#include <Gruntz/UnsetCoord.h>
-
 inline i32 WeaponPriority(PickupType tool) {
     switch (tool) {
         case PICKUP_BOMB:

@@ -3,24 +3,15 @@
 
 #include <rva.h>
 
-#include <Gruntz/ColorTint.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/DrawText.h>
-#include <Gruntz/FrameClock.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GruntDeathType.h>
 #include <Gruntz/LevelTimer.h>
-#include <Gruntz/LogicTypeId.h>
-#include <Gruntz/PickupType.h>
-#include <Gruntz/PlayerCommandKind.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SaveMgr.h>
-#include <Gruntz/SerialArchive.h>
 #include <Gruntz/State.h>
-#include <Gruntz/StatusBarDock.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/ToolCursorId.h>
-#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/ViewportResizeMode.h>
 #include <Gruntz/WarpStonePiece.h>
 #include <Wap/Wap.h>

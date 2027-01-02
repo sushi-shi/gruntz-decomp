@@ -1,10 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_FLYINGWARPSTONE_H
 #define GRUNTZ_GRUNTZ_FLYINGWARPSTONE_H
 
-#include <rva.h>
-
-#include <Gruntz/LogicTypeId.h>
-#include <Gruntz/SerialArchive.h>
 #include <Gruntz/WarpStonePiece.h>
 #include <Ints.h>
 

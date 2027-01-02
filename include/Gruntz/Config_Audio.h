@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_CONFIG_AUDIO_H
 #define GRUNTZ_CONFIG_AUDIO_H
 
-#include <Gruntz/Resolution.h>
 #include <Ints.h>
 
 BOOL CALLBACK Config_AudioDlg(HWND, UINT, WPARAM, LPARAM);

@@ -3,10 +3,8 @@
 
 #include <rva.h>
 
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerCommandKind.h>
-#include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
 GZ_ENUM_BEGIN(GruntzCommandRecordKind)

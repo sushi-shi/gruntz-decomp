@@ -2,7 +2,6 @@
 #define GRUNTZ_TILETRIGGERERRORMACROS_H
 
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/TileTriggerLogic.h>
 
 #define REPORT_TILE_TRIGGER_ERROR(messageFormat, x, y, errorClass, errorSite)                      \
     do {                                                                                           \

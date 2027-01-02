@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTIDENTITY_H
 #define GRUNTZ_GRUNTIDENTITY_H
 
-#include <rva.h>
-
 #include <Enums.h>
 
 GZ_ENUM_CONST_BEGIN(GruntIdentityPacking)

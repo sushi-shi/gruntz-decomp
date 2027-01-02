@@ -3,12 +3,9 @@
 
 #include <rva.h>
 
-#include <Enums.h>
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/CompConAI.h>
-#include <Gruntz/LogicTypeId.h>
-#include <Gruntz/PlayerSlotId.h>
 #include <Gruntz/SerialArchive.h>
 
 struct PlayerLatency {

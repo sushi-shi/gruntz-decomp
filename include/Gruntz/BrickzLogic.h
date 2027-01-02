@@ -1,12 +1,8 @@
 #ifndef GRUNTZ_BRICKZLOGIC_H
 #define GRUNTZ_BRICKZLOGIC_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Gruntz/BrickTileId.h>
-#include <Gruntz/LogicTypeId.h>
-#include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>
 

@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_TOOLS_H
 #define GRUNTZ_TOOLS_H
 
-#include <Enums.h>
 #include <Ints.h>
 
 class CDirectDrawSurface;

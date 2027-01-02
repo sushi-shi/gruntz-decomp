@@ -4,20 +4,12 @@
 #include <rva.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <Gruntz/GruntPaletteTable.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SBI_Image.h>
 #include <Gruntz/SBI_ImageSet.h>
-#include <Gruntz/SBI_MenuItem.h>
-#include <Gruntz/SerialArchive.h>
 #include <Gruntz/SmallIconFrame.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/Timer.h>
 #include <Ints.h>
-#include <Wap/CImage.h>
-#include <Wap/ImageSet.h>
-#include <Wap/ImageSetMgr.h>
-#include <Wap/Wap.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 

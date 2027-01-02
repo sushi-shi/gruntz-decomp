@@ -7,13 +7,7 @@
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/DebugDisplayFlags.h>
-#include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntzCommandId.h>
-#include <Gruntz/LogicTypeId.h>
-#include <Gruntz/SerialArchive.h>
-#include <Wap/SoundMgr.h>
-#include <Gruntz/TileTriggerLogic.h>
-#include <Wap/Wap.h>
 #include <Wwd/WwdObjectType.h>
 
 #include <dplay.h>
@@ -41,7 +35,6 @@ class CDialog;
 #include <DinMgr2/DirectInputMgr.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Gruntz/State.h>
-#include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
 #include <Wap32/Wap32.h>
 

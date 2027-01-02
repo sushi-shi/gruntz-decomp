@@ -4,13 +4,9 @@
 #include <rva.h>
 
 #include <Gruntz/ActReg.h>
-#include <Gruntz/LogicTypeId.h>
-#include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SerialCounter.h>
 #include <Gruntz/Timer.h>
 #include <Logic/UserLogic.h>
-#include <Wap/SoundState.h>
 
 class CSound;
 

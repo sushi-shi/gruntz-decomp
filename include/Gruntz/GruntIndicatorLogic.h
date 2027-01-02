@@ -4,9 +4,7 @@
 #include <rva.h>
 
 #include <Gruntz/ActReg.h>
-#include <Gruntz/Grunt.h>
 #include <Gruntz/GruntIdentity.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 #include <Logic/UserLogic.h>

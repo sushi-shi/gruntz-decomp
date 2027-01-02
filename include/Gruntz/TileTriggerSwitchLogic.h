@@ -5,7 +5,6 @@
 
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileTriggerLogic.h>
-#include <Gruntz/UnsetCoord.h>
 #include <Ints.h>
 
 #include <string.h>

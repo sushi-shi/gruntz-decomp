@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Ints.h>

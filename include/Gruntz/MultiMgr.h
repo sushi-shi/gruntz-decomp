@@ -1,11 +1,8 @@
 #ifndef GRUNTZ_NET_MULTIMGR_H
 #define GRUNTZ_NET_MULTIMGR_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Gruntz/MultiPlayer.h>
-#include <Gruntz/PlayerSlot.h>
 #include <Ints.h>
 
 class CGruntzCommand;

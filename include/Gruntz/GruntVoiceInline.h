@@ -3,9 +3,7 @@
 
 #include <Gruntz/GruntVoice.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/SpriteStateFlags.h>
 #include <Logic/UserLogic.h>
-#include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>

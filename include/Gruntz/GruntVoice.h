@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Gruntz/ActReg.h>
-#include <Gruntz/InGameIcon.h>
 #include <Gruntz/Timer.h>
 #include <Logic/UserLogic.h>
 

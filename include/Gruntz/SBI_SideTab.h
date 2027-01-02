@@ -3,12 +3,10 @@
 
 #include <rva.h>
 
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SmallIconFrame.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/StatusSampleMode.h>
-#include <Gruntz/UnsetCoord.h>
 #include <Ints.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>

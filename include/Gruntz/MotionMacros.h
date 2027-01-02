@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_MOTIONMACROS_H
 #define GRUNTZ_GRUNTZ_MOTIONMACROS_H
 
-#include <Lith/BDefs.h>
-
 // The step keeps its parentheses: they fix the operand order of the addition.
 #define STEP_AXIS(arrivalVel, v, a, s, vmax, loBand, hiBand, posClamp, scr)                        \
     do {                                                                                           \

@@ -1,11 +1,7 @@
 #ifndef GRUNTZ_CMOVINGLOGICSERIAL_H
 #define GRUNTZ_CMOVINGLOGICSERIAL_H
 
-#include <rva.h>
-
 #include <Gruntz/MotionMgr.h>
-#include <Gruntz/SerialArchive.h>
-#include <Ints.h>
 
 extern const double g_movingLogicEpsilon;
 

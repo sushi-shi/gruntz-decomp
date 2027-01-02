@@ -1,17 +1,10 @@
 #ifndef GRUNTZ_GRUNTMOVEMENTINLINE_H
 #define GRUNTZ_GRUNTMOVEMENTINLINE_H
 
-#include <Gruntz/CoordPool.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/UnsetCoord.h>
-#include <Gruntz/VoiceGroupId.h>
-#include <Wap32/TileGeometry.h>
-#include <Wwd/AnimationEventCode.h>
-
-#include <math.h>
-#include <stdlib.h>
 
 inline CGrunt* FindAssignedEnemy(CGruntMgr* mgr, CGrunt* unit) {
     return mgr->UnitAt(unit->ArrivalCell().x, unit->ArrivalCell().y);

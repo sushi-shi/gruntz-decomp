@@ -6,8 +6,6 @@
 #include <Enums.h>
 #include <Gruntz/SetList.h>
 #include <Ints.h>
-#include <Logic/UserLogic.h>
-#include <Wwd/DynamicMgr.h>
 
 class CGrunt;
 class CGruntVoice;

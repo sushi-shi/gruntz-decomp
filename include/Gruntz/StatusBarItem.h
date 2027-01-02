@@ -5,7 +5,6 @@
 
 #include <Enums.h>
 #include <Globals.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SbiCommandId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatusBarItemKind.h>

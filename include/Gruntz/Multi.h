@@ -7,10 +7,8 @@
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/DrawText.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/MapMgr.h>
 #include <Gruntz/MultiMgr.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/PlayerSlot.h>
 #include <NetMgr/NetMgr.h>
 
 #include <dplay.h>

@@ -3,8 +3,6 @@
 
 #include <rva.h>
 
-#include <Enums.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SBI_Image.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>

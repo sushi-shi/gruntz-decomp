@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DDSurface.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/State.h>
 #include <Ints.h>

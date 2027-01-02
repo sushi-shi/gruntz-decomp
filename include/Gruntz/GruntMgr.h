@@ -8,13 +8,8 @@
 // CGruntMgr's (include-order-pinned.tsv).
 #include <Gruntz/Grunt.h>
 #include <Gruntz/Brickz.h>
-#include <Gruntz/UnsetCoord.h>
-#include <Gruntz/CoordPool.h>
 #include <Gruntz/FinishLevelReason.h>
 #include <Gruntz/GruntAreaEffectKind.h>
-#include <Gruntz/GruntDeathType.h>
-#include <Gruntz/GruntEntranceMode.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>

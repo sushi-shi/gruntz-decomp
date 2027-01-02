@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/UnsetCoord.h>
 #include <Ints.h>
 #include <Menu/MenuItemState.h>
 #include <Wap32/CoordUnset.h>

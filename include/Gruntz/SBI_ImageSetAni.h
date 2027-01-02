@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SBI_ImageSet.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/StatusBarDock.h>

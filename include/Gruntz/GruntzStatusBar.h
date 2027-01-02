@@ -3,16 +3,12 @@
 
 #include <rva.h>
 
-#include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
-#include <Gruntz/ConveyorBeltState.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/DestructWarningState.h>
 #include <Gruntz/FallingItemState.h>
 #include <Gruntz/GameTabContent.h>
 #include <Gruntz/GruntMachineState.h>
-#include <Gruntz/GruntzCommandId.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/NextItemState.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/ResourceSlotRow.h>
@@ -24,7 +20,6 @@
 #include <Gruntz/StatusSampleMode.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/TriggerGridDimensions.h>
-#include <Gruntz/WarpStonePiece.h>
 #include <Ints.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>

@@ -15,16 +15,11 @@
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntEntranceMode.h>
-#include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntPaletteTable.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SerialCounter.h>
-#include <Gruntz/SerialRecords.h>
-#include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpellId.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/UnsetCoord.h>

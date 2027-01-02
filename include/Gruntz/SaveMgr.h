@@ -1,13 +1,9 @@
 #ifndef SRC_IO_SAVEMGR_H
 #define SRC_IO_SAVEMGR_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Stats.h>
-
-#include <string.h>
 
 class CGruntzMgr;
 

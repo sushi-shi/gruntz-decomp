@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_CUSTOMWORLDDIALOG_H
 #define GRUNTZ_GRUNTZ_CUSTOMWORLDDIALOG_H
 
-#include <rva.h>
-
 #include <Enums.h>
 
 GZ_ENUM_CONST_BEGIN(CustomWorldCtrlId)

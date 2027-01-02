@@ -5,10 +5,8 @@
 
 #include <Gruntz/ActReg.h>
 #include <Gruntz/DoubleVector.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SerialRecords.h>
 #include <Gruntz/Timer.h>
 #include <Ints.h>
 #include <Logic/MovingLogic.h>

@@ -7,7 +7,6 @@
 #include <Ints.h>
 #include <Menu/AnimatedMenuItem.h>
 #include <Menu/MenuItem.h>
-#include <Menu/MenuItemState.h>
 
 class CWap;
 class CImageSet;

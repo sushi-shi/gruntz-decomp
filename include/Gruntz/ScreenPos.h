@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_SCREENPOS_H
 #define GRUNTZ_GRUNTZ_SCREENPOS_H
 
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 

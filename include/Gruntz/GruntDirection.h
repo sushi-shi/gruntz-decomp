@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_GRUNTDIRECTION_H
 #define GRUNTZ_GRUNTZ_GRUNTDIRECTION_H
 
-#include <rva.h>
-
 #include <Enums.h>
 
 GZ_ENUM_BEGIN(GruntDirection)

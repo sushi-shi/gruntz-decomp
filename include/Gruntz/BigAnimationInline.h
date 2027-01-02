@@ -2,7 +2,6 @@
 #define GRUNTZ_BIGANIMATIONINLINE_H
 
 #include <ButeMgr/ButeMgr.h>
-#include <Gruntz/ObjectCoordInline.h>
 #include <Logic/UserLogic.h>
 #include <Wap/Dynamic.h>
 #include <Wwd/Logic.h>

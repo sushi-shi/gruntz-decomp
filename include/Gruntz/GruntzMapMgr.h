@@ -6,9 +6,7 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/GruntIdentity.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapMgr.h>
-#include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 
 class CArchiver;

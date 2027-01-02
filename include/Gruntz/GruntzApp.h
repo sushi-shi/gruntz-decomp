@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/GruntzCommandId.h>
 #include <Wap32/Wap32.h>
 
 class CGruntzApp : public CGameApp {

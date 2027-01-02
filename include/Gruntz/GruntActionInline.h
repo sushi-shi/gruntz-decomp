@@ -2,17 +2,10 @@
 #define GRUNTZ_GRUNTACTIONINLINE_H
 
 #include <Gruntz/Grunt.h>
-#include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntMgr.h>
-#include <Gruntz/GruntMovementMacros.h>
 #include <Gruntz/GruntPaletteTable.h>
-#include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/VoiceMgr.h>
-#include <Wap32/TileGeometry.h>
-
-#include <string.h>
 
 #define GRUNT_IS_USING_TOY() (IsAnimationAct("G") || IsAnimationAct("L") || IsAnimationAct("P"))
 

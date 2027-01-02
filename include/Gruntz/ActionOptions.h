@@ -1,5 +1,3 @@
-#include <rva.h>
-
 #include <Enums.h>
 #include <Gruntz/PickupType.h>
 

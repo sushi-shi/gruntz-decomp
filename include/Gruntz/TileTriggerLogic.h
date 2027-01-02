@@ -5,11 +5,8 @@
 
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/GruntzCommandId.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/TileCollisionKind.h>
 #include <Ints.h>
 
 #include <string.h>

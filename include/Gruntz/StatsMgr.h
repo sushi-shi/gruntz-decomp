@@ -1,10 +1,7 @@
 #ifndef GRUNTZ_STATSMGR_H
 #define GRUNTZ_STATSMGR_H
 
-#include <rva.h>
-
 #include <Enums.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>

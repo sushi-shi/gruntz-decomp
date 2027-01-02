@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <Enums.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Ints.h>
 #include <Wwd/TileImageSet.h>

@@ -7,7 +7,6 @@
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/MultiStartDlgCtrlId.h>
 #include <Gruntz/NetLobby.h>
-#include <Gruntz/PlayerSlot.h>
 #include <Ints.h>
 
 class CString;

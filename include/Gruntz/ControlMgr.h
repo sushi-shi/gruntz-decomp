@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_CONTROLMGR_H
 #define GRUNTZ_CONTROLMGR_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Gruntz/InputDeviceGroup.h>
 #include <Gruntz/InputDeviceSel.h>

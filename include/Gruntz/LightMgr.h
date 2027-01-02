@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_LIGHTMGR_H
 #define GRUNTZ_GRUNTZ_LIGHTMGR_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Gruntz/LightFxColor.h>
 #include <Ints.h>

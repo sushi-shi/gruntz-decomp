@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_NET_NETPACKETS_H
 #define GRUNTZ_NET_NETPACKETS_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/ColorTint.h>

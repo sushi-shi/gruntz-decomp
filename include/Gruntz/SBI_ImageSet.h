@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SBI_Image.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>

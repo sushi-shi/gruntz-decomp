@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_LOGICDISPATCHMACROS_H
 #define GRUNTZ_GRUNTZ_LOGICDISPATCHMACROS_H
 
-#include <Ints.h>
 #include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Wap/Dynamic.h>

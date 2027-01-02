@@ -2,12 +2,8 @@
 #define GRUNTZ_GRUNTZ_BLOCKEDMASKPRESET_H
 
 #include <ButeMgr/ButeMgr.h>
-#include <Enums.h>
 #include <Gruntz/EnemyAiType.h>
-#include <Gruntz/GameModeId.h>
 #include <Gruntz/Grunt.h>
-#include <Gruntz/GruntzMgr.h>
-#include <Gruntz/MapCellFlags.h>
 #include <Gruntz/UnsetCoord.h>
 #include <RectMacros.h>
 

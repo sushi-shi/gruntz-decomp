@@ -1,19 +1,13 @@
 #ifndef GRUNTZ_GRUNTZ_GRUNTZSTATUSBARINLINE_H
 #define GRUNTZ_GRUNTZ_GRUNTZSTATUSBARINLINE_H
 
-#include <Dsndmgr/DirectSoundBuffer.h>
-#include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
-#include <Gruntz/GruntzWnd.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SBI_ImageSet.h>
 #include <Gruntz/ToolCursorId.h>
 #include <Wap/ImageSet.h>
-#include <Wap/Sound.h>
-#include <Wap/SoundMgr.h>
-#include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 
 #define PLAY_TAB_SOUND(tab, key)                                                                   \
