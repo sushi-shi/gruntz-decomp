@@ -455,7 +455,6 @@ b32 CMulti::RestartLevel(i32 level) {
     return true;
 }
 
-// @early-stop
 RVA(0x000b6890, 0x21b)
 b32 CMulti::OnUpdate() {
     m_drewThisFrame = false;
@@ -478,8 +477,8 @@ b32 CMulti::OnUpdate() {
         if (command) {
             command->m_submitFlags = COMMAND_SUBMIT_SCHEDULED;
 
-            i32 scheduleTick = m_processedGameFrame + m_cmdDelay * 2;
-            command->m_scheduleSlot = static_cast<u8>(scheduleTick % NET_FRAME_RING);
+            i32 scheduleSlot = (m_processedGameFrame + m_cmdDelay * 2) % NET_FRAME_RING;
+            command->m_scheduleSlot = static_cast<u8>(scheduleSlot);
         }
         m_multiMgr->SetFrameCommand(command, static_cast<u8>(m_cmdDelay * 2));
     }
