@@ -5,13 +5,13 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/DoubleVector.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Timer.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Ints.h>
 #include <Logic/UserLogic.h>
 

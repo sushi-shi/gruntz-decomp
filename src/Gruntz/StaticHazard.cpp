@@ -6,10 +6,11 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
+#include <Gruntz/ActId.h>
 #include <Gruntz/ActName.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/ErrorStringId.h>
 #include <Gruntz/FrameClock.h>
@@ -20,13 +21,12 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HazardConstants.h>
 #include <Gruntz/LevelArea.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/TileSnapMacros.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Logic/LogicEventDispatch.h>
 #include <RectMacros.h>
 #include <Utils/MapTyped.h>
@@ -35,7 +35,7 @@
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

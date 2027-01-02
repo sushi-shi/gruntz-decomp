@@ -1,12 +1,12 @@
-#ifndef GRUNTZ_GRUNTZ_LOGICRECORDHANDLER_H
-#define GRUNTZ_GRUNTZ_LOGICRECORDHANDLER_H
+#ifndef GRUNTZ_GRUNTZ_LOGICDISPATCHMACROS_H
+#define GRUNTZ_GRUNTZ_LOGICDISPATCHMACROS_H
 
 #include <Ints.h>
 #include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Wap/Dynamic.h>
 #include <Wwd/Logic.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 
 #define LOGIC_RECORD_DISPATCH(LEAF)                                                                \
     CLogic* record = owner->GetLogicRecord();                                                      \
@@ -44,4 +44,4 @@
     }                                                                                              \
     return 1;
 
-#endif // GRUNTZ_GRUNTZ_LOGICRECORDHANDLER_H
+#endif // GRUNTZ_GRUNTZ_LOGICDISPATCHMACROS_H

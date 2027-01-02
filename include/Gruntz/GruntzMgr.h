@@ -29,7 +29,7 @@ class CDialog;
 #include <Wwd/WorldMgr.h>
 #include <Gruntz/GameModeId.h>
 #include <Gruntz/PlayerSlot.h>
-#include <Gruntz/SpriteRefTable.h>
+#include <Gruntz/GruntPaletteTable.h>
 // The managers' headers stand in the order of retail's inline destructors: cl emits
 // the inline members of a unit as their classes are defined (include-order-pinned.tsv).
 #include <Gruntz/SaveMgr.h>

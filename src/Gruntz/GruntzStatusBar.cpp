@@ -19,6 +19,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMachineState.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBarBuilders.h>
 #include <Gruntz/GruntzStatusBarInline.h>
@@ -37,12 +38,11 @@
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
+#include <Gruntz/SerialImageRefMacros.h>
 #include <Gruntz/SerialRecordMacros.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SerialRefLookup.h>
-#include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/StatusBarItem.h>
@@ -70,8 +70,8 @@
 #include <Wap/WapFindInline.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WorldMgr.h>

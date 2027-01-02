@@ -4,8 +4,8 @@
 
 #include <Wwd/Plane.h>
 
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Enums.h>
 #include <Globals.h>
@@ -22,9 +22,9 @@
 #include <Wap/WapFindInline.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/LogicMgrFindInline.h>
 #include <Wwd/PageMgr.h>

@@ -17,7 +17,7 @@
 #include <Wap/Wap.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
-#include <DDrawMgr/DirectDrawMgr.h>
+#include <DDrawMgr/DDPalette.h>
 #include <Wwd/DynamicMgr.h>
 #include <DDrawMgr/PixelShift.h>
 #include <ShadeTable/ShadeTableCache.h>
@@ -28,7 +28,7 @@
 #include <Enums.h>
 #include <Gruntz/CompConAI.h>
 #include <Gruntz/ControlMgr.h>
-#include <Gruntz/CoordNode.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/Dialogs.h>
 #include <Gruntz/ErrorStringId.h>
@@ -39,7 +39,7 @@
 #include <Gruntz/FrameCountdown.h>
 #include <Wwd/WorldMgr.h>
 #include <Gruntz/GameModeId.h>
-#include <Gruntz/GameObjectLogicTypes.h>
+#include <Gruntz/AddLogics.h>
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
@@ -73,13 +73,13 @@
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
-#include <Gruntz/SerialObjectFactory.h>
+#include <Gruntz/Archive.h>
 #include <Wap/Sound.h>
 #include <Gruntz/SF.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
 #include <Gruntz/SpellId.h>
-#include <Gruntz/SpriteRefTable.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/StartUpPrompt.h>
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
@@ -89,7 +89,7 @@
 #include <Gruntz/FortressLogic.h>
 #include <Wap/CImage.h>
 #include <Ints.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <SmackMgr/SmackMgr.h>
 #include <Lith/BDefs.h>
 #include <MidiMgr/MidiMgr.h>

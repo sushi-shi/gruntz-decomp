@@ -17,7 +17,7 @@
 #include <Wap/Dynamic.h>
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 #include <Wwd/WorldMgr.h>

@@ -227,7 +227,7 @@ The order of retail's functions is evidence about its source, and the
 are work for it.
 
 The order of its type records tells the size of the declarations between two
-classes. Four units have a group of them: `serialobjectfactory` with 65 classes,
+classes. Four units have a group of them: `archive` with 65 classes,
 `gruntzmgr` with 11, `gruntzstatusbar` and `actionarea`.
 
 - **The address can be counted, so the order can be read backwards.** Retail and
@@ -261,7 +261,7 @@ classes. Four units have a group of them: `serialobjectfactory` with 65 classes,
 To have retail's whole order the bytes in front of every class have to be right to
 some hundred, and the pools' blocks have to fall behind the same classes.
 They depend on everything that the unit read in front, 1.2 MB in
-`serialobjectfactory`. Of 16,384 distances in front of our text the best has 21 of 63
+`archive`. Of 16,384 distances in front of our text the best has 21 of 63
 classes in one run of retail's order, and 27 once the sizes are corrected; 13 or 14
 is the usual number. So an `order` row that
 names a type record goes only with the original text, and the number of such rows

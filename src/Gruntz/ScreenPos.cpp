@@ -18,7 +18,7 @@
 #include <RectMacros.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>

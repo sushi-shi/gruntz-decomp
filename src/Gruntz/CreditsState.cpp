@@ -34,7 +34,7 @@
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
 #include <Wap32/ScreenGeometry.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 

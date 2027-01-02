@@ -7,7 +7,7 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 
 DATA(0x0020d008)
 DirectionCell g_directionClockwiseTable[DIR_COUNT] = {

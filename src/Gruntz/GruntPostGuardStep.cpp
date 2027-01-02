@@ -3,8 +3,8 @@
 #include <rva.h>
 
 #include <Enums.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/Brickz.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FortressLogic.h>
@@ -22,7 +22,7 @@
 #include <Gruntz/ScanGridMacros.h>
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/TileCollisionKind.h>
-#include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
 #include <Wap32/TileGeometry.h>

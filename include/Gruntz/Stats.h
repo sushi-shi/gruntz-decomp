@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_QUESTLEVELSTATS_H
-#define GRUNTZ_QUESTLEVELSTATS_H
+#ifndef GRUNTZ_GRUNTZ_STATS_H
+#define GRUNTZ_GRUNTZ_STATS_H
 
 #include <Ints.h>
 
@@ -22,4 +22,4 @@ struct STATS {
     i32 m_coinsAvailable;
 };
 
-#endif // GRUNTZ_QUESTLEVELSTATS_H
+#endif // GRUNTZ_GRUNTZ_STATS_H

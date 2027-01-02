@@ -5,10 +5,10 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
-#include <Gruntz/CoordNode.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Wap/AniMgr.h>
 #include <Wap/Dynamic.h>
 #include <Wap/SoundMgr.h>

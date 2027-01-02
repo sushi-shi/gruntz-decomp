@@ -15,7 +15,7 @@
 #include <Wap/CImage.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 
 // @dead-code

@@ -7,8 +7,8 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/PlayerSlot.h>
-#include <Gruntz/QuestLevelStats.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/Stats.h>
 #include <Ints.h>
 
 GZ_ENUM_CONST_BEGIN(PickupStatCounts)

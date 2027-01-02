@@ -8,9 +8,10 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
 #include <Globals.h>
+#include <Gruntz/ActId.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/Brickz.h>
@@ -36,6 +37,7 @@
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzCommandId.h>
@@ -47,9 +49,8 @@
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelTimer.h>
 #include <Gruntz/LightFx.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/MotionMgr.h>
@@ -61,12 +62,11 @@
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/ScanGridMacros.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/SerialImageRefMacros.h>
 #include <Gruntz/SerialRecordMacros.h>
 #include <Gruntz/SerialRecords.h>
-#include <Gruntz/SerialWorkerRefMacros.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpellId.h>
-#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/State.h>
@@ -75,7 +75,7 @@
 #include <Gruntz/StatusBarTab.h>
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
-#include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/UserLogicInline.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/WapSerializationInline.h>
@@ -102,9 +102,9 @@
 #include <Wwd/AniAdvance.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/FileMem.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/MoveMode.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>

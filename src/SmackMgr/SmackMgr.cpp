@@ -6,7 +6,7 @@
 
 #include <ComOutRef.h>
 #include <DDrawMgr/ColorDepth.h>
-#include <DDrawMgr/DirectDrawMgr.h>
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>
 #include <Ints.h>

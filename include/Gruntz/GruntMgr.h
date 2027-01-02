@@ -8,7 +8,7 @@
 // CGruntMgr's (include-order-pinned.tsv).
 #include <Gruntz/Grunt.h>
 #include <Gruntz/Brickz.h>
-#include <Gruntz/CoordNode.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/FinishLevelReason.h>
 #include <Gruntz/GruntAreaEffectKind.h>

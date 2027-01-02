@@ -4,7 +4,7 @@
 
 #include <Logic/LogicEventDispatch.h>
 
-#include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/ActNames.h>
 #include <Logic/UserLogic.h>
 #include <Wap/Dynamic.h>
 

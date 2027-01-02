@@ -6,9 +6,10 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
 #include <Globals.h>
+#include <Gruntz/ActId.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/Brickz.h>
@@ -42,7 +43,7 @@
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LightFx.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/MovingDeathTileId.h>
@@ -61,7 +62,6 @@
 #include <Gruntz/TileCollisionKind.h>
 #include <Gruntz/TileCoordMacros.h>
 #include <Gruntz/TileSnapMacros.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
@@ -89,10 +89,10 @@
 #include <Wwd/AniAdvance.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
-#include <Wwd/FileMem.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/ZDArray.h>

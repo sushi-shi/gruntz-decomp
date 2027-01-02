@@ -6,9 +6,10 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
 #include <Globals.h>
+#include <Gruntz/ActId.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CompConAI.h>
@@ -35,7 +36,7 @@
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/InGameIcon.h>
 #include <Gruntz/LightFx.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/PickupType.h>
@@ -47,7 +48,6 @@
 #include <Gruntz/SpellId.h>
 #include <Gruntz/StaminaPct.h>
 #include <Gruntz/TileCoordMacros.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
@@ -64,9 +64,9 @@
 #include <Wap32/Object.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/Ani.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/FileMem.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>
 

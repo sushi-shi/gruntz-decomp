@@ -5,9 +5,10 @@
 #include <ComOutRef.h>
 #include <DDrawMgr/BlendTable.h>
 #include <DDrawMgr/ColorDepth.h>
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/ddrawmgr.h>
+#include <DDrawMgr/DDrawOffscreenSurface.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/PaletteColorInline.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelFormatMacros.h>
@@ -15,7 +16,6 @@
 #include <DDrawMgr/WallProject.h>
 #include <Enums.h>
 #include <Image/ByteRunEncoding.h>
-#include <Image/Image.h>
 #include <Image/ImageRotate.h>
 #include <Image/PcxFormat.h>
 #include <Image/RasterVtx.h>

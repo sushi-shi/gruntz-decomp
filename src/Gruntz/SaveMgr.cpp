@@ -5,7 +5,9 @@
 #include <Gruntz/SaveMgr.h>
 
 #include <DDrawMgr/ColorDepth.h>
+#include <DDrawMgr/DDrawOffscreenSurface.h>
 #include <Enums.h>
+#include <Gruntz/Archive.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -13,8 +15,6 @@
 #include <Gruntz/Play.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/Tools.h>
-#include <Image/Image.h>
-#include <Io/GameSave.h>
 #include <RegMgr/RegMgr.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wwd/PageMgr.h>

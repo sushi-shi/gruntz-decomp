@@ -3,8 +3,10 @@
 #include <rva.h>
 
 #include <DDrawMgr/ColorDepth.h>
+#include <DDrawMgr/DDrawOffscreenSurface.h>
 #include <DibMgr/DibMgr.h>
 #include <Enums.h>
+#include <Gruntz/Archive.h>
 #include <Gruntz/ChatMgr.h>
 #include <Gruntz/CheatMgr.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -14,8 +16,6 @@
 #include <Gruntz/SaveMgr.h>
 #include <Gruntz/SaveSlotCtrlId.h>
 #include <Gruntz/Tools.h>
-#include <Image/Image.h>
-#include <Io/GameSave.h>
 #include <RectMacros.h>
 #include <RegMgr/RegMgr.h>
 #include <Wap32/ScreenGeometry.h>

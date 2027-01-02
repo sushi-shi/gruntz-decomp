@@ -7,6 +7,7 @@
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/Brickz.h>
@@ -20,7 +21,7 @@
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelTimer.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/ObjectCoordInline.h>
@@ -30,7 +31,6 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Wap/CImage.h>
@@ -43,8 +43,8 @@
 #include <Wwd/AniAdvance.h>
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/AniInline.h>
-#include <Wwd/FileMem.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/Archiver.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/Plane.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/ZDArray.h>

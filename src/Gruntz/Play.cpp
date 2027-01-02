@@ -7,7 +7,7 @@
 #include <ButeMgr/ButeMgr.h>
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
-#include <DDrawMgr/DirectDrawMgr.h>
+#include <DDrawMgr/DDPalette.h>
 #include <Wwd/DynamicMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputMgrPtr.h>
@@ -84,7 +84,7 @@
 #include <Wap/Sound.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/SoundState.h>
-#include <Gruntz/SpriteRefTable.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
@@ -104,7 +104,7 @@
 #include <Gruntz/WwdGameReg.h>
 #include <Wap/CImage.h>
 #include <Ints.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <MidiMgr/MidiMgr.h>
 #include <Pix16.h>
 #include <RectMacros.h>

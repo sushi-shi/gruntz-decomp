@@ -283,7 +283,7 @@ class LinkLine(unittest.TestCase):
     def test_profiles_headers_and_libraries_are_the_configurations(self):
         """What changes there reaches the project without a change here."""
         units = self.files['config/units.toml'].decode()
-        row = 'unit = "regmgr"\nsource = "src/RegMgr/RegMgr.cpp"\nflags = "cpp"'
+        row = 'unit = "regmgr"\nsource = "src/RegMgr/Regmgr.cpp"\nflags = "cpp"'
         self.assertEqual(units.count(row), 1)
         units = (units.replace('[flags]\n', '[flags]\nsmall = ["/nologo", "/c", "/O1"]\n', 1)
                  .replace(row, row.replace('"cpp"', '"small"') + '\npch = "lib"', 1)

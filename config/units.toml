@@ -476,7 +476,7 @@ pch = "auto"
 
 [[unit]]
 unit = "regmgr"
-source = "src/RegMgr/RegMgr.cpp"
+source = "src/RegMgr/Regmgr.cpp"
 flags = "cpp"
 
 [[unit]]
@@ -567,8 +567,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "serialobjectfactory"
-source = "src/Gruntz/SerialObjectFactory.cpp"
+unit = "archive"
+source = "src/Gruntz/Archive.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 
@@ -765,8 +765,8 @@ flags = "cpp-rtti"
 pch = "gruntz"
 
 [[unit]]
-unit = "gameobjectlogictypes"
-source = "src/Gruntz/GameObjectLogicTypes.cpp"
+unit = "addlogics"
+source = "src/Gruntz/AddLogics.cpp"
 flags = "cpp-rtti"
 pch = "gruntz"
 

@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DirectDrawMgr.h>
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/DirPal.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>

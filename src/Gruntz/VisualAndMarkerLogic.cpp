@@ -4,9 +4,10 @@
 
 #include <Gruntz/VisualAndMarkerLogic.h>
 
+#include <Gruntz/ActId.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/BigAnimationInline.h>
 #include <Gruntz/FrameClock.h>
@@ -14,20 +15,19 @@
 #include <Gruntz/GameRand.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/ObjectCoordInline.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/UserLogicInline.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
 #include <Wwd/AniAdvanceCursor.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

@@ -4,13 +4,13 @@
 #include <rva.h>
 
 #include <DDrawMgr/ddrawmgr.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SBI_Image.h>
 #include <Gruntz/SBI_ImageSet.h>
 #include <Gruntz/SBI_MenuItem.h>
 #include <Gruntz/SbiConfig.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/StatusBarItem.h>
 #include <Gruntz/Timer.h>
 #include <Ints.h>

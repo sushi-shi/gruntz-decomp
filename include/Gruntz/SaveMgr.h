@@ -6,7 +6,7 @@
 #include <Enums.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/QuestLevel.h>
-#include <Gruntz/QuestLevelStats.h>
+#include <Gruntz/Stats.h>
 
 #include <string.h>
 

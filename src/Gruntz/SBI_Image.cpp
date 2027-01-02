@@ -20,7 +20,7 @@
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 
 #include <string.h>

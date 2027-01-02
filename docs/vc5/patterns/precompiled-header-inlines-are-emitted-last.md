@@ -132,7 +132,7 @@ A command-line object whose band ends with the inline members of classes
 several other units also emit, in class declaration order, after its template
 instances. `actionarea` ends with `CUserBase`'s and `CUserLogic`'s inline
 virtuals and `CUserLogic::BuildLogicTypeTable`; compiled against a
-precompiled header holding `UserLogic.h` and `LogicTypeTableInline.h` it has
+precompiled header holding `UserLogic.h` and `UserLogicInline.h` it has
 retail's function order, and its 32 functions are byte-equal to the plain
 compile.
 

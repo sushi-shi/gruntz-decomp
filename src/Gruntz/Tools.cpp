@@ -10,9 +10,9 @@
 #include <Font/Font.h>
 #include <Font/FontSel.h>
 #include <Gruntz/ChatMgr.h>
+#include <Gruntz/DrawText.h>
 #include <Gruntz/Fonts.h>
 #include <Gruntz/GameRegistry.h>
-#include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Ints.h>

@@ -4,7 +4,7 @@
 
 #include <FaderMgr/Fader.h>
 
-#include <DDrawMgr/DirectDrawMgr.h>
+#include <DDrawMgr/DDPalette.h>
 #include <FaderMgr/FaderMode.h>
 #include <FaderMgr/FaderShapeInit.h>
 #include <Wap32/ScreenGeometry.h>

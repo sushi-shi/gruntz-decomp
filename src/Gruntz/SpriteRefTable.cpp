@@ -2,11 +2,10 @@
 
 #include <rva.h>
 
-#include <Gruntz/SpriteRefTable.h>
-
-#include <DDrawMgr/DirectDrawMgr.h>
+#include <DDrawMgr/DDPalette.h>
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <RezMgr/rezmgr.h>
 #include <ShadeTable/ShadeTableCache.h>
 #include <Utils/MapTyped.h>

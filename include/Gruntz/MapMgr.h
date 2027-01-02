@@ -4,10 +4,10 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/TileCollisionKind.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Ints.h>
 
 struct MapCell;

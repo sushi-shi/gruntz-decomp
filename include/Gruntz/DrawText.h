@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_GLYPHSTRINGDRAW_H
-#define GRUNTZ_GRUNTZ_GLYPHSTRINGDRAW_H
+#ifndef GRUNTZ_GRUNTZ_DRAWTEXT_H
+#define GRUNTZ_GRUNTZ_DRAWTEXT_H
 
 #include <Ints.h>
 
@@ -32,4 +32,4 @@ i32 DrawTextToBackSurface(
     i32 centerText
 );
 
-#endif // GRUNTZ_GRUNTZ_GLYPHSTRINGDRAW_H
+#endif // GRUNTZ_GRUNTZ_DRAWTEXT_H

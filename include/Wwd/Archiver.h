@@ -1,5 +1,5 @@
-#ifndef SRC_IO_FILEMEM_H
-#define SRC_IO_FILEMEM_H
+#ifndef GRUNTZ_WWD_ARCHIVER_H
+#define GRUNTZ_WWD_ARCHIVER_H
 
 #include <rva.h>
 
@@ -97,4 +97,4 @@ inline void CFileArchiver::Term() {
     Reset();
 }
 
-#endif // SRC_IO_FILEMEM_H
+#endif // GRUNTZ_WWD_ARCHIVER_H

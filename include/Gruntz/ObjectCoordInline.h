@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_GRUNTZ_OBJECTCOORDINLINE_H
 #define GRUNTZ_GRUNTZ_OBJECTCOORDINLINE_H
 
-#include <Gruntz/CoordNode.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Ints.h>
 #include <Wap/CImage.h>
 #include <Wap/Dynamic.h>

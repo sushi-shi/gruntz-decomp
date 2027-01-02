@@ -4,7 +4,7 @@
 
 #include <Menu/MenuTree.h>
 
-#include <DDrawMgr/DirectDrawMgr.h>
+#include <DDrawMgr/DDPalette.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>

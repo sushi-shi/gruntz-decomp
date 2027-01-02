@@ -6,10 +6,11 @@
 
 #include <Dsndmgr/StreamVoice.h>
 #include <Globals.h>
+#include <Gruntz/ActId.h>
 #include <Gruntz/ActName.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -18,21 +19,20 @@
 #include <Gruntz/GruntVoiceInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HazardLogic.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/TileSnapMacros.h>
 #include <Gruntz/TileTrigger.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Gruntz/VoiceTrigger.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CImage.h>
 #include <Wap32/TileGeometry.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>

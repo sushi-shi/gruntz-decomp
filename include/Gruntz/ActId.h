@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_ACTREGISTRY_H
-#define GRUNTZ_ACTREGISTRY_H
+#ifndef GRUNTZ_GRUNTZ_ACTID_H
+#define GRUNTZ_GRUNTZ_ACTID_H
 
 #include <Ints.h>
 #include <ZTools/PTree.h>
@@ -16,4 +16,4 @@ static inline void ActInsertId(const char* key, i32 id) {
     g_actIds.add(key, reinterpret_cast<i32*>(id));
 }
 
-#endif // GRUNTZ_ACTREGISTRY_H
+#endif // GRUNTZ_GRUNTZ_ACTID_H

@@ -5,14 +5,14 @@
 #include <Gruntz/ActNameRegistry.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/StatusBarSprite.h>
 #include <Gruntz/TileTrigger.h>
 #include <Logic/UserLogic.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <ZTools/ZDArray.h>
 
 #include <stddef.h>

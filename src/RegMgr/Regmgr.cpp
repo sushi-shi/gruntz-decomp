@@ -2,9 +2,8 @@
 
 #include <rva.h>
 
-#include <RegMgr/RegMgr.h>
-
 #include <MsgParam.h>
+#include <RegMgr/RegMgr.h>
 
 #include <string.h>
 

@@ -1,7 +1,7 @@
 #ifndef GRUNTZ_COORDPOOL_H
 #define GRUNTZ_COORDPOOL_H
 
-#include <Gruntz/CoordNode.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Utils/FreeNodePool.h>
 
 extern FreeNodePool<CPoint> g_coordPool;

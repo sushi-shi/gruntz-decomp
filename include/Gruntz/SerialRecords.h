@@ -7,7 +7,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Timer.h>
 #include <Ints.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 
 RVA(0x00058ee0, 0x5c)
 inline i32 CTimer::Archive(CArchiver* ar, i32 mode, u32 typeId, long object) {

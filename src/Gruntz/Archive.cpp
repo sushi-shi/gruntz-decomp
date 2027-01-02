@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/SerialObjectFactory.h>
+#include <Gruntz/Archive.h>
 
 #include <Wap/Wap.h>
 #include <Enums.h>
@@ -14,8 +14,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
 #include <Ints.h>
-#include <Wwd/FileMem.h>
-#include <Io/GameSave.h>
+#include <Wwd/Archiver.h>
 // The class headers stand in retail's class-definition order: cl emits the inline
 // members and vtables of a unit in that order (include-order-pinned.tsv).
 #include <Gruntz/Grunt.h>

@@ -6,7 +6,6 @@
 #include <ButeMgr/ButeMgr.h>
 #include <Enums.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/DoubleVector.h>
 #include <Gruntz/EnemyAiType.h>
@@ -18,6 +17,7 @@
 #include <Gruntz/GruntDirection.h>
 #include <Gruntz/GruntEntranceMode.h>
 #include <Gruntz/GruntIdentity.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/ObjectCoordInline.h>
@@ -26,9 +26,9 @@
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SortKeyLayer.h>
-#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/String.h>
 #include <Gruntz/Timer.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Ints.h>
 #include <Logic/MovingLogic.h>

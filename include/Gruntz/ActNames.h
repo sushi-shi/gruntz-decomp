@@ -1,9 +1,9 @@
-#ifndef GRUNTZ_GRUNTZ_TYPEKEYCOLL_H
-#define GRUNTZ_GRUNTZ_TYPEKEYCOLL_H
+#ifndef GRUNTZ_GRUNTZ_ACTNAMES_H
+#define GRUNTZ_GRUNTZ_ACTNAMES_H
 
 #include <rva.h>
 
-#include <Gruntz/ActRegistry.h>
+#include <Gruntz/ActId.h>
 #include <ZTools/ZDArray.h>
 
 extern zDArray<CString> g_actNames;
@@ -14,4 +14,4 @@ inline const CString& GetAnimationActName(i32 id) {
     return g_actNames[id];
 }
 
-#endif // GRUNTZ_GRUNTZ_TYPEKEYCOLL_H
+#endif // GRUNTZ_GRUNTZ_ACTNAMES_H

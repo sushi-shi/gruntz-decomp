@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_LOGICTYPETABLEINLINE_H
-#define GRUNTZ_LOGICTYPETABLEINLINE_H
+#ifndef GRUNTZ_GRUNTZ_USERLOGICINLINE_H
+#define GRUNTZ_GRUNTZ_USERLOGICINLINE_H
 
 #include <rva.h>
 
@@ -56,4 +56,4 @@ inline void CUserLogic::PostprocessState(char*) {
 RVA(0x00008be0, 0x1)
 inline CWapX::~CWapX() {}
 
-#endif // GRUNTZ_LOGICTYPETABLEINLINE_H
+#endif // GRUNTZ_GRUNTZ_USERLOGICINLINE_H

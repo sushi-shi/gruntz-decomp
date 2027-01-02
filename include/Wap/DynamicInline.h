@@ -13,7 +13,7 @@
 #include <Wwd/AniAdvanceCursor.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/Logic.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/RenderState.h>
 
 RVA(0x0015b2a0, 0xb)

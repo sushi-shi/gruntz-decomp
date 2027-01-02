@@ -4,7 +4,7 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/ActRegistry.h>
+#include <Gruntz/ActId.h>
 #include <Logic/UserLogic.h>
 #include <ZTools/ZDArray.h>
 

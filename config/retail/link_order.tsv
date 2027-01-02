@@ -19,10 +19,10 @@
 # seq	unit	start	end	class	module	n	evidence	notes
 0	actionarea	0x00007c60	0x00008bd0	cmdline	Gruntz	10	thunk(10),xcu:200
 1	actionoptions	0x00009090	0x0000a0ac	cmdline	Gruntz	12	thunk(12),xcu:212
-2	gameobjectlogictypes	0x0000a3b0	0x0000aa92	cmdline	Gruntz	1	thunk(1),xcu:223
+2	addlogics	0x0000a3b0	0x0000aa92	cmdline	Gruntz	1	thunk(1),xcu:223
 3	advancedoptions	0x0000afb0	0x0000b2e5	cmdline	Gruntz	5	thunk(5),xcu:234
 4	ambientsoundmgr	0x0000b5e0	0x0000ce55	cmdline	Gruntz	30	thunk(30),xcu:246
-5	serialobjectfactory	0x0000d170	0x00013cb7	cmdline	Gruntz	246	thunk(246),xcu:257
+5	archive	0x0000d170	0x00013cb7	cmdline	Gruntz	246	thunk(246),xcu:257
 6	attract	0x00013fb0	0x0001481a	cmdline	Gruntz	10	thunk(10),xcu:268
 7	battlezdlg	0x00014b10	0x00017648	cmdline	Gruntz	47	thunk(46),xcu:279
 8	battlezdlgcolors	0x00017930	0x00017d57	cmdline	Gruntz	6	thunk(6),xcu:290

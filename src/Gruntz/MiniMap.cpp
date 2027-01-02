@@ -16,10 +16,10 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntIdentity.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/Play.h>
-#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteTeamColorVariant.h>
 #include <Pix16.h>
 #include <RectMacros.h>

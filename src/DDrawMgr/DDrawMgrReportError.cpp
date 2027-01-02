@@ -2,8 +2,8 @@
 
 #include <rva.h>
 
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DirectDrawMgr.h>
 
 #include <ddraw.h>
 #include <stdio.h>

@@ -7,11 +7,11 @@
 #include <Enums.h>
 #include <Gruntz/ColorTint.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialRefMacros.h>
-#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/StatusBarTabWidgets.h>
 #include <Ints.h>
 #include <Wap/CImage.h>
@@ -19,7 +19,7 @@
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 
 GZ_ENUM_CONST_BEGIN(WellGooFrame)
     WELL_GOO_FRAME_BOTTOM = 2,

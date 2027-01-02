@@ -1,6 +1,0 @@
-#ifndef GRUNTZ_GRUNTZ_COORDNODE_H
-#define GRUNTZ_GRUNTZ_COORDNODE_H
-
-#define UNSET_COORD(dst) (dst) = CPoint(-1, -1)
-
-#endif // GRUNTZ_GRUNTZ_COORDNODE_H

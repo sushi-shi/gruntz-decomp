@@ -10,14 +10,14 @@
 #include <Gruntz/GruntPickupInline.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/SerialImageRefMacros.h>
 #include <Gruntz/SerialRefMacros.h>
-#include <Gruntz/SerialWorkerRefMacros.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wap/ImageSetMgr.h>
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/Plane.h>
 #include <Wwd/WorldMgr.h>

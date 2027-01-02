@@ -4,12 +4,11 @@
 #include <rva.h>
 
 #include <Gruntz/ColorTint.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
+#include <Gruntz/DrawText.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/LevelTimer.h>
 #include <Gruntz/LogicTypeId.h>
@@ -21,6 +20,7 @@
 #include <Gruntz/State.h>
 #include <Gruntz/StatusBarDock.h>
 #include <Gruntz/Timer.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/View.h>
 #include <Gruntz/ViewportResizeMode.h>
 #include <Wap/Wap.h>

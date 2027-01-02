@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_SERIALOBJECTFACTORY_H
-#define GRUNTZ_SERIALOBJECTFACTORY_H
+#ifndef GRUNTZ_GRUNTZ_ARCHIVE_H
+#define GRUNTZ_GRUNTZ_ARCHIVE_H
 
 #include <rva.h>
 
@@ -11,6 +11,7 @@ class CGruntzMgr;
 class CWap;
 class CArchiver;
 
+i32 Archive_Save(CGruntzMgr* gameMgr, const char* name);
 b32 Archive_Load(CGruntzMgr* mgr, const char* path);
 
 b32 __cdecl GameSerializationCallback(
@@ -21,4 +22,6 @@ b32 __cdecl GameSerializationCallback(
     void* payload
 );
 
-#endif // GRUNTZ_SERIALOBJECTFACTORY_H
+extern i32 g_saveGameInfo[0x24];
+
+#endif // GRUNTZ_GRUNTZ_ARCHIVE_H

@@ -11,12 +11,12 @@
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntzMgr.h>
-#include <Gruntz/LogicRecordHandler.h>
-#include <Gruntz/LogicTypeTableInline.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayerSlot.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SerialWorkerRefMacros.h>
+#include <Gruntz/SerialImageRefMacros.h>
+#include <Gruntz/UserLogicInline.h>
 #include <Utils/MapTyped.h>
 #include <Utils/MillisPer.h>
 #include <Wap/CImage.h>
@@ -25,8 +25,8 @@
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgrLookupInline.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 
 #include <string.h>

@@ -41,7 +41,7 @@
 #include <Wap/SoundState.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/TransientDrawList.h>
 #include <Wwd/VirtPage.h>

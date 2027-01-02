@@ -1,15 +1,15 @@
 #include <StdAfx.h>
 
 #include <DDrawMgr/ColorDepth.h>
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DirectDrawMgr.h>
+#include <DDrawMgr/DDrawOffscreenSurface.h>
 #include <DDrawMgr/DirPal.h>
 #include <DDrawMgr/PixelShift.h>
 #include <DDrawMgr/RasterRowOrder.h>
 #include <Enums.h>
 #include <Image/ByteRunEncoding.h>
 #include <Image/FileImageRecords.h>
-#include <Image/Image.h>
 #include <Pix16.h>
 
 #include <ddraw.h>

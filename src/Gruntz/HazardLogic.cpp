@@ -8,9 +8,10 @@
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Enums.h>
 #include <Globals.h>
+#include <Gruntz/ActId.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/AniAdvanceCursorInline.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CardinalDir.h>
@@ -28,7 +29,7 @@
 #include <Gruntz/HazardConstants.h>
 #include <Gruntz/LevelArea.h>
 #include <Gruntz/LightMgr.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/MovingDeathTileId.h>
@@ -38,7 +39,6 @@
 #include <Gruntz/SerialRefLookup.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/TileSnapMacros.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Lith/BDefs.h>
 #include <Logic/UserLogic.h>
 #include <Utils/MapTyped.h>
@@ -51,8 +51,8 @@
 #include <Wap32/TileGeometry.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/RenderStateInline.h>
 #include <Wwd/WorldMgr.h>
 #include <ZTools/BitSet.h>

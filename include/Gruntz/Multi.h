@@ -5,8 +5,8 @@
 
 #include <Enums.h>
 #include <Gruntz/BattlezDifficulty.h>
+#include <Gruntz/DrawText.h>
 #include <Gruntz/GameStateId.h>
-#include <Gruntz/GlyphStringDraw.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/MultiMgr.h>
 #include <Gruntz/Play.h>

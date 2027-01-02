@@ -7,13 +7,13 @@
 
 #include <rva.h>
 
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/ddrawmgr.h>
+#include <DDrawMgr/DDrawOffscreenSurface.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/DirPal.h>
 #include <DDrawMgr/PaletteSize.h>
 #include <DDrawMgr/PixelShift.h>
-#include <Image/Image.h>
 #include <SafeDelete.h>
 #include <Wap/Wap.h>
 

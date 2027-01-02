@@ -4,8 +4,8 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/LevelArea.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Ints.h>
 
 class CGruntzMgr;

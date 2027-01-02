@@ -4,23 +4,23 @@
 
 #include <Gruntz/ActionArea.h>
 
+#include <Gruntz/ActId.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntzStatusBar.h>
 #include <Gruntz/HaznColl.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
-#include <Gruntz/LogicTypeTableInline.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/UserLogicInline.h>
 #include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <ZTools/BitSet.h>
 #include <ZTools/ZDArray.h>
 

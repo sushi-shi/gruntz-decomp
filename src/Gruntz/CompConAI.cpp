@@ -6,6 +6,7 @@
 
 #include <ButeMgr/ButeMgr.h>
 #include <Globals.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/BattlezIntervalMs.h>
@@ -14,7 +15,6 @@
 #include <Gruntz/BrickTileId.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/BrickzLogic.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FortressLogic.h>
@@ -50,7 +50,7 @@
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
-#include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/VisualAndMarkerLogic.h>
 #include <Gruntz/VoiceGroupId.h>
 #include <Gruntz/VoiceMgr.h>
@@ -58,9 +58,9 @@
 #include <Logic/UserLogic.h>
 #include <RectMacros.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrScanInline.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/Plane.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>

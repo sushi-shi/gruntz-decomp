@@ -19,7 +19,7 @@
 #include <Gruntz/SpriteStateFlags.h>
 #include <Wap/CImage.h>
 #include <Ints.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Utils/MapTyped.h>
 #include <Wap/CallbackObject.h>
 #include <Wap/Dynamic.h>
@@ -28,7 +28,7 @@
 #include <Wap32/WapObj.h>
 #include <Wwd/AniInline.h>
 #include <Wwd/AnimationEventCode.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/RenderState.h>
 #include <Wwd/WwdAnimStepMode.h>
 

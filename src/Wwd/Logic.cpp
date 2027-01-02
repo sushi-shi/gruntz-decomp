@@ -7,9 +7,9 @@
 #include <Gruntz/SerialArchive.h>
 #include <Logic/UserLogic.h>
 #include <Wap/Wap.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
-#include <Wwd/FileMem.h>
 
 RVA(0x00164830, 0xec)
 b32 CLogic::Archive(CArchiver* archive, i32 mode, u32 typeId, long object) {

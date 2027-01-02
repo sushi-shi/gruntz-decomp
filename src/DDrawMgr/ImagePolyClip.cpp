@@ -2,8 +2,8 @@
 
 #include <rva.h>
 
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/DirectDrawMgr.h>
 #include <DDrawMgr/WallProject.h>
 #include <Image/PolygonWinding.h>
 #include <Image/RasterVtx.h>

@@ -15,7 +15,7 @@
 #include <Wap/CImageShade.h>
 #include <Wap/ImageSet.h>
 #include <Wap/Wap.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 
 GZ_ENUM_CONST_BEGIN(WarlordHeadFrame)

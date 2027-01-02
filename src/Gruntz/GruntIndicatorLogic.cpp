@@ -6,9 +6,10 @@
 
 #include <Enums.h>
 #include <Globals.h>
+#include <Gruntz/ActId.h>
 #include <Gruntz/ActNameRegistry.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntCellInline.h>
@@ -17,21 +18,20 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/HealthPct.h>
 #include <Gruntz/LightMgr.h>
-#include <Gruntz/LogicRecordHandler.h>
+#include <Gruntz/LogicDispatchMacros.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/PickupType.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SortKeyLayer.h>
 #include <Gruntz/SpriteStateFlags.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Lith/BDefs.h>
 #include <Logic/LogicEventDispatch.h>
 #include <Logic/UserLogic.h>
 #include <Wap/CImage.h>
 #include <Wap/ImageSet.h>
 #include <Wwd/AniAdvanceCursor.h>
-#include <Wwd/FileMem.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/Archiver.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/RenderStateInline.h>
 #include <ZTools/ZDArray.h>
 

@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <DDrawMgr/DirectDrawMgr.h>
+#include <DDrawMgr/DDPalette.h>
 #include <FaderMgr/Fader.h>
 #include <FaderMgr/FaderSubtypes.h>
 #include <Lith/BDefs.h>

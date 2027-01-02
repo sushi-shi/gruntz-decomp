@@ -2,6 +2,7 @@
 
 #include <rva.h>
 
+#include <Gruntz/ActNames.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/Brickz.h>
 #include <Gruntz/CompConAI.h>
@@ -14,7 +15,6 @@
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/MapCellFlags.h>
 #include <Gruntz/ScanGridMacros.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Ints.h>
 #include <Lith/BDefs.h>
 #include <Wap32/TileGeometry.h>

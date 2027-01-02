@@ -10,7 +10,7 @@
 #include <Gruntz/SerialArchive.h>
 #include <Motion/MovingLogicSerial.h>
 #include <Wap/Wap.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/MoveFlags.h>
 #include <Wwd/WorldMgr.h>
 

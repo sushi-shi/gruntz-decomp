@@ -3,8 +3,8 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/DirectDrawMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputMgrPtr.h>
 #include <Enums.h>
@@ -32,6 +32,7 @@
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntDirStatics.h>
 #include <Gruntz/GruntMgr.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntzCommandId.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/GruntzStatusBar.h>
@@ -53,7 +54,6 @@
 #include <Gruntz/SBI_Image.h>
 #include <Gruntz/SbiMenuItemState.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/SpriteStateFlags.h>
 #include <Gruntz/StatsMgr.h>
 #include <Gruntz/StatusBarDock.h>
@@ -87,8 +87,8 @@
 #include <Wap32/Object.h>
 #include <Wap32/ScreenGeometry.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>

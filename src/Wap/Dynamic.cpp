@@ -15,13 +15,13 @@
 #include <Wap/Wap.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/Logic.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/LogicMgrFindInline.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 
 #include <string.h>
 

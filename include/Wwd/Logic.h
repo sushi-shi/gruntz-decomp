@@ -8,7 +8,7 @@
 #include <Ints.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/LogicFlags.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 
 #include <stddef.h>
 

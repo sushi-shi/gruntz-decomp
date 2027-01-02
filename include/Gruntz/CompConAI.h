@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Gruntz/BattlezDifficulty.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MapMgr.h>
@@ -12,6 +11,7 @@
 #include <Gruntz/PlayerSlotId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/Timer.h>
+#include <Gruntz/UnsetCoord.h>
 
 #include <stdlib.h>
 

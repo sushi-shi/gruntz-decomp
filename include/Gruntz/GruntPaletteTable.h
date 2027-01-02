@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_SPRITEREFTABLE_H
-#define GRUNTZ_SPRITEREFTABLE_H
+#ifndef GRUNTZ_GRUNTZ_GRUNTPALETTETABLE_H
+#define GRUNTZ_GRUNTZ_GRUNTPALETTETABLE_H
 
 #include <rva.h>
 
@@ -104,4 +104,4 @@ inline CGruntPaletteTable::~CGruntPaletteTable() {
     Reset();
 }
 
-#endif // GRUNTZ_SPRITEREFTABLE_H
+#endif // GRUNTZ_GRUNTZ_GRUNTPALETTETABLE_H

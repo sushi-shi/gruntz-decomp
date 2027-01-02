@@ -10,7 +10,7 @@
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/QuestLevel.h>
 #include <Gruntz/SerialArchive.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 
 #include <stddef.h>
 

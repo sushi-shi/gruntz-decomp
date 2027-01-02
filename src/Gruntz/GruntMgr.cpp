@@ -10,6 +10,7 @@
 #include <Enums.h>
 #include <Globals.h>
 #include <Gruntz/ActionOptions.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/BlockedMaskPreset.h>
 #include <Gruntz/BrickTileId.h>
@@ -72,7 +73,6 @@
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Lith/BDefs.h>
 #include <Logic/UserLogic.h>
@@ -85,9 +85,9 @@
 #include <Wap/SoundState.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/DynamicMgrLookupInline.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/Logic.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>

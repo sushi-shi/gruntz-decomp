@@ -12,7 +12,7 @@
 #include <Wap/WwdGridIter.h>
 #include <Wap32/Object.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/ObjectActivationGrid.h>
 #include <Wwd/WwdSpatialMgrInline.h>
 

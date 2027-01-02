@@ -3,11 +3,11 @@
 
 #include <rva.h>
 
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/FrameClock.h>
 #include <Gruntz/LogicTypeId.h>
 #include <Gruntz/MotionMgr.h>
 #include <Gruntz/SerialArchive.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Logic/UserLogic.h>
 #include <Wwd/MoveFlags.h>
 #include <Wwd/MoveMode.h>

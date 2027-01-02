@@ -5,7 +5,6 @@
 #include <Gruntz/BattlezRouteMaskPreset.h>
 #include <Gruntz/BattlezTask.h>
 #include <Gruntz/CompConAI.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/Grunt.h>
 #include <Gruntz/GruntAiState.h>
 #include <Gruntz/GruntDirStatics.h>
@@ -15,6 +14,7 @@
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/MapMgr.h>
 #include <Gruntz/PlayerSlot.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Wap32/TileGeometry.h>
 
 #include <math.h>

@@ -5,9 +5,9 @@
 #include <Wwd/DDrawPaletteResource.h>
 
 #include <DDrawMgr/ColorDepth.h>
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDSurface.h>
-#include <DDrawMgr/DirectDrawMgr.h>
 #include <Ints.h>
 #include <Wap/Wap.h>
 #include <Wap32/WapObj.h>

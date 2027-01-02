@@ -15,7 +15,7 @@
 #include <Wap/Wap.h>
 #include <Wap/WapFindInline.h>
 #include <Wwd/Ani.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageInline.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>

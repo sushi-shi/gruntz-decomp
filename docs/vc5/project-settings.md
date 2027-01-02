@@ -223,7 +223,7 @@ both, and not `/Ox`, which holds neither.
   ([what it held](../todos/exact-link.md#source-preludes-and-precompiled-headers)).
   Its order shows where retail keeps functions of several of its headers behind one
   unit: `CSprite`'s class, then `MotionMgr.h`, then `UserLogic.h` (`grunt`; the last two
-  also `serialobjectfactory`).
+  also `archive`).
   Its first lines are the next section's.
 - **`/YX`** for DinMgr2, Dsndmgr, DDrawMgr, NetMgr and the world framework: the inline
   members of each unit's own header classes stand behind its functions, in the

@@ -5,10 +5,10 @@
 #include <Gruntz/GruntDeathType.h>
 #include <Gruntz/GruntMgr.h>
 #include <Gruntz/GruntMovementMacros.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/ObjectCoordInline.h>
-#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Wap32/TileGeometry.h>
 

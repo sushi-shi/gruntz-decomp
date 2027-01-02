@@ -35,7 +35,7 @@
 #include <Wap/Dynamic.h>
 #include <Wwd/DynamicMgrScanInline.h>
 #include <Gruntz/MotionMgr.h>
-#include <Gruntz/LogicTypeTableInline.h>
+#include <Gruntz/UserLogicInline.h>
 #include <Logic/MovingLogic.h>
 #include <Wap/SoundMgr.h>
 #include <Logic/UserLogic.h>

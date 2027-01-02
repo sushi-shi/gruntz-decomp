@@ -23,13 +23,13 @@
 #include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgrLookupInline.h>
 #include <Wwd/DynamicMgrMacros.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/Logic.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/LogicMgrFindInline.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/Plane.h>
 #include <Wwd/RenderState.h>

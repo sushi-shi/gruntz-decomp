@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_GRUNTZ_SERIALWORKERREFMACROS_H
-#define GRUNTZ_GRUNTZ_SERIALWORKERREFMACROS_H
+#ifndef GRUNTZ_GRUNTZ_SERIALIMAGEREFMACROS_H
+#define GRUNTZ_GRUNTZ_SERIALIMAGEREFMACROS_H
 
 #include <Gruntz/SerialArchive.h>
 #include <Gruntz/SerialCounter.h>
@@ -70,4 +70,4 @@
         }                                                                                          \
     } while (0)
 
-#endif // GRUNTZ_GRUNTZ_SERIALWORKERREFMACROS_H
+#endif // GRUNTZ_GRUNTZ_SERIALIMAGEREFMACROS_H

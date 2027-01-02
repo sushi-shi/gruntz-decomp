@@ -2,7 +2,7 @@
 
 #include <rva.h>
 
-#include <Gruntz/GameObjectLogicTypes.h>
+#include <Gruntz/AddLogics.h>
 
 #include <Gruntz/ActionArea.h>
 #include <Gruntz/AmbientSoundMgr.h>

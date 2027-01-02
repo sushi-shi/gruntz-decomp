@@ -3,7 +3,7 @@
 #include <rva.h>
 
 #include <DDrawMgr/ddrawmgr.h>
-#include <Image/Image.h>
+#include <DDrawMgr/DDrawOffscreenSurface.h>
 #include <Ints.h>
 
 #include <ddraw.h>

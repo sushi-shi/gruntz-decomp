@@ -1,5 +1,5 @@
-#ifndef GRUNTZ_CDIRECTDRAWMGR_H
-#define GRUNTZ_CDIRECTDRAWMGR_H
+#ifndef GRUNTZ_DDRAWMGR_DDPALETTE_H
+#define GRUNTZ_DDRAWMGR_DDPALETTE_H
 
 #include <rva.h>
 
@@ -108,4 +108,4 @@ extern CDirectDrawMgr* g_directDrawMgr;
 void BuildColorChannelTables();
 BOOL WINAPI CreateDirectDrawVia(GUID* lpGuid, LPSTR driverDesc, LPSTR driverName, LPVOID context);
 
-#endif // GRUNTZ_CDIRECTDRAWMGR_H
+#endif // GRUNTZ_DDRAWMGR_DDPALETTE_H

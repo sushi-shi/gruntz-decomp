@@ -4,9 +4,9 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
+#include <Gruntz/ActId.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <ZTools/ZDArray.h>
 
 struct CString;

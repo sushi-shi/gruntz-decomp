@@ -14,7 +14,7 @@
 #include <Gruntz/State.h>
 #include <Gruntz/WwdGameReg.h>
 #include <Wap32/TileGeometry.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/WorldMgr.h>
 
 #include <string.h>

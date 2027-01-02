@@ -10,7 +10,7 @@
 #include <Utils/MapTyped.h>
 #include <Wap/AniMgr.h>
 #include <Wap/Wap.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 
 #include <string.h>
 

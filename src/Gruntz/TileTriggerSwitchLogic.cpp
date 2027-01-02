@@ -35,8 +35,8 @@
 #include <Wap/SoundState.h>
 #include <Wap32/CoordUnset.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 

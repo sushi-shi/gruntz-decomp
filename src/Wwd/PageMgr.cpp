@@ -5,8 +5,8 @@
 #include <Wwd/PageMgr.h>
 
 #include <DDrawMgr/ColorDepth.h>
+#include <DDrawMgr/DDPalette.h>
 #include <DDrawMgr/ddrawmgr.h>
-#include <DDrawMgr/DirectDrawMgr.h>
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundDevice.h>
 #include <Dsndmgr/SoundStream.h>
@@ -32,9 +32,9 @@
 #include <Wwd/Ani.h>
 #include <Wwd/AniAdvance.h>
 #include <Wwd/AniAdvanceCursor.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DDrawPaletteRegistry.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/LogicMgr.h>
 #include <Wwd/Plane.h>
 #include <Wwd/TransientDrawList.h>

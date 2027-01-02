@@ -5,7 +5,7 @@
 #include <Wap/WwdGrid.h>
 #include <Wwd/DynamicMgr.h>
 #include <Wwd/Logic.h>
-#include <Wwd/LogicRecordEvent.h>
+#include <Wwd/LogicState.h>
 #include <Wwd/WwdSpatialMgr.h>
 
 inline i32 CWwdSpatialMgr::DeactivateIfOutside(

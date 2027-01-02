@@ -4,12 +4,12 @@
 
 #include <Logic/UserLogic.h>
 
+#include <Gruntz/ActId.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
-#include <Gruntz/ActRegistry.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/TypeKeyColl.h>
 #include <Wap/Dynamic.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <ZTools/PTree.h>
 #include <ZTools/ZDArray.h>
 

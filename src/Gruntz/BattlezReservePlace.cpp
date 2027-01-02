@@ -3,6 +3,7 @@
 #include <rva.h>
 
 #include <ButeMgr/ButeMgr.h>
+#include <Gruntz/ActNames.h>
 #include <Gruntz/ActReg.h>
 #include <Gruntz/BattlezDifficulty.h>
 #include <Gruntz/BattlezRouteMaskPreset.h>
@@ -11,7 +12,6 @@
 #include <Gruntz/Brickz.h>
 #include <Gruntz/BrickzLogic.h>
 #include <Gruntz/CompConAI.h>
-#include <Gruntz/CoordNode.h>
 #include <Gruntz/CoordPool.h>
 #include <Gruntz/EnemyAiType.h>
 #include <Gruntz/FortressLogic.h>
@@ -33,12 +33,12 @@
 #include <Gruntz/TileTriggerLogic.h>
 #include <Gruntz/TileTriggerSwitchLogic.h>
 #include <Gruntz/TriggerMgr.h>
-#include <Gruntz/TypeKeyColl.h>
+#include <Gruntz/UnsetCoord.h>
 #include <Gruntz/VoiceMgr.h>
 #include <Logic/UserLogic.h>
 #include <Wap32/TileGeometry.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/DynamicMgr.h>
-#include <Wwd/FileMem.h>
 #include <Wwd/WorldMgr.h>
 #include <Wwd/WwdFile.h>
 #include <ZTools/BitSet.h>

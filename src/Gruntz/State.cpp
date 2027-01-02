@@ -17,12 +17,12 @@
 #include <Gruntz/GameRegistry.h>
 #include <Gruntz/GameStateId.h>
 #include <Gruntz/GruntDirStatics.h>
+#include <Gruntz/GruntPaletteTable.h>
 #include <Gruntz/GruntzMgr.h>
 #include <Gruntz/Play.h>
 #include <Gruntz/PlayStringId.h>
 #include <Gruntz/PreviewState.h>
 #include <Gruntz/SerialArchive.h>
-#include <Gruntz/SpriteRefTable.h>
 #include <Gruntz/String.h>
 #include <Gruntz/WinMain.h>
 #include <Ints.h>
@@ -34,7 +34,7 @@
 #include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
 #include <Wap32/EngStr.h>
-#include <Wwd/FileMem.h>
+#include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 
