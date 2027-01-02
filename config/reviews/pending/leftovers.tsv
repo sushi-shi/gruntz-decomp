@@ -150,11 +150,6 @@ names	field:CNetPlayerRecord::m_reserved	rename:m_preferredPlayerIndex	the three
 names	class:CInputConfig	keep	gone: it was CControlMgr. Its one member, the InputDeviceSel at 0x14, is CControlMgr::m_deviceSelection, and the two objects stand side by side on the link line
 names	method:CInputConfig::GetInputDeviceName	rename:GetDeviceString	inferred: ?GetDeviceString@CControlMgr@@QAE?AVCString@@H@Z fits the narrow slot of 0x387c0 (0.12%), one of 16 names tried
 names	field:CInputConfig::m_deviceId	rename:m_deviceSelection	the member of CControlMgr at the same offset
-names	method:CAniPlayer::Start	rename:Init	the override of CSBI_ImageSetAni::Init: same parameters, calls the base
-names	method:CAniPlayer::TickToggle	rename:Update	the override of CSBI_ImageSetAni::Update
-names	method:CAniPlayer::RenderCel	rename:Draw	the override of CSBI_ImageSetAni::Draw
-names	method:CAniPlayer::Serialize	rename:Archive	the override of CSBI_ImageSetAni::Archive: same parameters, calls the base
-names	class:CAniPlayer	todo	ours; its four methods are the overrides Init, Update, Draw and Archive, never constructed in any Gruntz build; the class name is not found in 2,200 million (jump-table-names-round2.md)
 names	field:CLightMgr::m_owner	rename:m_flags	the unsigned long behind the manager in Init, always 0: a word of flags, not an owner
 names	field:SaveGameProgress::m_header	rename:m_flags	the record begins as CUserBody does: flags 0, version 1; then the checksum and a zero
 names	class:CRenderState	keep	ours, by what it holds: place, clip rectangle and drawing flags of a thing drawn in a level. No build has an RTTI record or a string for it, and no game function takes one, so the jump table cannot test it
@@ -181,3 +176,6 @@ names	file:ZDVecCtDt.cpp	keep	ours: no surviving library holds this object of zT
 names	file:ZDVecRealloc.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
 names	file:ZVecCtDt.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
 names	file:__ip.cpp	keep	ours: no surviving library holds this object of zTools. The ones that survive have a prefix for the class and a word for the part: ptctdt, ehctdt, ptadd, slprep
+names	field:CGruntPaletteTable::m_spriteMgrHolder	rename:m_world	a CWap, as every other member that points to one is called
+names	method:CUserLogic::LoadGruntTuningConstants	keep	gone: declared, never defined or called
+names	global:g_msgCaption	keep	gone: declared, never defined or used

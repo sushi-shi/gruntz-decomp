@@ -7,12 +7,10 @@
   The source has it. `PopulateInputDeviceCombo` (0x388e0, 1741 to 1746) stands
   behind it in the same file, whose name lies between `ControlMgr` and
   `CreditsState`.
-- **`CAniPlayer`**: its four functions are the overrides `Init`, `Update`, `Draw`
-  and `Archive` of `CSBI_ImageSetAni`, and the source says so now. So the class is
-  the one unknown in four slots of 0.05 to 0.07% (2567 to 2569, 1065 to 1067, 2392
-  to 2393, 3350 to 3351), and a name that fits all four is right. The file stands
-  between `SaveMgr` and `SBI_ImageSet`, and the item kind 10 is free. It shows the
-  first and the last frame of its range in turn.
+- **`CAniPlayer`** is `CSBI_FlashingImageSet` with four overrides, on the lane `names5`
+  (the name from `namesrev-game`). Found here as well: nothing in the six other Gruntz
+  builds calls or points to any of the four. `Init` there tests the base's answer with
+  `== SBICMD_NONE`, which is a plain `!`.
 - **`CMenuTree`**: three narrow slots, of which the destructor's holds nothing but
   the class: `??1X@@QAE@XZ` in 3944 to 3946 (0.07%), `?X@C@@QAEXXZ` for
   `InitializeMembers` in 53 to 54, `?X@@YAHPAVC@@H@Z` for `BuildMainMenu` in 2388 to
