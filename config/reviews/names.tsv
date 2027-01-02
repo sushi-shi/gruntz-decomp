@@ -8261,13 +8261,13 @@ struct:ClipVtx	struct	ClipVtx	include/Image/RasterVtx.h	41	ours			not judged: no
 file:Ints.h	file	Ints.h	include/Ints.h	256	ours				147c9098506d	keep	ours: the integer types of this tree
 typedef:b32	typedef	b32	include/Ints.h	4102	ours				384d2ce2574b	keep	ours: the four-byte boolean of this tree; decorates as int
 typedef:i16	typedef	i16	include/Ints.h	30	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:i32	typedef	i32	include/Ints.h	9657	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
+typedef:i32	typedef	i32	include/Ints.h	9653	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as int
 typedef:i64	typedef	i64	include/Ints.h	11	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:i8	typedef	i8	include/Ints.h	7	ours				384d2ce2574b	keep	ours: integer type of a stated width
-typedef:u16	typedef	u16	include/Ints.h	559	ours				384d2ce2574b	keep	ours: integer type of a stated width
+typedef:u16	typedef	u16	include/Ints.h	566	ours				384d2ce2574b	keep	ours: integer type of a stated width
 typedef:u32	typedef	u32	include/Ints.h	1291	ours				384d2ce2574b	keep	ours: integer type of a stated width; decorates as unsigned int
 typedef:u64	typedef	u64	include/Ints.h	0	ours				384d2ce2574b	keep	ours: integer type of a stated width; no user
-typedef:u8	typedef	u8	include/Ints.h	889	ours				384d2ce2574b	keep	ours: integer type of a stated width
+typedef:u8	typedef	u8	include/Ints.h	890	ours				384d2ce2574b	keep	ours: integer type of a stated width
 file:BDefs.h	file	BDefs.h	include/Lith/BDefs.h	145	ours				f70edb6d4dfd	keep	inferred: SQR and ROUND stand together in the engine's bdefs.h; the case of the name is ours
 macro:DCLAMP	macro	DCLAMP	include/Lith/BDefs.h	1	ours				d98233e542cf	proven	basetypes_de.h of Blood II (1998), word for word
 macro:ROUND	macro	ROUND	include/Lith/BDefs.h	1	lineage	blowfish-authentic-source-layer			8e605e6dbc03	auto:lineage	
