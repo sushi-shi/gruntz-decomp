@@ -53,15 +53,15 @@ b32 CSBI_WarlordHead::SetHeadShading(ShadeMode shadeMode, CShadeTable* shadeTabl
     if (head == NULL) {
         return false;
     }
-    SetImageShadeMode(head, shadeMode);
-    SetImageShadeTable(head, shadeTable);
+    head->SetShadeMode(shadeMode);
+    head->SetShadeTable(shadeTable);
 
     head = m_frameSet->GetAt(WARLORD_HEAD_FRAME_OUT);
     if (head == NULL) {
         return false;
     }
-    SetImageShadeMode(head, shadeMode);
-    SetImageShadeTable(head, shadeTable);
+    head->SetShadeMode(shadeMode);
+    head->SetShadeTable(shadeTable);
     return true;
 }
 

@@ -299,8 +299,7 @@ b32 CGruntzStatusBar::Draw() {
             }
             CImageSet* mainBar = m_world->FindImageSet("GAME_STATUSBAR_MAINBAR");
             if (mainBar) {
-                CImage* mainBarImage =
-                    IMAGE_SET_FRAME_AT_UNCHECKED(mainBar, mainBar->GetMinIndex());
+                CImage* mainBarImage = mainBar->GetFirstFrame();
                 if (mainBarImage) {
                     CPageMgr* displayBuffers = g_pGruntzMgr->World()->GetPageMgr();
                     mainBarImage->RenderFrame(

@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDSurface.h>
+#include <DDrawMgr/ShadeMode.h>
 #include <Ints.h>
 #include <Wap32/WapObj.h>
 
@@ -22,6 +23,7 @@ class CDirectDrawSurface;
 
 class CDDrawShadeBlit;
 
+struct CShadeTable;
 struct PidHeader;
 
 extern b32 g_imagesInSystemMemory;
@@ -87,9 +89,17 @@ public:
         return m_height;
     }
 
+    CPoint GetSize() const {
+        CPoint size(GetWidth(), GetHeight());
+        return size;
+    }
+
     CDDrawShadeBlit* GetShadeBlitter() const {
         return m_shadeBlitter;
     }
+
+    inline void SetShadeMode(ShadeMode mode);
+    inline void SetShadeTable(CShadeTable* shadeTable);
 
     const i32& GetAnchorX() const {
         return m_anchorX;

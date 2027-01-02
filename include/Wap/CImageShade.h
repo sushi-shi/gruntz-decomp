@@ -6,15 +6,15 @@
 
 #include <stddef.h>
 
-inline void SetImageShadeMode(CImage* image, ShadeMode mode) {
-    if (image->GetShadeBlitter() != NULL) {
-        image->GetShadeBlitter()->Select(mode, NULL);
+inline void CImage::SetShadeMode(ShadeMode mode) {
+    if (m_shadeBlitter != NULL) {
+        m_shadeBlitter->Select(mode, NULL);
     }
 }
 
-inline void SetImageShadeTable(CImage* image, CShadeTable* shadeTable) {
-    if (shadeTable != NULL && image->GetShadeBlitter() != NULL) {
-        image->GetShadeBlitter()->m_shadeTable = shadeTable;
+inline void CImage::SetShadeTable(CShadeTable* shadeTable) {
+    if (shadeTable != NULL && m_shadeBlitter != NULL) {
+        m_shadeBlitter->m_shadeTable = shadeTable;
     }
 }
 

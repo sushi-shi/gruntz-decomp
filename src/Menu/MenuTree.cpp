@@ -207,8 +207,7 @@ b32 CMenuTree::ConfigureLeftCursorAnimation(
     if (!m_leftCursorFrames) {
         return false;
     }
-    m_leftCursorFrame =
-        IMAGE_SET_FRAME_AT_UNCHECKED(m_leftCursorFrames, m_leftCursorFrames->GetMinIndex());
+    m_leftCursorFrame = m_leftCursorFrames->GetFirstFrame();
     m_leftCursorFrameIndex = m_leftCursorFrames->GetMinIndex();
     m_leftCursorFramePeriodMs = framePeriodMs;
     m_leftCursorFrameTimerMs = framePeriodMs;
@@ -229,8 +228,7 @@ b32 CMenuTree::ConfigureRightCursorAnimation(
     if (!m_rightCursorFrames) {
         return false;
     }
-    m_rightCursorFrame =
-        IMAGE_SET_FRAME_AT_UNCHECKED(m_rightCursorFrames, m_rightCursorFrames->GetMinIndex());
+    m_rightCursorFrame = m_rightCursorFrames->GetFirstFrame();
     m_rightCursorFrameIndex = m_rightCursorFrames->GetMinIndex();
     m_rightCursorFramePeriodMs = framePeriodMs;
     m_rightCursorFrameTimerMs = framePeriodMs;
@@ -248,10 +246,7 @@ b32 CMenuTree::UpdateCursorAnimations(u32 deltaMs) {
             m_leftCursorFrameIndex++;
             m_leftCursorFrame = m_leftCursorFrames->GetAt(m_leftCursorFrameIndex);
             if (!m_leftCursorFrame) {
-                m_leftCursorFrame = IMAGE_SET_FRAME_AT_UNCHECKED(
-                    m_leftCursorFrames,
-                    m_leftCursorFrames->GetMinIndex()
-                );
+                m_leftCursorFrame = m_leftCursorFrames->GetFirstFrame();
                 m_leftCursorFrameIndex = m_leftCursorFrames->GetMinIndex();
             }
         }
@@ -264,10 +259,7 @@ b32 CMenuTree::UpdateCursorAnimations(u32 deltaMs) {
             m_rightCursorFrameIndex++;
             m_rightCursorFrame = m_rightCursorFrames->GetAt(m_rightCursorFrameIndex);
             if (!m_rightCursorFrame) {
-                m_rightCursorFrame = IMAGE_SET_FRAME_AT_UNCHECKED(
-                    m_rightCursorFrames,
-                    m_rightCursorFrames->GetMinIndex()
-                );
+                m_rightCursorFrame = m_rightCursorFrames->GetFirstFrame();
                 m_rightCursorFrameIndex = m_rightCursorFrames->GetMinIndex();
             }
         }

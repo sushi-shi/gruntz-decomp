@@ -10,8 +10,6 @@
 
 #include <stddef.h>
 
-static const i32 s_codeOffset = 0x3d;
-
 RVA(0x00022ad0, 0x1f)
 b32 CCheatMgr::Init(HWND commandWindow) {
     m_commandWindow = commandWindow;
@@ -54,8 +52,6 @@ b32 CCheatMgr::SetCheat(const char* code, u32 commandId, unsigned long flags) {
     return true;
 }
 
-// The codes are stored as CheckCode compares them: in capitals, with s_codeOffset added
-// to each letter.
 RVA(0x00022c80, 0x173)
 void CCheatMgr::SetDefaultCheats() {
     // MPFPS, MPPOS, MPOBJECTS, MPNOINFO, MPSTOPWATCH
@@ -120,7 +116,7 @@ RVA(0x00023090, 0xfc)
 b32 CCheatMgr::TryCheat(CString code) {
     code.MakeUpper();
     for (i32 i = 0; i < code.GetLength(); i++) {
-        code.SetAt(i, static_cast<char>(code[i] + s_codeOffset));
+        code.SetAt(i, static_cast<char>(code[i] + CHEAT_CODE_SHIFT));
     }
 
     CheatEntry* entry = FindCheat(code);

@@ -153,13 +153,13 @@ b32 CGruntzChatBox::Draw(CVirtPage* target) {
     }
 
     if (m_layout == CHATBOX_WITH_HIDDEN_STATUSBAR) {
-        CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, imageSet->GetMaxIndex());
+        CImage* frame = imageSet->GetLastFrame();
         if (!frame) {
             return false;
         }
         frame->RenderFrame(target, m_originX + 320, m_originY + 32, IDX(SPRITE_STATE_NONE));
     } else {
-        CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, imageSet->GetMinIndex());
+        CImage* frame = imageSet->GetFirstFrame();
         if (!frame) {
             return false;
         }

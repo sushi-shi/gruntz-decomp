@@ -559,7 +559,6 @@ GZ_ENUM_CONST_END(SecretLevel)
 
 b32 LayerBlitFrame(CWap* surfaceMgr, CImage* src, i32 x, i32 y, b32 useFront, b32 useColorKey);
 i32 InitLevel(i32 levelIndex);
-void ActiveWait(u32 ms);
 
 inline CPlay::CPlay() {
     m_returnToMenuOnComplete = false;

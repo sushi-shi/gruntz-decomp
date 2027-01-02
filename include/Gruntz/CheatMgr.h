@@ -12,6 +12,12 @@ GZ_ENUM_CONST_BEGIN(CheatEntryFlags)
     CHEAT_ENTRY_NON_CHEAT = 0x1
 GZ_ENUM_CONST_END(CheatEntryFlags)
 
+// The codes are stored as CCheatMgr::TryCheat compares them: in capitals, with this added to
+// each letter.
+GZ_ENUM_CONST_BEGIN(CheatCodeLayout)
+    CHEAT_CODE_SHIFT = 61
+GZ_ENUM_CONST_END(CheatCodeLayout)
+
 struct CheatEntry {
     i32 m_commandId;
     i32 m_flags;

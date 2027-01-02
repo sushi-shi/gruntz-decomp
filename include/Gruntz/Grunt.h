@@ -26,6 +26,7 @@
 #include <Gruntz/SerialCounter.h>
 #include <Gruntz/SerialRecords.h>
 #include <Gruntz/SortKeyLayer.h>
+#include <Gruntz/SpellId.h>
 #include <Gruntz/String.h>
 #include <Gruntz/Timer.h>
 #include <Gruntz/UnsetCoord.h>
@@ -329,7 +330,7 @@ public:
     void SetWarpstoneAnchorIndex(i32 warpstoneAnchorIndex) {
         m_warpstoneAnchorIndex = warpstoneAnchorIndex;
     }
-    i32 GetScrollSpell() const {
+    SpellId GetScrollSpell() const {
         return m_scrollSpell;
     }
     void SetAttackWindupActive(b32 attackWindupActive) {
@@ -870,10 +871,10 @@ public:
     b32 m_deathAnimStarted;
     b32 m_unregisteredFromBoard;
     i32 m_killerPlayerIndex;
-    i32 m_wandSpellOverride;
+    SpellId m_wandSpellOverride;
     i32 m_powerupDuration;
-    i32 m_scrollSpell;
-    i32 m_activeSpell;
+    SpellId m_scrollSpell;
+    SpellId m_activeSpell;
     i32 m_coordRetryCount;
     u32 m_toyTileIndex;
     i32 m_warpstoneAnchorIndex;

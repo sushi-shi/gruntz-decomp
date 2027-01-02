@@ -34,6 +34,7 @@
 #include <Wap/ImageSetMgr.h>
 #include <Wap/SoundMgr.h>
 #include <Wap/Wap.h>
+#include <Wap32/DebugTiming.h>
 #include <Wap32/EngStr.h>
 #include <Wwd/Archiver.h>
 #include <Wwd/PageMgr.h>

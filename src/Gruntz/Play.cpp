@@ -8,6 +8,7 @@
 #include <DDrawMgr/DDSurface.h>
 #include <DDrawMgr/DDSurfaceCaps.h>
 #include <DDrawMgr/DDPalette.h>
+#include <Wap32/DebugTiming.h>
 #include <Wwd/DynamicMgr.h>
 #include <DinMgr2/DirectInputMgr.h>
 #include <DinMgr2/InputMgrPtr.h>
@@ -3353,8 +3354,7 @@ b32 CPlay::UpdateCursor(unsigned long elapsedMs) {
         m_cursorFrameIndex++;
         m_cursorImage = m_cursorSprite->GetAt(m_cursorFrameIndex);
         if (m_cursorImage == NULL) {
-            m_cursorImage =
-                IMAGE_SET_FRAME_AT_UNCHECKED(m_cursorSprite, m_cursorSprite->GetMinIndex());
+            m_cursorImage = m_cursorSprite->GetFirstFrame();
             m_cursorFrameIndex = m_cursorSprite->GetMinIndex();
         }
     }

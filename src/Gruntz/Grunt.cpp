@@ -1342,9 +1342,9 @@ b32 CGrunt::Init(
     m_toyTileIndex = 0;
     m_pendingPickupType = PICKUP_INVALID;
     m_coordRetryCount = 0;
-    m_scrollSpell = IDX(SPELL_RANDOM);
-    m_wandSpellOverride = IDX(SPELL_RANDOM);
-    m_activeSpell = IDX(SPELL_RANDOM);
+    m_scrollSpell = SPELL_RANDOM;
+    m_wandSpellOverride = SPELL_RANDOM;
+    m_activeSpell = SPELL_RANDOM;
     m_helpMessageId = 0;
     m_brickPickupType = PICKUP_BROWNBRICK;
     m_playerIndex = playerIndex;
@@ -1820,7 +1820,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             ResetBlockedMask();
             BlockQuestzExitArea(this);
             m_passableMask = 0;
-            m_activeSpell = scrollSpell;
+            m_activeSpell = static_cast<SpellId>(scrollSpell);
             m_animSetName = "SCROLLGRUNT";
             if (GetAnimationActName() == "D") {
                 SnapGrunt(false);

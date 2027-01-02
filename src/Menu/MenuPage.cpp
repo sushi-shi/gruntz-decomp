@@ -261,8 +261,7 @@ b32 CMenuPage::Draw(CVirtPage* target) {
     i32 centerX = m_bounds.left + (m_bounds.right - m_bounds.left + 1) / 2 + m_contentOffsetX;
     i32 drawY = m_bounds.top + m_contentOffsetY;
     if (m_headerFrames) {
-        CImage* headerFrame =
-            IMAGE_SET_FRAME_AT_UNCHECKED(m_headerFrames, m_headerFrames->GetMinIndex());
+        CImage* headerFrame = m_headerFrames->GetFirstFrame();
         if (headerFrame) {
             drawY += headerFrame->GetAnchorY();
             headerFrame->RenderFrame(target, centerX, drawY, IDX(SPRITE_STATE_NONE));
@@ -428,8 +427,7 @@ b32 CMenuPage::DrawMultiColumn(CVirtPage* target) {
     i32 centerX = m_bounds.left + (m_bounds.right - m_bounds.left + 1) / 2 + m_contentOffsetX;
     i32 drawY = m_bounds.top + m_contentOffsetY;
     if (m_headerFrames) {
-        CImage* headerFrame =
-            IMAGE_SET_FRAME_AT_UNCHECKED(m_headerFrames, m_headerFrames->GetMinIndex());
+        CImage* headerFrame = m_headerFrames->GetFirstFrame();
         if (headerFrame) {
             drawY += headerFrame->GetAnchorY();
             headerFrame->RenderFrame(target, centerX, drawY, IDX(SPRITE_STATE_NONE));

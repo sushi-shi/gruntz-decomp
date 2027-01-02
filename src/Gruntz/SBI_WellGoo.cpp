@@ -66,8 +66,8 @@ b32 CSBI_WellGoo::Init(
     if (m_frame == NULL) {
         return false;
     }
-    SetImageShadeMode(m_frame, SHADE_PAL_16);
-    SetImageShadeTable(m_frame, shadeTable);
+    m_frame->SetShadeMode(SHADE_PAL_16);
+    m_frame->SetShadeTable(shadeTable);
     m_fillBlitter = m_frame->GetShadeBlitter();
     if (m_fillBlitter == NULL) {
         return false;
@@ -77,13 +77,13 @@ b32 CSBI_WellGoo::Init(
     if (m_bottomImage == NULL) {
         return false;
     }
-    SetImageShadeMode(m_bottomImage, SHADE_PAL_16);
-    SetImageShadeTable(m_bottomImage, shadeTable);
+    m_bottomImage->SetShadeMode(SHADE_PAL_16);
+    m_bottomImage->SetShadeTable(shadeTable);
 
     m_topImage = m_world->FindFrame(key, WELL_GOO_FRAME_TOP);
     if (m_topImage != NULL) {
-        SetImageShadeMode(m_topImage, SHADE_PAL_16);
-        SetImageShadeTable(m_topImage, shadeTable);
+        m_topImage->SetShadeMode(SHADE_PAL_16);
+        m_topImage->SetShadeTable(shadeTable);
 
         ::SetRect(&rc, 0, 0, m_frame->GetWidth() - 1, m_frame->GetHeight() - 1);
         m_fillSourceRect = rc;
@@ -177,12 +177,12 @@ b32 CSBI_WellGoo::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload) {
             if (shadeTable == NULL) {
                 shadeTable = g_pGruntzMgr->GruntPalettes()->GetShadeTable(IDX(TINT_GREEN), false);
             }
-            SetImageShadeMode(m_frame, SHADE_PAL_16);
-            SetImageShadeTable(m_frame, shadeTable);
-            SetImageShadeMode(m_bottomImage, SHADE_PAL_16);
-            SetImageShadeTable(m_bottomImage, shadeTable);
-            SetImageShadeMode(m_topImage, SHADE_PAL_16);
-            SetImageShadeTable(m_topImage, shadeTable);
+            m_frame->SetShadeMode(SHADE_PAL_16);
+            m_frame->SetShadeTable(shadeTable);
+            m_bottomImage->SetShadeMode(SHADE_PAL_16);
+            m_bottomImage->SetShadeTable(shadeTable);
+            m_topImage->SetShadeMode(SHADE_PAL_16);
+            m_topImage->SetShadeTable(shadeTable);
             break;
         }
     }

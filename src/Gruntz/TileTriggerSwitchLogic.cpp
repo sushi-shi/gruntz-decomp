@@ -71,7 +71,7 @@ b32 CTileTriggerSwitchLogic::Init(
     m_cellKey = cellKey;
     m_owner = owner;
     m_damageParam = damageParam;
-    m_requiredPickupType = requiredPickupType;
+    m_requiredPickupType = static_cast<PickupType>(requiredPickupType);
     m_unusedZero = 0;
     m_active = active;
     m_initialized = true;

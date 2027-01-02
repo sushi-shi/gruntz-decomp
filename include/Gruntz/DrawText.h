@@ -6,8 +6,6 @@
 class CWap;
 class CDirectDrawSurface;
 class CString;
-struct tagRECT;
-typedef tagRECT RECT;
 
 b32 DrawTextToOverlaySurface(
     CWap* surfaceMgr,

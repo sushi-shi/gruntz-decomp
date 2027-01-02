@@ -254,7 +254,7 @@ public:
     i32 m_colorIndex;
 };
 
-i32 IsPuddleAt(i32 col, i32 row);
+b32 IsPuddleAt(i32 tileX, i32 tileY);
 
 GZ_ENUM_BEGIN(TeleporterKind)
     TELEPORTER_NORMAL = 0,

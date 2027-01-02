@@ -919,11 +919,11 @@ b32 CGruntMgr::StepOnTile(CGrunt* g, CPoint px) {
                 );
                 return false;
             }
-            if (sw->GetRequiredPickupType() == IDX(PICKUP_NONE)) {
+            if (sw->GetRequiredPickupType() == PICKUP_NONE) {
                 sw->SetDown();
             } else {
-                if (sw->GetRequiredPickupType() == IDX(ACTIVE_OR_SAVED_TOOL(g))
-                    || sw->GetRequiredPickupType() == IDX(g->GetCarriedToyType())) {
+                if (sw->GetRequiredPickupType() == ACTIVE_OR_SAVED_TOOL(g)
+                    || sw->GetRequiredPickupType() == g->GetCarriedToyType()) {
                     sw->SetDown();
                 } else {
                     g->PlayVoiceInView(VOICE_CHECKPOINT_BAD);
@@ -1337,7 +1337,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
         PickupType kind = grunt->GetCarriedToyType();
         i32 scrollSpell = 0;
         if (kind == PICKUP_SCROLL) {
-            scrollSpell = grunt->GetScrollSpell();
+            scrollSpell = IDX(grunt->GetScrollSpell());
         }
         if (SpawnToyBox(destination.x, destination.y, playerIndex, kind, scrollSpell) == false) {
             return UNIT_ACTION_REFUSED;
@@ -1370,7 +1370,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
 
     scrollSpell = 0;
     if (grunt->GetCarriedToyType() == PICKUP_SCROLL) {
-        scrollSpell = grunt->GetScrollSpell();
+        scrollSpell = IDX(grunt->GetScrollSpell());
     }
     grunt->TurnToFace(destination.x, destination.y);
     grunt->SetAttackQueued(false);

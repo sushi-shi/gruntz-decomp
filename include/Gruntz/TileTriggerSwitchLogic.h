@@ -75,7 +75,7 @@ public:
         m_owner = owner;
     }
 
-    i32 GetRequiredPickupType() const {
+    PickupType GetRequiredPickupType() const {
         return m_requiredPickupType;
     }
 
@@ -101,7 +101,7 @@ public:
     b32 m_initialized;
 
     CTriggerMgr* m_owner;
-    i32 m_requiredPickupType;
+    PickupType m_requiredPickupType;
     i32 m_linkedSwitchKeys[TILE_TRIGGER_SWITCH_MAX];
 };
 

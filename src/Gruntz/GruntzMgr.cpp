@@ -3609,8 +3609,8 @@ b32 CGruntzMgr::DoMonolithLogoCheat() {
     if (set == NULL) {
         return false;
     }
+    CImage* frame = set->GetFirstFrame();
     i32 frameIndex = set->GetMinIndex();
-    CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(set, frameIndex);
     if (frame == NULL) {
         return false;
     }
@@ -3689,7 +3689,7 @@ b32 CGruntzMgr::SetTreasureImage(CImageSet* devHeads, const char* treasureKey, i
     if (devHeads && treasureKey) {
         CImageSet* treasure = World()->FindImageSet(treasureKey);
         if (treasure) {
-            CImage* dst = IMAGE_SET_FRAME_AT_UNCHECKED(treasure, treasure->GetMinIndex());
+            CImage* dst = treasure->GetFirstFrame();
             if (dst) {
                 CImage* src = devHeads->GetAt(headIndex);
                 if (src) {
@@ -3733,7 +3733,7 @@ void CGruntzMgr::DoSpookyGruntz() {
     if (m_curState && m_curState->GetType() == GAMESTATE_PLAY && m_world) {
         CImageSet* set = World()->FindImageSet("Gruntz");
         if (set) {
-            CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(set, set->GetMinIndex());
+            CImage* frame = set->GetFirstFrame();
             if (frame) {
                 CDDrawShadeBlit* blitter = frame->GetShadeBlitter();
                 if (blitter) {
@@ -3759,7 +3759,7 @@ void CGruntzMgr::DoShadowGruntz() {
     if (m_curState && m_curState->GetType() == GAMESTATE_PLAY && m_world) {
         CImageSet* set = World()->FindImageSet("Gruntz");
         if (set) {
-            CImage* frame = IMAGE_SET_FRAME_AT_UNCHECKED(set, set->GetMinIndex());
+            CImage* frame = set->GetFirstFrame();
             if (frame) {
                 CDDrawShadeBlit* blitter = frame->GetShadeBlitter();
                 if (blitter) {

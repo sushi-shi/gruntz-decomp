@@ -79,7 +79,7 @@ b32 CSBI_MenuItem::SetImage(const char* key, i32 frameIndex) {
     }
 
     if (frameIndex == SBI_DEFAULT) {
-        SetFrame(IMAGE_SET_FRAME_AT_UNCHECKED(frames, frames->GetMinIndex()));
+        SetFrame(frames->GetFirstFrame());
     } else {
         SetFrame(frames->GetAt(frameIndex));
     }

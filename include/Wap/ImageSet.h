@@ -88,6 +88,14 @@ public:
         return static_cast<CImage*>(m_frames.GetAt(index));
     }
 
+    CImage* GetFirstFrame() {
+        return static_cast<CImage*>(m_frames.GetAt(m_minIndex));
+    }
+
+    CImage* GetLastFrame() {
+        return static_cast<CImage*>(m_frames.GetAt(m_maxIndex));
+    }
+
     CWap* Owner() const {
         return GetWorld();
     }
@@ -112,9 +120,5 @@ inline i32 CImageSet::SetName(const char* src) {
     m_name[0x3f] = 0;
     return 1;
 }
-
-// Caller-shape fallbacks for sites where VC5 cannot preserve the GetAt expansion.
-#define IMAGE_SET_FRAME_AT_UNCHECKED(imageSet, index)                                              \
-    static_cast<CImage*>(imageSet->m_frames.GetAt(index))
 
 #endif // GRUNTZ_WAP_IMAGESET_H

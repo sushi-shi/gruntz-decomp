@@ -1543,19 +1543,19 @@ i32 CGrunt::SetUsingToy(b32 walking, b32 commit) {
 
             i32 firstVoice =
                 toyPose != IDX(GRUNT_TOY1) ? VOICE_SCROLLSPELL_FREEZE2 : VOICE_SCROLLSPELL_FREEZE;
-            i32 activeSpell = m_activeSpell;
-            if (activeSpell != IDX(SPELL_RANDOM)) {
-                firstVoice += activeSpell - IDX(SPELL_FREEZE);
+            SpellId activeSpell = m_activeSpell;
+            if (activeSpell != SPELL_RANDOM) {
+                firstVoice += IDX(activeSpell) - IDX(SPELL_FREEZE);
                 PlayVoiceInView(firstVoice);
             } else {
-                if (m_scrollSpell == IDX(SPELL_RANDOM)) {
+                if (m_scrollSpell == SPELL_RANDOM) {
                     i32 spellCount = SPELL_COUNT_QUESTZ;
                     if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
                         spellCount = SPELL_COUNT_BATTLEZ;
                     }
-                    m_scrollSpell = GetRandom(IDX(SPELL_FREEZE), spellCount);
+                    m_scrollSpell = static_cast<SpellId>(GetRandom(IDX(SPELL_FREEZE), spellCount));
                 }
-                i32 voiceGroup = firstVoice + m_scrollSpell - IDX(SPELL_FREEZE);
+                i32 voiceGroup = firstVoice + IDX(m_scrollSpell) - IDX(SPELL_FREEZE);
                 PlayVoiceInView(voiceGroup);
             }
             return 0;
@@ -2226,17 +2226,17 @@ i32 CGrunt::SetUsingItem(i32 tileX, i32 tileY) {
         }
 
         m_activeSpell = m_wandSpellOverride;
-        if (m_activeSpell == IDX(SPELL_RANDOM)) {
+        if (m_activeSpell == SPELL_RANDOM) {
             i32 spellCount = SPELL_COUNT_QUESTZ;
             if (g_pGruntzMgr->GetGameMode() != GAMEMODE_QUESTZ) {
                 spellCount = SPELL_COUNT_BATTLEZ;
             }
-            m_activeSpell = GetRandom(IDX(SPELL_FREEZE), spellCount);
+            m_activeSpell = static_cast<SpellId>(GetRandom(IDX(SPELL_FREEZE), spellCount));
         }
 
         g_pGruntzMgr->PlayVoiceAt(
             this,
-            firstVoice + m_activeSpell - IDX(SPELL_FREEZE),
+            firstVoice + IDX(m_activeSpell) - IDX(SPELL_FREEZE),
             m_object->m_screenX,
             m_object->m_screenY
         );
@@ -2274,7 +2274,7 @@ i32 CGrunt::UsingItem() {
                 ShowStaminaSprite();
             }
             if (m_activePickupType == PICKUP_WAND) {
-                CastRandomSpell(m_activeSpell);
+                CastRandomSpell(IDX(m_activeSpell));
                 i32 health = m_health - g_ButeMgr.GetInt("WANDGRUNT", "HealthLoss", 25);
                 m_health = Max(0, health);
                 if (m_health <= 0) {
@@ -2482,7 +2482,7 @@ b32 CGrunt::SetAcquireItem(
             break;
         case PICKUP_WAND:
             PICKUP("GRUNTZ_PICKUPS_WAND", VOICE_PICKUPZ_WAND);
-            m_wandSpellOverride = pickupParam;
+            m_wandSpellOverride = static_cast<SpellId>(pickupParam);
             break;
         case PICKUP_WARPSTONE:
             PICKUP("GRUNTZ_PICKUPS_WARPSTONE", VOICE_PICKUPZ_WARPSTONE);
@@ -2516,7 +2516,7 @@ b32 CGrunt::SetAcquireItem(
             break;
         case PICKUP_SCROLL:
             PICKUP("GRUNTZ_PICKUPS_SCROLL", VOICE_PICKUPZ_SCROLL);
-            m_scrollSpell = pickupParam;
+            m_scrollSpell = static_cast<SpellId>(pickupParam);
             break;
         case PICKUP_SQUEAKTOY:
             PICKUP("GRUNTZ_PICKUPS_SQUEAKTOY", VOICE_PICKUPZ_SQUEAKTOY);
@@ -3149,10 +3149,10 @@ i32 CGrunt::UsingScroll() {
         SetToyBreakPose();
 
         m_toyBreakStarted = true;
-        if (m_activeSpell != IDX(SPELL_RANDOM)) {
-            CastRandomSpell(m_activeSpell);
+        if (m_activeSpell != SPELL_RANDOM) {
+            CastRandomSpell(IDX(m_activeSpell));
         } else {
-            CastRandomSpell(m_scrollSpell);
+            CastRandomSpell(IDX(m_scrollSpell));
         }
         return 0;
     }
