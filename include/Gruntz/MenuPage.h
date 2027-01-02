@@ -4,9 +4,9 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/AnimatedMenuItem.h>
 #include <Gruntz/MenuItemState.h>
 #include <Ints.h>
+#include <Menu/AnimatedMenuItem.h>
 #include <Menu/MenuItem.h>
 
 class CWap;
