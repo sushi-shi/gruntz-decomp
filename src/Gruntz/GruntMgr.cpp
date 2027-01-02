@@ -1151,7 +1151,7 @@ i32 CGruntMgr::UseTool(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     i32 argTileY = worldY >> TILE_SHIFT_PX;
     i32 cellTileX = grunt->TilePx().x >> TILE_SHIFT_PX;
     i32 cellTileY = grunt->TilePx().y >> TILE_SHIFT_PX;
-    if (!IsGruntAtSavedScreenPos(grunt)) {
+    if (!grunt->IsAtSavedScreenPos()) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
     {
@@ -1308,7 +1308,7 @@ i32 CGruntMgr::UseToy(i32 playerIndex, i32 unitIndex, i32 worldX, i32 worldY) {
     i32 argTileY = worldY >> TILE_SHIFT_PX;
     i32 cellTileX = grunt->TilePx().x >> TILE_SHIFT_PX;
     i32 cellTileY = grunt->TilePx().y >> TILE_SHIFT_PX;
-    if (!IsGruntAtSavedScreenPos(grunt)) {
+    if (!grunt->IsAtSavedScreenPos()) {
         return UNIT_ACTION_OUT_OF_RANGE;
     }
 

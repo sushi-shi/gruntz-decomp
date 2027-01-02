@@ -414,6 +414,28 @@ public:
         return GetPos();
     }
 
+    CPoint GetScreenTile() {
+        i32 x = m_object->m_screenX;
+        i32 y = m_object->m_screenY;
+        CPoint tile(x, y);
+        ScreenTile(&tile);
+        return tile;
+    }
+
+    CPoint RandomExtentPoint(i32& spanX, i32& spanY) {
+        CDynamic* object = m_object;
+        spanX = abs(object->m_moveRect.right - object->m_moveRect.left);
+        spanY = abs(object->m_moveRect.bottom - object->m_moveRect.top);
+        CPoint point(object->m_moveRect.left, object->m_moveRect.top);
+        if (spanX != 0) {
+            point.x += rand() % spanX;
+        }
+        if (spanY != 0) {
+            point.y += rand() % spanY;
+        }
+        return point;
+    }
+
     RVA(0x000759e0, 0x18)
     CPoint GetFinalDestination() {
         return m_destinationPx;

@@ -18,7 +18,6 @@
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
-#include <Gruntz/GruntRandomPointMacros.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntzMapMgr.h>
 #include <Gruntz/GruntzMgr.h>
@@ -57,8 +56,9 @@ b32 CGrunt::UpdateWandz() {
             if (m_idleVariantActive == false && m_hasExtent != false
                 && static_cast<u32>(GetDwell()) > DWELL_WANDER_MS) {
                 if (IsArrivalRerollPending()) {
-                    CDynamic* object = m_object;
-                    SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
+                    i32 spanX;
+                    i32 spanY;
+                    CPoint destination = RandomExtentPoint(spanX, spanY);
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
                         MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
                     }
@@ -89,7 +89,7 @@ b32 CGrunt::UpdateWandz() {
                             target->GetSpriteObject()->m_screenX,
                             target->GetSpriteObject()->m_screenY
                         )
-                        && IsGruntAtSavedScreenPos(target)) {
+                        && target->IsAtSavedScreenPos()) {
                         ATTACK_GRUNT(target);
                         m_aiState = AISTATE_ATTACK;
                     }
@@ -116,7 +116,7 @@ b32 CGrunt::UpdateWandz() {
                         target->GetSpriteObject()->m_screenX,
                         target->GetSpriteObject()->m_screenY
                     )
-                    && IsGruntAtSavedScreenPos(target)) {
+                    && target->IsAtSavedScreenPos()) {
                     ATTACK_GRUNT(target);
                 } else {
                     PlayVoiceInView(VOICE_ENEMYDETECT);

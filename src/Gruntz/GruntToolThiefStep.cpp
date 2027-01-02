@@ -106,7 +106,7 @@ b32 CGrunt::UpdateToolThief() {
         m_defenderPx = m_tilePx;
         if (enemy != NULL
             && IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-            if (m_inCombat == false && m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
+            if (m_inCombat == false && m_stamina >= STAMINA_FULL && enemy->IsAtSavedScreenPos()
                 && IsPtInToolAA(
                     enemy->GetSpriteObject()->m_screenX,
                     enemy->GetSpriteObject()->m_screenY
@@ -114,7 +114,7 @@ b32 CGrunt::UpdateToolThief() {
                 ATTACK_GRUNT(enemy);
             }
             if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-                CPoint targetTile = ScreenTile(enemy);
+                CPoint targetTile = enemy->GetScreenTile();
                 if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                     if (m_enemyDetectVoicePending != false) {
                         PlayVoiceInView(VOICE_ENEMYDETECT);
@@ -161,8 +161,9 @@ b32 CGrunt::UpdateToolThief() {
             }
             if (bestUnit != TM_UNIT_NONE) {
                 m_arrivalCell.x = bestUnit;
-                CPoint targetTile =
-                    ScreenTile(g_pGruntzMgr->GetGruntMgr()->UnitAt(IDX(PLAYER_SLOT_0), bestUnit));
+                CPoint targetTile = g_pGruntzMgr->GetGruntMgr()
+                                        ->UnitAt(IDX(PLAYER_SLOT_0), bestUnit)
+                                        ->GetScreenTile();
                 if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);
                 }

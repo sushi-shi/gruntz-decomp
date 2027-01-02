@@ -174,7 +174,7 @@ b32 CCompConAI::TrackAssignedEnemy(CGrunt* unit) {
         if (static_cast<u32>(unit->GetDwell()) > DWELL_REPATH_MS && unit->CoordsEmpty()) {
             i32 flags = unit->GetRouteBlockedMask();
             unit->SetRoutePassableMask(BATTLEZ_ROUTE_BREAKABLE_HOLEZ_SWITCHED_BRICKZ);
-            CPoint tile = ScreenTile(target);
+            CPoint tile = target->GetScreenTile();
             unit->MoveToTile(tile.x, tile.y, 0, flags, false, unit->GetRoutePassableMask());
             unit->ResetDwell();
         }
@@ -261,8 +261,8 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
                     unit->SetDefenderPosition(CPoint(COORD_NONE, COORD_NONE));
                     return true;
                 }
-                i32 dx = abs(defender.x - ScreenTile(unit).x);
-                i32 dy = abs(defender.y - ScreenTile(unit).y);
+                i32 dx = abs(defender.x - unit->GetScreenTile().x);
+                i32 dy = abs(defender.y - unit->GetScreenTile().y);
                 if (SquaredDistance(dx, dy) <= 16) {
                     unit->SetAiState(AISTATE_BATTLEZ_FINAL_ROUTE);
                     unit->SetRouteBlockedMask(g_battlezRouteBlockedMask);
@@ -339,8 +339,8 @@ b32 CCompConAI::AdvanceToEnemyBase(CGrunt* unit) {
         unit->SetDefenderPosition(CPoint(COORD_NONE, COORD_NONE));
         return true;
     }
-    i32 dx = abs(defender.x - ScreenTile(unit).x);
-    i32 dy = abs(defender.y - ScreenTile(unit).y);
+    i32 dx = abs(defender.x - unit->GetScreenTile().x);
+    i32 dy = abs(defender.y - unit->GetScreenTile().y);
     if (SquaredDistance(dx, dy) > 16) {
         return true;
     }

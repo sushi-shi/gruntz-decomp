@@ -111,7 +111,7 @@ b32 CGrunt::UpdateGooberz() {
     if (enemy == NULL || !IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
-        if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
+        if (m_stamina >= STAMINA_FULL && enemy->IsAtSavedScreenPos()
             && IsPtInToolAA(
                 enemy->GetSpriteObject()->m_screenX,
                 enemy->GetSpriteObject()->m_screenY
@@ -166,7 +166,7 @@ b32 CGrunt::UpdateGooberz() {
                     grid->SetClipRect(NULL);
                     return true;
                 }
-                CPoint tile = ScreenTile(this);
+                CPoint tile = GetCurLocation();
                 i32 distance = abs(puddleX - tile.x) + abs(puddleY - tile.y);
                 if (distance < best && search.PtInRect(CPoint(puddleX, puddleY))) {
                     best = distance;

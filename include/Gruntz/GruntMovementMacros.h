@@ -43,7 +43,7 @@
 
 #define MARK_ENEMY_IN_TOOL_AREA(grunt, inToolArea)                                                 \
     if (grunt != NULL) {                                                                           \
-        if (IsGruntAtSavedScreenPos(grunt)                                                         \
+        if (grunt->IsAtSavedScreenPos()                                                            \
             && IsPtInToolAA(                                                                       \
                    grunt->GetSpriteObject()->m_screenX,                                            \
                    grunt->GetSpriteObject()->m_screenY                                             \

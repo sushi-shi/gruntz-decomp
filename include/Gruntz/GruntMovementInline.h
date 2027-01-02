@@ -13,11 +13,6 @@
 #include <math.h>
 #include <stdlib.h>
 
-inline i32 IsGruntAtSavedScreenPos(CGrunt* grunt) {
-    return grunt->GetSpriteObject()->m_screenX == grunt->m_tilePx.x
-           && grunt->GetSpriteObject()->m_screenY == grunt->m_tilePx.y;
-}
-
 inline CGrunt* FindAssignedEnemy(CGruntMgr* mgr, CGrunt* unit) {
     return mgr->UnitAt(unit->ArrivalCell().x, unit->ArrivalCell().y);
 }
@@ -46,14 +41,6 @@ inline CPoint ScreenTile(CPoint pos) {
 
 inline CPoint ScreenTile(CDynamic* object) {
     CPoint out(object->m_screenX, object->m_screenY);
-    ScreenTile(&out);
-    return out;
-}
-
-inline CPoint ScreenTile(CGrunt* unit) {
-    i32 x = unit->m_object->m_screenX;
-    i32 y = unit->m_object->m_screenY;
-    CPoint out(x, y);
     ScreenTile(&out);
     return out;
 }

@@ -19,7 +19,6 @@
 #include <Gruntz/GruntMgrRecords.h>
 #include <Gruntz/GruntMovementInline.h>
 #include <Gruntz/GruntMovementMacros.h>
-#include <Gruntz/GruntRandomPointMacros.h>
 #include <Gruntz/GruntSpriteMacros.h>
 #include <Gruntz/GruntToolInline.h>
 #include <Gruntz/GruntzMapMgr.h>
@@ -73,7 +72,7 @@ b32 CGrunt::UpdateCheapChaser() {
     switch (m_aiState) {
         case AISTATE_SEEK: {
             if (enemy != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
-                && IsGruntAtSavedScreenPos(enemy)
+                && enemy->IsAtSavedScreenPos()
                 && IsPtInToolAA(
                     enemy->GetSpriteObject()->m_screenX,
                     enemy->GetSpriteObject()->m_screenY
@@ -99,8 +98,9 @@ b32 CGrunt::UpdateCheapChaser() {
             if (m_idleVariantActive == false && m_hasExtent != false
                 && static_cast<u32>(GetDwell()) > DWELL_WANDER_MS) {
                 if (IsArrivalRerollPending()) {
-                    CDynamic* object = m_object;
-                    SELECT_RANDOM_EXTENT_POINT(object, spanX, spanY, destination)
+                    i32 spanX;
+                    i32 spanY;
+                    CPoint destination = RandomExtentPoint(spanX, spanY);
                     if (g_pGruntzMgr->GetMapMgr()->IsValidTile(destination.x, destination.y)) {
                         MoveToTile(destination.x, destination.y, 0, GetBlockedMask(), true, 0);
                     }
@@ -130,7 +130,7 @@ b32 CGrunt::UpdateCheapChaser() {
                             target->GetSpriteObject()->m_screenX,
                             target->GetSpriteObject()->m_screenY
                         )
-                        && IsGruntAtSavedScreenPos(target)) {
+                        && target->IsAtSavedScreenPos()) {
                         COMMIT_HIT_AND_RUN_ATTACK(target);
                     }
                 }
@@ -157,7 +157,7 @@ b32 CGrunt::UpdateCheapChaser() {
                         target->GetSpriteObject()->m_screenX,
                         target->GetSpriteObject()->m_screenY
                     )
-                    && IsGruntAtSavedScreenPos(target)) {
+                    && target->IsAtSavedScreenPos()) {
                     COMMIT_HIT_AND_RUN_ATTACK(target);
                     SetDwell(DWELL_REPATH_MS);
                 } else {

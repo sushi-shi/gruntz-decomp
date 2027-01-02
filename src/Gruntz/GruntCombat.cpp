@@ -742,7 +742,7 @@ CGrunt* CGrunt::TryAttackRememberedTarget(b32 requireTargetAtTile) {
 
     CGrunt* target = m_gruntMgr->UnitAt(m_attackTarget.x, m_attackTarget.y);
     if (target != NULL && target->IsEntranceCommitted() != false) {
-        if (requireTargetAtTile != false && !IsGruntAtSavedScreenPos(target)) {
+        if (requireTargetAtTile != false && !target->IsAtSavedScreenPos()) {
             return NULL;
         }
         if (IsPtInToolAA(

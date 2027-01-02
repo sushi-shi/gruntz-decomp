@@ -86,7 +86,7 @@ b32 CGrunt::UpdateShovelz() {
         // so a digger that has seen no enemy at once never cries out.
         m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
-        if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
+        if (m_stamina >= STAMINA_FULL && enemy->IsAtSavedScreenPos()
             && IsPtInToolAA(
                 enemy->GetSpriteObject()->m_screenX,
                 enemy->GetSpriteObject()->m_screenY
@@ -96,7 +96,7 @@ b32 CGrunt::UpdateShovelz() {
             return true;
         }
         if (m_inCombat == false && static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
-            CPoint targetTile = ScreenTile(enemy);
+            CPoint targetTile = enemy->GetScreenTile();
             if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                 if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);

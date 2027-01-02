@@ -56,7 +56,7 @@ b32 CGrunt::UpdatePostGuard() {
                         enemy->GetSpriteObject()->m_screenX,
                         enemy->GetSpriteObject()->m_screenY
                     )
-                    && IsGruntAtSavedScreenPos(enemy)) {
+                    && enemy->IsAtSavedScreenPos()) {
                     ATTACK_GRUNT(enemy);
                 }
             }

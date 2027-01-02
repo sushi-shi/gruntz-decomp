@@ -626,7 +626,7 @@ b32 CGrunt::SetFinalDestination(
                         || !IsCellPassable(stepFlags, blockedMask, passableMask))) {
                     if (stepCount == 1 && m_betweenTiles == false) {
                         StopGrunt(true, true);
-                        if (IsGruntAtSavedScreenPos(this)) {
+                        if (IsAtSavedScreenPos()) {
                             FaceTowardTile(goal.x, goal.y);
                         }
                         return false;
@@ -859,7 +859,7 @@ b32 CGrunt::SetFinalDestination(
                         }
                     } else {
                         StopGrunt(true, true);
-                        if (IsGruntAtSavedScreenPos(this)) {
+                        if (IsAtSavedScreenPos()) {
                             FaceTowardTile(goal.x, goal.y);
                         }
                         if (m_betweenTiles) {
@@ -906,7 +906,7 @@ b32 CGrunt::SetCurrentDestination() {
                 step = *GetHeadCoord();
             }
 
-            CPoint current = ScreenTile(this);
+            CPoint current = GetScreenTile();
             CDirection direction;
             direction = MovementDirection(current, step);
             CPoint target(
@@ -2075,7 +2075,7 @@ b32 CGrunt::GiveItem(i32 pickupType, b32 fresh, i32 scrollSpell, b32 defer) {
             m_tilePx.y >> TILE_SHIFT_PX
         );
         if (tk == TILEKIND_CHECKPOINT || tk == TILEKIND_CHECKPOINT_DOWN) {
-            if (IsGruntAtSavedScreenPos(this)) {
+            if (IsAtSavedScreenPos()) {
                 m_gruntMgr->StepOffTile(this, m_tilePx);
                 m_gruntMgr->StepOnTile(this, m_tilePx);
             }
@@ -2190,7 +2190,7 @@ b32 CGrunt::AcquireToy(i32 toyType) {
         m_tilePx.y >> TILE_SHIFT_PX
     );
     if (tileKind == TILEKIND_CHECKPOINT || tileKind == TILEKIND_CHECKPOINT_DOWN) {
-        if (IsGruntAtSavedScreenPos(this)) {
+        if (IsAtSavedScreenPos()) {
             m_gruntMgr->StepOffTile(this, m_tilePx);
             m_gruntMgr->StepOnTile(this, m_tilePx);
         }
@@ -3668,7 +3668,7 @@ b32 CGrunt::FindAltPath() {
 
     POSITION position = route->GetHeadPosition();
 
-    CPoint start = ScreenTile(this);
+    CPoint start = GetScreenTile();
 
     {
         CRect searchBounds(start.x - 2, start.y - 2, start.x + 2, start.y + 2);

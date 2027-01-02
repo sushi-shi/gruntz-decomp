@@ -279,7 +279,7 @@ void CGrunt::PreprocessState(char*) {
         return;
     }
 
-    if (IsGruntAtSavedScreenPos(this)) {
+    if (IsAtSavedScreenPos()) {
         CGruntzMgr* reg = g_pGruntzMgr;
         CMapMgr* grid = reg->GetMapMgr();
         i32 tileX = m_tilePx.x >> TILE_SHIFT_PX;
@@ -439,7 +439,7 @@ void CGrunt::PreprocessState(char*) {
     }
 
     if (m_busy == false && m_entranceCommitted != false) {
-        if (IsGruntAtSavedScreenPos(this)) {
+        if (IsAtSavedScreenPos()) {
             if (m_health <= 5 && m_health > 0
                 && (m_aiType == AI_SMARTCHASER || m_aiType == AI_CHEAPCHASER)) {
                 if (static_cast<u32>(m_dwell) > DWELL_SEEK_PATH_MS) {
@@ -715,7 +715,7 @@ void CGrunt::PostprocessState(char* name) {
             }
         }
     }
-    if (IsAnimationAct("O") && !IsGruntAtSavedScreenPos(this)) {
+    if (IsAnimationAct("O") && !IsAtSavedScreenPos()) {
         CDirection opposite = m_facing;
         opposite.m_row = OppositeGridIndex(opposite.m_row);
         opposite.m_column = OppositeGridIndex(opposite.m_column);
@@ -745,7 +745,7 @@ void CGrunt::PostprocessState(char* name) {
         return;
     }
 
-    if (IsAnimationAct("S") && !IsGruntAtSavedScreenPos(this)) {
+    if (IsAnimationAct("S") && !IsAtSavedScreenPos()) {
         AdvanceAlongFacing();
     }
 }
@@ -1798,7 +1798,7 @@ i32 CGrunt::SetIdle(b32 refreshFrame, b32 chooseIdleVariant, b32 playVoiceCue) {
 
 RVA(0x000633e0, 0x2f1)
 i32 CGrunt::Idle() {
-    if (m_busy != false && IsGruntAtSavedScreenPos(this)) {
+    if (m_busy != false && IsAtSavedScreenPos()) {
         i32 flags = g_pGruntzMgr->GetMapMgr()->CellFlagsAt(
             m_object->m_screenX >> TILE_SHIFT_PX,
             m_object->m_screenY >> TILE_SHIFT_PX
@@ -1930,7 +1930,7 @@ i32 CGrunt::MovingToy() {
     }
 
     if (m_toyTiming.Expired()) {
-        if (m_toyBreakStarted == false && IsGruntAtSavedScreenPos(this)) {
+        if (m_toyBreakStarted == false && IsAtSavedScreenPos()) {
             HideToyTimeSprite();
             StopGrunt(true, true);
             m_toyBreakStarted = true;

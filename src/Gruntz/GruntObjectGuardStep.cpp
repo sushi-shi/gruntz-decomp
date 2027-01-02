@@ -74,7 +74,7 @@ b32 CGrunt::UpdateObjectGuard() {
         case AISTATE_SEEK: {
             CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest != NULL && m_inCombat == false && m_stamina >= STAMINA_FULL
-                && IsGruntAtSavedScreenPos(nearest)
+                && nearest->IsAtSavedScreenPos()
                 && IsPtInToolAA(
                     nearest->GetSpriteObject()->m_screenX,
                     nearest->GetSpriteObject()->m_screenY
@@ -130,7 +130,7 @@ b32 CGrunt::UpdateObjectGuard() {
                             target->GetSpriteObject()->m_screenX,
                             target->GetSpriteObject()->m_screenY
                         )
-                        && IsGruntAtSavedScreenPos(target)) {
+                        && target->IsAtSavedScreenPos()) {
                         ATTACK_GRUNT(target);
                         m_aiState = AISTATE_ATTACK;
                     }
@@ -162,7 +162,7 @@ b32 CGrunt::UpdateObjectGuard() {
             CGrunt* nearest = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (nearest != NULL) {
                 if (m_inCombat == false && m_stamina >= STAMINA_FULL
-                    && IsGruntAtSavedScreenPos(nearest)
+                    && nearest->IsAtSavedScreenPos()
                     && IsPtInToolAA(
                         nearest->GetSpriteObject()->m_screenX,
                         nearest->GetSpriteObject()->m_screenY

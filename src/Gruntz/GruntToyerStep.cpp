@@ -51,7 +51,7 @@ b32 CGrunt::UpdateToyThief() {
     if (enemy == NULL || enemy->IsEntranceCommitted() == false) {
         return true;
     }
-    if (IsGruntAtSavedScreenPos(enemy)
+    if (enemy->IsAtSavedScreenPos()
         && IsPtInToyAA(enemy->GetSpriteObject()->m_screenX, enemy->GetSpriteObject()->m_screenY)) {
         g_pGruntzMgr->GetGruntMgr()->UseToy(
             m_playerIndex,
@@ -61,7 +61,7 @@ b32 CGrunt::UpdateToyThief() {
         );
     } else if (static_cast<u32>(GetDwell()) > DWELL_SEEK_PATH_MS) {
         if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-            CPoint targetTile = ScreenTile(enemy);
+            CPoint targetTile = enemy->GetCurLocation();
             MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0);
             ResetDwell();
             if (m_enemyDetectVoicePending != false) {

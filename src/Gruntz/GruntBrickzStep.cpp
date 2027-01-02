@@ -97,7 +97,7 @@ b32 CGrunt::UpdateBrickz() {
         || !IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
         m_enemyDetectVoicePending = false;
     } else if (m_inCombat == false) {
-        if (m_stamina >= STAMINA_FULL && IsGruntAtSavedScreenPos(enemy)
+        if (m_stamina >= STAMINA_FULL && enemy->IsAtSavedScreenPos()
             && IsPtInToolAA(
                 enemy->GetSpriteObject()->m_screenX,
                 enemy->GetSpriteObject()->m_screenY
@@ -107,7 +107,7 @@ b32 CGrunt::UpdateBrickz() {
             return true;
         }
         if (m_inCombat == false) {
-            CPoint targetTile = ScreenTile(enemy);
+            CPoint targetTile = enemy->GetCurLocation();
             if (MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                 if (m_enemyDetectVoicePending != false) {
                     PlayVoiceInView(VOICE_ENEMYDETECT);

@@ -63,21 +63,20 @@ b32 CGrunt::UpdateTimeBombz() {
         case AISTATE_SEEK: {
             CGrunt* enemy = m_gruntMgr->GetClosestEnemyGrunt(this);
             if (enemy != NULL && enemy->IsEntranceCommitted() != false) {
-                if (m_inCombat == false && m_stamina >= STAMINA_FULL
-                    && IsGruntAtSavedScreenPos(enemy)
+                if (m_inCombat == false && m_stamina >= STAMINA_FULL && enemy->IsAtSavedScreenPos()
                     && IsPtInToolAA(
                         enemy->GetSpriteObject()->m_screenX,
                         enemy->GetSpriteObject()->m_screenY
                     )) {
                     ATTACK_GRUNT(enemy);
-                    SetArrivalCell(ScreenTile(enemy));
+                    SetArrivalCell(enemy->GetScreenTile());
                     m_aiState = AISTATE_ATTACK;
                 } else if (static_cast<u32>(GetDwell()) > DWELL_REPATH_MS) {
                     if (IsEnemyInDefendRadius(enemy->GetPlayerIndex(), enemy->GetUnitIndex())) {
-                        CPoint targetTile = ScreenTile(enemy);
+                        CPoint targetTile = enemy->GetScreenTile();
                         if (!MoveToTile(targetTile.x, targetTile.y, 0, GetBlockedMask(), true, 0)) {
                             m_passableMask |= IDX(CELL_FLAG_BRICKZ) | IDX(CELL_FLAG_BREAKABLE);
-                            CPoint retryTile = ScreenTile(enemy);
+                            CPoint retryTile = enemy->GetScreenTile();
                             MoveToTile(retryTile.x, retryTile.y, 0, GetBlockedMask(), true, 0);
                             m_passableMask &= ~(IDX(CELL_FLAG_BRICKZ) | IDX(CELL_FLAG_BREAKABLE));
                         }
