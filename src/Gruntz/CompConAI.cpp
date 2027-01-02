@@ -75,7 +75,7 @@
 #include <string.h>
 
 DATA(0x0022b738)
-i32 g_battlezWandUseChanceDenominator;
+i32 g_nWandUseChance;
 
 RVA(0x00024dc0, 0x158)
 CCompConAI::CCompConAI() {
@@ -185,19 +185,19 @@ b32 CCompConAI::Init(CGruntzMgr* mgr, i32 playerIndex, i32 difficulty) {
             // Retail bug: the value is read and thrown away. It should scale the two creation times, as
             // the values of the other grades do.
             g_ButeMgr.GetInt("Battlez", "EasyDifficulty", 100);
-            g_battlezWandUseChanceDenominator = 20;
+            g_nWandUseChance = 20;
             break;
         }
         case BZDIFF_NORMAL: {
             i32 r = g_ButeMgr.GetInt("Battlez", "NormalDifficulty", 50);
-            g_battlezWandUseChanceDenominator = 10;
+            g_nWandUseChance = 10;
             m_gruntCreationTime = static_cast<u32>(r * (m_gruntCreationTime * 0.01f));
             m_resourceCreationTime = static_cast<u32>(r * (m_resourceCreationTime * 0.01f));
             break;
         }
         case BZDIFF_HARD: {
             i32 r = g_ButeMgr.GetInt("Battlez", "HardDifficulty", 25);
-            g_battlezWandUseChanceDenominator = 5;
+            g_nWandUseChance = 5;
             m_gruntCreationTime = static_cast<u32>(r * (m_gruntCreationTime * 0.01f));
             m_resourceCreationTime = static_cast<u32>(r * (m_resourceCreationTime * 0.01f));
             break;
@@ -877,7 +877,7 @@ b32 CCompConAI::UpdateAllGruntz() {
             continue;
         }
         if (unit->GetEquippedToolType() == PICKUP_WAND && unit->GetHealth() > 26
-            && rand() % g_battlezWandUseChanceDenominator == 0) {
+            && rand() % g_nWandUseChance == 0) {
             i32 radius = g_ButeMgr.GetInt("Spellz", "SpellRadius", 8);
             CRect spell(
                 unit->GetScreenTile().x - radius,
@@ -3040,7 +3040,7 @@ b32 CCompConAI::RouteToLinkedSwitch(CGrunt* unit, CPoint tile) {
     CTileTriggerLogic* cell;
 
     if (m_mapMgr->CellTypeAt(tile.x, tile.y) == TILEKIND_REDPYRAMID_UP) {
-        cell = m_tileTriggers->m_pyramidLatchTrigger;
+        cell = m_tileTriggers->m_redPyramidTrigger;
     } else {
         cell = m_tileTriggers->GetTriggerFromID(CellKey(tile.x, tile.y), TRIGID_ANY);
     }

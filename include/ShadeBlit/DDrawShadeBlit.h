@@ -45,6 +45,7 @@ struct PidWriteHeader {
 class CDDrawShadeBlit {
 public:
     CDDrawShadeBlit();
+    ~CDDrawShadeBlit();
     b32 BuildRle(u8* pixels, i32 width, i32 height, i32 stride, i32 keyVal, PALETTEENTRY* palette);
     b32 LoadFromFile(CString name, ColorDepth fmt);
 
@@ -52,7 +53,6 @@ public:
     b32 Build(PidHeader* src, i32 size, GZ_ENUM_PARAM(ColorDepth, u8) fmt);
 
     u8* EncodeRle16(const u8* src);
-    void Teardown();
     b32 WritePidFile(CString path, PidWriteHeader header);
 
     b32 SavePid(CString path, i32 offsetX, i32 offsetY);

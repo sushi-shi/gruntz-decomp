@@ -3683,7 +3683,7 @@ b32 CGruntzStatusBar::TakeGrunt() {
 }
 
 RVA(0x00109ad0, 0xa9)
-b32 CGruntzStatusBar::AddFlyingWarpStone(i32 srcX, i32 srcY, i32 fragment) {
+b32 CGruntzStatusBar::AddFlyingWarpStone(i32 srcX, i32 srcY, i32 piece) {
     if (m_warpStoneFly) {
         return false;
     }
@@ -3691,7 +3691,7 @@ b32 CGruntzStatusBar::AddFlyingWarpStone(i32 srcX, i32 srcY, i32 fragment) {
     if (m_warpStoneFly == NULL) {
         return false;
     }
-    return m_warpStoneFly->Init(this, srcX, srcY, fragment);
+    return m_warpStoneFly->Init(this, srcX, srcY, piece);
 }
 
 RVA(0x00109bb0, 0xb)
@@ -3701,18 +3701,18 @@ CFlyingWarpStone::CFlyingWarpStone() {
 }
 
 RVA(0x00109bd0, 0x1b5)
-b32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 fragment) {
+b32 CFlyingWarpStone::Init(CGruntzStatusBar* owner, i32 srcX, i32 srcY, i32 piece) {
     m_owner = owner;
 
     m_frameImage =
-        g_pGruntzMgr->World()->FindFrame("GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE", fragment + 1);
+        g_pGruntzMgr->World()->FindFrame("GAME_STATUSBAR_TABZ_GAMETAB_WARPSTONE", piece + 1);
     if (m_frameImage == NULL) {
         return false;
     }
 
-    m_fragment = static_cast<WarpStonePiece>(fragment);
+    m_piece = static_cast<WarpStonePiece>(piece);
     CPoint targetOffset;
-    switch (fragment) {
+    switch (piece) {
         case WARPSTONE_PIECE_SECOND:
             targetOffset = CPoint(0x69, 0x26);
             break;
@@ -3755,7 +3755,7 @@ b32 CFlyingWarpStone::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload)
     }
     switch (mode) {
         case SERIAL_LOAD: {
-            ar->Read(&m_fragment, sizeof(m_fragment));
+            ar->Read(&m_piece, sizeof(m_piece));
             ar->Read(&m_targetX, sizeof(m_targetX));
             ar->Read(&m_targetY, sizeof(m_targetY));
             ar->Read(&m_currentX, sizeof(m_currentX));
@@ -3769,7 +3769,7 @@ b32 CFlyingWarpStone::Archive(CArchiver* ar, i32 mode, u32 typeId, long payload)
             return true;
         }
         case SERIAL_SAVE: {
-            ar->Write(&m_fragment, sizeof(m_fragment));
+            ar->Write(&m_piece, sizeof(m_piece));
             ar->Write(&m_targetX, sizeof(m_targetX));
             ar->Write(&m_targetY, sizeof(m_targetY));
             ar->Write(&m_currentX, sizeof(m_currentX));
@@ -3799,8 +3799,8 @@ b32 CFlyingWarpStone::Update(unsigned long dt) {
     i32 currentY = static_cast<i32>(m_currentY);
     i32 currentX = static_cast<i32>(m_currentX);
     if (currentX == m_targetX && currentY == m_targetY) {
-        WarpStonePiece fragment = m_fragment;
-        g_pGruntzMgr->GetGruntMgr()->AddWarpStoneFragment(fragment);
+        WarpStonePiece piece = m_piece;
+        g_pGruntzMgr->GetGruntMgr()->AddWarpStonePiece(piece);
         m_owner->SetLayoutLocked(false);
         if (m_owner->GetPos() != STATUSBAR_HIDDEN && m_owner->GetActiveTab() == TAB_GAME) {
             m_owner->RemoveAllItems(false);

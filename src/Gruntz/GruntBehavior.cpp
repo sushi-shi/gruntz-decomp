@@ -375,7 +375,7 @@ void CGrunt::PreprocessState(char*) {
                 default: {
                     i32 tileId = g_pGruntzMgr->GetMapMgr()->TileIdAt(hazardTileX, hazardTileY);
                     if (tileId == s_tileInvisible) {
-                        hazard = g_areaPitDeath;
+                        hazard = g_nTileDeath;
                     } else {
                         hazard = DEATH_EXPLODE;
                         if ((flags & IDX(CELL_FLAG_ARROW)) != 0
@@ -388,7 +388,7 @@ void CGrunt::PreprocessState(char*) {
                 case TILEKIND_DEATH:
                 case TILEKIND_DEATHBRIDGE_DOWN:
                 case TILEKIND_TOGGLEDEATHBRIDGE_DOWN:
-                    hazard = g_areaPitDeath;
+                    hazard = g_nTileDeath;
                     break;
             }
             if (lethal != false) {

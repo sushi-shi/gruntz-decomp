@@ -189,10 +189,8 @@ void CImage::Term() {
         GetWorld()->GetDirectDrawMgr()->RemoveSurface(m_surface);
         m_surface = NULL;
     }
-    CDDrawShadeBlit* shadeBlitter = m_shadeBlitter;
-    if (shadeBlitter != NULL) {
-        shadeBlitter->Teardown();
-        delete shadeBlitter;
+    if (m_shadeBlitter != NULL) {
+        delete m_shadeBlitter;
         m_shadeBlitter = NULL;
     }
 }

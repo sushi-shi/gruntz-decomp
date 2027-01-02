@@ -158,7 +158,7 @@ public:
     CPtrList m_idleLogics;
     CPtrList m_timedLogics;
     CPtrList m_brickStacks;
-    CTileTriggerLogic* m_pyramidLatchTrigger;
+    CTileTriggerLogic* m_redPyramidTrigger;
     b32 m_initialized;
 };
 

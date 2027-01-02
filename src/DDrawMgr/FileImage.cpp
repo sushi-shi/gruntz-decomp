@@ -35,7 +35,7 @@ b32 CDirectDrawSurface::InitBmp(
     if (displayDepth != sourceDepth) {
         convert = true;
     }
-    if (convert && displayDepth == BPP_PALETTED_8 && !manager->m_hasPalette) {
+    if (convert && displayDepth == BPP_PALETTED_8 && !manager->HasPalette()) {
         return false;
     }
 
@@ -489,7 +489,7 @@ b32 CDirectDrawSurface::InitPcx(
     if (displayDepth != sourceDepth) {
         convert = true;
     }
-    if (convert && displayDepth == BPP_PALETTED_8 && !manager->m_hasPalette) {
+    if (convert && displayDepth == BPP_PALETTED_8 && !manager->HasPalette()) {
         return false;
     }
 
@@ -615,7 +615,7 @@ b32 CDirectDrawSurface::DecodePcx(CDirectDrawMgr* manager, void* data, u32 dataS
     if (displayDepth != sourceDepth) {
         convert = true;
     }
-    if (convert && displayDepth == BPP_PALETTED_8 && !manager->m_hasPalette) {
+    if (convert && displayDepth == BPP_PALETTED_8 && !manager->HasPalette()) {
         return false;
     }
 
@@ -819,7 +819,7 @@ b32 CDirectDrawSurface::InitPid(
         if (convert && palette == NULL) {
             return false;
         }
-        if (convert && displayDepth == BPP_PALETTED_8 && !manager->m_hasPalette) {
+        if (convert && displayDepth == BPP_PALETTED_8 && !manager->HasPalette()) {
             return false;
         }
     }

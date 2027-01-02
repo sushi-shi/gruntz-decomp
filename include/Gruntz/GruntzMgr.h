@@ -668,7 +668,7 @@ inline void CGrunt::ResetToyMovement() {
 
 b32 RestoreGameGraphics();
 
-extern GruntDeathType g_areaPitDeath;
+extern GruntDeathType g_nTileDeath;
 extern GruntDeathType g_nHazardDeath;
 
 extern i32 g_rezSync;

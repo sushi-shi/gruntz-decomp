@@ -3226,11 +3226,11 @@ b32 CGruntMgr::DrawActionOptions() {
 }
 
 RVA(0x00079b30, 0x3e)
-b32 CGruntMgr::HasWarpStone(i32 fragment) {
+b32 CGruntMgr::HasWarpStone(i32 piece) {
 
-    i32 fragmentCount = m_collectedWarpStoneFragments.GetSize();
-    for (i32 fragmentIndex = 0; fragmentIndex < fragmentCount; fragmentIndex++) {
-        if (IDX(fragment) == m_collectedWarpStoneFragments[fragmentIndex]) {
+    i32 pieceCount = m_collectedWarpStonePieces.GetSize();
+    for (i32 pieceIndex = 0; pieceIndex < pieceCount; pieceIndex++) {
+        if (IDX(piece) == m_collectedWarpStonePieces[pieceIndex]) {
             return true;
         }
     }
@@ -3245,7 +3245,7 @@ void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
     CPlay* play = static_cast<CPlay*>(g_pGruntzMgr->GetCurrentState());
     CString name;
     name.Format("Level%i", play->GetLevelIndex());
-    WarpStonePiece fragment =
+    WarpStonePiece piece =
         static_cast<WarpStonePiece>(g_ButeMgr.GetInt("WarpStone", static_cast<const char*>(name)));
     if (worldX >= g_pGruntzMgr->GetViewBounds()->right
         || worldX < g_pGruntzMgr->GetViewBounds()->left
@@ -3269,10 +3269,10 @@ void CGruntMgr::FoundWarpStone(i32 worldX, i32 worldY) {
         statusBar->SetGameTabContent(GAME_TAB_MENU, true);
         statusBar->Redraw();
     }
-    if (play->GetStatusBar()->AddFlyingWarpStone(viewportX, viewportY, fragment) != false) {
+    if (play->GetStatusBar()->AddFlyingWarpStone(viewportX, viewportY, piece) != false) {
         play->GetStatusBar()->SetLayoutLocked(true);
     } else {
-        AddWarpStoneFragment(fragment);
+        AddWarpStonePiece(piece);
     }
     m_levelWarpStoneCollected = true;
 }
@@ -3289,10 +3289,10 @@ void CGruntMgr::LostWarpStone() {
     CGruntzStatusBar* statusBar = play->GetStatusBar();
     SAFE_DELETE(statusBar->m_warpStoneFly);
     play->GetStatusBar()->SetLayoutLocked(false);
-    if (m_collectedWarpStoneFragments.GetSize() > 0) {
+    if (m_collectedWarpStonePieces.GetSize() > 0) {
         // Retail bug: a piece that is still flying to the status bar is not in the list yet, and
         // the last piece of an earlier level is taken away in its place.
-        m_collectedWarpStoneFragments.RemoveAt(m_collectedWarpStoneFragments.GetUpperBound(), 1);
+        m_collectedWarpStonePieces.RemoveAt(m_collectedWarpStonePieces.GetUpperBound(), 1);
         statusBar = play->GetStatusBar();
         if (statusBar->GetPos() != STATUSBAR_HIDDEN && statusBar->GetActiveTab() == TAB_GAME) {
             statusBar->RemoveAllItems(false);
@@ -3575,10 +3575,10 @@ b32 CGruntMgr::Save(CArchiver* ar) {
     ar->Write(m_unitExited, sizeof(m_unitExited));
     ar->Write(m_gruntzExitedByPlayer, sizeof(m_gruntzExitedByPlayer));
     ar->Write(m_gruntzLostByPlayer, sizeof(m_gruntzLostByPlayer));
-    u32 n = static_cast<u32>(m_collectedWarpStoneFragments.GetSize());
+    u32 n = static_cast<u32>(m_collectedWarpStonePieces.GetSize());
     ar->Write(&n, sizeof(n));
     for (u32 i = 0; i < n; i++) {
-        u8 b = m_collectedWarpStoneFragments.GetAt(i);
+        u8 b = m_collectedWarpStonePieces.GetAt(i);
         ar->Write(&b, sizeof(b));
     }
     n = static_cast<u32>(m_selectedUnitIds.GetCount());
@@ -3682,12 +3682,12 @@ b32 CGruntMgr::Load(CArchiver* ar) {
 
     u32 count;
     ar->Read(&count, sizeof(count));
-    m_collectedWarpStoneFragments.RemoveAll();
+    m_collectedWarpStonePieces.RemoveAll();
     u32 i;
-    u8 fragment;
+    u8 piece;
     for (i = 0; i < count; i++) {
-        ar->Read(&fragment, sizeof(fragment));
-        m_collectedWarpStoneFragments.SetAtGrow(i, fragment);
+        ar->Read(&piece, sizeof(piece));
+        m_collectedWarpStonePieces.SetAtGrow(i, piece);
     }
     DeleteSelected();
 

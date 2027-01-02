@@ -51,7 +51,7 @@ CDDrawShadeBlit::CDDrawShadeBlit() {
 }
 
 RVA(0x00148d10, 0x25)
-void CDDrawShadeBlit::Teardown() {
+CDDrawShadeBlit::~CDDrawShadeBlit() {
     if (m_rleData) {
         delete[] m_rleData;
     }

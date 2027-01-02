@@ -81,7 +81,19 @@ public:
         return m_device->FlipToGDISurface();
     }
 
-    i32 GetCapsChecked();
+protected:
+    HRESULT UpdateCaps();
+
+public:
+    u32 GetTotalVideoMemory() {
+        UpdateCaps();
+        return m_driverCaps.dwVidMemTotal;
+    }
+
+    u32 GetFreeVideoMemory() {
+        UpdateCaps();
+        return m_driverCaps.dwVidMemFree;
+    }
 
     IDirectDraw2* GetDirectDraw() const {
         return m_device;

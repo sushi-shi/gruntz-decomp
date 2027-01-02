@@ -276,7 +276,7 @@ CTileTriggerLogic* CTriggerMgr::AddTrigger(
     }
     if (logicType == TRIGID_TILE_TRIGGER
         && (tileType == TILEKIND_REDPYRAMID_UP || tileType == TILEKIND_REDPYRAMID_DOWN)) {
-        m_pyramidLatchTrigger = obj;
+        m_redPyramidTrigger = obj;
     }
     return obj;
 }
@@ -464,7 +464,7 @@ void CTriggerMgr::RemoveAll() {
         delete elem;
     }
     m_brickStacks.RemoveAll();
-    m_pyramidLatchTrigger = NULL;
+    m_redPyramidTrigger = NULL;
 }
 
 RVA(0x001170b0, 0x72)
@@ -832,7 +832,7 @@ void* CTriggerMgr::DeserializeLogic(
             CWorldMgr* level = g_pGruntzMgr->World()->GetLevel();
             TileCollisionKind tileKind = level->LookupTile(obj->GetTileX(), obj->GetTileY());
             if (tileKind == TILEKIND_REDPYRAMID_UP || tileKind == TILEKIND_REDPYRAMID_DOWN) {
-                this->m_pyramidLatchTrigger = obj;
+                this->m_redPyramidTrigger = obj;
             }
             return obj;
         }

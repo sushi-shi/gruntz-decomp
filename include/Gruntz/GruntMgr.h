@@ -114,9 +114,9 @@ public:
 
     b32 DrawActionOptions();
 
-    b32 HasWarpStone(i32 fragment);
-    void AddWarpStoneFragment(WarpStonePiece fragment) {
-        m_collectedWarpStoneFragments.Add(static_cast<u8>(IDX(fragment)));
+    b32 HasWarpStone(i32 piece);
+    void AddWarpStonePiece(WarpStonePiece piece) {
+        m_collectedWarpStonePieces.Add(static_cast<u8>(IDX(piece)));
     }
 
     void DeselectAllGruntz();
@@ -444,7 +444,7 @@ public:
         return UnitAt(player, unit);
     }
     CActionOptions* m_actionOptionsMenu;
-    CByteArray m_collectedWarpStoneFragments;
+    CByteArray m_collectedWarpStonePieces;
     char m_unusedSaved[0x10];
     b32 m_levelWarpStoneCollected;
 

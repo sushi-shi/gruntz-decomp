@@ -132,7 +132,7 @@ public:
     b32 AddGameTabItems();
 
     void StartDestructWarning(i32 countdownMs);
-    b32 AddFlyingWarpStone(i32 srcX, i32 srcY, i32 fragment);
+    b32 AddFlyingWarpStone(i32 srcX, i32 srcY, i32 piece);
     void ResetOvens();
     void ResetOven(i32 idx);
     b32 StartNextOven();

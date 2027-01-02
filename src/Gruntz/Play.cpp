@@ -943,34 +943,34 @@ b32 CPlay::SetLevel(i32 level, i32) {
     switch (m_levelArea) {
         case AREA_ROCKY_ROADZ:
         case AREA_GRUNTZICLEZ:
-            g_areaPitDeath = DEATH_SINK;
+            g_nTileDeath = DEATH_SINK;
             break;
         case AREA_TROUBLE_IN_THE_TROPICZ:
-            g_areaPitDeath = DEATH_BURN;
+            g_nTileDeath = DEATH_BURN;
             g_nHazardDeath = DEATH_BURN;
             break;
         case AREA_HIGH_ON_SWEETZ:
-            g_areaPitDeath = DEATH_FALL;
+            g_nTileDeath = DEATH_FALL;
             g_nHazardDeath = DEATH_BURN;
             break;
         case AREA_HIGH_ROLLERZ:
-            g_areaPitDeath = DEATH_FALL;
+            g_nTileDeath = DEATH_FALL;
             g_nHazardDeath = DEATH_QUICKFALL;
             break;
         case AREA_HONEY_I_SHRUNK_THE_GRUNTZ:
-            g_areaPitDeath = DEATH_MELT;
+            g_nTileDeath = DEATH_MELT;
             g_nHazardDeath = DEATH_ELECTROCUTE;
             break;
         case AREA_MINIATURE_MASTERZ:
-            g_areaPitDeath = DEATH_SINK;
+            g_nTileDeath = DEATH_SINK;
             g_nHazardDeath = DEATH_EXPLODE;
             break;
         case AREA_GRUNTZ_IN_SPACE:
-            g_areaPitDeath = DEATH_FALL2;
+            g_nTileDeath = DEATH_FALL2;
             g_nHazardDeath = DEATH_EXPLODE;
             break;
         default:
-            g_areaPitDeath = DEATH_SINK;
+            g_nTileDeath = DEATH_SINK;
             g_nHazardDeath = DEATH_REMOVE;
             break;
     }
@@ -1191,7 +1191,7 @@ b32 CPlay::SetLevel(i32 level, i32) {
     i32 stage = m_levelIndex - (m_levelIndex - 1) % QUESTLEVEL_PER_AREA;
     for (; stage < m_levelIndex; stage++) {
         key.Format("Level%i", stage);
-        g_pGruntzMgr->GetGruntMgr()->AddWarpStoneFragment(
+        g_pGruntzMgr->GetGruntMgr()->AddWarpStonePiece(
             static_cast<WarpStonePiece>(g_ButeMgr.GetInt("WarpStone", key))
         );
     }
@@ -1374,7 +1374,7 @@ void CPlay::ClearLevelState() {
     m_mgr->GetGruntMgr()->ActionOptionsOff();
     CGruntMgr* triggerManager = m_mgr->GetGruntMgr();
 
-    triggerManager->m_collectedWarpStoneFragments.RemoveAll();
+    triggerManager->m_collectedWarpStonePieces.RemoveAll();
     triggerManager->SetLevelWarpStoneCollected(false);
     m_mgr->GetGruntMgr()->m_puddles.RemoveAll();
     m_mgr->GetGruntMgr()->SetLocalWarlord(NULL);

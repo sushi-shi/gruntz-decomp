@@ -315,10 +315,10 @@ CInGameIcon::CInGameIcon(CDynamic* obj) : CUserLogic(obj), CWapX(obj) {
         CString levelTag;
         levelTag.Format("Level%i", play->GetLevelIndex());
         CString imageSetName;
-        i32 fragment = g_ButeMgr.GetInt("WarpStone", levelTag);
-        imageSetName.Format("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i", fragment);
+        i32 piece = g_ButeMgr.GetInt("WarpStone", levelTag);
+        imageSetName.Format("GAME_INGAMEICONZ_TOOLZ_WARPSTONEZ%i", piece);
         m_object->SetImageSetByName(imageSetName);
-        m_object->m_health = fragment;
+        m_object->m_health = piece;
     }
 
     if (glitter != ICON_GLITTER_NONE) {

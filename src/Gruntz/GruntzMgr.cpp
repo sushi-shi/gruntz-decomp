@@ -153,7 +153,7 @@ DATA(0x002451a8)
 CWinApp theApp("Gruntz");
 
 DATA(0x00245270)
-GruntDeathType g_areaPitDeath;
+GruntDeathType g_nTileDeath;
 
 RVA_DYNINIT(0x00082b00, 0xa, g_ButeMgr)
 RVA_DYNINIT(0x00082b20, 0xa, g_ButeMgr)
@@ -2296,8 +2296,8 @@ void CGruntzMgr::DumpMemoryStats() {
     CSoundMgr* sounds = world->GetSoundMgr();
     world->GetImageRegistry()->GetMemoryUsageByPrefix(NULL, true);
     sounds->SumAudioBytes(NULL);
-    world->GetDirectDrawMgr()->GetCapsChecked();
-    world->GetDirectDrawMgr()->GetCapsChecked();
+    world->GetDirectDrawMgr()->GetTotalVideoMemory();
+    world->GetDirectDrawMgr()->GetFreeVideoMemory();
     world->GetImageRegistry()->GetMemoryUsageByPrefix(NULL, true);
     world->GetImageRegistry()->GetMemoryUsageByPrefix("GRUNTZ", true);
     world->GetImageRegistry()->GetMemoryUsageByPrefix("GAME", true);
@@ -2312,8 +2312,8 @@ void CGruntzMgr::DumpMemoryStats() {
 // Retail reports this body from ddrawmgr.h line 309: it is an inline of that
 // header. Defined there, cl expands both calls above and emits no copy.
 RVA(0x0008dd80, 0x31)
-i32 CDirectDrawMgr::GetCapsChecked() {
-    i32 hr = m_device->GetCaps(&m_driverCaps, &m_helCaps);
+HRESULT CDirectDrawMgr::UpdateCaps() {
+    HRESULT hr = m_device->GetCaps(&m_driverCaps, &m_helCaps);
     if (hr != DD_OK) {
         CDirectDrawMgr::ReportError(DDRAWMGR_H_FILE, 309, hr);
     }
