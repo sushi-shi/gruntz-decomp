@@ -1754,7 +1754,7 @@ field:ClosedNode::m_next	field	ClosedNode::m_next	include/Gruntz/Brickz.h	17	our
 field:ClosedNode::m_pathNode	field	ClosedNode::m_pathNode	include/Gruntz/Brickz.h	6	ours				a9341dc4e79d	keep	renamed from BrickzCellNode::m_searchNode. ours; the PATHNODE of the record
 field:ClosedNode::m_prev	field	ClosedNode::m_prev	include/Gruntz/Brickz.h	17	ours				a9341dc4e79d	keep	renamed from BrickzCellNode::m_cellPrev. ours; the chain of the cell or of the free records
 field:MapCell::m_closedHead	field	MapCell::m_closedHead	include/Gruntz/Brickz.h	8	ours				a9341dc4e79d	keep	renamed from BrickzCell::m_head. ours; first ClosedNode of the cell
-field:MapCell::m_flags	field	MapCell::m_flags	include/Gruntz/Brickz.h	135	ours				a9341dc4e79d	keep	renamed from BrickzCell::m_flags. ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
+field:MapCell::m_flags	field	MapCell::m_flags	include/Gruntz/Brickz.h	136	ours				a9341dc4e79d	keep	renamed from BrickzCell::m_flags. ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:MapCell::m_objectId	field	MapCell::m_objectId	include/Gruntz/Brickz.h	3	ours				a9341dc4e79d	keep	renamed from BrickzCell::m_objectId. ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:MapCell::m_occupantId	field	MapCell::m_occupantId	include/Gruntz/Brickz.h	11	ours				a9341dc4e79d	keep	renamed from BrickzCell::m_occupantId. ours; the name fits the declaration, what is assigned to it and the uses sampled; not every use read
 field:MapCell::m_openCount	field	MapCell::m_openCount	include/Gruntz/Brickz.h	6	ours				a9341dc4e79d	keep	renamed from BrickzCell::m_count. ours; number of open nodes on the cell: up in FindPath's push, down in its pop
@@ -1773,7 +1773,7 @@ function:IsCellPassable	function	IsCellPassable	include/Gruntz/Brickz.h	100	ours
 macro:CAN_ENTER_CELL	macro	CAN_ENTER_CELL	include/Gruntz/Brickz.h	3	ours				c889727bc10a	keep	ours; the test of IsCellPassable written as an expression; its four sites read
 macro:MAP_CELL_FLAGS_AT_UNCHECKED	macro	MAP_CELL_FLAGS_AT_UNCHECKED	include/Gruntz/Brickz.h	0	ours				c889727bc10a	pending	
 struct:ClosedNode	struct	ClosedNode	include/Gruntz/Brickz.h	25	ours			not judged: no destructor or default constructor has a jump	c6fb66e0ea0a	keep	renamed from BrickzCellNode. ours; the record CClosedList hands out; it holds a closed PATHNODE in the chain of a cell
-struct:MapCell	struct	MapCell	include/Gruntz/Brickz.h	61	ours			not judged: no destructor or default constructor has a jump	c6fb66e0ea0a	keep	renamed from BrickzCell. ours; one cell of the grid of CMapMgr, as the typedef MapCellFlags says; brickz stand on few of them
+struct:MapCell	struct	MapCell	include/Gruntz/Brickz.h	62	ours			not judged: no destructor or default constructor has a jump	c6fb66e0ea0a	keep	renamed from BrickzCell. ours; one cell of the grid of CMapMgr, as the typedef MapCellFlags says; brickz stand on few of them
 struct:PATHNODE	struct	PATHNODE	include/Gruntz/Brickz.h	47	ours			not judged: no destructor or default constructor has a jump	c6fb66e0ea0a	proven	jump table: with this struct seven member functions of CMapMgr fit their slots under plain names (PopOpen, PushOpen, AddToClosed, GetOpenNode, GetClosedNode, RemoveFromOpen, RemoveFromClosed; 0.02% to 1.26% each), the best other of 733,000 type names reaches three
 file:BrickzLogic.h	file	BrickzLogic.h	include/Gruntz/BrickzLogic.h	11	ours				1720012e11bc	keep	renamed from TileActionEvent.h. holds one class, the brick logic; see proposals
 class:CBrickzLogic	class	CBrickzLogic	include/Gruntz/BrickzLogic.h	38	ours			fits	e3cc520aba9e	proven	jump table: constructor, Archive, Save, Load, AddBrick, SetTile, and the manager's RemoveBrickz and two AddBrickz
@@ -5021,7 +5021,7 @@ field:CMapMgr::m_height	field	CMapMgr::m_height	include/Gruntz/MapMgr.h	34	ours	
 field:CMapMgr::m_openList	field	CMapMgr::m_openList	include/Gruntz/MapMgr.h	14	ours				d383477f2c74	keep	open nodes in the order of their cost
 field:CMapMgr::m_passableMask	field	CMapMgr::m_passableMask	include/Gruntz/MapMgr.h	6	ours				d383477f2c74	keep	cell flags that lift a block
 field:CMapMgr::m_pathList	field	CMapMgr::m_pathList	include/Gruntz/MapMgr.h	8	ours				d383477f2c74	keep	renamed from CMapMgr::m_nodePool. renamed: the CPathList of the search, named for its class
-field:CMapMgr::m_rows	field	CMapMgr::m_rows	include/Gruntz/MapMgr.h	47	ours				d383477f2c74	keep	pointer to the first cell of each row
+field:CMapMgr::m_rows	field	CMapMgr::m_rows	include/Gruntz/MapMgr.h	48	ours				d383477f2c74	keep	pointer to the first cell of each row
 field:CMapMgr::m_start	field	CMapMgr::m_start	include/Gruntz/MapMgr.h	5	ours				d383477f2c74	keep	the cell the search starts from
 field:CMapMgr::m_unused	field	CMapMgr::m_unused	include/Gruntz/MapMgr.h	2	ours				d383477f2c74	keep	renamed from CMapMgr::m_reserved1c. renamed: initialized and reset, never read
 field:CMapMgr::m_width	field	CMapMgr::m_width	include/Gruntz/MapMgr.h	59	ours				d383477f2c74	keep	cells per row
@@ -5039,7 +5039,7 @@ method:CMapMgr::CanStepBetween	method	CMapMgr::CanStepBetween	include/Gruntz/Map
 method:CMapMgr::CellAt	method	CMapMgr::CellAt	include/Gruntz/MapMgr.h	5	ours			not judged: no retail address	23ce534dbc37	keep	cell with a bounds test
 method:CMapMgr::CellAtUnchecked	method	CMapMgr::CellAtUnchecked	include/Gruntz/MapMgr.h	8	ours			not judged: no retail address	23ce534dbc37	keep	cell without a bounds test
 method:CMapMgr::CellFlagsAt	method	CMapMgr::CellFlagsAt	include/Gruntz/MapMgr.h	159	ours			out	23ce534dbc37	keep	flags of a cell; the jump table refuses it and gives no single name back
-method:CMapMgr::CellFlagsAtUnchecked	method	CMapMgr::CellFlagsAtUnchecked	include/Gruntz/MapMgr.h	35	ours			not judged: no retail address	23ce534dbc37	keep	flags of a cell without a bounds test
+method:CMapMgr::CellFlagsAtUnchecked	method	CMapMgr::CellFlagsAtUnchecked	include/Gruntz/MapMgr.h	34	ours			not judged: no retail address	23ce534dbc37	keep	flags of a cell without a bounds test
 method:CMapMgr::CellTypeAt	method	CMapMgr::CellTypeAt	include/Gruntz/MapMgr.h	13	ours			not judged: no retail address	23ce534dbc37	keep	collision kind of a cell
 method:CMapMgr::ClearCellFlags	method	CMapMgr::ClearCellFlags	include/Gruntz/MapMgr.h	4	ours			not judged: no retail address	23ce534dbc37	keep	ours; says what its body does; the partner of CellFlagsAt and SetObjectIdAt
 method:CMapMgr::ComputeCellFlags	method	CMapMgr::ComputeCellFlags	include/Gruntz/MapMgr.h	2	ours			out	23ce534dbc37	keep	sets the flags of a cell from its tile; the jump table refuses it and gives no single name back
