@@ -96,8 +96,8 @@ Offsets of the first function that retail wants behind a body of the prelude, an
 | unit | function | needs | before the lane | now |
 | :-- | :-- | --: | --: | --: |
 | `gruntzmgr` | `~CState` | 77,152 | 46,862 | 96,914 |
-| `play` | `LoadTriggers` | 336,353 | 302,454 | 345,003 |
-| `play` | `SetViewCenter` | 327,785 | 309,299 | 351,826 |
+| `play` | `LoadTriggers` | 336,353 | 302,454 | 344,698 |
+| `play` | `SetViewCenter` | 327,785 | 309,299 | 351,521 |
 | `battlezdlg` | `DoDataExchange` | 138,982 | 102,313 | 145,671 |
 
 - **42.5 to 43.4 KB more stand in front**, where at least 30.3 to 36.7 were missing. Most were ours already, in headers that these units did not read.
@@ -109,7 +109,7 @@ Offsets of the first function that retail wants behind a body of the prelude, an
 
 ## For the refresh of the counts
 
-- Seven edited functions wait for their count; each was compiled at 21 counts and is exact at some (the state drops of this lane).
+- Six edited functions wait for their count (the state drops of this lane). Five are exact at some count; `CalcSyncCRC` reaches 99.93, its best so far.
 - The rows of `gruntmgr` in `config/exact/names-in-front.tsv` still name `StepOnTile` with `Coord`, so they tell nothing since `CPoint`.
 - The five step functions of the first set (`UpdateGauntletz`, `StepHitAndRunnerBehavior`, `UpdateScrollz`, `UpdateSmartChaser`, `UpdateWandz`) are exact again without a row.
 
