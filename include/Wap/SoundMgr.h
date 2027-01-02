@@ -5,7 +5,6 @@
 
 #include <Dsndmgr/SoundStream.h>
 #include <Ints.h>
-#include <Utils/MapTyped.h>
 #include <Wap/Sound.h>
 #include <Wap/SoundState.h>
 #include <Wap32/WapObj.h>

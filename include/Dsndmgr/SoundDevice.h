@@ -1,11 +1,8 @@
 #ifndef DSNDMGR_SOUNDDEVICE_H
 #define DSNDMGR_SOUNDDEVICE_H
 
-#include <rva.h>
-
 #include <Dsndmgr/DirectSoundBuffer.h>
 #include <Dsndmgr/SoundTask.h>
-#include <Enums.h>
 
 #include <dsound.h>
 

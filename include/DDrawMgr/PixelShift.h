@@ -1,7 +1,6 @@
 #ifndef INCLUDE_DDRAWMGR_PIXELSHIFT_H
 #define INCLUDE_DDRAWMGR_PIXELSHIFT_H
 
-#include <DDrawMgr/PixelFormatMacros.h>
 #include <Enums.h>
 #include <Ints.h>
 

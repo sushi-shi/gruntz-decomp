@@ -3,7 +3,6 @@
 
 #include <rva.h>
 
-#include <Ints.h>
 #include <Wap/WwdGrid.h>
 
 struct WwdRegion;

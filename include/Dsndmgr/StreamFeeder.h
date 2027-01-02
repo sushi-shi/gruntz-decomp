@@ -1,8 +1,6 @@
 #ifndef DSNDMGR_STREAMFEEDER_H
 #define DSNDMGR_STREAMFEEDER_H
 
-#include <rva.h>
-
 #include <Ints.h>
 
 #include <mmsystem.h>

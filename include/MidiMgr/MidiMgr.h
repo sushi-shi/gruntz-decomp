@@ -1,9 +1,6 @@
 #ifndef MIDIMGR_MIDIMGR_H
 #define MIDIMGR_MIDIMGR_H
 
-#include <rva.h>
-
-#include <Enums.h>
 #include <MidiMgr/Midi.h>
 
 class CMidiMgr {

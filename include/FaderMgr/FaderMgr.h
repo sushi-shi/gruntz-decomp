@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_CFADERMGR_H
 #define GRUNTZ_GRUNTZ_CFADERMGR_H
 
-#include <rva.h>
-
 #include <FaderMgr/Fader.h>
 #include <Ints.h>
 

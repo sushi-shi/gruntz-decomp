@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_DDRAWMGR_DDPALETTE_H
 #define GRUNTZ_DDRAWMGR_DDPALETTE_H
 
-#include <rva.h>
-
 #include <DDrawMgr/ColorDepth.h>
 #include <DDrawMgr/ddrawmgr.h>
 #include <DDrawMgr/DDSurface.h>

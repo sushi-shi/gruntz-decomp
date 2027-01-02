@@ -1,8 +1,6 @@
 #ifndef SRC_IMAGE_CFILEIMAGERECORDS_H
 #define SRC_IMAGE_CFILEIMAGERECORDS_H
 
-#include <rva.h>
-
 #include <Image/PcxFormat.h>
 #include <Ints.h>
 

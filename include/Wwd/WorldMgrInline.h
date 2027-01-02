@@ -2,7 +2,6 @@
 #define GRUNTZ_GRUNTZ_WORLDMGRINLINE_H
 
 #include <RectMacros.h>
-#include <Wap/Dynamic.h>
 #include <Wwd/WorldMgr.h>
 
 static inline void SetLevelViewport(LevelCoordRect* rect, i32 w, i32 h) {

@@ -4,13 +4,11 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 #include <Utils/MapTyped.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/DynamicMgrFlags.h>
-#include <Wwd/WwdGameObjectFlags.h>
 #include <Wwd/WwdObjectType.h>
 
 class CLogic;

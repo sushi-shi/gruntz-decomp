@@ -5,7 +5,6 @@
 
 #include <Enums.h>
 #include <Gruntz/FrameClock.h>
-#include <Gruntz/LogicTypeId.h>
 #include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 #include <Wap/ImageSet.h>

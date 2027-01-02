@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_DDRAWMGR_DIRPAL_H
 #define GRUNTZ_DDRAWMGR_DIRPAL_H
 
-#include <rva.h>
-
 #include <DDrawMgr/PaletteSize.h>
 #include <Ints.h>
 

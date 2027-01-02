@@ -2,7 +2,6 @@
 #define GRUNTZ_WWD_PAGEINLINE_H
 
 #include <DDrawMgr/DDSurface.h>
-#include <Ints.h>
 #include <Wwd/PageMgr.h>
 #include <Wwd/VirtPage.h>
 

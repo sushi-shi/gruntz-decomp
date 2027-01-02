@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_IMAGE_RASTERVTX_H
 #define GRUNTZ_IMAGE_RASTERVTX_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Ints.h>
 

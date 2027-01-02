@@ -1,7 +1,6 @@
 #ifndef GRUNTZ_WWD_RENDERSTATEINLINE_H
 #define GRUNTZ_WWD_RENDERSTATEINLINE_H
 
-#include <DDrawMgr/PixelFormatMacros.h>
 #include <Wwd/RenderState.h>
 
 inline void CRenderState::ClearShadeOverride() {

@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Ints.h>
-#include <Utils/MapTyped.h>
 #include <Wwd/AniFrameRecord.h>
 
 class CRezItm;

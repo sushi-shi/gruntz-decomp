@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_CDDRAWSHADEBLIT_H
 #define GRUNTZ_CDDRAWSHADEBLIT_H
 
-#include <rva.h>
-
 #include <DDrawMgr/ColorDepth.h>
 #include <Enums.h>
 #include <Ints.h>

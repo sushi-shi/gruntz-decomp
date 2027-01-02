@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_WAP32_GAMEAPP_H
 #define GRUNTZ_WAP32_GAMEAPP_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Ints.h>
 #include <Utils/AsyncKeyState.h>

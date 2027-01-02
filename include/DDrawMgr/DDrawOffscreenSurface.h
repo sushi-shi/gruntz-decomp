@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <DDrawMgr/DDSurface.h>
-#include <Enums.h>
 
 class CDirectDrawMgr;
 

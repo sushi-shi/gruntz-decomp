@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_CFADER_H
 #define GRUNTZ_GRUNTZ_CFADER_H
 
-#include <rva.h>
-
 #include <Ints.h>
 #include <ShadeTable/ShadeTableCache.h>
 

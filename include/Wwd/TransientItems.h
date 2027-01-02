@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Ints.h>
-#include <Wap32/CoordUnset.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/RenderState.h>
 

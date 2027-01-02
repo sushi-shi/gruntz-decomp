@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_CSMACKMGR_H
 #define GRUNTZ_CSMACKMGR_H
 
-#include <rva.h>
-
 #include <DDrawMgr/ColorDepth.h>
 #include <Enums.h>
 #include <Ints.h>

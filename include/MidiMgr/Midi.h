@@ -4,7 +4,6 @@
 #include <rva.h>
 
 #include <Dsndmgr/VolumeScale.h>
-#include <Enums.h>
 
 // <mss.h>'s own handle types, for the files that do not include it.
 typedef struct _SEQUENCE* HSEQUENCE;

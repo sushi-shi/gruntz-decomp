@@ -1,8 +1,6 @@
 #ifndef IMAGE_FILEIMAGEPARSE_H
 #define IMAGE_FILEIMAGEPARSE_H
 
-#include <RezMgr/rezmgr.h>
-
 #define BEGIN_FILE_IMAGE_PARSE(source, format, bytes)                                              \
     FileImageFormat format;                                                                        \
     switch (static_cast<u32>(source->GetType())) {                                                 \

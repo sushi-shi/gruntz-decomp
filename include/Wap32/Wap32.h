@@ -4,10 +4,7 @@
 #include <rva.h>
 
 #include <Enums.h>
-#include <Gruntz/GruntzCommandId.h>
 #include <Ints.h>
-#include <Wap32/CoordUnset.h>
-#include <Wap32/GameApp.h>
 
 GZ_ENUM_FORWARD(GruntzCommandId);
 

@@ -1,15 +1,11 @@
 #ifndef GRUNTZ_WAP_CALLBACKOBJECT_H
 #define GRUNTZ_WAP_CALLBACKOBJECT_H
 
-#include <rva.h>
-
 #include <Gruntz/LogicTypeId.h>
 #include <Ints.h>
 #include <Logic/UserLogic.h>
-#include <Wap/WwdGridIter.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/AniAdvanceCursor.h>
-#include <Wwd/Logic.h>
 
 class CWap;
 

@@ -3,8 +3,6 @@
 
 #include <rva.h>
 
-#include <Gruntz/LogicTypeId.h>
-#include <Gruntz/SerialArchive.h>
 #include <Ints.h>
 #include <Wap32/WapObj.h>
 #include <Wwd/Ani.h>

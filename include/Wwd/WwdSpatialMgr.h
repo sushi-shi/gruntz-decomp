@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_WWD_WWDSPATIALMGR_H
 #define GRUNTZ_WWD_WWDSPATIALMGR_H
 
-#include <rva.h>
-
 #include <Enums.h>
 #include <Ints.h>
 #include <RectMacros.h>

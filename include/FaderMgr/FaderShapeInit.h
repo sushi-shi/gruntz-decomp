@@ -1,8 +1,6 @@
 #ifndef GRUNTZ_GRUNTZ_FADERSHAPEINIT_H
 #define GRUNTZ_GRUNTZ_FADERSHAPEINIT_H
 
-#include <rva.h>
-
 #include <FaderMgr/FaderInit.h>
 
 GZ_ENUM_FORWARD(FaderMode);
